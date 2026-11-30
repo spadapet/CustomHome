@@ -154,15 +154,15 @@ molding; retain the roof planes, openings and floor plan. Its entrance
 arch and additional center window are not adopted: the owner requested
 a rectangular entrance and no unapproved opening changes.
 
-## English-French Transitional exterior — November 15
+## English-French Transitional exterior finishes — November 15 (roof superseded November 17)
 
-Latest detailed owner text governs this restrained English-French study.
-No exact approved image has been identified among the historical references;
-no exact-image match is claimed. All existing roof planes, pitches, ridges and
-footprints are retained, including both bedroom gables and the garage gable.
-The optional east-hip/eave-raising proposal is not approved or implemented.
-This follow-up supersedes the earlier same-day arched entry, no-grille
-specification and sloping porch lining; it does not change room layouts.
+The November 15 material, entry and porch-finish decisions below remain current
+where consistent with the adopted roof and attic-window study at the top of this
+file. That November 17 decision supersedes the earlier roof-shape and glazing
+statements in this section. No exact approved image has been identified among
+the historical references; no exact-image match is claimed. This finish study
+supersedes the earlier same-day arched entry, no-grille specification and
+sloping porch lining; it does not change room layouts.
 
 - Materials live in `getExteriorMaterialConfig()` (`floor-plan-exterior.js`):
   warm ivory/cream brick with light cream mortar graded from
@@ -184,8 +184,10 @@ specification and sloping porch lining; it does not change room layouts.
 - Andersen 100 Series Fibrex intent, Dark Bronze exterior (#3f362e), White
   interior (supplier to confirm). Traditional 2-wide by 3-high grilles on
   every window elevation, 2-wide by 2-high on short units; existing
-  single-hung helper retains four upper lights/clear lower sash (none in
-  the current 47-unit schedule). No new openings or door-glazing grids.
+  single-hung helper retains four upper lights/clear lower sash. The 27
+  existing wall openings /47 units plus two garage-attic windows above make
+  29 openings /49 units total. The attic windows serve unfinished space;
+  no additional wall openings or door-glazing grids are proposed.
 - Front entry keeps its 5 x 8 ft opening, outer hinge axes and closed
   110-degree inward interaction. Actual oak leaves, upper panels, casing
   and cast-stone lintel are rectangular, not an arch hidden by trim.
@@ -228,8 +230,7 @@ head 96 in above floor) - the recommended option. A taller 36 x 66 in pair
 (sill 30 in) would need the headboards/nightstands moved off the front wall
 and the bay sill/piers rebuilt. Office/guest keep 91.2 x 60 in banks at
 x6/25; an optional 2.1 in/0.3 in shift to x6.175/25.025 would align them
-under the gables. No change without owner approval. See the
-[front-window proposal](elevations.html#front-window-proposal).
+under the gables. No change without owner approval.
 
 Remaining approvals: brick/cream-mortar/cast-stone sample panels in sun and
 shade, veneer support/ties/flashing, porch roof-to-wall flashing and

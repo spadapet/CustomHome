@@ -14,8 +14,10 @@ applyTo: "**/*.html,design-context.md,floor-plan-reference.md,viewer-reference-n
   together. Also correct affected active viewer notes, schedules and takeoffs.
   Documentation-only research does not authorize geometry changes.
 - Keep current summaries internally consistent rather than stacking conflicting
-  "latest" paragraphs. Retain older alternatives only as labeled history;
-  do not delete useful owner requirements while shortening notes.
+  "latest" paragraphs. Keep HTML homeowner-facing: show current design
+  summaries and essential actionable cautions. Put agent-facing instructions,
+  implementation logs and superseded alternatives in design-context or scoped
+  Markdown files, not visible page paragraphs. Preserve useful owner requirements.
 - Distinguish room envelope, finished-face clearance, nominal product size and
   rough opening. State units, reference faces and whether a value was measured
   in the model or came from a manufacturer. All doors are 96 inches tall.
