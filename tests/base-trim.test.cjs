@@ -55,7 +55,7 @@ test('under-stair flat boards retain their bottom-step and enclosure-end returns
 
 test('trim requirements consistently specify no quarter-round or shoe molding', () => {
   for (const file of ['viewer-reference-notes.md', 'foyer/living-room.html', 'floor-plan-reference.md', 'design-context.md']) {
-    assert.match(read(file), /no quarter-round or shoe molding/i, file);
+    assert.match(require('./page-content.cjs')(file), /no quarter-round or shoe molding/i, file);
   }
 });
 

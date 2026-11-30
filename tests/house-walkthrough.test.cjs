@@ -109,7 +109,7 @@ test('captions span the complete movie without gaps and cover both floors, servi
 });
 
 test('video is discoverable, accessible, responsive and does not autoplay or preload the movie', () => {
-  const page = read('floor-plan-design.html');
+  const page = require('./page-content.cjs')('floor-plan-design.html');
   const player = page.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
   assert.ok(player);
   assert.match(player, /\bcontrols\b/);

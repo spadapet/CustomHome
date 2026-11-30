@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const read = (file) => fs.readFileSync(require.resolve(`../${file}`), 'utf8');
+const read = require('./page-content.cjs');
 
 test('compact footer keeps windows first, area, size and controls without verbose visible text', () => {
   const footer = read('floor-plan-3d.html').split('<div class="model-footer">')[1].split('</div>')[0];
@@ -301,7 +301,7 @@ test('floor-plan archive preserves both revisions and marks the shower option as
     assert.ok(archive.includes(`assets/images/plans/${image}`), `${image} is archived`);
   }
   assert.ok(archive.includes('Revision 2 — not adopted'));
-  assert.ok(archive.includes('href="floor-plan-3d.html">Open the current 3D model</a>'));
+  assert.match(archive, /\[Open the current 3D model\]\(\.\.\/\.\.\/floor-plan-3d\.html\)/);
   const element = () => ({
     children: [], style: {}, hidden: true,
     append(...items) { this.children.push(...items); },

@@ -1,0 +1,77 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const notesDirectory = path.join(root, 'docs', 'page-notes');
+const archives = fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'));
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('content pages are image-first with concise summaries and complete Markdown notes', () => {
+  assert.equal(archives.length, 26);
+  for (const archive of archives) {
+    const key = path.basename(archive, '.md');
+    const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
+    const source = read(page);
+    const article = source.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+    const notes = read(`docs/page-notes/${archive}`);
+    const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/rooms\/[^"]+)"/g)];
+    assert.ok(images.length >= 1 && images.length <= 3, page);
+    assert.ok(article.indexOf('room-gallery') < article.indexOf('<p>'), `${page}: image before summary`);
+    const text = article.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    assert.ok(text.split(' ').length <= (key === 'appliances' ? 500 : 210), `${page}: stays concise`);
+    assert.match(article, new RegExp(`href="[^"]*docs/page-notes/${key}\\.md">Details</a>`));
+    assert.match(article, />3D<\/a>/);
+    assert.match(notes, /^\[Page\]\(/);
+    assert.match(notes, /^# /m, `${archive}: real Markdown headings`);
+    for (const [, reference] of images) {
+      assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), reference)), `${page}: ${reference}`);
+    }
+    for (const [, id] of notes.matchAll(/<a id="([^"]+)"><\/a>/g)) {
+      assert.ok(article.includes(`id="${id}"`), `${page}: retained #${id}`);
+    }
+  }
+});
+
+test('archive links resolve relative to their new directory, including old same-page anchors', () => {
+  let localLinks = 0;
+  for (const archive of archives) {
+    const notes = read(`docs/page-notes/${archive}`);
+    const references = [...notes.matchAll(/\]\(([^)\n]+)\)/g)].map(match => match[1]);
+    references.push(...[...notes.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => match[1]));
+    for (const reference of references) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(reference)) continue;
+      const [filename, fragment] = reference.split('#');
+      if (!filename) {
+        assert.ok(notes.includes(`id="${fragment}"`), `${archive}: ${reference}`);
+        continue;
+      }
+      const target = path.resolve(notesDirectory, decodeURIComponent(filename.split('?')[0]));
+      assert.ok(fs.existsSync(target), `${archive}: ${reference}`);
+      localLinks++;
+    }
+  }
+  assert.ok(localLinks > 100, 'Validate the full archived links, not just page backlinks');
+});
+
+test('appliance package retains all nine prices, stainless kits and tall dishwasher selection', () => {
+  const page = read('appliances.html');
+  for (const price of ['$11,900.00', '$12,980.00', '$6,249.00', '$2,517.00', '$1,999.00', '$699.00', '$1,798.00', '$3,999.00', '$598.00', '$42,739.00', '$2,564.34', '$45,303.34']) {
+    assert.ok(page.includes(price), price);
+  }
+  assert.equal((page.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) || []).length, 9);
+  for (const token of ['7025366', '7025367', '$1,080', 'DD24DCTX9', 'Taller top / shorter bottom', 'images.thdstatic.com']) assert.ok(page.includes(token), token);
+  assert.match(page, /current wood-front refrigeration is not the stainless budget selection/);
+});
+
+test('owner requirements and unresolved safety holds remain in the full notes', () => {
+  assert.match(read('docs/page-notes/elevations.md'), /4\.5:12/);
+  assert.match(read('docs/page-notes/elevations.md'), /November 22/);
+  assert.match(read('docs/page-notes/kitchen.md'), /November 30 appliance package/);
+  assert.match(read('docs/page-notes/living-room.md'), /no quarter-round or shoe molding/i);
+  assert.match(read('docs/page-notes/patio.md'), /Do not operate the firepit under (this|the patio) roof/);
+  assert.match(read('docs/page-notes/basement.md'), /fire separation/);
+  assert.match(read('upstairs.html'), /view=upstairs-primary-bedroom/);
+});

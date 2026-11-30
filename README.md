@@ -48,6 +48,13 @@ individually. Saved layout contents and home geometry are unchanged by this
 organization. Restart a preview server started before the reorganization so
 its layout endpoints and asset-cache policy use the current paths.
 
+## Room pages
+
+Room and topic pages lead with current model images and short summaries.
+Use each page's **Details** link for its full requirements and sources in
+[`docs/page-notes/`](docs/page-notes/). Capture provenance is in
+[`assets/images/rooms/`](assets/images/rooms/README.md).
+
 ## Preview
 
 Use Node.js 20 or newer. No package installation is needed.

@@ -1,9 +1,19 @@
 # Ground-floor design context
 
+## Image-first room pages - November 30
+
+Room and topic pages now prioritize current model captures and short summaries.
+Detailed requirements, measurements, sources and retained history are linked
+under `docs/page-notes/`; consult those notes before changing the design.
+The images show the current model, not verified products or construction.
+This documentation reorganization does not change geometry or saved layouts.
+
 ## Appliance package - November 30
 
 The [appliances page](appliances.html) replaces the old comparison packages
-with the owner's single package: 36-inch Sub-Zero fridge and freezer columns,
+with the owner's single package: 36-inch Sub-Zero fridge and freezer columns
+budgeted with stainless panels and tubular handles (7025366 RH / 7025367 LH,
+$1,080 each, manufacturer prices checked November 30),
 Thermador steam oven, lower-cost speed oven/microwave, Fisher & Paykel DD24DCTX9 N
 tall double DishDrawer (owner-selected taller top / shorter bottom, not 70/30
 capacity), GE Profile prep dishwasher, LG front-load laundry pair, 36-inch

@@ -408,7 +408,7 @@ test('the inset south hallway and west-open loft stay connected rather than clos
     }
   }
   for (const filename of ['upstairs.html', 'floor-plan-reference.md', 'design-context.md']) {
-    const notes = fs.readFileSync(path.join(root, filename), 'utf8');
+    const notes = require('./page-content.cjs')(filename);
     assert.match(notes, /version-i\.svg/);
     assert.match(notes, /Version I/);
     assert.match(notes, /(?:Active|active|restored|restores).*Version H|Version H.*(?:active|restoration)/);

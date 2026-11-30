@@ -1,9 +1,17 @@
 # Ground-floor plan reference
 
+## Room page details - November 30
+
+Room pages show model images and concise summaries. Their linked
+`docs/page-notes/` Markdown files retain detailed requirements and references.
+Read both before modifying a room; this presentation change does not revise
+the adopted plan or establish product/code approval.
+
 ## Appliance budget reference - November 30
 
 Use the single current [appliance package](appliances.html), not earlier package
-comparisons: Sub-Zero 36-inch columns, Thermador steam, speed oven/microwave,
+comparisons: Sub-Zero 36-inch columns with stainless panels/tubular handles
+included in the budget, Thermador steam, speed oven/microwave,
 Fisher & Paykel DD24DCTX9 N tall-top/short-bottom drawers, GE Profile prep dishwasher, LG front-load laundry,
 Miele 36-inch induction and a hot/cold dispenser. Sample SKUs and prices do not
 establish cutout fit or authorize layout changes; preserve reachable mounting
