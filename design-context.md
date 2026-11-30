@@ -1,5 +1,16 @@
 # Ground-floor design context
 
+## Appliance package - November 30
+
+The [appliances page](appliances.html) replaces the old comparison packages
+with the owner's single package: 36-inch Sub-Zero fridge and freezer columns,
+Thermador steam oven, lower-cost speed oven/microwave, Fisher & Paykel DD24DCTX9 N
+tall double DishDrawer (owner-selected taller top / shorter bottom, not 70/30
+capacity), GE Profile prep dishwasher, LG front-load laundry pair, 36-inch
+Miele induction cooktop and hot/cold drinking-water dispenser. Linked models
+and prices are budgeting samples, not installation approvals. No model geometry,
+oven mounting heights or separate guest-closet laundry requirements change.
+
 ## Adopted repeated-gable roof and garage attic windows - November 17
 
 The owner authorizes applying the current coordinated HTML sketch to 3D.

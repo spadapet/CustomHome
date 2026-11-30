@@ -1,5 +1,14 @@
 # Ground-floor plan reference
 
+## Appliance budget reference - November 30
+
+Use the single current [appliance package](appliances.html), not earlier package
+comparisons: Sub-Zero 36-inch columns, Thermador steam, speed oven/microwave,
+Fisher & Paykel DD24DCTX9 N tall-top/short-bottom drawers, GE Profile prep dishwasher, LG front-load laundry,
+Miele 36-inch induction and a hot/cold dispenser. Sample SKUs and prices do not
+establish cutout fit or authorize layout changes; preserve reachable mounting
+heights and verify selected-product installation requirements.
+
 ## Current repeated-gable roof - November 17
 
 The coordinated HTML roof/window study is adopted into the actual model.
