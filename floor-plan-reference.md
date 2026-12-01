@@ -8,9 +8,10 @@ closet, toilet and mostly empty-room views are omitted.
 These are static captures linked to 3D presets, not layout revisions or
 installation/clearance approval. [Capture notes](assets/images/home/README.md).
 
-## Simplified viewer - November 30
+## Simplified viewer - December 1
 
-Video, Can lights, Visibility and Notes controls are removed from the 3D viewer.
+Video, Can lights, Furniture, Visibility and Notes controls are removed from the 3D viewer.
+The model stays furnished, with existing floor/inspection visibility unchanged.
 Former panel details are in [Markdown](docs/viewer-notes.md); live safety
 warnings and accessible dimensions remain. Night lighting stays default,
 can-fixture hardware stays hidden, and island pendants follow Night/Day.

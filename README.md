@@ -81,7 +81,8 @@ preview-server process once to enable the asset-cache behavior.
 The collapsible **Menu** on the left groups floor/view choices, exploration,
 display options and rooms. Collapse it for more canvas space. On phones it
 starts closed above the model and closes after choosing a camera. Video,
-Can lights, Visibility and Notes controls have been removed. Detailed former
+Can lights, Furniture, Visibility and Notes controls have been removed. The
+model remains furnished, with existing floor and inspection visibility. Detailed former
 viewer notes are preserved in [Markdown](docs/viewer-notes.md).
 Duplicate 2D shortcuts above the canvas have been removed;
 the direct links below and on the floor-plan page remain available.

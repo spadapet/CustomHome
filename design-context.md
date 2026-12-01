@@ -11,9 +11,10 @@ pictures, 3D links and lazy loading remain. Original captures are retained
 for reuse; no geometry, finishes or saved layouts change.
 See [capture provenance](assets/images/home/README.md).
 
-## Simplified viewer controls - November 30
+## Simplified viewer controls - December 1
 
-Remove Video, Can lights, Visibility and Notes controls and the notes panel.
+Remove Video, Can lights, Furniture, Visibility and Notes controls and the notes panel.
+The model stays furnished; existing floor/inspection visibility is unchanged.
 The former panel's requirements and source credits are retained in
 [viewer notes](docs/viewer-notes.md). Accessible room dimensions and existing
 actionable firepit/door warnings remain. Can hardware stays hidden; its Night

@@ -2,7 +2,6 @@ const viewport = document.getElementById('model-viewport');
 const message = viewport.querySelector('.model-message');
 let viewButtons = document.querySelectorAll('[data-view]');
 const nightLightingInput = document.getElementById('toggle-night-lighting');
-const furnitureInput = document.getElementById('show-furniture');
 const floorGridInput = document.getElementById('show-floor-grid');
 const resetButton = document.getElementById('reset-view');
 const refreshButton = document.getElementById('refresh-model');
@@ -169,7 +168,6 @@ function showModelError(text) {
   message.hidden = false;
   viewButtons.forEach((button) => { button.disabled = true; });
   nightLightingInput.disabled = true;
-  furnitureInput.disabled = true;
   floorGridInput.disabled = true;
   resetButton.disabled = true;
   navigationButtons.forEach((button) => { button.disabled = true; });
@@ -181,7 +179,6 @@ function showModelError(text) {
 
 function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLayout, savedGroundLayout, bicycleGeometry, garageAssets, mudroomAssets, { EffectComposer, RenderPass, SSAOPass, OutputPass, RoomEnvironment, masonryMaps, outdoorSky }) {
   let nightLighting = nightLightingInput.checked;
-  const nestedFurniture = [];
   // Model coordinates are feet; the supplied raster is a concept trace, not CAD.
   const ceilingHeight = 9;
   const garageRisers = 2;
@@ -2275,7 +2272,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     stool.position.set(29.28, 0, 18.5 + offset * stoolSpacingInches / 12);
     stool.rotation.y = Math.PI / 2;
     island.add(stool);
-    nestedFurniture.push(stool);
     box(stool, 0, 2.12, 0, 1.5, 0.12, 1.5, black, true).name = 'Stool dark seat frame';
     box(stool, 0, 2.225, 0, 1.46, 0.09, 1.46, stoolFabric, true).name = 'Stool brown upholstered seat';
     for (const x of [-0.62, 0.62]) {
@@ -4533,8 +4529,8 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     }
     return { root, contents };
   }
-  const groundFurnitureLayer = groupViewerFurniture(scene, 'Ground-floor furniture visibility group');
-  const roomFurnitureLayer = groupViewerFurniture(rest, 'Room furniture visibility group');
+  groupViewerFurniture(scene, 'Ground-floor furniture visibility group');
+  groupViewerFurniture(rest, 'Room furniture visibility group');
   const groundModelRoots = scene.children.filter((object) => !object.isLight);
   const originalGroundRoots = [...groundModelRoots];
   const originalGroundDimensions = [...document.querySelectorAll('#room-dimension-summary li')].map((item) => item.cloneNode(true));
@@ -5216,10 +5212,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
 
   const upstairsHelpers = { box, mat, wood, wallMaterial, windowTrim, oak, cream, black, steel, linen, windowFrame, openingCasing, singlePanelDoor };
   let upstairs = buildUpstairsModel(THREE, upstairsHelpers, stairOpening, stairFloorToFloor, savedUpstairsLayout);
-  const upstairsFurniture = [];
-  upstairs.group.traverse((object) => {
-    if (object.userData.viewerFurniture) upstairsFurniture.push(object);
-  });
   scene.add(upstairs.group);
   prepareCabinetInteractions(scene);
   furnishKitchenStorage();
@@ -5239,10 +5231,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
       }
     });
   }
-  const exteriorFurniture = [];
-  exterior.traverse((object) => {
-    if (object.userData.viewerFurniture) exteriorFurniture.push(object);
-  });
   scene.add(exterior);
   const exteriorSun = new THREE.DirectionalLight('#fff7eb', 2.2);
   exteriorSun.name = 'Exterior afternoon sun with architectural shadows';
@@ -6347,16 +6335,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
   nightLightingInput.disabled = false;
   nightLightingInput.addEventListener('change', () => {
     nightLighting = nightLightingInput.checked;
-    render();
-  });
-  furnitureInput.disabled = false;
-  furnitureInput.addEventListener('change', () => {
-    const show = furnitureInput.checked;
-    groundFurnitureLayer.contents.visible = show;
-    roomFurnitureLayer.contents.visible = show;
-    nestedFurniture.forEach((object) => { object.visible = show; });
-    upstairsFurniture.forEach((object) => { object.visible = show; });
-    exteriorFurniture.forEach((object) => { object.visible = show; });
     render();
   });
   navigationButtons.forEach((button) => { button.disabled = button.dataset.navigation === 'walk' && (activeFloor === 'exterior' || (activeFloor === 'ground' && Boolean(groundLayoutPreview))); });

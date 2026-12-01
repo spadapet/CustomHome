@@ -31,7 +31,7 @@ test('compact footer keeps windows first, area, size and controls without verbos
 test('viewer uses concise controls and collapses dimension explanations without hiding plan labels', () => {
   const html = read('floor-plan-3d.html');
   const labels = [
-    ['show-floor-grid', 'Grid'], ['show-furniture', 'Furniture'],
+    ['show-floor-grid', 'Grid'],
     ['toggle-night-lighting', 'Night'], ['show-room-dimensions', 'Dimensions']
   ];
   for (const [id, label] of labels) assert.match(html, new RegExp(`id="${id}"[^>]*> ${label}</label>`));
@@ -213,49 +213,37 @@ test('viewer removes both editors without removing saved layout loading or viewi
   assert.ok(source.includes("!['exterior-patio', 'exterior-firepit', 'exterior-wood'].includes(name)"));
 });
 
-test('furniture checkbox hides and restores only tagged loose furniture', () => {
-  const html = read('floor-plan-3d.html');
+test('furniture remains visible in its existing floor groups without a display toggle', () =>
+{
+  const html = fs.readFileSync(require.resolve('../floor-plan-3d.html'), 'utf8');
   const source = read('assets/js/floor-plan-3d.js');
-  assert.match(html, /id="show-furniture" checked disabled> Furniture<\/label>/);
-  const input = {
-    checked: false,
-    disabled: true,
-    addEventListener(name, callback) { assert.equal(name, 'change'); this.change = callback; }
-  };
-  const layer = () => ({ contents: { visible: true } });
-  const nested = [{ visible: true }, { visible: true }];
-  const upstairs = [{ visible: true }, { visible: true }];
-  const exterior = [{ visible: true }];
-  let renders = 0;
-  const context = {
-    furnitureInput: input,
-    groundFurnitureLayer: layer(),
-    roomFurnitureLayer: layer(),
-    nestedFurniture: nested,
-    upstairsFurniture: upstairs,
-    exteriorFurniture: exterior,
-    render() { renders++; }
-  };
-  const start = source.indexOf('  furnitureInput.disabled = false;');
-  const end = source.indexOf('\n  });', start) + '\n  });'.length;
+  assert.doesNotMatch(html, /id="show-furniture"/);
+  assert.doesNotMatch(html, /floor-plan-3d\.js\?v=repeated-gables-nov17/, 'Do not reuse the cached script that requires the removed checkbox');
+  assert.doesNotMatch(source, /furnitureInput|show-furniture/);
+  class Group
+  {
+    constructor() { this.children = []; this.visible = true; }
+    add(item) { this.children.push(item); }
+    remove(item) { this.children.splice(this.children.indexOf(item), 1); }
+  }
+  const context = { THREE: { Group }, scene: new Group(), rest: new Group() };
+  const fixed = { userData: {}, visible: true };
+  const groundFurniture = { userData: { viewerFurniture: true }, visible: true };
+  const roomFurniture = { userData: { viewerFurniture: true }, visible: true };
+  context.scene.add(fixed);
+  context.scene.add(groundFurniture);
+  context.rest.add(roomFurniture);
+  const start = source.indexOf('  function groupViewerFurniture(');
+  const end = source.indexOf('  const groundModelRoots =', start);
   assert.ok(start >= 0 && end > start);
   vm.runInNewContext(source.slice(start, end), context);
-  assert.equal(input.disabled, false);
-  input.change();
-  assert.equal(context.groundFurnitureLayer.contents.visible, false);
-  assert.equal(context.roomFurnitureLayer.contents.visible, false);
-  assert.ok(nested.every((object) => !object.visible));
-  assert.ok(upstairs.every((object) => !object.visible));
-  assert.ok(exterior.every((object) => !object.visible));
-  input.checked = true;
-  input.change();
-  assert.equal(context.groundFurnitureLayer.contents.visible, true);
-  assert.equal(context.roomFurnitureLayer.contents.visible, true);
-  assert.ok(nested.every((object) => object.visible));
-  assert.ok(upstairs.every((object) => object.visible));
-  assert.ok(exterior.every((object) => object.visible));
-  assert.equal(renders, 2);
-  assert.match(source, /if \(object !== root && object\.userData\.viewerFurniture\)/);
+  for (const [parent, furniture] of [[context.scene, groundFurniture], [context.rest, roomFurniture]])
+  {
+    const root = parent.children.find(item => item instanceof Group);
+    assert.ok(root.visible && root.children[0].visible && furniture.visible);
+    assert.ok(root.children[0].children.includes(furniture));
+  }
+  assert.ok(context.scene.children.includes(fixed), 'Fixed geometry is not regrouped or hidden');
 });
 
 test('model refresh reloads fresh files into Whole floor and Rotate by default', () => {
