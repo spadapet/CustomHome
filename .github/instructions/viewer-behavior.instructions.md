@@ -7,11 +7,13 @@ applyTo: "assets/js/floor-plan-3d.js,floor-plan-3d.html,assets/css/floor-plan-3d
 
 - Follow [project guidance](../copilot-instructions.md) and
   [browser verification](../skills/home-model-verification/SKILL.md).
-  Keep the viewer minimal and model-first; reuse existing navigation, optional
-  notes and status elements. No unrequested banners, slogans, badges, duplicate
+  Keep the viewer minimal and model-first; reuse existing navigation and
+  status elements. Do not restore Video, Can lights, Visibility or Notes controls.
+  Detailed requirements belong in linked room pages and Markdown.
+  No unrequested banners, slogans, badges, duplicate
   menus, explanatory panels or automatically opened notes.
 - Owner preference: maximize model real estate. Use one-word control/metric
-  labels where clear (Windows, Area, Size, Dimensions, Notes). Keep the live
+  labels where clear (Windows, Area, Size, Dimensions). Keep the live
   window count visible without scrolling past descriptive text; put count
   breakdowns, measurement qualifiers and detailed lists in tooltips or closed
   optional details. Preserve units, accessible names and actionable warnings.
@@ -32,9 +34,11 @@ applyTo: "assets/js/floor-plan-3d.js,floor-plan-3d.html,assets/css/floor-plan-3d
   foreground objects, pendants, ceiling hardware and lights after temporary
   hiding; do not fix occlusion by deleting required geometry.
 - Preserve Day/Night choice across views, tours and Reset. Reload starts in
-  Day with Night unchecked. Both 2D plans default to dimensions on; preserve
+  Night with Night checked. Both 2D plans default to dimensions on; preserve
   manual choices and explicit dimensions=0/1 links. Treat visible glow and
   actual light sources as separate checks.
+- Can-fixture hardware stays hidden. Island pendants follow Night/Day and
+  existing inspection-view hiding, without a separate visibility toggle.
 - Keep rendering event-driven, coalesce orbit updates, avoid unnecessary buffer
   reallocations, and restore full stationary quality after interaction.
   Do not add an unconditional animation loop to fix a missed render.

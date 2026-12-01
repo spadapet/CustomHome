@@ -157,7 +157,7 @@ test('viewer guidance preserves the compact model-first preference and current d
   assert.match(project, /Windows, Area and Size compact and visible/);
   assert.match(viewer, /live\s+window count visible/);
   assert.match(viewer, /tooltips or closed\s+optional details/);
-  assert.match(viewer, /Day with Night unchecked/);
+  assert.match(viewer, /Night with Night checked/);
   const editing = fs.readFileSync(path.join(root, '.github', 'skills', 'home-model-editing', 'SKILL.md'), 'utf8');
   assert.match(editing, /short, preferably one-word labels/);
   assert.match(editing, /Area, 1st, 2nd and Size visible in the compact footer/);
