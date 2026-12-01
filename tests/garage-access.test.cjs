@@ -266,7 +266,7 @@ test('downloaded bicycle loads before the viewer builds, scales uniformly and in
   assert.ok(loading.includes("loader.loadAsync('assets/models/poly-pizza/bicycle-google.glb')"));
   assert.match(source, /bicycleTemplate\.scale\.setScalar\(\(65 \/ 12\) \/ bicycleLength\)/);
   assert.doesNotMatch(source, /function bicycleTube|function bicycleRing/);
-  const html = fs.readFileSync(require.resolve('../floor-plan-3d.html'), 'utf8');
+  const html = require('./page-content.cjs')('floor-plan-3d.html');
   assert.match(html, /Poly by Google/);
   assert.match(html, /https:\/\/poly\.pizza\/m\/19VoUuA2pcN/);
   assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by\/3\.0\//);

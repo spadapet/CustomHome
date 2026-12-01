@@ -73,27 +73,30 @@ test('mudroom and kitchen lighting stay scoped and restore other floor/view sett
   }
 });
 
-test('Night checkbox defaults off and changes only lighting state', () => {
+test('Night starts enabled and the remaining lighting toggle still switches Day and Night', () => {
   const html = fs.readFileSync(require.resolve('../floor-plan-3d.html'), 'utf8');
-  assert.match(html, /id="toggle-night-lighting" disabled title="Checked uses Night lighting; unchecked uses Day lighting"> Night<\/label>/);
+  assert.match(html, /id="toggle-night-lighting" checked disabled title="Checked uses Night lighting; unchecked uses Day lighting"> Night<\/label>/);
   assert.match(source, /let nightLighting = nightLightingInput\.checked;/);
   let change;
   let renders = 0;
-  const nightInput = { checked: false, disabled: true, addEventListener(event, callback) { assert.equal(event, 'change'); change = callback; } };
-  const input = { checked: false };
-  const context = { nightLightingInput: nightInput, islandLightsInput: input, render() { renders++; } };
+  const nightInput = { checked: true, disabled: true, addEventListener(event, callback) { assert.equal(event, 'change'); change = callback; } };
+  const context = { nightLightingInput: nightInput, render() { renders++; } };
   const start = source.indexOf('  nightLightingInput.disabled = false;');
   const end = source.indexOf('\n  });', start) + '\n  });'.length;
   assert.ok(start >= 0 && end > start);
-  vm.runInNewContext('let nightLighting = false;\nlet daytimeIslandLights = false;\n' + source.slice(start, end), context);
+  const initializationStart = source.indexOf('  let nightLighting = nightLightingInput.checked;');
+  const initializationEnd = source.indexOf('  // Model coordinates', initializationStart);
+  assert.ok(initializationStart >= 0 && initializationEnd > initializationStart);
+  vm.createContext(context);
+  vm.runInContext(source.slice(initializationStart, initializationEnd) + source.slice(start, end), context);
   assert.equal(nightInput.disabled, false);
-  assert.equal(input.checked, false);
-  nightInput.checked = true;
-  change();
-  assert.equal(input.checked, true);
+  assert.equal(vm.runInContext('nightLighting', context), true);
   nightInput.checked = false;
   change();
-  assert.equal(input.checked, false);
+  assert.equal(vm.runInContext('nightLighting', context), false);
+  nightInput.checked = true;
+  change();
+  assert.equal(vm.runInContext('nightLighting', context), true);
   assert.equal(renders, 2);
 });
 
@@ -1018,10 +1021,10 @@ test('mudroom floor uses 24 by 48 inch tile spacing with 1/16 inch matching grou
   assert.ok(parts.slice(1).every((part) => Math.min(part.w, part.d) === 0.015 && part.material.name === 'default grout'));
 });
 
-test('dedicated mudroom camera is available in the toolbar and room menu', () => {
-  const html = fs.readFileSync(require.resolve('../floor-plan-3d.html'), 'utf8');
+test('dedicated mudroom camera remains available from its page and generated room menu', () => {
+  const html = fs.readFileSync(require.resolve('../mud-room.html'), 'utf8');
   assert.match(source, /mudroom: \{ target: \[41\.55, 2, 20\.9\]/);
-  assert.equal((html.match(/data-view="mudroom"/g) || []).length, 1, 'Room note links to the mudroom camera');
+  assert.match(html, /href="floor-plan-3d\.html\?view=mudroom"/, 'Room page links to the mudroom camera');
   assert.match(source, /for \(const \[floor, rooms\] of \[\['ground', groundRooms\]/, 'Room menu is generated from the ground-floor rooms, including Mudroom');
 });
 

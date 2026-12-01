@@ -12,11 +12,15 @@ Exception: `upstairs-primary.png` uses `view=upstairs-primary-bedroom`.
 Kids, powder, mudroom, guest bathroom and guest closet captures are reframed
 over their current room boundaries to avoid showing mostly adjoining rooms.
 Those are screenshot-only camera adjustments, not saved viewer changes.
+The cooktop detail is angled down toward the updated nominal 36-inch Miele
+surface so all six schematic induction zones can be seen. Kitchen-context
+captures were refreshed with it.
 
 The browser viewport was 2000 x 1300; images crop to the rendered canvas,
-without site menus. Room pages display one full-width picture per row and
-link to the matching 3D view. Night was enabled through the existing viewer
-control; the viewer's Day default is unchanged. No geometry, finishes or saved
+without site menus. Room pages display one near-browser-width picture per row,
+without the desktop sidebar or the old 1500-pixel page cap. The existing
+collapsible navigation and matching 3D links remain. Night was enabled through the existing viewer
+control; the viewer now also opens in Night by default. No geometry, finishes or saved
 layouts were changed for the captures. The appliance budget includes stainless
 refrigeration panels; the captured model still shows its existing wood panels.
 

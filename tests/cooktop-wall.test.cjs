@@ -39,7 +39,7 @@ function buildCookingWall() {
   const context = {
     THREE: { Group, Mesh, CylinderGeometry }, kitchen: new Group(), ceilingHeight: 9, cookingWallShiftX: -0.5, kitchenWallRight: 37.5,
     casingSideWidth: 3.625 / 12, casingReveal: 0, cooktopRunStartZ: 12.1375, cooktopRunEndZ: 21.7625, cooktopCenterZ: 16.95,
-    ...Object.fromEntries(['cabinetFinish', 'cabinetRailFinish', 'cabinetPanelFinish', 'brass', 'black', 'light', 'kitchenTaskDiffuser', 'countertop'].map((name) => [name, { name }])),
+    ...Object.fromEntries(['cabinetFinish', 'cabinetRailFinish', 'cabinetPanelFinish', 'brass', 'black', 'steel', 'light', 'kitchenTaskDiffuser', 'countertop'].map((name) => [name, { name }])),
     mat: (color) => ({ color }),
     box(parent, x, y, z, w, h, d, material) {
       assert.ok(material, 'Every part has a defined finish');
@@ -60,6 +60,7 @@ function buildCookingWall() {
   const helpers = source.slice(source.indexOf('  function shakerFront('), source.indexOf('  function cabinetCupPull('));
   vm.runInContext(helpers, context);
   vm.runInContext(source.slice(source.indexOf('  const kitchenCenterZ ='), source.indexOf('  const cooktop =')), context);
+  vm.runInContext(source.slice(source.indexOf('  const cooktop ='), source.indexOf('  const cooktopHood =')), context);
   vm.runInContext(source.slice(source.indexOf('  const cooktopHood ='), source.indexOf('  const cookingDetails =')), context);
   const descendants = (node) => [node, ...node.children.flatMap(descendants)];
   const all = descendants(context.kitchen);
@@ -94,6 +95,26 @@ function bounds(root) {
 }
 
 function close(actual, expected) { assert.ok(Math.abs(actual - expected) < 0.000001, `${actual} should equal ${expected}`); }
+
+test('36-inch Miele cooktop has six zones within its glass and stays centered on the cooking run', () =>
+{
+  const model = buildCookingWall();
+  const cooktop = model.find('36 inch induction cooktop')[0];
+  const glass = bounds(cooktop);
+  close(cooktop.geometry.d * 12, 35.875);
+  close(cooktop.geometry.w * 12, 21.25);
+  close((glass.minZ + glass.maxZ) / 2, 16.95);
+  assert.equal(cooktop.userData.model, 'Miele KM 7745 FL');
+  const zones = model.find('Induction cooking zone');
+  assert.equal(zones.length, 6);
+  for (const zone of zones)
+  {
+    const marking = bounds(zone);
+    assert.ok(marking.minX > glass.minX && marking.maxX < glass.maxX);
+    assert.ok(marking.minZ > glass.minZ && marking.maxZ < glass.maxZ);
+    assert.ok(marking.minY > glass.maxY, 'Zone markings remain above the glass surface');
+  }
+});
 
 test('cooktop base uses three matching 36-inch drawer banks and a 108-inch counter', () => {
   const model = buildCookingWall();

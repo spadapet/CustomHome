@@ -80,9 +80,10 @@ preview-server process once to enable the asset-cache behavior.
 
 The collapsible **Menu** on the left groups floor/view choices, exploration,
 display options and rooms. Collapse it for more canvas space. On phones it
-starts closed above the model and closes after choosing a camera. **Show
-design notes** opens the separate requirements panel; it is not another room
-navigation menu. Duplicate 2D shortcuts above the canvas have been removed;
+starts closed above the model and closes after choosing a camera. Video,
+Can lights, Visibility and Notes controls have been removed. Detailed former
+viewer notes are preserved in [Markdown](docs/viewer-notes.md).
+Duplicate 2D shortcuts above the canvas have been removed;
 the direct links below and on the floor-plan page remain available.
 
 Choose **2D floor plan** for a flat, north-up orthographic view of the current
@@ -92,7 +93,7 @@ The viewer opens on **Whole floor** in **Rotate** mode unless a link selects a
 view. **Refresh model** below the canvas reloads the latest model there;
 **Reset view** returns to Whole floor and Rotate without reloading.
 The Menu's **Night lighting / Day lighting** button switches preview illumination.
-Day is the default (Night unchecked); enable Night for the softer illuminated preview.
+Night is the default (Night checked); uncheck it for Day lighting.
 Warm 2700 K-intent deep-regressed recessed fixtures now cover both modeled
 floors: 4 in apertures, dark baffles and lenses recessed 2 in above the
 ceiling plane, replacing the surface-mounted disks. They provide broad
@@ -102,7 +103,7 @@ the dark living-room loveseat; its bench is provisional. Recessed kitchen
 cans provide broad ambient light only. Product glare/output and occupied
 piano access still require verification.
 The choice stays in effect during tours, floor/view changes and Reset.
-Reload/Refresh starts in Day. In exterior views, Night enables the warm
+Reload/Refresh starts in Night. In exterior views, Night enables the warm
 porch/door, driveway, side-path,
 rear garden-path and patio lights plus the lanterns and step washes.
 Day switches exterior sources and lens glow off; returning to Night
@@ -111,10 +112,10 @@ Lighting is illustrative, not verified illuminance or glare compliance.
 On the applicable interior views, Night also enables four kitchen downlights,
 the main interior stair LED strips and their soft tread washes,
 under-cabinet/hood task lighting and the family-board picture light, and
-checks **Island lights** so its pendants show and illuminate the island.
-Day turns these practical light sources off and restores the previous
-daytime pendant-visibility choice. Inspection presets still hide foreground
-pendants/ceiling hardware; other views restore them. This is illustrative
+shows the island pendants so they illuminate the island.
+Day turns these practical sources off and hides the pendants. Can-fixture
+hardware stays hidden, without disabling the existing Night illumination.
+Inspection presets still hide foreground pendants; other Night views restore them. This is illustrative
 lighting, not a verified illuminance or glare calculation.
 Furniture references, earlier living-room layouts and model assumptions are in
 [viewer reference notes](viewer-reference-notes.md), not below the viewer.

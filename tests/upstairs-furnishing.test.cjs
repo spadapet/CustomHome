@@ -307,7 +307,7 @@ test('door motion sampling restores every approved closed pose and exposes opera
   assert.equal(samples,496);
   // The SVG is explicitly a reversible fit study, not an all-open operating
   // approval. Keep exact doors/furniture; assert the viewer carries that limit.
-  const html=fs.readFileSync(require.resolve('../floor-plan-3d.html'),'utf8');
+  const html=require('./page-content.cjs')('floor-plan-3d.html');
   assert.match(html,/simultaneous door|door and appliance operation/i);
   assert.deepEqual([...conflicts],[],'Every sampled room leaf clears retained desks chairs nightstands vanities and mechanical proxy');
 });

@@ -15,6 +15,7 @@ test('content pages are image-first with concise summaries and complete Markdown
     const key = path.basename(archive, '.md');
     const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
     const source = read(page);
+    assert.match(source, /href="(?:\.\.\/)?assets\/css\/style\.css\?v=room-photos-wide"/, `${page}: bypass cached thumbnail styles`);
     const article = source.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
     const notes = read(`docs/page-notes/${archive}`);
     const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/rooms\/[^"]+)"/g)];
@@ -60,6 +61,9 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
 {
   const styles = read('assets/css/style.css');
   assert.match(styles, /\.content\.image-first\{max-width:none\}/);
+  assert.match(styles, /body:has\(\.content\.image-first\) \.layout\{display:block;max-width:none\}/);
+  assert.match(styles, /body:has\(\.content\.image-first\) \.sidebar\{display:none\}/);
+  assert.match(styles, /body:has\(\.content\.image-first\) \.mobile-nav\{display:block;/);
   assert.match(styles, /\.image-first \.room-gallery\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
   assert.match(styles, /\.image-first \.room-gallery img\{[^}]*width:100%;height:auto;max-height:none;object-fit:contain/);
   for (const archive of archives)

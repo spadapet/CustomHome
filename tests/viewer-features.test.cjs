@@ -32,17 +32,20 @@ test('viewer uses concise controls and collapses dimension explanations without 
   const html = read('floor-plan-3d.html');
   const labels = [
     ['show-floor-grid', 'Grid'], ['show-furniture', 'Furniture'],
-    ['toggle-night-lighting', 'Night'], ['show-can-lights', 'Can lights'], ['show-room-dimensions', 'Dimensions']
+    ['toggle-night-lighting', 'Night'], ['show-room-dimensions', 'Dimensions']
   ];
   for (const [id, label] of labels) assert.match(html, new RegExp(`id="${id}"[^>]*> ${label}</label>`));
-  assert.match(html, /id="show-can-lights" disabled>/);
-  assert.doesNotMatch(html, /id="show-can-lights"[^>]*\bchecked\b/);
+  const activeHtml = fs.readFileSync(require.resolve('../floor-plan-3d.html'), 'utf8');
+  assert.doesNotMatch(activeHtml, /show-can-lights|show-island-lights|toggle-design-notes|close-design-notes|id="design-notes"|>Video<|>Visibility</);
+  assert.match(activeHtml, /id="room-dimension-summary" class="tour-screen-reader"/);
+  assert.match(read('assets/js/floor-plan-3d.js'), /getElementById\('room-dimension-summary'\)\.hidden = floor === 'exterior'/);
+  assert.match(activeHtml, /id="firepit-storage-note"/);
   const panel = html.split('<section id="plan-dimensions"')[1].split('</section>')[0];
   assert.match(panel, /<details>\s*<summary id="plan-dimensions-title">Sizes<\/summary>/);
   assert.match(panel, /<ul id="plan-dimension-list"/);
   assert.doesNotMatch(panel, /<details[^>]*\bopen\b/);
   assert.ok(html.indexOf('id="plan-dimension-labels"') < html.indexOf('<section id="plan-dimensions"'));
-  assert.match(read('assets/js/floor-plan-3d.js'), /notesButton.textContent = 'Notes'/);
+  assert.doesNotMatch(read('assets/js/floor-plan-3d.js'), /notesButton|setRoomMenuVisible|canLightsInput|islandLightsInput/);
 });
 
 test('2D room dimensions identify garage maximum extents without a garage border', () => {
@@ -270,10 +273,10 @@ test('model refresh reloads fresh files into Whole floor and Rotate by default',
   assert.doesNotMatch(source, /floor-caption|ADAPTED STUDY/);
 });
 
-test('attic approval warning stays in optional room notes, not clipped onto the exterior facade', () => {
+test('attic approval warning remains in archived notes, not clipped onto the exterior facade', () => {
   const html = read('floor-plan-3d.html');
   const source = read('assets/js/floor-plan-3d.js');
-  const optional=html.slice(html.indexOf('<aside class="design-notes"'),html.indexOf('</aside>'));
+  const optional=read('docs/viewer-notes.md');
   assert.match(optional, /<strong>Finished eastern loft remains the southern half:/);
   assert.match(optional, /Northern unfinished roof void stays area-excluded and not a tour floor/);
   assert.match(optional, /Floor loads\/support, the 5\.325-ft roof projection and framed pediment, garage fire separation/);
@@ -449,7 +452,7 @@ test('viewer consolidates controls in a collapsible sidebar without duplicate pl
   assert.match(source, /if \(button.closest\('\.viewer-navigation'\)\) collapseMobileNavigation\(\)/);
   const summary = { focus() { this.focused = true; } };
   const context = { narrowViewer: { matches: false }, viewerNavigation: { open: true, querySelector: () => summary } };
-  vm.runInNewContext(source.slice(source.indexOf('function collapseMobileNavigation()'), source.indexOf('function setRoomMenuVisible(')), context);
+  vm.runInNewContext(source.slice(source.indexOf('function collapseMobileNavigation()'), source.indexOf('// A classic entry script')), context);
   context.collapseMobileNavigation();
   assert.equal(context.viewerNavigation.open, true);
   context.narrowViewer.matches = true;

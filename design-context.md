@@ -1,9 +1,37 @@
 # Ground-floor design context
 
+## Simplified viewer controls - November 30
+
+Remove Video, Can lights, Visibility and Notes controls and the notes panel.
+The former panel's requirements and source credits are retained in
+[viewer notes](docs/viewer-notes.md). Accessible room dimensions and existing
+actionable firepit/door warnings remain. Can hardware stays hidden; its Night
+illumination remains. Island pendants follow Night/Day and inspection views,
+with no separate visibility preference. No render-speed improvement is claimed
+from removing controls; lighting and geometry costs are otherwise unchanged.
+This supersedes earlier notes-panel and display-toggle instructions below.
+
+## Default 3D lighting - November 30
+
+The viewer now opens and reloads in Night mode with the Night checkbox checked.
+Day remains available; floor/camera changes and Reset preserve the current
+lighting choice. This supersedes older Day-default notes below.
+
+## 36-inch induction cooktop - November 30
+
+The furnished kitchen now represents the package's Miele KM 7745 FL: nominal
+36-inch, published 35 7/8 x 21 1/4-inch glass, six schematic zones in three
+pairs. The previous five-ring graphic is superseded. Position, counter height,
+standard drawer bases, 48-inch hood and passages stay unchanged. Product
+cutout, underside/drawer compatibility and installation clearances remain
+unverified; see [kitchen details](docs/page-notes/kitchen.md).
+
 ## Image-first room pages - November 30
 
 Room and topic pages now prioritize large, full-width Night-mode model captures,
 one picture per row, with links to the matching 3D views and short summaries.
+Image-first pages use the browser width rather than the old sidebar layout;
+navigation remains available in the existing collapsible menu.
 Detailed requirements, measurements, sources and retained history are linked
 under `docs/page-notes/`; consult those notes before changing the design.
 The images show the current model, not verified products or construction.

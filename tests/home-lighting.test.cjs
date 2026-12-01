@@ -44,7 +44,7 @@ function build() {
     getGroundFloorDefaultPlan: require('../assets/js/floor-plan-ground.js').getGroundFloorDefaultPlan,
     getUpstairsMeasuredGeometry: require('../assets/js/floor-plan-upstairs.js').getUpstairsMeasuredGeometry,
     cream: {}, brass: {}, windowTrim: {}, black: { clone() { return {}; } }, ceilingHeight: 9, garageFloorY: -1.25,
-    nightLighting: true, canLightsInput: { checked: true }, activeFloor: 'ground', currentView: 'living', groundLayoutPreview: null,
+    nightLighting: true, activeFloor: 'ground', currentView: 'living', groundLayoutPreview: null,
     cylinder(parent, x, y, z, radius, height, material) {
       const mesh = new Group();
       Object.assign(mesh, { radius, height, material });
@@ -121,14 +121,12 @@ test('five independent upstairs bathroom nightlights sit low and restore actual 
     ['upstairs','upstairs',true,true]
   ]) {
     Object.assign(model,{activeFloor:floor,currentView:view,nightLighting:night});
-    for (const checked of [false,true]) {
-      model.canLightsInput.checked=checked;model.updateHomeLighting();
+    model.updateHomeLighting();
       for (const r of lights) {
         assert.equal(r.lamp.visible,on);assert.equal(r.lamp.intensity,on?1.2:0);
         assert.equal(r.diffuser.emissiveIntensity,on?.4:0);
         assert.ok(r.group.children.filter(p=>p!==r.lamp&&p!==r.lamp.target).every(p=>p.visible!==false),
-          'Turning ceiling can display off must not remove low-level sources');
-      }
+          'Hidden ceiling cans must not remove low-level sources');
     }
   }
 });
@@ -198,10 +196,8 @@ test('Night/Day, floor changes, plans and inspection views correctly gate and re
   assert.ok(model.homeLighting.every((rig) => !rig.group.visible && rig.lamp.intensity === 0));
 });
 
-test('can fixture display is independent of illumination and task lamps across floors and views', () => {
+test('can fixture hardware stays hidden without disabling Night illumination across floors and views', () => {
   const model = build();
-  for (const checked of [false, true, false]) {
-    model.canLightsInput.checked = checked;
     for (const floor of ['ground', 'upstairs', 'exterior']) {
       for (const view of ['whole', 'top', 'upstairs', 'upstairs-top', 'cooktop', 'living']) {
         for (const night of [false, true]) {
@@ -211,17 +207,16 @@ test('can fixture display is independent of illumination and task lamps across f
             const plan = ['top', 'upstairs-top'].includes(view);
             const visible = floor === rig.floor && !plan && (view !== 'cooktop' || rig.task);
             assert.equal(rig.group.visible, visible);
-            assert.equal(rig.lamp.visible, visible && night, 'Display toggle must not switch off the beam');
+            assert.equal(rig.lamp.visible, visible && night, 'Hidden hardware must not switch off the beam');
             for (const part of rig.group.children) {
               if (!rig.task && !rig.lowLevel && part !== rig.lamp && part !== rig.lamp.target) {
-                assert.equal(part.visible, checked, 'Every trim, baffle and lens follows the display toggle');
+                assert.equal(part.visible, false, 'Every can trim, baffle and lens stays hidden');
               }
             }
           }
         }
       }
     }
-  }
 });
 
 test('stair LED strips and tread washes turn on in Night and restore after floor and plan changes', () => {

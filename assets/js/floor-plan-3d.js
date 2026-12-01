@@ -1,9 +1,7 @@
 const viewport = document.getElementById('model-viewport');
 const message = viewport.querySelector('.model-message');
 let viewButtons = document.querySelectorAll('[data-view]');
-const islandLightsInput = document.getElementById('show-island-lights');
 const nightLightingInput = document.getElementById('toggle-night-lighting');
-const canLightsInput = document.getElementById('show-can-lights');
 const furnitureInput = document.getElementById('show-furniture');
 const floorGridInput = document.getElementById('show-floor-grid');
 const resetButton = document.getElementById('reset-view');
@@ -16,8 +14,6 @@ const navigationButtons = document.querySelectorAll('[data-navigation]');
 const walkControls = document.getElementById('walk-controls');
 const tourMap = document.getElementById('tour-map');
 const tourStatus = document.getElementById('tour-status');
-const notesButton = document.getElementById('toggle-design-notes');
-const notes = document.getElementById('design-notes');
 const viewerNavigation = document.getElementById('viewer-navigation');
 const narrowViewer = window.matchMedia('(max-width: 760px)');
 viewerNavigation.open = !narrowViewer.matches;
@@ -26,20 +22,6 @@ function collapseMobileNavigation() {
   viewerNavigation.querySelector('summary').focus({ preventScroll: true });
   viewerNavigation.open = false;
 }
-
-function setRoomMenuVisible(visible) {
-  notes.hidden = !visible;
-  document.querySelector('.design-workspace').classList.toggle('notes-hidden', !visible);
-  notesButton.setAttribute('aria-expanded', String(visible));
-  notesButton.textContent = 'Notes';
-}
-
-notesButton.addEventListener('click', () => setRoomMenuVisible(notes.hidden));
-document.getElementById('close-design-notes').addEventListener('click', () => {
-  setRoomMenuVisible(false);
-  notesButton.focus();
-});
-
 
 // A classic entry script also runs from file URLs; remote dependencies remain modules.
 async function initializePreview() {
@@ -186,9 +168,7 @@ function showModelError(text) {
   message.append(link);
   message.hidden = false;
   viewButtons.forEach((button) => { button.disabled = true; });
-  islandLightsInput.disabled = true;
   nightLightingInput.disabled = true;
-  canLightsInput.disabled = true;
   furnitureInput.disabled = true;
   floorGridInput.disabled = true;
   resetButton.disabled = true;
@@ -201,9 +181,7 @@ function showModelError(text) {
 
 function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLayout, savedGroundLayout, bicycleGeometry, garageAssets, mudroomAssets, { EffectComposer, RenderPass, SSAOPass, OutputPass, RoomEnvironment, masonryMaps, outdoorSky }) {
   let nightLighting = nightLightingInput.checked;
-  let daytimeIslandLights = islandLightsInput.checked;
   const nestedFurniture = [];
-  if (nightLighting) islandLightsInput.checked = true;
   // Model coordinates are feet; the supplied raster is a concept trace, not CAD.
   const ceilingHeight = 9;
   const garageRisers = 2;
@@ -1988,16 +1966,28 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
   const cooktopCounterDepth = 25.5 / 12;
   box(cooktopCabinetry, cooktopBackX - cooktopCounterDepth / 2, (cooktopBaseHeight + 3.05) / 2, cooktopCenterZ,
     cooktopCounterDepth, 3.05 - cooktopBaseHeight, cooktopBaseTotalWidth, countertop, true).name = 'Extended cooktop quartz counter';
-  const cooktop = box(kitchen, cooktopBackX - 1 + cookingWallShiftX, 3.075, cooktopCenterZ, 1.75, 0.05, 3, black, true);
+  const cooktopGlassWidth = 35.875 / 12;
+  const cooktopGlassDepth = 21.25 / 12;
+  const cooktop = box(kitchen, cooktopBackX - 1 + cookingWallShiftX, 3.075, cooktopCenterZ, cooktopGlassDepth, 0.05, cooktopGlassWidth, black, true);
   cooktop.name = '36 inch induction cooktop';
+  cooktop.userData = { model: 'Miele KM 7745 FL', nominalWidthInches: 36, cookingZones: 6, powerFlexAreas: 3, installationVerified: false };
   const cooktopBurners = new THREE.Group();
-  cooktopBurners.name = 'Induction cooktop burner rings';
+  cooktopBurners.name = 'Induction cooktop cooking zones';
   kitchen.add(cooktopBurners);
-  for (const [x, z] of [[cooktopBackX - 1.42, cooktopCenterZ - 0.75], [cooktopBackX - 0.58, cooktopCenterZ - 0.75], [cooktopBackX - 1.42, cooktopCenterZ + 0.75], [cooktopBackX - 0.58, cooktopCenterZ + 0.75], [cooktopBackX - 1, cooktopCenterZ]]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 8, 32), steel);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.set(x + cookingWallShiftX, 3.12, z);
-    cooktopBurners.add(ring);
+  for (const depthOffset of [-4.5 / 12, 4.5 / 12])
+  {
+    for (const widthOffset of [-11 / 12, 0, 11 / 12])
+    {
+      const zone = new THREE.Group();
+      zone.name = 'Induction cooking zone';
+      zone.position.set(cooktop.position.x + depthOffset, 3.104, cooktopCenterZ + widthOffset);
+      cooktopBurners.add(zone);
+      for (const end of [-1, 1])
+      {
+        box(zone, end * 6.5 / 24, 0, 0, 0.008, 0.004, 8.5 / 12, steel);
+        box(zone, 0, 0, end * 8.5 / 24, 6.5 / 12, 0.004, 0.008, steel);
+      }
+    }
   }
   const cooktopHood = new THREE.Group();
   cooktopHood.name = 'Kitchen cooktop hood';
@@ -5082,7 +5072,7 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     const plan = currentView === 'top' || currentView === 'basement';
     const enabled = ground && !plan && nightLighting;
     kitchenPracticalLights.group.visible = ground && !plan;
-    kitchenPracticalLights.ceilingFixtures.visible = canLightsInput.checked && !['fridge', 'cooktop', 'sink-storage'].includes(currentView);
+    kitchenPracticalLights.ceilingFixtures.visible = false;
     for (const lamp of kitchenPracticalLights.lights) {
       lamp.visible = enabled;
       lamp.intensity = enabled ? lamp.userData.nightIntensity : 0;
@@ -5203,7 +5193,7 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
       rig.group.visible = visible && (!inspection || rig.task);
       if (!rig.task && !rig.lowLevel) {
         for (const part of rig.group.children) {
-          if (part !== rig.lamp && part !== rig.lamp.target) part.visible = canLightsInput.checked;
+          if (part !== rig.lamp && part !== rig.lamp.target) part.visible = false;
         }
       }
       rig.lamp.visible = visible && nightLighting && (!inspection || rig.task);
@@ -5363,10 +5353,9 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     tourMapScale = (tourMap.width - 24) / Math.max(tourMapBounds.right - tourMapBounds.x, tourMapBounds.bottom - tourMapBounds.z);
     viewport.setAttribute('aria-label', floor === 'exterior' ? '3D three-gable English-French Transitional full-brick exterior study. Drag to orbit; select an elevation to view each facade.' : `3D ${floor === 'upstairs' ? 'upstairs' : 'ground floor'}. Click the floor to enter the tour. Drag to ${navigationMode === 'move' ? 'move' : 'rotate'}; scroll or pinch to zoom.`);
     tourMap.setAttribute('aria-label', `Clickable ${floor === 'upstairs' ? 'upstairs' : 'ground-floor'} plan. Arrow keys select a destination; Enter travels there.`);
-    islandLightsInput.closest('details').hidden = floor !== 'ground';
     document.getElementById('exterior-views').hidden = floor !== 'exterior';
     document.querySelector('[data-navigation="walk"]').disabled = floor === 'exterior' || (floor === 'ground' && Boolean(groundLayoutPreview));
-    document.querySelector('.room-dimensions').hidden = floor === 'exterior';
+    document.getElementById('room-dimension-summary').hidden = floor === 'exterior';
     for (const item of document.querySelectorAll('#room-dimension-summary li')) item.hidden = (item.dataset.floor === 'upstairs') !== (floor === 'upstairs');
   }
   function refreshUpstairsDimensions() {
@@ -6049,7 +6038,7 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
 
   function updatePendantVisibility() {
     const showPendants = activeFloor === 'ground' && !groundLayoutPreview && currentView !== 'top' && currentView !== 'fridge' && currentView !== 'cooktop' && currentView !== 'sink-storage';
-    islandPendants.visible = showPendants && islandLightsInput.checked;
+    islandPendants.visible = showPendants && nightLighting;
   }
 
   function setView(name) {
@@ -6162,10 +6151,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
       setView(button.dataset.view === 'top' && activeFloor === 'upstairs' ? 'upstairs-top' : button.dataset.view);
       if (button.closest('.viewer-navigation')) collapseMobileNavigation();
     });
-  });
-  islandLightsInput.addEventListener('change', () => {
-    updatePendantVisibility();
-    render();
   });
   floorGridInput.addEventListener('change', () => {
     updateFloorGrid();
@@ -6359,14 +6344,9 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     previewGround(savedGroundLayout);
     if (initialView && Object.hasOwn(presets, initialView)) setView(initialView);
   }
-  islandLightsInput.disabled = false;
-  canLightsInput.disabled = false;
-  canLightsInput.addEventListener('change', () => render());
   nightLightingInput.disabled = false;
   nightLightingInput.addEventListener('change', () => {
-    if (nightLightingInput.checked && !nightLighting) daytimeIslandLights = islandLightsInput.checked;
     nightLighting = nightLightingInput.checked;
-    islandLightsInput.checked = nightLighting ? true : daytimeIslandLights;
     render();
   });
   furnitureInput.disabled = false;

@@ -1,10 +1,32 @@
 # Ground-floor plan reference
 
+## Simplified viewer - November 30
+
+Video, Can lights, Visibility and Notes controls are removed from the 3D viewer.
+Former panel details are in [Markdown](docs/viewer-notes.md); live safety
+warnings and accessible dimensions remain. Night lighting stays default,
+can-fixture hardware stays hidden, and island pendants follow Night/Day.
+This does not change the floor plan or establish a rendering-speed gain.
+
+## Default lighting - November 30
+
+The 3D viewer starts in Night mode, including reload/Refresh. The owner can
+switch to Day; view/floor changes and Reset retain that choice. Earlier
+Day-default references below are superseded.
+
+## Current cooktop - November 30
+
+The main kitchen's nominal 36-inch induction is represented as the Miele
+KM 7745 FL with six schematic zones and a 35 7/8 x 21 1/4-inch glass outline.
+No cabinet, hood, passage or mounting-height change is authorized by this
+visual update; product installation fit remains unresolved.
+
 ## Room page details - November 30
 
 Room pages show full-width Night-mode model images and concise summaries, with
-links to the matching 3D views. Their linked
-`docs/page-notes/` Markdown files retain detailed requirements and references.
+links to the matching 3D views. Images span nearly the browser width, with navigation in the existing
+collapsible menu rather than a space-consuming desktop sidebar.
+Their linked `docs/page-notes/` Markdown files retain detailed requirements and references.
 Read both before modifying a room; this presentation change does not revise
 the adopted plan or establish product/code approval.
 

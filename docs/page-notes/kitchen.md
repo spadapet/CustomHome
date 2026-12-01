@@ -1,5 +1,19 @@
 [Page](../../kitchen.html) · Full owner requirements and source notes; current summary is on the page.
 
+## Current cooktop - November 30
+
+The nominal 36-inch Miele KM 7745 FL replaces the generic five-ring visual.
+The model uses the published 35 7/8 x 21 1/4-inch glass outline and six
+schematic induction zones in three pairs. Existing position, counter height,
+three standard 36-inch drawer bases, 48-inch hood and passages stay fixed.
+The surface markings are a visual proxy, not manufacturer CAD or a cutout.
+Verify mounting, underside/drawer clearance, ventilation, circuits and
+combustible clearances before installation.
+
+Source: [Miele KM 7745 specification sheet](https://us.mieleusa.com/MieleMedia/docs/products/specs/pdf/cooktops/KM7745.pdf),
+indexed manufacturer dimensions checked November 30, 2026. The current product
+page blocked direct automated retrieval; no installed-fit approval is claimed.
+
 <a id="kitchen"></a>
 
 # Kitchen
@@ -114,7 +128,7 @@ At the prep window, the quartz backsplash is notched around the flat bottom casi
 
 Start with **four warm, dimmable 4-inch regressed/baffled recessed lights**, not a dense ceiling grid. Place one for the sink zone, two along the cooking-side work aisle and one at the refrigeration approach. Retain the two island pendants and actual downward task light beneath them. Two concealed, diffused strips beneath the hood-side upper cabinets wash the counter; the hood also has a working task beam. The sink-wall cabinets and their strips stay removed; **restore two ivory fabric-shade/brass wall sconces beside the wide sink windows**, with actual accent lights and shade glow following Night/Day. Verify listed wet-area suitability, electrical layout and actual task illumination with the electrician.
 
-In the [viewer](../../floor-plan-3d.html?view=kitchen), **Night lighting** switches these sources on and automatically checks Island lights; Day switches the practical sources off and restores the previous daytime pendant-visibility choice. Reload defaults to Day with Night lighting off; selecting Night shows and energizes the island pendants. Front inspection views hide foreground pendants/ceiling hardware for clarity; task illumination remains and normal views restore the hardware. No extra controls or status panels are added.
+In the [viewer](../../floor-plan-3d.html?view=kitchen), **Night lighting** switches these sources on and shows the island pendants; Day switches the practical sources off and hides the pendants. Reload defaults to Night. The separate Visibility and Can lights controls are removed; can-fixture hardware stays hidden. Front inspection views hide foreground pendants for clarity; task illumination remains and normal Night views restore the pendants.
 
 Use a warm 3000 K, high-CRI (90+) design direction, small apertures, regressed light sources, diffusers and separate dimming for ambient, pendants and task layers. Four cans are a starting study, not a calculated minimum or selected product. This follows [Cooper Lighting's layered-lighting guidance](https://www.cooperlighting.com/global/resources/the-lighting-resource/residential-contractors-guide-to-layering-light); [RAB's baffled 4-inch retrofit range](https://www.rablighting.com/feature/recessed-retrofit-downlights) illustrates the fixture type, not a purchase selection. Final output/beam spacing must use selected IES photometry, cabinet/pendant dimensions and dimmer/driver compatibility. Check reflected glare on quartz and glass from seated/standing eye positions rather than adding more bright cans.
 

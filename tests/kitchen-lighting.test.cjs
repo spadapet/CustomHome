@@ -37,7 +37,7 @@ function build() {
     familyShelfTowers: [new Group(), new Group()],
     refrigerationCorniceTop: 9,
     cooktopUpperBottom: 4.55, hoodBottom: 6.3, cooktopCenterZ: 16.95, kitchenCenterZ: 16.95, ceilingHeight: 9,
-    activeFloor: 'ground', groundLayoutPreview: null, nightLighting: true, currentView: 'kitchen', islandLightsInput: { checked: true }, canLightsInput: { checked: true },
+    activeFloor: 'ground', groundLayoutPreview: null, nightLighting: true, currentView: 'kitchen',
     box(parent, x, y, z, width, height, depth, material) {
       const part = new Mesh({ width, height, depth }, material);
       part.position.set(x, y, z);
@@ -130,57 +130,47 @@ test('inspection views hide ceiling/pendant hardware without removing task illum
   }
   model.currentView = 'kitchen';
   model.updateKitchenLighting();
-  assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible, true);
+  assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible, false);
   assert.equal(model.islandPendants.visible, true);
-  assert.match(source, /if \(nightLighting\) islandLightsInput\.checked = true/);
-  assert.match(source, /islandLightsInput\.checked = nightLighting \? true : daytimeIslandLights/);
+  assert.match(source, /islandPendants\.visible = showPendants && nightLighting/);
 });
 
-test('kitchen can display restores independently of Night, plans and inspection views', () => {
+test('kitchen can hardware stays hidden while Night task illumination restores across views', () => {
   const model = build();
-  for (const checked of [false, true, false]) {
-    model.canLightsInput.checked = checked;
     for (const view of ['kitchen', 'whole', 'cooktop', 'fridge', 'sink-storage', 'top']) {
       for (const night of [false, true]) {
         Object.assign(model, { currentView: view, nightLighting: night });
         model.updateKitchenLighting();
-        assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible,
-          checked && !['fridge', 'cooktop', 'sink-storage'].includes(view));
+        assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible, false);
         for (const lamp of model.kitchenPracticalLights.lights) {
           assert.equal(lamp.visible, night && view !== 'top');
           assert.equal(lamp.intensity, night && view !== 'top' ? lamp.userData.nightIntensity : 0);
         }
       }
     }
-  }
 });
 
-test('returning to Night enables pendants and returning to Day restores the saved daytime visibility', () => {
+test('the single Night toggle controls pendant visibility without a separate visibility menu', () => {
   let change;
   const nightInput = { checked: true, addEventListener(name, callback) { assert.equal(name, 'change'); change = callback; } };
-  const input = { checked: false };
   let renders = 0;
-  const context = {
-    islandLightsInput: input,
-    nightLightingInput: nightInput,
-    render() { renders++; }
-  };
+  const model = build();
+  model.nightLightingInput = nightInput;
+  model.render = () => { model.updateKitchenLighting(); model.updatePendantVisibility(); renders++; };
   const start = source.indexOf('  nightLightingInput.disabled = false;');
   const end = source.indexOf('\n  });', start) + '\n  });'.length;
-  vm.runInNewContext('let nightLighting = true; let daytimeIslandLights = false;\n' + source.slice(start, end), context);
+  vm.runInContext(source.slice(start, end), model);
   nightInput.checked = false;
   change();
-  assert.equal(input.checked, false);
-  input.checked = true;
+  assert.equal(model.islandPendants.visible, false);
   nightInput.checked = true;
   change();
-  assert.equal(input.checked, true);
-  input.checked = false;
+  assert.equal(model.islandPendants.visible, true);
   nightInput.checked = false;
   change();
-  assert.equal(input.checked, true, 'Day restores the preference saved before entering Night');
+  assert.equal(model.islandPendants.visible, false);
   nightInput.checked = true;
   change();
-  assert.equal(input.checked, true, 'Night always starts with pendants enabled');
+  assert.equal(model.islandPendants.visible, true);
   assert.equal(renders, 4);
 });
