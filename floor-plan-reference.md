@@ -24,8 +24,9 @@ visual update; product installation fit remains unresolved.
 ## Room page details - November 30
 
 Room pages show full-width Night-mode model images and concise summaries, with
-links to the matching 3D views. Images span nearly the browser width, with navigation in the existing
-collapsible menu rather than a space-consuming desktop sidebar.
+links to the matching 3D views. A compact left desktop menu is restored;
+images fill the remaining browser width without the old page cap.
+Phones keep the existing collapsible menu.
 Their linked `docs/page-notes/` Markdown files retain detailed requirements and references.
 Read both before modifying a room; this presentation change does not revise
 the adopted plan or establish product/code approval.

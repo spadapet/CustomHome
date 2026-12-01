@@ -30,8 +30,8 @@ unverified; see [kitchen details](docs/page-notes/kitchen.md).
 
 Room and topic pages now prioritize large, full-width Night-mode model captures,
 one picture per row, with links to the matching 3D views and short summaries.
-Image-first pages use the browser width rather than the old sidebar layout;
-navigation remains available in the existing collapsible menu.
+Image-first pages retain a compact left desktop menu and use the remaining
+browser width without the old page cap; phones keep the collapsible menu.
 Detailed requirements, measurements, sources and retained history are linked
 under `docs/page-notes/`; consult those notes before changing the design.
 The images show the current model, not verified products or construction.

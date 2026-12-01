@@ -17,9 +17,9 @@ surface so all six schematic induction zones can be seen. Kitchen-context
 captures were refreshed with it.
 
 The browser viewport was 2000 x 1300; images crop to the rendered canvas,
-without site menus. Room pages display one near-browser-width picture per row,
-without the desktop sidebar or the old 1500-pixel page cap. The existing
-collapsible navigation and matching 3D links remain. Night was enabled through the existing viewer
+without site menus. Room pages display one large picture per row beside the
+compact left desktop menu, without the old 1500-pixel page cap. Phones retain
+the collapsible navigation. Matching 3D links remain. Night was enabled through the existing viewer
 control; the viewer now also opens in Night by default. No geometry, finishes or saved
 layouts were changed for the captures. The appliance budget includes stainless
 refrigeration panels; the captured model still shows its existing wood panels.
