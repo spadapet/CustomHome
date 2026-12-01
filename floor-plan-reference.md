@@ -1,5 +1,12 @@
 # Ground-floor plan reference
 
+## Home gallery - November 30
+
+The home page now includes close-up Night-mode pictures of every modeled
+room/space on both floors plus multiple exterior angles and floor overviews.
+These are static captures linked to 3D presets, not layout revisions or
+installation/clearance approval. [Capture notes](assets/images/home/README.md).
+
 ## Simplified viewer - November 30
 
 Video, Can lights, Visibility and Notes controls are removed from the 3D viewer.

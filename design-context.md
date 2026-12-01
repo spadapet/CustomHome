@@ -1,5 +1,14 @@
 # Ground-floor design context
 
+## Expanded home gallery - November 30
+
+The home page has 49 large Night-mode model pictures: ten exterior
+angles/details, all 35 modeled rooms/spaces, two floor overviews and two
+extra living/kitchen details. Room-bound camera fitting and tighter crops
+are screenshot-only. Pictures link to corresponding 3D presets; images
+after the first load lazily. No geometry, finishes or saved layouts change.
+See [capture provenance](assets/images/home/README.md).
+
 ## Simplified viewer controls - November 30
 
 Remove Video, Can lights, Visibility and Notes controls and the notes panel.

@@ -4,6 +4,14 @@
 
 # Spada Custom Home
 
+## Home gallery - November 30
+
+The home page now shows close-up Night-mode captures from multiple exterior
+angles and all 35 modeled rooms/spaces on both floors, including bathrooms,
+closets, stairs and service spaces. Each picture links to its corresponding
+3D preset. Camera framing is screenshot-only; geometry, finishes, layouts and
+door poses are unchanged. [Capture provenance](../../assets/images/home/README.md).
+
 <a id="vision"></a>
 
 ### Vision

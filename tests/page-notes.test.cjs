@@ -18,10 +18,11 @@ test('content pages are image-first with concise summaries and complete Markdown
     assert.match(source, /href="(?:\.\.\/)?assets\/css\/style\.css\?v=room-photos-wide"/, `${page}: bypass cached thumbnail styles`);
     const article = source.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
     const notes = read(`docs/page-notes/${archive}`);
-    const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/rooms\/[^"]+)"/g)];
-    assert.ok(images.length >= 1 && images.length <= 3, page);
+    const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
+    assert.ok(key === 'index' ? images.length >= 35 : images.length >= 1 && images.length <= 3, page);
     assert.ok(article.indexOf('room-gallery') < article.indexOf('<p>'), `${page}: image before summary`);
-    const text = article.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const prose = key === 'index' ? [...article.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match => match[1]).join(' ') : article;
+    const text = prose.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     assert.ok(text.split(' ').length <= (key === 'appliances' ? 500 : 210), `${page}: stays concise`);
     assert.match(article, new RegExp(`href="[^"]*docs/page-notes/${key}\\.md">Details</a>`));
     assert.match(article, />3D<\/a>/);
@@ -70,15 +71,38 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
   {
     const key = path.basename(archive, '.md');
     const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
-    const figures = [...read(page).matchAll(/<figure><a href="([^"]+)"[^>]*><img src="([^"]*assets\/images\/rooms\/[^"]+)"/g)];
+    const figures = [...read(page).matchAll(/<figure\b([^>]*)><a href="([^"]+)"[^>]*><img src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
     assert.ok(figures.length > 0, page);
-    for (const [, href, src] of figures)
+    for (const [, attributes, href, src] of figures)
     {
       const image = fs.readFileSync(path.resolve(root, path.dirname(page), src));
       assert.ok(image.readUInt32BE(16) >= 1600, `${page}: ${src} must be a large capture`);
-      const camera = path.basename(src, '.png') === 'upstairs-primary' ? 'upstairs-primary-bedroom' : path.basename(src, '.png');
+      const camera = key === 'index' ? attributes.match(/data-camera="([^"]+)"/)?.[1] : path.basename(src, '.png') === 'upstairs-primary' ? 'upstairs-primary-bedroom' : path.basename(src, '.png');
+      assert.ok(camera, `${page}: picture identifies its camera`);
       assert.equal(new URL(href, 'https://example.test/').searchParams.get('view'), camera, `${page}: matching 3D camera`);
     }
+  }
+});
+
+test('home gallery covers every modeled room, multiple exterior angles and lazy-loads close-up pictures', () =>
+{
+  const home = read('index.html');
+  const ground = require('../assets/js/floor-plan-ground.js').getGroundFloorDefaultPlan().rooms;
+  const layout = require('../assets/js/upstairs-layout.js');
+  const upstairs = require('../assets/js/floor-plan-upstairs.js').getUpstairsDefaultPlan(layout.stairOpening()).rooms;
+  const expected = [...ground.map(room => `ground:${room.name}`), 'ground:Stairs', ...upstairs.map(room => `upstairs:${room.name}`)].sort();
+  const rooms = [...home.matchAll(/data-floor="([^"]+)" data-room="([^"]+)"/g)].map(([, floor, room]) => `${floor}:${room}`).sort();
+  assert.deepEqual(rooms, expected, 'Every room, closet, bathroom and circulation space has its own picture');
+  const exteriorViews = new Set([...home.matchAll(/data-camera="(exterior[^"]*)"/g)].map(match => match[1]));
+  assert.ok(exteriorViews.size >= 8, 'Show multiple real exterior viewpoints, not repeats of one picture');
+  const images = [...home.matchAll(/<img\b[^>]*src="(assets\/images\/home\/[^"]+)"[^>]*>/g)];
+  assert.ok(images.length >= 45);
+  for (const [index, [tag, src]] of images.entries())
+  {
+    assert.equal(tag.includes('loading="lazy"'), index > 0, 'Only the first picture loads eagerly');
+    assert.match(tag, /decoding="async"/);
+    const image = fs.readFileSync(path.join(root, src));
+    assert.ok(image.readUInt32BE(16) >= 1600 && image.readUInt32BE(20) >= 1000, `${src}: close-up resolution`);
   }
 });
 
