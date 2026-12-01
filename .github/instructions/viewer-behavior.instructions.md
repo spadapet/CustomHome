@@ -8,7 +8,7 @@ applyTo: "assets/js/floor-plan-3d.js,floor-plan-3d.html,assets/css/floor-plan-3d
 - Follow [project guidance](../copilot-instructions.md) and
   [browser verification](../skills/home-model-verification/SKILL.md).
   Keep the viewer minimal and model-first; reuse existing navigation and
-  status elements. Do not restore Video, Can lights, Visibility or Notes controls.
+  status elements. Do not restore Video, Can lights, Furniture, Visibility or Notes controls.
   Detailed requirements belong in linked room pages and Markdown.
   No unrequested banners, slogans, badges, duplicate
   menus, explanatory panels or automatically opened notes.
@@ -26,6 +26,8 @@ applyTo: "assets/js/floor-plan-3d.js,floor-plan-3d.html,assets/css/floor-plan-3d
   and actionable safety limits explicit.
 - Preserve saved layout loading and floor associations. Failed requests must
   identify the affected resource; do not mask errors with an empty layout.
+- Keep the model furnished without a furniture visibility toggle. Preserve
+  existing floor switching, structural previews and inspection-view hiding.
 - Preserve requested starting door poses. Check complete motion separately;
   the dining patio door starts closed and closes on camera changes, while a
   same-view resize preserves its chosen pose. Do not generalize its special
