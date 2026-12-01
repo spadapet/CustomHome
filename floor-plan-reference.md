@@ -2,8 +2,9 @@
 
 ## Home gallery - November 30
 
-The home page now includes close-up Night-mode pictures of every modeled
-room/space on both floors plus multiple exterior angles and floor overviews.
+The home page now has 12 selected Night-mode pictures: two exterior angles,
+both floor overviews and key-room highlights. Duplicate, circulation,
+closet, toilet and mostly empty-room views are omitted.
 These are static captures linked to 3D presets, not layout revisions or
 installation/clearance approval. [Capture notes](assets/images/home/README.md).
 

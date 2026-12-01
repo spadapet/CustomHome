@@ -19,7 +19,7 @@ test('content pages are image-first with concise summaries and complete Markdown
     const article = source.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
     const notes = read(`docs/page-notes/${archive}`);
     const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
-    assert.ok(key === 'index' ? images.length >= 35 : images.length >= 1 && images.length <= 3, page);
+    assert.ok(key === 'index' ? images.length === 12 : images.length >= 1 && images.length <= 3, page);
     assert.ok(article.indexOf('room-gallery') < article.indexOf('<p>'), `${page}: image before summary`);
     const prose = key === 'index' ? [...article.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match => match[1]).join(' ') : article;
     const text = prose.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -84,25 +84,20 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
   }
 });
 
-test('home gallery covers every modeled room, multiple exterior angles and lazy-loads close-up pictures', () =>
+test('home gallery stays curated to distinct exterior, overview and key-room pictures', () =>
 {
   const home = read('index.html');
-  const ground = require('../assets/js/floor-plan-ground.js').getGroundFloorDefaultPlan().rooms;
-  const layout = require('../assets/js/upstairs-layout.js');
-  const upstairs = require('../assets/js/floor-plan-upstairs.js').getUpstairsDefaultPlan(layout.stairOpening()).rooms;
-  const expected = [...ground.map(room => `ground:${room.name}`), 'ground:Stairs', ...upstairs.map(room => `upstairs:${room.name}`)].sort();
-  const rooms = [...home.matchAll(/data-floor="([^"]+)" data-room="([^"]+)"/g)].map(([, floor, room]) => `${floor}:${room}`).sort();
-  assert.deepEqual(rooms, expected, 'Every room, closet, bathroom and circulation space has its own picture');
-  const exteriorViews = new Set([...home.matchAll(/data-camera="(exterior[^"]*)"/g)].map(match => match[1]));
-  assert.ok(exteriorViews.size >= 8, 'Show multiple real exterior viewpoints, not repeats of one picture');
-  const images = [...home.matchAll(/<img\b[^>]*src="(assets\/images\/home\/[^"]+)"[^>]*>/g)];
-  assert.ok(images.length >= 45);
+  const cameras = [...home.matchAll(/data-camera="([^"]+)"/g)].map(match => match[1]).sort();
+  assert.deepEqual(cameras, ['exterior-threequarter', 'exterior', 'whole', 'kitchen', 'living', 'pantry', 'mudroom-cubbies', 'office', 'upstairs', 'upstairs-primary-bedroom', 'upstairs-primary-bath', 'upstairs-bedroom-3'].sort());
+  assert.doesNotMatch(home, /data-room="[^"]*(?:closet|toilet|mechanical|hall|gallery|loft)[^"]*"/i);
+  const images = [...home.matchAll(/<img\b[^>]*src="(assets\/images\/(?:home|rooms)\/[^"]+)"[^>]*>/g)];
+  assert.equal(images.length, 12);
   for (const [index, [tag, src]] of images.entries())
   {
     assert.equal(tag.includes('loading="lazy"'), index > 0, 'Only the first picture loads eagerly');
     assert.match(tag, /decoding="async"/);
     const image = fs.readFileSync(path.join(root, src));
-    assert.ok(image.readUInt32BE(16) >= 1600 && image.readUInt32BE(20) >= 1000, `${src}: close-up resolution`);
+    assert.ok(image.readUInt32BE(16) >= 1600 && image.readUInt32BE(20) >= 800, `${src}: large, detailed picture`);
   }
 });
 

@@ -1,12 +1,14 @@
 # Ground-floor design context
 
-## Expanded home gallery - November 30
+## Curated home gallery - November 30
 
-The home page has 49 large Night-mode model pictures: ten exterior
-angles/details, all 35 modeled rooms/spaces, two floor overviews and two
-extra living/kitchen details. Room-bound camera fitting and tighter crops
-are screenshot-only. Pictures link to corresponding 3D presets; images
-after the first load lazily. No geometry, finishes or saved layouts change.
+The owner reduces the home gallery from 49 pictures to 12 higher-value views:
+front/rear angles, both floor overviews, kitchen, living, pantry, mudroom,
+office, primary bedroom/bath and one children's bedroom. Duplicate angles,
+closets, circulation, toilets and mostly empty spaces are omitted. Clearer
+pantry/cubby details replace the wider prep/mudroom shots. Full-size Night
+pictures, 3D links and lazy loading remain. Original captures are retained
+for reuse; no geometry, finishes or saved layouts change.
 See [capture provenance](assets/images/home/README.md).
 
 ## Simplified viewer controls - November 30

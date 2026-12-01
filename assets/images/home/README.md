@@ -4,9 +4,14 @@ Captured November 30, 2026 from the local furnished Three.js viewer in Night
 mode. These are actual model screenshots, not generated room pictures or
 construction approvals. Asset credits remain in [the model sources](../../models/README.md).
 
-The home page includes 49 pictures: ten exterior angles/details, every one
-of the 35 modeled rooms and circulation/storage spaces, two floor overviews,
-and two additional living/kitchen details.
+The home page is curated to 12 pictures: front and rear angles, both floor
+overviews, kitchen, living room, pantry, mudroom, office, primary bedroom/bath
+and one representative children's bedroom. Clearer pantry and cubby details
+come from the existing `../rooms/` captures.
+
+This directory retains the original 49-picture capture study for reuse.
+Duplicate exterior/bedroom views, closets, corridors, toilets and mostly
+empty spaces are no longer shown on the home page.
 
 Captures use a 2000 x 1500 browser viewport and an approximately 1895 x 1100
 canvas. Cameras are aimed at the actual room bounds and zoomed tightly;
