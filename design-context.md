@@ -2,7 +2,8 @@
 
 ## Image-first room pages - November 30
 
-Room and topic pages now prioritize current model captures and short summaries.
+Room and topic pages now prioritize large, full-width Night-mode model captures,
+one picture per row, with links to the matching 3D views and short summaries.
 Detailed requirements, measurements, sources and retained history are linked
 under `docs/page-notes/`; consult those notes before changing the design.
 The images show the current model, not verified products or construction.

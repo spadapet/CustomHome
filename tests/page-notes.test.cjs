@@ -56,6 +56,28 @@ test('archive links resolve relative to their new directory, including old same-
   assert.ok(localLinks > 100, 'Validate the full archived links, not just page backlinks');
 });
 
+test('room pictures are large, uncropped and linked to their matching 3D views', () =>
+{
+  const styles = read('assets/css/style.css');
+  assert.match(styles, /\.content\.image-first\{max-width:none\}/);
+  assert.match(styles, /\.image-first \.room-gallery\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(styles, /\.image-first \.room-gallery img\{[^}]*width:100%;height:auto;max-height:none;object-fit:contain/);
+  for (const archive of archives)
+  {
+    const key = path.basename(archive, '.md');
+    const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
+    const figures = [...read(page).matchAll(/<figure><a href="([^"]+)"[^>]*><img src="([^"]*assets\/images\/rooms\/[^"]+)"/g)];
+    assert.ok(figures.length > 0, page);
+    for (const [, href, src] of figures)
+    {
+      const image = fs.readFileSync(path.resolve(root, path.dirname(page), src));
+      assert.ok(image.readUInt32BE(16) >= 1600, `${page}: ${src} must be a large capture`);
+      const camera = path.basename(src, '.png') === 'upstairs-primary' ? 'upstairs-primary-bedroom' : path.basename(src, '.png');
+      assert.equal(new URL(href, 'https://example.test/').searchParams.get('view'), camera, `${page}: matching 3D camera`);
+    }
+  }
+});
+
 test('appliance package retains all nine prices, stainless kits and tall dishwasher selection', () => {
   const page = read('appliances.html');
   for (const price of ['$11,900.00', '$12,980.00', '$6,249.00', '$2,517.00', '$1,999.00', '$699.00', '$1,798.00', '$3,999.00', '$598.00', '$42,739.00', '$2,564.34', '$45,303.34']) {

@@ -2,7 +2,8 @@
 
 ## Room page details - November 30
 
-Room pages show model images and concise summaries. Their linked
+Room pages show full-width Night-mode model images and concise summaries, with
+links to the matching 3D views. Their linked
 `docs/page-notes/` Markdown files retain detailed requirements and references.
 Read both before modifying a room; this presentation change does not revise
 the adopted plan or establish product/code approval.
