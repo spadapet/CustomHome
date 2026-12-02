@@ -33,14 +33,15 @@ applyTo: "assets/js/floor-plan-3d.js,floor-plan-3d.html,assets/css/floor-plan-3d
   same-view resize preserves its chosen pose. Do not generalize its special
   restoration rule to every cabinet or door.
 - Test ground/upstairs/exterior, 2D and relevant inspection views. Restore
-  foreground objects, pendants, ceiling hardware and lights after temporary
+  foreground objects and remaining lights after temporary
   hiding; do not fix occlusion by deleting required geometry.
 - Preserve Day/Night choice across views, tours and Reset. Reload starts in
   Night with Night checked. Both 2D plans default to dimensions on; preserve
   manual choices and explicit dimensions=0/1 links. Treat visible glow and
   actual light sources as separate checks.
-- Can-fixture hardware stays hidden. Island pendants follow Night/Day and
-  existing inspection-view hiding, without a separate visibility toggle.
+- Indoor ceiling fixtures, their light sources and island pendants are
+  omitted until the owner requests them again. Preserve wall sconces,
+  under-cabinet/hood, bathroom night, stair and outdoor lighting.
 - Keep rendering event-driven, coalesce orbit updates, avoid unnecessary buffer
   reallocations, and restore full stationary quality after interaction.
   Do not add an unconditional animation loop to fix a missed render.
