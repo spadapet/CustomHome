@@ -369,7 +369,6 @@ test('sink storage inspection is opt-in, straight-on and does not force cabinet 
   assert.match(source, /sinkStorageView \? Math\.max\(preset\.span \/ 2, 11\.4 \/ \(2 \* aspect\)\)/);
   assert.match(source, /const sinkStorageView = name === 'sink-storage'/);
   assert.match(source, /island\.visible = !elevationView/);
-  assert.match(source, /currentView !== 'sink-storage'/);
   const html = fs.readFileSync(require.resolve('../floor-plan-3d.html'), 'utf8');
   assert.doesNotMatch(html, /data-view="sink-storage">Inspect sink-wall storage/);
   assert.match(source, /'sink-storage': \{ target:/, 'Keep the inspection deep link after removing Notes buttons');

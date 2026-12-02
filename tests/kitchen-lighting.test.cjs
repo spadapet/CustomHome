@@ -32,7 +32,7 @@ function build() {
   const material = { clone() { return { ...this }; } };
   const context = {
     THREE: { Group, Mesh, SpotLight, CylinderGeometry: class {}, TorusGeometry: class {}, DoubleSide: 2 },
-    ...Object.fromEntries(['scene', 'cooktopUppers', 'cooktopHood', 'islandPendants', 'familyBoard', 'kitchenSconces'].map((name) => [name, new Group()])),
+    ...Object.fromEntries(['scene', 'cooktopUppers', 'cooktopHood', 'familyBoard', 'kitchenSconces'].map((name) => [name, new Group()])),
     kitchenTaskDiffuser: { emissiveIntensity: 0 }, black: material, windowTrim: material, brass: material,
     familyShelfTowers: [new Group(), new Group()],
     refrigerationCorniceTop: 9,
@@ -58,7 +58,6 @@ function build() {
   }
   vm.createContext(context);
   vm.runInContext(source.slice(source.indexOf('  function buildKitchenLighting()'), source.indexOf('  const upstairsHelpers =')), context);
-  vm.runInContext(source.slice(source.indexOf('  function updatePendantVisibility()'), source.indexOf('  function setView(')), context);
   context.kitchenPracticalLights = context.buildKitchenLighting();
   return context;
 }
@@ -68,18 +67,17 @@ const find = (root, pattern) => {
   return results;
 };
 
-test('four regressed downlights supplement under-cabinet, hood and pendant lighting with demolished board lights removed', () => {
+test('only under-cabinet and hood task sources are built, without ceiling or pendant fixtures', () => {
   const model = build();
   const rig = model.kitchenPracticalLights;
-  assert.equal(rig.ceilingFixtures.children.length, 4);
-  assert.equal(rig.lights.length, 9);
+  assert.equal(rig.lights.length, 3);
+  assert.equal(find(model.scene, /ceiling|pendant|recessed/i).length, 0);
+  assert.doesNotMatch(source, /islandPendants|Island pendant lights|Kitchen ceiling beam/);
   assert.equal(model.familyShelfTowers.reduce((count, tower) => count + find(tower, /Family shelf task beam/).length, 0), 0);
   assert.equal(find(model.familyBoard, /shielded picture light/).length, 0);
-  assert.equal(rig.group.userData.apertureInches, 4);
   assert.equal(rig.group.userData.photometryVerified, false);
   assert.equal(find(model.cooktopUppers, /under-cabinet task beam/).length, 2);
   assert.equal(find(model.cooktopHood, /hood task beam/).length, 1);
-  assert.equal(find(model.islandPendants, /pendant task beam/).length, 2);
   assert.equal(find(model.familyBoard, /soft wash beam/).length, 0);
   for (const lamp of find(model.familyBoard, /soft wash beam/)) {
     assert.ok(lamp.distance > Math.hypot(lamp.position.y - 2.5, lamp.position.z - 0.07) + 2, 'Do not clip the lower half of the board with the light range');
@@ -119,58 +117,39 @@ test('Night energizes the layers; Day switches them off; other floors and plans 
   assert.equal(model.kitchenPracticalLights.group.visible, false, 'Saved structural previews do not display uncoordinated lighting');
 });
 
-test('inspection views hide ceiling/pendant hardware without removing task illumination and restore it afterward', () => {
+test('remaining task illumination stays available in kitchen inspection views', () => {
   const model = build();
   for (const view of ['cooktop', 'fridge', 'sink-storage']) {
     model.currentView = view;
     model.updateKitchenLighting();
-    assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible, false);
-    assert.equal(model.islandPendants.visible, false);
     assert.ok(model.kitchenPracticalLights.lights.every((lamp) => lamp.intensity > 0));
   }
   model.currentView = 'kitchen';
   model.updateKitchenLighting();
-  assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible, false);
-  assert.equal(model.islandPendants.visible, true);
-  assert.match(source, /islandPendants\.visible = showPendants && nightLighting/);
+  assert.ok(model.kitchenPracticalLights.lights.every((lamp) => lamp.intensity > 0));
 });
 
-test('kitchen can hardware stays hidden while Night task illumination restores across views', () => {
-  const model = build();
-    for (const view of ['kitchen', 'whole', 'cooktop', 'fridge', 'sink-storage', 'top']) {
-      for (const night of [false, true]) {
-        Object.assign(model, { currentView: view, nightLighting: night });
-        model.updateKitchenLighting();
-        assert.equal(model.kitchenPracticalLights.ceilingFixtures.visible, false);
-        for (const lamp of model.kitchenPracticalLights.lights) {
-          assert.equal(lamp.visible, night && view !== 'top');
-          assert.equal(lamp.intensity, night && view !== 'top' ? lamp.userData.nightIntensity : 0);
-        }
-      }
-    }
-});
-
-test('the single Night toggle controls pendant visibility without a separate visibility menu', () => {
+test('the Night toggle still controls remaining task lights after ceiling-light removal', () => {
   let change;
   const nightInput = { checked: true, addEventListener(name, callback) { assert.equal(name, 'change'); change = callback; } };
   let renders = 0;
   const model = build();
   model.nightLightingInput = nightInput;
-  model.render = () => { model.updateKitchenLighting(); model.updatePendantVisibility(); renders++; };
+  model.render = () => { model.updateKitchenLighting(); renders++; };
   const start = source.indexOf('  nightLightingInput.disabled = false;');
   const end = source.indexOf('\n  });', start) + '\n  });'.length;
   vm.runInContext(source.slice(start, end), model);
   nightInput.checked = false;
   change();
-  assert.equal(model.islandPendants.visible, false);
+  assert.ok(model.kitchenPracticalLights.lights.every(lamp => !lamp.visible && lamp.intensity === 0));
   nightInput.checked = true;
   change();
-  assert.equal(model.islandPendants.visible, true);
+  assert.ok(model.kitchenPracticalLights.lights.every(lamp => lamp.visible && lamp.intensity > 0));
   nightInput.checked = false;
   change();
-  assert.equal(model.islandPendants.visible, false);
+  assert.ok(model.kitchenPracticalLights.lights.every(lamp => !lamp.visible && lamp.intensity === 0));
   nightInput.checked = true;
   change();
-  assert.equal(model.islandPendants.visible, true);
+  assert.ok(model.kitchenPracticalLights.lights.every(lamp => lamp.visible && lamp.intensity > 0));
   assert.equal(renders, 4);
 });

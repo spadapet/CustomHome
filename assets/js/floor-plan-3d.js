@@ -2282,15 +2282,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     box(stool, 0, 0.75, 0.62, 1.24, 0.065, 0.065, black).name = 'Stool front footrest';
     box(stool, 0, 2.94, -0.685, 1.22, 0.3, 0.085, stoolWood, true).name = 'Stool brown wood backrest';
   }
-  const islandPendants = new THREE.Group();
-  islandPendants.name = 'Island pendant lights';
-  islandPendants.position.x = island.position.x;
-  scene.add(islandPendants);
-  for (const z of [kitchenCenterZ - 2.25, kitchenCenterZ + 2.25]) {
-    cylinder(islandPendants, 30.65, (ceilingHeight + 7.8) / 2, z, 0.025, ceilingHeight - 7.8, black).name = 'Island pendant cord';
-    cylinder(islandPendants, 30.65, 7.8, z, 0.65, 0.45, cream, 0.2);
-  }
-
   const rest = new THREE.Group();
   rest.name = 'Remaining ground-floor furnishings';
   shell.add(rest);
@@ -5008,12 +4999,9 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
 
   function buildKitchenLighting() {
     const group = new THREE.Group();
-    group.name = 'Kitchen layered lighting';
-    group.userData = { recessedCount: 4, apertureInches: 4, colorTemperatureKelvin: 3000, dimmableDesignIntent: true, photometryVerified: false, glareVerified: false };
+    group.name = 'Kitchen task lighting';
+    group.userData = { colorTemperatureKelvin: 3000, dimmableDesignIntent: true, photometryVerified: false, glareVerified: false };
     scene.add(group);
-    const ceilingFixtures = new THREE.Group();
-    ceilingFixtures.name = 'Four regressed kitchen ceiling fixtures';
-    group.add(ceilingFixtures);
     const lights = [];
     function spot(parent, name, position, target, intensity, distance, angle) {
       const lamp = new THREE.SpotLight('#ffe0b3', 0, distance, angle, 1, 2);
@@ -5029,46 +5017,14 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
       spot(upper, 'Kitchen under-cabinet task beam', [0, cooktopUpperBottom - 0.04, 0.35], [0, 3.06, 1], 9, 4, Math.PI / 4);
     }
     spot(cooktopHood, 'Cooktop hood task beam', [36.65, hoodBottom - 0.08, cooktopCenterZ], [36.5, 3.1, cooktopCenterZ], 12, 5, Math.PI / 4);
-    for (const z of [kitchenCenterZ - 2.25, kitchenCenterZ + 2.25]) {
-      cylinder(islandPendants, 30.65, 7.565, z, 0.5, 0.02, kitchenTaskDiffuser).name = 'Island pendant recessed diffuser';
-      spot(islandPendants, 'Island pendant task beam', [30.65, 7.54, z], [30.65, 3.06, z], 22, 8, Math.PI / 5);
-    }
-    const baffleFinish = black.clone();
-    baffleFinish.side = THREE.DoubleSide;
-    const downlights = [
-      { x: 32, z: 10.5, target: [32, 0.2, 10.5] },
-      { x: 33.8, z: 13.8, target: [33.8, 0.2, 13.8] },
-      { x: 33.8, z: 20.1, target: [33.8, 0.2, 20.1] },
-      { x: 32, z: 23.2, target: [32, 0.2, 23.2] }
-    ];
-    for (const [index, { x, z, target }] of downlights.entries()) {
-      const fixture = new THREE.Group();
-      fixture.name = `Kitchen recessed ceiling light ${index + 1}`;
-      fixture.position.set(x, ceilingHeight, z);
-      fixture.userData = { apertureInches: 4, regressedLensInches: 1.32, dimmable: true, productSelected: false };
-      ceilingFixtures.add(fixture);
-      const trim = new THREE.Mesh(new THREE.TorusGeometry(0.188, 0.025, 8, 32), windowTrim);
-      trim.name = 'Recessed light small white trim';
-      trim.rotation.x = Math.PI / 2;
-      trim.position.y = -0.005;
-      fixture.add(trim);
-      const baffle = new THREE.Mesh(new THREE.CylinderGeometry(2 / 12, 2 / 12, 0.125, 24, 1, true), baffleFinish);
-      baffle.name = 'Recessed light dark shielding baffle';
-      baffle.position.y = 0.0625;
-      fixture.add(baffle);
-      cylinder(fixture, 0, 0.11, 0, 0.14, 0.0125, kitchenTaskDiffuser).name = 'Regressed ceiling diffuser';
-      spot(group, `Kitchen ceiling beam ${index + 1}`, [x, ceilingHeight - 0.04, z], target, 14, 14, Math.PI / 3);
-    }
-    return { group, ceilingFixtures, lights };
+    return { group, lights };
   }
 
   function updateKitchenLighting() {
-    updatePendantVisibility();
     const ground = activeFloor === 'ground' && !groundLayoutPreview;
     const plan = currentView === 'top' || currentView === 'basement';
     const enabled = ground && !plan && nightLighting;
     kitchenPracticalLights.group.visible = ground && !plan;
-    kitchenPracticalLights.ceilingFixtures.visible = false;
     for (const lamp of kitchenPracticalLights.lights) {
       lamp.visible = enabled;
       lamp.intensity = enabled ? lamp.userData.nightIntensity : 0;
@@ -5085,56 +5041,7 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
 
   function buildHomeLighting() {
     const rigs = [];
-    function fixture(parent, name, x, y, z, radius, intensity, floor, task = false) {
-      const group = new THREE.Group();
-      group.name = `${name} warm shielded ${task ? 'task lamp' : 'deep-regressed recessed ceiling light'}`;
-      group.position.set(x, y, z);
-      group.userData = { colorTemperatureKelvin: 2700, dimmable: true, photometryVerified: false, glareVerified: false, task };
-      if (!task) Object.assign(group.userData, { apertureInches: 4, regressedLensInches: 2, purpose: 'Whole-room ambient only', productSelected: false });
-      parent.add(group);
-      const diffuser = new THREE.MeshStandardMaterial({ color: '#f4dfba', emissive: '#ffd29a', emissiveIntensity: 0, roughness: 0.9 });
-      if (task) {
-        cylinder(group, 0, 0, 0, radius, 0.16, cream).name = 'Opaque shielding shade';
-        cylinder(group, 0, -0.135, 0, radius * 0.86, 0.015, diffuser).name = 'Recessed frosted underside';
-      } else {
-        const trim = new THREE.Mesh(new THREE.TorusGeometry(0.188, 0.025, 8, 32), windowTrim);
-        trim.name = 'Recessed light small white trim';
-        trim.rotation.x = Math.PI / 2;
-        trim.position.y = -0.005;
-        group.add(trim);
-        const baffleFinish = black.clone();
-        baffleFinish.side = THREE.DoubleSide;
-        const baffle = new THREE.Mesh(new THREE.CylinderGeometry(2 / 12, 2 / 12, 2 / 12, 24, 1, true), baffleFinish);
-        baffle.name = 'Deep recessed dark shielding baffle';
-        baffle.position.y = 1 / 12;
-        group.add(baffle);
-        cylinder(group, 0, 2 / 12 + 0.0075, 0, 0.14, 0.015, diffuser).name = 'Deep-regressed frosted lens';
-      }
-      const lamp = new THREE.SpotLight('#ffdeb0', 0, task ? 6 : 17, Math.PI / 4, 1, 2);
-      // Emit just below the aperture because the cutaway viewer has no ceiling cutouts.
-      lamp.position.y = task ? -0.16 : -0.04;
-      lamp.target.position.set(0, task ? -2 : -y + 0.2, 0);
-      group.add(lamp, lamp.target);
-      rigs.push({ group, lamp, diffuser, floor, intensity, task });
-    }
-    const groundRooms = getGroundFloorDefaultPlan().rooms;
-    for (const room of groundRooms) {
-      if (['Kitchen', 'Garage', 'Front porch', 'Guest room entry'].includes(room.name)) continue;
-      const count = room.d > 14 || room.w > 16 ? 2 : 1;
-      for (let i = 0; i < count; i++) {
-        fixture(scene, `${room.name} ${i + 1}`, room.x + room.w / 2, ceilingHeight, room.z + room.d * (i + 0.5) / count, 2 / 12, /closet|alcove/i.test(room.name) ? 9 : 22, 'ground');
-      }
-    }
-    // Use actual garage floor pieces rather than its overlapping room envelope.
-    for (const [x, z] of [[49.8, 21], [42, 30.5], [42, 41.5]]) fixture(scene, 'Garage', x, ceilingHeight + garageFloorY, z, 2 / 12, 30, 'ground');
-    for (const room of upstairs.rooms) {
-      let x = room.x + room.w / 2;
-      const loftSection = room.ceilingProfile === 'garage-loft' ? HomeRoof.getFinishedLoftSection(upstairs.group.userData.elevationFeet) : null;
-      if(loftSection)x=Math.min(x,loftSection.breaks[0]-.5);
-      fixture(upstairs.group, room.name, x, loftSection ? loftSection.heightAt(x) : upstairs.group.userData.ceilingHeightFeet, room.z + room.d / 2, 2 / 12, /closet|toilet|Linen/.test(room.name) ? 9 : 22, 'upstairs');
-    }
-    const upperDimensions = getUpstairsMeasuredGeometry();
-    // Independent low-level bathroom circuits, separate from ceiling cans.
+    // Independent low-level bathroom circuits remain after ceiling-light removal.
     // Generic 2700 K downward-wash intent only, not a selected wet-rated
     // electrical product. Faceplate centres are +10.8 inches; actual emitters
     // are +9.84 inches. Shielded downward cones stay inside the room.
@@ -5166,10 +5073,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
       group.add(lamp, lamp.target);
       rigs.push({ group, lamp, diffuser, floor: 'upstairs', intensity: 1.2, task: false, lowLevel: true });
     }
-    for (const [x, z] of [
-      [12.3, 29], [17, 33], [21.5, 37.5],
-      [29.5, (upperDimensions.primarySouth + upperDimensions.laundryNotchSouth) / 2]
-    ]) fixture(upstairs.group, 'Upstairs hall', x, upstairs.group.userData.ceilingHeightFeet, z, 2 / 12, 14, 'upstairs');
     return rigs;
   }
 
@@ -5187,11 +5090,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     for (const rig of homeLighting) {
       const visible = activeFloor === rig.floor && !plan && !(rig.floor === 'ground' && groundLayoutPreview);
       rig.group.visible = visible && (!inspection || rig.task);
-      if (!rig.task && !rig.lowLevel) {
-        for (const part of rig.group.children) {
-          if (part !== rig.lamp && part !== rig.lamp.target) part.visible = false;
-        }
-      }
       rig.lamp.visible = visible && nightLighting && (!inspection || rig.task);
       rig.lamp.intensity = visible && nightLighting ? rig.intensity : 0;
       rig.diffuser.emissiveIntensity = visible && nightLighting ? 0.4 : 0;
@@ -6024,11 +5922,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
     if (!viewport.contains(event.relatedTarget)) clearWalkInput();
   });
 
-  function updatePendantVisibility() {
-    const showPendants = activeFloor === 'ground' && !groundLayoutPreview && currentView !== 'top' && currentView !== 'fridge' && currentView !== 'cooktop' && currentView !== 'sink-storage';
-    islandPendants.visible = showPendants && nightLighting;
-  }
-
   function setView(name) {
     orbitInteracting = false;
     if (navigationMode === 'walk') setNavigationMode('rotate');
@@ -6106,7 +5999,6 @@ function buildPreview(THREE, OrbitControls, RoundedBoxGeometry, savedUpstairsLay
       for (const part of [cooktopCabinetry, cooktop, cooktopBurners, cookingDetails]) part.visible = !sinkStorageView;
       cooktopHood.visible = name !== 'fridge' && !sinkStorageView;
       cooktopUppers.visible = name !== 'fridge' && !sinkStorageView;
-      updatePendantVisibility();
       for (const accessory of [cuttingBoard, utensilCrock, seasoningTray]) accessory.visible = name !== 'cooktop';
     }
     exterior.getObjectByName('Lot plan annotations').visible = name === 'exterior-site' || name === 'exterior-security';

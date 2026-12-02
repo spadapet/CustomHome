@@ -95,14 +95,11 @@ view. **Refresh model** below the canvas reloads the latest model there;
 **Reset view** returns to Whole floor and Rotate without reloading.
 The Menu's **Night lighting / Day lighting** button switches preview illumination.
 Night is the default (Night checked); uncheck it for Day lighting.
-Warm 2700 K-intent deep-regressed recessed fixtures now cover both modeled
-floors: 4 in apertures, dark baffles and lenses recessed 2 in above the
-ceiling plane, replacing the surface-mounted disks. They provide broad
-ambient illumination only, with a separate local
-piano task lamp (the living end-table reading lamp is removed). The rosewood Yamaha CLP-825 replaces
-the dark living-room loveseat; its bench is provisional. Recessed kitchen
-cans provide broad ambient light only. Product glare/output and occupied
-piano access still require verification.
+Indoor ceiling fixtures and their sources are omitted for now, including
+room/hall/garage recessed lights, kitchen downlights and island pendants.
+Wall sconces, hood/under-cabinet strips, bathroom nightlights, stair LEDs and
+outdoor lighting remain. The rosewood Yamaha CLP-825 replaces the dark
+living-room loveseat; its bench and occupied access remain provisional.
 The choice stays in effect during tours, floor/view changes and Reset.
 Reload/Refresh starts in Night. In exterior views, Night enables the warm
 porch/door, driveway, side-path,
@@ -110,13 +107,9 @@ rear garden-path and patio lights plus the lanterns and step washes.
 Day switches exterior sources and lens glow off; returning to Night
 restores them. Previously removed path-post/bollard lights stay removed.
 Lighting is illustrative, not verified illuminance or glare compliance.
-On the applicable interior views, Night also enables four kitchen downlights,
-the main interior stair LED strips and their soft tread washes,
-under-cabinet/hood task lighting and the family-board picture light, and
-shows the island pendants so they illuminate the island.
-Day turns these practical sources off and hides the pendants. Can-fixture
-hardware stays hidden, without disabling the existing Night illumination.
-Inspection presets still hide foreground pendants; other Night views restore them. This is illustrative
+On applicable interior views, Night enables the remaining wall, cabinet,
+nightlight and stair sources. Day turns these practical sources off.
+Ceiling hardware and beams are removed, not hidden. This is illustrative
 lighting, not a verified illuminance or glare calculation.
 Furniture references, earlier living-room layouts and model assumptions are in
 [viewer reference notes](viewer-reference-notes.md), not below the viewer.

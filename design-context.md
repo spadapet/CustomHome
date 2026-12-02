@@ -1,5 +1,16 @@
 # Ground-floor design context
 
+## Indoor ceiling lights omitted - December 2
+
+The owner simplifies the model by removing indoor ceiling fixtures and their
+sources on both floors and in the garage, including the island pendants.
+This removes 42 general ceiling sources plus four kitchen ceiling sources and
+two pendant sources from the current scene. Keep wall sconces, hood and
+under-cabinet strips, bathroom nightlights, stair LEDs and outdoor lighting.
+Night remains the default; no replacement ceiling scheme or ambient-light
+increase is implied. Layout, cabinetry, finishes and saved JSON stay fixed.
+This supersedes earlier can-fixture and pendant requirements below.
+
 ## Curated home gallery - November 30
 
 The owner reduces the home gallery from 49 pictures to 12 higher-value views:
@@ -17,10 +28,9 @@ Remove Video, Can lights, Furniture, Visibility and Notes controls and the notes
 The model stays furnished; existing floor/inspection visibility is unchanged.
 The former panel's requirements and source credits are retained in
 [viewer notes](docs/viewer-notes.md). Accessible room dimensions and existing
-actionable firepit/door warnings remain. Can hardware stays hidden; its Night
-illumination remains. Island pendants follow Night/Day and inspection views,
-with no separate visibility preference. No render-speed improvement is claimed
-from removing controls; lighting and geometry costs are otherwise unchanged.
+actionable firepit/door warnings remain. The December 2 ceiling-light omission
+supersedes the previous hidden-can/active-beam and pendant behavior. The
+earlier control-only cleanup did not establish a render-speed improvement.
 This supersedes earlier notes-panel and display-toggle instructions below.
 
 ## Default 3D lighting - November 30

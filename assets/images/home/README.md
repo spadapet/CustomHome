@@ -4,6 +4,11 @@ Captured November 30, 2026 from the local furnished Three.js viewer in Night
 mode. These are actual model screenshots, not generated room pictures or
 construction approvals. Asset credits remain in [the model sources](../../models/README.md).
 
+Active indoor home-page pictures were refreshed December 2 after ceiling
+lights and island pendants were removed. Unused captures retained from the
+original study may still show the previous lighting; they are not current
+home-page illustrations.
+
 The home page is curated to 12 pictures: front and rear angles, both floor
 overviews, kitchen, living room, pantry, mudroom, office, primary bedroom/bath
 and one representative children's bedroom. Clearer pantry and cubby details

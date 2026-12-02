@@ -81,25 +81,16 @@ test('guest vanity real lights, closet LED strips and night glow restore across 
   }
 });
 
-test('finished loft real fixture is level at nine feet and restores through plans and floors',()=>{
-  const m=build(),r=m.homeLighting.find(r=>r.group.name.startsWith('Finished loft '));
-  const section=m.HomeRoof.getFinishedLoftSection();
-  assert.ok(r&&!r.group.userData.slopedCeiling);
-  assert.equal(r.group.position.y,9);
-  assert.equal(r.group.rotation.z,0);
-  assert.equal(section.ceilingHeightFeet,9);
-  assert.ok(2/12+.015<section.framingReserveFeet,'Actual regressed body stays within provisional reserve');
-  for(const [floor,view,night,on] of [
-    ['upstairs','upstairs-finished-loft',true,true],['upstairs','upstairs-finished-loft',false,false],
-    ['upstairs','upstairs-top',true,false],['ground','whole',true,false],
-    ['exterior','exterior-east',true,false],['upstairs','upstairs-finished-loft',true,true]]){
-    Object.assign(m,{activeFloor:floor,currentView:view,nightLighting:night});m.updateHomeLighting();
-    assert.equal(r.lamp.visible,on);assert.equal(r.lamp.intensity,on?r.intensity:0);
-    assert.equal(r.diffuser.emissiveIntensity,on?.4:0);
-  }
+test('no room, hall, loft or garage ceiling fixtures or sources are constructed', () =>
+{
+  const model = build();
+  assert.equal(model.scene.children.length, 0, 'No ground-floor or garage ceiling rigs are added');
+  assert.equal(model.homeLighting.length, 5, 'Only the five independent bathroom nightlights remain');
+  assert.ok(model.homeLighting.every(rig => rig.lowLevel && rig.floor === 'upstairs' && rig.group.position.y < 1));
+  assert.equal(model.upstairs.group.children.length, 5, 'No extra upstairs ceiling hardware is hidden in the scene');
 });
 
-test('five independent upstairs bathroom nightlights sit low and restore actual illumination separately from ceiling display', () => {
+test('five independent upstairs bathroom nightlights retain their low mounting and Night behavior', () => {
   const model = build(), lights = model.homeLighting.filter(r => r.lowLevel);
   assert.equal(lights.length, 5, 'Four bathrooms plus separately enclosed primary WC');
   for (const r of lights) {
@@ -126,47 +117,8 @@ test('five independent upstairs bathroom nightlights sit low and restore actual 
         assert.equal(r.lamp.visible,on);assert.equal(r.lamp.intensity,on?1.2:0);
         assert.equal(r.diffuser.emissiveIntensity,on?.4:0);
         assert.ok(r.group.children.filter(p=>p!==r.lamp&&p!==r.lamp.target).every(p=>p.visible!==false),
-          'Hidden ceiling cans must not remove low-level sources');
+          'Ceiling-light removal must not remove low-level sources');
     }
-  }
-});
-
-test('warm deep-regressed cans cover both floors without removed living task lamps', () => {
-  const model = build();
-  const rigs = model.homeLighting;
-  assert.ok(rigs.length > 20);
-  assert.equal(rigs.filter((rig) => rig.task).length, 0, 'Living piano and end-table lamps are removed');
-  assert.equal(rigs.some((rig) => /Piano music/.test(rig.group.name)), false);
-  assert.ok(rigs.some((rig) => rig.floor === 'upstairs'));
-  assert.equal(rigs.filter((rig) => rig.group.name.startsWith('Garage')).length, 3);
-  for (const rig of rigs) {
-    assert.equal(rig.group.userData.colorTemperatureKelvin, 2700);
-    assert.equal(rig.group.userData.glareVerified, false);
-    assert.equal(rig.lamp.penumbra, 1);
-    assert.equal(rig.lamp.target.parent, rig.group);
-    assert.ok(rig.lamp.target.position.y < rig.lamp.position.y);
-    if (rig.task) {
-      assert.ok(rig.group.children.some((part) => part.name === 'Opaque shielding shade'));
-      assert.ok(rig.group.children.some((part) => part.name === 'Recessed frosted underside'));
-    } else if (!rig.lowLevel) {
-      assert.equal(rig.group.userData.apertureInches, 4);
-      assert.equal(rig.group.userData.regressedLensInches, 2);
-      assert.equal(rig.group.userData.purpose, 'Whole-room ambient only');
-      assert.equal(rig.group.position.y, rig.group.userData.slopedCeiling
-        ? model.HomeRoof.getFinishedLoftSection().heightAt(rig.group.position.x)
-        : rig.group.name.startsWith('Garage') ? 7.75 : 9);
-      const baffle = rig.group.children.find((part) => part.name === 'Deep recessed dark shielding baffle');
-      const lens = rig.group.children.find((part) => part.name === 'Deep-regressed frosted lens');
-      assert.ok(baffle && lens);
-      assert.ok(Math.abs(baffle.geometry.radiusTop * 24 - 4) < 1e-9);
-      assert.ok(Math.abs((baffle.position.y - baffle.geometry.height / 2) * 12) < 1e-9, 'Baffle starts at the ceiling aperture');
-      assert.ok(Math.abs((lens.position.y - lens.height / 2) * 12 - 2) < 1e-9, 'Lens underside is recessed two inches, not a flush wafer');
-      assert.equal(rig.lamp.angle, Math.PI / 4, 'Wide vertical ambient beam, not a narrow accent spot');
-      assert.equal(rig.lamp.target.position.x, 0);
-      assert.equal(rig.lamp.target.position.z, 0);
-      assert.ok(!rig.group.children.some((part) => part.name === 'Opaque shielding shade'));
-    }
-    assert.ok(!rig.task || rig.intensity <= 4);
   }
 });
 
@@ -194,29 +146,6 @@ test('Night/Day, floor changes, plans and inspection views correctly gate and re
   model.groundLayoutPreview = {};
   model.updateHomeLighting();
   assert.ok(model.homeLighting.every((rig) => !rig.group.visible && rig.lamp.intensity === 0));
-});
-
-test('can fixture hardware stays hidden without disabling Night illumination across floors and views', () => {
-  const model = build();
-    for (const floor of ['ground', 'upstairs', 'exterior']) {
-      for (const view of ['whole', 'top', 'upstairs', 'upstairs-top', 'cooktop', 'living']) {
-        for (const night of [false, true]) {
-          Object.assign(model, { activeFloor: floor, currentView: view, nightLighting: night });
-          model.updateHomeLighting();
-          for (const rig of model.homeLighting) {
-            const plan = ['top', 'upstairs-top'].includes(view);
-            const visible = floor === rig.floor && !plan && (view !== 'cooktop' || rig.task);
-            assert.equal(rig.group.visible, visible);
-            assert.equal(rig.lamp.visible, visible && night, 'Hidden hardware must not switch off the beam');
-            for (const part of rig.group.children) {
-              if (!rig.task && !rig.lowLevel && part !== rig.lamp && part !== rig.lamp.target) {
-                assert.equal(part.visible, false, 'Every can trim, baffle and lens stays hidden');
-              }
-            }
-          }
-        }
-      }
-    }
 });
 
 test('stair LED strips and tread washes turn on in Night and restore after floor and plan changes', () => {

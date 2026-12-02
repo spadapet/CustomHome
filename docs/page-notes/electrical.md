@@ -4,6 +4,14 @@
 
 # Electrical
 
+## Current model - December 2
+
+Indoor room, hall and garage ceiling fixtures and their light sources are
+removed on both floors, along with kitchen downlights and island pendants.
+Wall sconces, under-cabinet/hood strips, bathroom nightlights, stair LEDs and
+outdoor lights remain. Night is still the default. The ceiling-light
+specifications and counts below are historical studies, not current selections.
+
 <a id="kitchen-lighting-layers"></a>
 
 ## Kitchen and message-board lighting

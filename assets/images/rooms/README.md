@@ -1,7 +1,8 @@
 # Current model captures
 
-Captured November 30, 2026 from the local furnished Three.js viewer, in Night
-mode with default door poses. These are screenshots of this repository's
+Indoor pictures refreshed December 2, 2026 after ceiling lights and island
+pendants were removed; unchanged exterior captures are from November 30.
+All use Night mode and default door poses. These are screenshots of this repository's
 model, not product photos, construction drawings or installation approvals.
 Model asset credits remain in [the model sources](../../models/README.md).
 

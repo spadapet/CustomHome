@@ -1,5 +1,13 @@
 # Ground-floor plan reference
 
+## Indoor lighting simplification - December 2
+
+Indoor ceiling fixtures and sources are omitted on both floors and in the
+garage, including kitchen downlights and island pendants. Remaining wall,
+cabinet/hood, bathroom-night, stair and outdoor lighting is unchanged.
+Night remains default. No room, opening, cabinet, finish or saved layout changes.
+Earlier ceiling-fixture studies are superseded, not construction requirements.
+
 ## Home gallery - November 30
 
 The home page now has 12 selected Night-mode pictures: two exterior angles,
@@ -13,8 +21,8 @@ installation/clearance approval. [Capture notes](assets/images/home/README.md).
 Video, Can lights, Furniture, Visibility and Notes controls are removed from the 3D viewer.
 The model stays furnished, with existing floor/inspection visibility unchanged.
 Former panel details are in [Markdown](docs/viewer-notes.md); live safety
-warnings and accessible dimensions remain. Night lighting stays default,
-can-fixture hardware stays hidden, and island pendants follow Night/Day.
+warnings and accessible dimensions remain. Night lighting stays default;
+the December 2 ceiling-light omission supersedes earlier can/pendant behavior.
 This does not change the floor plan or establish a rendering-speed gain.
 
 ## Default lighting - November 30
