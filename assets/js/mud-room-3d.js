@@ -48,25 +48,22 @@
       Room: [[-13, 12.5, 19], [3, 3.8, plan.room.depth / 24]],
       Closet: [[1.8, 5, 11], [2.5, 4.5, plan.closetEnclosure.depth / 24]],
       Cubbies: [[-10, 6.8, 12], [5.1, 4.4, (25.5 + 44) / 12]],
-      Storage: [[.875, 4.5, 5.3], [.875, 4.5, 12.2]],
+      Storage: [[5.5, 4.5, 12.125], [.7, 4.5, 12.125]],
       Top: [[3, 30, plan.room.depth / 24], [3, 0, plan.room.depth / 24]]
     };
     const select = document.getElementById('mudroom-view'), closet = document.getElementById('mudroom-closet');
     function applyView() {
       const [position, target] = views[select.value];
-      camera.fov = select.value === 'Storage' ? 85 : select.value === 'Closet' ? 55 : 43; camera.updateProjectionMatrix();
+      camera.fov = select.value === 'Storage' ? 100 : select.value === 'Closet' ? 55 : 43; camera.updateProjectionMatrix();
       camera.position.fromArray(position); controls.target.fromArray(target); controls.update(); render();
     }
     select.addEventListener('change', applyView);
     closet.addEventListener('change', () => { model.setDoors(closet.checked); render(); });
-    const drawers = document.getElementById('mudroom-drawers');
-    drawers.addEventListener('change', () => { model.setBaskets(drawers.checked); render(); });
     const grid = document.getElementById('mudroom-grid-toggle');
-    closet.checked = false; drawers.checked = false; grid.checked = false;
+    closet.checked = false; grid.checked = false;
     grid.addEventListener('change', () => { model.grid.visible = grid.checked; render(); });
     document.getElementById('mudroom-reset').addEventListener('click', () => {
       select.value = 'Room'; closet.checked = false; model.setDoors(false);
-      drawers.checked = false; model.setBaskets(false);
       grid.checked = false; model.grid.visible = false; applyView();
     });
     function resize() {

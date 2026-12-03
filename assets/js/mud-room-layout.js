@@ -8,7 +8,7 @@
     const closetTrim = { sideWidth: 2.5, reveal: .125, projection: .75, headHeight: 5.5, beadHeight: .75, beadProjection: 1.2, capHeight: 1, capProjection: 1.5 };
     const leftChain = [94.125, 30, 31.875];
     const rightChain = [116, 36, 4];
-    const bayWidths = [22, 22, 22, 22];
+    const bayWidths = [8, 20, 20, 20, 20];
     const plan = {
       units: 'inches',
       grid: 12,
@@ -37,11 +37,12 @@
         { id: 'closet-left-front', x: 0, y: closetDepth - .75, width: 7, depth: .75, height: 108 },
         { id: 'closet-right-front', x: 43, y: closetDepth - .75, width: 29, depth: .75, height: 108 },
         { id: 'bench', x: 50, y: 25.5, width: 22, depth: 88, height: 18 },
-        { id: 'baskets', x: 0, y: 140, width: 21, depth: 16, height: 108 }
+        { id: 'baskets', x: 0, y: 135, width: 16, depth: 21, height: 108 }
       ],
-      cubbies: ['child-1', 'child-2', 'child-3', 'shared-adults'].map((name, index) => ({
-        name, role: index === 3 ? 'adults' : 'child', x: 50, y: 25.5+index*22, width: 22, depth: bayWidths[index],
-        hooks: index === 3 ? [70, 66.6, 50.4] : [50.4, 50.4, 66.6, 66.6],
+      cubbies: ['light-jacket', 'child-2', 'child-3', 'shared-adults', 'child-1'].map((name, index) => ({
+        name, role: name === 'shared-adults' ? 'adults' : name === 'light-jacket' ? 'jacket' : 'child',
+        x: 55, y: 25.5+bayWidths.slice(0,index).reduce((a,b)=>a+b,0), width: 17, depth: bayWidths[index],
+        hooks: [70, 70, 50.4, 50.4],
         shelf: 76.2
       })),
       closetDoors: [
@@ -63,7 +64,7 @@
         packer: .75, bodyWidth: 17, depth: 14, height: 7.3,
         travel: 14, frontMountOffset: 80 / 25.4,
         labels: ['Socks 1', 'Socks 2', 'Socks 3', 'Gloves', 'Hats', 'Spare'],
-        bottoms: [6, 15, 24, 33, 42, 51]
+        gap: 3, floorClearance: 2
       },
       doors: [
         { id: 'entry-leaf', x: 72, y: rightChain[0] + rightChain[1], pivotOffset: -1.5, localDepthOffset: 1.5, leaf: 36, closedAngle: -Math.PI / 2, swing: -1, defaultAngle: 0 }
@@ -71,46 +72,63 @@
       notes: ''
     };
     plan.cubbies.forEach((cubby, index) => {
-      cubby.occupation = index === 3 ? 'Two adult coats, one 48-inch fabric length; shelf cap' : index === 0 ? 'One sample jacket + right-divider bag' : 'Empty child bay; hooks retained';
+      cubby.occupation = cubby.role === 'adults' ? 'Two adult coats, one 48-inch fabric length; shelf cap' : cubby.role === 'jacket' ? 'One illustrative folded light jacket; no rigid hanger' : cubby.name === 'child-1' ? 'One sample jacket + right-divider bag' : 'Empty child bay; hooks retained';
       cubby.panelThickness = .75;
-      cubby.clearWidth = 20.5;
+      cubby.clearWidth = cubby.depth - 1.5;
       cubby.shelves = [76.2, 86, 96];
       // Separate .75-inch side panels per nominal bay, including the two
       // touching panels at internal joints. Faces are measured from bay ends.
       cubby.hookMounts = cubby.hooks.map((height, hook) => ({
         face: hook % 2 ? 'end' : 'start',
-        x: index === 3 ? (hook===2?50.3:60.75) : 60.75,
-        y: hook % 2 ? cubby.y + 22 - .75 : cubby.y + .75,
+        x: cubby.x + (cubby.width - .75) / 2,
+        y: hook % 2 ? cubby.y + cubby.depth - .75 : cubby.y + .75,
         height,
         direction: hook % 2 ? -1 : 1
       }));
     });
+    const firstBay=plan.cubbies[0];
+    plan.cubbyJoint = { x:firstBay.x, y:closetDepth, width:firstBay.width,
+      depth:firstBay.y-closetDepth, bottom:0, height:108 };
     plan.shoeProxy = { width: 14, depth: 16, height: 14, individualWidth: 6.5, gap: 1 };
-    plan.study = { version: 18, status: 'Coordinated owner study', back: .75, leafThickness: 1.75,
+    plan.hookProfile = { projection: 1.25, tip: .6 };
+    plan.finishes = { wall: '#D1C7B8', closetLeaf: '#FAF9F5', storagePaint: '#B8C0AA', storagePaintStudy: 'Photo-inspired pale warm sage; screen approximation, not an identified or selected paint', seat: 'Warm golden-brown oak-like satin wood; original procedural longitudinal grain' };
+    plan.cubbyBacking = { style: 'vertical-v-groove', nominalBoardWidth: 4, addedThickness: 0 };
+    const pitch = plan.baskets.height + plan.baskets.gap;
+    plan.baskets.bottoms = plan.baskets.labels.map((_, i) => Number((plan.baskets.floorClearance + i * pitch).toFixed(1)));
+    const top = Number((plan.baskets.bottoms.at(-1) + plan.baskets.height).toFixed(1));
+    plan.baskets.shelfBottoms = [Number((top + 2).toFixed(1)), 80];
+    plan.study = { version: 31, status: 'Coordinated owner study', back: .75, leafThickness: 1.75,
       doorInner: 23.75, doorOuter: front, doorCenter: 24.625, trimFace: front, caseFront: closetDepth };
     plan.notes = [
-      'Version 18 standalone 2D/3D. Both 36 x96 doors default closed; Open doors opens both.',
+      'Version 31 coordinated standalone 2D/3D. Vertical V-grooves routed .125 into the existing .75 back; no added projection or reduced 16.25 clear depth. Builder joinery concept, not a selected product. Accessible Beige SW7036 #D1C7B8 on ALL room walls, headers/returns/end faces AND closet enclosure back/side/front walls, including the surround above and beside its door; matching 2D finishes. Photo-inspired pale warm sage #B8C0AA cubbies and basket case only, approximate screen color, not identified photo paint. Doors/casing/baseboards white, ceiling unchanged, seat wood, baskets chrome; closet shelves/cap remain ivory. Physical samples needed. Both 36 x96 doors default closed.',
       'Fixed room72 x156 x108 assumed; source architect72 x150.5 separate. Kitchen94.125..124.125; entry116..152,return4.',
-      'Four22 x22 cubbies,20.5 clear x21.25 rear depth; bench(50,25.5),88 long,end113.5,seat18/underside16.5.',
-      'ONE child jacket/backpack sample; all three child bays and15 hooks retained.',
-      'Two adult coats: first48 fabric collar-to-hem excluding hanging tab,collar71/hem23,hook70,5 above bench; second unchanged.',
-      'Cap on76.2 shelf,boot pair14 x16 x14 below first bay. Cubby shelves76.2/86/96,cap108.',
-      'White FAF9F5 closet casing only; enclosure E6DECE. Closet front7+36+29; leaf x7..43 centered in exposed50,minimum clear70.5 W x23 D,case24.75,leaf inner23.75/outer25.5.',
+      'Custom site-built bays8/20/20/20/20 x17 nominal case depth,6.5/18.5 clear width x16.25 finished panel depth. Seat unchanged22 deep,front50; panels/shelves/cap/front frieze start55,5 behind seat (3 additional). Bench(50,25.5),88 long,end113.5,seat18/underside16.5. Real.75 joint scribe y24.75..25.5 closes closet-to-first-panel gap without reducing bay width or closing connected closet recess.',
+      'Warm satin wood seat along88 run. Whole bay identities swapped: 8-inch light jacket at closet end y25.5..33.5; child-2 y33.5..53.5; child-3 y53.5..73.5; shared-adults y73.5..93.5; child-1 with ONE jacket/backpack sample and boots at garage entry y93.5..113.5. Twenty identical compact1.25 projection side hooks: upper70/lower50.4 both x63.125, midpoint of finished panel x55..71.25. Actual owner garments and selected hooks/load/blocking/reach require fit review.',
+      'Two adult coats: first48 fabric collar-to-hem excluding hanging tab,collar71/hem23,hook70,5 above bench; second unchanged size. Bodies20 breadth x6 thick centered atx61 span51..71:4 proud of setback panel but within seat,NOT contained in16.25 case depth. Neck connects to centered upper hook. Pair separation3.4. Narrow jacket body18 x3.275 centered atx61.625 spans52.625..70.625,2.375 proud,within seat; .3625 side gaps to lower tips; supported neck/tab extends toward upper hook. No garment shrinking.',
+      'Cap on76.2 shelf,boot pair14 x16 x14 below child-1 entry bay,sole x55.125..71.125 with.125 depth gaps. Cubby shelves76.2/86/96,cap108.',
+      'White FAF9F5 closet leaf and casing,exactly matching garage leaf; enclosure walls Accessible Beige. Closet front7+36+29; leaf x7..43 centered in exposed50,minimum clear70.5 W x23 D,case24.75,leaf inner23.75/outer25.5.',
       'ONLY closet shelf tops6/84,rod72; illustrative60 fabric coat hem10.5,22 D,.5 front/back gaps.',
-      'Corner accessory case(0,140),21 W x16 D x108 H,.75 panels,19.5 W x15.25 D inside; separate.75 packers yield18 NOMINAL rail gap.',
-      'Six original chrome wire basket schematics: three socks,gloves,hats,spare; bottoms6/15/24/33/42/51,7.3 H,17 body W,14 planning D and14 provisional full-extension travel. Fixed shelves66/84.',
+      'Corner accessory case(0,135),world16 X x21 Y footprint; unit21 W x16 D x108 H faces garage +X at x16. Inside19.5 W alongY x15.25 D alongX; separate.75 packers yield18 NOMINAL rail gap. Baskets static in viewer, no motion control.',
+      `Six original chrome wire basket schematics: three socks,gloves,hats,spare; bottoms ${plan.baskets.bottoms.join('/')},7.3 H,17 body W,14 planning D and14 provisional full-extension travel. Floor gap2,vertical gaps3,top60.8,shelf undersides62.8/80,tops63.55/80.75. Packers stop at62.8. Lift-out clearance unverified.`,
       'Manufacturer nominal18 vs455mm rail spacing must follow delivered slide template; front mounting hole80mm from case front,rear per rail template.',
       'Actual SKU,mounting screws/support,lift-out clearance,reach and anti-tip anchorage require installer confirmation. Do not extend multiple loaded baskets without approved anchorage.',
       'Selected offset entry hinges/rated frame remain unverified. Stock casing/rear scribes retained.',
-      'Aisle50 minus24 seated proxy leaves26; closet/first bay and baskets/kitchen need sequential use. Not construction drawings or installation approval.'
+      'Aisle50 minus24 seated proxy leaves26; closet/first bay sequential use. Garage entry and baskets SEQUENTIAL USE: provisional14 travel puts basket front29.75,about4.75 from full-open leaf, not standing/passing clearance or permission to operate entry simultaneously. Not construction drawings or installation approval.'
     ].join(' ');
     plan.notes += ' Generic entry strike rebate 3/32 long x .875 deep below96 lies inside .125 casing reveal; nominal opening unchanged. Selected rated jamb detail unverified.';
     plan.study.fit = studyFit(plan);
     return validatePlan(plan);
   }
 
-  // Compatibility entry point; no alternate layout or baseline.
-  function create2DPlan() { return createPlan(); }
+  function create2DPlan()
+  {
+    return createPlan();
+  }
+
+  function backingJoints(plan, cubby) {
+    const boards = Math.max(2, Math.round(cubby.clearWidth / plan.cubbyBacking.nominalBoardWidth));
+    return Array.from({length: boards - 1}, (_, i) => cubby.y + .75 + cubby.clearWidth * (i + 1) / boards);
+  }
 
   function openingTrimPieces(plan, o) {
     const right=o.wall==='right', face=right?plan.room.width:0;
@@ -306,7 +324,7 @@
       ];
     });
   }
-  const api = { createPlan, create2DPlan, leafPolygon, studyFit, leafEnd, validatePlan, wallSegments, wallSolids, formatLength, closetTrimPieces, openingTrimPieces, scribeEntry };
+  const api = { createPlan, create2DPlan, backingJoints, leafPolygon, studyFit, leafEnd, validatePlan, wallSegments, wallSolids, formatLength, closetTrimPieces, openingTrimPieces, scribeEntry };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MudroomLayout = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1,34 +1,84 @@
 [Page](../../mud-room.html) · Full owner requirements and source notes; current summary is on the page.
 
-## Current v18 standalone 2D + 3D — December 2
+## Current coordinated v31 study — December 3
 
-[v18 vectors](../../assets/images/plans/mud-room-study-v18.svg) coordinate
-the plan, three elevations and door section. SVG1–17 are immutable history.
+[Updated vectors](../../assets/images/plans/mud-room-study-v31.svg) coordinate 3D and 2D with
+painted **vertical V-groove / tongue-and-groove-style backing** above the bench.
+Seventeen shared joint positions drive actual closed, faceted 3D backing solids
+and the elevation. V channels are .125 wide × .125 deep into the existing .75
+back at X71.25, including surviving entry-scribed pieces. No applied slats,
+extra projection or loss of 16.25 clear depth. Builder joinery/support/blocking
+remain subject to review, not a selected wood product.
+
+The basket stack and both upper shelves move down four inches. The bottom
+basket now starts two inches above the finished floor. The six 7.3-inch
+basket envelopes start at 2/12.3/22.6/32.9/43.2/53.5 inches:
+10.3-inch pitch gives **3 inches clear vertically between baskets**.
+Top basket is 60.8; the shelf underside is 62.8 (top 63.55), leaving
+**2 inches** planned clearance. Confirm actual basket lift-out and slide
+clearances and owner reach before fabrication. The upper shelf underside is now 80.
+
+[Selected basket manufacturer listing](https://customclosets.com/accessories/p/classic-18in-closet-wire-basket-in-chrome-midsize-7-3in-height/cc-a-lb-5-cl/cc-a-lb5-18-713hc-cl).
+The page and 2D basket elevation link directly to this listing.
+**3D now adopts the approved v30 design as v31**; the page opens 3D.
+`createPlan()` is canonical; `create2DPlan()` returns a fresh equivalent plan.
+Packers end at 62.8, meeting rather than intersecting the lowered shelf.
+Five dimension arrows show the actual 3-inch vertical gaps.
+The browser-mount regression measures the rendered basket rectangles;
+checking only the exported draft had missed the incorrect live binding.
+
+## Retained dimensions and finishes — current v31
+
+[v31 vectors](../../assets/images/plans/mud-room-study-v31.svg) coordinate
+the plan, three elevations and door section. SVG1–30 are immutable history.
+Desktop 2D drawings now stack one per row: bench max1000px, closet650px,
+baskets1200px (minimum1100px, giving a 180.5px minimum case width).
+Plan minimum850px gives its smallest 2.7-unit labels at least14.5px by
+viewBox scale; browser measurements, when available, are reported separately.
+Technical product dimensions and source links remain in the elevation.
 Standalone desktop study only; whole-house model and saved layouts untouched.
+
+ALL room walls and closet-enclosure back/side/front walls, including the
+surround beside and above the closet door, use **Accessible Beige SW7036 #D1C7B8**. Cubby cabinetry and basket
+case/packers/upper storage: **#B8C0AA**, a photo-inspired pale warm sage,
+not identification of the photo's paint. This is not a calibrated rendering.
+Ceiling finish is retained separately. White doors/casing, ivory closet shelves/cap, wood seat,
+gold hooks and chrome baskets remain unchanged. Review physical samples.
 
 | Owner request | Current modeled result, inches |
 |---|---|
-| Joint door control | Open doors opens closet AND garage90°; both default/Reset0°. Views preserve poses. Grid/Drawers default/Reset off |
-| Child sample | ONE jacket and ONE flat right-divider backpack in first bay; three child bays and all15 hooks retained |
-| Adult long coat | TWO coats retained; first actual fabric collar71 to hem23 =48, excluding hanging tab;5 above18 seat. Hook70, loop top72,3.45 below shelf underside75.45. Other coat unchanged |
-| Closet trim | All door casing legs/head/bead/cap white FAF9F5; door/enclosure remain E6DECE |
+| Joint door control | Open doors opens closet AND garage90°; both default/Reset0°. Views preserve poses. Grid default/Reset off. Drawers UI and motion code removed |
+| Bay widths / ordering | Whole first/last identities swapped: light-jacket8 at closet y25.5..33.5; child-2 at33.5..53.5; child-3 at53.5..73.5; shared-adults at73.5..93.5; child-1 at entry93.5..113.5. Widths8/20/20/20/20, total88; clear6.5/18.5 |
+| Setback / depth | Seat22 deep startsx50; vertical panels above/below,shelves/cap/front frieze startx55:5 total setback,3 additional. Case17 nominal /16.25 finished depth to backx71.25 |
+| Closed corner joint | Real.75 gap: closet facey24.75 to first panely25.5. Pale sage full-height17-deep joint scribe fills only this strip,x55..72,without consuming bay width or closing connected closet recess; face contact,not positive wood/case overlap |
+| Child sample | ONE jacket and ONE flat right-divider backpack travel with child-1 to entry bay, on lower50.4 hooks; connecting tabs meet centered hooks; rear strap gap.25 |
+| Uniform hardware | 20 identical generic1.25-projection hooks; two opposing70 and two opposing50.4 in EVERY bay. Upper/lower both x63.125=(55+71.25)/2, true finished-panel depth midpoint |
+| Adult long coat | TWO coats retained; first actual fabric collar71 to hem23 =48, excluding tab;5 above18 seat. Both hooks70, loop tops72,3.45 below shelf underside75.45. Second coat raised3.4 without scaling; sleeves drape inward |
+| Adult fit | Fourth bay18.5 clear; unchanged20-inch breadth ×6-inch folded body thickness. Bodies centerx61,span51..71:4 proud of recessed panels over5 wood lip,NOT contained inside16.25 case depth. Curved necks meet hooks; pair gap3.4. Connecting neck/tab increases overall envelope to6.9. Cap on76.2 shelf; bill shifted1 rearward to rest fully on recessed shelf |
+| Narrow jacket | FIRST bay at closet8 nominal/6.5 clear; ONE folded light jacket on70 hook,not rigid hanger. Body/sleeves18 ×3.275 horizontal,centerx61.625,span52.625..70.625:2.375 proud of panels. Hem38,loop top72; centered between lower tips with.3625 per side,rear.625. Neck/tab reaches upper hook outside body envelope. Actual owner garments unknown |
+| Closet leaf / trim | Leaf on both sides and edges shares garage white FAF9F5 material; casing white; closet walls/surround are Accessible Beige; closet shelves/cap remain E6DECE; cubbies/basket case are sage; gold hardware retained |
+| Wood seat | Warm golden-brown oak-like satin finish; original procedural grain along entire88 run with continuous world UVs on all scribed solids. Actual.1 eased front arris;22 depth,top18/underside16.5 unchanged. No photo assets or other reference-image elements adopted |
 | Basket storage | Six chrome open-wire lift-out basket schematics: bottom three Socks1/2/3, then Gloves,Hats,Spare |
-| New case | (0,140),21 W ×16 D ×108 H;.75 panels,19.5 W ×15.25 D inside; separate.75 packers produce18 nominal mounting gap |
-| Basket stack | Planning18 W ×14 D ×7.3 H; body17 W; bottoms6/15/24/33/42/51,9 pitch,1.7 vertical space. Fixed shelves66/84 |
-| Pull-out |14 provisional travel,not a published exact slide travel; front140.25 closed /126.25 extended,rear154.25 closed,1 to back inner155.25 |
+| Rotated case | (0,135),frontX16 faces garage +X; room footprint16 X ×21 Y; unit21 W ×16 D ×108 H;.75 panels,19.5 W alongY ×15.25 D alongX inside; separate.75 packers produce18 nominal mounting gap |
+| Basket stack | Planning18 W ×14 D ×7.3 H; body17 W; bottoms2/12.3/22.6/32.9/43.2/53.5,10.3 pitch,3 vertical space; floor2/top gap2; shelf undersides62.8/80, tops63.55/80.75 |
+| Manual pull-out envelope |14 provisional travel,not published exact travel; frontX15.75 closed /29.75 extended,rearX1.75 closed,1 to back innerX.75. No interactive motion |
 
-Spatial thesis: keep the fixed entry and bench, use the larger corner case
-for six accessible sorted baskets rather than narrow shoe cells. Kitchen
-opening ends124.125:2.125 longitudinal separation to fully extended baskets;
-this is not an occupied-route or code approval. Use kitchen/baskets sequentially.
+Spatial thesis: keep the narrow jacket bay at the back by the closet and
+put the complete child-1 bay at entry; recess the case an additional3
+without changing the fixed entry,88-inch bench or22-inch seat depth.
+The corner case retains six sorted baskets and turns its working face toward
+the garage. Entry/baskets require sequential use: provisional full extension
+leaves about4.75 to the full-open entry leaf, NOT standing/passing clearance
+or permission to operate entry simultaneously.
 Case-front aisle50 minus24 seated proxy leaves26. One14 ×16 ×14 boot pair
-remains below the first bay,2.5 below seat underside; no other loose footwear.
+travels below child-1 at entry,2.5 below seat underside; sole x55.125..71.125
+leaves.125 front/back within16.25 clear case depth; no other loose footwear.
 Room72 ×156 ×108 assumed; original architect72 ×150.5 stays separate.
-Four22 ×22 bays, bench(50,25.5)88 long, upper shelves76.2/86/96 stay fixed.
+Five8/20/20/20/20 bays, bench(50,25.5)88 long, upper shelf heights76.2/86/96 stay fixed.
 Closet retains ONLY shelf tops6/84,rod72,illustrative60-long winter coat
 and.5 front/back depth margins. Door36 ×96 centered in exposed50 front;
 garage opening116..152 and all prior casing scribes/offset pivot preserved.
-Adult hook70 reach, spare hook edge mounting, actual garments, rated entry
+Hook70 reach, selected hardware/edge mounting, actual garments, rated entry
 hardware, cabinet support and anchorage still need field/professional review.
 Not construction drawings or installation approval.
 
@@ -49,7 +99,7 @@ Not construction drawings or installation approval.
   designed for14-deep cabinets; side rails parallel/level, hooks inward;
   verify above/below clearance and full pull/push. Page3 front mounting hole
   **80mm from cabinet front** (3⅛ parenthetical approximate); use actual
-  rail as rear-hole template. Model case front140 gives143.1496 front
+  rail as rear-hole template. Rotated case frontX16 givesX12.8504 front
   mounting station. No invented rear-hole schedule. Choose screws for
   actual wood/Euro substrate and verify support, removal and field clearances.
 - [Owner Amazon ASIN B0GXWRGC2R](https://www.amazon.com/dp/B0GXWRGC2R?th=1)
@@ -63,21 +113,44 @@ manufacturer CAD. No product images or PDFs are republished. Case mounting,
 anti-tip anchorage and owner reach need installer approval; do not extend
 multiple loaded baskets without approved anchorage.
 
-Verification: **31 tests passed** in mudroom-plan, mudroom-3d, page-notes
-and site-assets;17 JavaScript syntax checks, v18 SVG XML parsing and
-`git diff --check` passed. Tests sample drawer travel at.5-inch increments
-and door sweeps, including basket/garment/casing solids; case constituent
-joinery and separate packers are checked. Actual desktop HTTP/WebGL
-screenshots inspected Room,Cubbies,Storage closed/extended,open Closet,
-Top/Grid and2D elevations. World matrices confirmed48-inch coat fabric,
-18-inch rail gap,14-inch basket travel and7-inch schematic middle-slide travel.
-Browser door sweeps with baskets closed/open and incremental basket motion
-found no positive intersections; this is geometry evidence, not installation
-approval. All72 SVG labels fit without text/text overlaps. Pointer orbit,
-pan/zoom, keyboard doors/Reset, mode/view preservation and Reset defaults
-were exercised. Temporary browser routes were removed in a separate call;
-production reload confirmed one canvas,no debug global,no page errors and
-clean fetched controller source. No mobile,whole-house or Day/Night scope.
+### Wall paint source — verified December 3, 2026
+
+Official [Sherwin-Williams page](https://www.sherwin-williams.com/en-us/color/color-family/neutral-paint-colors/SW7036-accessible-beige)
+and [color API](https://api.sherwin-williams.com/shared-color-service/color/byColorNumber/SW7036):
+Accessible Beige SW7036, RGB209/199/184, hexD1C7B8, LRV57.67.
+Screen appearance varies; physical samples needed. The cabinet sage is our
+photo-inspired approximation, not a manufacturer selection.
+
+Verification uses actual constituent vertices, cloth triangle/box checks and
+sampled door/manual basket envelopes in the repository harness. Routed solids
+are checked for closed triangle edges, sloping face normals, all17 valley
+positions, original bounds and measured material removal, not empty mock boxes.
+Integrated-browser CDP timed out. A single bounded fresh-profile native Edge
+render succeeded over HTTP: one canvas, empty displayed error, Room/Cubbies
+screenshots inspected; real grooves visible in sage, garments/boots retained.
+At desktop1440 launch (actual innerWidth1416), computed fonts multiplied by
+each text node's screen transform gave smallest diagram text **17.09px**;
+the basket case measured **192.05px** wide. These are actual browser scales,
+not just SVG font constants. The basket screenshot captured the plan before
+scroll settled, so basket label clipping was not visually verified.
+The Storage screenshot exposed the old camera outside the room, blocked by
+the cubbies. Its preset is now inside at X5.5ft with100° vertical FOV, aimed
+at the unchanged tower; corrected framing is geometry/test checked but has
+not been re-rendered. Browser world-matrix instrumentation, all-text clipping,
+orbit/pan/zoom and1920px inspection remain unverified. No mobile or Day/Night
+scope. Only the owned temporary Edge profile/processes were cleaned up;
+the user's browser/profile and4173 preview server were untouched.
+Focused suites cover all20 hooks/cloth, original garment sizes, full door
+sweeps, static wire baskets/manual travel, live production SVG gaps and
+the lowered shelf/packer contact. The full production viewer runs in a VM
+with only browser/Three dependencies substituted: modes, all five presets,
+joint doors, Grid and Reset execute without production debug globals.
+Final validation: **47 tests pass** across the four focused suites,17 runner
+syntax checks plus all four standalone scripts, and `git diff --check`.
+Page/archive HTTP200; v31 SVG parses as XML and matches its source helper.
+No construction or manufacturer
+installation approval implied.
+Local only; no commit/push or whole-house/saved-layout changes.
 
 ## Historical v17 standalone — superseded by v18
 

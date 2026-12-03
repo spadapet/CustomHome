@@ -1,31 +1,28 @@
 # Ground-floor plan reference
 
-## Mudroom-only 3D / 2D study - December 2
+## Mudroom-only 3D / 2D study - December 3
 
-The [standalone mudroom](mud-room.html) opens its own desktop 3D model with
-[matching v18 vectors](assets/images/plans/mud-room-study-v18.svg). Room-only
-geometry is independent of the whole-house plans; no whole-house room, stair
-or saved-layout revision is adopted by this study.
+The [standalone mudroom](mud-room.html) opens coordinated v31 3D and readable
+[v31 plan/elevations](assets/images/plans/mud-room-study-v31.svg). Room-only
+geometry is independent of whole-house plans and saved layouts.
 
 - Owner clear shell: 72 x 156 inches, ceiling 108 assumed; original architect
   source remains 72 x 150.5. Top/left walls 5 inches, right/bottom 7.
-- Four nominal 22 x 22-inch bays on an 88-inch bench at (50,25.5), ending
-  y113.5; 20.5-inch finished bay widths. Local rear scribes clear entry trim.
+- Eight-inch narrow bay beside the closet, followed by three 20-inch child
+  bays and one 20-inch shared adult bay. Bench 88 x 22 inches, panels/cap
+  five inches behind the seat front.
 - Kitchen passage: left y94.125..124.125. Proposed garage opening: right
   y116..152, 36 x 96 inches, four-inch bottom return.
 - Closet: 23-inch minimum clear depth; single 36 x 96-inch flush door,
-  closed span x7..43, centered on the exposed 50-inch front. Connected side
-  recesses remain storage. Two shelves and the long-coat proxy are retained.
-- Bottom-left basket case: (0,140), 21 x 16 x 108 inches; six pullouts,
-  nominal 18-inch mounting opening using separate packers. Modeled 14-inch
-  travel leaves 2.125 inches longitudinally before the kitchen opening.
+  closed span x7..43. One 60-inch illustrative coat remains.
+- Bottom-left basket case faces the garage. Six 7.3-inch basket envelopes:
+  bottom 2 inches above floor, 3-inch vertical gaps and 2 inches below the
+  top shelf. Nominal 18-inch rail opening uses separate packers.
 
-Both doors start closed; Open doors controls both. Grid and Drawers reset off.
-Measured garment and basket envelopes do not establish actual product, occupied
-use or construction approval. Confirm the delivered basket/rail template,
-mounting, anchorage, garments and rated entry hardware. Current dimensions,
-sources and clearance qualifications are in [mudroom notes](docs/page-notes/mud-room.md).
-Prior vector versions are preserved, not competing current layouts.
+Both doors start closed; Open doors controls both. Grid resets off. No
+basket pull-out control or motion code is published. Confirm delivered
+basket/rail dimensions, lift-out clearance, anchorage, garments and rated
+entry hardware. Prior vector versions remain frozen history.
 
 ## Indoor lighting simplification - December 2
 

@@ -1,28 +1,27 @@
 # Ground-floor design context
 
-## Standalone mudroom design - December 2
+## Standalone mudroom design - December 3
 
-The [mudroom page](mud-room.html) now has its own desktop 3D model and matching
-[v18 plan and elevations](assets/images/plans/mud-room-study-v18.svg), independent
-of the whole-house renderer and saved layouts. This room-only owner study does
-not adopt the unfinished whole-house wall/stair revisions.
+The [mudroom page](mud-room.html) opens v31 coordinated 3D and readable 2D.
+It uses one canonical layout factory and matching
+[v31 plan/elevations](assets/images/plans/mud-room-study-v31.svg), independent
+of the whole-house renderer and saved layouts.
 
-Clear room: 72 x 156 inches; assumed ceiling 108. Four 22 x 22-inch cubbies
-have 20.5-inch clear widths, side hooks and open tile below the bench.
-One child jacket/backpack sample is shown; the shared adult bay has two coats,
-one 48 inches long, with a cap on its shelf. One pair of boots remains.
-The closet has 23-inch minimum clear depth, a single flush 36 x 96-inch door
-centered on its exposed 50-inch front, and only low/top shelves. Its illustrative
-60-inch coat has half-inch front/back margins; actual garments remain unverified.
+Clear room: 72 x 156 inches; assumed ceiling 108. The bench is 88 x 22 inches.
+One 8-inch bay, three 20-inch child bays and one 20-inch shared adult bay
+remain. Panels are five inches behind the seat. A 60-inch coat, side hooks,
+wood seat, back, and one boot pair remain part of the study.
 
-The garage opening is an owner proposal at y116..152 with a four-inch bottom
-return. Both doors default closed and open together. Grid and Drawers default
-off. The bottom-left 21 x 16-inch case holds six chrome wire baskets: three
-socks, gloves, hats and spare. Separate packers provide the manufacturer's
-18-inch nominal rail opening; delivered SKU, rail template and anti-tip
-anchorage need confirmation. Closet casing is white; fixed cabinetry stays ivory.
-See [current room notes](docs/page-notes/mud-room.md) for measured geometry,
-product sources, operating limits and preserved prior studies.
+The closet has 23-inch clear depth and a 36 x 96-inch flush door. All room
+walls and closet surrounds use Accessible Beige SW7036; the cubbies and basket
+case use the lighter pale-sage study finish. Doors/casing stay white.
+
+The bottom-left basket tower faces the garage and holds six 7.3-inch baskets:
+bottom 2 inches above the floor, 3-inch vertical gaps, top shelf 2 inches
+above the top basket. The basket mount is 18 inches nominal with separate
+packers. Delivered rail/SKU, anchorage and lift-out clearance need confirmation.
+Both doors start closed. Grid and basket motion remain off. See
+[current room notes](docs/page-notes/mud-room.md).
 
 ## Indoor ceiling lights omitted - December 2
 
