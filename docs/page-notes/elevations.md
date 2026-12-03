@@ -11,7 +11,7 @@
 Visual reference; its lower stone treatment and wood garage doors differ from
 the published exterior direction.
 
-![Owner-provided front elevation reference](https://raw.githubusercontent.com/spadapet/CustomHome/8698e6b/assets/images/exterior/new-elevation.png)
+![Owner-provided front elevation reference](../../assets/images/exterior/owner-provided-front-elevation.png)
 
 <a id="modeled-exterior"></a>
 

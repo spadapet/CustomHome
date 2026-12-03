@@ -19,7 +19,14 @@ test('content pages are image-first with concise summaries and complete Markdown
     const article = source.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
     const notes = read(`docs/page-notes/${archive}`);
     const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
-    if (key === 'mud-room')
+    if (key === 'elevations')
+    {
+      const elevationImages = [...article.matchAll(/<img\b[^>]*src="([^"]+)"/g)];
+      assert.equal(elevationImages.length, 1, 'Elevations page shows only the owner-provided reference');
+      assert.equal(elevationImages[0][1], 'assets/images/exterior/owner-provided-front-elevation.png');
+      assert.doesNotMatch(article, /room-gallery|exterior-(?:front|threequarter|rear)\.png|floor-plan-3d\.html\?view=exterior/);
+    }
+    else if (key === 'mud-room')
     {
       assert.equal(images.length, 0, 'Mudroom uses its live standalone model instead of old photographs');
       assert.match(article, /id="mudroom-plan"/);
@@ -34,12 +41,13 @@ test('content pages are image-first with concise summaries and complete Markdown
     const text = prose.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     assert.ok(text.split(' ').length <= (key === 'appliances' ? 500 : 210), `${page}: stays concise`);
     assert.match(article, new RegExp(`href="[^"]*docs/page-notes/${key}\\.md">Details</a>`));
-    if (key !== 'mud-room') assert.match(article, />3D<\/a>/);
+    if (key !== 'mud-room' && key !== 'elevations') assert.match(article, />3D<\/a>/);
     assert.match(notes, /^\[Page\]\(/);
     assert.match(notes, /^# /m, `${archive}: real Markdown headings`);
     for (const [, reference] of images) {
       assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), reference)), `${page}: ${reference}`);
     }
+    if (key === 'elevations') continue;
     for (const [, id] of notes.matchAll(/<a id="([^"]+)"><\/a>/g)) {
       assert.ok(article.includes(`id="${id}"`), `${page}: retained #${id}`);
     }
@@ -79,7 +87,7 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
   for (const archive of archives)
   {
     const key = path.basename(archive, '.md');
-    if (key === 'mud-room') continue;
+    if (key === 'mud-room' || key === 'elevations') continue;
     const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
     const figures = [...read(page).matchAll(/<figure\b([^>]*)><a href="([^"]+)"[^>]*><img src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
     assert.ok(figures.length > 0, page);
