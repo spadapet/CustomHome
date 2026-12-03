@@ -1,0 +1,84 @@
+<svg class="mudroom-plan" width="1200" height="1618" xmlns="http://www.w3.org/2000/svg" viewBox="-48 -30 158 213" role="img" aria-labelledby="mudroom-plan-title mudroom-plan-description" data-units="inches" data-grid-inches="12">
+<title id="mudroom-plan-title">Mudroom - proposed door-clearance study</title>
+<desc id="mudroom-plan-description">Proposed door-clearance study on the architect-based shell. Clear dimensions are between finished wall faces. Owner confirms left/kitchen internal wall at 5 inches and right/garage exterior wall at 7 inches. Top internal and bottom exterior classifications are retained assumptions. Left opening is shown as a kitchen passage pending symbol confirmation. Opening heights retain owner 96-inch intent. The unchanged 36-inch doorway moves 5 1/4 inches toward the top to provide a proposed 6-inch bottom return instead of the source 3/4-inch return. This is not an exact architect trace or hardware/code approval; casing, handle, hinge and occupied-use clearances remain unresolved. No storage layout or whole-house change is adopted. Top east, right south, bottom west, left north; derived from the owner-confirmed top/east and right/south directions. Each grid square is one foot.</desc>
+<style>.mudroom-study{max-width:none}
+.mudroom-study h1{margin-bottom:14px}
+.mudroom-plan{background:#fafbf8;border:1px solid #d5dbd2;border-radius:6px;overflow:auto}
+.mudroom-plan svg{display:block;width:auto;max-width:100%;height:clamp(680px,calc(100dvh - 190px),1100px);margin:auto}
+.mudroom-plan .floor{fill:#fcfbf7}
+.mudroom-plan .grid-line{fill:none;stroke:#bfcbbb;stroke-width:.2}
+.mudroom-plan .wall{fill:#bec5ba;stroke:#4e5e52;stroke-width:.45}
+.mudroom-plan .exterior-wall{fill:#8c9a89}
+.mudroom-plan .internal-wall{fill:#c4cbbf}
+.mudroom-plan .wall-label{font-size:2.7px;font-weight:600;fill:#253d30}
+.mudroom-plan .room-name{font-size:5px;font-weight:600}
+.mudroom-plan .window-opening{fill:#eaf3f7;stroke:#496a76;stroke-width:.35}
+.mudroom-plan .window-frame{stroke:#496a76;stroke-width:.25}
+.mudroom-plan .opening-dimension{stroke:#3274a2}
+.mudroom-plan .opening-dimension text{fill:#246b99}
+.mudroom-plan .fixture{fill:#e9dfcb;stroke:#655d4d;stroke-width:.4}
+.mudroom-plan .filler{fill:url(#mudroom-filler);stroke:#9ba494;stroke-width:.25}
+.mudroom-plan .divider{fill:#c5bca8;stroke:none}
+.mudroom-plan text{font:3.5px Arial,sans-serif;fill:#253d30;text-anchor:middle}
+.mudroom-plan .fixture-name{font-size:4px;font-weight:700}
+.mudroom-plan .small{font-size:3px}
+.mudroom-plan .cubby-name{font-size:3.2px;font-weight:600}
+.mudroom-plan .adjacent{font-size:3.5px;fill:#697768}
+.mudroom-plan .dimension{fill:none;stroke:#526453;stroke-width:.25}
+.mudroom-plan .dimension text{stroke:none;font-size:3.1px;paint-order:stroke;stroke-width:1.8px;stroke:#fafbf8}
+.mudroom-plan .measure{marker-start:url(#mudroom-arrow);marker-end:url(#mudroom-arrow)}
+.mudroom-plan .extension{stroke:#94a18e;stroke-width:.2}
+.mudroom-plan .aisle{stroke:#26736c}
+.mudroom-plan .aisle text{fill:#17645d}
+.mudroom-plan .approach{fill:#6b9b8610;stroke:#7a9b85;stroke-width:.25;stroke-dasharray:1.2 1.2}
+.mudroom-plan .access{fill:#647e6a}
+.mudroom-plan .door-leaf{stroke:#354e40;stroke-width:.65}
+.mudroom-plan .door-travel,.mudroom-plan .door-alternate{fill:none;stroke:#a77d42;stroke-width:.35;stroke-dasharray:1.4 1}
+.mudroom-plan .hinge{fill:#354e40}
+.mudroom-plan .threshold{fill:#e2e5df;stroke:#73806e;stroke-width:.3}
+.mudroom-plan .step{fill:#eff1ec;stroke:#73806e;stroke-width:.35}
+.mudroom-plan .north{font-size:4px;font-weight:700}
+.mudroom-plan .north-arrow{stroke:#354e40;stroke-width:.4;marker-start:url(#mudroom-arrow)}
+.mudroom-plan .legend{font-size:2.7px;fill:#65735f}
+.mudroom-study .plan-caption{margin:8px 0 14px;font-size:13px;line-height:1.5}
+.mudroom-study .plan-caution{font-size:13px;line-height:1.5;max-width:90ch}
+[data-theme="dark"] .mudroom-plan{border-color:#65735f}
+@media(max-width:760px){.mudroom-plan svg{width:100%;height:auto}.mudroom-study h1{font-size:34px}}
+</style><defs>
+<pattern id="mudroom-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 H 0 V 12" class="grid-line"/></pattern>
+<marker id="mudroom-arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 6 3 L 0 6" fill="none" stroke="context-stroke" stroke-width="1"/></marker>
+</defs>
+<rect x="0" y="0" width="72" height="150.5" class="floor" />
+<rect x="0" y="0" width="72" height="150.5" fill="url(#mudroom-grid)"/>
+<g><title>5-inch internal wall</title><rect x="-5" y="-5" width="84" height="5" class="wall internal-wall" data-wall="top" data-wall-type="internal" data-wall-inches="5"/></g>
+<g><title>7-inch exterior wall</title><rect x="72" y="0" width="7" height="108.5" class="wall exterior-wall" data-wall="right" data-wall-type="exterior" data-wall-inches="7"/></g>
+<g><title>7-inch exterior wall</title><rect x="72" y="144.5" width="7" height="6" class="wall exterior-wall" data-wall="right" data-wall-type="exterior" data-wall-inches="7"/></g>
+<g><title>7-inch exterior wall</title><rect x="-5" y="150.5" width="84" height="7" class="wall exterior-wall" data-wall="bottom" data-wall-type="exterior" data-wall-inches="7"/></g>
+<g><title>5-inch internal wall</title><rect x="-5" y="0" width="5" height="88.625" class="wall internal-wall" data-wall="left" data-wall-type="internal" data-wall-inches="5"/></g>
+<g><title>5-inch internal wall</title><rect x="-5" y="118.625" width="5" height="31.875" class="wall internal-wall" data-wall="left" data-wall-type="internal" data-wall-inches="5"/></g>
+<g data-opening="kitchen"><title>30-inch kitchen passage; symbol interpretation pending confirmation</title><line x1="-5" y1="88.625" x2="0" y2="88.625" class="extension"/><line x1="-5" y1="118.625" x2="0" y2="118.625" class="extension"/></g>
+<g data-door="entry-leaf" data-default-angle="90"><title>36-inch inward door, hinge near the bottom corner; 96-inch height is owner intent, not a crop dimension</title><path d="M 72 108.5 A 36 36 0 0 0 36 144.5" class="door-travel"/><line x1="72" y1="144.5" x2="36" y2="144.5" class="door-leaf"/><line x1="72" y1="144.5" x2="72" y2="108.5" class="door-alternate"/><circle cx="72" cy="144.5" r=".6" class="hinge"/></g>
+<text x="36" y="66" class="room-name" >Mudroom</text>
+<text x="36" y="73" class="small adjacent" >Door clearance study</text>
+<text x="36" y="-9" class="adjacent" >Pantry</text>
+<text x="36" y="-1" class="wall-label" >E | 5&quot; internal</text>
+<text x="-2.5" y="40" class="wall-label" transform="rotate(-90 -2.5 40)">N | 5&quot; kitchen</text>
+<text x="75.5" y="52" class="wall-label" transform="rotate(-90 75.5 52)">S | 7&quot; garage</text>
+<text x="36" y="155.2" class="wall-label" >W | 7&quot; exterior</text>
+<line x1="0" y1="-7" x2="0" y2="-23" class="extension"/>
+<line x1="72" y1="-7" x2="72" y2="-23" class="extension"/>
+<g class="dimension"><line x1="0" y1="-18" x2="72" y2="-18" class="measure"/><line x1="0" y1="-19.2" x2="0" y2="-16.8" class=""/><line x1="72" y1="-19.2" x2="72" y2="-16.8" class=""/><text x="36" y="-20" class="" >6' 0&quot; clear</text></g>
+<line x1="-9" y1="0" x2="-39" y2="0" class="extension"/>
+<line x1="-9" y1="150.5" x2="-39" y2="150.5" class="extension"/>
+<g class="dimension "><line x1="-34" y1="0" x2="-34" y2="150.5" class="measure"/><line x1="-35.2" y1="0" x2="-32.8" y2="0" class=""/><line x1="-35.2" y1="150.5" x2="-32.8" y2="150.5" class=""/><text x="-36" y="75.25" class="" transform="rotate(-90 -36 75.25)">12' 6 1/2&quot; clear</text></g>
+<g class="dimension "><line x1="-15" y1="0" x2="-15" y2="88.625" class="measure"/><line x1="-16.2" y1="0" x2="-13.8" y2="0" class=""/><line x1="-16.2" y1="88.625" x2="-13.8" y2="88.625" class=""/><text x="-17" y="44.313" class="" transform="rotate(-90 -17 44.313)">7' 4 5/8&quot;</text></g>
+<g class="dimension opening-dimension"><line x1="-15" y1="88.625" x2="-15" y2="118.625" class="measure"/><line x1="-16.2" y1="88.625" x2="-13.8" y2="88.625" class=""/><line x1="-16.2" y1="118.625" x2="-13.8" y2="118.625" class=""/><text x="-17" y="103.625" class="" transform="rotate(-90 -17 103.625)">2' 6&quot; passage</text></g>
+<g class="dimension "><line x1="-15" y1="118.625" x2="-15" y2="150.5" class="measure"/><line x1="-16.2" y1="118.625" x2="-13.8" y2="118.625" class=""/><line x1="-16.2" y1="150.5" x2="-13.8" y2="150.5" class=""/><text x="-17" y="134.563" class="" transform="rotate(-90 -17 134.563)">2' 7 7/8&quot;</text></g>
+<line x1="80" y1="0" x2="98" y2="0" class="extension"/>
+<line x1="80" y1="108.5" x2="98" y2="108.5" class="extension"/>
+<g class="dimension "><line x1="94" y1="0" x2="94" y2="108.5" class="measure"/><line x1="92.8" y1="0" x2="95.2" y2="0" class=""/><line x1="92.8" y1="108.5" x2="95.2" y2="108.5" class=""/><text x="92" y="54.25" class="" transform="rotate(-90 92 54.25)">9' 0 1/2&quot;</text></g>
+<g class="dimension opening-dimension"><line x1="94" y1="108.5" x2="94" y2="144.5" class="measure"/><line x1="92.8" y1="108.5" x2="95.2" y2="108.5" class=""/><line x1="92.8" y1="144.5" x2="95.2" y2="144.5" class=""/><text x="92" y="126.5" class="" transform="rotate(-90 92 126.5)">3' 0&quot; door</text></g>
+<path d="M 80 147.5 L 96 161" class="extension"/>
+<text x="94" y="167" class="small" >6&quot; return</text>
+<text x="36" y="179" class="legend" >1 ft grid | E up, S right, W down, N left | outline only</text>
+</svg>

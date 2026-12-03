@@ -19,13 +19,22 @@ test('content pages are image-first with concise summaries and complete Markdown
     const article = source.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
     const notes = read(`docs/page-notes/${archive}`);
     const images = [...article.matchAll(/<img\b[^>]*src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
-    assert.ok(key === 'index' ? images.length === 12 : images.length >= 1 && images.length <= 3, page);
-    assert.ok(article.indexOf('room-gallery') < article.indexOf('<p>'), `${page}: image before summary`);
+    if (key === 'mud-room')
+    {
+      assert.equal(images.length, 0, 'Mudroom uses its live standalone model instead of old photographs');
+      assert.match(article, /id="mudroom-plan"/);
+      assert.match(article, /id="mudroom-3d"/);
+    }
+    else
+    {
+      assert.ok(key === 'index' ? images.length === 12 : images.length >= 1 && images.length <= 3, page);
+      assert.ok(article.indexOf('room-gallery') < article.indexOf('<p>'), `${page}: image before summary`);
+    }
     const prose = key === 'index' ? [...article.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(match => match[1]).join(' ') : article;
     const text = prose.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     assert.ok(text.split(' ').length <= (key === 'appliances' ? 500 : 210), `${page}: stays concise`);
     assert.match(article, new RegExp(`href="[^"]*docs/page-notes/${key}\\.md">Details</a>`));
-    assert.match(article, />3D<\/a>/);
+    if (key !== 'mud-room') assert.match(article, />3D<\/a>/);
     assert.match(notes, /^\[Page\]\(/);
     assert.match(notes, /^# /m, `${archive}: real Markdown headings`);
     for (const [, reference] of images) {
@@ -70,6 +79,7 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
   for (const archive of archives)
   {
     const key = path.basename(archive, '.md');
+    if (key === 'mud-room') continue;
     const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
     const figures = [...read(page).matchAll(/<figure\b([^>]*)><a href="([^"]+)"[^>]*><img src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
     assert.ok(figures.length > 0, page);

@@ -1,5 +1,583 @@
 [Page](../../mud-room.html) · Full owner requirements and source notes; current summary is on the page.
 
+## Current v18 standalone 2D + 3D — December 2
+
+[v18 vectors](../../assets/images/plans/mud-room-study-v18.svg) coordinate
+the plan, three elevations and door section. SVG1–17 are immutable history.
+Standalone desktop study only; whole-house model and saved layouts untouched.
+
+| Owner request | Current modeled result, inches |
+|---|---|
+| Joint door control | Open doors opens closet AND garage90°; both default/Reset0°. Views preserve poses. Grid/Drawers default/Reset off |
+| Child sample | ONE jacket and ONE flat right-divider backpack in first bay; three child bays and all15 hooks retained |
+| Adult long coat | TWO coats retained; first actual fabric collar71 to hem23 =48, excluding hanging tab;5 above18 seat. Hook70, loop top72,3.45 below shelf underside75.45. Other coat unchanged |
+| Closet trim | All door casing legs/head/bead/cap white FAF9F5; door/enclosure remain E6DECE |
+| Basket storage | Six chrome open-wire lift-out basket schematics: bottom three Socks1/2/3, then Gloves,Hats,Spare |
+| New case | (0,140),21 W ×16 D ×108 H;.75 panels,19.5 W ×15.25 D inside; separate.75 packers produce18 nominal mounting gap |
+| Basket stack | Planning18 W ×14 D ×7.3 H; body17 W; bottoms6/15/24/33/42/51,9 pitch,1.7 vertical space. Fixed shelves66/84 |
+| Pull-out |14 provisional travel,not a published exact slide travel; front140.25 closed /126.25 extended,rear154.25 closed,1 to back inner155.25 |
+
+Spatial thesis: keep the fixed entry and bench, use the larger corner case
+for six accessible sorted baskets rather than narrow shoe cells. Kitchen
+opening ends124.125:2.125 longitudinal separation to fully extended baskets;
+this is not an occupied-route or code approval. Use kitchen/baskets sequentially.
+Case-front aisle50 minus24 seated proxy leaves26. One14 ×16 ×14 boot pair
+remains below the first bay,2.5 below seat underside; no other loose footwear.
+Room72 ×156 ×108 assumed; original architect72 ×150.5 stays separate.
+Four22 ×22 bays, bench(50,25.5)88 long, upper shelves76.2/86/96 stay fixed.
+Closet retains ONLY shelf tops6/84,rod72,illustrative60-long winter coat
+and.5 front/back depth margins. Door36 ×96 centered in exposed50 front;
+garage opening116..152 and all prior casing scribes/offset pivot preserved.
+Adult hook70 reach, spare hook edge mounting, actual garments, rated entry
+hardware, cabinet support and anchorage still need field/professional review.
+Not construction drawings or installation approval.
+
+### Basket sources — retrieved December 2, 2026
+
+- [Custom Closets product](https://customclosets.com/accessories/p/classic-18in-closet-wire-basket-in-chrome-midsize-7-3in-height/cc-a-lb-5-cl/cc-a-lb5-18-713hc-cl):
+  CC-A-LB5-18-713HC-CL, displayed part CC-1390-0878K, chrome midsize7.3.
+  Description requires18 internal width; full-extension soft-close side rails,
+  lift-out basket, replacement for8 drawer. Site technical dimensions
+  18.00 W ×7.28 H ×13.98 D. Seller55lb evenly distributed rating does
+  **not** approve the case, fasteners, wall support or simultaneous extension.
+- [Specification sheet, DocVer01.100,p1](https://media.customclosets.com/products/AccessoryBases/5/SpecSheets/SpecSheet-5-6046.pdf):
+  nominal installed18/455mm W, basket17/430mm W,13¾/351mm D,7¼/185mm H.
+  Inch/mm pairs are rounded and not exact equivalents. Site7.28/13.98 and
+  PDF7¼/13¾ differ: use conservative14 D ×7.3 H planning envelope,
+  not an averaged dimension or a claimed exact manufacturing tolerance.
+- [Installation guide,pp1–5](https://media.customclosets.com/products/AccessoryBases/5/InstallationGuides/InstallationGuide-5-9.pdf):
+  designed for14-deep cabinets; side rails parallel/level, hooks inward;
+  verify above/below clearance and full pull/push. Page3 front mounting hole
+  **80mm from cabinet front** (3⅛ parenthetical approximate); use actual
+  rail as rear-hole template. Model case front140 gives143.1496 front
+  mounting station. No invented rear-hole schedule. Choose screws for
+  actual wood/Euro substrate and verify support, removal and field clearances.
+- [Owner Amazon ASIN B0GXWRGC2R](https://www.amazon.com/dp/B0GXWRGC2R?th=1)
+  returned503 during research: manufacturer description matches the requested
+  type, but Amazon variant/SKU equivalence is **not independently verified**.
+  Confirm delivered SKU before fabrication. Set final packers/shims from
+  supplied rail template: nominal18 inches is not exactly455mm.
+
+The original open-wire model is a functional planning schematic, not copied
+manufacturer CAD. No product images or PDFs are republished. Case mounting,
+anti-tip anchorage and owner reach need installer approval; do not extend
+multiple loaded baskets without approved anchorage.
+
+Verification: **31 tests passed** in mudroom-plan, mudroom-3d, page-notes
+and site-assets;17 JavaScript syntax checks, v18 SVG XML parsing and
+`git diff --check` passed. Tests sample drawer travel at.5-inch increments
+and door sweeps, including basket/garment/casing solids; case constituent
+joinery and separate packers are checked. Actual desktop HTTP/WebGL
+screenshots inspected Room,Cubbies,Storage closed/extended,open Closet,
+Top/Grid and2D elevations. World matrices confirmed48-inch coat fabric,
+18-inch rail gap,14-inch basket travel and7-inch schematic middle-slide travel.
+Browser door sweeps with baskets closed/open and incremental basket motion
+found no positive intersections; this is geometry evidence, not installation
+approval. All72 SVG labels fit without text/text overlaps. Pointer orbit,
+pan/zoom, keyboard doors/Reset, mode/view preservation and Reset defaults
+were exercised. Temporary browser routes were removed in a separate call;
+production reload confirmed one canvas,no debug global,no page errors and
+clean fetched controller source. No mobile,whole-house or Day/Night scope.
+
+## Historical v17 standalone — superseded by v18
+
+The desktop page defaults to3D; both modes use the same fresh plan.
+[v17 vectors](../../assets/images/plans/mud-room-study-v17.svg) contain the
+plan, three elevations and flush section. SVG1–16 are unchanged history.
+All dimensions below are modeled inches, not site or product measurements.
+
+| Owner change | Measured result |
+|---|---|
+| Center closet door | 36 ×96 leaf x7..43,center25; equal7 visible margins across EXPOSED50, not hidden72; full front chain7+36+29 |
+| Entry shift | +2 toward bottom: nominal opening116..152,return4; kitchen94.125..124.125 unchanged |
+| Cap | Original baseball crown/bill rests on76.2 shelf,top80.6,4.65 below next shelf; actual hat hook removed,15 total hooks |
+| Bags | Three rounded packs parallel to each right divider; rear strap gap.25, top loops meet side-hook crowns at51.4 |
+| Boots | ONE original sculpted pair under first bay,14 W ×16 D ×14 H,floor0,2.5 below seat underside; no loose shoes |
+| Closet shelves / coat | ONLY shelf tops6/84;rod72;60 collar-to-hem coat spans10.5..70.5,4.5 above low shelf,12.75 below upper shelf |
+
+Fixed room72 ×156 ×108 assumed; original architect72 ×150.5/source
+chains remain separate. Four right-wall22 ×22 bays remain20.5 clear ×21.25
+rear depth. Bench(50,25.5),88 long,end113.5,seat18/underside16.5;
+raw entry gap now2.5. First three bays retain jackets and future hooks;
+last retains TWO sculpted20 ×6 ×42 adult coats,hem26.6 (8.6 above seat),
+pair gap6.9. Upper cubby shelves76.2/86/96,cap108 unchanged.
+Seven-pair/seasonal shoe tower(0,142),18 ×14 ×108 retained, empty.
+Adult spare hook x50.3 retains its unresolved mounting-edge review.
+
+Connected closet interior70.5 W ×23 minimum clear D,back inner.75,
+closed leaf inner23.75/center24.625/outer25.5=casing face,case24.75.
+Coat22 D/5 thick on20 hanger,center x25/depth12.25;only.5 back/.5
+closed-leaf margins. Actual owner garments may exceed this illustrative
+envelope. Casing legs2.5/.125 reveal at4.375..6.875/43.125..45.625;
+bead/cap4..46,top102.625. Generic1/16 strike relief remains, not selected jamb.
+
+**Entry interface:** concept actual pivot(70.5,152),local leaf-normal
+offset1.5 preserves closed centerplane x72 and nominal36 opening116..152.
+This explicitly replaces the former self-colliding centered proxy.
+The square strike corner has a3/32-long ×.875-deep generic jamb rebate
+below96, entirely inside the.125 casing reveal; nominal opening unchanged.
+Selected offset hinges, rated jamb/frame and field installation are
+**unverified**. Entry trim stock profiles remain; only outer cap horn is
+shortened.375 to end156. Rear case/seat/upper shelves are segmented against
+actual relocated trim: leg112.375..115.875,bead begins112,cap111.625;
+baseboards stop at actual casing/returns.
+
+Case-front aisle50 minus24 seated proxy leaves26. Closet/first bay and
+shoes/kitchen need sequential use. Actual coats, reach, framing, anchorage,
+hinges and rated entry require professional review. Not construction
+drawings or operating approval. No ceiling fixtures, names or new panels.
+Room/Closet/Cubbies/Shoes/Top, actual orbit/pan/zoom, optional12-inch grid
+(default off) and Reset retained; Reset closes closet,entry90°,grid off.
+On-demand rendering. Standalone/local only; no whole-house or saved JSON edits.
+
+Verification: **30 tests passed** across mudroom-plan, mudroom-3d,
+page-notes and site-assets;17 JavaScript syntax checks,SVG XML parse and
+`git diff --check` passed. Full0..90° leaf/pull SAT sweeps include own
+casing, strike-wall solids, casework, hooks, garments, boots and baseboards.
+Mutation coverage detects the entry strike collision without its rebate.
+Desktop HTTP/WebGL screenshots inspected Room, open Closet, reverse
+Cubbies/boots/cap, Top/Grid, relocated entry/case joint and2D elevations.
+World-matrix measurement confirmed60-long coat,.5 depth margins,14-high
+boots and shelf contact. Browser sampled275,844 leaf/pull comparisons
+without collisions;2D/3D leaf corners agreed within.000001 inch.
+Final cap/sleeve refinements were followed by the combined regression run.
+All77 SVG text nodes fit, with no text/text overlaps. Actual orbit/pan/zoom,
+mode and Reset tested. Temporary routes removed separately; cache-bypassed
+production reload confirmed one canvas, no debug globals, uninstrumented
+served source and no displayed runtime error. No mobile or whole-house verification.
+
+## Historical v16 standalone — superseded by v17
+
+The desktop page defaults to 3D; both modes use the same fresh plan.
+[v16 vectors](../../assets/images/plans/mud-room-study-v16.svg) contain the
+plan, three elevations and depth section. SVG1–15 are unchanged history.
+
+| Measured model / owner intent | Inches |
+|---|---|
+| Fixed room | 72 W ×156 D ×108 H assumed; source architect room72 ×150.5 retained |
+| Fixed openings | Kitchen left94.125..124.125; entry right114..150, hinge(72,150), default90°,96 H; proposed six-inch return |
+| Four bays | 22 nominal along wall ×22 deep;20.5 clear width ×21.25 rear depth |
+| Bench | (50,25.5),88 long,end113.5;seat18,underside16.5; only.5 before raw entry |
+| Contents | First three child jacket/backpack; last shared adults TWO large coats + hat;16 hooks, no names |
+| Adult coat pair | Each20 shoulder breadth ×6 folded thickness ×42 total hang, including loop;hem26.6; pair gap6.9 |
+| Coat margins | .75 at open front/.5 at rear;8.6 above seat; highest loop68.6 below75.45 shelf underside |
+| Other storage | Shelves76.2/86/96,cap108; floor open, ONE14 ×16 ×5 pair per bay; extra pairs in unchanged seven-pair tower(0,142),18 ×14 ×108 plus seasonal |
+| Closet | Connected70.5 W,23 minimum clear from back inner.75 to closed-leaf inner23.75 |
+| Flush leaf | 36 ×96 ×1.75, pivot(3,25.5),closed x3..39;center24.625,outer25.5=casing face;case24.75 |
+| Closet fronts | Nominal3+36+33=72; right recess connected, less-direct access |
+
+These are **original procedural illustrative clothes**, not actual owner garments
+or licensed product assets. Coats have tapered bodies, separate bent sleeves,
+cuffs/collars/lapels/folds; packs have rounded bodies, front pockets, straps and
+supported top loops. Large coats drape from loops, not rigid20-inch hangers
+compressed into a pocket. Measure both actual coats together before fabrication.
+Adult hooks66.6; separate front hat hook70 needs owner-reach review; spare
+50.4 hook retained at the front edge x50.3 to avoid the second coat; selected
+hook plate/fastener edge distance needs review. Children use50.4, future66.6 hooks unused.
+
+**Required rear scribes:** retain full stock entry3.5 ×.75 legs at
+y110.375..113.875, height96.125. Remove the overlapping rear.75 of
+case back/seat at y110.375..113.5. End panels stop at the back plane.
+Above96.125, local shelves/back are cut around the1.2 bead beginning y110;
+at101.625..102.625, around the1.5 cap beginning109.625. Actual constituent
+segments preserve20.5 clear bay width and the occupied21.25-deep pocket
+below the first shelf. Zero positive entry-trim/case intersections is the
+modeled result, not a carpenter's installation tolerance.
+Full stock entry trim is not removed or displaced.
+
+Closet casing:2.5 legs,.125 reveal,.375 left margin,right edge41.625;
+42 cap ends eight before cubby front,top102.625 leaves5.375 ceiling gap.
+The square leaf's tip radius needs a **local1/16-inch strike-edge relief**
+in the right front skin below96. It is explicitly modeled, not a selected
+hinge/jamb/rated assembly. No intersecting hinge-knuckle proxies remain.
+The generic inner pull extends to depth23.125. The closet22-depth coat on
+20 hanger is centered at depth12.25 and lateral x30, avoiding the pull:
+only.5 back/.5 closed-leaf gap. Actual bulk or selected hardware may invalidate
+this tight23-clear choice; do not silently deepen it or approve all coats.
+
+**Entry hinge/frame limitation:** the unchanged generic centered entry leaf
+intersects its own bottom/hinge-side casing leg during opening (including90°).
+This is NOT a cubby or garment collision. The fixed opening, stock casing and
+specified hinge datum are retained; select and coordinate an appropriate
+rated frame/hinge assembly before fabrication. Do not treat the sampled clear
+entry-to-case sweep as approval of this unresolved hinge interface.
+The minimum generic leaf-tip/case gap is approximately.489 inch; that is
+insufficient evidence for installation tolerance or actual hardware.
+
+Case-front aisle50 minus24 seated proxy leaves26. Closet/first bay and
+shoes/kitchen require sequential use. Reach, occupied retrieval, anchorage,
+framing, tall-leaf hardware and rated entry require professional review.
+Ceiling108 and top/bottom wall types remain assumptions. Not construction
+drawings or operating approval. No ceiling fixtures/decor were added.
+Room/Closet/Cubbies/Shoes/Top, actual orbit/pan/zoom, optional12-inch grid
+(default off) and Reset remain. Reset closes closet, restores entry90°
+and disables grid; rendering stays on demand.
+No whole-house model or saved JSON changes; local only, no commit/push.
+
+Verification: **29 tests passed** across mudroom-plan, mudroom-3d, page-notes
+and site-assets; 17 JavaScript syntax checks and `git diff --check` passed.
+Desktop HTTP/WebGL screenshots inspected Room, Cubbies, shared-adult closeup,
+Closet open/closed, Shoes, Top/Grid and a temporary garment-hidden rear-scribe
+closeup (all garments restored). Actual orbit, pan, zoom, mode and Reset tested.
+Real Three.js world matrices: 2,556 fixed-case constituent pairs and 207,426
+leaf/pull SAT sweep comparisons clear the modeled joinery/garments; 3,082
+nonassigned-hook comparisons clear, supported loops meet hook crowns within
+0.000002 inch floating-point tolerance. These checks do **not** clear the
+separately recorded entry hinge/casing interface. V16 SVG XML parses; all
+77 rendered text nodes fit their viewports with no text/text overlap.
+Temporary routes removed separately, followed by a clean production reload:
+one canvas, no runtime/console errors, no debug global or instrumented source.
+
+## Historical v15 rejected 2D feasibility — superseded by v16
+
+The former desktop page default was **v15 2D feasibility — NEEDS REVISION**.
+[Version 15 vectors](../../assets/images/plans/mud-room-study-v15.svg) include
+the plan, three elevations and a closed-door depth section. Mode 3D is the
+earlier approved v13, unchanged; v1–14 SVG archives remain frozen.
+
+| 2D request / measured result | Inches, from top-left clear room corner |
+|---|---|
+| Fixed shell | 72 × 156; walls top/left 5, right/bottom 7; ceiling 108 assumed |
+| Fixed openings | Kitchen left y94.125..124.125; entry right y114..150, hinge (72,150), 90° pose, height 96, bottom return 6 |
+| Closet minimum clear | 23, back inner y.75 to CLOSED leaf inner y23.75 |
+| Flush assembly | 1.75 leaf: center 24.625, outer 25.5 = casing face; case 24.75 + .75 casing; front skins start 24 |
+| Closet door | Single nominal 36 × 96, left hinge (3,25.5), closed span x3..39; front width chain 3 + 36 + 33 = 72 |
+| Five equal bays | Each 22 nominal wide along wall × 22 deep, 20.5 finished clear between .75 sides |
+| Row | x50..72, y25.5..135.5; 110 long, seat 18 high |
+| Available before entry | 114 − 25.5 = 88.5; **21.5 short and overlapping the fixed opening** |
+| Occupied proxy | 50 case-front aisle − 24 seated envelope = 26 remaining, not an operating approval |
+
+**Rejected straight-run fit, not a successfully coordinated room.** The new
+single closet leaf now clears the cubby row through its 0–90° sweep.
+Its full thickness corner radius remains left of x39.043, while the
+cubby front starts x50. The 33-inch right front panel leaves a larger
+connected recess behind it; retrieval access is less direct and unapproved.
+The entry sweep still intersects the row. Red hatched polygons show actual sampled leaf/bench intersection
+at the worst 0.5° sample over 0..90°, including 1.75 leaf thickness; the
+entire dashed sweeps remain visible. Closed poses are not angled to fake fit.
+The single closet leaf has no positive-area intersection with the row.
+The complete closet trim fits the existing front: stock 2.5-inch side casing
+plus .125 reveal leaves .375 inch at the left wall. The 42-inch bead/cap
+ends at x42, eight inches before the cubby front x50; the cap is scribed
+flush to the left wall, not projecting through it. Header/cap top is 102.625,
+leaving 5.375 below the assumed ceiling. The 1.75-inch flush leaf clears
+both side casings over the sampled 0–90-degree sweep; the head starts
+.125 above the leaf. This verifies drawn trim fit, not a selected prehung
+frame, rough opening, hinge rebate or hardware assembly.
+Entry's worst sampled overlap is already at closed:
+1.75 × 21.5 = 37.625 square inches. These are footprint intersections,
+not a hardware or vertical operating-clearance certification.
+No fixture extends beyond the room, but that does not clear openings or operation.
+
+All five bays, 16 side hooks, two adult coats/leftmost hat and three child
+jacket/backpack sets remain, without visible names. Hook centers x61;
+mounts at each bay start+.75/end−.75, existing 50.4/66.6 heights.
+Shelves remain 76.2/86/96, caps 108. Floor-open large-shoe pair proxies remain
+14 W × 16 D × 5 H; shoe tower stays (0,142), 18 W × 14 D, seven pairs plus
+seasonal storage. Shoes/kitchen still require sequential use.
+
+The 23-clear choice replaces 28 only in this 2D proposal; it does not approve
+actual owner coats. Jamb/hinge rebate, tall-leaf support and hardware are
+unselected. Cap/frieze corner closure is provisional where geometry conflicts.
+Framing, anchorage, reach, rated entry and operation require professional review.
+No opening changes, split runs or removal of a bay are authorized; those would
+need an owner decision. Not construction drawings.
+
+Verification: 34 tests passed across mudroom-plan, mudroom-3d, page-notes and
+site-assets; syntax and diff whitespace checks passed. Desktop HTTP plan,
+three elevations and section inspected; v14 XML parsed, text bounds inside all
+viewports. Switching to 3D confirmed world-space seat 18 × 80 at x54..72 /
+y29.5..109.5, cap depth 28, five 16-inch bays and pivot y31 unchanged.
+Returned to default 2D; temporary browser probe removed, clean source/window
+confirmed. Local only, not published.
+
+### Historical v13 3D — superseded in both modes by v16
+
+The desktop Mode 3D retains the following earlier study.
+[Version 13 vectors](../../assets/images/plans/mud-room-study-v13.svg) contain
+the plan and three elevations. Versions 1–12 remain historical and unchanged.
+Owner revision: **72 × 156 inches clear (6 × 13 feet)**, not an architect
+measurement. Add 5.5 inches at the top/closet end: enclosure 72 W × 29.5 D × 108 H,
+connected interior 70.5 W × 28 D. All non-closet features move +5.5 along y:
+kitchen y94.125..124.125, proposed entry y114..150 / hinge (72,150),
+shoe tower (0,142)..y156. Bottom offsets remain unchanged, including
+31.875 kitchen return and proposed six-inch entry return.
+Current chains: left [94.125,30,31.875], right [114,36,6], total 156 each.
+Original source room 72 × 150.5 and source chains [88.625,30,31.875] /
+[113.75,36,.75] remain explicitly preserved in layout data.
+Left two adult bays have draped coats on upper 66.6-inch hooks; the leftmost
+has a hat opposite. Right three each have a child jacket and opposite backpack
+on 50.4-inch hooks, leaving future upper hooks unused. No visible names or tags.
+Original procedural soft goods are illustrative envelopes, not actual clothing
+or rigid hangers compressed into 14.5-inch bays. Adult hems 26, child hems 23,
+bags 31 inches leave 8/5/13 above the seat; nothing projects into the aisle.
+Including loops/details, envelopes (room depth × bay width × height) are
+adult coat 8.5 × 6.4 × 42.7, child jacket 8.5 × 5.9 × 29.5,
+bag 8.65 × 4.2 × 20.5, hat 8.5 × 4.5 × 7.6 inches.
+
+Open closet shows one illustrative large coat on a 20-inch hanger.
+Coat envelope: 22-inch shoulder/fabric depth × 5-inch thickness,
+hem 30 / shoulder top 68 / collar top 70.5; sleeve geometry is included. This unsourced proxy
+is a fit study, not a manufacturer standard or owner-coat measurement.
+The .75 back ends at plan y.75; closed leaf inner face is y30.125
+(not the front-skin face y28.75). Rod/hanger center y14.75.
+Unchanged coat y3.75..25.75 leaves **3 back / 4.375 closed-leaf** inches.
+Inward pull plane y29.5 leaves 3.75 depth-axis separation; pulls also end
+at x30, 3.5 inches laterally separate from the coat/hanger envelope x33.5..38.5.
+These are modeled proxy gaps, not selected hinge/garment clearances.
+Hem clears the 24.75 shoe-shelf top by 5.25;
+shoulders clear the 84-inch shelf underside by 16 inches.
+The modeled rod/hanger contact is intentional; leaf, knob and shelf geometry
+must remain separate. Hinges are not selected or fully modeled:
+the six .75 × .75 × 3-inch knuckle proxies at 12/48/84 are not a hinge selection.
+Actual hinge projection, fabric bulk, hanger and recess retrieval need review.
+Do not treat this illustrative fit as approval for all large coats.
+Keep closet/leftmost occupied bay use sequential; the recesses are less accessible.
+Only the standalone owner length/depth revision is adopted; no whole-house change.
+Five equal custom site-built 16-inch nominal bays, not standard cabinet modules,
+each have 14.5 inches finished clear between two .75-inch side panels.
+Internal joints have touching double panels. The 80 × 18-inch bench at
+(54,29.5), height 18, ends y109.5: 4.5 inches before the proposed entry opening.
+Visible names and tag plates are removed from both views.
+All 16 hooks mount on inside side-panel faces, 9 inches behind the open front
+(plan x63; y = bay start + .75 or bay end − .75). Two adult bays have one
+each side at 66.6; three child bays one each side at 50.4 and future 66.6.
+Plan ticks and elevation L-shaped projections show side mounting, not back dots.
+Shelf tops are 76.2, 86 and 96 inches, boards .75 thick below each top;
+cap top 108/underside 107.25 gives three upper compartments with
+9.05/9.25/11.25-inch vertical clearances behind the upper front trim
+(top opening below the frieze is 6.5 inches high).
+No basket capacity or reach approval. All panels/caps, including the seven-pair
+shoe tower, reach the assumed 108-inch ceiling.
+Underbench horizontal shelves/deck are removed, not the shoe-tower or closet
+shelves. Stone seat stays at 18, underside 16.5. Each finished floor pocket is
+14.5 along the bay × 17.25 deep after the .75 back. The two-shoe schematic
+large-pair proxy is 14 along the bay × 16 deep × 5 high: .25 clearance each
+side, .625 front/back, 11.5 overhead. Sole bottoms contact actual tile at zero;
+there is no raised shoe deck or baseboard behind the cubbies. Verify owner footwear.
+In v13 both renderers used one cumulative plan factory; v14 now derives a separate 2D-only proposal.
+No whole-house geometry, saved house layouts
+or downloaded furniture load or change. No ceiling lights or decor are added.
+Warm stone-look 24 × 48-inch tile and satin cabinetry are generic finish intent.
+Trim matches the existing house helper in `assets/js/floor-plan-3d.js`
+(`casingSideWidth`, `casingReveal`, `openingCasing` and `buildBaseTrim`):
+8 × .75 flat baseboards, 3.5 × .75 casing with .125 reveal, 5.5 header,
+.75-high × 1.2-projecting bead and 1-high × 1.5-projecting cap.
+Ordinary trim/entry door is FAF9F5, fitted case trim E6DECE.
+Closet doors now have matching E6DECE Craftsman casing: stock 2.5 × .75 legs
+and .125 reveal fit the tight sides, with .375 remaining to the wall/cubby.
+The 5.5-inch head, .75 bead and 1-inch cap match the house vocabulary;
+cap ends are cut to the wall/cubby junction rather than projecting through it.
+Cap top is 102.625, below the 108-inch ceiling. A small scribed notch joins
+the cubby frieze without solid overlap; exposed left baseboard terminates
+at the casing face. The 48 × 96 pair and usable 28-inch closet depth stay.
+Modeled hinge axes stand 1.5 inches forward of the case front (plan y31),
+clearing casing and illustrative knuckles through their sweep. This is a
+conceptual overlay/offset assembly, not selected hinge or jamb fabrication.
+Stock entry cap extends 4.375 past each jamb, leaving 1.625 of the proposed
+6-inch bottom return; the 96-inch head/cap tops at 102.625, below ceiling.
+Built-in applied .75-inch front frieze/caps close the cases above 102.5
+without consuming bay width or the occupied floor route;
+base stops outside fitted cases. This matches the style, not an installation approval.
+Mudroom-only mobile overrides and camera zoom special cases are removed;
+inspection camera presets are not device layouts. Grid checkbox defaults off:
+12-inch spacing, lines .025 above finished tile; camera/mode/resize retain it,
+Reset turns it off. Rendering remains on demand.
+Room, Closet, Cubbies, Shoes and Top inspect the model; orbit/pan/zoom remain
+available. Open closet explicitly changes only the display pose; Reset restores
+closed closet leaves and the 90-degree garage leaf. Views do not silently open
+doors. Ceiling and foreground walls/casing use inspection cutaways while full
+geometry remains present. These are not construction drawings.
+
+V13 checks include the five casing constituents, narrow-jamb fit, cap/cubby
+joint and full leaf/hardware travel using oriented plan rectangles, rather
+than false overlaps from the empty corners of rotated bounding boxes.
+31 focused tests pass; desktop world-space checks cover the frame and moving
+leaf, handle and hinge proxies. Actual hinge selection remains unresolved.
+
+Historical V12 verification before closet trim: focused suites cover counts, side attachments, garment/panel
+and seat separation, large-coat depth/shelves, retained storage and Grid/Reset.
+World-space served Three.js checks measure 3 back / 2.875 closed-leaf coat
+margins and 8/5-inch adult/child seat gaps. All three leaf/hardware proxies
+sampled every degree from 0–90 clear the new fixed hanging constituents.
+167,895 world-space constituent pair checks found no positive-volume overlap.
+Intentional loop/hook and collar/hanger contact is not a panel interference.
+Selected hinges and actual soft-goods operation remain unverified.
+30 tests pass across mudroom-plan, mudroom-3d, page-notes and site-assets;
+17 scripts pass syntax checks. V12 XML parses as four SVG panels, with no
+desktop text clipping (75 archive text nodes checked). Room, Cubbies, Shoes,
+Top, open Closet, plan and three elevations
+were visually inspected; orbit/pan/zoom, Grid retention and Reset exercised.
+Production reload after removing instrumentation has one canvas, no debug
+global, request failures or runtime errors. Work remains local, unpublished.
+
+Historical v8 3D verification only (superseded, not v10 evidence): actual served Three.js constituent bounds give the seat
+x54..72, y24..105, height 18; closet cap x.75..71.25, y.75..23.25,
+height 107.25..108 inches. Sixteen hooks are present. Sampled 0–90-degree
+leaf/hardware geometry leaves 1.5 inches to the bench and approximately
+17.99 inches of entry-to-shoe plan-axis separation (not a passage).
+The older 16.5-inch value below is the conservative generic buffer study,
+not the measured hardware proxy. All hardware remains unselected.
+WebGL room/storage views, explicit door poses, Reset and 3D/2D restoration
+were exercised; a 390-pixel viewport retains navigation and has no horizontal
+page overflow. CDN failure exposes an alert and leaves 2D available.
+
+### Historical source shell and pre-v12 entry study
+
+The owner's architect crop superseded the first house-derived outline.
+Its source clear room was **72 × 150.5 inches (6 ft × 12 ft 6 1/2 in)** between
+inside finished faces. Both original printed dimension chains agree:
+
+| Image side | Solid run | Opening | End return | Total |
+| --- | --- | --- | --- | --- |
+| Left | 88 5/8 in | 30 in | 31 7/8 in | 150 1/2 in |
+| Right | 113 3/4 in | 36 in | 3/4 in | 150 1/2 in |
+
+Draw **7-inch exterior / 5-inch internal walls**. The owner corrects the
+right/garage wall to exterior and left/kitchen wall to internal. Top/pantry
+internal and bottom exterior remain assumptions. Top is east and right is
+south, so bottom is west and left is north; this resolves the conflicting
+description of the left wall as west-facing in favor of the two consistent
+directions. SVG coordinates use one inch per unit, with the
+top-left inside corner at (0, 0) and a true 12-inch grid.
+
+The left 30-inch opening is provisionally a kitchen passage, not a window,
+based on the corrected adjacency; confirm the symbol. The right 36-inch door
+swings inward left. Its 96-inch height retains owner intent, not a
+height measured from the crop. Door arcs show leaf travel only.
+
+A **6-inch hinge-side return was shown as a proposed study, not an
+architect-approved change or a code minimum**. Keeping the 36-inch doorway and
+room length shifts the doorway 5 1/4 inches toward the top, changing the upper
+solid run to 108 1/2 inches. That historical right chain was
+108 1/2 + 36 + 6 = 150 1/2 inches. Hinge position changes from (72, 149.75)
+to (72, 144.5) inches. At 90 degrees the full 36-inch schematic leaf is
+parallel to, and 6 inches clear of, the bottom finished wall.
+This would provide more room for casing/handle and potentially travel beyond
+90 degrees, subject to the actual frame, hinge pivot, handle and door stop.
+Opening less than 90 degrees can angle the existing leaf away from the bottom
+wall but reduces useful passage width; it does not solve hardware clearance.
+The 90-degree schematic pose is retained rather than hiding the issue with a
+partially open leaf. The original architect position remains in version 3.
+
+### Historical V9 verification (superseded)
+
+The dependency-free runner passes 24 tests across mudroom-plan, mudroom-3d,
+page-notes and site-assets. Tests sample all three leaf sweeps through 0–90
+degrees with the existing generic hardware allowance, check side-face mounts,
+panel widths, shelf clearances, closet closure and unchanged shoes. V9 SVG
+parses as XML; v1–v8 files are preserved. Served desktop/mobile screenshots
+were inspected; text bounds stay inside SVG viewports and no horizontal page
+overflow was found at 390 pixels. Mode switching, 3D resize, Open closet and
+Reset were exercised, then the page returned to 2D. Actual Three.js world
+bounds from the approved factory still give seat x54..72/y24..105, top18,
+and closet cap x.75..71.25/y.75..23.25/z107.25..108 inches.
+This confirms v8 isolation, not adoption or construction approval of v9.
+
+### Historical version 8 — superseded in both views
+
+The [earlier furnished vector](../../assets/images/plans/mud-room-study-v8.svg)
+records the earlier 3D layout, not current geometry. Coordinates below
+are inches from the top-left finished corner; all products remain generic.
+
+| Built-in | Footprint / position | Vertical arrangement |
+| --- | --- | --- |
+| Five cubbies | Peter 21, Lila/Jacob/Ada/Lucas 15 each; 81 × 18 bench at (54,24) | 18-inch stone seat; open boot shelf; first shelves 76.2, cap 105 |
+| Enclosed coat closet | Site-built 72 × 24 enclosure at (0,0), not a cabinet box; continuous 70.5 W × 22.5 D interior behind thin front side panels | Assumed ceiling 108; nominal standard pair 24 + 24 × 96 at x3..51, closed; fixed 12-inch upper front and ceiling panel; rod 72; shoe shelves 12/24; seasonal 84/99 |
+| Shoe tower | Standard nominal 18 W × 14 D at (0,136.5), against bottom and left walls, front facing top | Seven fixed cells, each 16.5 W × 13.25 D × 10.5 H clear; seasonal shelf 84; cap 105 |
+
+Peter, Lila, Jacob, Ada and Lucas run top-to-bottom on the right. Adult hook
+pairs stay at 66.6 inches; each child has two at 50.4 and two future hooks at
+66.6: **16 total**. Rows are alternative coat positions, not simultaneous
+long-coat capacity. Verify reach without climbing. Cabinet finish stays
+warm off-white #E6DECE, satin detail, stone seat, brass/gold hardware and tile.
+Closet leaves match cabinetry; garage leaf remains white. Assumed ceiling 108.
+Upper cubby compartments and seasonal shelves are fixed built-ins, not drawers
+or removable bins; no basket capacity is claimed. No replacement tower is
+restored; only the retained shoe tower moves to the bottom-left corner.
+
+**Owner correction / trade-off:** remove the 18 × 6 junction return and give
+all six inches to Peter, not to the other four bays. Width chain is
+21 + 15 + 15 + 15 + 15 = 81 inches; y24..45 is Peter, then y45..60,
+60..75, 75..90 and 90..105. Allowing two .75-inch side allowances gives
+approximately 19.5 inches clear for Peter and 13.5 for each other bay.
+Check actual coats/bags. The shoe cells accept a generic 12 × 13-inch pair
+envelope, not every owner's footwear.
+
+The closet is a genuine site-built enclosure with standard nominal doors,
+not an odd-width cabinet box. Its .75-inch back and sides leave
+72 − 1.5 = 70.5 inches inside width; .75 back + 22.5 interior + .75 front
+= 24 inches depth. Front skins span x0..3 and x51..72, but only
+y23.25..24; the interior connects behind both skins with no partitions.
+Recesses can hold coats; they are less directly accessible than the doorway.
+No coat count is claimed. Dashed rod/shelf lines and the plan's interior
+dimensions indicate connected storage while the front elevation stays closed.
+Coat depth, side reach and shelf supports remain unresolved.
+
+The nominal 48-inch standard pair stays offset at x3..51, with two schematic
+24 × 96 leaves. This is not a verified 48-inch clear opening or an orderable
+frame schedule. Actual jambs, hinge offsets, leaf gaps and hardware must be
+resolved by the fabricator; own-jamb contact is intentional schematic joinery.
+The floor-to-ceiling side fronts and fixed 12-inch upper front close the
+perimeter, with a .75-inch ceiling panel between side/back panels. No
+full-depth solid side fillers, separate 48-inch box, or cubby return remains.
+The closet front ends y24 where Peter's bench begins: face contact, not
+positive solid overlap. No door or retained bay is reduced.
+Tall-leaf weight, hinges, support and installation require professional review.
+
+**Fit and operation:** the shoe tower no longer projects into the bench aisle:
+72 − 18 = 54 inches case-front, 48 allowing 24-inch coat projection, or
+30 with a seated user projecting 24 inches beyond the bench. These dimensions
+are not occupied-passing approval. The shoe tower fills x0–18, y136.5–150.5;
+its front faces toward the top. A generic 24 × 24-inch standing/retrieval
+envelope at x0–24, y112.5–136.5 clears fixed cases and the garage leaf sweep,
+but overlaps the kitchen approach: use sequentially, not while someone passes.
+At 90 degrees, the garage leaf tip is 18 inches from the shoe case side;
+this gap behind the leaf is not a circulation route.
+A 24-inch-deep closet standing envelope ends at y48 and conflicts with occupied
+Peter use. Use the closet sequentially with the bench.
+Both 24-inch closet leaves are drawn closed with full 0–90-degree sweeps.
+Leaf-plus-generic 1.5-inch hardware bounds leave 1.5 inches to the bench;
+the garage leaf has 16.5 inches of plan-axis separation from
+the shoe case after the same buffer. Bench ends y105, 3.5 before the garage opening.
+Source tests sample full leaf segments and hardware buffer through each degree.
+Closet meeting stiles, own jambs, casing, knobs, clothing, shelf supports,
+mounting loads and rated garage entry assembly remain unselected/unapproved.
+The 30-inch kitchen passage stays unobstructed; no trim projection is assumed
+inside its nominal opening. No code, accessibility or occupied-use approval.
+
+The historical [version 7](../../assets/images/plans/mud-room-study-v7.svg)
+preserves the former full-depth blind blocks, 48-inch box, junction return
+and equal 15-inch bays; those are superseded, not current storage limits.
+The historical [built-in version 6](../../assets/images/plans/mud-room-study-v6.svg)
+retains the former left-wall shoe location. The [furnished version 5](../../assets/images/plans/mud-room-study-v5.svg)
+retains the earlier unclosed perimeter. The [door-clearance vector study](../../assets/images/plans/mud-room-study-v4.svg)
+contains only shell/openings. The [first vector study](../../assets/images/plans/mud-room-study-v1.svg)
+and [initial architect interpretation](../../assets/images/plans/mud-room-study-v2.svg),
+plus the [corrected architect-position study](../../assets/images/plans/mud-room-study-v3.svg),
+are preserved as superseded history. The supplied private image is not copied
+into the site. No pixel scaling or surrounding-room dimensions are used.
+
+The independent room data is the baseline for the implemented 2D and
+room-only 3D studies. It does not import, rewrite or claim acceptance of the unfinished
+whole-house wall/stair work. Older notes below retain the source requirements;
+superseded layouts and earlier clearances are historical.
+
+### Earlier whole-house candidate - historical, not the current furnishing
+
+The storage requirements below informed version 5; they are not proof that the
+old arrangement fits the architect shell. Old opening locations and clearances below
+apply only to the whole-house candidate, not this new standalone outline.
+
+**December 2 whole-house wall study:** five-inch internal walls reduce the main paint-face
+rectangle to 75.8 × 137.8 inches. The west paint-to-bench-front section is
+56.4 inches, 0.4 inch less than before. Standard storage, 96-inch doors and
+the kitchen passage remain; fitted perimeter scribes follow the new faces.
+Garage threshold depth follows the five-inch wall. Full regression acceptance
+is pending; simultaneous door/storage use and installation remain unapproved.
+Earlier whole-house candidate only; see the [plan reference](../../floor-plan-reference.md)
+for the published study boundary.
+
 <a id="mud-room"></a>
 
 # Mud Room

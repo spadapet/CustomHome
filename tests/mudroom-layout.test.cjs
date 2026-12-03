@@ -1021,10 +1021,11 @@ test('mudroom floor uses 24 by 48 inch tile spacing with 1/16 inch matching grou
   assert.ok(parts.slice(1).every((part) => Math.min(part.w, part.d) === 0.015 && part.material.name === 'default grout'));
 });
 
-test('dedicated mudroom camera remains available from its page and generated room menu', () => {
+test('whole-house mudroom camera remains in the menu while the room page uses its independent model', () => {
   const html = fs.readFileSync(require.resolve('../mud-room.html'), 'utf8');
   assert.match(source, /mudroom: \{ target: \[41\.55, 2, 20\.9\]/);
-  assert.match(html, /href="floor-plan-3d\.html\?view=mudroom"/, 'Room page links to the mudroom camera');
+  assert.match(html, /id="mudroom-3d"/, 'Room page embeds the standalone mudroom viewer');
+  assert.match(html, /src="assets\/js\/mud-room-3d\.js\?/, 'Room page loads its independent controller');
   assert.match(source, /for \(const \[floor, rooms\] of \[\['ground', groundRooms\]/, 'Room menu is generated from the ground-floor rooms, including Mudroom');
 });
 

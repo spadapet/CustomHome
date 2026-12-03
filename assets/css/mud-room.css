@@ -1,0 +1,63 @@
+.mudroom-study{max-width:none}
+.mudroom-toolbar,.mudroom-toolbar>span{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mudroom-toolbar{margin-bottom:10px;font-size:14px}
+.mudroom-toolbar select,.mudroom-toolbar button{font:inherit;padding:5px}
+.mudroom-3d{height:clamp(520px,calc(100dvh - 205px),1000px);background:#eeeae2;position:relative}
+.mudroom-3d canvas{display:block;width:100%;height:100%;touch-action:none}
+.mudroom-study [hidden]{display:none!important}
+#mudroom-error{color:#9e2920}
+.mudroom-study h1{margin-bottom:14px}
+.mudroom-plan{background:#fafbf8;border:1px solid #d5dbd2;border-radius:6px;overflow:auto}
+.mudroom-plan svg{display:block;width:auto;max-width:100%;height:clamp(680px,calc(100dvh - 190px),1100px);margin:auto}
+.mudroom-plan .floor{fill:#fcfbf7}
+.mudroom-plan .grid-line{fill:none;stroke:#bfcbbb;stroke-width:.2}
+.mudroom-plan .wall{fill:#bec5ba;stroke:#4e5e52;stroke-width:.45}
+.mudroom-plan .exterior-wall{fill:#8c9a89}
+.mudroom-plan .internal-wall{fill:#c4cbbf}
+.mudroom-plan .wall-label{font-size:2.7px;font-weight:600;fill:#253d30}
+.mudroom-plan .room-name{font-size:5px;font-weight:600}
+.mudroom-plan .window-opening{fill:#eaf3f7;stroke:#496a76;stroke-width:.35}
+.mudroom-plan .window-frame{stroke:#496a76;stroke-width:.25}
+.mudroom-plan .opening-dimension{stroke:#3274a2}
+.mudroom-plan .opening-dimension text{fill:#246b99}
+.mudroom-plan .fixture{fill:#e9dfcb;stroke:#655d4d;stroke-width:.4}
+.mudroom-plan .hook{fill:#b28a40}
+.mudroom-plan .side-hook{fill:none;stroke:#946a25;stroke-width:.65;stroke-linecap:round}
+.mudroom-elevations{display:grid;grid-template-columns:1.55fr 1fr .85fr;gap:12px;padding:12px;border-top:1px solid #d5dbd2}
+.mudroom-elevations svg.storage-elevation{width:100%;height:auto;max-height:none;align-self:start}
+.mudroom-plan .filler{fill:#E6DECE;stroke:#9b927f;stroke-width:.35}
+.mudroom-plan .closure{fill:#d6cbb8;stroke:#655d4d;stroke-width:.35}
+.mudroom-plan .cabinet-door{fill:#f4efe5;stroke:#655d4d;stroke-width:.4}
+.mudroom-plan .divider{fill:#c5bca8;stroke:none}
+.mudroom-plan .interior{fill:none;stroke:#655d4d;stroke-width:.35;stroke-dasharray:1.4 1}
+.mudroom-plan text{font:3.5px Arial,sans-serif;fill:#253d30;text-anchor:middle}
+.mudroom-plan .fixture-name{font-size:4px;font-weight:700}
+.mudroom-plan .small{font-size:3px}
+.mudroom-plan .cubby-name{font-size:3.2px;font-weight:600}
+.mudroom-plan .adjacent{font-size:3.5px;fill:#697768}
+.mudroom-plan .dimension{fill:none;stroke:#526453;stroke-width:.25}
+.mudroom-plan .dimension text{stroke:none;font-size:3.1px;paint-order:stroke;stroke-width:1.8px;stroke:#fafbf8}
+.mudroom-plan .measure{marker-start:url(#mudroom-arrow);marker-end:url(#mudroom-arrow)}
+.mudroom-plan .extension{stroke:#94a18e;stroke-width:.2}
+.mudroom-plan .aisle{stroke:#26736c}
+.mudroom-plan .aisle text{fill:#17645d}
+.mudroom-plan .approach{fill:#6b9b8610;stroke:#7a9b85;stroke-width:.25;stroke-dasharray:1.2 1.2}
+.mudroom-plan .access{fill:#647e6a}
+.mudroom-plan .door-leaf{stroke:#354e40;stroke-width:.65}
+.mudroom-plan .door-travel,.mudroom-plan .door-alternate{fill:none;stroke:#a77d42;stroke-width:.35;stroke-dasharray:1.4 1}
+.mudroom-plan .hinge{fill:#354e40}
+.mudroom-plan .conflict{fill:url(#conflict-hatch);stroke:#b12525;stroke-width:.7}
+.mudroom-plan .conflict-label{fill:#a51d1d;font-size:3px;font-weight:bold;paint-order:stroke;stroke:#fcfbf7;stroke-width:.8px}
+.mudroom-plan .door-section{grid-column:1/-1;max-width:800px}
+.mudroom-plan .threshold{fill:#e2e5df;stroke:#73806e;stroke-width:.3}
+.mudroom-plan .step{fill:#eff1ec;stroke:#73806e;stroke-width:.35}
+.mudroom-plan .north{font-size:4px;font-weight:700}
+.mudroom-plan .north-arrow{stroke:#354e40;stroke-width:.4;marker-start:url(#mudroom-arrow)}
+.mudroom-plan .legend{font-size:2.7px;fill:#65735f}
+.mudroom-study .plan-caption{margin:8px 0 14px;font-size:13px;line-height:1.5}
+.mudroom-study .plan-caution{font-size:13px;line-height:1.5;max-width:90ch}
+[data-theme="dark"] .mudroom-plan{border-color:#65735f}
+.mudroom-plan .closet-trim-white{fill:#FAF9F5;stroke:#9b978f;stroke-width:.35}
+.mudroom-plan .wire-basket{fill:#e2e7e9;fill-opacity:.3;stroke:#77848d;stroke-width:.5}
+.mudroom-plan .wire-grid{stroke:#77848d;stroke-width:.25}
+.mudroom-plan .basket-label{font-size:3px;fill:#283e39;text-anchor:middle;paint-order:stroke;stroke:#f8f6f0;stroke-width:.8px}

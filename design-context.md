@@ -1,5 +1,29 @@
 # Ground-floor design context
 
+## Standalone mudroom design - December 2
+
+The [mudroom page](mud-room.html) now has its own desktop 3D model and matching
+[v18 plan and elevations](assets/images/plans/mud-room-study-v18.svg), independent
+of the whole-house renderer and saved layouts. This room-only owner study does
+not adopt the unfinished whole-house wall/stair revisions.
+
+Clear room: 72 x 156 inches; assumed ceiling 108. Four 22 x 22-inch cubbies
+have 20.5-inch clear widths, side hooks and open tile below the bench.
+One child jacket/backpack sample is shown; the shared adult bay has two coats,
+one 48 inches long, with a cap on its shelf. One pair of boots remains.
+The closet has 23-inch minimum clear depth, a single flush 36 x 96-inch door
+centered on its exposed 50-inch front, and only low/top shelves. Its illustrative
+60-inch coat has half-inch front/back margins; actual garments remain unverified.
+
+The garage opening is an owner proposal at y116..152 with a four-inch bottom
+return. Both doors default closed and open together. Grid and Drawers default
+off. The bottom-left 21 x 16-inch case holds six chrome wire baskets: three
+socks, gloves, hats and spare. Separate packers provide the manufacturer's
+18-inch nominal rail opening; delivered SKU, rail template and anti-tip
+anchorage need confirmation. Closet casing is white; fixed cabinetry stays ivory.
+See [current room notes](docs/page-notes/mud-room.md) for measured geometry,
+product sources, operating limits and preserved prior studies.
+
 ## Indoor ceiling lights omitted - December 2
 
 The owner simplifies the model by removing indoor ceiling fixtures and their

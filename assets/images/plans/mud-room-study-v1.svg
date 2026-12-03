@@ -1,0 +1,100 @@
+<svg class="mudroom-plan" width="1200" height="1613" xmlns="http://www.w3.org/2000/svg" viewBox="-48 -30 154 207" role="img" aria-labelledby="mudroom-plan-title mudroom-plan-description" data-units="inches" data-grid-inches="12">
+<title id="mudroom-plan-title">Mudroom - dimensioned 2D plan</title>
+<desc id="mudroom-plan-description">Prior whole-house-derived study, superseded by the architect crop. 2D study only. Clear dimensions are between finished wall faces. Door travel omits handles and occupied use; garage steps and landing require professional review. Five cubbies, a north coat closet, a south shoe tower, kitchen passage and garage entry. North is at the top. Each grid square is one foot.</desc>
+<style>.mudroom-study{max-width:none}
+.mudroom-study h1{margin-bottom:14px}
+.mudroom-plan{background:#fafbf8;border:1px solid #d5dbd2;border-radius:6px;overflow:auto}
+.mudroom-plan svg{display:block;width:auto;max-width:100%;height:clamp(680px,calc(100dvh - 190px),1100px);margin:auto}
+.mudroom-plan .floor{fill:#fcfbf7}
+.mudroom-plan .grid-line{fill:none;stroke:#bfcbbb;stroke-width:.2}
+.mudroom-plan .wall{fill:#bec5ba;stroke:#4e5e52;stroke-width:.45}
+.mudroom-plan .fixture{fill:#e9dfcb;stroke:#655d4d;stroke-width:.4}
+.mudroom-plan .filler{fill:url(#mudroom-filler);stroke:#9ba494;stroke-width:.25}
+.mudroom-plan .divider{fill:#c5bca8;stroke:none}
+.mudroom-plan text{font:3.5px Arial,sans-serif;fill:#253d30;text-anchor:middle}
+.mudroom-plan .fixture-name{font-size:4px;font-weight:700}
+.mudroom-plan .small{font-size:3px}
+.mudroom-plan .cubby-name{font-size:3.2px;font-weight:600}
+.mudroom-plan .adjacent{font-size:3.5px;fill:#697768}
+.mudroom-plan .dimension{fill:none;stroke:#526453;stroke-width:.25}
+.mudroom-plan .dimension text{stroke:none;font-size:3.1px;paint-order:stroke;stroke-width:1.8px;stroke:#fafbf8}
+.mudroom-plan .measure{marker-start:url(#mudroom-arrow);marker-end:url(#mudroom-arrow)}
+.mudroom-plan .extension{stroke:#94a18e;stroke-width:.2}
+.mudroom-plan .aisle{stroke:#26736c}
+.mudroom-plan .aisle text{fill:#17645d}
+.mudroom-plan .approach{fill:#6b9b8610;stroke:#7a9b85;stroke-width:.25;stroke-dasharray:1.2 1.2}
+.mudroom-plan .access{fill:#647e6a}
+.mudroom-plan .door-leaf{stroke:#354e40;stroke-width:.65}
+.mudroom-plan .door-travel,.mudroom-plan .door-alternate{fill:none;stroke:#a77d42;stroke-width:.35;stroke-dasharray:1.4 1}
+.mudroom-plan .hinge{fill:#354e40}
+.mudroom-plan .threshold{fill:#e2e5df;stroke:#73806e;stroke-width:.3}
+.mudroom-plan .step{fill:#eff1ec;stroke:#73806e;stroke-width:.35}
+.mudroom-plan .north{font-size:4px;font-weight:700}
+.mudroom-plan .north-arrow{stroke:#354e40;stroke-width:.4;marker-start:url(#mudroom-arrow)}
+.mudroom-plan .legend{font-size:2.7px;fill:#65735f}
+.mudroom-study .plan-caption{margin:8px 0 14px;font-size:13px;line-height:1.5}
+.mudroom-study .plan-caution{font-size:13px;line-height:1.5;max-width:90ch}
+[data-theme="dark"] .mudroom-plan{border-color:#65735f}
+@media(max-width:760px){.mudroom-plan svg{width:100%;height:auto}.mudroom-study h1{font-size:34px}}
+</style><defs>
+<pattern id="mudroom-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 H 0 V 12" class="grid-line"/></pattern>
+<pattern id="mudroom-filler" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="2" fill="#e1e3dc"/><path d="M 0 0 V 2" stroke="#a9b0a5" stroke-width=".25"/></pattern>
+<marker id="mudroom-arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 6 3 L 0 6" fill="none" stroke="context-stroke" stroke-width="1"/></marker>
+</defs>
+<rect x="0" y="0" width="75.8" height="137.8" class="floor" />
+<rect x="0" y="0" width="75.8" height="137.8" fill="url(#mudroom-grid)"/>
+<rect x="-5" y="-5" width="85.8" height="5" class="wall" data-wall-inches="5"/>
+<rect x="75.8" y="0" width="5" height="137.8" class="wall" data-wall-inches="5"/>
+<rect x="-5" y="0" width="5" height="78.65" class="wall" data-wall-inches="5"/>
+<rect x="-5" y="108.65" width="5" height="29.15" class="wall" data-wall-inches="5"/>
+<rect x="-5" y="137.8" width="8.5" height="5" class="wall" data-wall-inches="5"/>
+<rect x="39.5" y="137.8" width="41.3" height="5" class="wall" data-wall-inches="5"/>
+<g><title>Fitted scribe or enclosed blind corner; not storage</title><rect x="0" y="0" width="75.8" height="2.3" class="filler" /></g>
+<g><title>Fitted scribe or enclosed blind corner; not storage</title><rect x="0" y="2.3" width="1.4" height="25.68" class="filler" /></g>
+<g><title>Fitted scribe or enclosed blind corner; not storage</title><rect x="62.9" y="2.3" width="12.9" height="25.68" class="filler" /></g>
+<g><title>Fitted scribe or enclosed blind corner; not storage</title><rect x="74.4" y="27.98" width="1.4" height="109.82" class="filler" /></g>
+<g><title>Fitted scribe or enclosed blind corner; not storage</title><rect x="56.4" y="136.7" width="19.4" height="1.1" class="filler" /></g>
+<g data-fixture="closet"><title>Coat closet: 61.5 by 24 inches</title><rect x="1.4" y="2.3" width="61.5" height="24" class="fixture" /></g>
+<g data-fixture="bench"><title>Cubbies: 18 by 90 inches</title><rect x="56.4" y="27.98" width="18" height="90" class="fixture" /></g>
+<g data-fixture="shoes"><title>7 shoe pairs: 18 by 18.72 inches</title><rect x="56.4" y="117.98" width="18" height="18.72" class="fixture" /></g>
+<rect x="4.15" y="27.02" width="48" height="36" class="approach" />
+<text x="32.15" y="12" class="fixture-name" >Coat closet</text>
+<text x="32.15" y="18" class="small" >61.5&quot; x 24&quot;</text>
+<text x="32.15" y="23" class="small" >48&quot; French pair</text>
+<text x="28.15" y="60" class="small access" >36&quot; approach</text>
+<rect x="56.4" y="27.98" width="18" height="0.75" class="divider" />
+<rect x="56.4" y="45.83" width="18" height="0.75" class="divider" />
+<rect x="56.4" y="63.68" width="18" height="0.75" class="divider" />
+<rect x="56.4" y="81.53" width="18" height="0.75" class="divider" />
+<rect x="56.4" y="99.38" width="18" height="0.75" class="divider" />
+<rect x="56.4" y="117.23" width="18" height="0.75" class="divider" />
+<text x="65.4" y="38.28" class="cubby-name" >Peter</text>
+<text x="65.4" y="56.13" class="cubby-name" >Lila</text>
+<text x="65.4" y="73.98" class="cubby-name" >Jacob</text>
+<text x="65.4" y="91.83" class="cubby-name" >Ada</text>
+<text x="65.4" y="109.68" class="cubby-name" >Lucas</text>
+<text x="65.4" y="125.98" class="cubby-name" >Shoes</text>
+<text x="65.4" y="130.98" class="small" >7 pairs</text>
+<g data-door="closet-left" data-default-angle="0"><title>Nominal 96-inch-high door. Dashed arc is leaf travel only, not occupied clearance.</title><path d="M 27.91 27.02 A 23.76 23.76 0 0 1 4.15 50.78" class="door-travel"/><line x1="4.15" y1="27.02" x2="27.91" y2="27.02" class="door-leaf"/><line x1="4.15" y1="27.02" x2="4.15" y2="50.78" class="door-alternate"/><circle cx="4.15" cy="27.02" r=".6" class="hinge"/></g>
+<g data-door="closet-right" data-default-angle="0"><title>Nominal 96-inch-high door. Dashed arc is leaf travel only, not occupied clearance.</title><path d="M 28.39 27.02 A 23.76 23.76 0 0 0 52.15 50.78" class="door-travel"/><line x1="52.15" y1="27.02" x2="28.39" y2="27.02" class="door-leaf"/><line x1="52.15" y1="27.02" x2="52.15" y2="50.78" class="door-alternate"/><circle cx="52.15" cy="27.02" r=".6" class="hinge"/></g>
+<g data-door="garage-leaf" data-default-angle="90"><title>Nominal 96-inch-high door. Dashed arc is leaf travel only, not occupied clearance.</title><path d="M 39.375 136.925 A 35.75 35.75 0 0 0 3.625 101.175" class="door-travel"/><line x1="3.625" y1="136.925" x2="3.625" y2="101.175" class="door-leaf"/><line x1="3.625" y1="136.925" x2="39.375" y2="136.925" class="door-alternate"/><circle cx="3.625" cy="136.925" r=".6" class="hinge"/></g>
+<rect x="3.5" y="137.8" width="36" height="5" class="threshold" />
+<rect x="-2.5" y="142.8" width="48" height="11" class="step" />
+<text x="21.5" y="149.8" class="small" >48&quot; x 11&quot; tread</text>
+<text x="21.5" y="165" class="small" >Garage - 36&quot; x 96&quot; door</text>
+<text x="37.9" y="-8" class="adjacent" >Prep</text>
+<text x="-7" y="93.65" class="adjacent" transform="rotate(-90 -7 93.65)">Kitchen</text>
+<line x1="0" y1="-7" x2="0" y2="-23" class="extension"/>
+<line x1="75.8" y1="-7" x2="75.8" y2="-23" class="extension"/>
+<g class="dimension "><line x1="0" y1="-18" x2="75.8" y2="-18" class="measure"/><line x1="0" y1="-19.2" x2="0" y2="-16.8" class=""/><line x1="75.8" y1="-19.2" x2="75.8" y2="-16.8" class=""/><text x="37.9" y="-20" class="" >6' 3.8&quot; clear</text></g>
+<line x1="-7" y1="0" x2="-39" y2="0" class="extension"/>
+<line x1="-7" y1="137.8" x2="-39" y2="137.8" class="extension"/>
+<g class="dimension"><line x1="-34" y1="0" x2="-34" y2="137.8" class="measure"/><line x1="-35.2" y1="0" x2="-32.8" y2="0" class=""/><line x1="-35.2" y1="137.8" x2="-32.8" y2="137.8" class=""/><text x="-36" y="68.9" class="" transform="rotate(-90 -36 68.9)">11' 5.8&quot; clear</text></g>
+<g class="dimension"><line x1="-17" y1="78.65" x2="-17" y2="108.65" class="measure"/><line x1="-18.2" y1="78.65" x2="-15.8" y2="78.65" class=""/><line x1="-18.2" y1="108.65" x2="-15.8" y2="108.65" class=""/><text x="-19" y="93.65" class="" transform="rotate(-90 -19 93.65)">30&quot; opening</text></g>
+<g class="dimension"><line x1="91" y1="27.98" x2="91" y2="117.98" class="measure"/><line x1="89.8" y1="27.98" x2="92.2" y2="27.98" class=""/><line x1="89.8" y1="117.98" x2="92.2" y2="117.98" class=""/><text x="89" y="72.98" class="" transform="rotate(-90 89 72.98)">90&quot; bench</text></g>
+<g class="dimension"><line x1="91" y1="117.98" x2="91" y2="136.7" class="measure"/><line x1="89.8" y1="117.98" x2="92.2" y2="117.98" class=""/><line x1="89.8" y1="136.7" x2="92.2" y2="136.7" class=""/><text x="89" y="127.34" class="" transform="rotate(-90 89 127.34)">18.7&quot;</text></g>
+<g class="dimension aisle"><line x1="0" y1="69" x2="56.4" y2="69" class="measure"/><line x1="0" y1="67.8" x2="0" y2="70.2" class=""/><line x1="56.4" y1="67.8" x2="56.4" y2="70.2" class=""/><text x="28.2" y="67" class="" >56.4&quot; wall to bench</text></g>
+<text x="91" y="-15" class="north" >N</text>
+<line x1="91" y1="-12" x2="91" y2="-4" class="north-arrow"/>
+<text x="37.9" y="175" class="legend" >1 ft grid  |  5&quot; walls  |  dashed = door travel</text>
+</svg>
