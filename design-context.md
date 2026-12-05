@@ -7,18 +7,34 @@ independent of the whole-house renderer and saved layouts. The clear shell is
 189 × 90 × 108 inches, east up, with 7-inch east/south/west exterior walls,
 a 5-inch north kitchen wall and a 30-inch passage.
 
-The east run uses standard nominal widths: 30/24-inch drawers, exposed
-24-inch dishwasher, centered 33-inch sink, 24/24-inch drawers and a 30-inch
-oven/microwave tower. Counter height is 37 inches. Separate low oven and
-microwave proxies retain the modeled 47-inch dish-loading height; selected
-cutouts, ventilation and owner reach remain unverified. The exact-width run
-has no scribe allowance and is not fabrication-ready.
+Owner correction removes the entire prep wall cabinet and microwave.
+No prep oven/microwave or full-height end cabinet remains. The east run uses
+30/24-inch drawers, exposed24-inch dishwasher, centered33-inch sink,
+24/24-inch drawers and a30-inch end drawer base at x159–189.
+All bases are24 deep ×35.5 high; the end bank matches the three-drawer
+profiles and hardware. Counter x0–189 is25.5 deep, top37; exposed2×4 tile
+extends to189 around unchanged white window trim, AFF37–108.
+Five drawer banks30/24/24/24/30 total132, each below33 maximum.
+Sink center94.5, DW x54–78 and cabinet0–159 stay fixed. No opening moves.
+Air fryer moves to south/right x175–187.6; blender134.6–142.6 and mixer143.6–158
+stay at their x positions. Rice14.6–23.725 and toaster24.725–35.725 stay north/left.
+All five move .25 rearward to z.75,bottom37: .25 rear envelope gap to east tile,
+8.45 minimum counter-front margin; fryer leaves .9 to south tile face188.5 and17 to mixer.
+Blender envelope meets trim face.75 without positive overlap; constituent geometry
+clears trim/outlets. Matching warm-white2×4 running-bond south return,1/16 grout,
+x188.5–189,z.5–74,AFF37–108 excludes casing/opening z26.5–69.5 below100.5;
+butts east tile and stops at pantry front74, with no tile behind shelves.
+The exact189-inch run has no scribe allowance and is not fabrication-ready.
+A main-kitchen microwave is future only: no location supplied or modeled.
 
 The opposite wall has a 48-inch open cleaning alcove and 141-inch pantry.
 White shelf fronts align at 16 inches nominal depth; actual boards are
 15.5 inches deep. Closed-face aisles are 48.5 inches at the pantry and
 44.5 inches at the cleaning reserve. The rotated DREAME floor dock is a
 storage pose only: a retained upright blocks direct docking access.
+Dock-to-base-pull gap remains49.475 (pull face25.125); passage30 limits.
+White8×.75 base starts at counter depth25.5, ends at shelf front74 and
+excludes passage33–63; no base behind plinths.
 
 The east bank is three nominal 36 × 48-inch units, sill 49/head 97 inches,
 with 3-inch mullions and a center crank casement between fixed pictures.

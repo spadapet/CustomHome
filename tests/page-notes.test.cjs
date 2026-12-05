@@ -64,6 +64,7 @@ test('navigation is grouped into Downstairs, Upstairs and house-wide sections', 
   const htmlFiles = [];
   for (const archive of fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'))) {
     const key = path.basename(archive, '.md');
+    if (key === 'prep-kitchen') continue;
     htmlFiles.push(path.join(root, key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`));
   }
   for (const file of htmlFiles)
@@ -73,6 +74,7 @@ test('navigation is grouped into Downstairs, Upstairs and house-wide sections', 
     assert.match(source, /nav-group-title">Upstairs<\/div>/);
     assert.doesNotMatch(source, /Sample Floor Plan 2500|Sample Floor Plan 3100|questions\.html|sample-floor-plans/);
   }
+  assert.doesNotMatch(read('prep-kitchen.html'), /<header\b|aria-label="Primary navigation"|nav-group-title/);
 });
 
 test('archive links resolve relative to their new directory, including old same-page anchors', () => {

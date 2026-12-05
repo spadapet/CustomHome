@@ -148,6 +148,25 @@
         slab.material.color.set('#FFFFFF'); slab.material.map = map;
       }
     });
+    splash.south.segments.forEach((s, i) =>
+    {
+      // Same tangent-space assembly as the south window: local +z faces room.
+      const assembly = new THREE.Group();
+      assembly.rotation.y = -Math.PI / 2;
+      assembly.position.set(plan.room.width / 12, 0, 0);
+      group.add(assembly);
+      const slab = box(`south-tile-backsplash-${i}`, s.y, 0, s.depth, splash.depth,
+        s.bottom, s.height, 'backsplash', assembly);
+      slab.userData.tile = { width: splash.tileWidth, height: splash.tileHeight, grout: splash.groutWidth };
+      if (tileTexture)
+      {
+        const map = tileTexture.clone();
+        map.repeat.set(s.depth / splash.tileWidth, s.height / (2 * splash.tileHeight));
+        map.offset.set(s.y / splash.tileWidth, s.bottom / (2 * splash.tileHeight));
+        slab.material = materials.backsplash.clone();
+        slab.material.color.set('#FFFFFF'); slab.material.map = map;
+      }
+    });
     for (const outlet of plan.outlets)
     {
       box(outlet.id, outlet.x, outlet.y, outlet.width, outlet.depth, outlet.bottom, outlet.height, 'white');
@@ -178,41 +197,6 @@
         part('appliance-front', f.x + .125, 23.25, f.width - .25, .75, 4, 31.25, 'steel');
         part('control-strip', f.x + .25, 24, f.width - .5, .1, 32, 2, 'dark');
         pull(f.id, f.x, 24.625, f.width, 30.5, cabinet);
-      }
-      else if (f.id === 'speed-oven')
-      {
-        for (const [i, b, h] of [[0, 4.25, 6.75]])
-        {
-          part(`tower-drawer-${i}`, f.x + .125, 23.25, f.width - .25, .75, b, h);
-          pull(`${f.id}-tower-drawer-${i}`, f.x, 24.625, f.width, b + h - 2, cabinet);
-        }
-        for (const [key, a] of [['wallOven', plan.appliances.wallOven], ['microwave', plan.appliances.microwave]])
-        {
-          const id = key === 'wallOven' ? 'oven' : 'microwave';
-          const width = a.trimWidth || a.width;
-          const x = f.x + (f.width - width) / 2;
-          part(`${id}-support`, f.x + .75, .5, f.width - 1.5, a.depth, a.bottom - .75, .75);
-          part(`${id}-appliance-front`, x, 23.25, width, .75, a.bottom, a.height, 'steel');
-          part(`${id}-body`, f.x + (f.width - a.width) / 2, .5, a.width, a.depth, a.bottom, a.height, 'dark');
-          part(`${id}-glass`, f.x + 3, 24, f.width - 6, .1, a.bottom + 3, a.height - 10, 'dark');
-          part(`${id}-controls`, f.x + 3, 24, f.width - 6, .1, a.bottom + a.height - 3, 1.5, 'dark');
-          pull(`${f.id}-${id}`, f.x, 24.625, f.width, a.bottom + a.height - 5, cabinet);
-          if (id === 'microwave')
-            part('microwave-dish-tray', f.x + 4, 1, f.width - 8, 21, a.dishLoad - .125, .125, 'steel');
-        }
-        part('between-appliances-rail', f.x + .75, 23.25, f.width - 1.5, .75, 40, 4);
-        part('upper-support', f.x + .75, .5, f.width - 1.5, 22.75, 62.25, .75);
-        for (let i = 0; i < 2; i++)
-        {
-          const x = f.x + i * f.width / 2 + .125;
-          part(`upper-door-${i}`, x, 23.25, f.width / 2 - .25, .75, 63, 44);
-          part(`upper-door-${i}-vertical-handle`, f.x + f.width / 2 + (i ? 1.25 : -1.75), 24.625, .5, .5, 66, 6, 'gold');
-          for (const y of [66.25, 71.25])
-            part(`upper-door-${i}-handle-mount-${y}`, f.x + f.width / 2 + (i ? 1.25 : -1.75), 24, .5, .625, y, .5, 'gold');
-          for (const y of [67, 84, 101])
-            part(`upper-door-${i}-hinge-${y}`, f.x + (i ? f.width - 1 : .75), 22.75, .25, .5, y, 2, 'steel');
-        }
-        part('top', f.x + .75, 0, f.width - 1.5, 23.25, 107.25, .75);
       }
       else if (f.id === 'sink-base')
       {

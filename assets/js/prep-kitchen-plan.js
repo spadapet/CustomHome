@@ -74,8 +74,8 @@
       }
       return pieces;
     }
-    const names = { 'speed-oven': 'Oven+Micro', 'entry-drawer-bank': 'Drawers', 'left-drawer-bank': 'Drawers', 'sink-base': 'Sink', dishwasher: 'Dishwasher', 'right-drawer-bank': 'Drawers', 'prep-base-1': 'Drawers', 'cleaning-alcove': 'Open cleaning' };
-    const classes = { 'speed-oven': 'speed-oven', 'entry-drawer-bank': 'drawer-bank', 'left-drawer-bank': 'drawer-bank', 'sink-base': 'sink-base', dishwasher: 'dishwasher', 'right-drawer-bank': 'drawer-bank', 'prep-base-1': 'drawer-bank', 'cleaning-alcove': 'utility', 'pantry-shelf': 'pantry' };
+    const names = { 'end-drawer-bank': 'Drawers', 'entry-drawer-bank': 'Drawers', 'left-drawer-bank': 'Drawers', 'sink-base': 'Sink', dishwasher: 'Dishwasher', 'right-drawer-bank': 'Drawers', 'prep-base-1': 'Drawers', 'cleaning-alcove': 'Open cleaning' };
+    const classes = { 'end-drawer-bank': 'drawer-bank', 'entry-drawer-bank': 'drawer-bank', 'left-drawer-bank': 'drawer-bank', 'sink-base': 'sink-base', dishwasher: 'dishwasher', 'right-drawer-bank': 'drawer-bank', 'prep-base-1': 'drawer-bank', 'cleaning-alcove': 'utility', 'pantry-shelf': 'pantry' };
     const glass = (x1, y1, x2, y2, horizontalGlass) => horizontalGlass
       ? line(x1, y1 - .45, x2, y1 - .45, 'window-glass') + line(x1, y1 + .45, x2, y1 + .45, 'window-glass')
       : line(x1 - .45, y1, x1 - .45, y2, 'window-glass') + line(x1 + .45, y1, x1 + .45, y2, 'window-glass');
@@ -100,9 +100,10 @@
       rect(-left.thickness, depth, width + left.thickness + right.thickness, bottom.thickness, 'wall exterior-wall', `data-wall="west" data-wall-inches="${bottom.thickness}"`),
       ...[{ start: -top.thickness, length: top.thickness }, ...solids([passage], depth), { start: depth, length: bottom.thickness }].map(piece => rect(-left.thickness, piece.start, left.thickness, piece.length, 'wall', `data-wall="north" data-wall-inches="${left.thickness}"`)),
       `<g data-opening="kitchen-passage">${line(-left.thickness, passage.start, 0, passage.start, 'extension')}${line(-left.thickness, passage.start + passage.width, 0, passage.start + passage.width, 'extension')}</g>`,
-      ...bases.map(item => `<g>${item.id === 'speed-oven' ? `<title>Regular wall oven${plan.appliances.wallOven.bottom}–${plan.appliances.wallOven.bottom + plan.appliances.wallOven.height} AFF; separate microwave${plan.appliances.microwave.bottom}–${plan.appliances.microwave.bottom + plan.appliances.microwave.height}, dish load${plan.appliances.microwave.dishLoad}; one lower drawer, paired hinged upper doors63–107. Proxies only; owner reach and product cutouts pending.</title>` : ''}${rect(item.x, item.y, item.width, item.depth, classes[item.id], `data-fixture="${item.id}"`)}</g>`),
+      ...bases.map(item => `<g>${rect(item.x, item.y, item.width, item.depth, classes[item.id], `data-fixture="${item.id}"`)}</g>`),
       ...fillers.map(item => rect(item.x, item.y, item.width, item.depth, 'fixture', `data-fixture="${item.id}" data-type="filler"`)),
       `<g data-finish="east-tile-backsplash"><title>Warm-white 2×4 inch running-bond tile; 1/16 inch grout; exposed east wall AFF37–108 around white window trim; 1/2 inch projection</title>${rect(plan.backsplash.x, plan.backsplash.y, plan.backsplash.width, plan.backsplash.depth, 'window-casing')}</g>`,
+      `<g data-finish="south-tile-backsplash"><title>Matching south return AFF37–108, around white casing; ends at pantry front74</title>${plan.backsplash.south.segments.filter(s => s.bottom === 37).map(s => rect(plan.backsplash.south.x, s.y, plan.backsplash.south.width, s.depth, 'window-casing')).join('')}</g>`,
       line(counter.x, counter.depth, counter.x + counter.width, counter.depth, 'counter-edge'),
       rect(basin.x, basin.y, basin.width, basin.depth, 'sink-basin', 'data-fixture="sink-basin"'),
       ...utility.map(item => rect(item.x, item.y, item.width, item.depth, classes[item.id], `data-fixture="${item.id}"`)),
@@ -122,7 +123,6 @@
       ...bases.flatMap(item => {
         const center = item.x + item.width / 2;
         // Keep base labels below the appliance footprints, not through them.
-        if (item.id === 'speed-oven') return [text(center, 12, names[item.id], 'fixture-name')];
         if (item.x >= 111) return [text(center, 22, names[item.id], 'fixture-name')];
         if (['entry-drawer-bank', 'left-drawer-bank'].includes(item.id)) return [text(center, 20, names[item.id], 'fixture-name'), text(center, 24, `${item.width}"`, 'small')];
         const size = text(center, item.id === 'sink-base' ? 22.5 : 20, `${item.width}"`, 'small');
@@ -164,7 +164,7 @@
       text(width / 2, depth + 34, 'Standard bases 24" deep × 35 1/2" high | 189" nominal sum | 1 ft grid', 'legend'),
       text(width / 2, depth + 41, 'White trim: 3 1/2" sides · 3" shared mullions · 3/4" into room; dashed = projected above fixtures', 'legend'),
       text(width / 2, depth + 48, 'Andersen 100 Series · Fixed = picture · Crank = operable casement · Hardwood · East: Nominal study openings', 'legend'),
-      text(width / 2, depth + 55, `Oven+Micro tower30 ×24 ×108 · oven${plan.appliances.wallOven.bottom}–${plan.appliances.wallOven.bottom + plan.appliances.wallOven.height} AFF · micro${plan.appliances.microwave.bottom}–${plan.appliances.microwave.bottom + plan.appliances.microwave.height}, dish load${plan.appliances.microwave.dishLoad} · reach/product pending`, 'legend'),
+      text(width / 2, depth + 55, 'End drawers30 ×24 ×35.5 · counter and exposed tile0–189 · main-kitchen microwave future only, not placed', 'legend'),
       text(width / 2, depth + 62, 'Cleaning: one4329F unit10.5 W ×10.8 D ×43.5 H, tray pending · broom17 flat on BACK panel89.5', 'legend'),
       text(width / 2, depth + 69, `Pantry x${pantry.x}–${pantry.x + pantry.width}: ${pantry.width} W × ${pantry.depth} D × ${pantry.height} H · shelf undersides32/46/60/74/88/100 · cap107.25–108`, 'legend'),
       text(width / 2, depth + 76, `Dock ↶90° x${plan.storage.robotDock.x}–${plan.storage.robotDock.x + plan.storage.robotDock.footprintWidth}/y${plan.storage.robotDock.y}–${plan.storage.robotDock.y + plan.storage.robotDock.footprintDepth} · aisle49.475 incl pulls · white base8 ×.75 · STORAGE: side approach blocked, review pending`, 'legend'),

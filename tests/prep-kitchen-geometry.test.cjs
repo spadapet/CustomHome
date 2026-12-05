@@ -84,7 +84,7 @@ test('Sideways full-size dock rotates its entrance, with honest robot approach l
   near(front.z[0] - dock.z[0], 1);
   near(bounds(m.find('pantry-shelf-back')).z[0] - dock.z[1], 1.5);
   near(88.75 - dock.z[1], .75);
-  const pulls = bounds(m.find('speed-oven-tower-drawer-0-pull'));
+  const pulls = bounds(m.find('end-drawer-bank-drawer-0-pull'));
   near(71.5 - pulls.z[1], 46.375);
   near(dock.z[0] - pulls.z[1], 49.475);
   const radius = 350 / 25.4 / 2, center = (dock.z[0] + dock.z[1]) / 2;
@@ -98,7 +98,7 @@ test('Sideways full-size dock rotates its entrance, with honest robot approach l
 test('Exposed white flat base follows finished floor, passage and host-wall cutaway', () => {
   const m = build(), bases = m.parts.filter(p => p.userData.wallBase && p.userData.wall !== 'south');
   assert.equal(bases.length, 3);
-  const expected = [[[0,.75],[24,33]], [[0,.75],[63,74]], [[188.25,189],[24,74]]];
+  const expected = [[[0,.75],[25.5,33]], [[0,.75],[63,74]], [[188.25,189],[25.5,74]]];
   const finish = bounds(m.parts.find(p => p.name.startsWith('hardwood-'))).y[1];
   bases.forEach((p, i) => {
     const b = bounds(p);
@@ -244,30 +244,30 @@ test('Owner equipment has exact counts and full constituent envelopes, shared wi
   assert.deepEqual(row.map(e=>e.id),['vitamix','air-fryer','toaster','rice-cooker','mixer']);
   row.forEach((e,i)=>{
     assert.ok(svg.includes(`<rect x="${e.x}" y="${e.y}" width="${e.width}" height="${e.depth}" class="utility"`), `${e.id} full-size shared 2D footprint`);
-    assert.equal(e.y, 1, `${e.id} canonical wall offset`);
+    assert.equal(e.y, .75, `${e.id} canonical wall offset`);
     const b = totalBounds(e.id);
-    near(b.z[0], 1);
-    assert.ok(b.z[0] - .75 >= .25 - 1e-6, 'quarter-inch display gap beyond trim projection');
-    assert.ok((['air-fryer','rice-cooker','toaster'].includes(e.id) ? e.x>=1 && e.x+e.width<80.5 : e.x>=108.5) && e.x+e.width<=159);
+    near(b.z[0], .75);
+    assert.ok(b.z[0] - .5 >= .25 - 1e-6, 'quarter-inch display gap beyond tile');
+    assert.ok((['rice-cooker','toaster'].includes(e.id) ? e.x>=1 && e.x+e.width<80.5 : e.x>=108.5) && e.x+e.width<=188.5);
     assert.ok(e.y>=.75 && e.y+e.depth<=25.5);
   });
   near(row[0].x,134.6);
   near(row.at(-1).x+row.at(-1).width,158);
-  near(159-row.at(-1).x-row.at(-1).width,1);
+  near(189-row.at(-1).x-row.at(-1).width,31);
   assert.deepEqual(row.map(e=>[e.x,e.y,e.width,e.depth,e.height,e.bottom]),[
-    [134.6,1,8,11,18,37],
-    [1,1,12.6,16.3,14.17,37],
-    [24.725,1,11,6.5,7.2,37],
-    [14.6,1,9.125,7.5,7.5,37],
-    [143.6,1,14.4,10.9,14.5,37]
+    [134.6,.75,8,11,18,37],
+    [175,.75,12.6,16.3,14.17,37],
+    [24.725,.75,11,6.5,7.2,37],
+    [14.6,.75,9.125,7.5,7.5,37],
+    [143.6,.75,14.4,10.9,14.5,37]
   ]);
-  near(totalBounds('air-fryer').x[0],1);
-  near(totalBounds('rice-cooker').x[0]-totalBounds('air-fryer').x[1],1);
+  near(totalBounds('air-fryer').x[0],175);
+  near(totalBounds('air-fryer').x[0]-totalBounds('mixer').x[1],17);
   near(totalBounds('toaster').x[0]-totalBounds('rice-cooker').x[1],1);
   near(80.5-totalBounds('toaster').x[1],44.775);
   near(totalBounds('vitamix').x[0]-108.5,26.1);
   near(totalBounds('mixer').x[0]-totalBounds('vitamix').x[1],1);
-  near(25.5 - Math.max(...row.map(e => totalBounds(e.id).z[1])), 8.2);
+  near(25.5 - Math.max(...row.map(e => totalBounds(e.id).z[1])), 8.45);
   const all = m.plan.equipment.map(e=>totalBounds(e.id));
   all.forEach((p,i)=>all.slice(i+1).forEach(q=>assert.equal(overlap(p,q),false)));
   for (const e of m.plan.equipment.filter(e=>e.bottom===32.75)) {
@@ -306,23 +306,23 @@ test('Six varied front-row cans and three distinct gold sink fixtures clear phys
   }
 });
 
-test('Seven approved bases have full-size carcasses, four triple drawer banks and exposed appliance fronts', () => {
+test('Seven approved bases have full-size carcasses, five triple drawer banks and exposed dishwasher', () => {
   const m = build(), run = m.group.children.filter(p => p.userData.nominalInches);
   assert.deepEqual(run.map(p => p.userData.nominalInches), [
-    [159, 0, 30, 24, 108], [0, 0, 30, 24, 35.5], [30, 0, 24, 24, 35.5], [54, 0, 24, 24, 35.5],
+    [159, 0, 30, 24, 35.5], [0, 0, 30, 24, 35.5], [30, 0, 24, 24, 35.5], [54, 0, 24, 24, 35.5],
     [78, 0, 33, 24, 35.5], [111, 0, 24, 24, 35.5],
     [135, 0, 24, 24, 35.5]
   ]);
-  for (const id of ['entry-drawer-bank', 'left-drawer-bank', 'right-drawer-bank', 'prep-base-1'])
+  for (const id of ['entry-drawer-bank', 'left-drawer-bank', 'right-drawer-bank', 'prep-base-1', 'end-drawer-bank'])
     assert.equal(m.parts.filter(p => new RegExp(`^${id}-drawer-\\d$`).test(p.name)).length, 3);
   assert.equal(m.parts.filter(p => /^sink-base-door-\d$/.test(p.name)).length, 2);
   assert.equal(m.parts.filter(p => /^sink-base-drawer-\d$/.test(p.name)).length, 0);
-  for (const id of ['dishwasher', 'speed-oven-oven', 'speed-oven-microwave']) {
+  for (const id of ['dishwasher']) {
     near(bounds(m.find(`${id}-appliance-front`)).z[1], 24);
     assert.equal(m.find(`${id}-appliance-front`).material.color, '#b9b0a0');
   }
-  near(bounds(m.find('speed-oven-right')).x[1], 189);
-  near(bounds(m.find('speed-oven-toe')).y[0], 0);
+  near(bounds(m.find('end-drawer-bank-right')).x[1], 189);
+  near(bounds(m.find('end-drawer-bank-toe')).y[0], 0);
   near(bounds(m.find('dishwasher-pull')).z[1], 25.125);
 });
 
@@ -401,20 +401,14 @@ test('All cleaning panel fronts share pantry line, retaining OPEN lower equipmen
   }
 });
 
-test('Retained constituent geometry: DW contact, hinged uppers, back-panel broom, far-end dock, paint and shell', () => {
+test('Retained constituent geometry: DW contact, standard end drawers, back-panel broom, far-end dock, paint and shell', () => {
   const m = build(), b = name => bounds(m.find(name));
   // Intentional cabinet carcass contact, no extra strip between DW and sink.
   near(b('dishwasher-right').x[1], b('sink-base-left').x[0]);
   near(b('left-drawer-bank-right').x[1], b('dishwasher-left').x[0]);
-  for (const name of ['upper-door-0', 'upper-door-1']) {
-    near(b(`speed-oven-${name}`).y[0], 63);
-    near(b(`speed-oven-${name}`).y[1], 107);
-    const handle = b(`speed-oven-${name}-vertical-handle`);
-    near(handle.y[1] - handle.y[0], 6);
-    near(handle.x[1] - handle.x[0], .5);
-  }
-  assert.equal(m.parts.filter(p => /^speed-oven-upper-door-\d-hinge-/.test(p.name)).length, 6);
-  assert.equal(m.parts.some(p => /^speed-oven-(upper-pull|upper-front|tower-drawer-[23])/.test(p.name)), false);
+  near(b('end-drawer-bank-left').y[1], 35.5);
+  assert.equal(m.parts.filter(p => /^end-drawer-bank-drawer-\d$/.test(p.name)).length, 3);
+  assert.equal(m.parts.some(p => /speed-oven|microwave|tower/i.test(p.name)), false);
   const head = b('broom-head-proxy'), shaft = b('broom-handle-proxy');
   near(head.y[0], 10); near(shaft.y[1] - head.y[0], 38);
   near(head.x[1] - head.x[0], 17);
@@ -430,7 +424,7 @@ test('Retained constituent geometry: DW contact, hinged uppers, back-panel broom
   const dock = b('dreame-dock-proxy');
   assert.ok(dock.x[0] > b('pantry-shelf-upright-3').x[1], 'in far-end bay, not entry bay');
   near(b('pantry-shelf-right').x[0] - dock.x[1], 1.25);
-  near(dock.z[0] - b('speed-oven-tower-drawer-0-pull').z[1], 49.475);
+  near(dock.z[0] - b('end-drawer-bank-drawer-0-pull').z[1], 49.475);
   const window = m.plan.openings.find(o => o.id === 'south-window');
   assert.deepEqual([window.catalogSize, window.frameWidth, window.frameHeight, window.width, window.height, window.sill], ['3060',35.5,71.5,36,72,25]);
   near(b('south-window-frame-top').y[1], 96.75);
@@ -441,7 +435,7 @@ test('Retained constituent geometry: DW contact, hinged uppers, back-panel broom
       assert.equal(overlap(bounds(p), bounds(fixture)), false, `${p.name}/${fixture.name}`);
   assert.equal(m.find('wall-east-south').material.color, '#D1C7B8');
   assert.equal(m.find('south-window-casing-head').material.color, '#FFFFFF');
-  assert.notEqual(m.find('speed-oven-left').material, m.find('south-window-casing-head').material);
+  assert.notEqual(m.find('end-drawer-bank-left').material, m.find('south-window-casing-head').material);
   for (const side of ['east','west']) near(b(`wall-${side}-south`).z[1], 90);
   near(b('wall-south').x[0], -5); near(b('wall-south').x[1], 196);
   // Disjoint shell constituent volumes: corner tails are not duplicate walls.
@@ -451,7 +445,7 @@ test('Retained constituent geometry: DW contact, hinged uppers, back-panel broom
 
 test('East sill rises above counter with ceiling-safe heads, clear trim and two crank proxies', () => {
   const m = build();
-  assert.equal(m.parts.filter(p => /-glass$/.test(p.name) && !p.name.startsWith('speed-oven')).length, 4);
+  assert.equal(m.parts.filter(p => /-glass$/.test(p.name)).length, 4);
   assert.equal(m.parts.filter(p => /-crank-grip$/.test(p.name)).length, 2);
   assert.equal(m.parts.filter(p => /^east-shared-mullion-/.test(p.name)).length, 2);
   near(bounds(m.find('east-window-2-frame-bottom')).y[0],49);
@@ -496,40 +490,34 @@ test('Physical staggered hardwood planks and grid sit at finished floor; inspect
   near(bounds(m.find('passage-head')).y[0], 96);
 });
 
-test('South-end tower has separate low regular oven and microwave proxies; counter and trim stay clear', () => {
-  const m = build(), appliance = bounds(m.find('speed-oven-oven-appliance-front'));
-  near(appliance.y[0], 12); near(appliance.y[1], 40);
-  near(appliance.x[1]-appliance.x[0],28.5);
-  const micro = bounds(m.find('speed-oven-microwave-appliance-front'));
-  near(micro.y[0],44); near(micro.y[1],62);
-  near(bounds(m.find('speed-oven-microwave-dish-tray')).y[1],47);
-  assert.equal(m.plan.appliances.microwave.ownerReachConfirmed,false);
-  assert.equal(m.plan.appliances.speedOven,undefined);
-  assert.equal(m.parts.filter(p=>/^speed-oven-(oven|microwave)-appliance-front$/.test(p.name)).length,2);
-  const fronts = m.parts.filter(p=>/^speed-oven-(tower-drawer-\d|upper-door-\d|between-appliances-rail|.*-support)$/.test(p.name));
-  for(const name of ['oven','microwave']) {
-    const front = bounds(m.find(`speed-oven-${name}-appliance-front`));
-    for(const p of fronts) assert.equal(overlap(front,bounds(p)),false,p.name);
-    const body = bounds(m.find(`speed-oven-${name}-body`));
-    for(const p of fronts) assert.equal(overlap(body,bounds(p)),false,`${name} body/${p.name}`);
-    const support = bounds(m.find(`speed-oven-${name}-support`));
-    near(support.y[1]-support.y[0],.75);
-    near(body.y[0]-support.y[1],0);
-    for(const suffix of ['glass','controls','pull']) assert.ok(m.find(`speed-oven-${name}-${suffix}`));
+test('Entire south tower is replaced by a standard thirty-inch drawer base and clear volume above', () => {
+  const m = build(), b = name => bounds(m.find(name));
+  assert.equal(Object.keys(m.plan.appliances).some(key => /oven|micro/i.test(key)), false);
+  assert.equal(m.plan.ovenTower, undefined);
+  const nodes = node => [node, ...node.children.flatMap(nodes)];
+  assert.equal(nodes(m.group).some(p => /oven|micro|tower/i.test(p.name || '')), false);
+  const cabinet = m.group.children.find(p => p.name === 'end-drawer-bank');
+  assert.deepEqual(cabinet.userData.nominalInches, [159,0,30,24,35.5]);
+  for (const p of cabinet.children) assert.ok(bounds(p).y[1] <= 35.5 + 1e-6, p.name);
+  for (let i=0;i<3;i++) {
+    const end=b(`end-drawer-bank-drawer-${i}`), entry=b(`entry-drawer-bank-drawer-${i}`);
+    for (const axis of ['y','z']) end[axis].forEach((v,j)=>near(v,entry[axis][j]));
+    near(end.x[1]-end.x[0],29.75);
+    assert.ok(m.find(`end-drawer-bank-drawer-${i}-pull`));
   }
-  assert.equal(overlap(appliance,micro),false);
-  near(bounds(m.find('speed-oven-left')).y[1], 108);
-  assert.equal(m.parts.filter(p => /^speed-oven-tower-drawer-\d$/.test(p.name)).length, 1);
-  near(bounds(m.find('counter-left')).x[0], 0);
-  near(bounds(m.find('counter-right')).x[1], 159);
-  near(bounds(m.find('speed-oven-left')).x[0],159);
-  near(bounds(m.find('south-window-casing-left')).z[0] - bounds(m.find('speed-oven-oven-pull')).z[1],1.375);
-  for (const p of m.parts.filter(p=>p.name.startsWith('speed-oven-')))
-    for (const q of m.parts.filter(q=>/^(south-window-|east-window|east-casing|east-shared|east-sill|east-tile|backsplash-outlet)/.test(q.name) || m.plan.equipment.some(e=>q.parent.name===e.id)))
+  // Every physical mesh, not a component label: no carcass, cap, wall or
+  // inspection-only mask survives in the former upper volume.
+  const clear = { x:[159,188.5], y:[37.001,108], z:[.501,25.5] };
+  for (const p of m.parts.filter(p=>p.parent.name!=='air-fryer'))
+    assert.equal(overlap(clear,bounds(p)),false,p.name);
+  near(b('counter-left').x[0],0); near(b('counter-right').x[1],189);
+  near(b('counter-right').y[1],37);
+  for (let x=.25;x<189;x+=.5)
+    assert.equal(m.parts.filter(p=>p.name.startsWith('counter-') && x>bounds(p).x[0] && x<bounds(p).x[1] && bounds(p).z[1]>=25.5-1e-6).length,1,`continuous front at ${x}`);
+  near(b('south-window-casing-left').z[0]-b('counter-right').z[1],1);
+  for (const p of cabinet.children)
+    for (const q of m.parts.filter(q=>/^(south-window-|counter-|east-tile)/.test(q.name)))
       assert.equal(overlap(bounds(p),bounds(q)),false,`${p.name}/${q.name}`);
-  for (const p of m.parts.filter(p => p.name.startsWith('speed-oven-')))
-    for (const slab of m.parts.filter(p => p.name.startsWith('counter-')))
-      assert.equal(overlap(bounds(p), bounds(slab)), false, `${p.name}/${slab.name}`);
 });
 
 test('2D mode can hide 3D controls without an overriding inline display', () => {
@@ -544,13 +532,13 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
   const m = build(), b = name => bounds(m.find(name));
   const slabs=m.parts.filter(p=>p.name.startsWith('east-tile-backsplash-'));
   const splash=b('east-tile-backsplash-0');
-  near(splash.x[0],0); near(splash.x[1],159);
+  near(splash.x[0],0); near(splash.x[1],189);
   near(splash.y[0],37); near(splash.y[1],48);
   near(splash.z[0],0); near(splash.z[1],.5);
   assert.notEqual(slabs[0].material,m.find('counter-left').material);
   // Sample the complete finished face, including headspace and exposed piers.
   const trim=b('east-casing-head'), sill=b('east-sill-edge');
-  for(let x=.25;x<159;x+=.5) for(let y=37.25;y<108;y+=.5) {
+  for(let x=.25;x<189;x+=.5) for(let y=37.25;y<108;y+=.5) {
     const excluded=x>trim.x[0]&&x<trim.x[1]&&y>sill.y[0]&&y<trim.y[1];
     assert.equal(slabs.filter(p=>{const q=bounds(p);return x>q.x[0]&&x<q.x[1]&&y>q.y[0]&&y<q.y[1];}).length,excluded?0:1,`${x}/${y}`);
   }
@@ -563,13 +551,13 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
     assert.equal(overlap(splash,bounds(p)),false,p.name);
   for(const p of m.parts.filter(p=>['air-fryer','rice-cooker','toaster'].includes(p.parent.name))) {
     assert.equal(overlap(splash,bounds(p)),false,p.name);
-    for(const tower of m.parts.filter(p=>/^speed-oven-/.test(p.name)))
-      assert.equal(overlap(bounds(p),bounds(tower)),false,`${p.name}/${tower.name}`);
+    for(const base of m.parts.filter(p=>/^end-drawer-bank-/.test(p.name)))
+      assert.equal(overlap(bounds(p),bounds(base)),false,`${p.name}/${base.name}`);
   }
   const fryer=m.plan.equipment.find(e=>e.id==='air-fryer');
-  near(fryer.x,1); near(fryer.x+fryer.width,13.6);
-  near(fryer.y-splash.z[1],.5);
-  near(80.5-fryer.x-fryer.width,66.9);
+  near(fryer.x,175); near(fryer.x+fryer.width,187.6);
+  near(fryer.y-splash.z[1],.25);
+  near(188.5-fryer.x-fryer.width,.9);
   const row = m.plan.equipment.filter(e=>e.bottom===37);
   const windowParts = m.parts.filter(p=>/^south-window-/.test(p.name));
   for (const e of row)
@@ -594,12 +582,49 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
   assert.ok(shelves.length>40);
   for (const p of shelves) {
     assert.equal(p.material.color,'#FFFFFF',p.name);
-    assert.notEqual(p.material,m.find('speed-oven-left').material);
+    assert.notEqual(p.material,m.find('end-drawer-bank-left').material);
   }
-  assert.equal(m.find('speed-oven-left').material.color,'#E6DECE');
+  assert.equal(m.find('end-drawer-bank-left').material.color,'#E6DECE');
   assert.equal(m.find('wall-south').material.color,'#D1C7B8');
   const broomParts=m.parts.filter(p=>/^broom-/.test(p.name));
   for (const p of broomParts)
     assert.equal(overlap(bounds(p),b('cleaning-alcove-back')),false,p.name);
   near(b('broom-hook-tip').z[1],b('broom-handle-proxy').z[0]);
+});
+
+test('South return shares its 2D footprint and restores visible tile through camera changes', () => {
+  const m=build(), svg=require('../assets/js/prep-kitchen-plan.js').renderPlan(m.plan);
+  assert.match(svg,/data-finish="south-tile-backsplash"/);
+  for(const s of m.plan.backsplash.south.segments.filter(s=>s.bottom===37))
+    assert.ok(svg.includes(`<rect x="188.5" y="${s.y}" width="0.5" height="${s.depth}"`));
+  for(const view of ['Top','Window','Sink','Room']) {
+    m.setView(view);
+    for(const p of m.parts.filter(p=>/^south-tile-|^air-fryer-/.test(p.name)))
+      assert.equal(p.visible,true,`${view}/${p.name}`);
+  }
+});
+
+test('South tile wraps the exposed wall without burying trim or intersecting equipment', () => {
+  const m=build(), slabs=m.parts.filter(p=>/^south-tile-backsplash-/.test(p.name));
+  assert.equal(slabs.length,3);
+  for(let z=.75;z<74;z+=.5) for(let y=37.25;y<108;y+=.5) {
+    const excluded=z>26.5&&z<69.5&&y<100.5;
+    assert.equal(slabs.filter(p=>{const q=bounds(p); return z>q.z[0]&&z<q.z[1]&&y>q.y[0]&&y<q.y[1];}).length,excluded?0:1,`${z}/${y}`);
+  }
+  for(const slab of slabs) {
+    const b=bounds(slab); near(b.x[0],188.5); near(b.x[1],189);
+    for(const p of m.parts.filter(p=>/^(south-window-|east-tile-|pantry-shelf-)/.test(p.name)))
+      assert.equal(overlap(b,bounds(p)),false,`${slab.name}/${p.name}`);
+  }
+  near(bounds(slabs[0]).z[0],bounds(m.find('east-tile-backsplash-0')).z[1]);
+  const row=m.plan.equipment.filter(e=>e.bottom===37);
+  assert.equal(row.length,5);
+  const obstacles=m.parts.filter(p=>/^(south-window-|east-window-|east-casing|east-shared|east-sill|backsplash-outlet-|east-tile-|south-tile-|faucet-|soap-|drinking-water-)/.test(p.name));
+  for(const e of row) {
+    near(e.y,.75);
+    assert.ok(e.y+e.depth<=25.5);
+    for(const p of m.parts.filter(p=>p.parent.name===e.id))
+      for(const q of obstacles) assert.equal(overlap(bounds(p),bounds(q)),false,`${p.name}/${q.name}`);
+  }
+  near(25.5-(.75+16.3),8.45);
 });

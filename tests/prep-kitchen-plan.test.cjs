@@ -26,8 +26,8 @@ test('Prep Kitchen standalone room retains the corrected 189 by 90 inch clear sh
   assert.equal(eastWindows[2].start - (eastWindows[1].start + eastWindows[1].width), 3);
   assert.equal(eastWindows[1].start + eastWindows[1].width / 2, 94.5);
   assert.equal(plan.openings.find(opening => opening.id === 'south-window').width, 36);
-  assert.equal(plan.fixtures.find(fixture => fixture.id === 'speed-oven').y, 0);
-  assert.equal(plan.fixtures.find(fixture => fixture.id === 'speed-oven').width, 30);
+  assert.equal(plan.fixtures.find(fixture => fixture.id === 'end-drawer-bank').y, 0);
+  assert.equal(plan.fixtures.find(fixture => fixture.id === 'end-drawer-bank').width, 30);
   assert.equal(plan.fixtures.find(fixture => fixture.id === 'left-drawer-bank').width, 24);
   assert.equal(plan.fixtures.find(fixture => fixture.id === 'sink-base').width, 33);
   assert.equal(plan.fixtures.find(fixture => fixture.id === 'sink-base').x + 16.5, plan.room.width / 2);
@@ -38,13 +38,13 @@ test('Prep Kitchen standalone room retains the corrected 189 by 90 inch clear sh
   const run = plan.fixtures.filter(f => f.y === 0 && !['counter-run', 'sink-basin'].includes(f.id)).sort((a,b)=>a.x-b.x);
   assert.deepEqual(run.map(f=>[f.id,f.x,f.width]), [
     ['entry-drawer-bank',0,30], ['left-drawer-bank',30,24], ['dishwasher',54,24],
-    ['sink-base',78,33], ['right-drawer-bank',111,24], ['prep-base-1',135,24], ['speed-oven',159,30]
+    ['sink-base',78,33], ['right-drawer-bank',111,24], ['prep-base-1',135,24], ['end-drawer-bank',159,30]
   ]);
   run.forEach((f,i)=>assert.equal(f.x+f.width,i===run.length-1 ? 189 : run[i+1].x));
-  assert.deepEqual(plan.ovenTower, { x:159,y:0,width:30,depth:24,height:108 });
-  assert.deepEqual(run.filter(f=>/drawer-bank|prep-base/.test(f.id)).map(f=>f.width),[30,24,24,24]);
+  assert.equal(plan.ovenTower, undefined);
+  assert.deepEqual(run.filter(f=>/drawer-bank|prep-base/.test(f.id)).map(f=>f.width),[30,24,24,24,30]);
   const counter = plan.fixtures.find(f=>f.id==='counter-run');
-  assert.equal(counter.x,0); assert.equal(counter.x+counter.width,159);
+  assert.equal(counter.x,0); assert.equal(counter.x+counter.width,189);
   assert.equal(plan.fixtures.find(fixture => fixture.id === 'cleaning-alcove').width, 48);
   assert.equal(plan.storage.cleaningAlcove.clearWidth, 46.5);
   assert.equal(plan.fixtures.find(fixture => fixture.id === 'pantry-shelf').width, 141);
@@ -79,7 +79,7 @@ test('Prep Kitchen 2D SVG stays dimensioned and rooted in the live layout', () =
   assert.match(svg, /data-fixture="prep-base-1"/);
   assert.match(svg, /<rect x="135" y="0" width="24" height="24" class="drawer-bank" data-fixture="prep-base-1"/);
   assert.match(svg, /<rect x="0" y="0" width="30" height="24" class="drawer-bank" data-fixture="entry-drawer-bank"/);
-  assert.equal((svg.match(/class="fixture-name"\s*>Drawers<\/text>/g) || []).length, 4);
+  assert.equal((svg.match(/class="fixture-name"\s*>Drawers<\/text>/g) || []).length, 5);
   assert.match(svg, /class="fixture-name"\s*>Sink<\/text>/);
   assert.doesNotMatch(svg, /class="fixture-name"\s*>Base<\/text>/);
   assert.equal((svg.match(/class="small"\s*>33&quot;<\/text>/g) || []).length, 1);
@@ -102,9 +102,11 @@ test('Prep Kitchen 2D SVG stays dimensioned and rooted in the live layout', () =
   assert.equal((svg.match(/data-storage="cleaning-end-panel" data-front="74"/g) || []).length, 2);
   assert.match(svg, /one4329F unit10.5 W ×10.8 D ×43.5 H/);
   assert.match(svg, /shelf undersides32\/46\/60\/74\/88\/100/);
-  assert.match(svg, /oven12–40 AFF; separate microwave44–62, dish load47/);
+  assert.match(svg, /End drawers30 ×24 ×35.5/);
+  assert.match(svg, /main-kitchen microwave future only, not placed/);
+  assert.doesNotMatch(svg, /Micro\+storage|speed-oven|dish load47|hinged storage doors|tower/i);
   assert.equal((svg.match(/data-opening="east-window-/g) || []).length, 3);
-  assert.match(svg, /data-fixture="speed-oven"/);
+  assert.match(svg, /<rect x="159" y="0" width="30" height="24" class="drawer-bank" data-fixture="end-drawer-bank"/);
   assert.match(svg, /data-grid-inches="12"/);
   assert.doesNotMatch(svg, /undefined|NaN/);
 });
@@ -116,20 +118,20 @@ test('Approved option 2 tiles exactly 189 nominal inches without fillers; sink s
     ['entry-drawer-bank', 0, 30], ['left-drawer-bank', 30, 24],
     ['dishwasher', 54, 24], ['sink-base', 78, 33],
     ['right-drawer-bank', 111, 24], ['prep-base-1', 135, 24],
-    ['speed-oven', 159, 30]
+    ['end-drawer-bank', 159, 30]
   ]);
   let end = 0;
   for (const item of run) {
     assert.equal(item.x, end, `${item.id} must abut its neighbor`);
     assert.equal(item.depth, 24);
-    assert.equal(item.height, item.id === 'speed-oven' ? 108 : 35.5);
+    assert.equal(item.height, 35.5);
     assert.ok([24, 27, 30, 33].includes(item.width));
     assert.ok(!['filler', 'hinged-base'].includes(item.type));
     end = item.x + item.width;
   }
   assert.equal(end, plan.room.width);
-  const drawers = run.filter(item => ['entry-drawer-bank', 'left-drawer-bank', 'right-drawer-bank', 'prep-base-1'].includes(item.id));
-  assert.deepEqual(drawers.map(item => item.width), [30, 24, 24, 24]);
+  const drawers = run.filter(item => ['entry-drawer-bank', 'left-drawer-bank', 'right-drawer-bank', 'prep-base-1', 'end-drawer-bank'].includes(item.id));
+  assert.deepEqual(drawers.map(item => item.width), [30, 24, 24, 24, 30]);
   assert.ok(drawers.every(item => item.width <= 33));
   const dw = run.find(f => f.id === 'dishwasher'), sink = run.find(f => f.id === 'sink-base');
   assert.equal(dw.x + dw.width, sink.x, 'dishwasher directly abuts sink with no intervening cabinet');
@@ -162,7 +164,8 @@ test('Approved option 2 tiles exactly 189 nominal inches without fillers; sink s
   }
   const passage = plan.openings.find(item => item.id === 'kitchen-passage');
   assert.ok(passage.start >= counter.depth && passage.start + passage.width <= 70);
-  assert.deepEqual(plan.ovenTower, Object.fromEntries(['x', 'y', 'width', 'depth', 'height'].map(key => [key, run.find(item => item.id === 'speed-oven')[key]])));
+  assert.equal(plan.ovenTower, undefined);
+  assert.equal(Object.keys(plan.appliances).some(key => /oven|micro/i.test(key)), false);
   const invalid = layout.createPlan();
   invalid.fixtures.find(item => item.id === 'pantry-shelf').width += 1;
   assert.throws(() => layout.validatePlan(invalid), /pantry-shelf extends outside/);
@@ -248,7 +251,7 @@ test('2D hardwood and exact center/opposite window operations preserve nominal o
   const floor = svg.indexOf('data-flooring="hardwood"');
   const planks = svg.indexOf('fill="url(#prep-hardwood)"');
   const grid = svg.indexOf('fill="url(#prep-grid)"');
-  const bases = svg.indexOf('data-fixture="speed-oven"');
+  const bases = svg.indexOf('data-fixture="end-drawer-bank"');
   assert.ok(floor < planks && planks < grid && grid < bases, 'grid and opaque cabinet footprints draw above hardwood');
   assert.match(svg, /Fixed = picture · Crank = operable casement/);
   assert.match(svg, /Nominal study openings/);

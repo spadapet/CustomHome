@@ -9,21 +9,31 @@ whole-house geometry or saved layouts below. Dimensions are inches.
 |---|---|
 | Clear shell | 189 W × 90 D × 108 H; east up |
 | Walls/passage | East/south/west 7; north kitchen wall 5; passage 30 |
-| East base run | Drawers 0/30, 30/24; exposed dishwasher 54/24; sink 78/33; drawers 111/24, 135/24; tower 159/30 (start/width) |
-| Sink/counter | Sink center 94.5; basin 28 × 16; counter x0–159, depth 25.5, top 37 |
-| Oven/microwave tower | 30 W × 24 D × 108 H; oven fascia 12–40 AFF; separate microwave 44–62, modeled dish-loading surface 47 AFF |
+| East base run | Drawers 0/30, 30/24; exposed dishwasher 54/24; sink 78/33; drawers 111/24, 135/24, 159/30 (start/width); all24 deep ×35.5 high |
+| Sink/counter | Sink center 94.5; basin 28 × 16; continuous counter x0–189, depth 25.5, top 37 |
+| End drawer bank | 30 W ×24 D ×35.5 H, matching three-drawer profiles/hardware; no full-height cabinet, prep oven or microwave; clear above counter37 to108 |
 | East window bank | Three nominal 36 × 48; starts 37.5/76.5/115.5; sill 49/head 97; 3-inch mullions; center crank casement |
 | South window | Catalog 3060 proxy: frame 35.5 × 71.5, minimum flanged RO 36 × 72; opening sill 25/head 97 |
 | Open cleaning | 48 W × 20 D; 46.5 clear; full-height exposed panels aligned at 16 nominal depth |
 | Pantry | 141 W × 16 D; white boards 15.5 deep; shelf undersides 32/46/60/74/88/100, cap 107.25–108 |
 | Floor dock | Owner-reported 13.4 W × 18 D × 23.2 H, rotated 90°; x169–187, y74.6–88; storage pose only |
-| Static aisles | Pantry 48.5; cleaning reserve 44.5; dock to tower pulls 49.475 |
-| Base/finishes | White flat base 8 H × .75; white trim/shelves, Accessible Beige walls, hardwood, warm-white east backsplash |
+| Static aisles | Pantry 48.5; cleaning reserve 44.5; dock to base pulls25.125 is49.475; passage30 limiting |
+| Base/finishes | White flat base8 H ×.75: x0/y25.5–33 and63–74, x188.25/y25.5–74; derived from counter25.5 and shelf front74. White trim/shelves, Accessible Beige walls, hardwood; warm-white2×4 east tile x0–189,AFF37–108 around unchanged windows/trim |
 
 These are nominal study dimensions, not approved cutouts, fabrication or
 operating clearances. The exact cabinet sum leaves no scribe allowance.
-Selected sink minimum cabinet size, oven/microwave installation and owner
-reach are unverified. Dock approach is blocked by a retained support;
+Owner correction removes the entire prep wall cabinet and microwave.
+Main-kitchen microwave future only: no location supplied or modeled.
+Five drawer banks30/24/24/24/30 total132, maximum33; cabinet0–159 stays fixed.
+Air fryer moves south/right to x175–187.6,17 beyond mixer143.6–158 and .9
+from south tile face188.5. Blender134.6–142.6, rice14.6–23.725 and
+toaster24.725–35.725 retain x positions. All five move .25 rearward to z.75,
+bottom37; .25 rear envelope gap to east tile and8.45 minimum counter-front margin.
+Blender envelope meets trim face.75 without positive overlap; constituent geometry clears trim/outlets.
+Matching warm-white2×4 running-bond south tile,1/16 grout: x188.5–189,z.5–74,
+AFF37–108, excluding casing/opening z26.5–69.5 below100.5; butts east tile,
+stops at pantry front74, no tile behind shelves. White window trim stays exposed.
+Selected sink minimum cabinet size remains unverified. Dock approach is blocked by a retained support;
 turning, docking and lid access require an approved bay/support design.
 All small appliances are storage/display only; relocate before use.
 High shelves need suitable access, never walking. Window ordering,

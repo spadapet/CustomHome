@@ -22,9 +22,9 @@
         { id: 'south-window', wall: 'east', start: 30, width: 36, height: 72, sill: 25, type: 'window', label: 'South window', manufacturer: 'Andersen', series: '100 Series', material: 'Fibrex', windowStyle: 'casement', operation: 'crank', dimensionBasis: 'catalog-minimum-rough-opening', catalogSize: '3060', frameWidth: 35.5, frameHeight: 71.5, frameInset: .25, sizingVerified: true, productVerified: false }
       ],
       fixtures: [
-        { id: 'counter-run', x: 0, y: 0, width: 159, depth: 25.5, height: 1.5, bottom: 35.5 },
+        { id: 'counter-run', x: 0, y: 0, width: 189, depth: 25.5, height: 1.5, bottom: 35.5 },
         { id: 'sink-basin', x: 80.5, y: 4, width: 28, depth: 16, height: 1.5, bottom: 37 },
-        { id: 'speed-oven', x: 159, y: 0, width: 30, depth: 24, height: 108 },
+        { id: 'end-drawer-bank', x: 159, y: 0, width: 30, depth: 24, height: 35.5 },
         { id: 'entry-drawer-bank', x: 0, y: 0, width: 30, depth: 24, height: 35.5 },
         { id: 'left-drawer-bank', x: 30, y: 0, width: 24, depth: 24, height: 35.5 },
         { id: 'dishwasher', x: 54, y: 0, width: 24, depth: 24, height: 35.5 },
@@ -34,7 +34,6 @@
         { id: 'cleaning-alcove', x: 0, y: 70, width: 48, depth: 20, height: 108 },
         { id: 'pantry-shelf', x: 48, y: 74, width: 141, depth: 16, height: 108 }
       ],
-      ovenTower: { x: 159, y: 0, width: 30, depth: 24, height: 108 },
       sink: { x: 78, y: 4, width: 33, depth: 16, centerX: 94.5, bowl: '33-inch sink base centered on the east wall; 28-inch basin proxy; selected sink minimum 33-inch cabinet unverified' },
       finishes: { wall: '#D1C7B8', wallName: 'Sherwin-Williams Accessible Beige SW 7036 (screen approximation)', cabinetry: '#E6DECE', countertop: '#F4EFE5', trim: '#FFFFFF', sink: '#b9b0a0', hardware: '#b18a43', flooring: { material: 'hardwood', intent: 'Subtle natural hardwood planks in 2D and 3D; species, board size and installation unselected' } },
       appliances: {
@@ -51,10 +50,6 @@
       counterToUtilityInches: cleaning.y - (counter.y + counter.depth),
       passageWidthInches: plan.openings.find(o => o.id === 'kitchen-passage').width
     };
-    // Representative fascias, NOT manufacturer cutouts or approved reach.
-    // Fixture id "speed-oven" is retained only for saved/test compatibility.
-    plan.appliances.wallOven = { label: 'Regular wall oven', nominalWidth: 30, width: 28.5, depth: 22.75, bottom: 12, height: 28, proxy: true, productVerified: false };
-    plan.appliances.microwave = { label: 'Microwave', width: 26, trimWidth: 28.5, depth: 22.75, bottom: 44, height: 18, dishLoad: 47, proxy: true, productVerified: false, ownerReachConfirmed: false };
     plan.storage = {
       cleaningAlcove: { width: 48, clearWidth: 46.5, depth: 20, height: 108, openFront: true,
         upperBottom: 72, shelfLevels: [72, 90, 100],
@@ -79,18 +74,18 @@
       equipment('bissell-4329f', 'BISSELL 4329F', '4329F', 24, 78.5, 10.5, 10.8, 43.5, 0, 'vacuum', 'Owner image: unit only, 10 lb; tray and charging/service space unverified'),
       equipment('crockpot', 'CROCK-POT', 'CPSCRM20-BP', 51, 80.5, 9.9, 8.3, 7.9, 32.75, 'slow-cooker', 'https://www.crock-pot.com/slow-cookers/3-quart-under/crock-pot-2-quart-classic-slow-cooker-small-slow-cooker-black/SAP_2121313.html'),
       equipment('coffee-maker', 'COFFEE MAKER', 'Keurig K-Mini', 68, 78.1, 4.5, 11.3, 12.1, 32.75, 'coffee', 'https://www.keurig.com/Home-Coffee-Makers/K-Mini%C2%AE-Single-Serve-Coffee-Maker/p/K-Mini-Coffee-Maker'),
-      equipment('vitamix', 'VITAMIX', 'E310', 134.6, 1, 8, 11, 18, 37, 'blender', 'https://www.vitamix.com/vr/en_us/products/e310'),
-      equipment('air-fryer', 'AIR FRYER', 'Ninja AF181', 1, 1, 12.6, 16.3, 14.17, 37, 'air-fryer', 'https://www.sharkninja.com/ninja-air-fryer-pro-xl-6-in-1/AF181.html'),
-      equipment('toaster', 'TOASTER', 'Cuisinart CPT-122', 24.725, 1, 11, 6.5, 7.2, 37, 'toaster', 'https://www.cuisinart.com/discontinued-2-slice-compact-toaster/CPT-122.html'),
-      equipment('rice-cooker', 'RICE COOKER', 'Zojirushi NHS-06', 14.6, 1, 9.125, 7.5, 7.5, 37, 'rice-cooker', 'https://store.zojirushi.com/products/nhs'),
-      equipment('mixer', 'MIXER', 'Hamilton Beach 63392', 143.6, 1, 14.4, 10.9, 14.5, 37, 'mixer', 'https://hamiltonbeach.com/7-speed-stand-mixer-4-quart-silver-63392')
+      equipment('vitamix', 'VITAMIX', 'E310', 134.6, .75, 8, 11, 18, 37, 'blender', 'https://www.vitamix.com/vr/en_us/products/e310'),
+      equipment('air-fryer', 'AIR FRYER', 'Ninja AF181', 175, .75, 12.6, 16.3, 14.17, 37, 'air-fryer', 'https://www.sharkninja.com/ninja-air-fryer-pro-xl-6-in-1/AF181.html'),
+      equipment('toaster', 'TOASTER', 'Cuisinart CPT-122', 24.725, .75, 11, 6.5, 7.2, 37, 'toaster', 'https://www.cuisinart.com/discontinued-2-slice-compact-toaster/CPT-122.html'),
+      equipment('rice-cooker', 'RICE COOKER', 'Zojirushi NHS-06', 14.6, .75, 9.125, 7.5, 7.5, 37, 'rice-cooker', 'https://store.zojirushi.com/products/nhs'),
+      equipment('mixer', 'MIXER', 'Hamilton Beach 63392', 143.6, .75, 14.4, 10.9, 14.5, 37, 'mixer', 'https://hamiltonbeach.com/7-speed-stand-mixer-4-quart-silver-63392')
     ];
     // Full exposed east face, excluding the existing white bank trim/sill.
     // Shared segments drive both views; nothing is added behind base cabinets.
     const bank = plan.openings.filter(o => o.id.startsWith('east-window'));
     const left = bank[0].start - 3.5, right = bank.at(-1).start + bank.at(-1).width + 3.5;
     const sillBottom = bank[0].sill - 1, headTop = bank[0].sill + bank[0].height + 3.5;
-    const counterEnd = plan.ovenTower.x;
+    const counterEnd = counter.x + counter.width;
     plan.backsplash = { x: 0, y: 0, width: counterEnd, depth: .5, bottom: 37, height: 71,
       finish: 'warm-white 2 x 4 inch running-bond tile', color: '#F6F2E9',
       groutColor: '#D9D3C9', tileWidth: 4, tileHeight: 2, groutWidth: .0625,
@@ -99,6 +94,15 @@
         { x: 0, bottom: sillBottom, width: left, height: headTop - sillBottom },
         { x: right, bottom: sillBottom, width: counterEnd - right, height: headTop - sillBottom },
         { x: 0, bottom: headTop, width: counterEnd, height: 108 - headTop }
+      ] };
+    // South return: butt the east tile at z.5, stop at pantry front74,
+    // and leave the entire white casing/opening rectangle uncovered.
+    plan.backsplash.wall = 'north';
+    plan.backsplash.south = { wall: 'east', x: 188.5, width: .5, bottom: 37, height: 71,
+      segments: [
+        { y: .5, depth: 26, bottom: 37, height: 63.5 },
+        { y: 69.5, depth: 4.5, bottom: 37, height: 63.5 },
+        { y: .5, depth: 73.5, bottom: 100.5, height: 7.5 }
       ] };
     // Proxy faceplates only, not a circuit/spacing/GFCI design.
     plan.outlets = [44, 64, 117].map((x, i) =>
@@ -118,8 +122,8 @@
     ];
     Object.assign(plan.equipment[0], { weightLb: 10, dimensionBasis: 'owner-image-unit-only', trayVerified: false });
     plan.windowIntent = 'Andersen 100 Series Fibrex: east fixed picture / CENTER crank casement / fixed picture, nominal 36 x48 study openings, raised sill49/head97; reduced height preserves head, not verified product sizes. White sill edge48–49 leaves11 above counter37. Three faceplate proxies center43 AFF on solid backsplash; electrical spacing/circuits/GFCI pending, not approval. South single crank catalog3060: frame35.5 x71.5, minimum flanged RO36 x72, sill25/head97, frame25.25–96.75. Head casing100.5 below108 ceiling. Andersen 2024–25 single-casement chart pp1–2 retrieved2026-12-04; final handing/frame/flashing/order configuration pending. East units/joining, crank access and waterproof detail unverified.';
-    plan.notes = 'Standalone 189 x90 x108 inches, east up; exterior walls7, north kitchen wall5; passage30 x96. Same east wall, no moved opening: drawers0/30 and30/24, exposed DW54/24 touching sink78/33, drawers111/24 and135/24, FAR SOUTH END Oven+Micro tower159/30. Total189, no scribes; drawer widths30/24/24/24 total102, maximum33. Sink center94.5 unchanged. Tower30 W x24 D x108 H: separate regular30-nominal wall oven,28.5-wide fascia12–40 AFF; microwave26-wide body/28.5 trim44–62, modeled dish load47 AFF. One drawer4.25–11, .75 support panels, paired hinged upper doors63–107 with vertical handles. Representative proxies NOT standard cutouts or selected products; owner reach/loading requires confirmation, no universal reach claim. Product ventilation, support, bending/open-door access and landing pending. Counter x0–159 top37 depth25.5, basin80.5–108.5. White shelving/trim distinct from ivory cabinetry; SW7036 walls. Cleaning open48 x20 reserve,16-deep white panels, broom17 x38 flat on backing89.5; ONE4329F, tray pending. Pantry141 x16 x108, panels74–90, actual boards15.5 deep at74–89.5, backing89.5–90; shelf undersides32/46/60/74/88/100. Cleaning fronts match74 throughout height. Sideways dock nominal13.4 W x18 D x23.2 H, footprint x169–187,y74.6–88; entrance faces negative x. Base gap.75, backing gap1.5, end-panel gap1.25, overhead8.8. Dock-only static aisle49.475 to tower pulls25.125; closed-face pantry48.5/cleaning reserve44.5, passage30 limiting. Projections and occupied access are separate. Full350mm robot diameter13.78 exceeds dock width; no separate robot disk existed or is added. Centered robot envelope y74.410–88.190 leaves49.285 to tower pulls; support x153.375–154.125 blocks direct side approach at y74–89.5. STORAGE POSE ONLY, docking/turning/lid access pending; preserve supports pending approved opening/support redesign. White flat wall base8 high x.75 thick from finished hardwood0, no quarter-round; no duplicate behind cabinet plinths or passage33–63. Compass-west shelf wall (canonical south) has five scribed bays at z88.75–89.5, roomside of backing89.5–90; abuts sides/uprights. Cleaning base has lower3-inch relief x24–34.5 to z89.3 behind unchanged vacuum head; full8-inch white band above. West base visible in Room/Pantry; only Top cuts it with backing/upper shelves. Shelf loads/anchorage, hook, occupied retrieval, door/drawer motions and services require professional review. High shelves never walk-on. Local standalone only; saved layouts unchanged.';
-    plan.notes += ' Candidate equipment, not purchases: north/left fryer1–13.6, rice14.6–23.725, toaster24.725–35.725; south/right Vitamix134.6–142.6, mixer143.6–158. One-inch static gaps within both groups, tower gap1; basin gaps44.775 left/26.1 right. All five y1/bottom37 and sizes unchanged; maximum depth16.3 leaves8.2 to counter front. Tile x0–159,y0–.5,AFF37–108 excludes white bank trim/sill x34–155,AFF48–100.5; 2x4 running bond,1/16 grout. No tile behind tower/bases. Tile rear gap.5, trim gap.25; outlets44/64/117, center43 unchanged. South casing begins z26.5, tower handles end25.125: static gap1.375, crank reach/sweep pending. Finish concept only; substrate/joints/electrical review pending. Shelf Crock-Pot and K-Mini retained on32.75 top; coffee4.1 front/.1 rear,1.15 overhead; Crock-Pot6.5 front/.7 rear,5.35 overhead; six generic cans and three gold deck fixtures retained. All small appliances STORAGE/DISPLAY ONLY: pull forward or relocate before operation; one-inch gaps are NOT operating clearances. Heat/steam/vents/lids/fill/cords unverified, no shelf operation. Plumbing/tank/filter/soap services and window hand access require review.';
+    plan.notes = 'Standalone 189 x90 x108 inches, east up; exterior walls7, north kitchen wall5; passage30 x96. Owner correction: no prep oven or microwave, no full-height end cabinet. Main-kitchen microwave future only; no placement authorized or modeled. Same east wall: drawers0/30 and30/24, exposed DW54/24 touching sink78/33, drawers111/24,135/24,159/30. All bases24 deep x35.5 high; five drawer banks30/24/24/24/30 total132, maximum33. Total189, no scribes; fabrication fit pending. Sink center94.5 unchanged. Continuous counter x0–189 top37 depth25.5, basin80.5–108.5. White shelving/trim distinct from ivory cabinetry; SW7036 walls. Cleaning open48 x20 reserve,16-deep white panels, broom17 x38 flat on backing89.5; ONE4329F, tray pending. Pantry141 x16 x108, panels74–90, actual boards15.5 deep at74–89.5, backing89.5–90; shelf undersides32/46/60/74/88/100. Cleaning fronts match74 throughout height. Sideways dock nominal13.4 W x18 D x23.2 H, footprint x169–187,y74.6–88; entrance faces negative x. Base gap.75, backing gap1.5, end-panel gap1.25, overhead8.8. Dock-only static aisle49.475 to base pulls25.125; closed-face pantry48.5/cleaning reserve44.5, passage30 limiting. Projections and occupied access are separate. Full350mm robot diameter13.78 exceeds dock width; no separate robot disk added. Centered robot envelope y74.410–88.190 leaves49.285 to base pulls; support x153.375–154.125 blocks direct side approach at y74–89.5. STORAGE POSE ONLY, docking/turning/lid access pending; preserve supports pending approved opening/support redesign. White flat wall base8 high x.75 thick from finished hardwood0, no quarter-round; exposed end runs start at counter depth25.5 and end at shelf front74, excluding passage33–63. Compass-west shelf wall (canonical south) has five scribed bays at z88.75–89.5, roomside of backing89.5–90; abuts sides/uprights. Cleaning base has lower3-inch relief x24–34.5 to z89.3 behind unchanged vacuum head; full8-inch white band above. West base visible in Room/Pantry; only Top cuts it with backing/upper shelves. Shelf loads/anchorage, hook, occupied retrieval, door/drawer motions and services require professional review. High shelves never walk-on. Local standalone only; saved layouts unchanged.';
+    plan.notes += ' Candidate equipment, not purchases: north/left rice14.6–23.725 and toaster24.725–35.725; south/right Vitamix134.6–142.6, mixer143.6–158 and air fryer175–187.6. Other x positions unchanged; fryer leaves17 to mixer and .9 to south tile face188.5. All five y.75/bottom37: moved .25 rearward, sizes unchanged. Maximum depth16.3 leaves8.45 to counter front25.5. East tile x0–189,y0–.5,AFF37–108 excludes white bank trim/sill x34–155,AFF48–100.5. Matching south return x188.5–189,y.5–74,AFF37–108 excludes casing/opening y26.5–69.5 below100.5, stops at pantry panel front74, butts east tile with no overlap. Warm-white2x4 running bond,1/16 grout; no tile behind bases or shelving. Rear envelope gap.25 to east tile; blender envelope meets trim face.75 without positive overlap; actual constituent clearance checked separately. Outlets44/64/117, center43 unchanged, unobstructed. South casing begins z26.5 beyond appliances, base handles end25.125 and counter25.5: static gaps1.375 and1; crank reach/sweep pending. Finish concept only; substrate/joints/electrical review pending. Shelf Crock-Pot and K-Mini retained on32.75 top; coffee4.1 front/.1 rear,1.15 overhead; Crock-Pot6.5 front/.7 rear,5.35 overhead; six generic cans and three gold deck fixtures retained. All small appliances STORAGE/DISPLAY ONLY: pull forward or relocate before operation; static gaps are NOT operating clearances. Heat/steam/vents/lids/fill/cords unverified, no shelf operation. Plumbing/tank/filter/soap services and window hand access require review.';
     return plan;
   }
 
@@ -130,7 +134,8 @@
     {
       const covered = plan.fixtures.filter(f => (f.bottom || 0) < plan.baseboard.height)
         .filter(f => wall === 'west' ? f.x === 0 : f.x + f.width === plan.room.width)
-        .map(f => [f.y >= 70 ? plan.room.depth - plan.storage.pantryShelves.depth : f.y, f.y + f.depth]);
+        .map(f => [f.y >= 70 ? plan.room.depth - plan.storage.pantryShelves.depth : f.y,
+          f.y === 0 ? Math.max(f.y + f.depth, plan.fixtures.find(item => item.id === 'counter-run').depth) : f.y + f.depth]);
       for (const opening of plan.openings.filter(o => o.wall === wall && o.type === 'passage'))
         covered.push([opening.start, opening.start + opening.width]);
       covered.sort((a, b) => a[0] - b[0]);
