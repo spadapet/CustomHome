@@ -9,18 +9,10 @@
   --prep-sage: #6f8378;
 }
 
-.prep-kitchen-page
+.prep-kitchen-study h1
 {
-  min-height: 100vh;
-  background: #f7f5ef;
-  color: var(--prep-ink);
-}
-
-.prep-kitchen-page .room-shell
-{
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 12px 18px 24px;
+  font-size: 28px;
+  margin-bottom: 14px;
 }
 
 .prep-kitchen-toolbar
@@ -336,11 +328,6 @@
 
 @media (max-width: 720px)
 {
-  .prep-kitchen-page .room-shell
-  {
-    padding: 8px;
-  }
-
   .prep-kitchen-toolbar
   {
     flex-wrap: wrap;

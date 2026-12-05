@@ -64,7 +64,6 @@ test('navigation is grouped into Downstairs, Upstairs and house-wide sections', 
   const htmlFiles = [];
   for (const archive of fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'))) {
     const key = path.basename(archive, '.md');
-    if (key === 'prep-kitchen') continue;
     htmlFiles.push(path.join(root, key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`));
   }
   for (const file of htmlFiles)
@@ -74,7 +73,17 @@ test('navigation is grouped into Downstairs, Upstairs and house-wide sections', 
     assert.match(source, /nav-group-title">Upstairs<\/div>/);
     assert.doesNotMatch(source, /Sample Floor Plan 2500|Sample Floor Plan 3100|questions\.html|sample-floor-plans/);
   }
-  assert.doesNotMatch(read('prep-kitchen.html'), /<header\b|aria-label="Primary navigation"|nav-group-title/);
+  const prep=read('prep-kitchen.html'), mud=read('mud-room.html');
+  assert.equal((prep.match(/<header\b/g)||[]).length,1);
+  assert.equal((prep.match(/<footer\b/g)||[]).length,1);
+  assert.match(prep, /class="brand" href="index.html">Spada Custom Home/);
+  assert.match(prep, /assets\/js\/theme\.js/);
+  assert.match(prep, /<main class="main">/);
+  assert.doesNotMatch(prep, /room-shell|prep-kitchen-camera|>Camera<|assets\/js\/floor-plan-3d\.js/);
+  const navs=source=>[...source.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)].map(m=>
+    [...m[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(a=>[a[1],a[2]]));
+  assert.deepEqual(navs(prep),navs(mud),'same desktop/mobile links and order as Mudroom');
+  assert.equal((prep.match(/class="nav-link active" aria-current="page" href="prep-kitchen.html"/g)||[]).length,2);
 });
 
 test('archive links resolve relative to their new directory, including old same-page anchors', () => {

@@ -1,6 +1,73 @@
 # Ground-floor plan reference
 
-## Standalone prep-kitchen study - December 4
+## Standalone prep-kitchen — current integrated room study, December 5, 2026
+
+Cleaning return: warm-white liner x0–0.75, z74–90, AFF0–72, matching the upper
+side panel's 16-inch depth. Broom/hook mount at x0.75; vacuum unchanged. Base stops at z74.
+
+Shared site shell now matches the published Mudroom: brand/header, theme,
+grouped sidebar/mobile links, current Prep kitchen link, breadcrumb and footer.
+No Camera menu or full-house model load. 32 opaque WHITE half-inch compartment
+backs replace two broad skins: four pantry bays × seven height segments plus
+four cleaning segments, z89.5–90, stitched AFF0–108. Joints behind shelves,
+solid side-to-side backs in every cell, retained independently of room walls,
+including Top while upper shelves section. Perspective views restore shelves.
+Shelf depth15.5 + backing.5 = nominal16. Warm-white #F3EFE6 cabinet backs are
+not overlaid with room baseboards; exposed walls retain white8-inch base.
+Plates meet backing89.5; beige seven-inch exterior wall90–97 unchanged.
+Open reserve, left-wall broom/hook, outlet and all poses except wet vac are preserved.
+
+Automatic orbit cutaway uses actual camera/target in room coordinates: only
+outside, inward-facing near shell walls and their window/entrance/base assemblies
+hide; opposite walls restore and inside cameras retain the shell. WHITE backings
+never hide. Existing neutral ambient fill and window-side daylight are unchanged;
+Room faces pantry. Solid backs remain naturally shaded, not unlit fake walls.
+Lights checkbox defaults unchecked and shows/hides three ceiling fixtures,
+and preserves selection through Reset/orbit/2D/3D. Ambient light is unchanged
+by the checkbox; spotlights and emission stay off. Softer scene brightness is
+illustrative, not an electrical specification.
+
+Current standalone2D/3D remains189×90×108 inches; whole-house and saved JSON unchanged.
+See [current room notes](docs/page-notes/prep-kitchen.md) for products and review limits.
+
+| Correction | Current measured inches |
+|---|---|
+| Full broom/wall hook | Head x0–3,z71–88,AFF10–12; handle x0–.75 to48, mirrored hook47 on north/left wall0;3 front projection beyond panel74 |
+| Vacuum/power | ONLY full4329F10.5×10.8×43.5 moves to x35.75–46.25/z77.75–88.55/AFF0–43.5;1 inch before end panel47.25, .2 before base88.75. Outlet18–20.75 unchanged; cord/charging reach unverified. White8 base and broom unchanged; anchorage review |
+| Step stool | BOLMEN light turquoise805.949.45; PROVISIONAL packaging envelope13.75×17.25×9.75, assembled size unverified. Complete yaw90 gives17.25×13.75 footprint at x98.25–115.5/z74.75–88.5, original centerx106.875;22.25 below32, .75 behind shelf front74, .25 before base88.75,49.625 to pulls. Nominal storage fit only; rounded step/open tapered base/grey feet retained |
+| Entrance liners | White .75 jambs/head across full5 wall depth x−5–0. Finished clear30×96 remains z33–63/AFF0–96; shell cut32.25–63.75/head96.75; ceiling108. Both face casings unchanged, no threshold/sill; framing/fabrication review pending |
+| Cereal | Three generic9×3×12 rotate90, including prints:3×9 footprint at50/60/70,z78–87,top58.75;1.25 headroom; narrow sides face aisle decreasing z |
+| Spaghetti POP | Official current OXO2.3qt Small Square Tall4.1×4.1×13 at87/78,bottom46.75;top59.75, .25 CLOSED-lid gap; not assumed Tall Slim dimensions |
+| North counter return | x0–.5,z.5–25.5,AFF37–54; matching running-bond tile, butt east corner,4 before casing29.5 |
+| Appliance groups | Fryer.5–13.1/rice13.6–22.725/toaster23.225–34.225; blender165.6–173.6/mixer174.1–188.5; .5 interbody gaps; all five full sizes |
+| Finished-face display contact | Four rears.5 tile; mixer rear.75 preserves trim datum; fryer side.5 north tile, mixer end188.5 south tile; plates40/125/160 between groups, socket face.79 |
+
+BOLMEN is a step stool; retrieve into aisle before use, never stand under shelf32.
+Use per IKEA guide on level dry floor, away from windows/heat; high-shelf reach and
+occupied retrieval unapproved. Remove OXO to open. Appliance contact is storage/display
+only: pull forward/relocate before use; heat/steam/lids/ventilation pending.
+Retain shelf levels, blocked DREAME approach/support, passage30×96,
+both-face entrance trim, beige ceiling, three visible fixtures with actual light
+intensity/emissive/glow0 through Reset/modes; ambient/daylight retained, no Camera menu.
+Passage30 remains limiting. Professional electrical/anchorage/fabrication and
+occupied-use review pending. [Official IKEA US BOLMEN805.949.45](https://www.ikea.com/us/en/p/bolmen-step-stool-light-turquoise-80594945/)
+retrieved2026-12-05: polypropylene min50% recycled, rated220lb for children/adults.
+Only packaging dimensions appear in raw HTML; both linked guides omit assembled size.
+Proxy fit is provisional, color sample pending; see room notes for sources.
+Local in both roots; no commit/push/deployment.
+
+### Historical standalone prep study — superseded placement notes
+
+Earlier geometry and verification below are historical, not current placement
+requirements. Backing broom, x24 vacuum, right fryer and rear gaps are superseded.
+
+Entrance casing on BOTH faces: WHITE flat Craftsman3.5-inch sides,
+5.5-inch head AFF96–101.5, simple cap AFF101.5–102.25; ceiling gap5.75.
+Interior face x0–.75; front face x−5.75–−5 outside the retained5-inch wall.
+Sides z29.5–33/63–66.5 leave30 ×96 clear, no door/threshold/apron.
+Existing8-inch base runs now terminate at casing edges:
+z25.5–29.5 and66.5–74; other runs unchanged. Both2D and3D coordinated,
+room189 unchanged, no exterior floor extension. Framing/fabrication review pending.
 
 This local [Prep Kitchen study](prep-kitchen.html) does not change the
 whole-house geometry or saved layouts below. Dimensions are inches.
@@ -14,31 +81,49 @@ whole-house geometry or saved layouts below. Dimensions are inches.
 | End drawer bank | 30 W ×24 D ×35.5 H, matching three-drawer profiles/hardware; no full-height cabinet, prep oven or microwave; clear above counter37 to108 |
 | East window bank | Three nominal 36 × 48; starts 37.5/76.5/115.5; sill 49/head 97; 3-inch mullions; center crank casement |
 | South window | Catalog 3060 proxy: frame 35.5 × 71.5, minimum flanged RO 36 × 72; opening sill 25/head 97 |
+| Backsplash plates | x8/40/164,bottom40.75/center43 AFF,2.75 W ×4.5 H ×.25 D; backs flush tile.5, fronts.75/sockets.79 |
+| Charging plates | Vacuum x37/z89.25,bottom15.75/center18; robot x163/z89.25,bottom11.75/center14; same size, backs meet finished backing89.5; sockets project.04 toward negative z. Five plates total |
+| Wall/ceiling paint | Same SW Accessible Beige7036 #D1C7B8 screen approximation; ceiling underside108 AFF, downward one-sided inspection surface with three fixture holes, open from above; no structural thickness modeled. White trim/shelving unchanged; physical sample required |
+| Ceiling discs | General48/48 and141/48,Ø4, floor targets; sink task94.5/18,Ø3,target94.5/12,AFF37. All bottom107.875/top108,.125 H; three real non-shadow SpotLight sources, display intensity55/55/35 |
 | Open cleaning | 48 W × 20 D; 46.5 clear; full-height exposed panels aligned at 16 nominal depth |
 | Pantry | 141 W × 16 D; white boards 15.5 deep; shelf undersides 32/46/60/74/88/100, cap 107.25–108 |
 | Floor dock | Owner-reported 13.4 W × 18 D × 23.2 H, rotated 90°; x169–187, y74.6–88; storage pose only |
 | Static aisles | Pantry 48.5; cleaning reserve 44.5; dock to base pulls25.125 is49.475; passage30 limiting |
-| Base/finishes | White flat base8 H ×.75: x0/y25.5–33 and63–74, x188.25/y25.5–74; derived from counter25.5 and shelf front74. White trim/shelves, Accessible Beige walls, hardwood; warm-white2×4 east tile x0–189,AFF37–108 around unchanged windows/trim |
+| Base/finishes | White flat base8 H ×.75: x0/y25.5–29.5 and66.5–74 stop at entrance casing; x188.25/y25.5–74 unchanged. White trim/shelves, Accessible Beige walls, hardwood; warm-white2×4 east tile x0–189,AFF37–54, cap=room108/2,17 above counter37. Continuous11-inch band37–48 plus6-inch side piers48–54 at x0–34/155–189 preserve windows/trim; no above-head tile |
 
 These are nominal study dimensions, not approved cutouts, fabrication or
 operating clearances. The exact cabinet sum leaves no scribe allowance.
 Owner correction removes the entire prep wall cabinet and microwave.
 Main-kitchen microwave future only: no location supplied or modeled.
 Five drawer banks30/24/24/24/30 total132, maximum33; cabinet0–159 stays fixed.
-Air fryer moves south/right to x175–187.6,17 beyond mixer143.6–158 and .9
+Air fryer moves south/right to x175.775–188.375,17.775 beyond mixer143.6–158 and .125
 from south tile face188.5. Blender134.6–142.6, rice14.6–23.725 and
-toaster24.725–35.725 retain x positions. All five move .25 rearward to z.75,
-bottom37; .25 rear envelope gap to east tile and8.45 minimum counter-front margin.
-Blender envelope meets trim face.75 without positive overlap; constituent geometry clears trim/outlets.
-Matching warm-white2×4 running-bond south tile,1/16 grout: x188.5–189,z.5–74,
-AFF37–108, excluding casing/opening z26.5–69.5 below100.5; butts east tile,
-stops at pantry front74, no tile behind shelves. White window trim stays exposed.
+toaster24.725–35.725 retain x positions. Four machines move another.125 rearward from.75 to z.625;
+mixer alone z.875, all bottoms37 and full sizes unchanged.
+Mixer-column clears actual east-window-3-jamb-sill face.75 by a positive.125 inch,
+correcting the former z.625 collision. Rear envelope gaps to east tile are.125
+for four machines, .375 for mixer;8.575 minimum counter-front margin.
+Blender envelope crosses trim-face plane.75; actual shaped constituents must clear trim/outlets.
+Matching warm-white2×4 running-bond south tile,1/16 grout: x188.5–189,z.5–25.5,
+AFF37–54,25 long; butts east tile, ends exactly at counter front25.5.
+No pantry-side window/other-wall tile or tile behind bases/shelves.
+White window trim/glass/frames preserved; upper walls Accessible Beige.
 Selected sink minimum cabinet size remains unverified. Dock approach is blocked by a retained support;
 turning, docking and lid access require an approved bay/support design.
 All small appliances are storage/display only; relocate before use.
 High shelves need suitable access, never walking. Window ordering,
 services, occupied routes and shelf structure/loading remain unresolved.
 See [complete room notes and manufacturer evidence](docs/page-notes/prep-kitchen.md).
+
+Room restores existing north kitchen wall segments/header and west bases;
+only internal Top hides them. The missing-wall image was an inspection
+cutaway, not missing geometry: solids x−5–0,z−7–33/63–90 and header
+AFF96–108 retain30 ×96 passage. Toolbar only2D/3D, Grid, Reset; Camera removed,
+Room internal default, Top internal inspection only. No Day/Night toggle.
+Ceiling plane cut away, discs visible. 3000K warm-white/dimmable CRI90+
+is desired, not manufacturer-selected or verified. No photometric adequacy
+claim for general or task lighting. Boxes/backing mounting, cords, charging
+compatibility, circuits and GFCI await electrician review. Whole-house unchanged.
 
 ## Mudroom-only 3D / 2D study - December 3
 

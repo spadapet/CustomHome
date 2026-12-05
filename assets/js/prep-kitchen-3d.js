@@ -24,9 +24,10 @@
       const scene = new THREE.Scene();
       scene.background = new THREE.Color('#eeeae2');
       scene.add(model.group);
-      scene.add(new THREE.HemisphereLight('#fff8eb', '#8e887e', 1.8));
-      const light = new THREE.DirectionalLight('#ffffff', 1.5);
-      light.position.set(-5, 12, 12);
+      scene.add(new THREE.HemisphereLight('#ffffff', '#aaaaaa', 1.25));
+      const light = new THREE.DirectionalLight('#ffffff', 1.1);
+      // Window-side daylight reaches the real roomside backing faces (-z).
+      light.position.set(-5, 12, -12);
       scene.add(light);
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -49,43 +50,47 @@
           renderer.render(scene, camera);
         });
       }
-      controls.addEventListener('change', render);
+      controls.addEventListener('change', () => {
+        model.updateCutaway(camera, controls.target);
+        render();
+      });
       const centerX = plan.room.width / 24, centerZ = plan.room.depth / 24;
       const counter = plan.fixtures.find(f => f.id === 'counter-run');
       const counterCenterX = (counter.x + counter.width / 2) / 12;
       const views = {
-        // Look down from inside the west wall line: retain the real exterior
-        // wall without letting its outside face conceal the entire room.
-        Room: [[centerX, 26, 6.5], [centerX, 2.5, centerZ]],
+        // Above-ceiling near-end perspective: real passage wall stays visible;
+        // ceiling finish is one-sided/open from above, not the solid walls.
+        Room: [[centerX, 22, -5], [centerX, 3.5, centerZ]],
         Sink: [[counterCenterX, 6.6, 5.8], [counterCenterX, 3.4, 0]],
         Pantry: [[centerX, 5.6, .1], [centerX, 4.5, plan.room.depth / 12]],
         Window: [[8.6, 6.6, 4], [plan.room.width / 12, 4.9, 4]],
         Top: [[centerX, 25, centerZ], [centerX, 0, centerZ]]
       };
-      const select = document.getElementById('prep-kitchen-view');
+      const view = 'Room';
       const grid = document.getElementById('prep-kitchen-grid');
+      const lights = document.getElementById('prep-kitchen-lights');
+      lights.addEventListener('change', () => { model.setCeilingLightsVisible(lights.checked); render(); });
       function updateProjection()
       {
-        camera.fov = select.value === 'Pantry' ? 75 : ['Window', 'Sink'].includes(select.value) ? 60 : 43;
+        camera.fov = 43;
         // Fit the whole-room studies on a narrow screen without moving
         // interior inspection cameras outside the shell.
-        camera.zoom = ['Room', 'Top'].includes(select.value) ? Math.min(1, camera.aspect / 1.5) : 1;
+        camera.zoom = .8 * Math.min(1, camera.aspect / .75);
         camera.updateProjectionMatrix();
       }
       function applyView()
       {
-        const [position, target] = views[select.value];
-        model.setView(select.value);
+        const [position, target] = views[view];
+        model.setView(view);
         updateProjection();
         camera.position.fromArray(position);
         controls.target.fromArray(target);
         controls.update();
+        model.updateCutaway(camera, controls.target);
         render();
       }
-      select.addEventListener('change', applyView);
       grid.addEventListener('change', () => { model.grid.visible = grid.checked; render(); });
       document.getElementById('prep-kitchen-reset').addEventListener('click', () => {
-        select.value = 'Room';
         grid.checked = false;
         model.grid.visible = false;
         applyView();

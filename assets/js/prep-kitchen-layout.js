@@ -55,7 +55,7 @@
         upperBottom: 72, shelfLevels: [72, 90, 100],
         contents: ['17-inch-head, 38-inch-long broom', 'Bissell 4329F upright vacuum'],
         equipmentFitVerified: false },
-      broom: { x: 1, y: 86.5, bottom: 10, headWidth: 17, depth: 3, length: 38, backingY: 89.5, hookHeight: 47 },
+      broom: { x: .75, y: 71, bottom: 10, headWidth: 17, depth: 3, length: 38, panelX: .75, rotation: -Math.PI / 2, hookHeight: 47 },
       robotDock: { x: 169, y: 74.6, width: 13.4, depth: 18, height: 23.2,
         rotation: Math.PI / 2, footprintWidth: 18, footprintDepth: 13.4, front: 'negative-x',
         robotDiameter: 350 / 25.4, robotRendered: false, dockingVerified: false,
@@ -65,13 +65,23 @@
     // Finished hardwood top is zero (boards -.08 to 0). Cabinets retain
     // their own plinths; west shelf-wall base sits roomside of the backing.
     plan.baseboard = { height: 8, thickness: .75, bottom: 0, finish: 'white', profile: 'flat', quarterRound: false };
+    const entrance = plan.openings.find(o => o.id === 'kitchen-passage');
+    plan.entranceTrim = {
+      side: 3.5, head: 5.5, projection: .75, finish: 'white',
+      faces: [0, -plan.walls.west.thickness - .75],
+      start: entrance.start, width: entrance.width, height: entrance.height,
+      linerThickness: .75,
+      roughStart: entrance.start - .75, roughWidth: entrance.width + 1.5,
+      roughHeight: entrance.height + .75,
+      capHeight: .75, capProjection: 1, capOverhang: .5
+    };
     plan.baseboard.runs = baseboardRuns(plan);
     // Canonical storage/display envelopes, inches, shared by both renderers.
     // Manufacturer dimensions are not operating envelopes or owner purchases.
     const equipment = (id, label, model, x, y, width, depth, height, bottom, kind, source) =>
       ({ id, label, model, x, y, width, depth, height, bottom, kind, source, accessed: '2026-12-04', storageOnly: true });
     plan.equipment = [
-      equipment('bissell-4329f', 'BISSELL 4329F', '4329F', 24, 78.5, 10.5, 10.8, 43.5, 0, 'vacuum', 'Owner image: unit only, 10 lb; tray and charging/service space unverified'),
+      equipment('bissell-4329f', 'BISSELL 4329F', '4329F', 35.75, 77.75, 10.5, 10.8, 43.5, 0, 'vacuum', 'Owner image: unit only, 10 lb; tray and charging/service space unverified'),
       equipment('crockpot', 'CROCK-POT', 'CPSCRM20-BP', 51, 80.5, 9.9, 8.3, 7.9, 32.75, 'slow-cooker', 'https://www.crock-pot.com/slow-cookers/3-quart-under/crock-pot-2-quart-classic-slow-cooker-small-slow-cooker-black/SAP_2121313.html'),
       equipment('coffee-maker', 'COFFEE MAKER', 'Keurig K-Mini', 68, 78.1, 4.5, 11.3, 12.1, 32.75, 'coffee', 'https://www.keurig.com/Home-Coffee-Makers/K-Mini%C2%AE-Single-Serve-Coffee-Maker/p/K-Mini-Coffee-Maker'),
       equipment('vitamix', 'VITAMIX', 'E310', 134.6, .75, 8, 11, 18, 37, 'blender', 'https://www.vitamix.com/vr/en_us/products/e310'),
@@ -80,33 +90,68 @@
       equipment('rice-cooker', 'RICE COOKER', 'Zojirushi NHS-06', 14.6, .75, 9.125, 7.5, 7.5, 37, 'rice-cooker', 'https://store.zojirushi.com/products/nhs'),
       equipment('mixer', 'MIXER', 'Hamilton Beach 63392', 143.6, .75, 14.4, 10.9, 14.5, 37, 'mixer', 'https://hamiltonbeach.com/7-speed-stand-mixer-4-quart-silver-63392')
     ];
-    // Full exposed east face, excluding the existing white bank trim/sill.
+    // Lower-half counter backsplash, excluding the white bank trim/sill.
     // Shared segments drive both views; nothing is added behind base cabinets.
     const bank = plan.openings.filter(o => o.id.startsWith('east-window'));
     const left = bank[0].start - 3.5, right = bank.at(-1).start + bank.at(-1).width + 3.5;
-    const sillBottom = bank[0].sill - 1, headTop = bank[0].sill + bank[0].height + 3.5;
+    const sillBottom = bank[0].sill - 1;
+    const splashBottom = counter.bottom + counter.height, splashTop = plan.room.height / 2;
     const counterEnd = counter.x + counter.width;
-    plan.backsplash = { x: 0, y: 0, width: counterEnd, depth: .5, bottom: 37, height: 71,
+    plan.backsplash = { x: 0, y: 0, width: counterEnd, depth: .5, bottom: splashBottom, height: splashTop - splashBottom,
       finish: 'warm-white 2 x 4 inch running-bond tile', color: '#F6F2E9',
       groutColor: '#D9D3C9', tileWidth: 4, tileHeight: 2, groutWidth: .0625,
       segments: [
-        { x: 0, bottom: 37, width: counterEnd, height: sillBottom - 37 },
-        { x: 0, bottom: sillBottom, width: left, height: headTop - sillBottom },
-        { x: right, bottom: sillBottom, width: counterEnd - right, height: headTop - sillBottom },
-        { x: 0, bottom: headTop, width: counterEnd, height: 108 - headTop }
+        { x: 0, bottom: splashBottom, width: counterEnd, height: sillBottom - splashBottom },
+        { x: 0, bottom: sillBottom, width: left, height: splashTop - sillBottom },
+        { x: right, bottom: sillBottom, width: counterEnd - right, height: splashTop - sillBottom }
       ] };
-    // South return: butt the east tile at z.5, stop at pantry front74,
-    // and leave the entire white casing/opening rectangle uncovered.
+    // South return butts the east tile and stops exactly at the counter front.
     plan.backsplash.wall = 'north';
-    plan.backsplash.south = { wall: 'east', x: 188.5, width: .5, bottom: 37, height: 71,
+    plan.backsplash.south = { wall: 'east', x: counterEnd - plan.backsplash.depth, width: .5, bottom: splashBottom, height: splashTop - splashBottom,
       segments: [
-        { y: .5, depth: 26, bottom: 37, height: 63.5 },
-        { y: 69.5, depth: 4.5, bottom: 37, height: 63.5 },
-        { y: .5, depth: 73.5, bottom: 100.5, height: 7.5 }
+        { y: plan.backsplash.depth, depth: counter.y + counter.depth - plan.backsplash.depth, bottom: splashBottom, height: splashTop - splashBottom }
       ] };
+    plan.backsplash.north = { wall: 'west', x: 0, width: .5,
+      segments: [{ y: .5, depth: 25, bottom: splashBottom, height: splashTop - splashBottom }] };
     // Proxy faceplates only, not a circuit/spacing/GFCI design.
-    plan.outlets = [44, 64, 117].map((x, i) =>
-      ({ id: `backsplash-outlet-${i + 1}`, x, y: .75, bottom: 40.75, width: 2.75, depth: .25, height: 4.5 }));
+    plan.outlets = [40, 125, 160].map((x, i) =>
+      ({ id: `backsplash-outlet-${i + 1}`, x, y: .5, bottom: 40.75, width: 2.75, depth: .25, height: 4.5 }));
+    plan.outlets.push(
+      { id: 'vacuum-charging-outlet', x: 18, y: 89.25, bottom: 15.75, width: 2.75, depth: .25, height: 4.5, wall: 'south' },
+      { id: 'robot-charging-outlet', x: 163, y: 89.25, bottom: 11.75, width: 2.75, depth: .25, height: 4.5, wall: 'south' });
+    // Stored envelopes only: actual shaped constituents must clear the trim.
+    for (const e of plan.equipment.filter(e => e.bottom === 37)) e.y = .5;
+    // Mixer column reaches above the sill; blender base does not.
+    plan.equipment.find(e => e.id === 'mixer').y = .75;
+    Object.assign(plan.equipment.find(e => e.id === 'air-fryer'), { x: .5, y: .5 });
+    plan.equipment.find(e => e.id === 'rice-cooker').x = 13.6;
+    plan.equipment.find(e => e.id === 'toaster').x = 23.225;
+    plan.equipment.find(e => e.id === 'vitamix').x = 165.6;
+    plan.equipment.find(e => e.id === 'mixer').x = 174.1;
+    // Current SKU has an empty product-measurements array. Packaging is NOT
+    // a verified assembled size: use its envelope provisionally, not old sizes.
+    plan.storage.stepStool = { id: 'bolmen', label: 'BOLMEN STEP STOOL — PROVISIONAL SIZE', model: '805.949.45', x: 98.25,
+      y: 74.75, width: 13.75, depth: 17.25, height: 9.75, bottom: 0,
+      rotation: Math.PI / 2, footprintWidth: 17.25, footprintDepth: 13.75,
+      color: '#81cbd2', colorName: 'light turquoise (screen approximation; sample pending)',
+      material: 'Polypropylene, minimum 50% recycled', ratedWeightLb: 220,
+      dimensionsVerified: false, dimensionBasis: 'provisional current-SKU packaging envelope, not assembled measurements',
+      source: 'https://www.ikea.com/us/en/p/bolmen-step-stool-light-turquoise-80594945/', accessed: '2026-12-05', standingStepStool: true };
+    plan.foodContainers = [
+      ...[0, 1, 2].map(i => ({ id: `cereal-${i + 1}`, label: `CEREAL ${i + 1}`, kind: 'cereal',
+        x: 50 + i * 10, y: 78, width: 9, depth: 3, height: 12, bottom: 46.75, rotation: Math.PI / 2, footprintWidth: 3, footprintDepth: 9, generic: true })),
+      { id: 'oxo-spaghetti', label: 'OXO SPAGHETTI', kind: 'spaghetti', x: 87, y: 78,
+        width: 4.1, depth: 4.1, height: 13, bottom: 46.75,
+        model: 'POP Small Square Tall 2.3 qt', source: 'https://www.oxo.com/oxo-pop-container-small-square-tall-2-3-qt.html',
+        accessed: '2026-12-05', storageOnly: true }
+    ];
+    plan.finishes.ceiling = plan.finishes.wall;
+    plan.finishes.ceilingName = plan.finishes.wallName;
+    plan.ceilingLights = [
+      { id: 'general-light-1', x: 48, y: 48, diameter: 4, bottom: 107.875, height: .125, targetX: 48, targetY: 48, targetHeight: 0, intensity: 0, nominalIntensity: 3, angle: Math.PI / 3 },
+      { id: 'general-light-2', x: 141, y: 48, diameter: 4, bottom: 107.875, height: .125, targetX: 141, targetY: 48, targetHeight: 0, intensity: 0, nominalIntensity: 3, angle: Math.PI / 3 },
+      { id: 'sink-task-light', x: 94.5, y: 18, diameter: 3, bottom: 107.875, height: .125, targetX: 94.5, targetY: 12, targetHeight: 37, intensity: 0, nominalIntensity: 2.5, angle: Math.PI / 5 }
+    ];
     plan.cans = [
       { id: 'beans', x: 88, y: 81, diameter: 3, height: 4.4, bottom: 32.75 },
       { id: 'tomatoes', x: 94, y: 81, diameter: 4, height: 4.7, bottom: 32.75 },
@@ -122,8 +167,15 @@
     ];
     Object.assign(plan.equipment[0], { weightLb: 10, dimensionBasis: 'owner-image-unit-only', trayVerified: false });
     plan.windowIntent = 'Andersen 100 Series Fibrex: east fixed picture / CENTER crank casement / fixed picture, nominal 36 x48 study openings, raised sill49/head97; reduced height preserves head, not verified product sizes. White sill edge48–49 leaves11 above counter37. Three faceplate proxies center43 AFF on solid backsplash; electrical spacing/circuits/GFCI pending, not approval. South single crank catalog3060: frame35.5 x71.5, minimum flanged RO36 x72, sill25/head97, frame25.25–96.75. Head casing100.5 below108 ceiling. Andersen 2024–25 single-casement chart pp1–2 retrieved2026-12-04; final handing/frame/flashing/order configuration pending. East units/joining, crank access and waterproof detail unverified.';
-    plan.notes = 'Standalone 189 x90 x108 inches, east up; exterior walls7, north kitchen wall5; passage30 x96. Owner correction: no prep oven or microwave, no full-height end cabinet. Main-kitchen microwave future only; no placement authorized or modeled. Same east wall: drawers0/30 and30/24, exposed DW54/24 touching sink78/33, drawers111/24,135/24,159/30. All bases24 deep x35.5 high; five drawer banks30/24/24/24/30 total132, maximum33. Total189, no scribes; fabrication fit pending. Sink center94.5 unchanged. Continuous counter x0–189 top37 depth25.5, basin80.5–108.5. White shelving/trim distinct from ivory cabinetry; SW7036 walls. Cleaning open48 x20 reserve,16-deep white panels, broom17 x38 flat on backing89.5; ONE4329F, tray pending. Pantry141 x16 x108, panels74–90, actual boards15.5 deep at74–89.5, backing89.5–90; shelf undersides32/46/60/74/88/100. Cleaning fronts match74 throughout height. Sideways dock nominal13.4 W x18 D x23.2 H, footprint x169–187,y74.6–88; entrance faces negative x. Base gap.75, backing gap1.5, end-panel gap1.25, overhead8.8. Dock-only static aisle49.475 to base pulls25.125; closed-face pantry48.5/cleaning reserve44.5, passage30 limiting. Projections and occupied access are separate. Full350mm robot diameter13.78 exceeds dock width; no separate robot disk added. Centered robot envelope y74.410–88.190 leaves49.285 to base pulls; support x153.375–154.125 blocks direct side approach at y74–89.5. STORAGE POSE ONLY, docking/turning/lid access pending; preserve supports pending approved opening/support redesign. White flat wall base8 high x.75 thick from finished hardwood0, no quarter-round; exposed end runs start at counter depth25.5 and end at shelf front74, excluding passage33–63. Compass-west shelf wall (canonical south) has five scribed bays at z88.75–89.5, roomside of backing89.5–90; abuts sides/uprights. Cleaning base has lower3-inch relief x24–34.5 to z89.3 behind unchanged vacuum head; full8-inch white band above. West base visible in Room/Pantry; only Top cuts it with backing/upper shelves. Shelf loads/anchorage, hook, occupied retrieval, door/drawer motions and services require professional review. High shelves never walk-on. Local standalone only; saved layouts unchanged.';
-    plan.notes += ' Candidate equipment, not purchases: north/left rice14.6–23.725 and toaster24.725–35.725; south/right Vitamix134.6–142.6, mixer143.6–158 and air fryer175–187.6. Other x positions unchanged; fryer leaves17 to mixer and .9 to south tile face188.5. All five y.75/bottom37: moved .25 rearward, sizes unchanged. Maximum depth16.3 leaves8.45 to counter front25.5. East tile x0–189,y0–.5,AFF37–108 excludes white bank trim/sill x34–155,AFF48–100.5. Matching south return x188.5–189,y.5–74,AFF37–108 excludes casing/opening y26.5–69.5 below100.5, stops at pantry panel front74, butts east tile with no overlap. Warm-white2x4 running bond,1/16 grout; no tile behind bases or shelving. Rear envelope gap.25 to east tile; blender envelope meets trim face.75 without positive overlap; actual constituent clearance checked separately. Outlets44/64/117, center43 unchanged, unobstructed. South casing begins z26.5 beyond appliances, base handles end25.125 and counter25.5: static gaps1.375 and1; crank reach/sweep pending. Finish concept only; substrate/joints/electrical review pending. Shelf Crock-Pot and K-Mini retained on32.75 top; coffee4.1 front/.1 rear,1.15 overhead; Crock-Pot6.5 front/.7 rear,5.35 overhead; six generic cans and three gold deck fixtures retained. All small appliances STORAGE/DISPLAY ONLY: pull forward or relocate before operation; static gaps are NOT operating clearances. Heat/steam/vents/lids/fill/cords unverified, no shelf operation. Plumbing/tank/filter/soap services and window hand access require review.';
+    plan.notes = [
+      'Latest5 December5 standalone189 x90 x108 inches, east up. Flush compact counter-end groups: fryer.5–13.1, rice13.6–22.725, toaster23.225–34.225; blender165.6–173.6, mixer174.1–188.5. Full sizes, .5 static interbody gaps. Four rears tile.5; mixer rear.75 retains trim datum; side contacts north.5/south188.5. Plates40/125/160 between groups, plate.75/socket.79.',
+      'STORAGE/DISPLAY ONLY: pull out/relocate for vents, heat, steam, lids and cords before powered use; manufacturer clearances pending.',
+      'North/left wall broom unchanged: full17 head x0–3,z71–88,AFF10–12; handle to48, mirrored hook47. ONLY wet vac4329F10.5x10.8x43.5 moves to x35.75–46.25,z77.75–88.55,AFF0–43.5:1 inch before end panel47.25,.2 before base88.75. Outlet18–20.75 unchanged; cord/charging reach unverified. White8-inch base continuous, no relief. Lower left panel below72 remains omitted; upper shelves/panel unchanged, anchorage review pending.',
+      'BOLMEN STEP STOOL light turquoise805.949.45, official IKEA US https://www.ikea.com/us/en/p/bolmen-step-stool-light-turquoise-80594945/ retrieved2026-12-05. PROVISIONAL packaging13.75W x17.25D x9.75H, assembled dimensions unverified. Complete group yaw90, footprint17.25 x13.75 at x98.25–115.5,z74.75–88.5, original centerx106.875;22.25 below32, .75 behind shelf74, .25 before base88.75,49.625 to pulls25.125. Nominal storage fit only, not physical fit proof. Rounded tread/open tapered base/grey feet retained. Retrieve into aisle before use; never stand beneath low shelf. Level dry floor per IKEA guide, away from windows/heat. Retrieval, high-shelf reach and occupied use unapproved; reconfirm actual dimensions.',
+      'Three full9x3x12 cereal boxes rotate90 including prints:3x9 footprints at50/60/70,z78–87,top58.75,1.25 below60; narrow sides face aisle decreasing z. OXO13H closed-lid gap.25 REMOVE to open; six cans, coffee and Crock-Pot unchanged.',
+      'Lights defaults OFF; checkbox toggles three actual spotlights and diffuser glow, preserving selection through orbit/modes/Reset. Ambient/daylight unchanged; no Camera menu. Near-shell cutaway hides walls/trim/windows only. 32 opaque white .5-inch wood compartment backs replace two global skins: four pantry bays x7 height segments plus four cleaning segments, stitched AFF0–108 at z89.5–90, joints behind shelves. All shelf cells and floor-access bays have solid backs independent of room walls and cutaway; shade is not a hole. White .75 jamb/head liners preserve FINISHED passage30x96; no threshold/sill. Framing, fabrication and electrical review pending. SW7036 walls/ceiling and all other stored equipment unchanged.',
+      'DREAME STORAGE POSE ONLY: unchanged sideways dock169–187,z74.6–88; support153.375–154.125 blocks approach/docking/lid use. Never walk on shelves. Electrical/GFCI, hook/shelf loads/anchorage, fabrication, wet joints, product fit and occupied access require professional review. Whole-house and saved JSON untouched; local only, no deployment.'
+    ].join(' ');
     return plan;
   }
 
@@ -137,7 +189,7 @@
         .map(f => [f.y >= 70 ? plan.room.depth - plan.storage.pantryShelves.depth : f.y,
           f.y === 0 ? Math.max(f.y + f.depth, plan.fixtures.find(item => item.id === 'counter-run').depth) : f.y + f.depth]);
       for (const opening of plan.openings.filter(o => o.wall === wall && o.type === 'passage'))
-        covered.push([opening.start, opening.start + opening.width]);
+        covered.push([opening.start - plan.entranceTrim.side, opening.start + opening.width + plan.entranceTrim.side]);
       covered.sort((a, b) => a[0] - b[0]);
       let end = 0;
       for (const [a, b] of [...covered, [plan.room.depth, plan.room.depth]])
@@ -146,21 +198,9 @@
         end = Math.max(end, b);
       }
     }
-    // Compass WEST is canonical south (z90), not the x0 kitchen passage.
-    // Scribe to each floor-reaching side/upright; backing front is z89.5.
-    for (const f of plan.fixtures.filter(f => f.y >= 70))
-    {
-      const bays = f.id === 'pantry-shelf' ? 4 : 1;
-      for (let i = 0; i < bays; i++)
-      {
-        const x = i === 0 ? f.x + .75 : f.x + f.width * i / bays + .375;
-        const end = i === bays - 1 ? f.x + f.width - .75 : f.x + f.width * (i + 1) / bays - .375;
-        const run = { wall: 'south', x, y: plan.room.depth - .5 - t, width: end - x, depth: t };
-        // Keep the owner's vacuum pose: shallow lower relief behind its head.
-        if (f.id === 'cleaning-alcove') run.relief = { x: 24, width: 10.5, height: 3, rear: 89.3 };
-        runs.push(run);
-      }
-    }
+    // Compass-west/south wall is completely covered by floor-reaching
+    // compartment backs, including cleaning. No room base over cabinet finish.
+    // Exposed side-wall base above remains white, eight inches high.
     return runs;
   }
 

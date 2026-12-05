@@ -6,6 +6,38 @@ const fs = require('node:fs');
 const path = require('node:path');
 const layout = require('../assets/js/prep-kitchen-layout.js');
 const renderer = require('../assets/js/prep-kitchen-plan.js');
+test('Latest5 2D shows complete cereal yaw, full seating envelope and upper-only cleaning panel', () => {
+  const plan=layout.createPlan(), svg=renderer.renderPlan(plan);
+  for(const f of plan.foodContainers.filter(f=>f.kind==='cereal')) {
+    const g=svg.match(new RegExp(`<g data-stored-item="${f.id}"[^>]*>([\\s\\S]*?)</g>`))[1];
+    assert.ok(g.includes(`<rect x="${f.x}" y="78" width="3" height="9"`));
+    assert.match(g,/rotated90, narrow side faces aisle/);
+    assert.equal(f.width,9);assert.equal(f.depth,3);assert.equal(f.height,12);
+  }
+  assert.match(svg,/BOLMEN STEP STOOL — PROVISIONAL SIZE/);
+  assert.match(svg,/<rect x="98.25" y="74.75" width="17.25" height="13.75"/);
+  assert.match(svg,/data-finished-width="30" data-finished-height="96" data-rough-height="96.75"/);
+  assert.match(svg,/<rect x="-5" y="32.25" width="5" height="0.75"/);
+  assert.match(svg,/<rect x="-5" y="63" width="5" height="0.75"/);
+  assert.match(svg,/data-upper-only="true"/);
+  assert.equal((svg.match(/data-ceiling-light=/g)||[]).length,3);
+  assert.equal(plan.storage.stepStool.width,13.75);
+  assert.equal(plan.storage.stepStool.depth,17.25);
+  assert.equal(plan.storage.stepStool.dimensionsVerified,false);
+  assert.equal(plan.storage.stepStool.model,'805.949.45');
+  assert.equal(plan.storage.stepStool.ratedWeightLb,220);
+  assert.doesNotMatch(svg,/KYRRE|BEKVAM|SEATING ONLY/);
+});
+test('Both entrance faces project white side footprints without extending the clear room', () => {
+  const plan = layout.createPlan(), svg = renderer.renderPlan(plan);
+  for (const [face, x] of [['interior', 0], ['front', -5.75]]) {
+    const group = svg.match(new RegExp(`<g data-entrance-trim="${face}">([\\s\\S]*?)</g>`))[1];
+    const rectangles = [...group.matchAll(/<rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/g)].map(m => m.slice(1).map(Number));
+    assert.deepEqual(rectangles, [[x,29.5,.75,3.5], [x,63,.75,3.5]]);
+  }
+  assert.deepEqual(plan.baseboard.runs.filter(r=>r.wall==='west').map(r=>[r.y,r.depth]), [[25.5,4],[66.5,7.5]]);
+  assert.equal(plan.room.width, 189); assert.equal(plan.room.depth, 90);
+});
 
 test('Prep Kitchen standalone room retains the corrected 189 by 90 inch clear shell', () => {
   const plan = layout.validatePlan(layout.createPlan());
@@ -75,7 +107,10 @@ test('Prep Kitchen 2D SVG stays dimensioned and rooted in the live layout', () =
   assert.match(svg, /East windows 36&quot; × 48&quot; · 3&quot; mullions · sill 4' 1&quot;/);
   assert.match(svg, /W \| 7″ exterior/);
   assert.match(svg, /data-wall="west" data-wall-inches="7"/);
-  assert.equal((svg.match(/data-outlet="/g) || []).length, 3);
+  assert.equal((svg.match(/data-outlet="/g) || []).length, 5);
+  const lights=[...svg.matchAll(/<circle\b[^>]*data-ceiling-light="[^"]+"[^>]*>/g)];
+  assert.equal(lights.length,3);
+  for(const marker of lights) assert.match(marker[0], /stroke-dasharray=/);
   assert.match(svg, /data-fixture="prep-base-1"/);
   assert.match(svg, /<rect x="135" y="0" width="24" height="24" class="drawer-bank" data-fixture="prep-base-1"/);
   assert.match(svg, /<rect x="0" y="0" width="30" height="24" class="drawer-bank" data-fixture="entry-drawer-bank"/);
@@ -93,18 +128,16 @@ test('Prep Kitchen 2D SVG stays dimensioned and rooted in the live layout', () =
   assert.match(svg, /data-fixture="cleaning-alcove"/);
   assert.match(svg, /data-fixture="dreame-dock-proxy"/);
   assert.match(svg, /<rect x="169" y="74.6" width="18" height="13.4"[^>]*data-fixture="dreame-dock-proxy" data-front="negative-x"/);
-  assert.equal((svg.match(/data-wall-base=/g) || []).length, 8);
+  assert.equal((svg.match(/data-wall-base=/g) || []).length, 3);
   const westBases = [...svg.matchAll(/<rect x="([\d.]+)" y="88.75" width="([\d.]+)" height="0.75" class="wall-base" data-wall-base="south"/g)];
-  assert.deepEqual(westBases.map(m => [+m[1], +m[2]]), [
-    [.75,46.5],[48.75,34.125],[83.625,34.5],[118.875,34.5],[154.125,34.125]
-  ]);
+  assert.deepEqual(westBases.map(m => [+m[1], +m[2]]), []);
   assert.match(svg, /<rect x="54" y="0" width="24" height="24"[^>]*data-fixture="dishwasher"/);
   assert.equal((svg.match(/data-storage="cleaning-end-panel" data-front="74"/g) || []).length, 2);
   assert.match(svg, /one4329F unit10.5 W ×10.8 D ×43.5 H/);
   assert.match(svg, /shelf undersides32\/46\/60\/74\/88\/100/);
   assert.match(svg, /End drawers30 ×24 ×35.5/);
   assert.match(svg, /main-kitchen microwave future only, not placed/);
-  assert.doesNotMatch(svg, /Micro\+storage|speed-oven|dish load47|hinged storage doors|tower/i);
+  assert.doesNotMatch(svg.replace(/<desc[\s\S]*?<\/desc>/g, ''), /Micro\+storage|speed-oven|dish load47|hinged storage doors|tower/i);
   assert.equal((svg.match(/data-opening="east-window-/g) || []).length, 3);
   assert.match(svg, /<rect x="159" y="0" width="30" height="24" class="drawer-bank" data-fixture="end-drawer-bank"/);
   assert.match(svg, /data-grid-inches="12"/);

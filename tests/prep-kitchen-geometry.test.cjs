@@ -7,12 +7,15 @@ const geometry = require('../assets/js/prep-kitchen-geometry.js');
 // Dependency-free box-scene harness. Browser checks additionally use real
 // Three.js Box3 after updateMatrixWorld, including the rotated south assembly.
 class Group {
+  updateMatrixWorld() {}
+  worldToLocal(p) { return p; }
+  traverse(fn) { fn(this); this.children.forEach(c => c.traverse(fn)); }
   constructor() {
     this.children = []; this.userData = {}; this.visible = true;
     this.position = { x: 0, y: 0, z: 0, set(x, y, z) { Object.assign(this, { x, y, z }); } };
     this.rotation = { y: 0 };
   }
-  add(child) { child.parent = this; this.children.push(child); }
+  add(...children) { children.forEach(child => { child.parent = this; this.children.push(child); }); }
 }
 class Mesh extends Group {
   constructor(geometry, material) { super(); Object.assign(this, { geometry, material }); }
@@ -23,13 +26,59 @@ class BoxGeometry {
 class CylinderGeometry extends BoxGeometry {
   constructor(top, bottom, height) { super(Math.max(top,bottom)*2, height, Math.max(top,bottom)*2); }
 }
-const THREE = { Group, Mesh, BoxGeometry, CylinderGeometry, MeshStandardMaterial: class { constructor(options) { Object.assign(this, options); } } };
+class SpotLight extends Group {
+  constructor(color, intensity, distance, angle, penumbra, decay) {
+    super(); Object.assign(this, { color, intensity, distance, angle, penumbra, decay, castShadow: false });
+    this.target = new Group();
+  }
+}
+class Shape {
+  constructor() { this.holes = []; }
+  moveTo() {}
+  lineTo() {}
+  closePath() {}
+  absarc(...arc) { this.arc = arc; }
+}
+class ShapeGeometry extends BoxGeometry {
+  constructor(shape) { super(0, 0, 0); this.shape = shape; }
+}
+const THREE = { Vector3: class {}, Group, Mesh, BoxGeometry, CylinderGeometry, SpotLight, Shape, Path: Shape, ShapeGeometry, FrontSide: 0, MeshStandardMaterial: class { constructor(options) { Object.assign(this, options); } } };
 function build() {
   const plan = layout.createPlan(), before = JSON.stringify(plan);
   const model = geometry.build(THREE, layout, plan);
   assert.equal(JSON.stringify(plan), before, '3D must not mutate approved 2D');
   return { ...model, plan, find: name => model.parts.find(part => part.name === name) };
 }
+test('Camera cutaway restores opposite walls and preserves white backings and lighting', () => {
+  const m = build();
+  const aim = { x: 7.875, z: 3.75, clone() { return {x:this.x,z:this.z}; } };
+  for (const [x,z,wall] of [[-3,3,'west'],[20,3,'east'],[8,-3,'north'],[8,12,'south'],[8,3,null],[8,3.75,null]]) {
+    m.updateCutaway({ getWorldPosition() { return {x,z}; } }, aim);
+    m.group.traverse(p => {
+      if (p.userData.boundaryWall) assert.equal(p.visible,p.userData.boundaryWall!==wall,p.name);
+    });
+    for (const p of m.parts.filter(p=>p.userData.cabinetBack)) {
+      assert.equal(p.visible,true); assert.equal(p.userData.boundaryWall,undefined);
+      assert.equal(p.material.color,'#F3EFE6'); assert.equal(p.material.opacity,1);
+    }
+  }
+  for (const enabled of [true,false,true]) {
+    m.setCeilingLightsVisible(enabled);
+    assert.equal(m.ceilingFixtures.length,3);
+    m.ceilingFixtures.forEach(f=>assert.equal(f.visible,enabled));
+    m.lights.forEach(l=>assert.equal(l.intensity,0));
+    assert.equal(m.find('general-light-1').material.emissiveIntensity,0);
+    m.setView('Room');
+    m.updateCutaway({getWorldPosition(){return {x:8,z:-3};}},aim);
+    m.lights.forEach(l=>assert.equal(l.intensity,0));
+    m.ceilingFixtures.forEach(f=>assert.equal(f.visible,enabled));
+  }
+  for(const [x,z,ax,az,wall] of [[8,14,8,7.5+1e-14,'south'],[20,3,15.75+1e-14,3,'east'],[-3,3,-1e-14,3,'west'],[8,-3,8,-1e-14,'north']]) {
+    m.updateCutaway({getWorldPosition(){return {x,z};}},{clone(){return {x:ax,z:az};}});
+    m.group.traverse(p=>{if(p.userData.boundaryWall)assert.equal(p.visible,p.userData.boundaryWall!==wall,'boundary roundoff/'+p.name);});
+    assert.ok(m.parts.filter(p=>p.userData.cabinetBack).every(p=>p.visible));
+  }
+});
 function bounds(mesh) {
   assert.ok(mesh, 'constituent must exist');
   const g = mesh.geometry, points = [];
@@ -50,12 +99,76 @@ function bounds(mesh) {
   ]]));
 }
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} vs ${b} inches`);
+test('Entrance has white casing on both wall faces, full30 by96 clear and scribed base ends', () => {
+  const m = build(), trim = m.parts.filter(p => p.name.startsWith('entrance-'));
+  assert.equal(trim.filter(p => p.name.endsWith('-head') && !p.name.includes('-liner-')).length, 2);
+  const liner = id => bounds(m.find(`entrance-liner-${id}`));
+  near(liner('left').z[0],32.25); near(liner('left').z[1],33);
+  near(liner('right').z[0],63); near(liner('right').z[1],63.75);
+  near(liner('right').z[0]-liner('left').z[1],30);
+  near(liner('head').y[0],96); near(liner('head').y[1],96.75);
+  for (const id of ['left','right','head']) {
+    near(liner(id).x[0],-5); near(liner(id).x[1],0);
+    assert.equal(m.find(`entrance-liner-${id}`).material.color,'#FFFFFF');
+    for (const q of m.parts.filter(p=>/^wall-west-|^passage-head$|^entrance-/.test(p.name) && p.name!==`entrance-liner-${id}`))
+      assert.equal(overlap(liner(id),bounds(q)),false,`liner ${id}/${q.name}`);
+  }
+  assert.equal(trim.filter(p => p.name.includes('-side-')).length, 4);
+  assert.equal(trim.filter(p => p.name.endsWith('-cap')).length, 2);
+  for (const face of ['interior', 'front']) {
+    const b = id => bounds(m.find(`entrance-${face}-${id}`));
+    const normal = face === 'interior' ? [0, .75] : [-5.75, -5];
+    for (const id of ['side-left', 'side-right', 'head']) {
+      b(id).x.forEach((v, i) => near(v, normal[i]));
+      assert.equal(m.find(`entrance-${face}-${id}`).material.color, '#FFFFFF');
+    }
+    near(b('side-left').z[0], 29.5); near(b('side-left').z[1], 33);
+    near(b('side-right').z[0], 63); near(b('side-right').z[1], 66.5);
+    near(b('side-left').y[0], 0); near(b('side-left').y[1], 96);
+    near(b('head').y[0], 96); near(b('head').y[1], 101.5);
+    near(b('cap').y[0], 101.5); near(b('cap').y[1], 102.25);
+    near(108 - b('cap').y[1], 5.75);
+  }
+  const runs = m.plan.baseboard.runs.filter(r => r.wall === 'west');
+  assert.deepEqual(runs.map(r => [r.y, r.y + r.depth]), [[25.5, 29.5], [66.5, 74]]);
+  for (const p of trim) {
+    const a = bounds(p);
+    assert.ok(a.z[1] <= 33 + 1e-6 || a.z[0] >= 63 - 1e-6 || a.y[0] >= 96 - 1e-6, 'no trim in swept clear passage');
+    for (const q of m.parts.filter(q => q.userData.wallBase || m.plan.ceilingLights.some(f=>f.id===q.name))) {
+      const b = bounds(q);
+      assert.ok(!['x','y','z'].every(axis => Math.min(a[axis][1], b[axis][1]) - Math.max(a[axis][0], b[axis][0]) > 1e-6), 'no positive base/light overlap');
+    }
+  }
+  for (const view of ['Top', 'Room', 'Pantry', 'Room']) {
+    m.setView(view); assert.ok(trim.every(p => p.visible));
+  }
+});
+test('Ceiling matches beige walls at108 AFF, downward one-sided with three fixture apertures', () => {
+  const m = build(), ceiling = m.find('ceiling-finish');
+  assert.equal(m.plan.finishes.ceiling, '#D1C7B8');
+  assert.equal(m.plan.finishes.ceilingName, m.plan.finishes.wallName);
+  assert.equal(ceiling.material.color, m.find('wall-south').material.color);
+  assert.equal(ceiling.material.side, THREE.FrontSide);
+  near(ceiling.position.y * 12, 108);
+  near(ceiling.rotation.x, Math.PI / 2);
+  assert.equal(ceiling.geometry.shape.holes.length, 3);
+  ceiling.geometry.shape.holes.forEach((hole, i) => {
+    const fixture = m.plan.ceilingLights[i];
+    assert.deepEqual(hole.arc, [fixture.x / 12, fixture.y / 12, fixture.diameter / 24, 0, Math.PI * 2, true]);
+  });
+  assert.equal(m.lights.length, 3);
+  assert.equal(m.find('pantry-shelf-back-0-0').material.color, '#F3EFE6');
+  for (const view of ['Top', 'Room', 'Pantry', 'Room']) {
+    m.setView(view);
+    assert.equal(ceiling.visible, true, 'backface culling, not camera callbacks');
+  }
+});
 const overlap = (a, b) => ['x', 'y', 'z'].every(axis =>
   Math.min(a[axis][1], b[axis][1]) - Math.max(a[axis][0], b[axis][0]) > 1e-6);
 
 test('Owner sixteen-inch storage keeps fixed rear plane and full supported appliance footprints', () => {
   const m = build(), shelf = bounds(m.find('pantry-shelf-shelf-32-0'));
-  const back = bounds(m.find('pantry-shelf-back'));
+  const back = bounds(m.find('pantry-shelf-back-0-0'));
   near(shelf.z[0], 74); near(shelf.z[1], 89.5);
   near(back.z[0], shelf.z[1]); near(back.z[1], 90);
   for (const p of m.parts.filter(p => /^pantry-shelf-shelf-|^cleaning-alcove-(shelf-|top$)/.test(p.name))) {
@@ -82,7 +195,7 @@ test('Sideways full-size dock rotates its entrance, with honest robot approach l
   const front = bounds(m.find('dreame-dock-front'));
   near(front.x[0], dock.x[0]); near(front.x[1] - front.x[0], .15);
   near(front.z[0] - dock.z[0], 1);
-  near(bounds(m.find('pantry-shelf-back')).z[0] - dock.z[1], 1.5);
+  near(bounds(m.find('pantry-shelf-back-3-0')).z[0] - dock.z[1], 1.5);
   near(88.75 - dock.z[1], .75);
   const pulls = bounds(m.find('end-drawer-bank-drawer-0-pull'));
   near(71.5 - pulls.z[1], 46.375);
@@ -98,7 +211,7 @@ test('Sideways full-size dock rotates its entrance, with honest robot approach l
 test('Exposed white flat base follows finished floor, passage and host-wall cutaway', () => {
   const m = build(), bases = m.parts.filter(p => p.userData.wallBase && p.userData.wall !== 'south');
   assert.equal(bases.length, 3);
-  const expected = [[[0,.75],[25.5,33]], [[0,.75],[63,74]], [[188.25,189],[25.5,74]]];
+  const expected = [[[0,.75],[25.5,29.5]], [[0,.75],[66.5,74]], [[188.25,189],[25.5,74]]];
   const finish = bounds(m.parts.find(p => p.name.startsWith('hardwood-'))).y[1];
   bases.forEach((p, i) => {
     const b = bounds(p);
@@ -114,27 +227,23 @@ test('Exposed white flat base follows finished floor, passage and host-wall cuta
 
   for (const view of ['Top','Pantry','Room','Window','Top','Sink']) {
     m.setView(view);
-    bases.forEach(p => assert.equal(p.visible, p.userData.wall !== 'west' || !['Top','Room'].includes(view)));
+    bases.forEach(p => assert.equal(p.visible, p.userData.wall !== 'west' || view !== 'Top'));
   }
 });
 
-test('Compass-west shelf wall has five scribed white floor bays, clear of backing, posts and equipment', () => {
+test('Room base is omitted behind all five backed floor bays, including cleaning', () => {
     const m = build();
     assert.equal(m.plan.walls.south.compass, 'west');
     const bases = m.parts.filter(p => p.userData.wallBase && p.userData.wall === 'south');
-    const spans = [[.75,24],[34.5,47.25],[24,34.5],[24,34.5],[48.75,82.875],[83.625,118.125],[118.875,153.375],[154.125,188.25]];
-    assert.equal(bases.length, spans.length);
-    const floor = bounds(m.parts.find(p => p.name.startsWith('hardwood-'))).y[1];
-    bases.forEach((p, i) => {
-      const b = bounds(p);
-      b.x.forEach((v,j) => near(v, spans[i][j]));
-      near(b.z[0], i === 3 ? 89.3 : 88.75); near(b.z[1], 89.5);
-      near(b.y[0], floor + (i === 2 ? 3 : 0)); near(b.y[1], floor + (i === 3 ? 3 : 8));
-      assert.equal(p.material.color, '#FFFFFF');
-      for (const other of m.parts.filter(q => q !== p && !/^(floor|hardwood-|grid-)/.test(q.name)))
-        assert.equal(overlap(b, bounds(other)), false, `${p.name}/${other.name}`);
-    });
-    near(bounds(bases.at(-1)).z[0] - bounds(m.find('dreame-dock-proxy')).z[1], .75);
+    assert.equal(bases.length, 0);
+    assert.equal(m.plan.baseboard.runs.filter(r=>r.wall==='south').length,0);
+    const backs=m.parts.filter(p=>p.userData.cabinetBack);
+    assert.equal(backs.length,32);
+    for(const p of backs) {
+      assert.equal(p.material.color,'#F3EFE6');
+      for(const base of m.parts.filter(q=>q.userData.wallBase))
+        assert.equal(overlap(bounds(p),bounds(base)),false);
+    }
     for (const view of ['Pantry','Top','Room','Top','Pantry','Room']) {
       m.setView(view);
       bases.forEach(p => assert.equal(p.visible, view !== 'Top'));
@@ -244,30 +353,31 @@ test('Owner equipment has exact counts and full constituent envelopes, shared wi
   assert.deepEqual(row.map(e=>e.id),['vitamix','air-fryer','toaster','rice-cooker','mixer']);
   row.forEach((e,i)=>{
     assert.ok(svg.includes(`<rect x="${e.x}" y="${e.y}" width="${e.width}" height="${e.depth}" class="utility"`), `${e.id} full-size shared 2D footprint`);
-    assert.equal(e.y, .75, `${e.id} canonical wall offset`);
+    const rear = e.id === 'mixer' ? .75 : .5;
+    assert.equal(e.y, rear, `${e.id} canonical wall offset`);
     const b = totalBounds(e.id);
-    near(b.z[0], .75);
-    assert.ok(b.z[0] - .5 >= .25 - 1e-6, 'quarter-inch display gap beyond tile');
-    assert.ok((['rice-cooker','toaster'].includes(e.id) ? e.x>=1 && e.x+e.width<80.5 : e.x>=108.5) && e.x+e.width<=188.5);
-    assert.ok(e.y>=.75 && e.y+e.depth<=25.5);
+    near(b.z[0], rear);
+    near(b.z[0] - .5, e.id === 'mixer' ? .25 : 0);
+    assert.ok((['rice-cooker','toaster','air-fryer'].includes(e.id) ? e.x>=.5 && e.x+e.width<80.5 : e.x>=108.5) && e.x+e.width<=188.5);
+    assert.ok(e.y>=.5 && e.y+e.depth<=25.5);
   });
-  near(row[0].x,134.6);
-  near(row.at(-1).x+row.at(-1).width,158);
-  near(189-row.at(-1).x-row.at(-1).width,31);
+  near(row[0].x,165.6);
+  near(row.at(-1).x+row.at(-1).width,188.5);
+  near(189-row.at(-1).x-row.at(-1).width,.5);
   assert.deepEqual(row.map(e=>[e.x,e.y,e.width,e.depth,e.height,e.bottom]),[
-    [134.6,.75,8,11,18,37],
-    [175,.75,12.6,16.3,14.17,37],
-    [24.725,.75,11,6.5,7.2,37],
-    [14.6,.75,9.125,7.5,7.5,37],
-    [143.6,.75,14.4,10.9,14.5,37]
+    [165.6,.5,8,11,18,37],
+    [.5,.5,12.6,16.3,14.17,37],
+    [23.225,.5,11,6.5,7.2,37],
+    [13.6,.5,9.125,7.5,7.5,37],
+    [174.1,.75,14.4,10.9,14.5,37]
   ]);
-  near(totalBounds('air-fryer').x[0],175);
-  near(totalBounds('air-fryer').x[0]-totalBounds('mixer').x[1],17);
-  near(totalBounds('toaster').x[0]-totalBounds('rice-cooker').x[1],1);
-  near(80.5-totalBounds('toaster').x[1],44.775);
-  near(totalBounds('vitamix').x[0]-108.5,26.1);
-  near(totalBounds('mixer').x[0]-totalBounds('vitamix').x[1],1);
-  near(25.5 - Math.max(...row.map(e => totalBounds(e.id).z[1])), 8.45);
+  near(totalBounds('air-fryer').x[0],.5);
+  near(totalBounds('rice-cooker').x[0]-totalBounds('air-fryer').x[1],.5);
+  near(totalBounds('toaster').x[0]-totalBounds('rice-cooker').x[1],.5);
+  near(80.5-totalBounds('toaster').x[1],46.275);
+  near(totalBounds('vitamix').x[0]-108.5,57.1);
+  near(totalBounds('mixer').x[0]-totalBounds('vitamix').x[1],.5);
+  near(25.5 - Math.max(...row.map(e => totalBounds(e.id).z[1])), 8.7);
   const all = m.plan.equipment.map(e=>totalBounds(e.id));
   all.forEach((p,i)=>all.slice(i+1).forEach(q=>assert.equal(overlap(p,q),false)));
   for (const e of m.plan.equipment.filter(e=>e.bottom===32.75)) {
@@ -348,8 +458,8 @@ test('Ceiling-high pantry extends over floor dock; broad cleaning alcove has no 
   for (const p of m.parts.filter(p => p.name.startsWith('pantry-shelf-')))
     assert.equal(overlap(bounds(p), openAir), false, p.name);
   near(bounds(m.find('pantry-shelf-shelf-32-0')).z[0] - 25.5, 48.5);
-  near(bounds(m.find('cleaning-alcove-left')).z[0] - 25.5, 48.5);
-  near(bounds(m.find('cleaning-alcove-right')).x[0] - bounds(m.find('cleaning-alcove-left')).x[1], 46.5);
+  assert.equal(m.find('cleaning-alcove-left'), undefined, 'wall replaces lower projecting panel');
+  near(bounds(m.find('cleaning-alcove-right')).x[0], 47.25);
   assert.equal(m.parts.some(p => /broom-cabinet|wet-vac-cabinet|dry-vac-cabinet|robot-vacuum-bay|cleaning-alcove-(door|pull|upright)/.test(p.name)), false);
   const dock = bounds(m.find('dreame-dock-proxy'));
   near(dock.x[1] - dock.x[0], 18); near(dock.z[1] - dock.z[0], 13.4);
@@ -360,7 +470,7 @@ test('Ceiling-high pantry extends over floor dock; broad cleaning alcove has no 
   near(bounds(m.find('pantry-shelf-left')).x[0], 48);
   near(bounds(m.find('pantry-shelf-left')).y[1], 108);
   near(bounds(m.find('pantry-shelf-shelf-107.25-0')).y[0] - bounds(m.find('pantry-shelf-shelf-100-0')).y[1], 6.5);
-  near(bounds(m.find('broom-head-proxy')).x[1] - bounds(m.find('broom-head-proxy')).x[0], 17);
+  near(bounds(m.find('broom-head-proxy')).z[1] - bounds(m.find('broom-head-proxy')).z[0], 17);
   for (const id of ['broom-head-proxy', 'broom-handle-proxy', 'bissell-4329f-head', 'bissell-4329f-body'])
     for (const p of m.parts.filter(p => p.name.startsWith('cleaning-alcove-')))
       assert.equal(overlap(bounds(m.find(id)), bounds(p)), false, `${id}/${p.name}`);
@@ -380,7 +490,7 @@ test('All cleaning panel fronts share pantry line, retaining OPEN lower equipmen
   const pantryCap = bounds(m.find('pantry-shelf-shelf-107.25-0'));
   for (const axis of ['z', 'y'])
     cap[axis].forEach((value, i) => near(value, pantryCap[axis][i]));
-  for (const side of ['left', 'right']) {
+  for (const side of ['right']) {
     const lower = bounds(m.find(`cleaning-alcove-${side}`));
     const upper = bounds(m.find(`cleaning-alcove-${side}-upper`));
     near(lower.z[0], 74); near(lower.z[1], 90);
@@ -389,9 +499,9 @@ test('All cleaning panel fronts share pantry line, retaining OPEN lower equipmen
     near(upper.y[0], lower.y[1]); near(upper.y[1], 108);
   }
   const expected = {
-    'broom-head-proxy': [[1, 18], [10, 12], [86.5, 89.5]],
-    'broom-handle-proxy': [[9.125, 9.875], [12, 48], [88.75, 89.5]],
-    'bissell-4329f-head': [[24, 34.5], [0, 3], [78.5, 89.3]],
+    'broom-head-proxy': [[.75, 3.75], [10, 12], [71, 88]],
+    'broom-handle-proxy': [[.75, 1.5], [12, 48], [79.125, 79.875]],
+    'bissell-4329f-head': [[35.75, 46.25], [0, 3], [77.75, 88.55]],
     'dreame-dock-proxy': [[169, 187], [0, 23.2], [74.6, 88]]
   };
   for (const [name, tuple] of Object.entries(expected)) {
@@ -411,15 +521,15 @@ test('Retained constituent geometry: DW contact, standard end drawers, back-pane
   assert.equal(m.parts.some(p => /speed-oven|microwave|tower/i.test(p.name)), false);
   const head = b('broom-head-proxy'), shaft = b('broom-handle-proxy');
   near(head.y[0], 10); near(shaft.y[1] - head.y[0], 38);
-  near(head.x[1] - head.x[0], 17);
-  near(b('broom-hook-mount').z[1], b('cleaning-alcove-back').z[0]);
+  near(head.z[1] - head.z[0], 17);
+  near(b('broom-hook-mount').x[0], .75);
   near(b('broom-hook-arm').y[0], 47);
-  near(shaft.z[1], b('cleaning-alcove-back').z[0]);
-  near(head.z[1], b('cleaning-alcove-back').z[0]);
-  near((head.x[0]+head.x[1])/2, (shaft.x[0]+shaft.x[1])/2);
-  assert.ok(head.z[0] >= 78 && head.z[1] <= 89.5);
-  assert.ok(head.x[1] < b('bissell-4329f-head').x[0]);
-  for (const p of m.parts.filter(p => /^cleaning-alcove-(left|right)|^pantry-shelf-(left|right|upright)/.test(p.name)))
+  near(shaft.x[0], .75);
+  near(head.x[0], .75);
+  near((head.z[0]+head.z[1])/2, (shaft.z[0]+shaft.z[1])/2);
+  near(b('cleaning-alcove-right').z[0]-head.z[0],3);
+  near(b('bissell-4329f-head').x[0]-head.x[1],32);
+  for (const p of m.parts.filter(p => p.name !== 'cleaning-alcove-left-return-backing' && /^cleaning-alcove-(left|right)|^pantry-shelf-(left|right|upright)/.test(p.name)))
     near(bounds(p).z[0], 74);
   const dock = b('dreame-dock-proxy');
   assert.ok(dock.x[0] > b('pantry-shelf-upright-3').x[1], 'in far-end bay, not entry bay');
@@ -477,17 +587,23 @@ test('Physical staggered hardwood planks and grid sit at finished floor; inspect
   for (const view of ['Room', 'Sink', 'Top', 'Pantry', 'Window', 'Room']) {
     m.setView(view);
     assert.equal(m.find('wall-south').visible, view !== 'Top');
-    assert.equal(m.find('passage-head').visible, !['Room', 'Top'].includes(view));
+    for (const id of ['wall-west-north','wall-west-south','passage-head'])
+      assert.equal(m.find(id).visible, view !== 'Top', `${view}/${id}`);
     assert.equal(m.find('east-window-2-crank-grip').visible, true);
     assert.equal(m.find('cleaning-alcove-shelf-72').visible, view !== 'Top');
-    assert.equal(m.find('pantry-shelf-back').visible, view !== 'Top');
-    assert.equal(m.find('cleaning-alcove-back').visible, view !== 'Top');
+    assert.ok(m.parts.filter(p=>p.userData.cabinetBack).every(p=>p.visible));
     assert.equal(m.find('pantry-shelf-shelf-46-0').visible, view !== 'Top');
     assert.equal(m.find('pantry-shelf-shelf-32-0').visible, true);
     for (const e of m.plan.equipment)
       assert.equal(m.group.children.find(p=>p.name===e.id).visible, true);
   }
-  near(bounds(m.find('passage-head')).y[0], 96);
+  near(bounds(m.find('passage-head')).y[0], 96.75);
+  near(bounds(m.find('passage-head')).y[1], 108);
+  for (const [id, span] of [['wall-west-north',[-7,32.25]],['wall-west-south',[63.75,90]]]) {
+    const b=bounds(m.find(id));
+    near(b.x[0],-5); near(b.x[1],0);
+    b.z.forEach((v,i)=>near(v,span[i]));
+  }
 });
 
 test('Entire south tower is replaced by a standard thirty-inch drawer base and clear volume above', () => {
@@ -508,7 +624,7 @@ test('Entire south tower is replaced by a standard thirty-inch drawer base and c
   // Every physical mesh, not a component label: no carcass, cap, wall or
   // inspection-only mask survives in the former upper volume.
   const clear = { x:[159,188.5], y:[37.001,108], z:[.501,25.5] };
-  for (const p of m.parts.filter(p=>p.parent.name!=='air-fryer'))
+  for (const p of m.parts.filter(p=>!m.plan.equipment.some(e=>e.bottom===37 && e.id===p.parent.name) && !/^backsplash-outlet-/.test(p.name)))
     assert.equal(overlap(clear,bounds(p)),false,p.name);
   near(b('counter-left').x[0],0); near(b('counter-right').x[1],189);
   near(b('counter-right').y[1],37);
@@ -524,11 +640,14 @@ test('2D mode can hide 3D controls without an overriding inline display', () => 
   const fs = require('node:fs'), path = require('node:path');
   const page = fs.readFileSync(path.join(__dirname, '../prep-kitchen.html'), 'utf8');
   assert.match(page, /<div id="prep-kitchen-controls">/);
+  assert.doesNotMatch(page, /<select[^>]*id=["']prep-kitchen-camera["']|>Camera</);
+  const viewer = fs.readFileSync(path.join(__dirname, '../assets/js/prep-kitchen-3d.js'), 'utf8');
+  assert.doesNotMatch(viewer, /getElementById\(['"]prep-kitchen-camera['"]\)/);
   const css = fs.readFileSync(path.join(__dirname, '../assets/css/prep-kitchen.css'), 'utf8');
   assert.match(css, /#prep-kitchen-controls\[hidden\]\s*\{\s*display: none;/);
 });
 
-test('Full-height east tile and south appliance pair retain clear constituent bounds', () => {
+test('Half-wall east tile and south appliance pair retain clear constituent bounds', () => {
   const m = build(), b = name => bounds(m.find(name));
   const slabs=m.parts.filter(p=>p.name.startsWith('east-tile-backsplash-'));
   const splash=b('east-tile-backsplash-0');
@@ -536,13 +655,17 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
   near(splash.y[0],37); near(splash.y[1],48);
   near(splash.z[0],0); near(splash.z[1],.5);
   assert.notEqual(slabs[0].material,m.find('counter-left').material);
-  // Sample the complete finished face, including headspace and exposed piers.
+  assert.equal(slabs.length,3);
+  near(m.plan.backsplash.bottom + m.plan.backsplash.height,m.plan.room.height / 2);
+  near(m.plan.backsplash.height,17);
+  // Sample the complete wall: continuous lower band, side piers, no upper tile.
   const trim=b('east-casing-head'), sill=b('east-sill-edge');
   for(let x=.25;x<189;x+=.5) for(let y=37.25;y<108;y+=.5) {
-    const excluded=x>trim.x[0]&&x<trim.x[1]&&y>sill.y[0]&&y<trim.y[1];
+    const excluded=y>=54 || (x>trim.x[0]&&x<trim.x[1]&&y>sill.y[0]&&y<trim.y[1]);
     assert.equal(slabs.filter(p=>{const q=bounds(p);return x>q.x[0]&&x<q.x[1]&&y>q.y[0]&&y<q.y[1];}).length,excluded?0:1,`${x}/${y}`);
   }
   for(const slab of slabs) {
+    assert.ok(bounds(slab).y[1]<=54);
     assert.deepEqual(slab.userData.tile,{width:4,height:2,grout:.0625});
     for(const p of m.parts.filter(p=>/^(east-window|east-casing|east-shared|east-sill|backsplash-outlet|faucet-|drinking-water-|soap-)/.test(p.name)))
       assert.equal(overlap(bounds(slab),bounds(p)),false,`${slab.name}/${p.name}`);
@@ -555,9 +678,9 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
       assert.equal(overlap(bounds(p),bounds(base)),false,`${p.name}/${base.name}`);
   }
   const fryer=m.plan.equipment.find(e=>e.id==='air-fryer');
-  near(fryer.x,175); near(fryer.x+fryer.width,187.6);
-  near(fryer.y-splash.z[1],.25);
-  near(188.5-fryer.x-fryer.width,.9);
+  near(fryer.x,.5); near(fryer.x+fryer.width,13.1);
+  near(fryer.y-splash.z[1],0);
+  near(fryer.x-b('north-tile-backsplash-0').x[1],0);
   const row = m.plan.equipment.filter(e=>e.bottom===37);
   const windowParts = m.parts.filter(p=>/^south-window-/.test(p.name));
   for (const e of row)
@@ -571,7 +694,7 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
     near((o.y[0]+o.y[1])/2,43);
     near(o.y[0]-37,3.75);
     near(b('east-sill-edge').y[0]-o.y[1],2.75);
-    near(o.z[0],.75);
+    near(o.z[0],.5); near(o.z[1],.75);
     assert.ok(o.y[1]<49, 'mounted on continuous solid wall below openings');
     for (const other of m.parts.filter(p=>/^(east-window|east-casing|east-shared|east-sill|faucet-|drinking-water-|soap-)/.test(p.name) || row.some(e=>p.parent.name===e.id)))
       assert.equal(overlap(o,bounds(other)),false,`${outlet.name}/${other.name}`);
@@ -581,15 +704,16 @@ test('Full-height east tile and south appliance pair retain clear constituent bo
   const shelves=m.parts.filter(p=>/^(pantry-shelf-|cleaning-alcove-)/.test(p.name));
   assert.ok(shelves.length>40);
   for (const p of shelves) {
-    assert.equal(p.material.color,'#FFFFFF',p.name);
+    assert.equal(p.material.color,'#F3EFE6',p.name);
     assert.notEqual(p.material,m.find('end-drawer-bank-left').material);
   }
   assert.equal(m.find('end-drawer-bank-left').material.color,'#E6DECE');
   assert.equal(m.find('wall-south').material.color,'#D1C7B8');
   const broomParts=m.parts.filter(p=>/^broom-/.test(p.name));
   for (const p of broomParts)
-    assert.equal(overlap(bounds(p),b('cleaning-alcove-back')),false,p.name);
-  near(b('broom-hook-tip').z[1],b('broom-handle-proxy').z[0]);
+    for(const back of m.parts.filter(p=>p.userData.cabinetBack))
+      assert.equal(overlap(bounds(p),bounds(back)),false,p.name);
+  near(b('broom-hook-tip').x[0],b('broom-handle-proxy').x[1]);
 });
 
 test('South return shares its 2D footprint and restores visible tile through camera changes', () => {
@@ -604,11 +728,71 @@ test('South return shares its 2D footprint and restores visible tile through cam
   }
 });
 
-test('South tile wraps the exposed wall without burying trim or intersecting equipment', () => {
+test('Latest5: full seating stool, yawed foods, opposite wall hook, accessible power and north return', () => {
+  const m=build(), b=name=>bounds(m.find(name));
+  const union=id=>{
+    const pieces=m.parts.filter(p=>p.parent.name===id).map(bounds);
+    return Object.fromEntries(['x','y','z'].map(a=>[a,[Math.min(...pieces.map(p=>p[a][0])),Math.max(...pieces.map(p=>p[a][1]))]]));
+  };
+  const stool=union('bolmen');
+  near(stool.x[1]-stool.x[0],17.25); near(stool.z[1]-stool.z[0],13.75);
+  near((stool.x[0]+stool.x[1])/2,106.875);
+  near(m.find('bolmen-tread-core').parent.rotation.y,Math.PI/2);
+  near(stool.y[1],9.75); near(stool.y[0],0);
+  near(32-stool.y[1],22.25);
+  near(stool.z[0]-74,.75);
+  near(stool.z[0]-25.125,49.625);
+  near(stool.z[1],88.5); near(88.75-74,14.75);
+  assert.ok(stool.x[0]>b('pantry-shelf-upright-1').x[1] && stool.x[1]<b('pantry-shelf-upright-2').x[0]);
+  assert.equal(m.parts.filter(p=>/^bolmen-foot-/.test(p.name)).length,4);
+  assert.equal(m.parts.filter(p=>p.name==='bolmen-tread-core').length,1);
+  assert.equal(m.group.children.filter(p=>p.name==='bolmen').length,1);
+  assert.equal(m.find('bolmen-tread-core').material.color,'#81cbd2');
+  assert.equal(m.parts.some(p=>/bekvam|kyrre/i.test(p.name)),false);
+  const foods=m.plan.foodContainers;
+  assert.equal(foods.filter(f=>f.kind==='cereal').length,3);
+  for(const f of foods) {
+    const a=union(f.id);
+    for(const [axis,low,size] of [['x',f.x,f.footprintWidth || f.width],['y',f.bottom,f.height],['z',f.y,f.footprintDepth || f.depth]]) {
+      near(a[axis][0],low); near(a[axis][1]-a[axis][0],size);
+    }
+    near(60-a.y[1],f.kind==='cereal'?1.25:.25);
+    if(f.kind==='cereal') near(m.find(`${f.id}-body`).parent.rotation.y,Math.PI/2);
+  }
+  const changed=m.parts.filter(p=>/^(bolmen-|cereal-|oxo-spaghetti-|broom-|bissell-4329f-|north-tile-)/.test(p.name));
+  for(const p of changed) for(const q of m.parts.filter(q=>q!==p &&
+    q.parent!==p.parent && !/^(floor|hardwood-|grid-)/.test(q.name)))
+    assert.equal(overlap(bounds(p),bounds(q)),false,`${p.name}/${q.name}`);
+  const tile=b('north-tile-backsplash-0');
+  assert.deepEqual(Object.keys(tile),['x','y','z']);
+  tile.x.forEach((v,i)=>near(v,[0,.5][i]));
+  tile.y.forEach((v,i)=>near(v,[37,54][i]));
+  tile.z.forEach((v,i)=>near(v,[.5,25.5][i]));
+  near(b('entrance-interior-side-left').z[0]-tile.z[1],4);
+  near(b('broom-hook-mount').x[0],.75);
+  near(b('broom-hook-tip').x[0],b('broom-handle-proxy').x[1]);
+  near(b('bissell-4329f-head').x[0]-b('vacuum-charging-outlet').x[1],15);
+  near(88.75-b('bissell-4329f-head').z[1],.2);
+  near(b('bissell-4329f-head').x[0]-b('broom-head-proxy').x[1],32);
+  for(const o of m.parts.filter(p=>/outlet/.test(p.name))) for(const e of m.parts.filter(p=>m.plan.equipment.some(e=>p.parent.name===e.id)))
+    assert.equal(overlap(bounds(o),bounds(e)),false,`${o.name}/${e.name}`);
+  near(b('mixer-column').z[0],.75);
+  near(b('vitamix-base').z[0],.5); near(b('vitamix-jar').z[0]-.75,.75);
+  const svg=require('../assets/js/prep-kitchen-plan.js').renderPlan(m.plan);
+  for(const id of ['bolmen',...foods.map(f=>f.id)]) assert.equal((svg.match(new RegExp(`data-stored-item="${id}"`,'g'))||[]).length,1);
+  for(const view of ['Top','Room','Pantry','Sink','Room']) {
+    m.setView(view);
+    changed.forEach(p=>assert.equal(p.visible,true));
+  }
+});
+
+test('South tile covers only the half-wall counter return without burying trim or equipment', () => {
   const m=build(), slabs=m.parts.filter(p=>/^south-tile-backsplash-/.test(p.name));
-  assert.equal(slabs.length,3);
-  for(let z=.75;z<74;z+=.5) for(let y=37.25;y<108;y+=.5) {
-    const excluded=z>26.5&&z<69.5&&y<100.5;
+  assert.equal(slabs.length,1);
+  near(bounds(slabs[0]).z[1],25.5);
+  near(bounds(slabs[0]).y[0],37); near(bounds(slabs[0]).y[1],54);
+  for(let z=.75;z<90;z+=.5) for(let y=37.25;y<108;y+=.5) {
+    const excluded=z>=25.5 || y>=54;
     assert.equal(slabs.filter(p=>{const q=bounds(p); return z>q.z[0]&&z<q.z[1]&&y>q.y[0]&&y<q.y[1];}).length,excluded?0:1,`${z}/${y}`);
   }
   for(const slab of slabs) {
@@ -621,10 +805,146 @@ test('South tile wraps the exposed wall without burying trim or intersecting equ
   assert.equal(row.length,5);
   const obstacles=m.parts.filter(p=>/^(south-window-|east-window-|east-casing|east-shared|east-sill|backsplash-outlet-|east-tile-|south-tile-|faucet-|soap-|drinking-water-)/.test(p.name));
   for(const e of row) {
-    near(e.y,.75);
+    near(e.y,e.id==='mixer'?.75:.5);
     assert.ok(e.y+e.depth<=25.5);
     for(const p of m.parts.filter(p=>p.parent.name===e.id))
       for(const q of obstacles) assert.equal(overlap(bounds(p),bounds(q)),false,`${p.name}/${q.name}`);
   }
-  near(25.5-(.75+16.3),8.45);
+  near(25.5-(.5+16.3),8.7);
+  const column=bounds(m.find('mixer-column')), sill=bounds(m.find('east-window-3-jamb-sill'));
+  assert.ok(column.x[0]>sill.x[1], 'latest right end group no longer under window trim');
+  near(sill.z[1],.75);
+  near(column.z[0]-sill.z[1],0);
+  assert.ok(column.z[0]>=sill.z[1]-1e-6, 'display contact without positive overlap');
+});
+
+test('Cleaning return closes the bare perpendicular wall without burying the broom or base', () => {
+  const m = build(), panel = m.find('cleaning-alcove-left-return-backing');
+  const b = bounds(panel);
+  assert.deepEqual(b.x, [0, .75]);
+  b.z.forEach((value, i) => near(value, [74, 90][i]));
+  bounds(m.find('cleaning-alcove-left-upper')).z.forEach((value, i) => near(value, b.z[i]));
+  b.y.forEach((value, i) => near(value, [0, 72][i]));
+  assert.equal(panel.material.color, '#F3EFE6');
+  near(b.y[1], bounds(m.find('cleaning-alcove-left-upper')).y[0]);
+  near(bounds(m.find('broom-hook-mount')).x[0], b.x[1]);
+  for (const p of m.parts.filter(p => /^broom-|wall-base-/.test(p.name)))
+    assert.equal(overlap(b, bounds(p)), false, p.name);
+  for (const view of ['Room', 'Top', 'Pantry']) {
+    m.setView(view);
+    assert.equal(panel.visible, true);
+  }
+});
+
+test('32 joined compartment backs cover all heights, with no global skin or cutaway tags', () => {
+  const m=build(), backs=m.parts.filter(p=>p.userData.cabinetBack);
+  assert.equal(backs.length,32);
+  assert.equal(m.parts.filter(p=>/^(pantry-shelf|cleaning-alcove)-back$/.test(p.name)).length,0);
+  for(const back of backs) {
+    const b=bounds(back);
+    near(b.z[0],89.5); near(b.z[1],90);
+    assert.equal(back.userData.boundaryWall,undefined);
+    assert.equal(back.material.color,'#F3EFE6');
+    assert.equal(back.material.opacity,1); assert.equal(back.material.transparent,false);
+    for(const other of backs.filter(p=>p!==back)) assert.equal(overlap(b,bounds(other)),false);
+    for(const view of ['Room','Top','Pantry','Sink','Top','Window','Room']) {
+      m.setView(view);
+      for(let p=back;p;p=p.parent) assert.equal(p.visible,true,`${view}/${p.name}`);
+    }
+  }
+  for(const f of m.plan.fixtures.filter(f=>f.y>=70)) {
+    const bays=f.id==='pantry-shelf'?4:1;
+    for(let bay=0;bay<bays;bay++) {
+      const panels=backs.filter(p=>p.parent.name===f.id && p.userData.bay===bay).sort((a,b)=>a.userData.cell-b.userData.cell);
+      const x=bay===0?f.x+.75:f.x+f.width*bay/bays+.375;
+      const end=bay===bays-1?f.x+f.width-.75:f.x+f.width*(bay+1)/bays-.375;
+      let top=0;
+      for(const p of panels) {
+        const b=bounds(p); near(b.x[0],x); near(b.x[1],end); near(b.y[0],top); top=b.y[1];
+      }
+      near(top,108);
+      for(let y=.125;y<108;y+=.25) for(const sx of [x+.01,(x+end)/2,end-.01]) {
+        assert.equal(panels.filter(p=>{const b=bounds(p);return sx>b.x[0]&&sx<b.x[1]&&y>b.y[0]&&y<b.y[1];}).length,1,`${f.id}/${bay}/${sx}/${y}`);
+      }
+    }
+  }
+  near(bounds(m.find('wall-south')).z[0],90);
+  near(bounds(m.find('wall-south')).z[1],97);
+  assert.equal(m.find('wall-south').material.color,'#D1C7B8');
+});
+
+test('Only wet vac changes placement; all other constituent geometry and service poses stay identical', () => {
+  const plan=layout.createPlan(), old=structuredClone(plan);
+  old.equipment.find(e=>e.id==='bissell-4329f').x=4.5;
+  const before=geometry.build(THREE,layout,old), after=geometry.build(THREE,layout,plan);
+  for(const p of before.parts) {
+    const q=after.parts.find(q=>q.name===p.name);
+    assert.ok(q);
+    const a=bounds(p), b=bounds(q);
+    for(const axis of ['x','y','z']) for(let i=0;i<2;i++)
+      near(b[axis][i]-a[axis][i],axis==='x'&&p.parent.name==='bissell-4329f'?31.25:0);
+  }
+  const vac=bounds(after.parts.find(p=>p.name==='bissell-4329f-head'));
+  near(47.25-vac.x[1],1); near(88.75-vac.z[1],.2);
+  assert.deepEqual(plan.outlets,old.outlets); assert.deepEqual(plan.storage,old.storage);
+});
+
+test('Five faceplates meet finished tile or backing and charging sockets face into the room', () => {
+  const m=build();
+  assert.equal(m.plan.outlets.length,5);
+  assert.deepEqual(m.plan.outlets.map(o=>[o.x,o.y,o.bottom,o.width,o.depth,o.height]),[
+    [40,.5,40.75,2.75,.25,4.5],[125,.5,40.75,2.75,.25,4.5],[160,.5,40.75,2.75,.25,4.5],
+    [18,89.25,15.75,2.75,.25,4.5],[163,89.25,11.75,2.75,.25,4.5]
+  ]);
+  for(const o of m.plan.outlets) {
+    const plate=bounds(m.find(o.id)), sockets=m.parts.filter(p=>p.name.startsWith(`${o.id}-socket-`));
+    assert.equal(sockets.length,2);
+    plate.x.forEach((v,i)=>near(v,o.x+i*o.width));
+    plate.y.forEach((v,i)=>near(v,o.bottom+i*o.height));
+    plate.z.forEach((v,i)=>near(v,o.y+i*o.depth));
+    for(const socket of sockets) {
+      const b=bounds(socket);
+      near(o.wall==='south' ? b.z[1] : b.z[0],o.wall==='south' ? plate.z[0] : plate.z[1]);
+      near(b.z[1]-b.z[0],.04);
+    }
+    if(o.wall!=='south') continue;
+    near(plate.z[1],bounds(m.find(o.id==='vacuum-charging-outlet'?'cleaning-alcove-back-0-0':'pantry-shelf-back-3-0')).z[0]);
+    for(const part of [m.find(o.id),...sockets])
+      for(const obstacle of m.parts.filter(p=>/^(pantry-shelf-|cleaning-alcove-|bissell-|dreame-|broom-|wall-|wall-base-)/.test(p.name)))
+        assert.equal(overlap(bounds(part),bounds(obstacle)),false,`${part.name}/${obstacle.name}`);
+  }
+});
+
+test('Two general ceiling discs and one sink task disc have real downward light sources', () => {
+  const m=build();
+  const expected=[
+    ['general-light-1',48,48,4,48,48,0,0],
+    ['general-light-2',141,48,4,141,48,0,0],
+    ['sink-task-light',94.5,18,3,94.5,12,37,0]
+  ];
+  assert.equal(m.plan.ceilingLights.length,3);
+  assert.equal(m.lights.length,3);
+  assert.equal(m.group.children.filter(p=>p instanceof SpotLight).length,3);
+  expected.forEach(([id,x,z,diameter,tx,tz,ty,intensity],i)=>{
+    const disc=bounds(m.find(id)), light=m.lights[i];
+    near((disc.x[0]+disc.x[1])/2,x); near((disc.z[0]+disc.z[1])/2,z);
+    near(disc.x[1]-disc.x[0],diameter); near(disc.z[1]-disc.z[0],diameter);
+    near(disc.y[0],107.875); near(disc.y[1],108);
+    assert.ok(light instanceof SpotLight); assert.equal(light.name,`${id}-illumination`);
+    assert.equal(light.intensity,intensity); assert.equal(light.castShadow,false);
+    near(light.position.x*12,x); near(light.position.z*12,z);
+    assert.ok(light.position.y*12<disc.y[0]);
+    near(light.target.position.x*12,tx); near(light.target.position.z*12,tz); near(light.target.position.y*12,ty);
+    assert.equal(light.target.parent,m.group);
+    for(const part of m.parts.filter(p=>p!==m.find(id)))
+      assert.equal(overlap(disc,bounds(part)),false,`${id}/${part.name}`);
+  });
+  for(const view of ['Room','Top','Room']) {
+    m.setView(view);
+    for(const [id] of expected) {
+      assert.equal(m.find(id).visible,false);
+      assert.equal(m.find(id).material.emissiveIntensity,0);
+    }
+    m.lights.forEach(light=>assert.equal(light.intensity,0));
+  }
 });
