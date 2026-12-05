@@ -32,6 +32,12 @@ test('content pages are image-first with concise summaries and complete Markdown
       assert.match(article, /id="mudroom-plan"/);
       assert.match(article, /id="mudroom-3d"/);
     }
+    else if (key === 'prep-kitchen')
+    {
+      assert.equal(images.length, 0, 'Prep Kitchen uses live standalone 2D and 3D views instead of photographs');
+      assert.match(article, /id="prep-kitchen-plan"/);
+      assert.match(article, /id="prep-kitchen-3d"/);
+    }
     else
     {
       assert.ok(key === 'index' ? images.length === 12 : images.length >= 1 && images.length <= 3, page);
@@ -41,7 +47,7 @@ test('content pages are image-first with concise summaries and complete Markdown
     const text = prose.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     assert.ok(text.split(' ').length <= (key === 'appliances' ? 500 : 210), `${page}: stays concise`);
     assert.match(article, new RegExp(`href="[^"]*docs/page-notes/${key}\\.md">Details</a>`));
-    if (key !== 'mud-room' && key !== 'elevations') assert.match(article, />3D<\/a>/);
+    if (key !== 'mud-room' && key !== 'elevations' && key !== 'prep-kitchen') assert.match(article, />3D<\/a>/);
     assert.match(notes, /^\[Page\]\(/);
     assert.match(notes, /^# /m, `${archive}: real Markdown headings`);
     for (const [, reference] of images) {
@@ -51,6 +57,21 @@ test('content pages are image-first with concise summaries and complete Markdown
     for (const [, id] of notes.matchAll(/<a id="([^"]+)"><\/a>/g)) {
       assert.ok(article.includes(`id="${id}"`), `${page}: retained #${id}`);
     }
+  }
+});
+
+test('navigation is grouped into Downstairs, Upstairs and house-wide sections', () => {
+  const htmlFiles = [];
+  for (const archive of fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'))) {
+    const key = path.basename(archive, '.md');
+    htmlFiles.push(path.join(root, key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`));
+  }
+  for (const file of htmlFiles)
+  {
+    const source = fs.readFileSync(file, 'utf8');
+    assert.match(source, /nav-group-title">Downstairs<\/div>/);
+    assert.match(source, /nav-group-title">Upstairs<\/div>/);
+    assert.doesNotMatch(source, /Sample Floor Plan 2500|Sample Floor Plan 3100|questions\.html|sample-floor-plans/);
   }
 });
 
@@ -87,7 +108,7 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
   for (const archive of archives)
   {
     const key = path.basename(archive, '.md');
-    if (key === 'mud-room' || key === 'elevations') continue;
+    if (key === 'mud-room' || key === 'elevations' || key === 'prep-kitchen') continue;
     const page = key === 'living-room' ? 'foyer/living-room.html' : `${key}.html`;
     const figures = [...read(page).matchAll(/<figure\b([^>]*)><a href="([^"]+)"[^>]*><img src="([^"]*assets\/images\/(?:rooms|home)\/[^"]+)"/g)];
     assert.ok(figures.length > 0, page);

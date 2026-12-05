@@ -1,5 +1,33 @@
 # Ground-floor design context
 
+## Standalone prep-kitchen study - December 4
+
+The [Prep Kitchen page](prep-kitchen.html) has coordinated live 2D and 3D,
+independent of the whole-house renderer and saved layouts. The clear shell is
+189 × 90 × 108 inches, east up, with 7-inch east/south/west exterior walls,
+a 5-inch north kitchen wall and a 30-inch passage.
+
+The east run uses standard nominal widths: 30/24-inch drawers, exposed
+24-inch dishwasher, centered 33-inch sink, 24/24-inch drawers and a 30-inch
+oven/microwave tower. Counter height is 37 inches. Separate low oven and
+microwave proxies retain the modeled 47-inch dish-loading height; selected
+cutouts, ventilation and owner reach remain unverified. The exact-width run
+has no scribe allowance and is not fabrication-ready.
+
+The opposite wall has a 48-inch open cleaning alcove and 141-inch pantry.
+White shelf fronts align at 16 inches nominal depth; actual boards are
+15.5 inches deep. Closed-face aisles are 48.5 inches at the pantry and
+44.5 inches at the cleaning reserve. The rotated DREAME floor dock is a
+storage pose only: a retained upright blocks direct docking access.
+
+The east bank is three nominal 36 × 48-inch units, sill 49/head 97 inches,
+with 3-inch mullions and a center crank casement between fixed pictures.
+The south single casement retains its documented catalog 3060 proxy.
+White trim, warm-white tile, Accessible Beige walls and hardwood remain.
+Small appliances are storage/display only and must be relocated before use.
+Occupied operation, electrical/plumbing, window ordering, shelf loading and
+anchorage require review. See the [complete room notes and product evidence](docs/page-notes/prep-kitchen.md).
+
 ## Standalone mudroom design - December 3
 
 The [mudroom page](mud-room.html) opens v31 coordinated 3D and readable 2D.

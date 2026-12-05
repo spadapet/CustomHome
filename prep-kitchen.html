@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prep Kitchen | CustomHome</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=room-photos-wide">
+  <link rel="stylesheet" href="assets/css/floor-plan-3d.css">
+  <link rel="stylesheet" href="assets/css/prep-kitchen.css?v=latest5-20261204">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="prep-kitchen-page">
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-title"><a href="index.html">CustomHome</a></div>
+      <nav class="compact-nav" aria-label="Primary navigation">
+        <div class="nav-group"><div class="nav-group-title">Downstairs</div><a href="kitchen.html">Kitchen</a><a href="prep-kitchen.html" aria-current="page">Prep kitchen</a><a href="foyer/living-room.html">Living room</a><a href="mud-room.html">Mud room</a><a href="garage.html">Garage</a></div>
+        <div class="nav-group"><div class="nav-group-title">Upstairs</div><a href="upstairs.html">Upstairs</a><a href="bedrooms.html">Bedrooms</a><a href="bathrooms.html">Bathrooms</a></div>
+        <div class="nav-group"><div class="nav-group-title">House details</div><a href="appliances.html">Appliances</a><a href="elevations.html">Elevations</a><a href="floor-plan-3d.html">3D plan</a></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="room-shell">
+    <article class="content image-first prep-kitchen-study">
+    <h1>Prep Kitchen</h1>
+    <div class="prep-kitchen-toolbar" aria-label="Prep Kitchen controls">
+      <label>View
+        <select id="prep-kitchen-mode">
+          <option value="3d" selected>3D</option>
+          <option value="2d">2D</option>
+        </select>
+      </label>
+      <div id="prep-kitchen-controls">
+        <label>Camera
+          <select id="prep-kitchen-view">
+            <option>Room</option>
+            <option>Sink</option>
+            <option>Pantry</option>
+            <option>Window</option>
+            <option>Top</option>
+          </select>
+        </label>
+        <label><input id="prep-kitchen-grid" type="checkbox"> Grid</label>
+        <button id="prep-kitchen-reset" type="button">Reset</button>
+      </div>
+    </div>
+    <!-- White trim retained: level sill returns, flush .75-inch casing faces;
+         full east tile stops against trim, .25 inch behind its face. -->
+    <p id="prep-kitchen-error" class="prep-kitchen-error" hidden></p>
+    <section class="prep-kitchen-workspace" aria-label="Prep Kitchen room workspace">
+      <div id="prep-kitchen-3d"></div>
+      <div id="prep-kitchen-plan" hidden></div>
+    </section>
+    <p class="page-details"><a title="Pantry and cleaning fronts align at74: nominal16 deep, actual white boards15.5 at74–89.5, backing89.5–90. Closed-face pantry aisle48.5; lower20-deep reserve and44.5 aisle unchanged. Coffee4.1 front/.1 rear; all equipment positions retained. DREAME dock turned90°, front negative x; footprint x169–187,y74.6–88. Same13.4 W x18 D x23.2 H body, moved forward.75 for wall base. Base gap.75, backing gap1.5, end-panel gap1.25; aisle49.475 to tower pulls. Full350mm robot envelope would leave49.285; retained upright blocks direct approach. STORAGE POSE ONLY: docking/turning/lid access pending approved opening/support design. White flat base8 high x.75 thick from hardwood0, no quarter-round. Compass-west shelf-wall base z88.75–89.5, five scribed bays abut supports; lower3-inch relief behind unchanged vacuum head, full8-inch band above. Visible Room/Pantry, hidden only Top with backing. Passage33–63, cabinets, shelf heights/widths, windows and finishes preserved. All small appliances STORAGE/DISPLAY ONLY; reach, installation, occupied access, services and shelf structure need review. Never walk on shelves. Local standalone only." href="docs/page-notes/prep-kitchen.md">Details</a> · <a href="#prep-kitchen-plan">2D</a> · <a href="#prep-kitchen-3d">3D</a></p>
+    </article>
+  </main>
+
+  <script src="assets/js/prep-kitchen-layout.js?v=latest5-20261204"></script>
+  <script src="assets/js/prep-kitchen-plan.js?v=latest5-20261204"></script>
+  <script src="assets/js/prep-kitchen-geometry.js?v=latest5-20261204"></script>
+  <script type="module" src="assets/js/prep-kitchen-3d.js?v=latest5-20261204"></script>
+</body>
+</html>

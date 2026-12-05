@@ -1,0 +1,355 @@
+:root
+{
+  --prep-ink: #26352f;
+  --prep-line: #6e7a73;
+  --prep-floor: #e9e2d3;
+  --prep-cabinet: #e6dece;
+  --prep-counter: #f4efe5;
+  --prep-window: #b5c7c4;
+  --prep-sage: #6f8378;
+}
+
+.prep-kitchen-page
+{
+  min-height: 100vh;
+  background: #f7f5ef;
+  color: var(--prep-ink);
+}
+
+.prep-kitchen-page .room-shell
+{
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 18px 24px;
+}
+
+.prep-kitchen-toolbar
+{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin-bottom: 8px;
+}
+
+.prep-kitchen-toolbar label
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.prep-kitchen-toolbar select,
+.prep-kitchen-toolbar input
+{
+  min-height: 34px;
+}
+
+.prep-kitchen-toolbar select
+{
+  border: 1px solid #ccd2cd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--prep-ink);
+  padding: 5px 28px 5px 8px;
+}
+
+.prep-kitchen-toolbar button
+{
+  min-height: 34px;
+  border: 1px solid #ccd2cd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--prep-ink);
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.prep-kitchen-workspace
+{
+  position: relative;
+  height: min(72vh, 760px);
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid #d8ddd8;
+  border-radius: 8px;
+  background: #eae7df;
+}
+
+.prep-kitchen-workspace:has(#prep-kitchen-plan:not([hidden]))
+{
+  height: auto;
+  min-height: 720px;
+  overflow: auto;
+  background: #fafbf8;
+}
+
+#prep-kitchen-3d
+{
+  width: 100%;
+  height: 100%;
+}
+
+#prep-kitchen-3d canvas
+{
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#prep-kitchen-plan
+{
+  width: 100%;
+  height: auto;
+  min-height: 720px;
+  overflow: auto;
+  background: #fafbf8;
+}
+
+#prep-kitchen-controls
+{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#prep-kitchen-plan[hidden],
+#prep-kitchen-3d[hidden],
+#prep-kitchen-controls[hidden]
+{
+  display: none;
+}
+
+#prep-kitchen-plan svg
+{
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+#prep-kitchen-plan .floor
+{
+  fill: #f5efe4;
+}
+
+#prep-kitchen-plan .plank-line
+{
+  fill: none;
+  stroke: #cabb9e;
+  stroke-width: .12;
+  opacity: .6;
+}
+
+#prep-kitchen-plan .window-operation
+{
+  font-size: 3.1px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #eaf3f7;
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+}
+
+#prep-kitchen-plan .grid-line
+{
+  fill: none;
+  stroke: #bfcbbb;
+  stroke-width: .2;
+}
+
+#prep-kitchen-plan .wall
+{
+  fill: #D1C7B8;
+  stroke: #4e5e52;
+  stroke-width: .45;
+}
+
+#prep-kitchen-plan .window-opening
+{
+  fill: #eaf3f7;
+  stroke: #496a76;
+  stroke-width: .35;
+}
+
+#prep-kitchen-plan .window-glass
+{
+  fill: none;
+  stroke: #496a76;
+  stroke-width: .28;
+}
+
+#prep-kitchen-plan .wall-base
+{
+  fill: #fff;
+  stroke: #8d968e;
+  stroke-width: .15;
+}
+
+#prep-kitchen-plan .window-casing
+{
+  fill: #fff;
+  stroke: #53645c;
+  stroke-width: .22;
+  stroke-dasharray: .7 .4;
+}
+
+#prep-kitchen-plan .window-jamb
+{
+  fill: none;
+  stroke: #53645c;
+  stroke-width: .22;
+  stroke-dasharray: .7 .4;
+}
+
+#prep-kitchen-plan .fixture,
+#prep-kitchen-plan .sink-base,
+#prep-kitchen-plan .drawer-bank,
+#prep-kitchen-plan .speed-oven
+{
+  fill: #e9dfcb;
+  stroke: #655d4d;
+  stroke-width: .4;
+}
+
+#prep-kitchen-plan .dishwasher
+{
+  fill: #d7dbd6;
+  stroke: #655d4d;
+  stroke-width: .4;
+}
+
+#prep-kitchen-plan .utility
+{
+  fill: #B8C0AA;
+  stroke: #59634d;
+  stroke-width: .4;
+}
+
+#prep-kitchen-plan .pantry,
+#prep-kitchen-plan .shelving
+{
+  fill: #FFFFFF;
+  stroke: #59634d;
+  stroke-width: .4;
+}
+
+#prep-kitchen-plan .counter-edge
+{
+  fill: none;
+  stroke: #655d4d;
+  stroke-width: .55;
+}
+
+#prep-kitchen-plan .sink-basin
+{
+  fill: #d5e1df;
+  stroke: #58706d;
+  stroke-width: .4;
+}
+
+#prep-kitchen-plan .shelf-line
+{
+  stroke: #59634d;
+  stroke-width: .3;
+}
+
+#prep-kitchen-plan text
+{
+  font: 4.4px Arial, sans-serif;
+  fill: #253d30;
+  text-anchor: middle;
+}
+
+#prep-kitchen-plan .fixture-name
+{
+  font-size: 4.6px;
+  font-weight: 700;
+}
+
+#prep-kitchen-plan .room-name
+{
+  font-size: 5.5px;
+  font-weight: 700;
+}
+
+#prep-kitchen-plan .small
+{
+  font-size: 3.4px;
+}
+
+#prep-kitchen-plan .wall-label
+{
+  font-size: 3.1px;
+  font-weight: 600;
+}
+
+#prep-kitchen-plan .adjacent
+{
+  font-size: 3.6px;
+  fill: #697768;
+}
+
+#prep-kitchen-plan .dimension
+{
+  fill: none;
+  stroke: #526453;
+  stroke-width: .28;
+}
+
+#prep-kitchen-plan .dimension text
+{
+  stroke: none;
+  font-size: 3.6px;
+  paint-order: stroke;
+  stroke-width: 1.6px;
+  stroke: #fafbf8;
+}
+
+#prep-kitchen-plan .measure
+{
+  marker-start: url(#prep-arrow);
+  marker-end: url(#prep-arrow);
+}
+
+#prep-kitchen-plan .extension
+{
+  stroke: #94a18e;
+  stroke-width: .22;
+}
+
+#prep-kitchen-plan .legend
+{
+  font-size: 3.2px;
+  fill: #65735f;
+}
+
+.prep-kitchen-error
+{
+  margin: 0;
+  padding: 12px;
+  color: #7a2f2f;
+  background: #fff4f2;
+  border-bottom: 1px solid #dcc3c0;
+}
+
+@media (max-width: 720px)
+{
+  .prep-kitchen-page .room-shell
+  {
+    padding: 8px;
+  }
+
+  .prep-kitchen-toolbar
+  {
+    flex-wrap: wrap;
+  }
+
+  .prep-kitchen-workspace
+  {
+    height: 66vh;
+    min-height: 420px;
+  }
+}
