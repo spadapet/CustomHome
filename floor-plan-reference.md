@@ -1,5 +1,26 @@
 # Ground-floor plan reference
 
+## Kitchen2-only 2D proposal — December 5, 2026
+
+[Kitchen2](kitchen2.html): three standard 30 × 24 × 34.5-inch island drawer
+bases under the unchanged 96 × 42-inch top. The left-hand refrigeration-bank
+wall is shortened 3 inches to 105 inches using 36/30/36-inch bays and four shared
+3/4-inch panels, with no wall-side filler/tolerance allowance; wall thickness remains 7 inches.
+Both passages, four seats and appliance heights stay fixed. This is not
+adopted into either 3D model. The short return at the exposed 18-inch sink-run
+base is omitted in Kitchen2 only; the window wall stays, and structural review is pending.
+[Fit arithmetic and approval limits](docs/page-notes/kitchen.md#kitchen2-only-2d-proposal--december-5).
+
+Kitchen2 cooking uppers: a centered 36-inch hood with 36-inch-wide,
+12-inch-deep wall cabinets immediately on both sides, filling the 108-inch
+base run. Dashed outlines are overhead projections; hood depth and mounting
+are unverified. The 3D hood/upper layout remains unchanged.
+
+The same 30-inch oven tower now shows a Thermador speed oven above the steam
+oven. Lower steam provision remains at 30–54 inches above floor; the selected
+speed-oven cutout, stacked installation and reachable upper height are unverified.
+
+
 ## Standalone prep-kitchen — current integrated room study, December 5, 2026
 
 Cleaning return: warm-white liner x0–0.75, z74–90, AFF0–72, matching the upper

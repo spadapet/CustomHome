@@ -1,5 +1,30 @@
 # Ground-floor design context
 
+## Kitchen2-only 2D proposal — December 5, 2026
+
+The owner requests island drawer sizes and a shorter “west wall,” interpreted
+as the left-hand refrigeration bank in [Kitchen2](kitchen2.html), not a wall
+thickness change. Three standard 30-inch drawer bases replace the undivided
+island footprint; the 96 × 42-inch top and four seats remain. The bank span
+reduces from 108 to 105 inches with shared panels and no wall-side filler allowance,
+without shrinking appliance bays. This is a 2D-only proposal; both 3D models
+and saved layouts remain unchanged. [Dimensions and unresolved installation/operation](docs/page-notes/kitchen.md#kitchen2-only-2d-proposal--december-5).
+
+Kitchen2 also omits the short return beside the exposed 18-inch sink-run base
+as a removal option. The window wall and cabinet sizes remain; structural approval is unresolved.
+
+The owner specifies a 36-inch hood with adjacent wall cabinets in Kitchen2.
+Use two standard 36-inch-wide, 12-inch-deep upper stacks flanking the centered
+hood across the 108-inch cooking run, shown dashed overhead. Retain concept
+36/15-inch tiers; mounting, hood projection and combustible side clearances
+need product review. No 3D hood or cabinet changes are adopted.
+
+Kitchen2 adds the owner's Thermador speed oven above the steam oven in the
+existing 30-inch tower. Keep the lower steam height unchanged. The exact upper
+model, stacking requirements and reachable mounting height remain pending;
+this is not a 3D tower change or installation approval.
+
+
 ## Standalone prep-kitchen — current integrated room study, December 5, 2026
 
 The cleaning alcove's perpendicular wall has a warm-white 3/4-inch return liner

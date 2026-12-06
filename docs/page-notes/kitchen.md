@@ -1,5 +1,57 @@
 [Page](../../kitchen.html) · Full owner requirements and source notes; current summary is on the page.
 
+## Kitchen2-only 2D proposal — December 5
+
+The owner adds a Thermador speed oven above the steam oven in the same nominal
+30-inch tower, labeled Speed / Steam in the plan. Retain the lower steam-oven
+provision at 30–54 inches above the floor; do not raise it. No speed-oven model
+or vertical cutout is selected. Confirm the approved stacked combination,
+cabinet cutouts, supporting shelf/load, separation, ventilation, electrical
+services and reachable loading/control height before installation. This
+records the stack in Kitchen2 only; the 3D tower remains unchanged.
+
+Cooking uppers now use a centered 36-inch hood with a standard 36-inch-wide,
+12-inch-deep wall-cabinet stack immediately on each side: 36 + 36 + 36 = 108
+inches, aligned to the three cooking bases. Keep the existing 36-inch lower
+and 15-inch upper tiers at the 55-inch concept bottom height; top is 106
+inches, leaving 2 inches for ceiling closure. These are nominal cabinet
+sizes, not approved mounting dimensions. Dashed overhead outlines distinguish
+the uppers from the base cabinets. The hood's 24-inch plan projection is
+schematic; selected hood coverage, mounting height, combustible side
+clearances, ducting and cabinet installation require review. This Kitchen2
+proposal supersedes its previous unshown hood allowance, not the 48-inch
+hood and 27-inch upper stacks retained in the unchanged 3D studies.
+
+The short 5-inch-thick return at the exposed end of the 18-inch sink-run base
+is omitted in Kitchen2 (`Kitchen west corner` in the source layout). The
+window wall, counter, cabinet sizes and window openings stay unchanged.
+This is a 2D-only removal option, not verified structural permission or a 3D change.
+
+[Kitchen2](../../kitchen2.html) adds three standard 30 × 24 × 34.5-inch
+drawer bases on the island's working side. Each has nominal 6/12/12-inch
+drawer-front zones above a 4.5-inch toe kick; actual fronts, reveals and
+usable drawer interiors need the cabinet supplier's specification.
+The 96 × 42-inch top and four seats stay fixed: 90 inches of boxes plus
+two 3/4-inch end panels and two 2.25-inch end overhangs total 96 inches.
+A 3/4-inch back panel and 1.5-inch working-side top projection leave
+15.75 inches of seating-side allowance before supports and hardware.
+The drawn box-front-to-cooking-counter gap is 59.1 inches; handles,
+open drawers and occupied stools are not included in that measurement.
+
+The owner's “west wall” is interpreted as the refrigeration-bank wall
+on the drawing's left (south in the source coordinates). Its fitted span
+reduces from 108 to 105 inches at the open-side end, not its 7-inch thickness.
+Retain 36/30/36-inch appliance bays; replace the separate tower-side
+assembly with four shared 3/4-inch panels and no end filler:
+102 + 3 = 105 inches. The additional inch removes the former filler, leaving
+no wall-side scribe/tolerance allowance. The wall, return and rear floor follow this span.
+Shared panels, insulation, hinge clearance, services and structural/fire
+separation require supplier/builder review; the visible gap alone is not
+installation clearance evidence. Both 30 × 96-inch passages and all mounting
+heights remain fixed. This proposal changes neither the Kitchen 3D study
+nor the adopted whole-house model or saved layout JSON.
+
+
 ## Simplified kitchen lighting - December 2
 
 The owner removes kitchen ceiling downlights and island pendant fixtures,
