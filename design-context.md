@@ -1,36 +1,66 @@
 # Ground-floor design context
 
-## Kitchen2 standalone 2D/3D concept — December 5, 2026
+## Kitchen standalone 2D/3D concept — December 5, 2026
 
 The owner requests island drawer sizes and a shorter “west wall,” interpreted
-as the left-hand refrigeration bank in [Kitchen2](kitchen2.html), not a wall
+as the left-hand refrigeration bank in [Kitchen](kitchen.html), not a wall
 thickness change. Three standard 30-inch drawer bases replace the undivided
 island footprint; the 96 × 42-inch top and four seats remain. The bank span
 reduces from 108 to 105 inches with shared panels and no wall-side filler allowance,
-without shrinking appliance bays. A separate [interactive 3D concept](kitchen2.html?mode=3d)
-now reuses this published plan. The existing Kitchen 3D, whole-house model
-and saved layouts remain unchanged. [Dimensions and unresolved installation/operation](docs/page-notes/kitchen.md#kitchen2-standalone-2d3d-concept--december-5).
+without shrinking appliance bays. The [interactive 3D concept](kitchen.html?mode=3d)
+replaces the former Kitchen page; Kitchen2 is removed. Whole-house geometry
+and saved layouts remain unchanged. [Dimensions and unresolved installation/operation](docs/page-notes/kitchen.md#kitchen-standalone-2d3d-concept--december-5).
 
-Kitchen2 also omits the short return beside the exposed 18-inch sink-run base
+The Kitchen study also omits the short return beside the exposed 18-inch sink-run base
 as a removal option. The window wall and cabinet sizes remain; structural approval is unresolved.
 
-The owner specifies a 36-inch hood with adjacent wall cabinets in Kitchen2.
+The owner specifies a 36-inch hood with adjacent wall cabinets.
 Use two standard 36-inch-wide, 12-inch-deep upper stacks flanking the centered
 hood across the 108-inch cooking run, shown dashed overhead. Retain concept
 36/15-inch tiers; mounting, hood projection and combustible side clearances
-need product review. These are modeled in Kitchen2 only, not adopted into existing studies.
+need product review. These are modeled in the standalone Kitchen, not the whole house.
 
-Kitchen2 adds the owner's Thermador speed oven above the steam oven in the
-existing 30-inch tower. Keep the lower steam height unchanged. The exact upper
-model, stacking requirements and reachable mounting height remain pending;
-this is not a change to the original Kitchen tower or installation approval.
+Kitchen now provisionally lowers BOTH Thermador faces in the same 30-inch
+tower: PODS301B steam 12–37.8125 inches AFF, MC30WS speed 40–59.625 inches AFF,
+each 29.75 inches wide. Lower storage, support shelves, separation closure
+and upper doors follow the new stack. Minimum AFF, pairing, support/load,
+ventilation and hot-container reach are unverified, not approved ergonomic fit.
 
-The finish study uses warm white oak, pale veined stone, brass hardware,
-integrated refrigeration and four brown-seat stools. Day/Night retains only
-sink sconces and undercabinet/hood task lighting; no pendants or ceiling
-downlights. Room/Cooktop/Ovens/Sink/Top, Grid and Reset are optional controls.
+The refined finish study uses white oak with finished recessed plinths,
+procedural Taj Mahal natural-quartzite-inspired slabs to 108-inch wall heads,
+two 1.5-inch island waterfalls within the fixed footprint, and satin brass.
+White joined-window Craftsman casing is 3.5-inch sides/bottom, 5.5-inch head
+plus 3/4-inch cap; both 30 × 96-inch passages receive casing on both faces,
+notched below countertop height to retain the 1/8-inch edge stop.
+The owner replaces the washed slab look with richer matte warm-stained oak
+and slim Shaker fronts: 1-inch rails/stiles, 3/16-inch recessed centers and
+1/8-inch reveals. Box sizes, positions and exposed stainless fronts are unchanged.
+The end 18-inch base becomes drawers. Lower inner-stile vertical pulls replace
+the unreachable top-mounted horizontal upper handles; the top tier remains
+high storage. Matching plinths now span their full bay widths without floor slots.
+Andersen 100 Series Fibrex window intent gains a separate projecting white
+interior stool. The floor becomes soft natural-oak 7.5-inch planks, globally
+aligned across the stepped strips; none of these details moves room boundaries.
+The open white apron sink has roughly 30/70 basins/low divider and one brass
+soap pump; exposed unequal stainless Fisher & Paykel DD24DCTX9N fronts
+replace the oak dishwasher overlay. Miele KM7745FL glass is 35.875 × 21.25
+inches with six zones/three pairs. Current products are provisional candidates.
+The owner's new hood reference supersedes the front-narrowing pyramid:
+retain full 36-inch width against both upper stacks, a white curved depth
+profile from 24 to 12 inches, and an oak band/molding around the liner.
+Raise the lowest wood to 66.9 inches AFF, 30 inches above the modeled glass;
+the old 18.1-inch gap was not approved. Miele requires the selected hood's
+specified clearance; final mounting, combustible contact and ducting remain
+unverified. The refrigerator's sole main pull is
+kitchen-facing left (world +x), with freezer handing unchanged.
+
+Day/Night retains only sink sconces and undercabinet/hood task lighting;
+no pendants or ceiling downlights. Mode, Light, Grid, Reset and orbit/zoom
+remain; the View menu and its event references are removed. Inspection
+Room/Cooktop/Ovens/Sink/Top deep links remain internal.
 Measured island-to-counter top gap is 57.6 inches (box-front gap 59.1 inches);
-occupied use and appliance operation remain unverified.
+closest waterfall-to-seat static gap is 1.5 inches. Occupied use, appliance
+operation, slab support and product installation remain unverified.
 
 ## Standalone prep-kitchen — current integrated room study, December 5, 2026
 

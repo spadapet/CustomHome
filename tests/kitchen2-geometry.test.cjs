@@ -17,10 +17,16 @@ class Vector3 {
 class Group {
   constructor(){this.children=[];this.position=new Vector3();this.rotation={};this.quaternion={setFromUnitVectors(){}};this.visible=true;}
   add(x){this.children.push(x);}
+  remove(x){this.children=this.children.filter(c=>c!==x);}
 }
 class Mesh extends Group{constructor(geometry,material){super();Object.assign(this,{geometry,material});}}
 class BoxGeometry{constructor(width,height,depth){this.parameters={width,height,depth};}}
-const T={Group,Mesh,Vector3,BoxGeometry,CylinderGeometry:class {},TorusGeometry:class {},GridHelper:Group,PointLight:Group,
+const T={Group,Mesh,Vector3,BoxGeometry,CylinderGeometry:class {constructor(top,bottom,height){this.height=height;}},TorusGeometry:class {},GridHelper:Group,PointLight:Group,
+  BufferGeometry:class {
+    setAttribute(name,value){(this.attributes||={})[name]=value;}
+    setIndex(value){this.index=value;}
+    computeVertexNormals(){}
+  },Float32BufferAttribute:class {constructor(array,itemSize){Object.assign(this,{array,itemSize});}},
   Color:class {},MeshStandardMaterial:class {constructor(o){Object.assign(this,o);}}};
 function build(){const p=planApi.createPlan(), before=JSON.stringify(p), m=geometry.build(T,layout,p);assert.equal(JSON.stringify(p),before);return {p,...m};}
 function box(m,name){const part=m.parts.find(f=>f.name===name);assert.ok(part,name);const {width:w,height:h,depth:d}=part.geometry.parameters;
@@ -29,7 +35,7 @@ const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 test('Real constituent boxes preserve island bases, panels, four seat footprints and counter elevations',()=>{
   const m=build();
   for(const f of m.p.islandDrawers){const b=box(m,f.id+'-box');close(b.d*12,30);close(b.w*12,24);close((b.b+b.h)*12,34.5);close(b.z,f.z);close(b.x,f.x);
-    for(let i=0;i<3;i++){const front=box(m,f.id+'-front-'+i);close(front.h*12, f.frontZones[i]-.84);close(front.x,f.x+f.w);}}
+    for(let i=0;i<3;i++){const front=box(m,f.id+'-front-'+i);close(front.h*12, f.frontZones[i]-.125);close(front.x,f.x+f.w);}}
   const seats=m.parts.filter(f=>/^stool-seat-/.test(f.name));assert.equal(seats.length,4);
   for(let i=0;i<4;i++){const s=box(m,'stool-seat-'+i);close(s.w*12,18);close(s.d*12,18);close(s.x,26.53);close(s.z,m.p.cookingCenter-3+i*2-.75);}
   close(box(m,'island').b+box(m,'island').h,m.p.island.h);
@@ -39,12 +45,40 @@ test('105 inch bank, four shared panels, steam elevation and distinct speed enve
   assert.equal(m.parts.filter(f=>/^bank-panel-/.test(f.name)).length,4);
   for(let i=0;i<4;i++)close(box(m,'bank-panel-'+i).w*12,.75);
   close(box(m,'fridge-carcass').w*12,36);close(box(m,'steam-carcass').w*12,30);close(box(m,'freezer-carcass').w*12,36);
-  const steam=box(m,'steam-envelope'),speed=box(m,'speed-envelope');close(steam.b*12,30);close((steam.b+steam.h)*12,54);
+  const steam=box(m,'steam-envelope'),speed=box(m,'speed-envelope');close(steam.b*12,12);close((steam.b+steam.h)*12,37.8125);
+  close(speed.b*12,40);close((speed.b+speed.h)*12,59.625);close(speed.w*12,29.75);close(steam.w*12,29.75);
+  assert.ok(box(m,'tower-storage-low').b+box(m,'tower-storage-low').h<steam.b);
+  assert.ok(box(m,'tower-storage-top').b>speed.b+speed.h);
   assert.ok(speed.b>steam.b+steam.h);assert.notEqual(speed.h,steam.h);
 });
-test('Hood and both stock upper tiers coordinate with shell openings and only omitted return',()=>{
+test('Full-width curved hood meets both cabinets and retains a 30-inch glass-to-wood clearance',()=>{
   const m=build(), p=m.p;
-  close(box(m,'hood').d*12,36);close(box(m,'hood').w*12,24);
+  const hood=m.parts.find(part=>part.name==='hood').geometry;
+  const v=hood.attributes.position.array;
+  close((v[8]-v[2])*12,36);close((v[3]-v[0])*12,24);
+  close(v[2],p.cookingUppers[0].z+p.cookingUppers[0].d);close(v[8],p.cookingUppers[1].z);
+  const top = v.length - 12;
+  close((v[top+8]-v[top+2])*12,36);close((v[top+3]-v[top])*12,12);
+  const middle = Math.floor((v.length / 12 - 1) / 2) * 12;
+  assert.ok(Math.abs(v[middle] - (v[0] + v[top]) / 2) > .05,'curved rather than straight depth profile');
+  const edges=new Map();
+  let signedVolume = 0;
+  for(let i=0;i<hood.index.length;i+=3){
+    const ids=hood.index.slice(i,i+3),points=ids.map(id=>v.slice(id*3,id*3+3));
+    const [a,b,c] = points;
+    signedVolume += a[0]*(b[1]*c[2]-b[2]*c[1]) + a[1]*(b[2]*c[0]-b[0]*c[2]) + a[2]*(b[0]*c[1]-b[1]*c[0]);
+    for(const [a,b] of [[ids[0],ids[1]],[ids[1],ids[2]],[ids[2],ids[0]]]){
+      const key=[a,b].sort((a,b)=>a-b).join(':'), edge=edges.get(key)||{count:0,balance:0};
+      edge.count++;edge.balance+=a<b?1:-1;edges.set(key,edge);
+    }
+  }
+  assert.ok([...edges.values()].every(edge=>edge.count===2&&edge.balance===0),'closed consistently wound manifold');
+  assert.ok(signedVolume>0,'outward surface orientation');
+  const glass=box(m,'induction'),base=box(m,'hood-base');
+  close((base.b-glass.b-glass.h)*12,30);close(base.b*12,66.9);close(base.h*12,3);
+  assert.equal(m.parts.find(part=>part.name==='hood-base').material,m.parts.find(part=>part.name==='sink-carcass-side').material);
+  for(const part of m.parts.filter(part=>part.name.startsWith('hood-')))
+    assert.ok(box(m,part.name).b>=p.hood.bottom-1e-8,'no trim or light hangs below the clearance target');
   for(const u of p.cookingUppers){const lower=box(m,u.id+'-tier-0'),upper=box(m,u.id+'-tier-1');
     close(lower.d*12,36);close(lower.w*12,12);close(lower.b*12,55);close(lower.h*12,36);close(upper.h*12,15);close((upper.b+upper.h)*12,106);}
   assert.ok(!m.parts.some(f=>f.name==='Kitchen west corner'));assert.ok(m.parts.some(f=>f.name==='Kids refrigeration return'));
@@ -52,7 +86,7 @@ test('Hood and both stock upper tiers coordinate with shell openings and only om
   const heads=m.parts.filter(f=>f.name==='passage-head');assert.equal(heads.length,2);
   for(const part of heads){close(part.geometry.parameters.depth*12,30);close(part.position.y-part.geometry.parameters.height/2,8);}
 });
-test('Sink aperture and hollow carcass leave the real steel bowl visible',()=>{
+test('Sink aperture and hollow carcass leave the unequal white apron bowl visible',()=>{
   const m=build(),p=m.p;
   const x=p.sinkBowl.x+p.sinkBowl.w/2,z=p.sinkBowl.z+p.sinkBowl.d/2;
   const occupying=m.parts.filter(part=>part.geometry.parameters).filter(part=>{
@@ -62,6 +96,52 @@ test('Sink aperture and hollow carcass leave the real steel bowl visible',()=>{
   });
   assert.deepEqual(occupying.map(p=>p.name),[]);
   close(box(m,'sink-bottom').w,p.sinkBowl.w);close(box(m,'sink-bottom').d,p.sinkBowl.d);
+});
+test('Full-height slab strips preserve window apertures and substantial casing stays outside clear openings',()=>{
+  const m=build(),p=m.p,b=p.bank;
+  const cook=box(m,'cook-backsplash');close(cook.b+cook.h,9);
+  for(const part of m.parts.filter(part=>part.name==='cook-backsplash')){
+    const g=part.geometry.parameters,z=part.position.z-g.depth/2,y=part.position.y-g.height/2;
+    close(y+g.height,9);
+    for(const passage of p.passages.passages)
+      assert.ok(z+g.depth<=passage.startZ+1e-8||z>=passage.endZ-1e-8||y>=8);
+  }
+  const slabs=m.parts.filter(part=>part.name==='sink-backsplash');
+  assert.equal(slabs.length,4);
+  for(const part of slabs){
+    const g=part.geometry.parameters, x=part.position.x-g.width/2, y=part.position.y-g.height/2;
+    assert.ok(x+g.width<=b.x-b.width/2+1e-8||x>=b.x+b.width/2-1e-8||y+g.height<=b.sill+1e-8||y>=b.sill+b.height-1e-8);
+  }
+  for(const part of m.parts.filter(part=>part.name==='window-casing')){
+    const g=part.geometry.parameters,x=part.position.x-g.width/2,y=part.position.y-g.height/2;
+    assert.ok(x+g.width<=b.x-b.width/2+1e-8||x>=b.x+b.width/2-1e-8||y+g.height<=b.sill+1e-8||y>=b.sill+b.height-1e-8);
+  }
+  close(box(m,'window-casing').b+box(m,'window-casing').h,box(m,'window-stool').b);
+});
+test('Finished plinths, exposed unequal steel drawers, one soap pump and two in-footprint waterfalls',()=>{
+  const m=build();
+  const oak=m.parts.find(part=>part.name==='sink-carcass-side').material;
+  for(const part of m.parts.filter(part=>part.name.endsWith('-toe')))assert.equal(part.material,oak);
+  assert.ok(!m.parts.some(part=>/^dishwasher-front/.test(part.name)));
+  const upper=box(m,'dishdrawer-upper'),lower=box(m,'dishdrawer-lower');
+  close(upper.h*12,17.1875);close(lower.h*12,12.25);close(upper.w*12,23.5625);
+  assert.ok(upper.h>lower.h);assert.ok(upper.b>lower.b+lower.h);
+  assert.equal(m.parts.find(part=>part.name==='dishdrawer-upper').material.color,'#c3c9cb');
+  assert.equal(m.parts.filter(part=>part.name==='soap-pump-stem').length,1);
+  close(box(m,'sink-apron').w*12,32.64);
+  assert.ok(box(m,'sink-front-0').b+box(m,'sink-front-0').h<box(m,'sink-apron').b);
+  const falls=m.parts.filter(part=>part.name==='island-waterfall');assert.equal(falls.length,2);
+  for(const part of falls){
+    const g=part.geometry.parameters;close(g.depth*12,1.5);close(g.width,m.p.island.w);close(part.position.y-g.height/2,0);
+    assert.ok(part.position.z-g.depth/2>=m.p.island.z-1e-8);
+    assert.ok(part.position.z+g.depth/2<=m.p.island.z+m.p.island.d+1e-8);
+  }
+  const glass=box(m,'induction');close(glass.w*12,21.25);close(glass.d*12,35.875);
+  assert.equal(m.parts.filter(part=>/^induction-zone-/.test(part.name)).length,6);
+  assert.ok(!m.parts.some(part=>part.name==='fridge-integrated-door-pull'));
+  const pull=m.parts.find(part=>part.name==='fridge-long-pull'),f=m.p.columns.find(f=>f.id==='fridge');
+  // Facing +z from inside, screen-left is world +x.
+  assert.ok(pull.position.x>f.x+f.w/2);assert.ok(pull.position.z<f.z);
 });
 test('2D remains default and mode switching calls the actual UI handler; load failure is explicit',async()=>{
   const elements={},events={};
@@ -76,4 +156,92 @@ test('2D remains default and mode switching calls the actual UI handler; load fa
   assert.equal(element('prep-kitchen-plan').hidden,true);assert.equal(element('kitchen2-controls').hidden,false);
   assert.equal(element('kitchen2-error').hidden,false);assert.match(element('kitchen2-error').textContent,/could not load/);
   element('kitchen2-mode').value='2d';events['kitchen2-mode:change']();assert.equal(element('prep-kitchen-plan').hidden,false);
+});
+
+test('Slim Shaker frames enclose genuinely recessed contrasting panels on all three front orientations', () =>
+{
+  const m = build();
+  for (const [id, axis, positive] of [
+    ['island-drawers-1-front-0', 'x', true],
+    ['cooking-upper-1-door-0-0', 'x', false],
+    ['fridge-integrated-door', 'z', false]
+  ])
+  {
+    const panel = box(m, id), top = box(m, id + '-rail-top'), stile = box(m, id + '-stile-left');
+    close(top.h * 12, 1);
+    close((axis === 'x' ? stile.d : stile.w) * 12, 1);
+    const panelFace = positive ? panel.x + panel.w : panel[axis];
+    const frameFace = positive ? top.x + top.w : top[axis];
+    close(Math.abs(panelFace - frameFace) * 12, 3 / 16);
+    assert.equal(Math.sign(frameFace - panelFace), positive ? 1 : -1);
+    close(panel.h, top.b + top.h - box(m, id + '-rail-bottom').b);
+    assert.notEqual(m.parts.find(part => part.name === id).material, m.parts.find(part => part.name === id + '-stile-left').material);
+  }
+  assert.ok(!m.parts.some(part => /^dishdrawer-(upper|lower)-(rail|stile)/.test(part.name)), 'exposed appliance fronts stay stainless');
+});
+
+test('Andersen window stool projects into the room without changing the sill or obstructing the bank', () =>
+{
+  const m = build(), stool = box(m, 'window-stool'), p = m.p;
+  close(stool.b + stool.h, p.bank.sill);
+  close((stool.z + stool.d - p.faces.north) * 12, 3);
+  close(stool.h * 12, .75);
+  assert.ok(stool.x < p.bank.x - p.bank.width / 2 && stool.x + stool.w > p.bank.x + p.bank.width / 2);
+  for (const glass of m.parts.filter(part => part.name.startsWith('window-glass-')))
+    assert.deepEqual(glass.userData.frameMaterial, 'Fibrex');
+  assert.equal(p.bank.manufacturer, 'Andersen');
+  assert.equal(p.bank.series, '100 Series');
+  assert.equal(layout.createPlan().bank.manufacturer, undefined, 'Kitchen2 metadata does not mutate the source study');
+});
+
+test('The 18-inch end base has three standard drawer fronts instead of a door', () =>
+{
+  const m = build(), f = m.p.fronts.find(front => front.id === 'end-base');
+  assert.equal(f.kind, 'drawers');
+  close(f.w * 12, 18);
+  for (const [index, height] of [6, 12, 12].entries())
+    close(box(m, 'end-base-front-' + index).h * 12, height - .125);
+  assert.ok(!m.parts.some(part => part.name === 'end-base-front-3'));
+  assert.equal(layout.createPlan().fronts.find(front => front.id === 'end-base').kind, 'doors');
+});
+
+test('Wall-cabinet pulls are vertical at the lower inner stiles and toe runs meet their side panels', () =>
+{
+  const m = build();
+  for (const u of m.p.cookingUppers)
+  {
+    for (const [tier, b] of [[0, u.bottom], [1, u.bottom + 3]])
+    {
+      const left = m.parts.find(part => part.name === `${u.id}-door-${tier}-0-pull`);
+      const right = m.parts.find(part => part.name === `${u.id}-door-${tier}-1-pull`);
+      close(left.geometry.height * 12, 6);
+      close((left.position.y - left.geometry.height / 2 - b) * 12, 1.5625);
+      close(right.position.y, left.position.y);
+      assert.ok(Math.abs(left.position.z - (u.z + 1.5)) < .1 && Math.abs(right.position.z - (u.z + 1.5)) < .1);
+    }
+  }
+  for (const f of m.p.columns)
+  {
+    const toe = box(m, f.id + '-toe');
+    close(toe.x, f.x);close(toe.w, f.w);
+    assert.ok(toe.z > f.z, 'front recess is retained');
+  }
+  for (const f of m.p.fronts.filter(front => front.id.startsWith('cooking-')))
+  {
+    const toe = box(m, f.id + '-toe');
+    close(toe.z, f.z);close(toe.d, f.d);
+  }
+});
+
+test('Seven-and-a-half-inch floor boards cover the unchanged stepped footprint without oversized boards', () =>
+{
+  const m = build();
+  const boards = m.parts.filter(part => part.name === 'floor-board').map(part => {
+    const { width, height, depth } = part.geometry.parameters;
+    return { width, depth, top: part.position.y + height / 2 };
+  });
+  assert.ok(boards.filter(board => Math.abs(board.width * 12 - 7.5) < 1e-8).length > 10);
+  assert.ok(boards.every(board => board.width > 0 && board.width * 12 <= 7.5 + 1e-8 && board.depth > 0 && board.depth <= 6 + 1e-8));
+  boards.forEach(board => close(board.top, 0));
+  close(boards.reduce((area, board) => area + board.width * board.depth, 0), m.p.floors.reduce((area, floor) => area + floor.w * floor.d, 0));
 });

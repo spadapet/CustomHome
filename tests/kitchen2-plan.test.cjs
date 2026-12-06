@@ -58,7 +58,7 @@ test('Shorter bank preserves standard appliance widths, fixed passages and the s
   assert.equal(plan.floors.at(-1).x, wall.x);
   assert.equal(plan.floors.at(-1).w, wall.w);
   assert.deepEqual(plan.passages, baseline.passages);
-  assert.deepEqual(plan.fronts, baseline.fronts);
+  assert.deepEqual(plan.fronts.filter(f => f.id !== 'end-base'), baseline.fronts.filter(f => f.id !== 'end-base'));
   assert.equal(layout.createPlan().faces.bankLeft, baseline.faces.bankLeft);
   const svg = renderer.renderPlan(plan);
   assert.doesNotMatch(svg, /bank-overrun|kitchen2-conflict|this trial does not fit/);
@@ -67,9 +67,12 @@ test('Shorter bank preserves standard appliance widths, fixed passages and the s
 test('Kitchen2 loads the shared Prep Kitchen styling and renders without the old Kitchen renderer', () =>
 {
   const root = path.join(__dirname, '..');
-  const html = fs.readFileSync(path.join(root, 'kitchen2.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'kitchen.html'), 'utf8');
+  assert.ok(!fs.existsSync(path.join(root, 'kitchen2.html')), 'former Kitchen2 URL is removed');
   assert.match(html, /assets\/css\/prep-kitchen\.css/);
   assert.doesNotMatch(html, /kitchen-study-plan\.js|kitchen-study\.css|mud-room\.css/);
+  assert.doesNotMatch(html, /kitchen2-view/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root,'assets/js/kitchen2-3d.js'),'utf8'), /kitchen2-view|view\.value|view\.addEventListener/);
   const container = { innerHTML: '' };
   const context = vm.createContext({ document: { getElementById(id)
   {
@@ -80,7 +83,7 @@ test('Kitchen2 loads the shared Prep Kitchen styling and renders without the old
     if (!match[1].includes('kitchen2-3d.js'))
       vm.runInContext(fs.readFileSync(path.join(root, ...match[1].split('?')[0].split('/')), 'utf8'), context);
   assert.equal(typeof context.Kitchen2Plan.createPlan, 'function');
-  assert.match(container.innerHTML, /<title id="kitchen2-title">Kitchen2 2D plan<\/title>/);
+  assert.match(container.innerHTML, /<title id="kitchen2-title">Kitchen 2D plan<\/title>/);
   assert.match(container.innerHTML, /data-fixture="cooktop"/);
 });
 
@@ -91,7 +94,7 @@ test('Kitchen2 omits only the exposed sink-run return without changing the windo
   assert.ok(!plan.wallRects.some(wall => wall.id === 'Kitchen west corner'));
   assert.equal(plan.wallRects.length, baseline.wallRects.length - 1);
   assert.deepEqual(plan.wallRects.find(wall => wall.id === 'Kitchen north'), baseline.wallRects.find(wall => wall.id === 'Kitchen north'));
-  assert.deepEqual(plan.fronts, baseline.fronts);
+  assert.deepEqual(plan.fronts.filter(f => f.id !== 'end-base'), baseline.fronts.filter(f => f.id !== 'end-base'));
   assert.deepEqual(plan.sinkCounter, baseline.sinkCounter);
   const svg = renderer.renderPlan(plan);
   assert.doesNotMatch(svg, /data-wall="Kitchen west corner"/);
@@ -109,7 +112,7 @@ test('36-inch hood and adjacent stock uppers align to the retained 108-inch cook
   assert.ok(Math.abs(ordered[0].z - plan.cookingCounter.z) < .001);
   ordered.slice(1).forEach((item, index) => assert.ok(Math.abs(ordered[index].z + ordered[index].d - item.z) < .001));
   assert.ok(Math.abs(ordered.at(-1).z + ordered.at(-1).d - plan.cookingCounter.z - plan.cookingCounter.d) < .001);
-  assert.deepEqual(plan.fronts, baseline.fronts);
+  assert.deepEqual(plan.fronts.filter(f => f.id !== 'end-base'), baseline.fronts.filter(f => f.id !== 'end-base'));
   assert.deepEqual(plan.passages, baseline.passages);
   const svg = renderer.renderPlan(plan);
   assert.equal((svg.match(/data-overhead=/g) || []).length, 3);
@@ -122,16 +125,16 @@ test('Speed oven stacks above the retained low steam provision without widening 
 {
   const plan = renderer.createPlan(), tower = plan.columns.find(column => column.id === 'steam');
   assert.equal(tower.w * 12, 30);
-  assert.deepEqual(tower.applianceStack, [
-    { type: 'steam', position: 'lower', bottomInches: 30, topInches: 54 },
-    { type: 'speed', brand: 'Thermador', position: 'upper', mountingVerified: false }
+  assert.deepEqual(tower.applianceStack.map(a=>[a.type,a.brand,a.model,a.bottomInches,a.topInches,a.faceWidthInches,a.mountingVerified]), [
+    ['steam','Thermador','PODS301B',12,37.8125,29.75,false],
+    ['speed','Thermador','MC30WS',40,59.625,29.75,false]
   ]);
   const svg = renderer.renderPlan(plan);
   const group = svg.match(/<g data-appliance-stack="steam-speed">([\s\S]*?)<\/g>/);
   assert.ok(group);
-  assert.match(group[1], /Thermador speed oven above steam oven/);
+  assert.match(group[1], /Thermador PODS301B/);
   assert.match(group[1], />Speed<\/text>/);
   assert.match(group[1], />Steam<\/text>/);
   assert.match(group[1], /30&quot; stack/);
-  assert.match(group[1], /reachable mounting height are unverified/);
+  assert.match(group[1], /hot-container reach unverified/);
 });

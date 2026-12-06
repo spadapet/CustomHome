@@ -8,6 +8,18 @@
   function createPlan()
   {
     const plan = layout.createPlan();
+    plan.bank = {
+      ...plan.bank, manufacturer: 'Andersen', series: '100 Series', frameMaterial: 'Fibrex',
+      units: plan.bank.units.map(unit => ({ ...unit }))
+    };
+    const endBase = plan.fronts.find(front => front.id === 'end-base');
+    Object.assign(endBase, { label: 'Drawers', kind: 'drawers', frontZones: [6, 12, 12] });
+    plan.flooring = { plankWidth: 7.5 / 12, plankLength: 6, color: '#d1bfa7', finish: 'soft natural oak' };
+    plan.windowStool = {
+      x: plan.bank.x - plan.bank.width / 2 - 3.5 / 12, z: plan.faces.north - .18,
+      w: plan.bank.width + 7 / 12, d: .18 + 3 / 12,
+      bottom: plan.bank.sill - .75 / 12, height: .75 / 12, projection: 3 / 12
+    };
     plan.wallRects = plan.wallRects.filter(wall => wall.id !== 'Kitchen west corner');
     const reduction = 3 / 12;
     plan.faces.bankLeft += reduction;
@@ -31,8 +43,8 @@
     plan.bankPanels.push({ x: cursor, z: plan.columns[0].z, w: panel, d: plan.columns[0].d });
     plan.bankFiller = null;
     plan.columns.find(column => column.id === 'steam').applianceStack = [
-      { type: 'steam', position: 'lower', bottomInches: 30, topInches: 54 },
-      { type: 'speed', brand: 'Thermador', position: 'upper', mountingVerified: false }
+      { type: 'steam', brand: 'Thermador', model: 'PODS301B', position: 'lower', bottomInches: 12, topInches: 37.8125, faceWidthInches: 29.75, mountingVerified: false },
+      { type: 'speed', brand: 'Thermador', model: 'MC30WS', position: 'upper', bottomInches: 40, topInches: 59.625, faceWidthInches: 29.75, mountingVerified: false }
     ];
 
     const island = plan.island;
@@ -51,11 +63,23 @@
       id: `cooking-upper-${index + 1}`, x: plan.faces.east - 1, z: plan.cookingCenter + offset,
       w: 1, d: 3, nominal: 36, bottom: 55 / 12, tiers: [36, 15]
     }));
-    plan.hood = { x: plan.faces.east - 2, z: plan.cookingCenter - 1.5, w: 2, d: 3, nominal: 36 };
+    plan.cooktop.glassThickness = .025;
+    plan.hood = {
+      x: plan.faces.east - 2, z: plan.cookingCenter - 1.5, w: 2, d: 3, nominal: 36,
+      bottom: plan.cookingCounter.h + plan.cooktop.glassThickness + 30 / 12,
+      top: plan.room.height, bandHeight: 3 / 12, topDepth: 12 / 12, clearanceInches: 30
+    };
     plan.stools = Array.from({ length: 4 }, (_, seat) => ({
       x: 26.53, z: plan.cookingCenter - 3 + seat * 2 - .75, w: 1.5, d: 1.5
     }));
     plan.sinkBowl = { x: plan.bank.x - 1.36, z: plan.bank.z + 1.2 + plan.sinkShift + .1725 - 1.475 / 2, w: 2.72, d: 1.475 };
+    plan.sinkBowl.d = plan.sinkCounter.z + plan.sinkCounter.d - plan.sinkBowl.z;
+    plan.cooktop.width = 35.875 / 12;
+    plan.cooktop.depth = 21.25 / 12;
+    plan.cooktop.model = 'Miele KM7745FL';
+    plan.islandWaterfalls=[island.z,island.z+island.d-1.5/12].map(z=>({
+      x:island.x,z,w:island.w,d:1.5/12,bottom:0,height:34.5/12
+    }));
     return plan;
   }
 
@@ -90,10 +114,10 @@
     }
     const svg = [
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -42 ${number(width + 106)} ${number(depth + 140)}" role="img" aria-labelledby="kitchen2-title kitchen2-description" data-units="inches" data-grid-inches="12">`,
-      '<title id="kitchen2-title">Kitchen2 2D plan</title>',
-      '<desc id="kitchen2-description">Kitchen2-only 2D proposal, north to the right. Three standard 30-inch island drawer bases and a 105-inch refrigeration-bank wall with no wall-side filler allowance. A Thermador speed oven is stacked above the steam oven in the 30-inch tower. One-foot grid; product fit and occupied operation remain unverified. Adopted 3D layouts are unchanged.</desc>',
+      '<title id="kitchen2-title">Kitchen 2D plan</title>',
+      '<desc id="kitchen2-description">Standalone Kitchen study, north to the right. Three standard 30-inch island drawer bases and a 105-inch refrigeration-bank wall with no filler allowance. Thermador speed and steam ovens share the 30-inch tower. Andersen 100 Series window intent and 7.5-inch floor planks. Product fit and operation remain unverified; whole-house geometry is unchanged.</desc>',
       '<defs>',
-      '<pattern id="prep-hardwood" width="48" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H48 M0 5H48 M16 0V5 M40 5V10" class="plank-line"/></pattern>',
+      `<pattern id="prep-hardwood" x="${number(width)}" width="72" height="22.5" patternUnits="userSpaceOnUse"><path d="M0 0H72 M0 7.5H72 M0 15H72 M0 0V7.5 M48 7.5V15 M24 15V22.5" class="plank-line"/></pattern>`,
       '<pattern id="prep-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" class="grid-line"/></pattern>',
       '<marker id="prep-arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L6 3L0 6" fill="none" stroke="context-stroke" stroke-width="1"/></marker>',
       '</defs>',
@@ -140,18 +164,20 @@
     for (const f of plan.fronts)
     {
       svg.push(footprint(f, f.kind === 'dishwasher' ? 'dishwasher' : 'drawer-bank', `data-fixture="${f.id}"`));
-      const names = { 'end-base': 'Base', trash: 'Trash', sink: 'Sink', dishwasher: 'Dishwasher', trays: 'Trays' };
+      const names = { 'end-base': 'Drawers', trash: 'Trash', sink: 'Sink', dishwasher: 'Dishwasher', trays: 'Trays' };
       if (f.id !== 'sink') svg.push(label(f, names[f.id] || 'Drawers', `${f.nominal}"`));
     }
     const sink = plan.fronts.find(f => f.id === 'sink');
     const bowl = plan.sinkBowl;
     svg.push(footprint(bowl, 'sink-basin'));
+    svg.push(line(sx(bowl.z),sy(bowl.x+bowl.w*.30),sx(bowl.z+bowl.d),sy(bowl.x+bowl.w*.30),'window-glass'));
     svg.push(label(sink, 'Sink', '36"'));
+    svg.push(`<g data-window-stool="joined"><title>Site-installed white window stool under the Andersen 100 Series Fibrex window bank, 3-inch projection above the counter; nominal window dimensions and factory joining need review.</title>${footprint(plan.windowStool, 'window-casing', 'style="fill:none"')}</g>`);
     for (const f of plan.columns)
     {
       const contents = footprint(f, f.id === 'steam' ? 'fixture' : 'dishwasher', `data-fixture="${f.id}"`) + label(f, f.label, `${f.applianceWidth}"`);
       svg.push(f.applianceStack
-        ? `<g data-appliance-stack="steam-speed"><title>Thermador speed oven above steam oven in the same nominal 30-inch tower. Steam provision stays at 30–54 inches above the floor. Exact speed-oven model, cutout, support, ventilation and reachable mounting height are unverified.</title>${contents}</g>`
+        ? `<g data-appliance-stack="steam-speed"><title>Provisional Thermador PODS301B steam face 12–37.8125 inches AFF; MC30WS speed face 40–59.625 inches AFF. Nominal 30-inch tower; mounting, support, ventilation and hot-container reach unverified.</title>${contents}</g>`
         : contents);
     }
     for (const f of [...plan.bankPanels, ...(plan.bankFiller ? [plan.bankFiller] : [])])
@@ -163,6 +189,8 @@
     }
     for (const f of plan.islandPanels)
       svg.push(footprint(f, 'window-casing'));
+    for (const f of plan.islandWaterfalls)
+      svg.push(footprint(f, 'fixture', 'data-fixture="island-waterfall"'));
     svg.push(horizontal(sx(plan.island.z + plan.island.d), sx(plan.island.z), -12, 'Island top 96" × 42"'));
     for (const f of plan.islandDrawers)
       svg.push(horizontal(sx(f.z + f.d), sx(f.z), sy(f.x + f.w) + 8, '30"'));
@@ -178,10 +206,10 @@
       svg.push(text(sx(upper.z + upper.d / 2), depth + 61, 'Wall 36"', 'fixture-name'));
       svg.push(text(sx(upper.z + upper.d / 2), depth + 67, '12" deep', 'small'));
     }
-    svg.push(`<g data-overhead="hood"><title>36-inch hood centered over the cooktop. The 24-inch plan projection is schematic, not a selected product; mounting, ductwork and side clearances remain unverified.</title>${footprint(plan.hood, '',
+    svg.push(`<g data-overhead="hood"><title>Full-width 36-inch curved hood with oak trim, 30 inches above the glass as a provisional mounting target. The 24-inch plan projection is schematic, not a selected product; hood/liner clearance, ductwork and cabinet contact remain unverified.</title>${footprint(plan.hood, '',
       'fill="none" stroke="#496a76" stroke-width=".55" stroke-dasharray="1.4 1"')}</g>`);
     svg.push(text(sx(plan.cookingCenter), depth + 61, 'Hood 36"', 'fixture-name'));
-    svg.push(text(sx(plan.cookingCenter), sy(plan.island.x + plan.island.w) + 14, 'Kitchen2', 'room-name'));
+    svg.push(text(sx(plan.cookingCenter), sy(plan.island.x + plan.island.w) + 14, 'Kitchen', 'room-name'));
     svg.push(text(sx(plan.cookingCenter), sy(plan.cookingCounter.x) - 9, `${layout.length(plan.cookingCounter.x - plan.island.x - plan.island.w)} island to counter`, 'small'));
     svg.push(text(width + 48, depth / 2, 'North →', 'small', `transform="rotate(-90 ${number(width + 48)} ${number(depth / 2)})"`));
 
