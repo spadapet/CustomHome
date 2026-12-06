@@ -18,7 +18,7 @@
     try {
       const T=await import('three'), {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
       const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
-      const p=globalThis.Kitchen2Plan.createPlan(), model=globalThis.Kitchen2Geometry.build({...T,RoundedBoxGeometry},globalThis.KitchenStudyLayout,p);
+      const p=globalThis.Kitchen2Plan.create2DPlan(), model=globalThis.Kitchen2Geometry.build({...T,RoundedBoxGeometry},globalThis.KitchenStudyLayout,p);
       const scene=new T.Scene();scene.background=new T.Color('#ece8e0');scene.add(model.group);
       const ambient=new T.HemisphereLight('#fffaf1','#90806c',2.1);scene.add(ambient);
       const sun=new T.DirectionalLight('#fff7e8',3);sun.position.set(28,15,13);
@@ -33,7 +33,8 @@
       const cz=p.cookingCenter;
       const views={Room:[[15,17,17],[32,3,17]],Cooktop:[[24,7.8,cz],[37,4.8,cz]],
         Ovens:[[32.7,6.5,11],[32.7,4.5,26.5]],Sink:[[32.8,6.8,19.5],[32.8,4.6,7.3]],
-        Freezer:[[31,8,13],[35.7,4.5,24.5]],Top:[[31.9,34,cz],[31.9,0,cz]]};
+        Freezer:[[31,8,13],[35.7,4.5,24.5]],Top:[[31.9,34,cz],[31.9,0,cz]],
+        Reach:model.reachStudy.side};
       render=()=>{if(!host.hidden)renderer.render(scene,camera);};
       // Actual shell remains present; no facade-only holes or camera-dependent wall deletion.
       let currentView='Room';
@@ -42,6 +43,8 @@
         camera.up.set(0,currentView==='Top'?0:1,currentView==='Top'?-1:0);controls.update();render();
       }
       controls.addEventListener('change',render);
+      const personToggle = document.getElementById('kitchen2-person');
+      personToggle.addEventListener('change',()=>{model.person.visible=personToggle.checked;render();});
       const freezerButton = document.getElementById('kitchen2-freezer');
       let freezerOpen = false;
       const sweep = model.freezerSweep();
@@ -64,13 +67,15 @@
         model.glowMaterial.emissiveIntensity=night?.7:0;
         scene.background.set(night?'#292d2c':'#ece8e0');render();}
       lighting.addEventListener('change',setLight);
-      document.getElementById('kitchen2-reset').addEventListener('click',()=>{setFreezer(false);currentView='Room';grid.checked=false;model.grid.visible=false;lighting.value='Day';setLight();applyView();});
+      document.getElementById('kitchen2-reset').addEventListener('click',()=>{setFreezer(false);currentView='Room';personToggle.checked=true;model.person.visible=true;grid.checked=false;model.grid.visible=false;lighting.value='Day';setLight();applyView();});
       resize=()=>{if(host.hidden)return;const r=host.getBoundingClientRect();if(!r.width||!r.height)return;
         renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;
         camera.zoom=Math.min(1,camera.aspect/1.55);camera.updateProjectionMatrix();render();};
       new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);
-      const requested=new URLSearchParams(location.search).get('view');if(views[requested])currentView=requested;
-      setFreezer(false);setLight();applyView();resize();status.textContent='';status.hidden=true;
+      const requested=new URLSearchParams(location.search).get('view');
+      const requestedView=Object.keys(views).find(name=>name.toLowerCase()===requested?.toLowerCase());
+      if(requestedView)currentView=requestedView==='Ovens'?'Reach':requestedView;
+      setLight();applyView();resize();status.textContent='';status.hidden=true;
     }catch(cause){error.hidden=false;error.textContent=`Kitchen 3D could not load (Three.js/WebGL). Choose 2D or reload. ${cause.message}`;status.hidden=true;}
   };
   switchMode();

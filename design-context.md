@@ -1,5 +1,27 @@
 # Ground-floor design context
 
+## Current standalone Kitchen - December 6
+
+Keep one 6-inch lower drawer and speed below steam in the standard 30-inch
+tower. MC30WP face is 10.5–30.125 inches AFF; PODS301B is 30.375–56.1875.
+Retain the 1/4-inch front reveal and independent supports. All three island
+bays are drawer bases, not the discarded island oven arrangement.
+
+Cooking bases/uppers are 30 inches on either side of the 36-inch cooktop/hood.
+Counter ends are flush and island aisle is 60 inches. Mudroom opening moves
+3 inches right and Prep 3 inches left in the standalone drawing and 3D.
+Preserve 30-inch widths and 96-inch clear heights. Match the owner's white
+flat-side/wide-head trim with thin lower band and projecting cap; nominal
+3/8-inch upper countertop roundover and 5-inch flush sill band remain.
+
+Retain the 59-inch Person scale figure, assumed 55-inch eyes and steam-handle
+pose; remove Eye. Speed controls are low at 27.25 inches AFF.
+Reversed pairing, personal reach, cavity visibility, occupied operation,
+hot-container handling, support/load and installation remain unapproved.
+Whole-house geometry and saved layouts are unchanged.
+[Current dimensions and sources](docs/page-notes/kitchen.md) take precedence
+over the older standalone Kitchen mounting/cabinet study below.
+
 ## Kitchen standalone 2D/3D concept — December 6, 2026
 
 The owner requests island drawer sizes and a shorter “west wall,” interpreted

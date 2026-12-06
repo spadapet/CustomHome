@@ -1,5 +1,31 @@
 # Ground-floor plan reference
 
+## Current standalone Kitchen - December 6
+
+Speed oven MC30WP is below steam PODS301B in the standard 30-inch tower:
+speed face 10.5–30.125 inches AFF, steam 30.375–56.1875 inches.
+One 6-inch drawer sits above the 4.5-inch toe. The 1/4-inch face reveal
+allows independent 3/4-inch steam support with 1/8-inch speed-body clearance.
+All three island bays remain 30-inch drawer bases with horizontal pulls.
+
+The cooking run is 30 + 36 + 30 inches, with matching flush-ended counter
+and 30-inch side uppers. Island-to-counter aisle is 60 inches. Mudroom
+opening shifts 3 inches right and Prep 3 inches left in the drawing;
+standalone walls, trim and dimensions follow. Passage widths remain 30 inches,
+clear heights 96 inches. Flat white trim has 3.5-inch sides, 5.5-inch head,
+3/4-inch lower band/cap, 1/2-inch end overhang and 1-inch projection.
+Retain main's upper-only 3/8-inch countertop roundover and 5-inch flush sill band.
+
+Person is a 59-inch scale figure with assumed 55-inch eyes; its hand targets
+the upper steam handle at 48.725 inches. Eye is removed. Speed controls
+are 27.25 inches AFF; low reach, actual cavity visibility, loaded handling,
+reversed appliance pairing, support/load, ventilation, services and occupied
+door operation are unverified. Whole-house geometry and saved layouts remain
+unchanged. See [current Kitchen notes](docs/page-notes/kitchen.md).
+
+The older standalone Kitchen study below records superseded mounting and
+cabinet dimensions; this current section takes precedence.
+
 ## Kitchen standalone 2D/3D concept — December 6, 2026
 
 [Kitchen](kitchen.html): three standard 30 × 24 × 34.5-inch island drawer

@@ -10,10 +10,10 @@
 <link rel="stylesheet" href="assets/css/prep-kitchen.css?v=kitchen2">
 <script src="assets/js/theme.js"></script>
 <script defer src="assets/js/kitchen-study-layout.js?v=9ft-both"></script>
-<script defer src="assets/js/kitchen2-plan.js"></script>
+<script defer src="assets/js/kitchen2-plan.js?v=drawers-no-eye"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
-<script defer src="assets/js/kitchen2-geometry.js"></script>
-<script defer src="assets/js/kitchen2-3d.js"></script>
+<script defer src="assets/js/kitchen2-geometry.js?v=drawers-no-eye"></script>
+<script defer src="assets/js/kitchen2-3d.js?v=drawers-no-eye"></script>
 <style>
 #kitchen2-3d { height:100%; width:100%; }
 #kitchen2-3d canvas { display:block; width:100%; height:100%; }
@@ -118,6 +118,7 @@
 <div id="kitchen2-controls" hidden>
 <label>Light <select id="kitchen2-light"><option>Day</option><option>Night</option></select></label>
 <label><input id="kitchen2-grid" type="checkbox"> Grid</label>
+<label title="4 feet 11 inches tall; assumed 55-inch eye height, schematic reach only"><input id="kitchen2-person" type="checkbox" checked> Person</label>
 <button id="kitchen2-reset" type="button">Reset</button>
 <button id="kitchen2-freezer" type="button" aria-pressed="false" title="Unverified freezer clearance: potential Mudroom jamb contact; supplier hinge review required. See Details." aria-label="Open freezer. Warning: unverified clearance, potential Mudroom jamb contact; supplier hinge review required. See Details."><span>Open freezer</span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1 16 15H0Z"/><path stroke="white" stroke-width="1.5" d="M8 5v5m0 1v1"/></svg></button>
 </div></div>
@@ -128,8 +129,9 @@
 <p id="kitchen2-status" role="status" aria-live="polite"></p>
 <p id="kitchen2-error" role="alert" hidden></p>
 <noscript><p role="alert">Enable JavaScript to display the kitchen plan.</p></noscript>
-<p>Lighter warm slim Shaker oak, warm 7.5″ planks and Taj Mahal quartzite-inspired stone with provisional 3/8″ upper roundovers. Flat Prep side/head trim surrounds a visible 5″-high painted integrated sill band, 37–42″ AFF, flush with the finished wall; not a factory Andersen part. Andersen 100 Series Fibrex sizes/joining remain unverified. Single-basin white apron sink, two doors and one soap pump. Straight full-width hood: provisional 30″ above glass (66.9″ AFF), liner/contact approval pending. Day fixture lights/glow stay off; no ceiling downlights or pendants.</p>
-<p>Matching Thermador Professional MC30WP speed above PODS301B steam: faces remain 40–59.625″ and 12–37.8125″ AFF. Low mounting, flush fit, pairing, support, ventilation and hot-container reach require review. The 105″ bank has zero fit tolerance; four seats and both 30″ × 96″ passages stay fixed. High storage needs safe elevated access. Structural, appliance, plumbing and slab approvals remain pending. Whole-house geometry is unchanged.</p>
+<p>Standalone Kitchen: slim Shaker oak, Taj Mahal quartzite-inspired stone, warm 7.5″ planks and flat white passage trim. Counter-to-island aisle is 60″. Mudroom opening shifts 3″ right and Prep opening 3″ left; clear widths remain 30″.</p>
+<p>MC30WP speed oven sits below PODS301B steam, with one 6″ drawer beneath. Speed face: 10.5–30.125″ AFF; steam: 30.375–56.1875″. All three island bays are standard 30″ drawer bases with horizontal pulls. Four seats remain; whole-house geometry and saved layouts are unchanged.</p>
+<p>Person shows a 59″ scale figure; Eye is removed. The hand pose illustrates steam reach, not verified low speed-oven access. Reversed pairing, supports, ventilation, electrical, occupied access and hot-dish handling require review. Model fit is not installation approval; see Details for product dimensions and sources.</p>
 <p class="page-details">
 <span id="needs"></span>
 <span id="wants"></span>

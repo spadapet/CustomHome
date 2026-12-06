@@ -8,7 +8,8 @@
       white: material('#ffffff', .3), gold: material('#b99a59', .28, .72), dark: material('#222725', .75),
       seat: material('#77503a'), steel: material('#c3c9cb', .38, .25), floor: material(p.flooring.color, .85),
       floorAlt1: material('#c7b69c', .85), floorAlt2: material('#cdbaa1', .85), floorSeam: material('#af9f88', .9),
-      glass: material('#b9d5db', .18), ovenGlass: material('#172626', .35), glow: material('#fff1d5')};
+      glass: material('#b9d5db', .18), steamGrey: material('#969da1', .28), ovenGlass: material('#172626', .35), glow: material('#fff1d5'),
+      skin: material('#c99e82', .8), clothing: material('#68858a', .85)};
     m.glow.emissive = new T.Color('#ffcf87'); m.glow.emissiveIntensity = .7;
     // Original deterministic procedural grain and veining, no downloaded imagery.
     if (typeof document !== 'undefined') {
@@ -40,18 +41,18 @@
       m.floorAlt2.color.set('#f9f5ef');
     }
     function box(id,x,z,w,d,b,h,finish='oak',target=group) {
-      const shape=finish==='seat'&&T.RoundedBoxGeometry
-        ?new T.RoundedBoxGeometry(w,h,d,3,Math.min(.08,h/3)):new T.BoxGeometry(w,h,d);
+      const radius = Math.min(.08,h/3);
+      const shape=(finish==='seat'||id.startsWith('person-'))&&T.RoundedBoxGeometry
+        ?new T.RoundedBoxGeometry(w,h,d,4,radius):new T.BoxGeometry(w,h,d);
       const mesh=new T.Mesh(shape,m[finish]);
       mesh.name=id;mesh.position.set(x+w/2,b+h/2,z+d/2);target.add(mesh);parts.push(mesh);return mesh;
     }
-    function rod(id,a,b,r,finish='gold') {
+    function rod(id,a,b,r,finish='gold',target=group) {
       const av=new T.Vector3(...a), bv=new T.Vector3(...b), v=bv.clone().sub(av);
       const mesh=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),12),m[finish]);
-      mesh.name=id;mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());group.add(mesh);parts.push(mesh);return mesh;
+      mesh.name=id;mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());target.add(mesh);parts.push(mesh);return mesh;
     }
-    // Upper-only 3/8-inch roundover. Unexposed joints stay square; the full
-    // underside and footprint remain intact, including waterfall mitres.
+    // Preserve main's upper-only roundover and square waterfall/joinery edges.
     function counter(id, x, z, w, d, top, edges)
     {
       const h = top - 2.875, radius = 3 / 8 / 12, segments = 12;
@@ -88,6 +89,7 @@
       shape.setIndex(indices);shape.computeVertexNormals();
       shape.parameters = { width: w, height: h, depth: d };
       const mesh = new T.Mesh(shape, m.stone);
+      mesh.userData = { countertopEdge: 'Rounded', edgeRadiusInches: radius * 12 };
       mesh.name = id;mesh.position.set(x + w / 2, 2.875 + h / 2, z + d / 2);
       group.add(mesh);parts.push(mesh);return mesh;
     }
@@ -138,7 +140,7 @@
       const x=side?(east?f.x+f.w:f.x-.045):f.x+gap;
       const z=side?f.z+gap:north?f.z-.045:f.z+f.d;
       const width = side ? f.d - 2 * gap : f.w - 2 * gap, height = h - 2 * gap;
-      const rail = 1 / 12, depth = .06, recess = 3 / 16 / 12, bottom = b + gap;
+      const rail = 1 / 12, depth = .06, recess = 3 / 16 / 12, bottom = b + gap, pullInset = 1.5 / 12;
       if (finish === 'oak' && Math.min(width, height) > 2 * rail + .5 / 12)
       {
         const panelX = side && !east ? x + recess : x;
@@ -162,22 +164,44 @@
       if (side && f.handleEdge)
       {
         const handleX = x + (east ? .135 : -.075);
-        const handleZ = f.handleEdge === 'end' ? z + width - rail / 2 : z + rail / 2;
+        const handleZ = f.handleEdge === 'end' ? z + width - pullInset : z + pullInset;
         const low = bottom + 1.5 / 12, high = low + 6 / 12;
         rod(id + '-pull', [handleX, low, handleZ], [handleX, high, handleZ], .022);
         for (const y of [low + .04, high - .04])
-          rod(id + '-pull-mount', [east ? x + depth : x, y, handleZ], [handleX, y, handleZ], .012);
+          rod(id + '-pull-mount', [east ? x + depth - recess : x + recess, y, handleZ], [handleX, y, handleZ], .012);
       }
       else if (!side && f.handleEdge)
       {
-        const hx = f.handleEdge === 'end' ? x + width - rail / 2 : x + rail / 2;
+        const hx = f.handleEdge === 'end' ? x + width - pullInset : x + pullInset;
         const hz = z + (north ? -.075 : .135);
         const low = f.handlePlacement === 'upper'
           ? bottom + height - 1.5 / 12 - .5 : bottom + 1.5 / 12;
         rod(id + '-pull', [hx, low, hz], [hx, low + .5, hz], .022);
+        for (const y of [low + .04, low + .5 - .04])
+          rod(id + '-pull-mount', [hx, y, north ? z + recess : z + depth - recess], [hx, y, hz], .012);
       }
       else if(side)rod(id+'-pull',[x+(east?.135:-.075),cy,f.z+f.d/2-.3],[x+(east?.135:-.075),cy,f.z+f.d/2+.3],.022,finish==='steel'?'steel':'gold');
       else rod(id+'-pull',[f.x+f.w/2-.3,cy,z+(north?-.075:.135)],[f.x+f.w/2+.3,cy,z+(north?-.075:.135)],.022,finish==='steel'?'steel':'gold');
+    }
+    function speedOven(bay,a) {
+      const b=a.bottomInches/12, h=(a.topInches-a.bottomInches)/12;
+      const x=bay.x+(bay.w-a.faceWidthInches/12)/2;
+      const z=bay.z-(a.overallDepthInches-a.bodyDepthInches)/12;
+      const face=box('speed-envelope',x,z,a.faceWidthInches/12,bay.z-z,b,h,'steel');
+      face.userData={brand:a.brand,model:a.model,series:a.series,mountingVerified:false};
+      box('speed-body',bay.x+(bay.w-a.bodyWidthInches/12)/2,bay.z,a.bodyWidthInches/12,a.bodyDepthInches/12,b,a.bodyHeightInches/12,'dark');
+      box('speed-glass',x+2.3/12,z-.02,25.15/12,.02,b+3/12,7.4/12,'ovenGlass');
+      box('speed-control-display',x+12.1/12,z-.025,5.55/12,.025,b+16.15/12,1.65/12,'white');
+      for(const offset of [6.3,23.45]) {
+        rod('speed-control-knob',[x+offset/12,b+16.75/12,z-.025],[x+offset/12,b+16.75/12,z-.065],1.15/12,'steel');
+        box('speed-control-index',x+(offset-.04)/12,z-.07,.08/12,.01,b+16.3/12,.9/12,'dark');
+      }
+      box('speed-vent',x+.3/12,z-.015,29.15/12,.015,b+13.7/12,.4/12,'dark');
+      const radius=.5/12, handleZ=bay.z+(a.bodyDepthInches-a.depthWithHandleInches)/12+radius, handleY=b+11.85/12;
+      rod('speed-handle',[x+2/12,handleY,handleZ],[x+27.75/12,handleY,handleZ],radius,'steel');
+      for(const offset of [2,27.75])
+        rod('speed-handle-mount',[x+offset/12,handleY,z],[x+offset/12,handleY,handleZ],.65/12,'steel');
+      box('speed-support',bay.x,bay.z,bay.w,bay.d,b-.0625,.0625);
     }
     function base(f) {
       if(f.kind==='sink') {
@@ -246,58 +270,66 @@
           box('freezer-shelf',f.x+.0625,f.z+.10,f.w-.125,f.d-.1625,y,.045,'white');
         box('freezer-upper-carcass',f.x,f.z,f.w,f.d,7,2);
       }
+      else if (f.id === 'steam')
+      {
+        box('steam-carcass',f.x,f.z+f.d-.0625,f.w,.0625,.375,8.625);
+        for (const x of [f.x,f.x+f.w-.0625])
+          box('steam-carcass-side',x,f.z,.0625,f.d-.0625,.375,8.625);
+      }
       else box(f.id+'-carcass',f.x,f.z,f.w,f.d,.375,8.625);
       if(f.id==='steam') {
-        front('tower-storage-low',f,.375,.625);
+        for (const drawer of p.towerDrawers)
+        {
+          front(drawer.id,drawer,drawer.bottom,drawer.height);
+          const x = drawer.x + (drawer.w - drawer.boxWidth) / 2;
+          const z = drawer.z + .5 / 12, bottom = drawer.bottom + .5 / 12, thickness = .5 / 12;
+          box(drawer.id+'-bottom',x,z,drawer.boxWidth,drawer.boxDepth,bottom,thickness);
+          for (const sideX of [x,x+drawer.boxWidth-thickness])
+            box(drawer.id+'-side',sideX,z,thickness,drawer.boxDepth,bottom+thickness,drawer.boxHeight-thickness);
+          for (const endZ of [z,z+drawer.boxDepth-thickness])
+            box(drawer.id+'-end',x+thickness,endZ,drawer.boxWidth-2*thickness,thickness,bottom+thickness,drawer.boxHeight-thickness);
+        }
         for(const appliance of f.applianceStack)
         {
           const b=appliance.bottomInches/12,h=(appliance.topInches-appliance.bottomInches)/12;
-          const face=box(appliance.type+'-envelope',f.x+.125/12,f.z-.07,appliance.faceWidthInches/12,.09,b,h,'steel');
-          face.userData={brand:appliance.brand,model:appliance.model,family:appliance.family,mountingVerified:false};
-          const id = appliance.type, controlHeight = (id==='speed'?5.375:6.25) / 12;
-          const glassBottom = (id==='speed'?2.8:1.5)/12;
-          box(id+'-glass',f.x+.15,f.z-.095,f.w-.3,.03,b+glassBottom,h-controlHeight-(id==='speed'?6.7:4.8)/12,'ovenGlass');
-          box(id+'-control-panel',f.x+.125/12,f.z-.10,29.75/12,.035,b+h-controlHeight,controlHeight,'steel');
-          const dialY = b+h-controlHeight/2;
-          box(id+'-control-bezel',f.x+f.w/2-5/12,f.z-.14,10/12,.025,dialY-2/12,4/12,'steel');
-          box(id+'-control-display',f.x+f.w/2-3.5/12,f.z-.17,7/12,.025,dialY-.9/12,1.8/12,'white');
-          for (const xx of [f.x+6.3/12,f.x+f.w-6.3/12])
+          if (appliance.model === 'MC30WP') { speedOven(f,appliance); continue; }
+          if (appliance.model === 'PODS301B')
           {
-            rod(id+'-professional-dial',[xx,dialY,f.z-.13],[xx,dialY,f.z-.20],1.15/12,'steel');
-            box(id+'-dial-grip',xx-.12/12,f.z-.23,.24/12,.04,dialY-1/12,2/12,'steel');
-            box(id+'-dial-grip-edge',xx-.15/12,f.z-.232,.03/12,.004,dialY-1/12,2/12,'dark');
-          }
-          const handleY = b+h-controlHeight-1.1/12, handleZ = f.z-2.75/12;
-          rod(id+'-handle',[f.x+2.4/12,handleY,handleZ],[f.x+f.w-2.4/12,handleY,handleZ],.5/12,'steel');
-          for (const xx of [f.x+2.8/12,f.x+f.w-2.8/12])
-          {
-            rod(id+'-handle-mount',[xx,handleY,f.z-.09],[xx,handleY,handleZ],.3/12,'steel');
-            rod(id+'-handle-endcap',[xx-.6/12,handleY,handleZ],[xx+.6/12,handleY,handleZ],.7/12,'steel');
-          }
-          if (typeof document !== 'undefined' && T.CanvasTexture)
-          {
-            const canvas=document.createElement('canvas');canvas.width=700;canvas.height=180;
-            const ctx=canvas.getContext('2d');
-            ctx.fillStyle='#f8f8f6';ctx.fillRect(0,0,700,180);
-            ctx.strokeStyle='#323b3e';ctx.lineWidth=4;
-            for(let tick=0;tick<12;tick++)
+            const x = f.x + (f.w - appliance.faceWidthInches / 12) / 2;
+            const faceDepth = (appliance.overallDepthInches - appliance.bodyDepthInches) / 12;
+            const z = f.z - faceDepth, radius = .5 / 12;
+            const face = box('steam-envelope',x,z,appliance.faceWidthInches/12,faceDepth,b,h,'steel');
+            face.userData={brand:appliance.brand,model:appliance.model,series:appliance.series,mountingVerified:false};
+            box('steam-body',f.x+(f.w-appliance.bodyWidthInches/12)/2,f.z,appliance.bodyWidthInches/12,appliance.bodyDepthInches/12,b,appliance.bodyHeightInches/12,'dark');
+            // Original geometry follows the official Professional photo; internal front proportions are approximate.
+            box('steam-door-grey',x+2.35/12,z-.02,25.05/12,.02,b+1.9/12,14/12,'steamGrey');
+            box('steam-glass',x+6.6/12,z-.03,16.55/12,.01,b+3.65/12,11.1/12,'ovenGlass');
+            box('steam-control-bezel',x+10.15/12,z-.025,9.45/12,.025,b+20.85/12,3.8/12,'steamGrey');
+            box('steam-control-display',x+12.075/12,z-.03,5.6/12,.01,b+22.3/12,1.65/12,'white');
+            for (const offset of [6.3,23.45])
             {
-              const angle=tick*Math.PI/6;
-              ctx.beginPath();ctx.moveTo(350+58*Math.sin(angle),90-58*Math.cos(angle));
-              ctx.lineTo(350+63*Math.sin(angle),90-63*Math.cos(angle));ctx.stroke();
+              rod('steam-control-knob',[x+offset/12,b+22.85/12,z-.03],[x+offset/12,b+22.85/12,z-.08],1.15/12,'steel');
+              box('steam-control-index',x+(offset-.04)/12,z-.085,.08/12,.01,b+22.4/12,.9/12,'dark');
             }
-            ctx.beginPath();ctx.moveTo(350,90);ctx.lineTo(350,45);
-            ctx.moveTo(350,90);ctx.lineTo(325,108);ctx.stroke();
-            const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
-            const print=new T.Mesh(new T.PlaneGeometry(7/12,1.8/12),new T.MeshStandardMaterial({map:texture,roughness:.4}));
-            print.name=id+'-professional-clock';print.rotation.y=Math.PI;
-            print.position.set(f.x+f.w/2,dialY,f.z-.172);
-            group.add(print);parts.push(print);
+            box('steam-control-vent',x+.25/12,z-.015,29.25/12,.015,b+20.2/12,.25/12,'dark');
+            for (const offset of [8.6,11.75,14.9,18.05])
+              box('steam-bottom-vent',x+offset/12,z-.015,3/12,.015,b+.35/12,.22/12,'dark');
+            box('steam-brand-badge',x+13.1/12,z-.025,3.55/12,.025,b+.8/12,.9/12,'steel');
+            const handleZ=z-appliance.handleProjectionInches/12+radius, handleY=b+18.35/12;
+            rod('steam-handle',[x+2/12,handleY,handleZ],[x+27.75/12,handleY,handleZ],radius,'steel');
+            for (const offset of [2,27.75])
+              rod('steam-handle-mount',[x+offset/12,handleY,z],[x+offset/12,handleY,handleZ],.5/12,'steel');
+            box('steam-support',f.x,f.z,f.w,f.d,b-.0625,.0625);
+            continue;
           }
+          const face=box(appliance.type+'-envelope',f.x+.125/12,f.z-.07,appliance.faceWidthInches/12,.09,b,h,'steel');
+          face.userData={brand:appliance.brand,model:appliance.model,mountingVerified:false};
+          box(appliance.type+'-glass',f.x+.15,f.z-.095,f.w-.3,.03,b+.16,h-.38,'ovenGlass');
+          rod(appliance.type+'-handle',[f.x+.2,b+h-.25,f.z-.18],[f.x+f.w-.2,b+h-.25,f.z-.18],.025,'steel');
           box(appliance.type+'-support',f.x,f.z,f.w,f.d,b-.0625,.0625);
         }
-        front('tower-interappliance',f,37.8125/12,2.1875/12);
-        front('tower-storage-top',{...f,handleEdge:'start'},59.625/12,8.83-59.625/12);
+        const stackTop = f.applianceStack.at(-1).topInches / 12;
+        front('tower-storage-top',{...f,handleEdge:'start'},stackTop,8.83-stackTop);
       } else {
         front(f.id+'-integrated-door',f,.375,6.625);
         const horizontal=parts.find(part=>part.name===f.id+'-integrated-door-pull');
@@ -330,7 +362,7 @@
       let b=u.bottom;
       u.tiers.forEach((tier,i)=>{
         box(u.id+'-tier-'+i,u.x,u.z,u.w,u.d,b,tier/12);
-        for(let j=0;j<2;j++)front(u.id+'-door-'+i+'-'+j,{...u,face:'west',z:u.z+j*1.5,d:1.5,handleEdge:j===0?'end':'start'},b,tier/12);
+        for(let j=0;j<2;j++)front(u.id+'-door-'+i+'-'+j,{...u,face:'west',z:u.z+j*u.d/2,d:u.d/2,handleEdge:j===0?'end':'start'},b,tier/12);
         b+=tier/12;
       });
       box(u.id+'-closure',u.x,u.z,u.w,u.d,b,9-b);
@@ -425,7 +457,7 @@
       for(const edge of [x,x+u.width-t])box('window-jamb-'+i,edge,z+.04,t,.12,u.sill,u.height,'white');
       for(const y of [u.sill,u.sill+u.height-t])box('window-rail-'+i,x,z+.04,u.width,.12,y,t,'white');
     }
-    for(const [y,height] of [[bank.sill+bank.height,3.5/12]])
+    for(const [y,height] of [[bank.sill-1/12,1/12],[bank.sill+bank.height,3.5/12]])
       box('window-casing',left-3.5/12,p.faces.north,bank.width+7/12,.0625,y,height,'white');
     for(const x of [left-3.5/12,right])box('window-casing',x,p.faces.north,3.5/12,.0625,bank.sill,bank.height,'white');
     const stool = p.windowStool;
@@ -443,10 +475,14 @@
           if(start<p.cookingCounter.z+p.cookingCounter.d&&end>p.cookingCounter.z+p.cookingCounter.d)
             start=p.cookingCounter.z+p.cookingCounter.d+.125/12;
           box('passage-casing',x,start,.0625,end-start,0,3.05,'white');
-          box('passage-casing',x,z,.0625,3.5/12,3.05,8-3.05,'white');
+          box('passage-casing',x,z,.0625,3.5/12,3.05,8+.0625-3.05,'white');
         }
-        box('passage-casing-head',x,passage.startZ-.0625-3.5/12,.0625,2.5+8.5/12,8+.0625,5.5/12,'white');
-        box('passage-casing-cap',x,passage.startZ-.0625-3.5/12,.0625,2.5+8.5/12,8+.0625+5.5/12,.75/12,'white');
+        const headStart = passage.startZ - .0625 - 3.5 / 12;
+        const headWidth = passage.endZ - passage.startZ + 8.5 / 12;
+        const bandX = x < p.faces.east ? p.faces.east - 1 / 12 : x;
+        box('passage-casing-head',x,headStart,.0625,headWidth,8+.0625,5.5/12,'white');
+        box('passage-casing-band',bandX,headStart-.5/12,1/12,headWidth+1/12,8+.0625,.75/12,'white');
+        box('passage-casing-cap',bandX,headStart-.5/12,1/12,headWidth+1/12,8+.0625+5.5/12,.75/12,'white');
       }
     }
     const sconceLift = p.sinkSconceLift;
@@ -496,7 +532,49 @@
       freezerDoor.rotation.y = saved;group.updateMatrixWorld(true);
       return {minimumGap,closest,contacts,gapsByObstacle};
     }
-    return {group,parts,grid,walls,fixtureLights,glowMaterial:m.glow,freezerDoor,setFreezerAngle,freezerSweep};
+    const person = new T.Group();
+    person.name = 'person-59-inch-scale-proxy';
+    person.userData = { heightInches: 59, eyeHeightInches: 55, anthropometryVerified: false };
+    group.add(person);
+    const bay = p.columns.find(f=>f.id==='steam');
+    const speed = bay.applianceStack.find(a=>a.type==='speed');
+    const handle = parts.find(part => part.name === 'speed-handle');
+    const steamHandle = parts.find(part => part.name === 'steam-handle');
+    const glass = parts.find(part => part.name === 'speed-glass');
+    // Tower-facing proxy; hand reaches steam, not the low speed handle.
+    const px = handle.position.x, pz = handle.position.z-20/12;
+    for (const side of [-1, 1])
+    {
+      const legX = px + side * 3.5 / 12;
+      box('person-shoe',legX-2/12,pz-3/12,4/12,9/12,0,2/12,'dark',person);
+      rod('person-leg',[legX,2/12,pz],[legX,28/12,pz],2.3/12,'dark',person);
+    }
+    box('person-hips',px-6/12,pz-3/12,12/12,6/12,27/12,6/12,'dark',person);
+    box('person-torso',px-7/12,pz-3/12,14/12,6/12,33/12,17/12,'clothing',person);
+    rod('person-neck',[px,50/12,pz],[px,52/12,pz],1.5/12,'skin',person);
+    const head = new T.Mesh(new T.SphereGeometry(4 / 12, 24, 16), m.skin);
+    head.name = 'person-head';head.position.set(px,55/12,pz);head.scale.set(.85,1,.8);
+    person.add(head);parts.push(head);
+    for (const side of [-1, 1])
+      box('person-eye',px+side*1.3/12-.2/12,pz+3.15/12,.4/12,.2/12,54.8/12,.4/12,'dark',person);
+    const shoulder = [px+7/12,49/12,pz], elbow = [px+7/12,43/12,pz+10/12];
+    const hand = [px+7/12,steamHandle.position.y,steamHandle.position.z];
+    rod('person-reaching-upper-arm',shoulder,elbow,1.7/12,'clothing',person);
+    rod('person-reaching-forearm',elbow,hand,1.3/12,'skin',person);
+    box('person-hand',hand[0]-1/12,hand[2]-1/12,2/12,2/12,hand[1]-1/12,2/12,'skin',person);
+    rod('person-resting-upper-arm',[px-7/12,49/12,pz],[px-8/12,39/12,pz],1.7/12,'clothing',person);
+    rod('person-resting-forearm',[px-8/12,39/12,pz],[px-8/12,29/12,pz+1/12],1.3/12,'skin',person);
+    const stanceX=px, stanceZ=pz;
+    const reachStudy = {
+      heightInches: 59, eyeHeightInches: 55, handleHeightInches: handle.position.y * 12,
+      controlHeightInches: (speed.bottomInches + 16.75),
+      handTarget: 'steam-handle', steamHandleHeightInches: steamHandle.position.y * 12,
+      eye: [stanceX,55/12,stanceZ+3.5/12], target: [glass.position.x,glass.position.y,glass.position.z],
+      side: [[stanceX+4,6.5,stanceZ-1],[stanceX,2.5,bay.z]],
+      standingCenter: [stanceX,0,stanceZ], handleSetbackInches: 20,
+      cavityVisibilityVerified: false, reachVerified: false
+    };
+    return {group,parts,grid,walls,fixtureLights,glowMaterial:m.glow,freezerDoor,setFreezerAngle,freezerSweep,person,reachStudy};
   }
   const api={build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Kitchen2Geometry=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

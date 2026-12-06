@@ -1,5 +1,35 @@
 [Page](../../kitchen.html) · Full owner requirements and source notes; current summary is on the page.
 
+## Current Kitchen arrangement - December 6
+
+MC30WP speed oven is back below PODS301B steam in the standard 30-inch tower:
+speed face 10.5–30.125 inches AFF, steam 30.375–56.1875 inches.
+Retain one 6-inch drawer above the 4.5-inch toe; schematic drawer box is
+27.5 W × 21 D × 4.5 H inches. A 1/4-inch inter-oven face reveal allows the
+independent 3/4-inch steam support to clear the speed body by 1/8 inch.
+This reversed pairing, support/load, heat clearance, ventilation and
+electrical/service fit require installer/manufacturer review.
+
+All three island bays remain standard 30 W × 24 D × 34.5 H drawer bases
+with horizontal pulls. Cooking side bases and uppers are 30 inches each,
+flanking a centered 36-inch cooktop/hood; the counter ends are flush.
+The island aisle is 60 inches. Mudroom opening shifts 3 inches right and
+Prep 3 inches left in the drawing and standalone 3D; clear widths remain
+30 inches and heights 96 inches. White passage trim uses 3.5-inch sides,
+5.5-inch head and thin lower band/projecting cap matching the owner image.
+Main's upper-only 3/8-inch countertop roundover and 5-inch flush sill band remain.
+
+Person is a 59-inch schematic figure with assumed 55-inch eyes, standing
+20 inches from the speed handle. The posed hand targets steam at 48.725 inches.
+Speed handle is 22.35 inches, controls 27.25 inches and closed-door glass
+13.5–20.9 inches AFF. Eye is removed. Low reach/bending, actual cavity
+visibility, open-door/occupied access and loaded hot-dish handling are
+unverified. Whole-house geometry and saved layouts remain unchanged.
+
+This current arrangement supersedes the older mounting/cabinet dimensions
+in the standalone study below. Retain its product sources and unchanged
+finish requirements; older stack ordering is not current approval.
+
 ## Kitchen standalone 2D/3D concept — December 6
 
 [Interactive concept](../../kitchen.html?mode=3d) replaces the former Kitchen
