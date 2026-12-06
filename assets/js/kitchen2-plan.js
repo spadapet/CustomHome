@@ -15,6 +15,7 @@
     const endBase = plan.fronts.find(front => front.id === 'end-base');
     Object.assign(endBase, { label: 'Drawers', kind: 'drawers', frontZones: [6, 12, 12] });
     plan.flooring = { plankWidth: 7.5 / 12, plankLength: 6, color: '#d1bfa7', finish: 'soft natural oak' };
+    plan.sinkSconceLift = 6 / 12;
     plan.windowStool = {
       x: plan.bank.x - plan.bank.width / 2 - 3.5 / 12, z: plan.faces.north - .18,
       w: plan.bank.width + 7 / 12, d: .18 + 3 / 12,

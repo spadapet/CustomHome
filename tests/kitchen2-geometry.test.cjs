@@ -240,6 +240,22 @@ test('Seven-and-a-half-inch floor boards cover the unchanged stepped footprint w
     const { width, height, depth } = part.geometry.parameters;
     return { width, depth, top: part.position.y + height / 2 };
   });
+
+  test('Both sink sconces move up six inches as complete assemblies', () =>
+  {
+    const m = build();
+    const shades = m.parts.filter(part => part.name === 'sconce-shade');
+    assert.equal(shades.length, 2);
+    for (const shade of shades)
+    {
+      close(shade.position.y * 12, 73.8);
+      close((shade.position.y - shade.geometry.parameters.height / 2) * 12, 70.2);
+    }
+    for (const back of m.parts.filter(part => part.name === 'sconce-back'))
+      close((back.position.y - back.geometry.parameters.height / 2) * 12, 68.4);
+    for (const arm of m.parts.filter(part => part.name === 'sconce-arm'))
+      close(arm.position.y * 12, 72);
+  });
   assert.ok(boards.filter(board => Math.abs(board.width * 12 - 7.5) < 1e-8).length > 10);
   assert.ok(boards.every(board => board.width > 0 && board.width * 12 <= 7.5 + 1e-8 && board.depth > 0 && board.depth <= 6 + 1e-8));
   boards.forEach(board => close(board.top, 0));

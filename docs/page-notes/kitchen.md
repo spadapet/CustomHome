@@ -9,6 +9,12 @@ Default is 2D; orbit/zoom, Mode, Day/Night, Grid and
 Reset remain. The View menu is removed; inspection deep links still accept
 Room, Sink, Ovens, Cooktop and Top. No ceiling downlights or pendants.
 
+Day mode uses daylight/ambient fill only: fixture light sources and emissive
+glow are off. Night restores the sink sconces, under-cabinet and hood task
+lighting. The complete sink-sconce assemblies move up 6 inches; shade centers
+are now 73.8 inches AFF (shade bottom 70.2, top 77.4). Selected-fixture mounting,
+electrical design and task illuminance remain unverified.
+
 Cabinet fronts use slim 1-inch Shaker rails/stiles around centers recessed
 3/16 inch, with 1/8-inch reveals. A richer warm-stained white-oak tone,
 stronger grain and matte surfaces replace the washed pale slab appearance.

@@ -49,7 +49,9 @@ oak band/molding and metal liner. Lowest wood is 66.9 inches AFF, 30 inches
 above the 36.9-inch glass: a provisional target, not selected-product approval.
 Refrigerator main vertical pull is left facing the door (world +x); freezer
 handing is unchanged. Supplier/product and operating reviews remain pending.
-Sink sconces and undercabinet/hood task lighting only, with Day/Night inspection.
+Day keeps all fixture sources and emissive glow off while retaining daylight/
+ambient fill; Night restores sink sconces and undercabinet/hood task lighting.
+Sink-sconce assemblies are raised 6 inches, with shade centers at 73.8 inches AFF.
 View selector removed; orbit/zoom, Mode, Light, Grid and room Reset remain.
 The top-to-top cooking aisle measures 57.6 inches; box-front-to-counter is
 59.1 inches before hardware and operation. Closest waterfall-to-seat static

@@ -54,8 +54,10 @@ specified clearance; final mounting, combustible contact and ducting remain
 unverified. The refrigerator's sole main pull is
 kitchen-facing left (world +x), with freezer handing unchanged.
 
-Day/Night retains only sink sconces and undercabinet/hood task lighting;
-no pendants or ceiling downlights. Mode, Light, Grid, Reset and orbit/zoom
+Day mode keeps fixture sources/glow off; Night restores only sink sconces
+and undercabinet/hood task lighting. Sink sconces move up 6 inches as complete
+assemblies, shade center 73.8 inches AFF. No pendants or ceiling downlights.
+Mode, Light, Grid, Reset and orbit/zoom
 remain; the View menu and its event references are removed. Inspection
 Room/Cooktop/Ovens/Sink/Top deep links remain internal.
 Measured island-to-counter top gap is 57.6 inches (box-front gap 59.1 inches);

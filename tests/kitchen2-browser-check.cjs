@@ -80,6 +80,12 @@ async function main()
       const one=name=>bounds(all(name)[0]);
       const check=(condition,message)=>{if(!condition)throw Error(message);};
       const close=(a,b)=>Math.abs(a-b)<.0001;
+      check(model.fixtureLights.length===5&&model.fixtureLights.every(light=>!light.visible),'Day mode fixture sources are on');
+      check(model.glowMaterial.emissiveIntensity===0,'Day mode fixture glow is on');
+      for(const shade of all('sconce-shade')){
+        const a=bounds(shade);
+        check(close(a.min.y*12,70.2)&&close((a.min.y+a.max.y)/2*12,73.8),'sink sconces not lifted six inches');
+      }
       const intersects=(a,b)=>Math.min(a.max.x,b.max.x)-Math.max(a.min.x,b.min.x)>1e-6&&
         Math.min(a.max.y,b.max.y)-Math.max(a.min.y,b.min.y)>1e-6&&Math.min(a.max.z,b.max.z)-Math.max(a.min.z,b.min.z)>1e-6;
       const b=p.bank,left=b.x-b.width/2,right=b.x+b.width/2;
@@ -225,8 +231,12 @@ async function main()
     }
     await evaluate(`document.getElementById('kitchen2-reset').click();document.getElementById('kitchen2-light').value='Night';document.getElementById('kitchen2-light').dispatchEvent(new Event('change'));document.getElementById('kitchen2-grid').checked=true;document.getElementById('kitchen2-grid').dispatchEvent(new Event('change'));`);
     assert.equal(await evaluate('__k2.model.grid.visible'),true);await screenshot('night-grid');
+    assert.equal(await evaluate(`__k2.model.fixtureLights.every(light=>light.visible)&&__k2.model.glowMaterial.emissiveIntensity===.7`),true,'Night restores fixture sources and glow');
+    await evaluate(`document.getElementById('kitchen2-light').value='Day';document.getElementById('kitchen2-light').dispatchEvent(new Event('change'));`);
+    assert.equal(await evaluate(`__k2.model.fixtureLights.every(light=>!light.visible)&&__k2.model.glowMaterial.emissiveIntensity===0`),true,'Day disables fixture sources and glow after Night');
+    await evaluate(`document.getElementById('kitchen2-light').value='Night';document.getElementById('kitchen2-light').dispatchEvent(new Event('change'));`);
     await evaluate(`document.getElementById('kitchen2-reset').click()`);
-    assert.equal(await evaluate(`__k2.model.grid.visible===false&&document.getElementById('kitchen2-light').value==='Day'`),true);
+    assert.equal(await evaluate(`__k2.model.grid.visible===false&&document.getElementById('kitchen2-light').value==='Day'&&__k2.model.fixtureLights.every(light=>!light.visible)&&__k2.model.glowMaterial.emissiveIntensity===0`),true);
     await evaluate(`document.getElementById('kitchen2-mode').value='2d';document.getElementById('kitchen2-mode').dispatchEvent(new Event('change'));`);
     assert.equal(await evaluate(`!document.getElementById('prep-kitchen-plan').hidden&&document.getElementById('kitchen2-3d').hidden`),true);
     await evaluate(`document.getElementById('kitchen2-mode').value='3d';document.getElementById('kitchen2-mode').dispatchEvent(new Event('change'));`);

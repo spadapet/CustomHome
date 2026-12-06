@@ -1,7 +1,7 @@
 (function(root) {
   'use strict';
   function build(T, layout, p) {
-    const group = new T.Group(), parts = [], walls = [];
+    const group = new T.Group(), parts = [], walls = [], fixtureLights = [];
     const material = (color, roughness = .65, metalness = 0) => new T.MeshStandardMaterial({color, roughness, metalness});
     const m = {oak: material('#aa8056', .74), oakPanel: material('#976e48', .78), oakRail: material('#aa8056', .74),
       stone: material('#f4efe5', .32), wall: material('#e5dfd4'),
@@ -216,7 +216,7 @@
       });
       box(u.id+'-closure',u.x,u.z,u.w,u.d,b,9-b);
       box(u.id+'-task',u.x+.07,u.z+.08,.06,u.d-.16,u.bottom-.025,.025,'glow');
-      const light=new T.PointLight('#ffe3b5',3,5,2);light.position.set(u.x-.15,u.bottom-.18,u.z+u.d/2);group.add(light);
+      const light=new T.PointLight('#ffe3b5',3,5,2);light.position.set(u.x-.15,u.bottom-.18,u.z+u.d/2);group.add(light);fixtureLights.push(light);
     }
     const h=p.hood;
     const frame = 1.5 / 12, rear = h.x + h.w;
@@ -301,11 +301,12 @@
         box('passage-casing-cap',x,passage.startZ-.0625-3.5/12,.0625,2.5+8.5/12,8+.0625+5.5/12,.75/12,'white');
       }
     }
+    const sconceLift = p.sinkSconceLift;
     for(const x of p.sconceCenters){
-      box('sconce-back',x-.07,p.faces.north,.14,.06,5.2,.65,'gold');
-      rod('sconce-arm',[x,5.5,p.faces.north],[x,5.5,p.faces.north+.3],.025);
-      box('sconce-shade',x-.14,p.faces.north+.2,.28,.22,5.35,.6,'glow');
-      const light=new T.PointLight('#ffe1ab',8,7,2);light.position.set(x,5.6,p.faces.north+.6);group.add(light);
+      box('sconce-back',x-.07,p.faces.north,.14,.06,5.2+sconceLift,.65,'gold');
+      rod('sconce-arm',[x,5.5+sconceLift,p.faces.north],[x,5.5+sconceLift,p.faces.north+.3],.025);
+      box('sconce-shade',x-.14,p.faces.north+.2,.28,.22,5.35+sconceLift,.6,'glow');
+      const light=new T.PointLight('#ffe1ab',8,7,2);light.position.set(x,5.6+sconceLift,p.faces.north+.6);group.add(light);fixtureLights.push(light);
     }
     for(const [i,seat] of p.stools.entries()){
       const {x,z,w,d}=seat;
@@ -314,9 +315,9 @@
       for(const dx of [.12,1.33])for(const dz of [.12,1.33])rod('stool-leg-'+i,[x+dx,0,z+dz],[x+dx,2,z+dz],.026,'dark');
       rod('stool-footrest-'+i,[x+1.33,.75,z+.12],[x+1.33,.75,z+1.33],.023,'dark');
     }
-    const task=new T.PointLight('#ffe3b5',12,10,2);task.position.set(p.faces.east-1.6,h.bottom-.2,p.cookingCenter);group.add(task);
+    const task=new T.PointLight('#ffe3b5',12,10,2);task.position.set(p.faces.east-1.6,h.bottom-.2,p.cookingCenter);group.add(task);fixtureLights.push(task);
     const grid=new T.GridHelper(24,24,'#547b79','#96a5a0');grid.position.set(32,.012,p.cookingCenter);grid.visible=false;group.add(grid);
-    return {group,parts,grid,walls};
+    return {group,parts,grid,walls,fixtureLights,glowMaterial:m.glow};
   }
   const api={build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Kitchen2Geometry=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

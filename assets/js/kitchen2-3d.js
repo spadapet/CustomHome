@@ -43,6 +43,8 @@
       controls.addEventListener('change',render);
       grid.addEventListener('change',()=>{model.grid.visible=grid.checked;render();});
       function setLight(){const night=lighting.value==='Night';sun.intensity=night?0:3;ambient.intensity=night?.6:2.1;
+        for(const light of model.fixtureLights)light.visible=night;
+        model.glowMaterial.emissiveIntensity=night?.7:0;
         scene.background.set(night?'#292d2c':'#ece8e0');render();}
       lighting.addEventListener('change',setLight);
       document.getElementById('kitchen2-reset').addEventListener('click',()=>{currentView='Room';grid.checked=false;model.grid.visible=false;lighting.value='Day';setLight();applyView();});
@@ -51,7 +53,7 @@
         camera.zoom=Math.min(1,camera.aspect/1.55);camera.updateProjectionMatrix();render();};
       new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);
       const requested=new URLSearchParams(location.search).get('view');if(views[requested])currentView=requested;
-      applyView();resize();status.textContent='';status.hidden=true;
+      setLight();applyView();resize();status.textContent='';status.hidden=true;
     }catch(cause){error.hidden=false;error.textContent=`Kitchen 3D could not load (Three.js/WebGL). Choose 2D or reload. ${cause.message}`;status.hidden=true;}
   };
   switchMode();
