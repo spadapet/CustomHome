@@ -3,7 +3,7 @@
   function build(T, layout, p) {
     const group = new T.Group(), parts = [], walls = [], fixtureLights = [];
     const material = (color, roughness = .65, metalness = 0) => new T.MeshStandardMaterial({color, roughness, metalness});
-    const m = {oak: material('#aa8056', .74), oakPanel: material('#976e48', .78), oakRail: material('#aa8056', .74),
+    const m = {oak: material('#c39b70', .74), oakPanel: material('#bc946a', .78), oakRail: material('#c39b70', .74),
       stone: material('#f4efe5', .32), wall: material('#e5dfd4'),
       white: material('#ffffff', .3), gold: material('#b99a59', .28, .72), dark: material('#222725', .75),
       seat: material('#77503a'), steel: material('#c3c9cb', .38, .25), floor: material(p.flooring.color, .85),
@@ -16,7 +16,7 @@
         const c = document.createElement('canvas'); c.width = 256; c.height = 512;
         const ctx = c.getContext('2d');
         const oak = kind === 'oak' || kind === 'oakPanel';
-        ctx.fillStyle = kind === 'stone' ? '#e4d6bb' : kind === 'oak' ? '#aa8056' : kind === 'oakPanel' ? '#976e48' : p.flooring.color;
+        ctx.fillStyle = kind === 'stone' ? '#e4d6bb' : kind === 'oak' ? '#c39b70' : kind === 'oakPanel' ? '#bc946a' : p.flooring.color;
         ctx.fillRect(0,0,256,512);
         for (let i=0;i<150;i++) {
           ctx.strokeStyle = kind === 'stone' ? `rgba(151,130,105,${i%9===0?.35:.04})` : `rgba(74,47,27,${oak?.07+(i%5)*.018:.02+(i%5)*.012})`;
@@ -127,6 +127,14 @@
         for (const y of [low + .04, high - .04])
           rod(id + '-pull-mount', [east ? x + depth : x, y, handleZ], [handleX, y, handleZ], .012);
       }
+      else if (!side && f.handleEdge)
+      {
+        const hx = f.handleEdge === 'end' ? x + width - rail / 2 : x + rail / 2;
+        const hz = z + (north ? -.075 : .135);
+        const low = f.handlePlacement === 'upper'
+          ? bottom + height - 1.5 / 12 - .5 : bottom + 1.5 / 12;
+        rod(id + '-pull', [hx, low, hz], [hx, low + .5, hz], .022);
+      }
       else if(side)rod(id+'-pull',[x+(east?.135:-.075),cy,f.z+f.d/2-.3],[x+(east?.135:-.075),cy,f.z+f.d/2+.3],.022,finish==='steel'?'steel':'gold');
       else rod(id+'-pull',[f.x+f.w/2-.3,cy,z+(north?-.075:.135)],[f.x+f.w/2+.3,cy,z+(north?-.075:.135)],.022,finish==='steel'?'steel':'gold');
     }
@@ -144,6 +152,12 @@
         const appliance={...f,x:f.x+(f.w-23.5625/12)/2,w:23.5625/12,frontReveal:0};
         front('dishdrawer-lower',appliance,4.5/12,12.25/12,'steel');
         front('dishdrawer-upper',appliance,16.8125/12,17.1875/12,'steel');
+        return;
+      }
+      if (f.kind === 'sink')
+      {
+        for (let j = 0; j < 2; j++)
+          front('sink-door-' + j, {...f, x:f.x+j*f.w/2, w:f.w/2, handleEdge:j===0?'end':'start', handlePlacement:'upper'}, .375, 2.25-.375);
         return;
       }
       const zones=f.frontZones|| (f.kind==='drawers'?[6,12,12]:[30]);
@@ -171,7 +185,6 @@
     for(const [x,z,w,d] of [[bx,bz,.035,bd],[bx+bw-.035,bz,.035,bd],[bx,bz,bw,.035],[bx,bz+bd-.035,bw,.035]])
       box('sink-side',x,z,w,d,2.4,.63,'white');
     box('sink-apron',bx,bz+bd-.06,bw,.10,2.25,.80,'white');
-    box('sink-low-divider',bx+bw*.30,bz,.035,bd-.06,2.445,.22,'white');
     rod('soap-pump-stem',[soapX,2.85,soapZ],[soapX,3.30,soapZ],.025);
     rod('soap-pump-spout',[soapX,3.30,soapZ],[soapX,3.30,soapZ+.19],.025);
     rod('soap-pump-collar',[soapX,3.05,soapZ],[soapX,3.07,soapZ],.06);
@@ -181,7 +194,16 @@
     rod('tap-outlet',[p.bank.x,3.8,bz+.42],[p.bank.x,3.65,bz+.42],.035);
     rod('sink-drain',[p.bank.x,2.449,bz+bd/2],[p.bank.x,2.453,bz+bd/2],.065,'dark');
     for(const [i,f] of p.columns.entries()) {
-      box(f.id+'-carcass',f.x,f.z,f.w,f.d,.375,8.625);
+      if (f.id === 'freezer')
+      {
+        for (const x of [f.x, f.x+f.w-.0625])
+          box('freezer-interior-side',x,f.z,.0625,f.d,.375,6.625,'white');
+        box('freezer-interior-back',f.x,f.z+f.d-.0625,f.w,.0625,.375,6.625,'white');
+        for (const y of [.375,1.4,2.4,3.4,4.4,5.4,6.9])
+          box('freezer-shelf',f.x+.0625,f.z+.10,f.w-.125,f.d-.1625,y,.045,'white');
+        box('freezer-upper-carcass',f.x,f.z,f.w,f.d,7,2);
+      }
+      else box(f.id+'-carcass',f.x,f.z,f.w,f.d,.375,8.625);
       if(f.id==='steam') {
         front('tower-storage-low',f,.375,.625);
         for(const appliance of f.applianceStack)
@@ -194,19 +216,35 @@
           box(appliance.type+'-support',f.x,f.z,f.w,f.d,b-.0625,.0625);
         }
         front('tower-interappliance',f,37.8125/12,2.1875/12);
-        front('tower-storage-top',f,59.625/12,8.83-59.625/12);
+        front('tower-storage-top',{...f,handleEdge:'start'},59.625/12,8.83-59.625/12);
       } else {
         front(f.id+'-integrated-door',f,.375,6.625);
         const horizontal=parts.find(part=>part.name===f.id+'-integrated-door-pull');
         group.remove(horizontal);parts.splice(parts.indexOf(horizontal),1);
-        front(f.id+'-top',f,7,1.83);
+        front(f.id+'-top',{...f,handleEdge:f.id==='fridge'?'end':'start'},7,1.83);
         const pullX=f.id==='fridge'?f.x+f.w-.25:f.x+.25;
         rod(f.id+'-long-pull',[pullX,3.3,f.z-.16],[pullX,5.2,f.z-.16],.025);
       }
-      box(f.id+'-toe',f.x,f.z+.12,f.w,f.d-.24,0,.375);
       box('bank-closure-'+i,f.x,f.z,f.w,f.d,8.83,.17);
     }
-    p.bankPanels.forEach((f,i)=>box('bank-panel-'+i,f.x,f.z,f.w,f.d,0,9));
+    p.bankPanels.forEach((f,i)=>box('bank-panel-'+i,f.x,f.z,f.w,f.d,.375,8.625));
+    const bankFirst = p.bankPanels[0], bankLast = p.bankPanels.at(-1);
+    box('bank-continuous-toe',bankFirst.x,bankFirst.z+3/12,bankLast.x+bankLast.w-bankFirst.x,.0625,0,.375);
+    for (const f of [bankFirst,bankLast])
+      box('bank-toe-return',f.x,f.z+3/12+.0625,f.w,f.d-3/12-.0625,0,.375);
+    const freezer = p.columns.find(f => f.id === 'freezer');
+    const freezerDoor = new T.Group();
+    freezerDoor.name = 'freezer-hinged-assembly';
+    freezerDoor.position.set(freezer.x+freezer.w,0,freezer.z);
+    group.add(freezerDoor);
+    group.updateMatrixWorld(true);
+    for (const part of parts.filter(part => part.name.startsWith('freezer-integrated-door') || part.name === 'freezer-long-pull'))
+      freezerDoor.attach(part);
+    function setFreezerAngle(degrees)
+    {
+      freezerDoor.rotation.y = -degrees * Math.PI / 180;
+      group.updateMatrixWorld(true);
+    }
     for(const u of p.cookingUppers) {
       let b=u.bottom;
       u.tiers.forEach((tier,i)=>{
@@ -232,7 +270,7 @@
     for (let row = 0; row <= segments; row++)
     {
       const t = row / segments, y = bottom + (top - bottom) * t;
-      const depth = h.topDepth + (h.w - h.topDepth) * Math.pow(1 - t, 3);
+      const depth = h.w + (h.topDepth - h.w) * t;
       vertices.push([rear - depth, y, h.z], [rear, y, h.z], [rear, y, h.z + h.d], [rear - depth, y, h.z + h.d]);
       if (row === segments) continue;
       const a = row * 4;
@@ -251,10 +289,39 @@
     const ct=p.cooktop;
     const induction=box('induction',ct.x-ct.depth/2,ct.z-ct.width/2,ct.depth,ct.width,p.cookingCounter.h,ct.glassThickness,'dark');
     induction.userData={brand:'Miele',model:'KM7745FL',zones:6,powerFlexPairs:3};
-    for(let i=0;i<6;i++){
-      const ring=new T.Mesh(new T.TorusGeometry(.27,.009,6,40),m.steel);ring.rotation.x=-Math.PI/2;
-      ring.name='induction-zone-'+i;
-      ring.position.set(ct.x+(i%2? .43:-.43),p.cookingCounter.h+.03,ct.z+(Math.floor(i/2)-1)*.88);group.add(ring);parts.push(ring);
+    // Original procedural markings from the official sheet, not a photo texture.
+    m.powerFlex = material('#292b2c',.35);
+    m.inductionMark = material('#090a0b',.4);
+    const surface = p.cookingCounter.h + ct.glassThickness;
+    const frontEdge = ct.x - ct.depth / 2;
+    const areaDepth = 390 / 304.8, areaWidth = 230 / 304.8;
+    const areaX = frontEdge + 3.5 / 12;
+    for (let pair = 0; pair < 3; pair++)
+    {
+      const centerZ = ct.z + (pair-1)*10.6/12;
+      box('induction-powerflex-'+pair,areaX,centerZ-areaWidth/2,areaDepth,areaWidth,surface+.001,.001,'powerFlex');
+      box('induction-bridge-divider-'+pair,areaX+areaDepth/2-.004,centerZ-areaWidth/2+.08,.008,areaWidth-.16,surface+.002,.001,'inductionMark');
+      for (let half = 0; half < 2; half++)
+        box('induction-zone-'+(pair*2+half),areaX+areaDepth*(half?.75:.25)-.004,centerZ-.055,.008,.11,surface+.002,.001,'inductionMark');
+    }
+    box('induction-control-strip',frontEdge+.10,ct.z-ct.width/2+.12,.16,ct.width-.24,surface+.001,.001,'dark');
+    if (typeof document !== 'undefined' && T.CanvasTexture)
+    {
+      const canvas=document.createElement('canvas');canvas.width=1800;canvas.height=1066;
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#aaa9a4';ctx.font='18px sans-serif';ctx.fillText('Induction',24,30);
+      ctx.fillStyle='#bd943e';ctx.font='17px sans-serif';
+      ctx.fillText('0:00',120,940);ctx.fillText('⏻  ▷  ⏱',120,984);
+      for(let pair=0;pair<3;pair++)
+        for(let row=0;row<2;row++)
+          ctx.fillText('▣ 0 1 2 3 4 5 6 7 8 9 B',440+pair*350,944+row*40);
+      ctx.fillStyle='#aaa9a4';ctx.font='bold 23px serif';ctx.fillText('Miele',1640,984);
+      const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+      const printMaterial=new T.MeshStandardMaterial({map:texture,transparent:true,roughness:.4,depthWrite:false});
+      const print=new T.Mesh(new T.PlaneGeometry(ct.width,ct.depth),printMaterial);
+      print.name='induction-procedural-print';
+      print.rotation.set(-Math.PI/2,0,-Math.PI/2);
+      print.position.set(ct.x,surface+.004,ct.z);group.add(print);parts.push(print);
     }
     // Backing finishes stop at the window aperture and the two passages.
     for(const piece of layout.wallPieces(p).filter(piece=>piece.wall==='Kitchen east'))
@@ -277,9 +344,9 @@
       for(const edge of [x,x+u.width-t])box('window-jamb-'+i,edge,z+.04,t,.12,u.sill,u.height,'white');
       for(const y of [u.sill,u.sill+u.height-t])box('window-rail-'+i,x,z+.04,u.width,.12,y,t,'white');
     }
-    for(const [y,height] of [[bank.sill-3.5/12,(3.5-.75)/12],[bank.sill+bank.height,5.5/12],[bank.sill+bank.height+5.5/12,.75/12]])
-      box('window-casing',left-3.5/12,p.faces.north+.025,bank.width+7/12,.0625,y,height,'white');
-    for(const x of [left-3.5/12,right])box('window-casing',x,p.faces.north+.025,3.5/12,.0625,bank.sill,bank.height,'white');
+    for(const [y,height] of [[bank.sill-1/12,1/12],[bank.sill+bank.height,3.5/12]])
+      box('window-casing',left-3.5/12,p.faces.north,bank.width+7/12,.0625,y,height,'white');
+    for(const x of [left-3.5/12,right])box('window-casing',x,p.faces.north,3.5/12,.0625,bank.sill,bank.height,'white');
     const stool = p.windowStool;
     box('window-stool', stool.x, stool.z, stool.w, stool.d, stool.bottom, stool.height, 'white');
     for(const passage of p.passages.passages){
@@ -317,7 +384,38 @@
     }
     const task=new T.PointLight('#ffe3b5',12,10,2);task.position.set(p.faces.east-1.6,h.bottom-.2,p.cookingCenter);group.add(task);fixtureLights.push(task);
     const grid=new T.GridHelper(24,24,'#547b79','#96a5a0');grid.position.set(32,.012,p.cookingCenter);grid.visible=false;group.add(grid);
-    return {group,parts,grid,walls,fixtureLights,glowMaterial:m.glow};
+    function freezerSweep()
+    {
+      const saved = freezerDoor.rotation.y;
+      const moving = parts.filter(part => part.parent === freezerDoor);
+      const obstacles = parts.filter(part => part.parent !== freezerDoor &&
+        (walls.includes(part) || /passage|casing|liner|island|counter|bank-panel|fridge|tower|steam-handle|speed-handle/.test(part.name)));
+      const contacts = [];
+      const gapsByObstacle = {};
+      let minimumGap = Infinity, closest = null;
+      for (let angle = 0; angle <= 90; angle += 1)
+      {
+        setFreezerAngle(angle);
+        for (const leaf of moving)
+        {
+          const a = new T.Box3().setFromObject(leaf);
+          for (const obstacle of obstacles)
+          {
+            const b = new T.Box3().setFromObject(obstacle);
+            const gaps = ['x','y','z'].map(axis => Math.max(a.min[axis]-b.max[axis],b.min[axis]-a.max[axis],0));
+            const gap = Math.hypot(...gaps)*12;
+            if (!gapsByObstacle[obstacle.name] || gap < gapsByObstacle[obstacle.name].gap)
+              gapsByObstacle[obstacle.name] = {gap,angle,leaf:leaf.name};
+            if (gap < minimumGap) { minimumGap = gap; closest = {angle,leaf:leaf.name,obstacle:obstacle.name,gap}; }
+            if (['x','y','z'].every(axis => Math.min(a.max[axis],b.max[axis])-Math.max(a.min[axis],b.min[axis])>1e-5))
+              contacts.push({angle,leaf:leaf.name,obstacle:obstacle.name});
+          }
+        }
+      }
+      freezerDoor.rotation.y = saved;group.updateMatrixWorld(true);
+      return {minimumGap,closest,contacts,gapsByObstacle};
+    }
+    return {group,parts,grid,walls,fixtureLights,glowMaterial:m.glow,freezerDoor,setFreezerAngle,freezerSweep};
   }
   const api={build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Kitchen2Geometry=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

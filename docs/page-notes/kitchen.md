@@ -1,6 +1,6 @@
 [Page](../../kitchen.html) · Full owner requirements and source notes; current summary is on the page.
 
-## Kitchen standalone 2D/3D concept — December 5
+## Kitchen standalone 2D/3D concept — December 6
 
 [Interactive concept](../../kitchen.html?mode=3d) replaces the former Kitchen
 page; the separate Kitchen2 URL is removed. It uses the shared feet-based
@@ -16,21 +16,20 @@ are now 73.8 inches AFF (shade bottom 70.2, top 77.4). Selected-fixture mounting
 electrical design and task illuminance remain unverified.
 
 Cabinet fronts use slim 1-inch Shaker rails/stiles around centers recessed
-3/16 inch, with 1/8-inch reveals. A richer warm-stained white-oak tone,
+3/16 inch, with 1/8-inch reveals. A lighter warm white-oak tone matching the island reference,
 stronger grain and matte surfaces replace the washed pale slab appearance.
 Horizontal rails have coordinated grain direction; small closure strips
 remain flat. Cabinet boxes, appliance-front sizes and room layout stay fixed.
 
 The exposed sink-run end unit is now an 18-inch drawer base with nominal
 6/12/12-inch fronts above the 4.5-inch toe kick, not a door base. Cabinet
-plinths span each bay's full width and meet the shared side panels; the old
-side setbacks left visible floor slots. Front toe-space recesses remain.
+bank plinth now spans the full 105 inches continuously, recessed 3 inches with finished end returns. Shared gables stop at 4.5 inches AFF, eliminating proud panel feet; support/installation still requires review.
 Both tiers of upper doors now have vertical 6-inch pulls on their lower
 inner stiles. Lower-tier grips begin at 56.5625 inches AFF; upper-tier grips
 begin at 92.5625 inches and remain high-storage access, not floor-reachable
 daily storage. Actual reach and loaded-door operation still require review.
 
-The floor uses 7.5-inch-wide, 72-inch-long board envelopes, soft natural-oak
+The floor uses 7.5-inch-wide, 72-inch-long board envelopes, warm natural-oak
 color, subtle board variation and globally aligned, staggered joints across
 the stepped floor strips. Flooring product selection remains pending.
 
@@ -52,18 +51,21 @@ above their finished recessed plinths. Natural shadows are not black facing.
 The 105-inch bank remains 36/30/36-inch bays plus four shared 3/4-inch panels:
 zero filler or fit tolerance. Refrigerator's sole main vertical pull is on
 the left facing its north door from the kitchen (world +x); freezer handing
-is unchanged. Hinge sweeps and supplier fit remain unverified.
+is unchanged. Bank upper/storage pulls are lower vertical stile pulls. The freezer button moves the primary panel, all Shaker frame pieces and long handle together on a high-x hinge, front facing negative z, to schematic 90°. The upper cabinet remains fixed; the interior is white with seven shelf/floor/ceiling surfaces, not a solid wooden carcass. Default/Reset close at 0°; Light and Mode preserve pose.
+
+The real Three.js constituent AABB sweep, updated every 1° from 0–90°, detects frame/end-panel overlap at 7–70°, frame/passage-casing overlap at 7–90°, and freezer-handle/Mudroom-liner overlap at 88–90°. Minimum envelope gap is zero. At 90°, the handle/liner AABB intersection measures 0.60 × 22.80 × 0.15 inches in world x/y/z; these are envelope intersections, not certified physical penetration. The viewer displays a separate actionable warning. Keep both passages and 105-inch zero-filler bank fixed; resolve supplier hinge/filler details and occupied access before ordering. The rigid proxy is not manufacturer hinge kinematics or installed operating approval.
+
+Other sampled envelope minima: east wall 0.210 inches at 90°; cooking counter 0.959 at 89°; island/waterfall 56.624 at 27°; oven handles 3.229 at 2°; adjacent oven-side bank panel 0.0625 at closed. These static proxy gaps do not establish occupied clearance, installation tolerance or safe use.
 
 Joined 18/54/18-inch windows are Andersen 100 Series intent, retaining
 42-inch sill AFF and 54-inch height. [Andersen's 100 Series](https://www.andersenwindows.com/windows-and-doors/series/100-series)
 uses Fibrex composite inside and out, not wood window frames (source checked
-December 5, 2026). The site-installed white interior stool is separate trim:
-3/4-inch thick, top at 42 inches AFF, projecting 3 inches into the room with
-horns spanning the outer casing. Its apron ends at the stool's underside.
+December 5, 2026). The integrated white sill return is
+3/4-inch thick, top at 42 inches AFF, from 2.16 inches inside the wall to
+the finished room face: zero projection and no horns.
 Factory sizing, joining, frame details and moisture-resistant trim installation
 remain unverified.
-White outer Craftsman casing has 3.5-inch sides/bottom, 5.5-inch head and
-3/4-inch cap, without duplicate mullion casing. Full-height slab backsplash
+White outer trim faithfully matches the current Prep joined bank in `prep-kitchen-geometry.js`: flat 3.5-inch sides/head, 3/4-inch face depth and 1-inch continuous lower edge, no cap/stool lip or duplicate mullion casing. The current standalone Mudroom has passage casing, not a window assembly; its passage profile is not substituted for the Prep window. Full-height slab backsplash
 reaches 108 inches on both work walls, including behind uppers, around rather
 than across apertures. Both 30 × 96-inch passages retain 3/4-inch liners and
 white casing on both faces. Side casings notch beside the fixed countertop
@@ -72,16 +74,16 @@ above. No thresholds or fake doors. Only `Kitchen west corner` remains
 omitted; structural removal is not approved.
 
 White ceramic/porcelain apron sink concept is 32.64 inches wide in the
-36-inch base, with open roughly 30/70 basins and a low divider. Counter and
+36-inch base, now a single open basin with no divider, explicitly superseding 30/70. Two nominal 18-inch doors stop below the apron, with 1-inch Shaker frames and upper-inner vertical pulls spanning 19.4375–25.4375 inches AFF, no false drawer. Counter and
 oak doors do not cover the apron. One satin-brass soap pump passes through
 a modeled rear-counter hole beside the faucet; product/plumbing selection
 is pending. Cooking run retains three 36-inch bases and 36-inch/12-inch-deep
 upper stacks, tiers 55–91–106 inches plus 2-inch closure. The revised hood
-matches the owner's curved reference: full 36-inch width from base to ceiling,
-with its side faces against the cabinet stacks. Its white front sweeps from
+matches the owner's new straight restrained reference: full 36-inch width from base to ceiling,
+with its side faces against the cabinet stacks. Its white front tapers linearly from
 24-inch depth at the base to the cabinets' 12-inch depth at the top, rather
 than narrowing to a pyramid. A recessed metal liner sits inside a 3-inch oak
-band with matching wood molding.
+band with matching restrained wood edging.
 
 The former 55-inch hood-base height left only 18.1 inches above the modeled
 36.9-inch glass surface and was not an approved mounting height. The lowest
@@ -103,7 +105,7 @@ These are current **candidates**, not selected ordering or installed-fit approva
 | [Thermador PODS301B](https://www.thermador.com/us/en/mkt-product/ovens/steam-ovens/PODS301B) steam | [Specification PDF](https://media3.bsh-group.com/Documents/22877988_PODS301B-30-INCH-STEAM-AND-CONVECTION-SINGLE-BUILT-IN-OVEN-Specifications.pdf): overall 29.75 W × 25.8125 H × 23.4375 D inches. Provisional face AFF **12–37.8125**. | HTML depth 19.375 conflicts with PDF; do not mix. HTML cutout 28.5 × 24.5 × 23.5. [Installation](https://media3.bsh-group.com/Documents/8001252110_A.pdf) requires level secured support and front-to-back 2×4 supports flush at opening bottom/sides. Exact low AFF, pairing and loads unverified. Legacy PODS301W/MEDS301WS are not current. |
 | [Thermador MC30WS](https://www.thermador.com/us/en/mkt-product/ovens/speed-ovens/MC30WS) speed | [Specification](https://media3.bsh-group.com/Documents/specsheet/en-US/MC30WS.pdf): overall 29.75 × 19.625 × 22.375 inches; provisional face AFF **40–59.625**. | Standard cutout 28.5 × 19.25 × 22 differs from flush cavity 30 × 20.125 × 23.5 with 0.3125 × 28.5 × 22.5 baseplate; do not combine modes. |
 | [Fisher & Paykel DD24DCTX9N, 82331](https://www.fisherpaykel.com/us/dishwashing/built-in/series-7-contemporary-tall-double-dishdrawer-dishwasher-dd24dctx9-n-82331.html) | Exposed stainless Double DishDrawer, nominal 24-inch bay; two steel faces/handles, upper 17.1875 H and lower 12.25 H inches. [Datasheet](https://dam.fisherpaykel.com/KZ3PKN00/at/hz8wnh9n5nxj5tb44tfhc2w/FP-DataSheet-DD24DCTX9_N-DoubleDishDrawer-CA-US-90001691A.pdf): overall 23.5625 W × 34–36.375 H × 22.5625 D; chassis H33.6875. | Minimum cavity 23.625 W × 34 H × 22.0625 D. Larger upper plate capacity 12.25 vs lower 11 inches. [Installation](https://dam.fisherpaykel.com/KZ3PKN00/at/2gnxq4gw6z2p9vqn7ww92963/FP-InstallGuide-en-DD24DT-DD24DC-DD24DAX9-DD24DDFTX9-DishDrawer-0-431376C-US-CA.pdf): legs, services, handles/open projection unverified. Exact DD24DHTX9N was not established. |
-| [Miele KM7745FL, 12074230](https://www.mieleusa.com/product/12074230/36-inch-induction-cooktop-operated-with-its-own-controls-km-7745-fl) | Actual glass **35.875 × 21.25 inches**, six schematic zones/three PowerFlex pairs; existing center and bases retained. [Current sheet](https://media.miele.com/downloads/n-/us/FS_12074230_USE_US-en-US.pdf), [older sheet](https://us.mieleusa.com/MieleMedia/docs/products/specs/pdf/cooktops/KM7745.pdf). | Direct page returned 403 in research. Height 3.125 current vs 4.125 older PDF and 876 × 518 mm cutout/inch-label conflicts: underside, drawer fit and cutout unverified. |
+| [Miele KM7745FL, 12074230](https://www.mieleusa.com/product/12074230/36-inch-induction-cooktop-operated-with-its-own-controls-km-7745-fl) | Actual glass **35.875 × 21.25 inches**. [Current official sheet](https://media.miele.com/downloads/n-/us/FS_12074230_USE_US-en-US.pdf), first-page image/table read December 6, 2026: three rectangular 230 × 390 mm PowerFlex areas, each divided into two zones, six short zone dashes, front amber SmartSelect numeric rows/timer/icons, top-left Induction and bottom-right Miele. Original procedural graphics only; existing center/bases retained. [Older sheet](https://us.mieleusa.com/MieleMedia/docs/products/specs/pdf/cooktops/KM7745.pdf). | Direct page returned 403. Height 3.125 current vs 4.125 older PDF and 876 × 518 mm cutout/inch-label conflicts: underside, drawer fit and cutout unverified. |
 
 Both oven faces are 29.75 inches inside the unchanged nominal 30-inch tower,
 with lower storage, support shelves, interappliance closure and upper doors.
@@ -184,7 +186,7 @@ November 8 owner-approved Sub-Zero upgrade: move the short gray kids-room return
 
 - Engineered wood flooring to match the rest of the main level.
 
-- Approximately 36-inch farmhouse/apron-front sink with unequal double basins: prefer 30/70 or similar, never 50/50. Use a smaller left bowl and larger right bowl in the concept, with a low divider.
+- Farmhouse/apron-front sink in the 36-inch base: one basin with no divider, per the December 6 owner revision. The earlier unequal double-basin requirement is superseded; the legacy whole-house model remains unchanged pending adoption.
 
 - Under-sink storage solution for sponges, cleaning supplies, etc.
 
@@ -342,7 +344,7 @@ The long kitchen wall shared with prep and mudroom remains at x = 37.5 ft. Both 
 
 <a id="sink-and-dispensers"></a>
 
-Sink candidate: [Kohler Whitehaven K-6427-0](https://www.kohler.com/en/products/kitchen-sinks/shop-kitchen-sinks/whitehaven-undermount-large-medium-double-bowl-kitchen-sink-with-short-apron-6427), white enameled cast iron with a farmhouse apron and low Smart Divide. The [manufacturer specification sheet hosted by Willis](https://www.4willis.com/wp-content/uploads/2020/09/Whitehaven-K-6427-Spec-Sheet-USA.pdf) lists 10 5/16-inch left and 18 13/16-inch right bowl widths, both 18 1/16 inches front-to-back and 9 inches deep: approximately 35/65 by bowl width, not a claimed exact 30/70. Overall size is 35 11/16 × 21 9/16 × 9 5/8 inches, with a 36-inch minimum apron-sink cabinet. The preview uses this unequal proportion in a simplified nominal 36-inch envelope, not manufacturer CAD. A separate dual-lever hot/cold dispenser sits left of the main faucet and a soap pump right, on a rear quartz mounting deck. The sink has no faucet holes; verify the current sink template, cabinet support, countertop drilling, fixture spacing/reach, window operation, drains/disposal, anti-scald controls, tank/filter/power, and soap-bottle access before fabrication. No dispenser model is selected.
+Historical sink candidate, superseded by the December 6 single-basin requirement: [Kohler Whitehaven K-6427-0](https://www.kohler.com/en/products/kitchen-sinks/shop-kitchen-sinks/whitehaven-undermount-large-medium-double-bowl-kitchen-sink-with-short-apron-6427), white enameled cast iron with a farmhouse apron and low Smart Divide. The [manufacturer specification sheet hosted by Willis](https://www.4willis.com/wp-content/uploads/2020/09/Whitehaven-K-6427-Spec-Sheet-USA.pdf) lists 10 5/16-inch left and 18 13/16-inch right bowl widths, both 18 1/16 inches front-to-back and 9 inches deep: approximately 35/65 by bowl width, not a claimed exact 30/70. Overall size is 35 11/16 × 21 9/16 × 9 5/8 inches, with a 36-inch minimum apron-sink cabinet. The legacy whole-house preview retains this unequal proportion, not manufacturer CAD; the current standalone Kitchen uses one basin and no divider. The legacy fixture arrangement has a separate dual-lever hot/cold dispenser left of the main faucet and a soap pump right, on a rear quartz mounting deck. The sink has no faucet holes; verify the selected single-basin sink template, cabinet support, countertop drilling, fixture spacing/reach, window operation, drains/disposal, anti-scald controls, tank/filter/power, and soap-bottle access before fabrication. No dispenser model is selected.
 
 The widened passages supersede the earlier extra-foot cooking-run extension: the counter is now 94.15 inches long and meets both doorway side casings. Keep the 36-inch cooktop and 48-inch hood at z = 16.95 ft. Hood margins to the two clear openings are equal at 26.7 inches. Refrigeration remains fixed.
 

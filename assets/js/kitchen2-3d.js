@@ -21,7 +21,8 @@
       const p=globalThis.Kitchen2Plan.createPlan(), model=globalThis.Kitchen2Geometry.build({...T,RoundedBoxGeometry},globalThis.KitchenStudyLayout,p);
       const scene=new T.Scene();scene.background=new T.Color('#ece8e0');scene.add(model.group);
       const ambient=new T.HemisphereLight('#fffaf1','#90806c',2.1);scene.add(ambient);
-      const sun=new T.DirectionalLight('#fff7e8',3);sun.position.set(28,13,3);scene.add(sun);
+      const sun=new T.DirectionalLight('#fff7e8',3);sun.position.set(28,15,13);
+      sun.target.position.set(32,3,17);scene.add(sun,sun.target);
       const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
       renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
       host.replaceChildren(renderer.domElement);renderer.domElement.setAttribute('aria-label','Kitchen 3D concept. Drag to orbit, right drag to pan, scroll to zoom.');
@@ -32,7 +33,7 @@
       const cz=p.cookingCenter;
       const views={Room:[[15,17,17],[32,3,17]],Cooktop:[[24,7.8,cz],[37,4.8,cz]],
         Ovens:[[32.7,6.5,11],[32.7,4.5,26.5]],Sink:[[32.8,6.8,19.5],[32.8,4.6,7.3]],
-        Top:[[31.9,34,cz],[31.9,0,cz]]};
+        Freezer:[[31,8,13],[35.7,4.5,24.5]],Top:[[31.9,34,cz],[31.9,0,cz]]};
       render=()=>{if(!host.hidden)renderer.render(scene,camera);};
       // Actual shell remains present; no facade-only holes or camera-dependent wall deletion.
       let currentView='Room';
@@ -41,13 +42,28 @@
         camera.up.set(0,currentView==='Top'?0:1,currentView==='Top'?-1:0);controls.update();render();
       }
       controls.addEventListener('change',render);
+      const freezerButton = document.getElementById('kitchen2-freezer');
+      let freezerOpen = false;
+      const sweep = model.freezerSweep();
+      const warning = document.getElementById('kitchen2-clearance');
+      warning.textContent = sweep.contacts.length
+        ? 'Freezer: end-panel/casing envelope overlap during swing; handle overlaps Mudroom liner at 88–90°. Keep passage clear. Supplier hinge/filler review required before ordering; not certified collision or safe operation.'
+        : 'Freezer: schematic sweep only; supplier hinge, occupied passage and installed clearance require review.';
+      warning.hidden = false;
+      function setFreezer(open)
+      {
+        freezerOpen = open;model.setFreezerAngle(open?90:0);
+        freezerButton.setAttribute('aria-pressed',String(open));
+        freezerButton.textContent = open?'Close freezer':'Open freezer';render();
+      }
+      freezerButton.addEventListener('click',()=>setFreezer(!freezerOpen));
       grid.addEventListener('change',()=>{model.grid.visible=grid.checked;render();});
       function setLight(){const night=lighting.value==='Night';sun.intensity=night?0:3;ambient.intensity=night?.6:2.1;
         for(const light of model.fixtureLights)light.visible=night;
         model.glowMaterial.emissiveIntensity=night?.7:0;
         scene.background.set(night?'#292d2c':'#ece8e0');render();}
       lighting.addEventListener('change',setLight);
-      document.getElementById('kitchen2-reset').addEventListener('click',()=>{currentView='Room';grid.checked=false;model.grid.visible=false;lighting.value='Day';setLight();applyView();});
+      document.getElementById('kitchen2-reset').addEventListener('click',()=>{setFreezer(false);currentView='Room';grid.checked=false;model.grid.visible=false;lighting.value='Day';setLight();applyView();});
       resize=()=>{if(host.hidden)return;const r=host.getBoundingClientRect();if(!r.width||!r.height)return;
         renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;
         camera.zoom=Math.min(1,camera.aspect/1.55);camera.updateProjectionMatrix();render();};

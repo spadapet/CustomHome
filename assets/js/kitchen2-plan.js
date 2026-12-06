@@ -14,12 +14,12 @@
     };
     const endBase = plan.fronts.find(front => front.id === 'end-base');
     Object.assign(endBase, { label: 'Drawers', kind: 'drawers', frontZones: [6, 12, 12] });
-    plan.flooring = { plankWidth: 7.5 / 12, plankLength: 6, color: '#d1bfa7', finish: 'soft natural oak' };
+    plan.flooring = { plankWidth: 7.5 / 12, plankLength: 6, color: '#bf986d', finish: 'warm natural oak' };
     plan.sinkSconceLift = 6 / 12;
     plan.windowStool = {
-      x: plan.bank.x - plan.bank.width / 2 - 3.5 / 12, z: plan.faces.north - .18,
-      w: plan.bank.width + 7 / 12, d: .18 + 3 / 12,
-      bottom: plan.bank.sill - .75 / 12, height: .75 / 12, projection: 3 / 12
+      x: plan.bank.x - plan.bank.width / 2, z: plan.faces.north - .18,
+      w: plan.bank.width, d: .18,
+      bottom: plan.bank.sill - .75 / 12, height: .75 / 12, projection: 0
     };
     plan.wallRects = plan.wallRects.filter(wall => wall.id !== 'Kitchen west corner');
     const reduction = 3 / 12;
@@ -171,9 +171,8 @@
     const sink = plan.fronts.find(f => f.id === 'sink');
     const bowl = plan.sinkBowl;
     svg.push(footprint(bowl, 'sink-basin'));
-    svg.push(line(sx(bowl.z),sy(bowl.x+bowl.w*.30),sx(bowl.z+bowl.d),sy(bowl.x+bowl.w*.30),'window-glass'));
     svg.push(label(sink, 'Sink', '36"'));
-    svg.push(`<g data-window-stool="joined"><title>Site-installed white window stool under the Andersen 100 Series Fibrex window bank, 3-inch projection above the counter; nominal window dimensions and factory joining need review.</title>${footprint(plan.windowStool, 'window-casing', 'style="fill:none"')}</g>`);
+    svg.push(`<g data-window-stool="joined"><title>Integrated flush sill return, zero projection beyond finished wall; flat Prep-matched casing. Andersen nominal dimensions and factory joining need review.</title>${footprint(plan.windowStool, 'window-casing', 'style="fill:none"')}</g>`);
     for (const f of plan.columns)
     {
       const contents = footprint(f, f.id === 'steam' ? 'fixture' : 'dishwasher', `data-fixture="${f.id}"`) + label(f, f.label, `${f.applianceWidth}"`);
@@ -199,7 +198,12 @@
       svg.push(footprint(seat, 'utility', 'data-fixture="seat"'));
     const cooktop = { x: plan.cooktop.x - plan.cooktop.depth / 2, z: plan.cooktop.z - plan.cooktop.width / 2, w: plan.cooktop.depth, d: plan.cooktop.width };
     svg.push(footprint(cooktop, 'dishwasher', 'data-fixture="cooktop"'));
-    svg.push(label(cooktop, 'Induction', '36"'));
+    for(let pair=0;pair<3;pair++)
+    {
+      const area={x:cooktop.x+3.5/12,z:plan.cooktop.z+(pair-1)*10.6/12-230/304.8/2,w:390/304.8,d:230/304.8};
+      svg.push(footprint(area,'', 'fill="none" stroke="#777" stroke-width=".35" data-powerflex-area="'+pair+'"'));
+      svg.push(line(sx(area.z),sy(area.x+area.w/2),sx(area.z+area.d),sy(area.x+area.w/2),'window-glass'));
+    }
     for (const upper of plan.cookingUppers)
     {
       svg.push(`<g data-overhead="${upper.id}"><title>Wall cabinet: 36 inches wide × 12 inches deep; 36-inch lower and 15-inch upper tiers. Mounting and clearance review pending.</title>${footprint(upper, '',
@@ -207,7 +211,7 @@
       svg.push(text(sx(upper.z + upper.d / 2), depth + 61, 'Wall 36"', 'fixture-name'));
       svg.push(text(sx(upper.z + upper.d / 2), depth + 67, '12" deep', 'small'));
     }
-    svg.push(`<g data-overhead="hood"><title>Full-width 36-inch curved hood with oak trim, 30 inches above the glass as a provisional mounting target. The 24-inch plan projection is schematic, not a selected product; hood/liner clearance, ductwork and cabinet contact remain unverified.</title>${footprint(plan.hood, '',
+    svg.push(`<g data-overhead="hood"><title>Full-width 36-inch straight tapered plaster hood with oak band, 30 inches above glass provisionally. Liner, ductwork and cabinet contact remain unverified.</title>${footprint(plan.hood, '',
       'fill="none" stroke="#496a76" stroke-width=".55" stroke-dasharray="1.4 1"')}</g>`);
     svg.push(text(sx(plan.cookingCenter), depth + 61, 'Hood 36"', 'fixture-name'));
     svg.push(text(sx(plan.cookingCenter), sy(plan.island.x + plan.island.w) + 14, 'Kitchen', 'room-name'));

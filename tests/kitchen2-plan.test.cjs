@@ -118,7 +118,7 @@ test('36-inch hood and adjacent stock uppers align to the retained 108-inch cook
   assert.equal((svg.match(/data-overhead=/g) || []).length, 3);
   assert.match(svg, /stroke-dasharray="1.4 1"/);
   assert.match(svg, /Hood 36&quot;/);
-  assert.match(svg, /not a selected product/);
+  assert.match(svg, /Liner, ductwork and cabinet contact remain unverified/);
 });
 
 test('Speed oven stacks above the retained low steam provision without widening the tower', () =>

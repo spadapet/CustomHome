@@ -81,6 +81,8 @@ async function main()
       const check=(condition,message)=>{if(!condition)throw Error(message);};
       const close=(a,b)=>Math.abs(a-b)<.0001;
       check(model.fixtureLights.length===5&&model.fixtureLights.every(light=>!light.visible),'Day mode fixture sources are on');
+      const sun=model.group.parent.children.find(part=>part.isDirectionalLight);
+      check(sun.target.position.x===32&&sun.target.position.z===17&&sun.position.x===28&&sun.position.z===13,'daylight not aimed/balanced at Kitchen');
       check(model.glowMaterial.emissiveIntensity===0,'Day mode fixture glow is on');
       for(const shade of all('sconce-shade')){
         const a=bounds(shade);
@@ -100,12 +102,12 @@ async function main()
         for(const name of ['passage-casing','passage-casing-head','passage-casing-cap','passage-liner','passage-head','cook-backsplash'])
           for(const part of all(name))check(!intersects(bounds(part),aperture),name+' fills passage');
       }
-      const apron=one('sink-apron'),front=one('sink-front-0');
+      const apron=one('sink-apron'),front=one('sink-door-0');
       check(front.max.y<apron.min.y,'oak through apron');
       check(!all('sink-counter-front').length,'counter over apron');
       const bowl=p.sinkBowl;
-      for(const fraction of [.15,.65]){
-        const sample=new T.Vector3(bowl.x+bowl.w*fraction,2.8,bowl.z+bowl.d*.5);
+      for(const fraction of [.15,.30,.65]){
+        const sample=new T.Vector3(bowl.x+bowl.w*fraction+.01,2.55,bowl.z+bowl.d*.5);
         check(!model.parts.some(part=>part.geometry?.type==='BoxGeometry'&&bounds(part).containsPoint(sample)),'basin obstructed');
       }
       check(all('soap-pump-stem').length===1,'soap pump');
@@ -116,7 +118,7 @@ async function main()
       check(!intersects(pump,one('tap-rise')),'pump through faucet');
       check(!intersects(pump,one('window-stool')),'pump through projecting stool');
       const stool=one('window-stool');
-      check(close(stool.max.y,p.bank.sill)&&close((stool.max.z-p.faces.north)*12,3),'window stool top/projection');
+      check(close(stool.max.y,p.bank.sill)&&close((stool.max.z-p.faces.north)*12,0),'flush sill top/projection');
       check(all('window-glass-0')[0].userData.manufacturer==='Andersen'&&all('window-glass-0')[0].userData.frameMaterial==='Fibrex','Andersen 100 Series intent');
       check(model.parts.filter(part=>/^end-base-front-[0-2]$/.test(part.name)).length===3,'end base is not three drawers');
       for(const [index,height] of [6,12,12].entries()){
@@ -128,10 +130,10 @@ async function main()
         check(close((pull.max.y-pull.min.y)*12,6)&&close((pull.min.y-bottom)*12,1.5625),'vertical lower-mounted wall pull');
         check(Math.abs((pull.min.z+pull.max.z)/2-(u.z+1.5))<.1,'pull not on inner stile');
       }
-      for(const f of p.columns){
-        const toe=one(f.id+'-toe');
-        check(close(toe.min.x,f.x)&&close(toe.max.x,f.x+f.w),'side gap remains beside bank plinth');
-      }
+      const toe=one('bank-continuous-toe');
+      check(close((toe.max.x-toe.min.x)*12,105)&&close(toe.min.z,p.columns[0].z+.25),'continuous recessed bank plinth');
+      for(const end of all('bank-toe-return'))check(!intersects(toe,bounds(end)),'toe enclosure returns positively overlap front');
+      for(const panel of all('bank-panel-0'))check(close(bounds(panel).min.y,.375),'panel foot remains');
       const boards=all('floor-board').map(bounds);
       check(boards.filter(board=>close((board.max.x-board.min.x)*12,7.5)).length>10,'7.5-inch floor boards missing');
       check(boards.every(board=>board.max.x>board.min.x&&board.max.z>board.min.z&&(board.max.x-board.min.x)*12<=7.5001&&close(board.max.y,0)),'floor footprint or elevation changed');
@@ -151,7 +153,7 @@ async function main()
       const profile={bottomWidth:(positions.getZ(2)-positions.getZ(0))*12,topWidth:(positions.getZ(last+2)-positions.getZ(last))*12,bottomDepth:(positions.getX(1)-positions.getX(0))*12,topDepth:(positions.getX(last+1)-positions.getX(last))*12};
       check(close(profile.bottomWidth,36)&&close(profile.topWidth,36)&&close(profile.bottomDepth,24)&&close(profile.topDepth,12),'full-width curved hood');
       const middle=Math.floor((positions.count/4-1)/2)*4;
-      check(Math.abs(positions.getX(middle)-(positions.getX(0)+positions.getX(last))/2)>.05,'hood depth is not curved');
+      check(close(positions.getX(middle),(positions.getX(0)+positions.getX(last))/2),'hood face is not straight');
       const edges=new Map(),indices=hood.geometry.index.array;
       for(let i=0;i<indices.length;i+=3)for(const [a,c] of [[indices[i],indices[i+1]],[indices[i+1],indices[i+2]],[indices[i+2],indices[i]]]){
         const key=[a,c].sort((x,y)=>x-y).join(':'),edge=edges.get(key)||{count:0,balance:0};
@@ -210,7 +212,49 @@ async function main()
       check(close(steam.min.y*12,12)&&close(steam.max.y*12,37.8125)&&close(speed.min.y*12,40)&&close(speed.max.y*12,59.625),'lowered stack');
       check(close((one('Kitchen south').max.x-one('Kitchen south').min.x)*12,105),'bank span');
       check(!document.getElementById('kitchen2-view'),'visible View');
-      return {hood:profile,steamAFF:[steam.min.y*12,steam.max.y*12],speedAFF:[speed.min.y*12,speed.max.y*12],
+      check(!all('sink-low-divider').length,'single basin retains divider');
+      for(const id of ['sink-door-0','sink-door-1']){
+        const leaf=one(id),pull=one(id+'-pull');
+        check(close((leaf.max.x-leaf.min.x)*12,17.875)&&leaf.max.y<apron.min.y,'two sink leaves below apron');
+        check(close(pull.min.y*12,19.4375)&&close(pull.max.y*12,25.4375)&&pull.max.y<apron.min.y,'sink base pulls must be upper-inner, below apron');
+      }
+      for(const id of ['fridge-top','freezer-top','tower-storage-top']){
+        const pull=one(id+'-pull');
+        check(close((pull.max.y-pull.min.y)*12,6)&&pull.max.y<one(id).min.y+.8,'bank upper pull not lower vertical');
+      }
+      const sweep=model.freezerSweep();
+      for(let pair=0;pair<3;pair++){
+        const area=one('induction-powerflex-'+pair);
+        check(close((area.max.x-area.min.x)*304.8,390)&&close((area.max.z-area.min.z)*304.8,230),'PowerFlex rectangle dimensions');
+      }
+      check(model.parts.filter(part=>/^induction-zone-/.test(part.name)).every(part=>part.geometry.type==='BoxGeometry'),'generic torus zones remain');
+      check(all('induction-procedural-print').length===1,'missing procedural SmartSelect markings');
+      check(close(model.freezerDoor.rotation.y,0),'sweep did not restore closed');
+      const doorParts=model.parts.filter(part=>part.parent===model.freezerDoor);
+      const closedBounds=doorParts.map(bounds);
+      const fixedUpper=one('freezer-top');
+      model.setFreezerAngle(90);
+      check(close(model.freezerDoor.rotation.y,-Math.PI/2),'freezer opening rotation');
+      const moving=model.parts.filter(part=>part.parent===model.freezerDoor);
+      check(moving.length===6,'door must include panel, four Shaker frames and long handle');
+      moving.forEach((part,index)=>check(bounds(part).getCenter(new T.Vector3()).distanceTo(closedBounds[index].getCenter(new T.Vector3()))>.001,'constituent did not move: '+part.name));
+      check(one('freezer-top').equals(fixedUpper),'overhead moved with primary leaf');
+      const openHandle=one('freezer-long-pull');
+      const openingAt90=all('passage-liner').map(part=>{
+        const b=bounds(part);
+        return {name:part.name,min:b.min.toArray(),max:b.max.toArray(),overlapInches:['x','y','z'].map(axis=>Math.max(0,Math.min(openHandle.max[axis],b.max[axis])-Math.max(openHandle.min[axis],b.min[axis]))*12)};
+      }).filter(result=>result.overlapInches.every(value=>value>0));
+      check(all('freezer-shelf').length===7&&!all('freezer-carcass').length,'freezer not hollow');
+      model.setFreezerAngle(0);
+      moving.forEach((part,index)=>check(bounds(part).equals(closedBounds[index]),'closed constituent restoration: '+part.name));
+      const grouped={};
+      for(const c of sweep.contacts){
+        const key=c.leaf+' / '+c.obstacle;
+        if(!grouped[key])grouped[key]={first:c.angle,last:c.angle};
+        grouped[key].last=c.angle;
+      }
+      const selectedGaps=Object.fromEntries(['Kitchen east','counter','island','island-waterfall','bank-panel-2','steam-handle','speed-handle','fridge-long-pull'].map(name=>[name,sweep.gapsByObstacle[name]]));
+      return {freezerSweep:{minimumGap:sweep.minimumGap,closest:sweep.closest,contacts:grouped,handleLinerAt90:openingAt90,gapsByObstacle:selectedGaps},hood:profile,steamAFF:[steam.min.y*12,steam.max.y*12],speedAFF:[speed.min.y*12,speed.max.y*12],
         fridgePullFromLeftEdge:(fridge.max.x-(pull.min.x+pull.max.x)/2)*12,waterfallClosestSeatGap:seatGap,parts:model.parts.length};
     })()`);
     console.log(JSON.stringify(measurements,null,2));
@@ -222,13 +266,24 @@ async function main()
       fs.mkdirSync(directory,{recursive:true});
       fs.writeFileSync(require('node:path').join(directory,'k2-revision-'+name+'.png'),Buffer.from(image.data,'base64'));
     }
-    for(const view of ['Room','Sink','Ovens','Cooktop','Top'])
+    for(const view of ['Room','Sink','Ovens','Cooktop','Top','Freezer'])
     {
       const viewURL=new URL(preview);viewURL.searchParams.set('view',view);
       await send('Page.navigate',{url:viewURL.toString()});
       await new Promise(r=>setTimeout(r,300));await loaded();
       await screenshot(view.toLowerCase());
     }
+    await evaluate(`document.getElementById('kitchen2-freezer').click()`);
+    assert.equal(await evaluate(`__k2.model.freezerDoor.rotation.y===-Math.PI/2&&document.getElementById('kitchen2-freezer').getAttribute('aria-pressed')==='true'`),true);
+    await screenshot('freezer-open');
+    for(const mode of ['2d','3d']){
+      await evaluate(`document.getElementById('kitchen2-mode').value='${mode}';document.getElementById('kitchen2-mode').dispatchEvent(new Event('change'))`);
+      assert.equal(await evaluate('__k2.model.freezerDoor.rotation.y===-Math.PI/2'),true);
+    }
+    await evaluate(`document.getElementById('kitchen2-light').value='Night';document.getElementById('kitchen2-light').dispatchEvent(new Event('change'))`);
+    assert.equal(await evaluate('__k2.model.freezerDoor.rotation.y===-Math.PI/2'),true);
+    await evaluate(`document.getElementById('kitchen2-freezer').click()`);
+    assert.equal(await evaluate('__k2.model.freezerDoor.rotation.y===0'),true);
     await evaluate(`document.getElementById('kitchen2-reset').click();document.getElementById('kitchen2-light').value='Night';document.getElementById('kitchen2-light').dispatchEvent(new Event('change'));document.getElementById('kitchen2-grid').checked=true;document.getElementById('kitchen2-grid').dispatchEvent(new Event('change'));`);
     assert.equal(await evaluate('__k2.model.grid.visible'),true);await screenshot('night-grid');
     assert.equal(await evaluate(`__k2.model.fixtureLights.every(light=>light.visible)&&__k2.model.glowMaterial.emissiveIntensity===.7`),true,'Night restores fixture sources and glow');
@@ -239,6 +294,7 @@ async function main()
     assert.equal(await evaluate(`__k2.model.grid.visible===false&&document.getElementById('kitchen2-light').value==='Day'&&__k2.model.fixtureLights.every(light=>!light.visible)&&__k2.model.glowMaterial.emissiveIntensity===0`),true);
     await evaluate(`document.getElementById('kitchen2-mode').value='2d';document.getElementById('kitchen2-mode').dispatchEvent(new Event('change'));`);
     assert.equal(await evaluate(`!document.getElementById('prep-kitchen-plan').hidden&&document.getElementById('kitchen2-3d').hidden`),true);
+    await screenshot('2d');
     await evaluate(`document.getElementById('kitchen2-mode').value='3d';document.getElementById('kitchen2-mode').dispatchEvent(new Event('change'));`);
     const beforeDrag=await send('Page.captureScreenshot',{format:'png'});
     await send('Input.dispatchMouseEvent',{type:'mousePressed',x:750,y:540,button:'left',clickCount:1});

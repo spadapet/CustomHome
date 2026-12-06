@@ -18,6 +18,8 @@ class Group {
   constructor(){this.children=[];this.position=new Vector3();this.rotation={};this.quaternion={setFromUnitVectors(){}};this.visible=true;}
   add(x){this.children.push(x);}
   remove(x){this.children=this.children.filter(c=>c!==x);}
+  updateMatrixWorld(){}
+  attach(x){this.add(x);}
 }
 class Mesh extends Group{constructor(geometry,material){super();Object.assign(this,{geometry,material});}}
 class BoxGeometry{constructor(width,height,depth){this.parameters={width,height,depth};}}
@@ -32,6 +34,31 @@ function build(){const p=planApi.createPlan(), before=JSON.stringify(p), m=geome
 function box(m,name){const part=m.parts.find(f=>f.name===name);assert.ok(part,name);const {width:w,height:h,depth:d}=part.geometry.parameters;
   return {x:part.position.x-w/2,z:part.position.z-d/2,b:part.position.y-h/2,w,h,d};}
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+test('Single basin has no solid at the old divider and two upper-inner base-door grips',()=>{
+  const m=build(),bowl=m.p.sinkBowl;
+  const point={x:bowl.x+bowl.w*.30+.01,z:bowl.z+bowl.d/2,y:2.55};
+  for(const part of m.parts.filter(part=>part.geometry.parameters)){
+    const b=box(m,part.name);
+    assert.ok(!(point.x>b.x&&point.x<b.x+b.w&&point.z>b.z&&point.z<b.z+b.d&&point.y>b.b&&point.y<b.b+b.h),'old divider location occupied by '+part.name);
+  }
+  for(const id of ['sink-door-0','sink-door-1']){
+    close(box(m,id).w*12,17.875);
+    const pull=m.parts.find(part=>part.name===id+'-pull');
+    close((pull.position.y-pull.geometry.height/2)*12,19.4375);
+    close((pull.position.y+pull.geometry.height/2)*12,25.4375);
+  }
+});
+test('PowerFlex areas are actual rectangular geometry and primary freezer assembly owns all six components',()=>{
+  const m=build();
+  for(let pair=0;pair<3;pair++){
+    close(box(m,'induction-powerflex-'+pair).w*304.8,390);
+    close(box(m,'induction-powerflex-'+pair).d*304.8,230);
+  }
+  assert.equal(m.freezerDoor.children.length,6);
+  assert.ok(m.freezerDoor.children.every(part=>/^freezer-(integrated-door|long-pull)/.test(part.name)));
+  m.setFreezerAngle(90);close(m.freezerDoor.rotation.y,-Math.PI/2);
+  m.setFreezerAngle(0);close(m.freezerDoor.rotation.y,0);
+});
 test('Real constituent boxes preserve island bases, panels, four seat footprints and counter elevations',()=>{
   const m=build();
   for(const f of m.p.islandDrawers){const b=box(m,f.id+'-box');close(b.d*12,30);close(b.w*12,24);close((b.b+b.h)*12,34.5);close(b.z,f.z);close(b.x,f.x);
@@ -44,14 +71,14 @@ test('105 inch bank, four shared panels, steam elevation and distinct speed enve
   const m=build();close(box(m,'Kitchen south').w*12,105);
   assert.equal(m.parts.filter(f=>/^bank-panel-/.test(f.name)).length,4);
   for(let i=0;i<4;i++)close(box(m,'bank-panel-'+i).w*12,.75);
-  close(box(m,'fridge-carcass').w*12,36);close(box(m,'steam-carcass').w*12,30);close(box(m,'freezer-carcass').w*12,36);
+  close(box(m,'fridge-carcass').w*12,36);close(box(m,'steam-carcass').w*12,30);close(box(m,'freezer-upper-carcass').w*12,36);
   const steam=box(m,'steam-envelope'),speed=box(m,'speed-envelope');close(steam.b*12,12);close((steam.b+steam.h)*12,37.8125);
   close(speed.b*12,40);close((speed.b+speed.h)*12,59.625);close(speed.w*12,29.75);close(steam.w*12,29.75);
   assert.ok(box(m,'tower-storage-low').b+box(m,'tower-storage-low').h<steam.b);
   assert.ok(box(m,'tower-storage-top').b>speed.b+speed.h);
   assert.ok(speed.b>steam.b+steam.h);assert.notEqual(speed.h,steam.h);
 });
-test('Full-width curved hood meets both cabinets and retains a 30-inch glass-to-wood clearance',()=>{
+test('Full-width straight hood meets both cabinets and retains a 30-inch glass-to-wood clearance',()=>{
   const m=build(), p=m.p;
   const hood=m.parts.find(part=>part.name==='hood').geometry;
   const v=hood.attributes.position.array;
@@ -60,7 +87,7 @@ test('Full-width curved hood meets both cabinets and retains a 30-inch glass-to-
   const top = v.length - 12;
   close((v[top+8]-v[top+2])*12,36);close((v[top+3]-v[top])*12,12);
   const middle = Math.floor((v.length / 12 - 1) / 2) * 12;
-  assert.ok(Math.abs(v[middle] - (v[0] + v[top]) / 2) > .05,'curved rather than straight depth profile');
+  close(v[middle], (v[0] + v[top]) / 2);
   const edges=new Map();
   let signedVolume = 0;
   for(let i=0;i<hood.index.length;i+=3){
@@ -86,7 +113,7 @@ test('Full-width curved hood meets both cabinets and retains a 30-inch glass-to-
   const heads=m.parts.filter(f=>f.name==='passage-head');assert.equal(heads.length,2);
   for(const part of heads){close(part.geometry.parameters.depth*12,30);close(part.position.y-part.geometry.parameters.height/2,8);}
 });
-test('Sink aperture and hollow carcass leave the unequal white apron bowl visible',()=>{
+test('Sink aperture and hollow carcass leave the single white apron bowl visible',()=>{
   const m=build(),p=m.p;
   const x=p.sinkBowl.x+p.sinkBowl.w/2,z=p.sinkBowl.z+p.sinkBowl.d/2;
   const occupying=m.parts.filter(part=>part.geometry.parameters).filter(part=>{
@@ -116,7 +143,7 @@ test('Full-height slab strips preserve window apertures and substantial casing s
     const g=part.geometry.parameters,x=part.position.x-g.width/2,y=part.position.y-g.height/2;
     assert.ok(x+g.width<=b.x-b.width/2+1e-8||x>=b.x+b.width/2-1e-8||y+g.height<=b.sill+1e-8||y>=b.sill+b.height-1e-8);
   }
-  close(box(m,'window-casing').b+box(m,'window-casing').h,box(m,'window-stool').b);
+  close(box(m,'window-casing').b+box(m,'window-casing').h,p.bank.sill);
 });
 test('Finished plinths, exposed unequal steel drawers, one soap pump and two in-footprint waterfalls',()=>{
   const m=build();
@@ -129,7 +156,8 @@ test('Finished plinths, exposed unequal steel drawers, one soap pump and two in-
   assert.equal(m.parts.find(part=>part.name==='dishdrawer-upper').material.color,'#c3c9cb');
   assert.equal(m.parts.filter(part=>part.name==='soap-pump-stem').length,1);
   close(box(m,'sink-apron').w*12,32.64);
-  assert.ok(box(m,'sink-front-0').b+box(m,'sink-front-0').h<box(m,'sink-apron').b);
+  for (const id of ['sink-door-0','sink-door-1'])
+    assert.ok(box(m,id).b+box(m,id).h<box(m,'sink-apron').b);
   const falls=m.parts.filter(part=>part.name==='island-waterfall');assert.equal(falls.length,2);
   for(const part of falls){
     const g=part.geometry.parameters;close(g.depth*12,1.5);close(g.width,m.p.island.w);close(part.position.y-g.height/2,0);
@@ -180,13 +208,13 @@ test('Slim Shaker frames enclose genuinely recessed contrasting panels on all th
   assert.ok(!m.parts.some(part => /^dishdrawer-(upper|lower)-(rail|stile)/.test(part.name)), 'exposed appliance fronts stay stainless');
 });
 
-test('Andersen window stool projects into the room without changing the sill or obstructing the bank', () =>
+test('Andersen integrated sill is flush, without horns or obstruction', () =>
 {
   const m = build(), stool = box(m, 'window-stool'), p = m.p;
   close(stool.b + stool.h, p.bank.sill);
-  close((stool.z + stool.d - p.faces.north) * 12, 3);
+  close((stool.z + stool.d - p.faces.north) * 12, 0);
   close(stool.h * 12, .75);
-  assert.ok(stool.x < p.bank.x - p.bank.width / 2 && stool.x + stool.w > p.bank.x + p.bank.width / 2);
+  close(stool.x,p.bank.x-p.bank.width/2);close(stool.w,p.bank.width);
   for (const glass of m.parts.filter(part => part.name.startsWith('window-glass-')))
     assert.deepEqual(glass.userData.frameMaterial, 'Fibrex');
   assert.equal(p.bank.manufacturer, 'Andersen');
@@ -220,12 +248,8 @@ test('Wall-cabinet pulls are vertical at the lower inner stiles and toe runs mee
       assert.ok(Math.abs(left.position.z - (u.z + 1.5)) < .1 && Math.abs(right.position.z - (u.z + 1.5)) < .1);
     }
   }
-  for (const f of m.p.columns)
-  {
-    const toe = box(m, f.id + '-toe');
-    close(toe.x, f.x);close(toe.w, f.w);
-    assert.ok(toe.z > f.z, 'front recess is retained');
-  }
+  const bankToe=box(m,'bank-continuous-toe');
+  close(bankToe.w*12,105);close(bankToe.z,m.p.columns[0].z+.25);
   for (const f of m.p.fronts.filter(front => front.id.startsWith('cooking-')))
   {
     const toe = box(m, f.id + '-toe');
