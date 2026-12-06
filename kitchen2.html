@@ -4,12 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kitchen2 | Spada Custom Home</title>
-<meta name="description" content="Kitchen2: a 2D kitchen plan in the Mudroom study format.">
+<meta name="description" content="Kitchen2: dimensioned 2D plan and standalone interactive oak-and-stone 3D concept.">
 <link rel="stylesheet" href="assets/css/style.css?v=room-photos-wide">
 <link rel="stylesheet" href="assets/css/prep-kitchen.css?v=kitchen2">
 <script src="assets/js/theme.js"></script>
 <script defer src="assets/js/kitchen-study-layout.js?v=9ft-both"></script>
 <script defer src="assets/js/kitchen2-plan.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script defer src="assets/js/kitchen2-geometry.js"></script>
+<script defer src="assets/js/kitchen2-3d.js"></script>
+<style>
+#kitchen2-3d { height:100%; width:100%; }
+#kitchen2-3d canvas { display:block; width:100%; height:100%; }
+.prep-kitchen-toolbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#kitchen2-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+[hidden] { display:none !important; }
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -103,13 +113,23 @@
 <div class="crumb"><a href="index.html">Home vision</a> / Kitchen2</div>
 <article class="content image-first prep-kitchen-study">
 <h1 id="kitchen2">Kitchen2</h1>
-<div class="prep-kitchen-toolbar"><span>2D</span></div>
+<div class="prep-kitchen-toolbar">
+<label>Mode <select id="kitchen2-mode"><option value="2d">2D</option><option value="3d">3D</option></select></label>
+<div id="kitchen2-controls" hidden>
+<label>View <select id="kitchen2-view"><option>Room</option><option>Cooktop</option><option>Ovens</option><option>Sink</option><option>Top</option></select></label>
+<label>Light <select id="kitchen2-light"><option>Day</option><option>Night</option></select></label>
+<label><input id="kitchen2-grid" type="checkbox"> Grid</label>
+<button id="kitchen2-reset" type="button">Reset</button>
+</div></div>
 <div class="prep-kitchen-workspace">
 <div id="prep-kitchen-plan"></div>
+<div id="kitchen2-3d" hidden></div>
 </div>
+<p id="kitchen2-status" role="status" aria-live="polite"></p>
+<p id="kitchen2-error" role="alert" hidden></p>
 <noscript><p role="alert">Enable JavaScript to display the kitchen plan.</p></noscript>
 <p>Cooking uppers: 36″ wall cabinet + centered 36″ hood + 36″ wall cabinet, shown dashed above the base run. Wall cabinets are 12″ deep. The 30″ oven tower stacks a Thermador speed oven above the steam oven; the steam oven stays at its current height. Hood and oven product fit, mounting and operating clearances remain unverified.</p>
-<p>Kitchen2-only 2D proposal: three 30″ drawer bases under the 96″ × 42″ island top; refrigeration-bank wall shortened 3″ to 105″, with no wall-side filler allowance. The short return beside the 18″ base is omitted, pending structural review. Four seats and both passages stay fixed. Adopted 3D layouts are unchanged; supplier confirmation is required for wall-side fit and operating clearances.</p>
+<p>Kitchen2 standalone 2D/3D concept: warm oak, pale veined stone, brass hardware and four brown-seat stools. Three 30″ drawer bases remain under the 96″ × 42″ island top; the 105″ refrigeration bank has no filler or fit tolerance. The short return beside the 18″ base is omitted pending structural review. Both 30″ × 96″ passages stay fixed. No ceiling downlights or pendants. The existing Kitchen 3D and whole-house models remain unchanged. Supplier confirmation is required for appliance fit, support, ventilation, upper-oven reach and occupied operating clearances.</p>
 <p class="page-details"><a href="docs/page-notes/kitchen.md">Details</a></p>
 </article>
 <footer>Spada Custom Home &middot; Planning notes</footer>

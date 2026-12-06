@@ -1,6 +1,16 @@
 [Page](../../kitchen.html) · Full owner requirements and source notes; current summary is on the page.
 
-## Kitchen2-only 2D proposal — December 5
+## Kitchen2 standalone 2D/3D concept — December 5
+
+[Interactive concept](../../kitchen2.html?mode=3d) reuses the published
+feet-based Kitchen2 plan, without loading or changing the existing Kitchen
+3D or whole-house models. Default entry remains 2D. Room, Cooktop, Ovens,
+Sink and Top views, Day/Night, Grid and Reset support inspection.
+Procedural white-oak grain, pale warm veined stone, brass hardware, integrated
+refrigeration and four brown-seat/dark-frame stools form the finish study.
+Only sink sconces and undercabinet/hood task fixtures are modeled; there are
+no ceiling downlights or island pendants. The shell is open above for inspection,
+with its 108-inch height retained; this is not a ceiling or structural design.
 
 The owner adds a Thermador speed oven above the steam oven in the same nominal
 30-inch tower, labeled Speed / Steam in the plan. Retain the lower steam-oven
@@ -8,7 +18,9 @@ provision at 30–54 inches above the floor; do not raise it. No speed-oven mode
 or vertical cutout is selected. Confirm the approved stacked combination,
 cabinet cutouts, supporting shelf/load, separation, ventilation, electrical
 services and reachable loading/control height before installation. This
-records the stack in Kitchen2 only; the 3D tower remains unchanged.
+records the stack in Kitchen2 2D and its separate 3D concept only.
+The generic upper envelope is shown at 56.4–76.2 inches AFF, not a selected
+Thermador cutout or an approved reachable mounting height.
 
 Cooking uppers now use a centered 36-inch hood with a standard 36-inch-wide,
 12-inch-deep wall-cabinet stack immediately on each side: 36 + 36 + 36 = 108
@@ -25,7 +37,7 @@ hood and 27-inch upper stacks retained in the unchanged 3D studies.
 The short 5-inch-thick return at the exposed end of the 18-inch sink-run base
 is omitted in Kitchen2 (`Kitchen west corner` in the source layout). The
 window wall, counter, cabinet sizes and window openings stay unchanged.
-This is a 2D-only removal option, not verified structural permission or a 3D change.
+This is a Kitchen2-only removal option in both views, not structural permission.
 
 [Kitchen2](../../kitchen2.html) adds three standard 30 × 24 × 34.5-inch
 drawer bases on the island's working side. Each has nominal 6/12/12-inch
@@ -37,6 +49,10 @@ A 3/4-inch back panel and 1.5-inch working-side top projection leave
 15.75 inches of seating-side allowance before supports and hardware.
 The drawn box-front-to-cooking-counter gap is 59.1 inches; handles,
 open drawers and occupied stools are not included in that measurement.
+The measured top-to-top gap is 57.6 inches. The 3D working-side drawer fronts
+project 0.72 inches beyond the box, and pulls extend about another 1.16 inches;
+the handle-to-counter gap is approximately 57.2 inches. These are static
+model measurements, not occupied access or open-appliance clearance approval.
 
 The owner's “west wall” is interpreted as the refrigeration-bank wall
 on the drawing's left (south in the source coordinates). Its fitted span
@@ -50,7 +66,6 @@ separation require supplier/builder review; the visible gap alone is not
 installation clearance evidence. Both 30 × 96-inch passages and all mounting
 heights remain fixed. This proposal changes neither the Kitchen 3D study
 nor the adopted whole-house model or saved layout JSON.
-
 
 ## Simplified kitchen lighting - December 2
 

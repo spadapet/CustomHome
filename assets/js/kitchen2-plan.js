@@ -52,6 +52,10 @@
       w: 1, d: 3, nominal: 36, bottom: 55 / 12, tiers: [36, 15]
     }));
     plan.hood = { x: plan.faces.east - 2, z: plan.cookingCenter - 1.5, w: 2, d: 3, nominal: 36 };
+    plan.stools = Array.from({ length: 4 }, (_, seat) => ({
+      x: 26.53, z: plan.cookingCenter - 3 + seat * 2 - .75, w: 1.5, d: 1.5
+    }));
+    plan.sinkBowl = { x: plan.bank.x - 1.36, z: plan.bank.z + 1.2 + plan.sinkShift + .1725 - 1.475 / 2, w: 2.72, d: 1.475 };
     return plan;
   }
 
@@ -140,7 +144,7 @@
       if (f.id !== 'sink') svg.push(label(f, names[f.id] || 'Drawers', `${f.nominal}"`));
     }
     const sink = plan.fronts.find(f => f.id === 'sink');
-    const bowl = { x: plan.bank.x - 1.36, z: plan.bank.z + 1.2 + plan.sinkShift + .1725 - 1.475 / 2, w: 2.72, d: 1.475 };
+    const bowl = plan.sinkBowl;
     svg.push(footprint(bowl, 'sink-basin'));
     svg.push(label(sink, 'Sink', '36"'));
     for (const f of plan.columns)
@@ -162,8 +166,8 @@
     svg.push(horizontal(sx(plan.island.z + plan.island.d), sx(plan.island.z), -12, 'Island top 96" × 42"'));
     for (const f of plan.islandDrawers)
       svg.push(horizontal(sx(f.z + f.d), sx(f.z), sy(f.x + f.w) + 8, '30"'));
-    for (let seat = 0; seat < 4; seat++)
-      svg.push(footprint({ x: 26.53, z: plan.cookingCenter - 3 + seat * 2 - .75, w: 1.5, d: 1.5 }, 'utility', 'data-fixture="seat"'));
+    for (const seat of plan.stools)
+      svg.push(footprint(seat, 'utility', 'data-fixture="seat"'));
     const cooktop = { x: plan.cooktop.x - plan.cooktop.depth / 2, z: plan.cooktop.z - plan.cooktop.width / 2, w: plan.cooktop.depth, d: plan.cooktop.width };
     svg.push(footprint(cooktop, 'dishwasher', 'data-fixture="cooktop"'));
     svg.push(label(cooktop, 'Induction', '36"'));
@@ -208,5 +212,8 @@
     return svg.join('\n');
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { createPlan, renderPlan };
-  else document.getElementById('prep-kitchen-plan').innerHTML = renderPlan(createPlan());
+  else {
+    root.Kitchen2Plan = { createPlan, renderPlan };
+    document.getElementById('prep-kitchen-plan').innerHTML = renderPlan(createPlan());
+  }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

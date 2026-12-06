@@ -77,7 +77,9 @@ test('Kitchen2 loads the shared Prep Kitchen styling and renders without the old
     return container;
   } } });
   for (const match of html.matchAll(/<script defer src="([^"]+)"/g))
-    vm.runInContext(fs.readFileSync(path.join(root, ...match[1].split('?')[0].split('/')), 'utf8'), context);
+    if (!match[1].includes('kitchen2-3d.js'))
+      vm.runInContext(fs.readFileSync(path.join(root, ...match[1].split('?')[0].split('/')), 'utf8'), context);
+  assert.equal(typeof context.Kitchen2Plan.createPlan, 'function');
   assert.match(container.innerHTML, /<title id="kitchen2-title">Kitchen2 2D plan<\/title>/);
   assert.match(container.innerHTML, /data-fixture="cooktop"/);
 });
