@@ -18,8 +18,9 @@
     plan.sinkSconceLift = 6 / 12;
     plan.windowStool = {
       x: plan.bank.x - plan.bank.width / 2, z: plan.faces.north - .18,
-      w: plan.bank.width, d: .18,
-      bottom: plan.bank.sill - .75 / 12, height: .75 / 12, projection: 0
+      w: plan.bank.width, d: .195,
+      bottom: plan.bank.sill - 5 / 12, height: 5 / 12, projection: 0,
+      finishFace: plan.faces.north + .015
     };
     plan.wallRects = plan.wallRects.filter(wall => wall.id !== 'Kitchen west corner');
     const reduction = 3 / 12;
@@ -44,8 +45,8 @@
     plan.bankPanels.push({ x: cursor, z: plan.columns[0].z, w: panel, d: plan.columns[0].d });
     plan.bankFiller = null;
     plan.columns.find(column => column.id === 'steam').applianceStack = [
-      { type: 'steam', brand: 'Thermador', model: 'PODS301B', position: 'lower', bottomInches: 12, topInches: 37.8125, faceWidthInches: 29.75, mountingVerified: false },
-      { type: 'speed', brand: 'Thermador', model: 'MC30WS', position: 'upper', bottomInches: 40, topInches: 59.625, faceWidthInches: 29.75, mountingVerified: false }
+      { type: 'steam', brand: 'Thermador', family: 'Professional', model: 'PODS301B', position: 'lower', bottomInches: 12, topInches: 37.8125, faceWidthInches: 29.75, mountingVerified: false },
+      { type: 'speed', brand: 'Thermador', family: 'Professional', model: 'MC30WP', position: 'upper', bottomInches: 40, topInches: 59.625, faceWidthInches: 29.75, standardCutoutInches: { width: 28.5, height: 19.25, depth: 22 }, mountingVerified: false }
     ];
 
     const island = plan.island;

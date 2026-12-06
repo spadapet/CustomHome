@@ -9,6 +9,22 @@ const notesDirectory = path.join(root, 'docs', 'page-notes');
 const archives = fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
+test('Kitchen freezer warning is attached and accessible without a persistent paragraph or reserved space', () =>
+{
+  const page=read('kitchen.html'),script=read('assets/js/kitchen2-3d.js');
+  assert.doesNotMatch(page,/id="kitchen2-clearance"/);
+  const button=page.match(/<button id="kitchen2-freezer"[\s\S]*?<\/button>/)[0];
+  assert.match(button,/aria-pressed="false"/);
+  assert.match(button,/aria-label="[^"]*potential Mudroom jamb contact[^"]*hinge review/i);
+  assert.match(button,/title="[^"]*hinge review/i);
+  assert.match(button,/<span>Open freezer<\/span><svg[^>]*aria-hidden="true"/);
+  assert.match(script,/querySelector\('span'\)\.textContent/);
+  assert.doesNotMatch(script,/freezerButton\.textContent/);
+  assert.match(page,/<p id="kitchen2-error" role="alert" hidden>/);
+  const summaries=page.match(/<noscript>[\s\S]*?<\/noscript>([\s\S]*?)<p class="page-details">/)[1];
+  assert.doesNotMatch(summaries,/Freezer|freezer-handle|sweep/i);
+});
+
 test('content pages are image-first with concise summaries and complete Markdown notes', () => {
   assert.equal(archives.length, 26);
   for (const archive of archives) {

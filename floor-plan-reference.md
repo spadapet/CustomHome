@@ -20,24 +20,35 @@ are unverified. The study models the 55–106-inch upper tiers and 2-inch
 closure; the whole-house hood/upper layout remains unchanged.
 
 The same 30-inch oven tower provisionally lowers both Thermador faces:
-PODS301B steam 12–37.8125 inches AFF; MC30WS speed 40–59.625 inches AFF.
+Professional PODS301B steam BOTTOM 12–37.8125 inches AFF;
+Professional MC30WP speed TOP 40–59.625 inches AFF.
 Both faces are 29.75 inches wide; storage and support shelves follow.
 Minimum AFF, cutouts, stacked compatibility, load, ventilation and hot-container
 reach remain unverified. These are candidates, not ordering approval.
+Both current Professional HTML sources checked December 6, 2026; WP STANDARD
+cutout is 28.5 W × 19.25 H × 22 D inches. WP flush/baseplate and pairing are
+pending, not inherited from Masterpiece WS. Procedural faces have matching
+round heavy steel handles/endcaps, twin controls and central light displays.
 
 Kitchen refinement: finished oak recessed toe kicks replace dark solid
 plinths; procedural Taj Mahal natural-quartzite-inspired counters, two
 1.5-inch island end waterfalls inside the unchanged footprint and full-height
+wall stone. Provisional 3/8-inch curved upper roundovers soften exposed counter
+edges only; sink joins, wall scribes and waterfall underside contacts remain
+tight, preserving real basin/pump holes, run bounds and 36.6-inch top datum.
 Cabinet fronts now have 1-inch slim Shaker frames, 3/16-inch recessed centers,
 1/8-inch reveals and lighter warm matte oak matching the island reference; boxes and layout stay fixed.
 The 18-inch end base has 6/12/12-inch drawers. Vertical 6-inch upper pulls sit
 on the lower inner stiles; the upper tier is high storage. Full-width plinths
 meet bay panels without the former side gaps. Bank panels now stop at the 4.5-inch toe datum above one continuous 105-inch recessed enclosure/end returns. Andersen 100 Series Fibrex
-window intent has an integrated white 3/4-inch sill return with zero projection,
-top at 42 inches AFF; nominal 18/54/18 bank and 54-inch height retained. Warm natural-oak floor boards are 7.5 inches wide,
+window intent has a visible painted integrated 5-inch vertical sill band,
+37–42 inches AFF, zero projection from the actual backsplash finish face
+(0.18 inches roomward of structural datum). Lower-center stone stops at 37,
+leaving 0.4 inches above the counter. Not a factory Andersen/solid-wood part;
+nominal 18/54/18 bank and 54-inch height retained. Warm natural-oak floor boards are 7.5 inches wide,
 72 inches long with aligned staggered joints. Product fit and reach remain unverified.
 108-inch backsplash around all apertures. White joined-window casing:
-Prep-matched flat 3.5-inch sides/head, 3/4-inch face depth and 1-inch continuous lower edge, no stool lip/horns. Both faces of the clear
+Prep-matched flat 3.5-inch sides/head, 3/4-inch face depth; no old applied lower edge, stool lip/horns. Both faces of the clear
 30 × 96-inch passages receive white casing/3/4-inch liners; casing notches
 retain 1/8-inch countertop-edge stops. White apron sink: one open basin, no divider,
 two nominal 18-inch lower Shaker doors with inner-stile vertical pulls, one brass soap pump, no counter or oak through apron.
@@ -49,6 +60,9 @@ oak base band and metal liner. Lowest wood is 66.9 inches AFF, 30 inches
 above the 36.9-inch glass: a provisional target, not selected-product approval.
 Refrigerator main vertical pull is left facing the door (world +x); freezer
 handing is unchanged. Bank upper/storage pulls are lower vertical stile pulls, not floor-reachable high storage. A freezer button moves the complete primary leaf/frame/handle to schematic 90° over a hollow white shelved interior; overhead stays fixed. Default/Reset close; Mode/Light preserve pose. The 1° constituent AABB sweep flags end-panel/passage-casing overlap and handle-to-passage-liner overlap at 90°. No filler or opening is changed: supplier hinge and occupied-passage review remain required, not certified physical collision or safe Sub-Zero operation.
+Freezer clearance remains in Details and the button's amber warning triangle,
+native tooltip/accessibility description, not a persistent paragraph below
+buttons. Load errors remain explicit.
 Day keeps all fixture sources and emissive glow off while retaining daylight/
 ambient fill; Night restores sink sconces and undercabinet/hood task lighting.
 Sink-sconce assemblies are raised 6 inches, with shade centers at 73.8 inches AFF.

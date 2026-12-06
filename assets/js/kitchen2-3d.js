@@ -45,16 +45,17 @@
       const freezerButton = document.getElementById('kitchen2-freezer');
       let freezerOpen = false;
       const sweep = model.freezerSweep();
-      const warning = document.getElementById('kitchen2-clearance');
-      warning.textContent = sweep.contacts.length
-        ? 'Freezer: end-panel/casing envelope overlap during swing; handle overlaps Mudroom liner at 88–90°. Keep passage clear. Supplier hinge/filler review required before ordering; not certified collision or safe operation.'
-        : 'Freezer: schematic sweep only; supplier hinge, occupied passage and installed clearance require review.';
-      warning.hidden = false;
+      const warning = sweep.contacts.length
+        ? 'Unverified freezer clearance: potential Mudroom jamb contact. Keep passage clear; supplier hinge review required. See Details.'
+        : 'Unverified freezer clearance: potential Mudroom jamb contact needs supplier hinge review. See Details.';
+      freezerButton.title = warning;
+      freezerButton.setAttribute('aria-description',warning);
       function setFreezer(open)
       {
         freezerOpen = open;model.setFreezerAngle(open?90:0);
         freezerButton.setAttribute('aria-pressed',String(open));
-        freezerButton.textContent = open?'Close freezer':'Open freezer';render();
+        freezerButton.querySelector('span').textContent = open?'Close freezer':'Open freezer';
+        freezerButton.setAttribute('aria-label',(open?'Close freezer':'Open freezer')+'. '+warning);render();
       }
       freezerButton.addEventListener('click',()=>setFreezer(!freezerOpen));
       grid.addEventListener('change',()=>{model.grid.visible=grid.checked;render();});
@@ -69,7 +70,7 @@
         camera.zoom=Math.min(1,camera.aspect/1.55);camera.updateProjectionMatrix();render();};
       new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);
       const requested=new URLSearchParams(location.search).get('view');if(views[requested])currentView=requested;
-      setLight();applyView();resize();status.textContent='';status.hidden=true;
+      setFreezer(false);setLight();applyView();resize();status.textContent='';status.hidden=true;
     }catch(cause){error.hidden=false;error.textContent=`Kitchen 3D could not load (Three.js/WebGL). Choose 2D or reload. ${cause.message}`;status.hidden=true;}
   };
   switchMode();

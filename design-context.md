@@ -21,16 +21,25 @@ hood across the 108-inch cooking run, shown dashed overhead. Retain concept
 need product review. These are modeled in the standalone Kitchen, not the whole house.
 
 Kitchen now provisionally lowers BOTH Thermador faces in the same 30-inch
-tower: PODS301B steam 12–37.8125 inches AFF, MC30WS speed 40–59.625 inches AFF,
+tower: Professional PODS301B steam BOTTOM 12–37.8125 inches AFF,
+Professional MC30WP speed TOP 40–59.625 inches AFF,
 each 29.75 inches wide. Lower storage, support shelves, separation closure
 and upper doors follow the new stack. Minimum AFF, pairing, support/load,
 ventilation and hot-container reach are unverified, not approved ergonomic fit.
+Current manufacturer HTML checked December 6, 2026 lists both as Professional;
+WP standard cutout is 28.5 W × 19.25 H × 22 D inches. Flush cavity/baseplate
+and pairing remain pending; Masterpiece WS figures are not current WP evidence.
+Original procedural fronts share twin dials, central light displays and heavy
+round steel bar handles/endcaps.
 
 The refined finish study uses white oak with finished recessed plinths,
 procedural Taj Mahal natural-quartzite-inspired slabs to 108-inch wall heads,
 two 1.5-inch island waterfalls within the fixed footprint, and satin brass.
+Exposed upper counter edges have a provisional 3/8-inch curved roundover;
+internal sink joins/wall scribes and waterfall underside contacts remain tight,
+with real sink/pump holes, unchanged run bounds and 36.6-inch tops.
 White joined-window trim matches current Prep: flat 3.5-inch sides/head,
-3/4-inch face depth and 1-inch continuous lower edge; both 30 × 96-inch passages receive casing on both faces,
+3/4-inch face depth; the former 1-inch lower edge is removed. Both 30 × 96-inch passages receive casing on both faces,
 notched below countertop height to retain the 1/8-inch edge stop.
 The owner now specifies lighter warm matte oak matching the island reference
 and slim Shaker fronts: 1-inch rails/stiles, 3/16-inch recessed centers and
@@ -38,7 +47,7 @@ and slim Shaker fronts: 1-inch rails/stiles, 3/16-inch recessed centers and
 The end 18-inch base becomes drawers. Lower inner-stile vertical pulls replace
 the unreachable top-mounted horizontal upper handles; the top tier remains
 high storage. Matching plinths now span their full bay widths without floor slots.
-Andersen 100 Series Fibrex window intent retains 18/54/18-inch units, 42-inch sill and 54-inch height. The integrated 3/4-inch sill return terminates at the finished wall, zero room projection and no horns. Frame/rough dimensions remain unverified. The floor becomes warm natural-oak 7.5-inch planks, globally
+Andersen 100 Series Fibrex window intent retains 18/54/18-inch units, 42-inch sill and 54-inch height. A painted integrated 5-inch vertical sill band spans 37–42 inches AFF, flush to the actual backsplash finish face (0.18 inches roomward of structural datum), zero finish-plane projection/no horns. Lower-center stone ends at 37 inches, exposing the band with 0.4-inch counter gap. Not a factory Andersen or solid-wood ordering claim. Frame/rough dimensions remain unverified. The floor becomes warm natural-oak 7.5-inch planks, globally
 aligned across the stepped strips; none of these details moves room boundaries.
 The open white apron sink is now single basin, no divider, two nominal 18-inch lower doors and one brass
 soap pump; exposed unequal stainless Fisher & Paykel DD24DCTX9N fronts
@@ -53,7 +62,7 @@ specified clearance; final mounting, combustible contact and ducting remain
 unverified. The refrigerator's sole main pull is
 kitchen-facing left (world +x), with freezer handing unchanged. Bank upper/storage pulls are lower vertical stile pulls; high storage still needs safe access. Shared bank panels now start at 4.5 inches above one continuous recessed 105-inch toe enclosure with end returns, not exposed panel feet.
 
-The freezer button moves the primary panel, Shaker frame and handle together about the high-x hinge to a schematic 90°; white interior shelves remain fixed. Closed default and Reset are 0°; Mode/Light preserve pose. A 1° constituent AABB sweep finds end-panel/passage-casing overlap and handle-to-passage-liner overlap at 90°, surfaced separately from load errors. Zero end filler is retained: supplier hinge/filler and occupied-passage review are required; this is not Sub-Zero CAD or safe installed operation.
+The freezer button moves the primary panel, Shaker frame and handle together about the high-x hinge to a schematic 90°; white interior shelves remain fixed. Closed default and Reset are 0°; Mode/Light preserve pose. A 1° constituent AABB sweep finds end-panel/passage-casing overlap and handle-to-passage-liner overlap at 90°. An amber button triangle, native tooltip and accessible warning retain the hinge-review hold; persistent freezer paragraphs below the toolbar are removed. Details retain measurements; load errors remain separate. Zero end filler is retained: supplier hinge/filler and occupied-passage review are required; this is not Sub-Zero CAD or safe installed operation.
 
 Day mode keeps fixture sources/glow off; Night restores only sink sconces
 and undercabinet/hood task lighting. Sink sconces move up 6 inches as complete

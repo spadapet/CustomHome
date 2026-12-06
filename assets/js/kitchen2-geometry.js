@@ -50,6 +50,47 @@
       const mesh=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),12),m[finish]);
       mesh.name=id;mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());group.add(mesh);parts.push(mesh);return mesh;
     }
+    // Upper-only 3/8-inch roundover. Unexposed joints stay square; the full
+    // underside and footprint remain intact, including waterfall mitres.
+    function counter(id, x, z, w, d, top, edges)
+    {
+      const h = top - 2.875, radius = 3 / 8 / 12, segments = 12;
+      const vertices = [], uv = [], indices = [];
+      function ring(y, inset)
+      {
+        const left = -w / 2 + (edges.includes('west') ? inset : 0);
+        const right = w / 2 - (edges.includes('east') ? inset : 0);
+        const back = -d / 2 + (edges.includes('north') ? inset : 0);
+        const front = d / 2 - (edges.includes('south') ? inset : 0);
+        for (const [xx, zz] of [[left, back], [left, front], [right, front], [right, back]])
+        {
+          vertices.push(xx, y, zz);
+          uv.push((x + w / 2 + xx) / 4, (z + d / 2 + zz) / 4);
+        }
+      }
+      ring(-h / 2, 0);
+      for (let step = 0; step <= segments; step++)
+      {
+        const angle = step / segments * Math.PI / 2;
+        ring(h / 2 - radius + radius * Math.sin(angle), radius * (1 - Math.cos(angle)));
+      }
+      for (let row = 0; row <= segments; row++)
+        for (let side = 0; side < 4; side++)
+        {
+          const a = row * 4 + side, b = row * 4 + (side + 1) % 4;
+          indices.push(a, b, b + 4, a, b + 4, a + 4);
+        }
+      const last = (segments + 1) * 4;
+      indices.push(0, 2, 1, 0, 3, 2, last, last + 1, last + 2, last, last + 2, last + 3);
+      const shape = new T.BufferGeometry();
+      shape.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+      shape.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+      shape.setIndex(indices);shape.computeVertexNormals();
+      shape.parameters = { width: w, height: h, depth: d };
+      const mesh = new T.Mesh(shape, m.stone);
+      mesh.name = id;mesh.position.set(x + w / 2, 2.875 + h / 2, z + d / 2);
+      group.add(mesh);parts.push(mesh);return mesh;
+    }
     const plankWidth = p.flooring.plankWidth, plankLength = p.flooring.plankLength, seam = 1 / 32 / 12;
     // A shared board grid keeps seams and grain aligned across the stepped floor strips.
     for (const f of p.floors)
@@ -167,20 +208,22 @@
     p.fronts.forEach(base);
     p.islandDrawers.forEach(f=>base({...f,face:'east'}));
     p.islandPanels.forEach((f,i)=>box('island-panel-'+i,f.x,f.z,f.w,f.d,0,34.5/12));
-    for(const f of [p.cookingCounter,p.counterScribe,p.island]) box(f.id||'counter',f.x,f.z,f.w,f.d,2.875,f.h-2.875,'stone');
+    for(const f of [p.cookingCounter,p.counterScribe,p.island])
+      counter(f.id||'counter',f.x,f.z,f.w,f.d,f.h,
+        f===p.island?['west','east','north','south']:f===p.cookingCounter?['west','north','south']:['south']);
     for(const f of p.islandWaterfalls)
       box('island-waterfall',f.x,f.z,f.w,f.d,f.bottom,f.height,'stone');
     // Four slab pieces leave a real aperture through the sink worktop.
     const c=p.sinkCounter, {x:bx,z:bz,w:bw,d:bd}=p.sinkBowl;
-    box('sink-counter-left',c.x,c.z,bx-c.x,c.d,2.875,c.h-2.875,'stone');
-    box('sink-counter-right',bx+bw,c.z,c.x+c.w-bx-bw,c.d,2.875,c.h-2.875,'stone');
+    counter('sink-counter-left',c.x,c.z,bx-c.x,c.d,c.h,['west','south']);
+    counter('sink-counter-right',bx+bw,c.z,c.x+c.w-bx-bw,c.d,c.h,['south']);
     const soapX=p.bank.x+.65, soapZ=bz-.08, hole=.125;
     for(const [x,z,w,d] of [
       [bx,c.z,soapX-hole/2-bx,bz-c.z],
       [soapX+hole/2,c.z,bx+bw-soapX-hole/2,bz-c.z],
       [soapX-hole/2,c.z,hole,soapZ-hole/2-c.z],
       [soapX-hole/2,soapZ+hole/2,hole,bz-soapZ-hole/2]])
-      box('sink-counter-back',x,z,w,d,2.875,c.h-2.875,'stone');
+      counter('sink-counter-back',x,z,w,d,c.h,[]);
     box('sink-bottom',bx,bz,bw,bd,2.4,.045,'white');
     for(const [x,z,w,d] of [[bx,bz,.035,bd],[bx+bw-.035,bz,.035,bd],[bx,bz,bw,.035],[bx,bz+bd-.035,bw,.035]])
       box('sink-side',x,z,w,d,2.4,.63,'white');
@@ -210,9 +253,47 @@
         {
           const b=appliance.bottomInches/12,h=(appliance.topInches-appliance.bottomInches)/12;
           const face=box(appliance.type+'-envelope',f.x+.125/12,f.z-.07,appliance.faceWidthInches/12,.09,b,h,'steel');
-          face.userData={brand:appliance.brand,model:appliance.model,mountingVerified:false};
-          box(appliance.type+'-glass',f.x+.15,f.z-.095,f.w-.3,.03,b+.16,h-.38,'ovenGlass');
-          rod(appliance.type+'-handle',[f.x+.2,b+h-.25,f.z-.18],[f.x+f.w-.2,b+h-.25,f.z-.18],.025,'steel');
+          face.userData={brand:appliance.brand,model:appliance.model,family:appliance.family,mountingVerified:false};
+          const id = appliance.type, controlHeight = (id==='speed'?5.375:6.25) / 12;
+          const glassBottom = (id==='speed'?2.8:1.5)/12;
+          box(id+'-glass',f.x+.15,f.z-.095,f.w-.3,.03,b+glassBottom,h-controlHeight-(id==='speed'?6.7:4.8)/12,'ovenGlass');
+          box(id+'-control-panel',f.x+.125/12,f.z-.10,29.75/12,.035,b+h-controlHeight,controlHeight,'steel');
+          const dialY = b+h-controlHeight/2;
+          box(id+'-control-bezel',f.x+f.w/2-5/12,f.z-.14,10/12,.025,dialY-2/12,4/12,'steel');
+          box(id+'-control-display',f.x+f.w/2-3.5/12,f.z-.17,7/12,.025,dialY-.9/12,1.8/12,'white');
+          for (const xx of [f.x+6.3/12,f.x+f.w-6.3/12])
+          {
+            rod(id+'-professional-dial',[xx,dialY,f.z-.13],[xx,dialY,f.z-.20],1.15/12,'steel');
+            box(id+'-dial-grip',xx-.12/12,f.z-.23,.24/12,.04,dialY-1/12,2/12,'steel');
+            box(id+'-dial-grip-edge',xx-.15/12,f.z-.232,.03/12,.004,dialY-1/12,2/12,'dark');
+          }
+          const handleY = b+h-controlHeight-1.1/12, handleZ = f.z-2.75/12;
+          rod(id+'-handle',[f.x+2.4/12,handleY,handleZ],[f.x+f.w-2.4/12,handleY,handleZ],.5/12,'steel');
+          for (const xx of [f.x+2.8/12,f.x+f.w-2.8/12])
+          {
+            rod(id+'-handle-mount',[xx,handleY,f.z-.09],[xx,handleY,handleZ],.3/12,'steel');
+            rod(id+'-handle-endcap',[xx-.6/12,handleY,handleZ],[xx+.6/12,handleY,handleZ],.7/12,'steel');
+          }
+          if (typeof document !== 'undefined' && T.CanvasTexture)
+          {
+            const canvas=document.createElement('canvas');canvas.width=700;canvas.height=180;
+            const ctx=canvas.getContext('2d');
+            ctx.fillStyle='#f8f8f6';ctx.fillRect(0,0,700,180);
+            ctx.strokeStyle='#323b3e';ctx.lineWidth=4;
+            for(let tick=0;tick<12;tick++)
+            {
+              const angle=tick*Math.PI/6;
+              ctx.beginPath();ctx.moveTo(350+58*Math.sin(angle),90-58*Math.cos(angle));
+              ctx.lineTo(350+63*Math.sin(angle),90-63*Math.cos(angle));ctx.stroke();
+            }
+            ctx.beginPath();ctx.moveTo(350,90);ctx.lineTo(350,45);
+            ctx.moveTo(350,90);ctx.lineTo(325,108);ctx.stroke();
+            const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+            const print=new T.Mesh(new T.PlaneGeometry(7/12,1.8/12),new T.MeshStandardMaterial({map:texture,roughness:.4}));
+            print.name=id+'-professional-clock';print.rotation.y=Math.PI;
+            print.position.set(f.x+f.w/2,dialY,f.z-.172);
+            group.add(print);parts.push(print);
+          }
           box(appliance.type+'-support',f.x,f.z,f.w,f.d,b-.0625,.0625);
         }
         front('tower-interappliance',f,37.8125/12,2.1875/12);
@@ -333,7 +414,7 @@
     for(const [x,w,b,height] of [
       [p.faces.counterLeft,left-p.faces.counterLeft,3.05,5.95],
       [right,p.faces.east-right,3.05,5.95],
-      [left,p.bank.width,3.05,p.bank.sill-3.05],
+      [left,p.bank.width,3.05,p.windowStool.bottom-3.05],
       [left,p.bank.width,p.bank.sill+p.bank.height,9-p.bank.sill-p.bank.height]])
       box('sink-backsplash',x,p.faces.north-.015,w,.03,b,height,'stone');
     const bank=p.bank;
@@ -344,7 +425,7 @@
       for(const edge of [x,x+u.width-t])box('window-jamb-'+i,edge,z+.04,t,.12,u.sill,u.height,'white');
       for(const y of [u.sill,u.sill+u.height-t])box('window-rail-'+i,x,z+.04,u.width,.12,y,t,'white');
     }
-    for(const [y,height] of [[bank.sill-1/12,1/12],[bank.sill+bank.height,3.5/12]])
+    for(const [y,height] of [[bank.sill+bank.height,3.5/12]])
       box('window-casing',left-3.5/12,p.faces.north,bank.width+7/12,.0625,y,height,'white');
     for(const x of [left-3.5/12,right])box('window-casing',x,p.faces.north,3.5/12,.0625,bank.sill,bank.height,'white');
     const stool = p.windowStool;

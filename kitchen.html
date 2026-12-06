@@ -19,6 +19,7 @@
 #kitchen2-3d canvas { display:block; width:100%; height:100%; }
 .prep-kitchen-toolbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
 #kitchen2-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#kitchen2-freezer svg { width:14px; height:14px; vertical-align:middle; color:#a36a09; margin-left:4px; }
 [hidden] { display:none !important; }
 </style>
 </head>
@@ -118,9 +119,8 @@
 <label>Light <select id="kitchen2-light"><option>Day</option><option>Night</option></select></label>
 <label><input id="kitchen2-grid" type="checkbox"> Grid</label>
 <button id="kitchen2-reset" type="button">Reset</button>
-<button id="kitchen2-freezer" type="button" aria-pressed="false">Open freezer</button>
+<button id="kitchen2-freezer" type="button" aria-pressed="false" title="Unverified freezer clearance: potential Mudroom jamb contact; supplier hinge review required. See Details." aria-label="Open freezer. Warning: unverified clearance, potential Mudroom jamb contact; supplier hinge review required. See Details."><span>Open freezer</span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1 16 15H0Z"/><path stroke="white" stroke-width="1.5" d="M8 5v5m0 1v1"/></svg></button>
 </div></div>
-<p id="kitchen2-clearance" role="status" hidden></p>
 <div class="prep-kitchen-workspace">
 <div id="prep-kitchen-plan"></div>
 <div id="kitchen2-3d" hidden></div>
@@ -128,8 +128,8 @@
 <p id="kitchen2-status" role="status" aria-live="polite"></p>
 <p id="kitchen2-error" role="alert" hidden></p>
 <noscript><p role="alert">Enable JavaScript to display the kitchen plan.</p></noscript>
-<p>Lighter warm slim Shaker oak, warm 7.5″ planks and Taj Mahal quartzite-inspired stone. Prep-matched flat window casing surrounds an integrated flush sill; Andersen 100 Series Fibrex sizes/joining remain unverified. Single-basin white farmhouse sink, two doors and one soap pump. Straight tapered plaster hood with full-width wood band: provisional 30″ above glass (66.9″ AFF), liner/contact approval pending. Bank upper pulls are vertical; high storage needs safe access. Freezer is a rigid 90° schematic, not manufacturer CAD or installed-operating approval. Day fixture lights/glow remain off.</p>
-<p>Thermador steam 12–37.8125″ AFF and speed 40–59.625″ AFF are provisional: low mounting, stacking, load, ventilation and hot-container reach remain unverified. The 105″ bank has zero fit tolerance. Four seats and both 30″ × 96″ passages stay fixed. Lower inner-stile pulls improve access; top-tier storage still needs safe elevated access. Structural, appliance, plumbing and slab approvals remain pending. No ceiling downlights or pendants; whole-house geometry is unchanged.</p>
+<p>Lighter warm slim Shaker oak, warm 7.5″ planks and Taj Mahal quartzite-inspired stone with provisional 3/8″ upper roundovers. Flat Prep side/head trim surrounds a visible 5″-high painted integrated sill band, 37–42″ AFF, flush with the finished wall; not a factory Andersen part. Andersen 100 Series Fibrex sizes/joining remain unverified. Single-basin white apron sink, two doors and one soap pump. Straight full-width hood: provisional 30″ above glass (66.9″ AFF), liner/contact approval pending. Day fixture lights/glow stay off; no ceiling downlights or pendants.</p>
+<p>Matching Thermador Professional MC30WP speed above PODS301B steam: faces remain 40–59.625″ and 12–37.8125″ AFF. Low mounting, flush fit, pairing, support, ventilation and hot-container reach require review. The 105″ bank has zero fit tolerance; four seats and both 30″ × 96″ passages stay fixed. High storage needs safe elevated access. Structural, appliance, plumbing and slab approvals remain pending. Whole-house geometry is unchanged.</p>
 <p class="page-details">
 <span id="needs"></span>
 <span id="wants"></span>

@@ -143,7 +143,7 @@ test('Full-height slab strips preserve window apertures and substantial casing s
     const g=part.geometry.parameters,x=part.position.x-g.width/2,y=part.position.y-g.height/2;
     assert.ok(x+g.width<=b.x-b.width/2+1e-8||x>=b.x+b.width/2-1e-8||y+g.height<=b.sill+1e-8||y>=b.sill+b.height-1e-8);
   }
-  close(box(m,'window-casing').b+box(m,'window-casing').h,p.bank.sill);
+  close(box(m,'window-casing').b,p.bank.sill+p.bank.height);
 });
 test('Finished plinths, exposed unequal steel drawers, one soap pump and two in-footprint waterfalls',()=>{
   const m=build();
@@ -212,14 +212,66 @@ test('Andersen integrated sill is flush, without horns or obstruction', () =>
 {
   const m = build(), stool = box(m, 'window-stool'), p = m.p;
   close(stool.b + stool.h, p.bank.sill);
-  close((stool.z + stool.d - p.faces.north) * 12, 0);
-  close(stool.h * 12, .75);
+  close((stool.z + stool.d - p.windowStool.finishFace) * 12, 0);
+  close(stool.h * 12, 5);
+  close(stool.b*12,37);
+  close((stool.b-p.sinkCounter.h)*12,.4);
+  const lower = m.parts.filter(part=>part.name==='sink-backsplash').map(part=>{
+    const g=part.geometry.parameters;
+    return {x:part.position.x-g.width/2,w:g.width,top:part.position.y+g.height/2};
+  }).find(part=>Math.abs(part.x-stool.x)<1e-8&&Math.abs(part.w-stool.w)<1e-8&&part.top<p.bank.sill);
+  close(lower.top,stool.b);
   close(stool.x,p.bank.x-p.bank.width/2);close(stool.w,p.bank.width);
   for (const glass of m.parts.filter(part => part.name.startsWith('window-glass-')))
     assert.deepEqual(glass.userData.frameMaterial, 'Fibrex');
   assert.equal(p.bank.manufacturer, 'Andersen');
   assert.equal(p.bank.series, '100 Series');
   assert.equal(layout.createPlan().bank.manufacturer, undefined, 'Kitchen2 metadata does not mutate the source study');
+});
+
+test('Counter profile vertices form a 3/8 inch upper arc while joins and waterfall undersides stay square', () =>
+{
+  const m=build(),p=m.p,r=3/8/12;
+  for(const name of ['island','counter','sink-counter-left','sink-counter-right'])
+  {
+    const part=m.parts.find(part=>part.name===name),v=part.geometry.attributes.position.array;
+    const g=part.geometry.parameters,last=v.length-12;
+    close(v[1],-g.height/2);
+    close(v[last+1],g.height/2);
+    // South edge roundover has true intermediate curved vertices, not flags.
+    close(v[last+5],g.depth/2-r);
+    for(let row=1;row<=13;row++)
+    {
+      const y=v[row*12+4],z=v[row*12+5];
+      close((z-(g.depth/2-r))**2+(y-(g.height/2-r))**2,r*r);
+    }
+  }
+  for(const name of ['sink-counter-left','sink-counter-right'])
+  {
+    const part=m.parts.find(part=>part.name===name),v=part.geometry.attributes.position.array,g=part.geometry.parameters;
+    const joinX=name.endsWith('left')?g.width/2:-g.width/2;
+    const corner=name.endsWith('left')?2:0;
+    for(let row=0;row<14;row++)close(v[row*12+corner*3],joinX);
+  }
+  const top=m.parts.find(part=>part.name==='island'),v=top.geometry.attributes.position.array;
+  const bottom=v[1]+top.position.y;
+  for(const slab of p.islandWaterfalls)close(slab.bottom+slab.height,bottom);
+});
+
+test('Both source-width Professional oven fronts have substantial round handles, two dials and light displays', () =>
+{
+  const m=build(),stack=m.p.columns.find(c=>c.id==='steam').applianceStack;
+  assert.deepEqual(stack.map(a=>[a.model,a.family]),[['PODS301B','Professional'],['MC30WP','Professional']]);
+  assert.deepEqual(stack[1].standardCutoutInches,{width:28.5,height:19.25,depth:22});
+  for(const id of ['steam','speed'])
+  {
+    const handle=m.parts.find(part=>part.name===id+'-handle');
+    close(handle.geometry.height*12,25.2);
+    assert.equal(m.parts.filter(part=>part.name===id+'-professional-dial').length,2);
+    assert.equal(m.parts.filter(part=>part.name===id+'-handle-endcap').length,2);
+    assert.equal(m.parts.find(part=>part.name===id+'-control-display').material.color,'#ffffff');
+    close(box(m,id+'-envelope').w*12,29.75);
+  }
 });
 
 test('The 18-inch end base has three standard drawer fronts instead of a door', () =>

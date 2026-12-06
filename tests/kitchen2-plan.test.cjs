@@ -127,7 +127,7 @@ test('Speed oven stacks above the retained low steam provision without widening 
   assert.equal(tower.w * 12, 30);
   assert.deepEqual(tower.applianceStack.map(a=>[a.type,a.brand,a.model,a.bottomInches,a.topInches,a.faceWidthInches,a.mountingVerified]), [
     ['steam','Thermador','PODS301B',12,37.8125,29.75,false],
-    ['speed','Thermador','MC30WS',40,59.625,29.75,false]
+    ['speed','Thermador','MC30WP',40,59.625,29.75,false]
   ]);
   const svg = renderer.renderPlan(plan);
   const group = svg.match(/<g data-appliance-stack="steam-speed">([\s\S]*?)<\/g>/);
