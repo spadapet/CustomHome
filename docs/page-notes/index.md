@@ -6,7 +6,7 @@
 
 ## Home gallery - November 30
 
-The link at the top of the home page and its two exterior pictures open the
+The link under the home page title and its two exterior pictures open the
 [interactive 3D elevation and floor plan](../../home-3d/index.html), added
 December 23. The ten indoor pictures below still show the earlier model.
 

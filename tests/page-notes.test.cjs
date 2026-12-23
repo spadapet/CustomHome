@@ -166,7 +166,7 @@ test('home gallery stays curated to distinct exterior, overview and key-room pic
   assert.equal(images.length, 12);
   assert.deepEqual(images.slice(0, 2).map(match => match[1]), ['assets/images/home/home-3d-front.png', 'assets/images/home/home-3d-rear.png']);
   const article = home.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
-  assert.match(article, /^\s*<a class="model-link" href="home-3d\/index\.html">Interactive 3D elevation and floor plan<\/a>/, 'The 3D model link comes first');
+  assert.match(article, /^\s*<h1 id="spada-custom-home">Spada Custom Home<\/h1>\s*<a class="model-link" href="home-3d\/index\.html">Interactive 3D elevation and floor plan<\/a>/, 'The 3D model link comes right after the title');
   assert.ok(fs.existsSync(path.join(root, 'home-3d', 'index.html')));
   for (const [index, [tag, src]] of images.entries())
   {
