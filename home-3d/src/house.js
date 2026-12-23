@@ -561,8 +561,8 @@ export function buildHouse(o, materials, roofAngle, maxHeight) {
   const ridge = PLATE2 + HEEL + height(half);
 
   porch(B, low);
-  if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 48, 0.5, [[56, 'brick']]); deck(B); }
-  else shed(B, [32.9, 56.35], DECK.y[0], 47, 48, 2 / 12, [[56, 'brick']]); // as steep as the window sills above allow
+  if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 49, 4.5 / 12, [[56, 'brick']]); deck(B); } // the top meets the deck curb
+  else shed(B, [32.9, 56.35], DECK.y[0], 47, 49, 2 / 12, [[56, 'brick']]); // as steep as the window sills above allow
   shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[37.67], [56, 'brick']]);
   shed(B, [-0.35, 32.35 - P.m], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.m, 'brick'], [32.01 - P.m, 'brick']]); // dining room and back porch
   B.box('roofLow', 'trim', -0.33, 16.16 - P.m, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
