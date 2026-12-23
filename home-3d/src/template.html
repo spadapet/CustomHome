@@ -9,12 +9,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#cfe0ec}
 #view{position:fixed;inset:0}#view canvas{display:block;touch-action:none}
-#panel{position:fixed;inset:0 auto 0 0;width:340px;background:#fff;overflow-y:auto;padding:58px 18px 24px;border-right:1px solid var(--line)}
+#panel{position:fixed;inset:0 auto 0 0;width:340px;background:#fff;overflow-y:auto;padding:0 18px 24px;border-top:58px solid #fff;border-right:1px solid var(--line)}
 .closed #panel{display:none}
-#toggle{position:fixed;left:18px;top:14px;z-index:3}
-h1{font-size:20px;line-height:1.25;margin:0 0 14px}h2{font-size:15px;margin:22px 0 8px}
-button,select{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
-button:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
+#bar{position:fixed;left:18px;top:14px;z-index:3;display:flex;gap:6px}
+h2{font-size:15px;margin:22px 0 8px}h2:first-child{margin-top:8px}
+button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
+#home{text-decoration:none}button:hover,#home:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
 :focus-visible{outline:3px solid #e39a2d;outline-offset:2px}
 .row{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}select{width:100%}
 .c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
@@ -28,21 +28,20 @@ option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
 .note{font-size:13px;color:var(--soft);margin:6px 0}
 #title{position:fixed;right:24px;top:16px;font-size:20px;font-weight:600}
-@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:14px;border-right:0;border-top:1px solid var(--line)}#title{font-size:16px}}
+@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:6px;border-right:0;border-top:1px solid var(--line)}#title{font-size:16px;top:56px}}
 </style>
 </head>
 <body>
 <div id="view"></div>
-<button id="toggle" aria-expanded="true" aria-controls="panel">Hide panel</button>
+<div id="bar"><a id="home" href="../index.html">Home</a><button id="toggle" aria-expanded="true" aria-controls="panel">Hide panel</button></div>
 <div id="title" hidden></div>
 <aside id="panel">
-  <h1>Home 3D model<br>Plan B, 12.18.26</h1>
   <h2>View</h2>
   <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button></div>
   <p class="note">Drag to turn, right-drag to move, scroll to zoom.</p>
   <h2>Look inside</h2>
   <div class="row"><button data-level="all">Exterior</button><button data-level="2">2nd floor</button><button data-level="1">1st floor</button></div>
-  <label class="check"><input type="checkbox" id="labels" checked>Room names and sizes</label>
+  <label class="check"><input type="checkbox" id="labels">Room names and sizes</label>
   <label class="check"><input type="checkbox" id="furniture" checked>Furniture and vehicles</label>
   <label class="check"><input type="checkbox" id="grid">1' x 1' floor grid</label>
   <h2 id="sizeTitle">House size</h2>
@@ -54,8 +53,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   <div id="paints"></div>
   <button id="resetColors">Reset colors</button>
   <h2>Options</h2>
-  <div id="options"></div>
   <label class="field"><span>Mud room width <output id="mudOut"></output></span><input type="range" id="mud" step="1"></label>
+  <div id="options"></div>
 </aside>
 <script>/*BUNDLE*/</script>
 </body>

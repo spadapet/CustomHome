@@ -7,7 +7,7 @@ import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.min }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: true, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.min }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

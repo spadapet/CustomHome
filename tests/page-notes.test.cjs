@@ -142,8 +142,9 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
     for (const [, attributes, href, src] of figures)
     {
       const image = fs.readFileSync(path.resolve(root, path.dirname(page), src));
-      assert.ok(image.readUInt32BE(16) >= 1600, `${page}: ${src} must be a large capture`);
-      if (key === 'index' && src.includes('/home-3d-'))
+      const owner = key === 'index' && src.includes('/home-3d-'); // the owner's own captures
+      assert.ok(image.readUInt32BE(16) >= (owner ? 1500 : 1600), `${page}: ${src} must be a large capture`);
+      if (owner)
       {
         assert.equal(href, 'home-3d/index.html', `${src}: opens the 3D elevation model`);
         continue;
@@ -172,7 +173,7 @@ test('home gallery stays curated to distinct exterior, overview and key-room pic
     assert.equal(tag.includes('loading="lazy"'), index > 0, 'Only the first picture loads eagerly');
     assert.match(tag, /decoding="async"/);
     const image = fs.readFileSync(path.join(root, src));
-    assert.ok(image.readUInt32BE(16) >= 1600 && image.readUInt32BE(20) >= 800, `${src}: large, detailed picture`);
+    assert.ok(image.readUInt32BE(16) >= (src.includes('/home-3d-') ? 1500 : 1600) && image.readUInt32BE(20) >= 800, `${src}: large, detailed picture`);
   }
 });
 

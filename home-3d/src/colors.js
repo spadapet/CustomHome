@@ -7,12 +7,12 @@ const LIGHT = '#c9c4b8', GRAY = '#a09d97', DARK = '#6a6764';
 
 export const COLORS = {
   brick: brick(
+    ['Sand', '#c4b8a4', '#b9a184', '#ac9375', '#c5b094'],
     ['Taupe gray', '#aaa59b', '#8b867d', '#7d7871', '#96918a', '#857b73', '#6f6b66'],
     ['White', '#d9d6ce', '#e6e3dc', '#dedad2', '#ebe8e2'],
     ['Whitewashed', LIGHT, '#d8d0c4', '#c9b9aa', '#e0dad0', '#bfa796'],
     ['Cream', '#cfc6b4', '#dbcfb7', '#d2c4a8', '#e2d8c4'],
     ['Buff', '#c9bda6', '#c8b08a', '#bda27a', '#d2bd9a'],
-    ['Sand', '#c4b8a4', '#b9a184', '#ac9375', '#c5b094'],
     ['Tan', LIGHT, '#a98a68', '#9c7c5b', '#b59877'],
     ['Light gray', '#c6c5c1', '#b4b3b0', '#a7a6a4', '#c0bfbc'],
     ['Medium gray', '#adaca8', '#8a8a8a', '#7c7c7d', '#979796'],
@@ -33,7 +33,7 @@ export const COLORS = {
     ['Autumn blend', '#a89d8e', '#8c5138', '#6b4030', '#a67650', '#54382d'],
   ),
   stucco: list(
-    ['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Ivory', '#e6dcc4'], ['Linen', '#d9cdb8'], ['Sand', '#cdb995'], ['Tan', '#b39b7b'], ['Khaki', '#a2946f'],
+    ['Linen', '#d9cdb8'], ['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Ivory', '#e6dcc4'], ['Sand', '#cdb995'], ['Tan', '#b39b7b'], ['Khaki', '#a2946f'],
     ['Greige', '#b5aa9b'], ['Taupe', '#8f8274'], ['Mushroom', '#a3958a'], ['Mocha', '#76604f'], ['Chocolate', '#4a372c'],
     ['Pale gray', '#d3d3d0'], ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#666b70'], ['Charcoal', '#45484b'], ['Black', '#262728'],
     ['Pale sage', '#b9bfa9'], ['Sage', '#8d9880'], ['Olive', '#69694b'], ['Forest green', '#36483b'],
@@ -42,17 +42,17 @@ export const COLORS = {
   ),
   // No color of its own means it follows the dormers.
   batten: list(
-    ['Walnut', '#553a28'], ['Same as dormers'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Cream', '#c4b397'], ['Natural pine', '#c69a62'], ['Honey oak', '#ad7a42'], ['Cedar', '#96603a'], ['Redwood', '#7c4430'],
+    ['Cream', '#c4b397'], ['Walnut', '#553a28'], ['Same as dormers'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Natural pine', '#c69a62'], ['Honey oak', '#ad7a42'], ['Cedar', '#96603a'], ['Redwood', '#7c4430'],
     ['Chestnut', '#6b452d'], ['Dark walnut', '#3d2a1e'], ['Espresso', '#2b1f19'], ['Driftwood', '#94877a'], ['Weathered gray', '#7b7873'], ['Charcoal', '#45484b'], ['Black', '#262728'],
   ),
   garage: list(
-    ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
+    ['Soft white', '#e8e4da'], ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
     ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
     ['Natural cedar', '#a0683f'], ['Golden oak', '#ae7b41'], ['Cherry', '#74382a'], ['Walnut', '#553a28'], ['Espresso', '#2f221b'],
     ['Sage', '#8d9880'], ['Hunter green', '#2f4438'], ['Slate blue', '#54697a'], ['Navy', '#29384a'], ['Barn red', '#7a3029'],
   ),
   frame: list(
-    ['Dark brown', '#311c11'], ['Black', '#1b1b1c'], ['Dark bronze', '#352d26'], ['Bronze', '#564738'], ['Espresso', '#241a16'], ['Chestnut', '#613c26'], ['Natural wood', '#a1703f'], ['Cherry', '#6e3325'],
+    ['Dark bronze', '#352d26'], ['Dark brown', '#311c11'], ['Black', '#1b1b1c'], ['Bronze', '#564738'], ['Espresso', '#241a16'], ['Chestnut', '#613c26'], ['Natural wood', '#a1703f'], ['Cherry', '#6e3325'],
     ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Clay', '#8f7f6d'],
     ['Silver', '#b4b7b9'], ['Medium gray', '#808284'], ['Charcoal', '#404346'], ['Forest green', '#2f4438'], ['Slate blue', '#4d6172'], ['Navy', '#243243'], ['Burgundy', '#4f2226'],
   ),

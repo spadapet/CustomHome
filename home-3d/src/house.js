@@ -372,8 +372,9 @@ function stairs(B, o) {
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], 'f2');
 }
 
+// Parked nose in, with the tail 1 ft from the inside of the garage door.
 function vehicle(B, x, truck) {
-  const g = 'furn', L = truck ? TRUCK.length : 15.8, W = truck ? TRUCK.width : 6.1, y0 = 24, z = GARAGE_FLOOR, m = truck ? 'truck' : 'car';
+  const g = 'furn', L = truck ? TRUCK.length : 15.8, W = truck ? TRUCK.width : 6.1, y0 = 45.32 - L, z = GARAGE_FLOOR, m = truck ? 'truck' : 'car';
   const bx = (mat, a, b, y1, y2, z1, z2) => B.box(g, mat, x + a, x + b, y0 + y1, y0 + y2, z + z1, z + z2);
   const h = W / 2;
   if (truck) {
@@ -471,7 +472,10 @@ function site(B, P) {
   B.box('base', 'drive', 33.4, 55.6, 47, 82, GRADE - 0.3, GRADE + 0.08);
   // Front walk: out from the porch steps, then right to the driveway.
   const w = new THREE.Shape(); w.moveTo(14.1, 59.3); w.lineTo(19.1, 59.3); w.lineTo(19.1, 60.6); w.absarc(20.6, 60.6, 1.5, Math.PI, Math.PI / 2, true); w.lineTo(33.4, 62.1); w.lineTo(33.4, 66.6); w.lineTo(20.1, 66.6); w.absarc(20.1, 60.6, 6, Math.PI / 2, Math.PI, false);
-  const walk = new THREE.ExtrudeGeometry(w, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk);
+  // Side walk: out from the garage side door, along the wall to the front, then left to the driveway. It stays within 5'-3" of the house, clear of the fence.
+  const v = new THREE.Shape(), q = Math.PI / 2; v.moveTo(56, 18.2); v.lineTo(58.2, 18.2); v.absarc(58.2, 21.2, 3, -q, 0, false); v.lineTo(61.2, 49.7); v.absarc(58.2, 49.7, 3, 0, q, false); v.lineTo(55.6, 52.7);
+  v.lineTo(55.6, 49.5); v.lineTo(56.8, 49.5); v.absarc(56.8, 48.3, 1.2, q, 0, true); v.lineTo(58, 23); v.absarc(56.8, 23, 1.2, 0, -q, true); v.lineTo(56, 21.8);
+  for (const path of [w, v]) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The drawings show no entry steps, so those are left out of the flat elevations.
   B.box('site', 'ashlar', 0, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', -0.12, 33.03, 52, 57.12, -0.55, -0.3);
   B.box('base', 'walk', 12.6, 20.6, 57, 59.4, GRADE - 0.3, -1.37); B.box('base', 'walk', 12.6, 20.6, 57, 58.2, GRADE - 0.3, -0.83);
@@ -484,9 +488,8 @@ function site(B, P) {
     B.box('site', 'paver', -0.1 - d, -0.1 - d + 1.2, py - 0.1 - d + 1.2, 0, GRADE - 0.3, z);
     B.box('site', 'paver', right + d - 1.2, right + d, py - 0.1 - d + 1.2, -5 + P.dz, GRADE - 0.3, z);
   }
-  B.box('base', 'paver', 56, 60, 18, 22, GRADE - 0.3, GRADE + 0.1);
   for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.7, 1.0 + 0.12 * Math.sin(x * 3));
-  for (const y of [4, 22, 32, 45]) shrub(B, -2, y, 1.3 + 0.2 * Math.sin(y)); for (const y of [27, 32, 37, 42]) shrub(B, 58, y, 1.2 + 0.15 * Math.sin(y));
+  for (const y of [4, 22, 32, 45]) shrub(B, -2, y, 1.3 + 0.2 * Math.sin(y)); for (const y of [27, 32, 37, 42]) shrub(B, 57, y, 0.85 + 0.08 * Math.sin(y));
   for (const [x, y, h] of [[-22, 66, 24], [-26, 20, 30], [-20, -24, 27], [14, -44, 32], [46, -40, 28], [78, -22, 30], [82, 24, 26], [80, 66, 23]]) {
     B.cyl('trees', 'bark', x, y, GRADE, h * 0.45, 0.75, 0.4, 10);
     for (let i = 0; i < 5; i++) {
