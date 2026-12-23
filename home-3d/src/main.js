@@ -1,0 +1,247 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { OPTIONS, MUD, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
+import { buildHouse, toWorld } from './house.js';
+import { createMaterials } from './materials.js';
+import { COLORS } from './colors.js';
+
+const $ = (s) => document.querySelector(s);
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.min }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: true, furniture: true };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+$('#view').append(renderer.domElement);
+
+const scene = new THREE.Scene();
+const SKY = new THREE.Color('#cfe0ec'), PAPER = new THREE.Color('#f5f4f0');
+scene.fog = new THREE.Fog(SKY, 190, 420);
+
+const sunDir = new THREE.Vector3(0.48, 0.72, 0.62).normalize();
+{
+  const sky = new Sky(); sky.scale.setScalar(1000);
+  Object.assign(sky.material.uniforms.turbidity, { value: 3 }); Object.assign(sky.material.uniforms.rayleigh, { value: 1.2 });
+  sky.material.uniforms.mieCoefficient.value = 0.004; sky.material.uniforms.sunPosition.value.copy(sunDir);
+  const s = new THREE.Scene(); s.add(sky);
+  const under = new THREE.Mesh(new THREE.CircleGeometry(400, 32).rotateX(-Math.PI / 2).translate(0, -6, 0), new THREE.MeshBasicMaterial({ color: 0x6d7a58 })); s.add(under);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.userData.env = pm.fromScene(s, 0.02, 0.1, 2000).texture; pm.dispose();
+}
+const sun = new THREE.DirectionalLight(0xffeed6, 2.3);
+sun.position.copy(sunDir).multiplyScalar(120); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 10, far: 260 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
+scene.add(sun, new THREE.HemisphereLight(0xf6f4ef, 0xc4bba8, 2.0));
+
+const persp = new THREE.PerspectiveCamera(38, 1, 0.5, 900), ortho = new THREE.OrthographicCamera(-50, 50, 50, -50, 0.5, 900);
+let camera = persp;
+const controls = new OrbitControls(persp, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
+
+const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
+for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = k.startsWith('glass') ? 0.6 : 0.25; }
+
+const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway' };
+const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
+const swatch = (part, c) => (c.tones ? average(c.tones) : c.hex ?? COLORS.stucco[state.colors.stucco].hex);
+function paint(part, i) {
+  state.colors[part] = i; const c = COLORS[part][i];
+  materials.paint(part, part === 'batten' ? { hex: swatch(part, c) } : c);
+  $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(part, c);
+  if (part === 'stucco' && !COLORS.batten[state.colors.batten]?.hex) paint('batten', state.colors.batten ?? 0);
+}
+const resetColors = () => Object.keys(PAINTS).forEach((p) => paint(p, 0));
+
+let house, labels = new THREE.Group(), marks = new THREE.Group();
+scene.add(labels, marks);
+
+// `text` may have a second line, drawn smaller.
+function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b', align = 0.5 } = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), [top, sub] = text.split('\n'), fonts = [600, 400].map((w, i) => `${w} ${i ? 40 : 44}px "Segoe UI", system-ui, sans-serif`);
+  const width = (s, i) => { g.font = fonts[i]; return g.measureText(s).width; }, w0 = width(top, 0), w1 = sub ? width(sub, 1) : 0;
+  c.width = Math.ceil(Math.max(w0, w1)) + 36; c.height = sub ? 116 : 68;
+  if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 14); g.fill(); }
+  g.fillStyle = fg; g.textBaseline = 'middle'; g.font = fonts[0]; g.fillText(top, (c.width - w0) / 2, 36);
+  if (sub) { g.font = fonts[1]; g.fillText(sub, (c.width - w1) / 2, 84); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, fog: false, toneMapped: false }));
+  s.userData = { aspect: c.width / c.height, lines: c.height / 68 };
+  s.scale.set((height * c.width) / c.height, height, 1); s.center.set(align, 0.5); s.renderOrder = 10;
+  return s;
+}
+const disposeGroup = (g) => { g.traverse((o) => { o.geometry?.dispose(); if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } }); g.clear(); };
+
+
+function rebuild() {
+  if (house) for (const g of Object.values(house.groups)) { scene.remove(g); g.traverse((o) => o.geometry?.dispose()); }
+  house = buildHouse(state.options, materials, state.roofAngle, state.maxHeight);
+  scene.add(...Object.values(house.groups));
+  disposeGroup(labels);
+  for (const [n, list, z] of [[1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) for (const [text, x, y, size] of list) {
+    const s = textSprite(`${text}\n${size}`, 1.25); s.position.copy(toWorld(x, y, z)); s.userData.floor = n; s.userData.area = size.split('x').reduce((t, d) => t * (parseFloat(d) || 1), size.includes('x') ? 1 : 10); s.material.sizeAttenuation = false; labels.add(s);
+  }
+  refresh(); drawMarks();
+  const area = house.plan.living.map(Math.round), { windows } = house.plan;
+  $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Whole house', area[0] + area[1], windows[0] + windows[1]]]
+    .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
+  $('#mud').value = state.options.mud; $('#mudOut').textContent = feet(state.options.mud / 12); $('#mud').setAttribute('aria-valuetext', `${state.options.mud} inches`);
+  $('#batten-row').hidden = !state.options.dormerTrim;
+  const over12 = Math.tan((state.roofAngle * Math.PI) / 180) * 12, pitch = `${+over12.toFixed(1)}:12`;
+  $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
+  $('#angleOut').textContent = `${state.roofAngle}\u00b0 (${pitch} pitch)`;
+  $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
+}
+
+function refresh() {
+  const g = house.groups, L = state.level, elev = state.view !== '3d' && state.view !== 'top';
+  g.roof.visible = L === 'all'; g.roofLow.visible = L !== '1';
+  g.f2.visible = L !== '1'; g.cap2.visible = L === '2'; g.furn2.visible = L !== '1' && state.furniture;
+  g.cap1.visible = L === '1'; g.furn.visible = state.furniture;
+  g.trees.visible = state.view === '3d'; g.base.visible = !elev;
+  labels.visible = state.labels && L !== 'all' && !elev;
+  labels.children.forEach((s) => {
+    s.visible = String(s.userData.floor) === L;
+    const h = (state.view === '3d' ? 0.0165 : 1.55) * s.userData.lines; s.scale.set(h * s.userData.aspect, h, 1);
+  });
+  marks.visible = elev;
+  // Elevations are lit from over the viewer's shoulder so every side reads clearly.
+  const d = elev ? VIEWS[state.view].dir : null;
+  sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
+  scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : 190; scene.fog.far = elev ? 1e6 : 420;
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
+  document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === L));
+  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
+}
+
+const VIEWS = {
+  front: { dir: [0, 0, 1], name: 'Front elevation (west)', w: [0, 56], label: "56'-0\"" }, rear: { dir: [0, 0, -1], name: 'Rear elevation (east)', w: [0, 56], label: "56'-0\"" },
+  left: { dir: [-1, 0, 0], name: 'Left elevation (north)', w: [-5, 57] }, right: { dir: [1, 0, 0], name: 'Right elevation (south)', w: [-5, 57] },
+};
+
+function drawMarks() {
+  disposeGroup(marks);
+  const v = VIEWS[state.view]; $('#title').textContent = v ? v.name : ''; $('#title').hidden = !v;
+  if (!v || state.level !== 'all') return;
+  const mat = drawMarks.mat ??= new THREE.LineBasicMaterial({ color: 0x3f4a54, fog: false, depthTest: false });
+  const side = v.dir[0] !== 0, sgn = side ? -v.dir[0] : v.dir[2], off = 100;
+  const P = (u, z) => (side ? new THREE.Vector3(v.dir[0] * off, z, u * sgn) : new THREE.Vector3(u * sgn, z, v.dir[2] * off));
+  const line = (...p) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), mat); l.renderOrder = 9; marks.add(l); };
+  const e = side ? 42 : 36; // clear of the patio steps
+  for (const [name, z] of [['Grade', GRADE], ['First floor', 0], ['Second floor', FLOOR2], ['Top plate', PLATE2], ['Ridge', house.ridge]]) {
+    line(P(e - 2.5, z), P(e + 1.5, z)); line(P(-e + 2.5, z), P(-e - 1.5, z));
+    const s = textSprite(`${name}  ${z < 0 ? '-' : z > 0 ? '+' : ''}${feet(z)}`, 1.7, { bg: null, align: 0 }); s.position.copy(P(e + 2, z)); marks.add(s);
+  }
+  line(P(-46, GRADE), P(e + 1.5, GRADE));
+  const depth0 = PATIO.y, ends = side ? [depth0 - 26, 57 - 26] : [-28, 28], z = GRADE - 3.2, label = side ? feet(57 - depth0) : "56'-0\"";
+  line(P(ends[0], z), P(ends[1], z)); for (const u of ends) line(P(u, z - 0.8), P(u, z + 0.8));
+  const s = textSprite(label, 1.7, { bg: '#f5f4f0' }); s.position.copy(P((ends[0] + ends[1]) / 2, z)); marks.add(s);
+}
+
+let flight = null, framed = true; // framed: the camera is still where a view button put it
+function fly(pos, target) { flight = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target }; }
+function useCamera(c) { camera = c; controls.object = c; }
+
+function setView(name, instant) {
+  state.view = name; framed = true; if (VIEWS[name]) state.level = 'all'; // elevations show the whole outside
+  const v = VIEWS[name], w = innerWidth, h = innerHeight - panelHeight(), pad = panelWidth();
+  if (v || name === 'top') {
+    flight = null; useCamera(ortho);
+    const halfW = v ? 53 : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : 88) / h, k = Math.max(need, needH);
+    ortho.zoom = 1; ortho.userData.k = k; frame();
+    const t = new THREE.Vector3(v ? 0 : 0, v ? 23 : 0, 0);
+    if (v) { const r = new THREE.Vector3(-v.dir[2] * -1, 0, v.dir[0] * -1); t.addScaledVector(r, 6); }
+    controls.target.copy(t); ortho.position.copy(t).addScaledVector(v ? new THREE.Vector3(...v.dir) : new THREE.Vector3(0, 1, 0.0001), 200);
+    ortho.up.set(0, 1, 0); controls.enableRotate = false; controls.maxPolarAngle = Math.PI / 2;
+  } else {
+    const wasOrtho = camera !== persp; useCamera(persp); controls.enableRotate = true; controls.maxPolarAngle = Math.PI * 0.495;
+    if (wasOrtho || instant) { persp.position.copy(home().pos); controls.target.copy(home().target); flight = null; } else fly(home().pos, home().target);
+  }
+  controls.update(); refresh(); drawMarks();
+}
+const home = () => {
+  const z = Math.max(1, (innerWidth < 760 ? 1.45 : 1.25) / Math.max(0.45, (innerWidth - panelWidth()) / innerHeight));
+  const tall = state.level === 'all' ? Math.max(0, house.ridge - 31) : 0, up = tall * 0.35; // back up for steep roofs
+  const pos = state.level === 'all' ? [43, 24 + up, 98] : state.level === '2' ? [9, 92, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 9 + up : state.level === '2' ? 8 : 0, 1);
+  return { pos: new THREE.Vector3(...pos).sub(t).multiplyScalar(z * (1 + tall * 0.012)).add(t), target: t };
+};
+const panelHeight = () => (!document.body.classList.contains('closed') && innerWidth < 760 ? innerHeight * 0.46 : 0);
+const panelWidth = () => (document.body.classList.contains('closed') || innerWidth < 760 ? 0 : 340);
+
+function setLevel(l) { state.level = l; framed = true; if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else refresh(); }
+
+// The panel covers the left edge (the bottom on narrow screens), so the picture is centered in the space left over.
+function frame() {
+  const w = innerWidth, h = innerHeight, pad = panelWidth(), foot = panelHeight();
+  renderer.setSize(w, h); persp.aspect = w / h; persp.setViewOffset(w, h, -pad / 2, foot / 2, w, h); persp.updateProjectionMatrix();
+  const k = ortho.userData.k ?? 0.1; Object.assign(ortho, { left: -(w * k) / 2 - (pad * k) / 2, right: (w * k) / 2 - (pad * k) / 2, top: ((h - foot) * k) / 2, bottom: -((h + foot) * k) / 2 }); ortho.updateProjectionMatrix();
+}
+
+function look(c) {
+  framed = false;
+  if (state.view !== '3d') { state.view = '3d'; useCamera(persp); controls.enableRotate = true; persp.position.copy(home().pos); }
+  state.level = c.level; refresh(); drawMarks(); fly(toWorld(...c.from), toWorld(...c.at));
+}
+
+function ui() {
+  $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
+  $('#mud').min = MUD.min; $('#mud').max = MUD.max;
+  $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
+    else if (b.dataset.look) look(OPTIONS.find((c) => c.id === b.dataset.look));
+    else if (b.id === 'resetColors') resetColors();
+    else if (b.id === 'toggle') { const c = document.body.classList.toggle('closed'); b.setAttribute('aria-expanded', !c); b.textContent = c ? 'Show panel' : 'Hide panel'; resize(); }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
+    if (t.dataset.paint) paint(t.dataset.paint, +t.value);
+    if (t.id === 'labels') { state.labels = t.checked; refresh(); }
+    if (t.id === 'grid') materials.grid.value = +t.checked;
+    if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
+  });
+  // Styled dropdowns open on an arrow key, so step the color here. Alt+Down still opens the list.
+  $('#paints').addEventListener('keydown', (e) => {
+    const t = e.target, step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!step || t.tagName !== 'SELECT' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const i = t.selectedIndex + step;
+    if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+  $('#mud').addEventListener('input', (e) => { state.options.mud = +e.target.value; rebuild(); });
+  for (const id of ['roofAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
+    state[id] = +e.target.value; rebuild();
+    if (framed && state.view === '3d' && state.level === 'all') { const h = home(); flight = null; persp.position.copy(h.pos); controls.target.copy(h.target); }
+  });
+}
+// Where labels would cover each other, the smaller room's label waits until you zoom in.
+function declutter() {
+  if (!labels.visible) return;
+  const p = camera.projectionMatrix.elements, v = new THREE.Vector3(), placed = [];
+  camera.updateMatrixWorld();
+  for (const s of labels.children.filter((s) => String(s.userData.floor) === state.level).sort((a, b) => b.userData.area - a.userData.area)) {
+    v.copy(s.position).project(camera);
+    const b = { x: v.x, y: v.y, w: s.scale.x * p[0], h: s.scale.y * p[5] };
+    s.visible = v.z < 1 && !placed.some((q) => Math.abs(q.x - b.x) < (q.w + b.w) * 0.44 && Math.abs(q.y - b.y) < (q.h + b.h) * 0.36);
+    if (s.visible) placed.push(b);
+  }
+}
+function resize() { if (state.view === '3d') frame(); else setView(state.view); }
+addEventListener('resize', resize);
+controls.addEventListener('start', () => { flight = null; framed = false; });
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (flight) {
+    flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
+    camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
+  }
+  controls.update(); declutter(); renderer.render(scene, camera);
+});
+
+ui(); resetColors(); rebuild(); frame(); setView('3d', true);
+window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, get camera() { return camera; }, controls, scene, renderer };

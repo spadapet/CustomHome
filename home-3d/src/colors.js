@@ -1,0 +1,68 @@
+// House colors for each dropdown, as they look on screen. The first in each list is the starting color.
+// Bricks list the tones that are mixed at random, then the mortar.
+const list = (...rows) => rows.map(([name, hex, base]) => ({ name, hex, base }));
+const brick = (...rows) => rows.map(([name, mortar, ...tones]) => ({ name, mortar, tones }));
+
+const LIGHT = '#c9c4b8', GRAY = '#a09d97', DARK = '#6a6764';
+
+export const COLORS = {
+  brick: brick(
+    ['Taupe gray', '#aaa59b', '#8b867d', '#7d7871', '#96918a', '#857b73', '#6f6b66'],
+    ['White', '#d9d6ce', '#e6e3dc', '#dedad2', '#ebe8e2'],
+    ['Whitewashed', LIGHT, '#d8d0c4', '#c9b9aa', '#e0dad0', '#bfa796'],
+    ['Cream', '#cfc6b4', '#dbcfb7', '#d2c4a8', '#e2d8c4'],
+    ['Buff', '#c9bda6', '#c8b08a', '#bda27a', '#d2bd9a'],
+    ['Sand', '#c4b8a4', '#b9a184', '#ac9375', '#c5b094'],
+    ['Tan', LIGHT, '#a98a68', '#9c7c5b', '#b59877'],
+    ['Light gray', '#c6c5c1', '#b4b3b0', '#a7a6a4', '#c0bfbc'],
+    ['Medium gray', '#adaca8', '#8a8a8a', '#7c7c7d', '#979796'],
+    ['Blue gray', '#a9abac', '#74797e', '#676d73', '#82878b'],
+    ['Charcoal', '#7f7d7a', '#4c4b4b', '#414142', '#585655'],
+    ['Black', '#5a5958', '#2d2c2c', '#262626', '#363534'],
+    ['Greige', '#bdb6aa', '#a39889', '#968b7c', '#b0a698'],
+    ['Mushroom', '#b3aa9e', '#8f8072', '#827365', '#9b8d80'],
+    ['Light brown', '#bdb09f', '#957356', '#87664a', '#a18064'],
+    ['Chestnut', GRAY, '#73503b', '#664533', '#805b45'],
+    ['Dark brown', '#8d857c', '#4f3a2e', '#443127', '#5b4538'],
+    ['Classic red', '#b9ae9f', '#8c4636', '#7e3c2e', '#985342'],
+    ['Deep red', GRAY, '#6f2f28', '#622822', '#7c3a31'],
+    ['Burgundy', DARK, '#54272a', '#492023', '#603034'],
+    ['Rose', LIGHT, '#ad7b6b', '#a06f60', '#b98a7a'],
+    ['Orange red', LIGHT, '#ab5f3f', '#9d5436', '#b76d4c'],
+    ['Old Chicago blend', '#bfb5a6', '#99604c', '#c0a48c', '#7a4a3c', '#ad7b62', '#d0c0ae'],
+    ['Autumn blend', '#a89d8e', '#8c5138', '#6b4030', '#a67650', '#54382d'],
+  ),
+  stucco: list(
+    ['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Ivory', '#e6dcc4'], ['Linen', '#d9cdb8'], ['Sand', '#cdb995'], ['Tan', '#b39b7b'], ['Khaki', '#a2946f'],
+    ['Greige', '#b5aa9b'], ['Taupe', '#8f8274'], ['Mushroom', '#a3958a'], ['Mocha', '#76604f'], ['Chocolate', '#4a372c'],
+    ['Pale gray', '#d3d3d0'], ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#666b70'], ['Charcoal', '#45484b'], ['Black', '#262728'],
+    ['Pale sage', '#b9bfa9'], ['Sage', '#8d9880'], ['Olive', '#69694b'], ['Forest green', '#36483b'],
+    ['Pale blue', '#b7c5cc'], ['Dusty blue', '#7f95a3'], ['Slate blue', '#54697a'], ['Navy', '#29384a'],
+    ['Pale yellow', '#e3d5a1'], ['Terracotta', '#b0694b'], ['Barn red', '#7a3029'],
+  ),
+  // No color of its own means it follows the dormers.
+  batten: list(
+    ['Walnut', '#553a28'], ['Same as dormers'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Cream', '#c4b397'], ['Natural pine', '#c69a62'], ['Honey oak', '#ad7a42'], ['Cedar', '#96603a'], ['Redwood', '#7c4430'],
+    ['Chestnut', '#6b452d'], ['Dark walnut', '#3d2a1e'], ['Espresso', '#2b1f19'], ['Driftwood', '#94877a'], ['Weathered gray', '#7b7873'], ['Charcoal', '#45484b'], ['Black', '#262728'],
+  ),
+  garage: list(
+    ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
+    ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
+    ['Natural cedar', '#a0683f'], ['Golden oak', '#ae7b41'], ['Cherry', '#74382a'], ['Walnut', '#553a28'], ['Espresso', '#2f221b'],
+    ['Sage', '#8d9880'], ['Hunter green', '#2f4438'], ['Slate blue', '#54697a'], ['Navy', '#29384a'], ['Barn red', '#7a3029'],
+  ),
+  frame: list(
+    ['Dark brown', '#311c11'], ['Black', '#1b1b1c'], ['Dark bronze', '#352d26'], ['Bronze', '#564738'], ['Espresso', '#241a16'], ['Chestnut', '#613c26'], ['Natural wood', '#a1703f'], ['Cherry', '#6e3325'],
+    ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Clay', '#8f7f6d'],
+    ['Silver', '#b4b7b9'], ['Medium gray', '#808284'], ['Charcoal', '#404346'], ['Forest green', '#2f4438'], ['Slate blue', '#4d6172'], ['Navy', '#243243'], ['Burgundy', '#4f2226'],
+  ),
+  shingle: list(
+    ['Charcoal brown', '#3f3c39'], ['Black', '#262627'], ['Charcoal', '#3b3d40'], ['Pewter gray', '#66686a'], ['Light gray', '#8d8e8e'], ['Silver birch', '#a9a8a3'], ['Slate blue', '#4a5765'], ['Weathered wood', '#625a4e'], ['Driftwood', '#786c5c'],
+    ['Taupe', '#6d6359'], ['Barkwood', '#51453a'], ['Dark brown', '#3a2d25'], ['Hickory', '#5c4331'], ['Cedar', '#80583a'], ['Desert tan', '#9c8768'], ['Hunter green', '#36473c'], ['Sage gray', '#6c7365'], ['Terracotta', '#8f5038'], ['Brick red', '#6b352c'], ['Burgundy', '#48292a'],
+  ),
+  walk: list(
+    ['Warm gray', '#9f907a', '#baa88c'], ['Light concrete', '#c3c1bb'], ['Concrete gray', '#a19f9a'], ['Dark concrete', '#74736f'], ['Limestone', '#d3c8b0'], ['Ivory', '#ded6c4'], ['Sandstone', '#c0a680'], ['Buff', '#cbb28a'], ['Tan', '#a68c6b'],
+    ['Travertine', '#c9b69b'], ['Silver gray', '#b0b1b0'], ['Granite gray', '#868787'], ['Slate gray', '#5e6468'], ['Bluestone', '#66737d'], ['Charcoal', '#484a4c'], ['Black', '#2c2d2e'],
+    ['Flagstone brown', '#7e6853'], ['Dark brown', '#54422f'], ['Brick red', '#8a4a39'], ['Terracotta', '#ab6a4b'], ['Rose', '#ad8577'], ['Sage gray', '#868d7c'],
+  ),
+};

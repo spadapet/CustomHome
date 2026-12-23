@@ -1,0 +1,176 @@
+// House data in feet, measured from the vector linework of the 12.18.26 plan PDFs.
+// Front openings, dormers, porch and roof follow the architect's front elevation (sheet A40, drawing 2).
+// x runs left to right on the sheet (north to south), y runs rear to front (east to west).
+// The origin is the rear-left outside face of brick. z = 0 is the first-floor finish.
+
+export const FLOOR2 = (17 * 7.25) / 12;
+export const CEIL = 9;
+export const PLATE2 = FLOOR2 + CEIL;
+export const GRADE = -1.9;
+export const GARAGE_FLOOR = -1.75;
+export const STUD = 0.58; // interior face of brick to interior face of wall, used where walls meet
+export const BRICK = 0.34;
+export const STUCCO = 0.08;
+export const DECK = { x: [32.92, 55.66], y: [33.17, 45], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
+export const PATIO = { x: 16.16, y: -11.66 }; // back porch slab, from the rear-left corner of the house
+export const STEP = 11 / 12; // tread depth of the garage steps
+export const RECESS = 18.05; // near side of the garage door recess in the mud room
+export const TRUCK = { width: 81.2 / 12, length: 232 / 12 };
+
+export const feet = (v) => { const n = Math.round(Math.abs(v) * 12); return `${Math.floor(n / 12)}'-${n % 12}"`; };
+
+// `at` and `from` are [x, y, z] for the Show button. `level` is the floor view it opens.
+export const OPTIONS = [
+  { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
+  { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', at: [7, 26.5, 2], from: [26, 40, 26] },
+  { id: 'garageDoors', level: 'all', title: 'Garage doors 8" to the left', at: [45, 47, 3], from: [50, 88, 10] },
+  { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
+  { id: 'deck', level: 'all', title: 'Deck above the garage', on: true, at: [44, 40, 12], from: [50, 84, 30] },
+  { id: 'dormerTrim', level: 'all', title: 'Vertical wood trim on the dormers', at: [24, 50, 15], from: [34, 88, 20] },
+  { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', at: [43.5, 17, 1], from: [57, 30, 25] },
+];
+export const MUD = { min: 72, max: 96 }; // mud room width in inches, starting from the plan's 6'-0"
+
+const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, units, s: sill, h: head });
+
+const picture = (a, b) => ({ kind: 'picture', units: 3, a, b, s: 0.25, h: 8 });
+const sash = (a, b, units, sill = 1.7) => ({ ...win(a, b, units, sill, 8), plain: true });
+const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 7 });
+const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 7 });
+const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 7.5 });
+
+export function garageLayout(o) {
+  const d = o.garageDoors ? -8 / 12 : 0;
+  const doors = [[34.91 + d, 43.92 + d], [45 + d, 54 + d]];
+  return { doors, mid: doors.map(([a, b]) => (a + b) / 2) };
+}
+
+export function buildPlan(o) {
+  const dz = o.dining ? -1 : 0;
+  const py = -4 / 12; // pantry 8'-0" deep instead of the 8'-4" drawn
+  // A wider mud room moves the kitchen wall left. The kitchen and dining room move with it, so the sink counter keeps its 8 ft.
+  const m = (o.mud - MUD.min) / 12;
+  const nook = Math.max(0, m - 5 / 12); // the fridge wall has 5" to spare before the study wall has to move
+  const inset = 2 * STEP; // how far the garage door sits inside the mud room
+  const g = garageLayout(o);
+
+  const ext1 = [
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(4.02, 6.02), win(16.4, 18.4), win(24.33, 28.84, 2), win(33.42, 35.42, 1, 4), win(41.25, 47.74, 2)] },
+    { side: 'E', f: 0.33, a: 0.34, b: 17.08 - m, e1: -0.91, ops: [win(2.85 - Math.min(m, 1.5), 11.85 - Math.min(m, 1.5), 3), { kind: 'glassDoor', a: 12.95 - m, b: 15.95 - m, s: 0, h: 8 }] },
+    { side: 'N', f: 16.5 - m, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [] },
+    { side: 'E', f: -4.67 + dz, a: 16.5 - m, b: 31.67 - m, ops: [win(19.58 - m, 28.59 - m, 3)] },
+    { side: 'S', f: 31.67 - m, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [] },
+    { side: 'E', f: 0.33, a: 31.09 - m, b: 55.66, e0: -0.92, ops: [win(32.21 - m, 38.54 - m, 2, 3.5), win(44.33, 50.66, 2, 3.5)] },
+    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(4.67, 6.67, 1, 3.5), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 7 }] },
+    { side: 'W', f: 46.66, a: 32.0, b: 55.66, e0: -0.92, ops: g.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
+    { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), { kind: 'entry', a: 13.25, b: 19.92, s: 0, spring: 7.75, crown: 8.4, h: 8.45 }, picture(22.7, 30.3)] },
+  ];
+
+  const int1 = [
+    ['y', 39.25 - m, 39.67 - m, 0.91, 21.84, [cased(3.34, 6.0), cased(16.34, 19.0)]],
+    ['x', 9.25 + py, 9.83 + py, 39.67 - m, 55.08],
+    ...(o.dropSteps ? [
+      ['y', 45.66, 46.25, 9.67 + py, RECESS],
+      ['x', RECESS - 0.5, RECESS, 45.66 - inset, 46.25],
+      ['y', 45.66 - inset, 46.25 - inset, RECESS, 22.42, [door(18.5, 21.5, 'b', -1)]],
+    ] : [['y', 45.66, 46.25, 9.67 + py, 22.42, [door(18.5, 21.5, 'b', -1)]]]),
+    ['x', 21.84, 22.42, 29.83 - nook, 46.25],
+    ['y', 29.83 - nook, 30.25 - nook, 19.34, 22.25],
+    ['x', 19.34, 19.75, 19.58, 30.25 - nook, [cased(23.0, 26.84)]],
+    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(39.41, 42.08, 'a', 1)]],
+    ['y', 32.0, 32.58, 21.84, 51.08],
+    ['x', 28.84, 29.25, 20, 32],
+    ['y', 23.0, 23.42, 29.25, 31.0],
+    ['y', 28.58, 29.0, 29.25, 35.0, [cased(31.75, 34.25)]],
+    ['x', 34.42, 34.83, 20, 32, [door(24.08, 26.75, 'a', 1)]],
+    ['y', 23.34, 23.75, 34.83, 39.09, [cased(35.17, 38.17)]],
+    ['x', 38.66, 39.09, 20, 23.75],
+    ['y', 27.08, 27.5, 34.83, 39.09],
+    ['x', 38.66, 39.09, 27.08, 32, [door(29.0, 31.67, 'b', 1)]],
+    ['x', 31.25, 31.66, 0.92, 13.92],
+    ['y', 7.0, 7.42, 31.66, 37.67, [door(34.67, 37.33, 'b', -1)]],
+    ['x', 33.91, 34.34, 7.42, 13.92, [pair(8.46, 12.46, 1)]],
+    ['y', 13.5, 13.92, 31.25, 34.34],
+    ['x', 37.67, 38.08, 0.92, 13.58],
+    ['y', 13.17, 13.58, 37.67, 51.08, [pair(41.91, 47.25, 1, true)]],
+  ];
+
+  const w2 = (a, b, units = 1, sill = 2.5) => win(a, b, units, sill, 7.5);
+  const bay4 = o.squareCorners ? [0.34, 13.67] : [1.13, 13.12];
+  const bay3 = o.squareCorners ? [18.92, 32.58] : [20.04, 32.38];
+  const bay5 = [38.25, 50.24]; // same width as bay 4, ending at the laundry wall
+  const ext2 = [
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [w2(5.2, 13.2, 1, 5.5), w2(17, 19), w2(24.24, 28.75, 2), w2(34.16, 36.16, 1, 4)] },
+    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [w2(4.46, 13.13, 3), w2(19.33, 22.32, 1, 4), w2(25.22, 27.23, 1, 4), w2(31.1, 34.1, 1, 5)] },
+    { side: 'S', f: 37.67, a: 0.33, b: 12.07, e0: 0.34, e1: -0.58, ops: [] },
+    { side: 'E', f: 11.49, a: 37.09, b: 55.66, e0: -0.58, ops: [w2(45.49, 48.82, 1, 3.5)] },
+    { side: 'S', f: 55.66, a: 11.49, b: 32.83, ops: [] },
+    { side: 'W', f: 32.83, a: 32.0, b: bay5[0] + STUD, e0: -0.92, e1: -STUD, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 7.5 } : sash(33.8, 36.3, 1, 3.4)] },
+    { side: 'W', f: 32.83, a: bay5[1] - STUD, b: 55.66, e0: -STUD, ops: [sash(51.33, 53.83, 1, 3.4)] },
+    { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [w2(35.16, 37.16, 1, 4.6)] },
+    ...(o.squareCorners ? [] : [
+      { side: 'W', f: 51.66, a: 0.34, b: 1.71, e1: -0.58, ops: [] },
+      { side: 'W', f: 51.66, a: 31.8, b: 32.58, e0: -0.58, ops: [] },
+    ]),
+    { side: 'W', f: 51.66, a: bay4[1] - STUD, b: bay3[0] + STUD, e0: -STUD, e1: -STUD, ops: [sash(15.2, 18, 1)] },
+    ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83]].map(([b, f]) => [b, f, sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2)]).flatMap(([[a, b], f, w]) => [
+      { side: 'W', f, a, b, bottom: 9.7, skin: 'stucco', ops: [w] },
+      { side: 'N', f: a, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'stucco', ops: [] },
+      { side: 'S', f: b, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'stucco', ops: [] },
+    ]),
+  ];
+
+  const int2 = [
+    ['y', 16.92, 17.34, 0.91, 19.91, [door(11.2, 13.87, 'b', 1)]],
+    ['x', 19.49, 19.91, 11.16, 17.34, [door(13.52, 16.19, 'b', -1)]],
+    ['y', 11.16, 11.58, 19.49, 21.91],
+    ['x', 21.5, 21.91, 0.92, 11.58],
+    ['y', 24.25, 24.67, 0.91, 7.33, [door(4.25, 6.58, 'b', 1)]],
+    ['x', 6.91, 7.33, 24.25, 27.67],
+    ['y', 27.67, 28.09, 0.91, 17.08, [door(7.66, 10.33, 'a', 1)]],
+    ['x', 16.66, 17.08, 17.34, 37.08, [pair(30.08, 35.08, 1)]],
+    ['x', 14.25, 14.66, 28.09, 37.08],
+    ['y', 37.08, 37.5, 12.07, 32.25, [door(21.75, 24.41, 'b', 1), door(29.16, 31.83, 'b', 1)]],
+    ['x', 24.83, 25.25, 37.5, 49.66],
+    ['y', 49.66, 50.08, 12.07, 32.25, [door(12.41, 15.08, 'a', 1), door(22.16, 24.5, 'b', -1), door(29.16, 31.83, 'b', -1)]],
+    ['x', 21.41, 21.83, 50.08, 55.08],
+    ['x', 26.83, 27.25, 50.08, 55.08],
+    ['x', 31.24, 31.66, 0.92, 13.25],
+    ['y', 10.42, 10.84, 31.66, 36.66],
+    ['y', 12.83, 13.25, 31.24, 36.66, [door(32.66, 35.33, 'b', 1)]],
+    ['x', 36.66, 37.07, 0.92, 22.08, [door(1.25, 3.92, 'a', 1), door(14.84, 17.51, 'b', 1), door(18.54, 21.21, 'a', 1)]],
+    ['x', 32.25, 32.66, 22.08, 32.0],
+    ['y', 22.08, 22.5, 32.25, 38.08],
+    ['x', 37.66, 38.08, 22.08, 32.0, [door(28.58, 31.25, 'b', 1)]],
+    ['y', 17.78, 18.2, 37.07, 40.08],
+    ['x', 40.08, 40.49, 13.09, 19.5],
+    ['y', 13.09, 13.5, 40.08, 51.07, [door(42.12, 44.78, 'b', 1)]],
+    ['y', 19.09, 19.5, 40.08, 51.07, [door(48.08, 50.75, 'b', -1)]],
+    ['x', 45.12, 45.54, 13.5, 19.09],
+  ];
+
+  // Sizes are width x depth as printed on the plans. Where the plans print none, they are measured from the linework.
+  const rooms1 = [
+    ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - m)} x 21'-0"`], ['DINING', 24 - m, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `12'-1" x 20'-11"`],
+    ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-0"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x 12'-6"`],
+    ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-4"`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ['WIC', 29.8, 37, `4'-6" x 3'-8"`],
+    ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`], ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
+    ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
+  ];
+  const rooms2 = [
+    ['MASTER BEDROOM', 9, 9.2, `16'-0" x 20'-7"`], ['MASTER BATH', 22, 9.5, `10'-4" x 15'-9"`], ['MASTER WIC', 32.6, 7, `9'-0" x 13'-4"`], ['STORAGE', 32.6, 15.6, `9'-0" x 2'-0"`],
+    ['LOFT', 26, 25, `19'-9" x 15'-2"`], ['BEDROOM 2', 43.5, 18.5, `12'-2" x 12'-9"`], ['BATH 2', 52.6, 16.5, `5'-0" x 9'-4"`], ['WIC', 52.6, 24.3, `5'-0" x 5'-0"`],
+    ['LAUNDRY', 43.5, 29.7, `12'-2" x 7'-0"`], ['MECH', 52.6, 29.8, `5'-0" x 5'-0"`], ['BEDROOM 3', 26, 46, `12'-6" x 14'-0"`], ['BEDROOM 4', 6.6, 46, `12'-2" x 15'-0"`],
+    ['BATH 3', 27.5, 35.4, `9'-6" x 5'-0"`], ['BATH 4', 5, 34.8, `9'-6" x 5'-0"`], ['CLOSET', 11.6, 32.6, `2'-0" x 5'-0"`], ['WIC', 16.3, 42.8, `5'-7" x 4'-8"`], ['WIC', 16.3, 48.4, `5'-7" x 5'-6"`],
+    ...(o.deck ? [['DECK', 44.3, 39.5, `22'-7" x 11'-7"`]] : []),
+  ];
+
+  // Living area starts from the totals printed on the plans, which match the space inside the outer walls with the stairs
+  // counted once. The options that move an outer wall or the garage wall adjust it.
+  const bays = bay4[1] - bay4[0] + bay3[1] - bay3[0];
+  const living = [1994 - dz * (31.09 - 17.08) + py * (55.08 - 46.25) - (o.dropSteps ? inset * (21.84 - RECESS + 0.5) : 0), 2005 + (o.squareCorners ? bays - 24.33 : 0)]; // the angled bays total 24.33 ft wide
+  const windows = [ext1, ext2].map((walls) => walls.flatMap((w) => w.ops).reduce((n, q) => n + (q.units ?? 0), 0)); // side-by-side windows count separately
+
+  return { ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, nook, inset, garage: g, rooms1, rooms2, living, windows };
+}

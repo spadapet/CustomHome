@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home 3D model, Plan B 12.18.26</title>
+<style>
+:root{--ink:#20262b;--soft:#59636c;--line:#d5d9dc;--on:#24506e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#cfe0ec}
+#view{position:fixed;inset:0}#view canvas{display:block;touch-action:none}
+#panel{position:fixed;inset:0 auto 0 0;width:340px;background:#fff;overflow-y:auto;padding:58px 18px 24px;border-right:1px solid var(--line)}
+.closed #panel{display:none}
+#toggle{position:fixed;left:18px;top:14px;z-index:3}
+h1{font-size:20px;line-height:1.25;margin:0 0 14px}h2{font-size:15px;margin:22px 0 8px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
+button:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
+:focus-visible{outline:3px solid #e39a2d;outline-offset:2px}
+.row{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}select{width:100%}
+.c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.c input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--on)}.c button{padding:1px 8px;min-height:26px;font-size:13px}
+.field{display:block;margin:12px 0}.field>span{display:flex;justify-content:space-between;margin-bottom:4px}input[type=range]{width:100%;accent-color:var(--on)}
+.check{display:flex;gap:8px;align-items:center;margin:8px 0}.check input{width:16px;height:16px;accent-color:var(--on)}
+.paint{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;margin:10px 0}.paint[hidden]{display:none}.paint>span{grid-column:1/3}
+.paint i{display:block;width:28px;height:28px;border:1px solid #aab2b8;border-radius:5px}
+@supports(appearance:base-select){select,::picker(select){appearance:base-select}select{display:flex;justify-content:space-between;align-items:center}::picker(select){max-height:min(440px,60vh);margin:4px 0;padding:4px;border:1px solid #aab2b8;border-radius:6px;background:#fff;box-shadow:0 6px 20px #0003}
+option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px}option:hover,option:focus{background:#e6edf2}option:checked{font-weight:600}option::checkmark{order:1;margin-left:auto}option i{width:36px;height:22px;flex:none}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
+.note{font-size:13px;color:var(--soft);margin:6px 0}
+#title{position:fixed;right:24px;top:16px;font-size:20px;font-weight:600}
+@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:14px;border-right:0;border-top:1px solid var(--line)}#title{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<button id="toggle" aria-expanded="true" aria-controls="panel">Hide panel</button>
+<div id="title" hidden></div>
+<aside id="panel">
+  <h1>Home 3D model<br>Plan B, 12.18.26</h1>
+  <h2>View</h2>
+  <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button></div>
+  <p class="note">Drag to turn, right-drag to move, scroll to zoom.</p>
+  <h2>Look inside</h2>
+  <div class="row"><button data-level="all">Exterior</button><button data-level="2">2nd floor</button><button data-level="1">1st floor</button></div>
+  <label class="check"><input type="checkbox" id="labels" checked>Room names and sizes</label>
+  <label class="check"><input type="checkbox" id="furniture" checked>Furniture and vehicles</label>
+  <label class="check"><input type="checkbox" id="grid">1' x 1' floor grid</label>
+  <h2 id="sizeTitle">House size</h2>
+  <table aria-labelledby="sizeTitle"><thead><tr><td></td><th scope="col">Living area</th><th scope="col">Windows</th></tr></thead><tbody id="size"></tbody></table>
+  <h2>Roof</h2>
+  <label class="field"><span>Roof angle <output id="angleOut"></output></span><input type="range" id="roofAngle" min="20" max="60" step="1" value="54"></label>
+  <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="34"></label>
+  <h2>Colors</h2>
+  <div id="paints"></div>
+  <button id="resetColors">Reset colors</button>
+  <h2>Options</h2>
+  <div id="options"></div>
+  <label class="field"><span>Mud room width <output id="mudOut"></output></span><input type="range" id="mud" step="1"></label>
+</aside>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

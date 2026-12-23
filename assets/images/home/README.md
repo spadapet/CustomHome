@@ -9,6 +9,11 @@ lights and island pendants were removed. Unused captures retained from the
 original study may still show the previous lighting; they are not current
 home-page illustrations.
 
+The two exterior home-page pictures, `home-3d-front.png` and
+`home-3d-rear.png`, were captured December 23, 2026 from the default view
+settings of [the 3D elevation model](../../../home-3d/index.html) at 1895 x 1101.
+They replace `exterior-threequarter.png` and `exterior-rear-angle.png` there.
+
 The home page is curated to 12 pictures: front and rear angles, both floor
 overviews, kitchen, living room, pantry, mudroom, office, primary bedroom/bath
 and one representative children's bedroom. Clearer pantry and cubby details
@@ -25,7 +30,7 @@ wall edges or neighboring rooms are cropped. Floor overviews retain the
 complete floor. Exterior side/rear fences remain real modeled obstructions;
 the elevated rear angle shows more of the house without hiding the fence.
 
-The home-page figures record their room, floor and interactive camera.
+The indoor home-page figures record their room, floor and interactive camera.
 Links open the corresponding preset; screenshot zoom and angle can differ.
 All images after the first load lazily. No new 3D viewers or animation loops
 are embedded in the home page.

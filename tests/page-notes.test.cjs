@@ -143,6 +143,11 @@ test('room pictures are large, uncropped and linked to their matching 3D views',
     {
       const image = fs.readFileSync(path.resolve(root, path.dirname(page), src));
       assert.ok(image.readUInt32BE(16) >= 1600, `${page}: ${src} must be a large capture`);
+      if (key === 'index' && src.includes('/home-3d-'))
+      {
+        assert.equal(href, 'home-3d/index.html', `${src}: opens the 3D elevation model`);
+        continue;
+      }
       const camera = key === 'index' ? attributes.match(/data-camera="([^"]+)"/)?.[1] : path.basename(src, '.png') === 'upstairs-primary' ? 'upstairs-primary-bedroom' : path.basename(src, '.png');
       assert.ok(camera, `${page}: picture identifies its camera`);
       assert.equal(new URL(href, 'https://example.test/').searchParams.get('view'), camera, `${page}: matching 3D camera`);
@@ -154,10 +159,14 @@ test('home gallery stays curated to distinct exterior, overview and key-room pic
 {
   const home = read('index.html');
   const cameras = [...home.matchAll(/data-camera="([^"]+)"/g)].map(match => match[1]).sort();
-  assert.deepEqual(cameras, ['exterior-threequarter', 'exterior', 'whole', 'kitchen', 'living', 'pantry', 'mudroom-cubbies', 'office', 'upstairs', 'upstairs-primary-bedroom', 'upstairs-primary-bath', 'upstairs-bedroom-3'].sort());
+  assert.deepEqual(cameras, ['whole', 'kitchen', 'living', 'pantry', 'mudroom-cubbies', 'office', 'upstairs', 'upstairs-primary-bedroom', 'upstairs-primary-bath', 'upstairs-bedroom-3'].sort());
   assert.doesNotMatch(home, /data-room="[^"]*(?:closet|toilet|mechanical|hall|gallery|loft)[^"]*"/i);
   const images = [...home.matchAll(/<img\b[^>]*src="(assets\/images\/(?:home|rooms)\/[^"]+)"[^>]*>/g)];
   assert.equal(images.length, 12);
+  assert.deepEqual(images.slice(0, 2).map(match => match[1]), ['assets/images/home/home-3d-front.png', 'assets/images/home/home-3d-rear.png']);
+  const article = home.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+  assert.match(article, /^\s*<a class="model-link" href="home-3d\/index\.html">Interactive 3D elevation and floor plan<\/a>/, 'The 3D model link comes first');
+  assert.ok(fs.existsSync(path.join(root, 'home-3d', 'index.html')));
   for (const [index, [tag, src]] of images.entries())
   {
     assert.equal(tag.includes('loading="lazy"'), index > 0, 'Only the first picture loads eagerly');

@@ -40,6 +40,8 @@ assets/
   videos/             Walkthrough video, poster and captions
 scripts/              Asset validation tools
 tests/                Dependency-free regression tests
+home-3d/              Interactive 3D elevation and floor plan, one self-contained page
+  src/                Its source and build script
 ```
 
 HTML pages and design notes retain their existing URLs. Keep imported model
@@ -47,6 +49,17 @@ resources and license records together; do not move their bundled textures
 individually. Saved layout contents and home geometry are unchanged by this
 organization. Restart a preview server started before the reorganization so
 its layout endpoints and asset-cache policy use the current paths.
+
+## Interactive 3D elevation and floor plan
+
+[`home-3d/index.html`](home-3d/index.html) is built from `home-3d/src/` and
+works offline. Edit the source, not the built page, then rebuild:
+
+```powershell
+cd .\home-3d\src
+npm install
+npm run build
+```
 
 ## Room pages
 

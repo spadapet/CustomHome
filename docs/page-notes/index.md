@@ -6,9 +6,13 @@
 
 ## Home gallery - November 30
 
-The home page is curated to 12 large Night-mode pictures: two exterior angles,
+The link at the top of the home page and its two exterior pictures open the
+[interactive 3D elevation and floor plan](../../home-3d/index.html), added
+December 23. The ten indoor pictures below still show the earlier model.
+
+The home page is curated to 12 large pictures: two exterior angles, and in Night mode
 both floor overviews and key-room highlights. Duplicate angles and bedrooms,
-closets, corridors, toilets and mostly empty spaces are omitted. Each retained
+closets, corridors, toilets and mostly empty spaces are omitted. Each indoor
 picture links to its corresponding 3D preset. Camera framing is screenshot-only; geometry, finishes, layouts and
 door poses are unchanged. [Capture provenance](../../assets/images/home/README.md).
 
