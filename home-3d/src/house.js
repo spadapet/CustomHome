@@ -356,6 +356,7 @@ function stairs(B, o) {
   B.box('f2', 'wood', x0 + 7 * run, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
   B.box('f1', 'wood', 1.25, x0, 21.91, 31.24, land - 0.12, land);
   B.box('f1', 'plaster', 1.25, x0, 21.91, 31.24, land - 0.9, land - 0.12);
+  B.box('f1', 'plaster', 1.25, x0, 21.91, 22.3, 0, land - 0.9); B.box('f1', 'plaster', 0.9, 1.25, 21.91, 22.3, 0, land); // wall under the landing, behind the piano
   B.box('base', 'concrete', 0.92, 11.58, 21.91, 31.24, -5.3, -5);
   B.box('base', 'concrete', 0.6, 0.92, 21.6, 31.5, -5.3, -1); B.box('base', 'concrete', 11.58, 11.9, 21.6, 31.5, -5.3, -1);
   B.box('base', 'concrete', 0.6, 11.9, 21.6, 21.91, -5.3, -1); B.box('base', 'concrete', 0.6, 11.9, 31.24, 31.5, -5.3, -1);
@@ -414,23 +415,23 @@ function furniture(B, o, P) {
   const shelf = (x1, y1, x2, y2) => { bx('cabinet', x1, y1, x2, y2, 5.4, 5.5); bx('cabinet', x1, y1, x2, y2, 0, 0.12); bx('cabinet', x1, y1, x2, y2, 2.8, 2.9); };
 
   // First floor
-  bx('sofa', 13.3, 6.7, 16.96, 17.96, 0.3, 1.5); bx('sofa', 9.3, 14.3, 16.96, 17.96, 0.3, 1.5); bx('sofa', 16.2, 6.7, 16.96, 17.96, 1.5, 2.8); bx('sofa', 9.3, 17.2, 16.96, 17.96, 1.5, 2.8);
-  bx('sofa', 13.3, 6.7, 16.96, 7.1, 1.5, 2.2); bx('sofa', 9.3, 14.3, 9.7, 17.96, 1.5, 2.2);
-  bx('table', 8.93, 6.78, 11.17, 11.78, 1.2, 1.4); for (const [x, y] of [[9.1, 7], [10.9, 7], [9.1, 11.5], [10.9, 11.5]]) bx('table', x - 0.1, y - 0.1, x + 0.1, y + 0.1, 0, 1.2);
-  bx('sofa', 4.2, 3.8, 6.9, 6.5, 0.4, 1.5); bx('sofa', 4.2, 3.8, 6.9, 4.4, 1.5, 2.8);
-  bx('dark', 1.26, 16.65, 3.43, 21.65, 0, 2.3); bx('dark', 1.26, 16.65, 2.4, 21.65, 2.3, 4); bx('ceramic', 2.6, 16.9, 3.4, 21.4, 2.3, 2.36); bx('dark', 3.7, 17.53, 4.8, 20.87, 1.4, 1.6);
+  bx('sofa', 10.3, 6.7, 13.96, 17.96, 0.3, 1.5); bx('sofa', 6.3, 14.3, 13.96, 17.96, 0.3, 1.5); bx('sofa', 13.2, 6.7, 13.96, 17.96, 1.5, 2.8); bx('sofa', 6.3, 17.2, 13.96, 17.96, 1.5, 2.8);
+  bx('sofa', 10.3, 6.7, 13.96, 7.1, 1.5, 2.2); bx('sofa', 6.3, 14.3, 6.7, 17.96, 1.5, 2.2);
+  bx('table', 5.93, 6.78, 8.17, 11.78, 1.2, 1.4); for (const [x, y] of [[6.1, 7], [7.9, 7], [6.1, 11.5], [7.9, 11.5]]) bx('table', x - 0.1, y - 0.1, x + 0.1, y + 0.1, 0, 1.2);
+  bx('sofa', 1.2, 3.8, 3.9, 6.5, 0.4, 1.5); bx('sofa', 1.2, 3.8, 3.9, 4.4, 1.5, 2.8);
+  bx('dark', 1.5, 19.68, 6.5, 21.85, 0, 2.3); bx('dark', 1.5, 20.71, 6.5, 21.85, 2.3, 4); bx('ceramic', 1.75, 19.71, 6.25, 20.51, 2.3, 2.36); bx('dark', 2.33, 18.31, 5.67, 19.41, 1.4, 1.6); // piano and bench
   bx('stone', 0.92, 7.87, 1.42, 13.88, 0, 4.6); bx('dark', 1.38, 9.2, 1.46, 12.5, 0.9, 2.9); bx('table', 0.92, 7.7, 1.7, 14.05, 4.6, 4.85);
-  const ty = P.dz, m = P.m;
-  bx('table', 19.61 - m, -0.29 + ty, 28.61 - m, 3.05 + ty, 2.3, 2.5); for (const x of [20.3 - m, 27.9 - m]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
-  for (const x of [20.97, 23.1, 25.3, 27.45].map((x) => x - m)) { chair(x, -1.35 + ty, 1); chair(x, 4.1 + ty, -1); }
-  counter(27.17 - m, 6.88, 31.17 - m, 14.88); counter(32.0 - m, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
-  for (const x of [35.67 - m, 47.5]) basin(x, 2.05, 2.5, 1.5);
+  const ty = P.dz, m = P.m, d = P.d;
+  bx('table', 19.61 - d, -0.29 + ty, 28.61 - d, 3.05 + ty, 2.3, 2.5); for (const x of [20.3 - d, 27.9 - d]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
+  for (const x of [20.97, 23.1, 25.3, 27.45].map((x) => x - d)) { chair(x, -1.35 + ty, 1); chair(x, 4.1 + ty, -1); }
+  counter(28.67 - m, 6.88, 32.67 - m, 14.88); counter(31.13 - d, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
+  for (const x of [35.67 - P.sink, 47.5]) basin(x, 2.05, 2.5, 1.5);
   const k = 39.25 - m, sw = 1.5; // kitchen wall, half the cooktop width
   counter(k - 2.08, 6.34, k, 16.1);
   bx('steel', k - 2.25, 10.88 - sw, k - 0.05, 10.88 + sw, 0.1, 3.08); for (const y of [-0.6, 0.6]) for (const x of [k - 1.65, k - 0.75]) B.cyl(g, 'dark', x, 10.88 + y, 3.08, 3.14, 0.38);
   bx('steel', k - 1.65, 10.88 - sw, k, 10.88 + sw, 5.8, 6.4); bx('steel', k - 0.85, 10.2, k, 11.5, 6.4, 9);
   bx('cabinet', k - 1.05, 6.34, k, 10.88 - sw, 4.6, 7.8); bx('cabinet', k - 1.05, 10.88 + sw, k, 16.1, 4.6, 7.8);
-  const n0 = 30.25 - P.nook, gap = (k - n0 - 8.5) / 4, oven = n0 + 3 + gap * 2;
+  const n0 = 30.25 - m, gap = (k - n0 - 8.5) / 4, oven = n0 + 3 + gap * 2;
   for (const [x, w] of [[n0 + gap, 3], [oven, 2.5], [oven + 2.5 + gap, 3]]) bx('steel', x, 19.4, x + w, 21.84, 0, 7);
   for (const z of [2.2, 4.1]) bx('dark', oven + 0.3, 19.34, oven + 2.2, 19.41, z, z + 1.6);
   for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', 39.67 - m, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
@@ -466,7 +467,7 @@ function shrub(B, x, y, r) {
 
 function site(B, P) {
   const s = new THREE.Shape(); s.absarc(0, 0, 190, 0, Math.PI * 2);
-  const ring = [[0.3, 0.3], [16.4 - P.m, 0.3], [16.4 - P.m, -4.6 + P.dz], [31.7 - P.m, -4.6 + P.dz], [31.7 - P.m, 0.3], [55.7, 0.3], [55.7, 46.7], [32.6, 46.7], [32.6, 51.7], [0.3, 51.7]];
+  const ring = [[0.3, 0.3], [16.4 - P.d, 0.3], [16.4 - P.d, -4.6 + P.dz], [31.7 - P.d, -4.6 + P.dz], [31.7 - P.d, 0.3], [55.7, 0.3], [55.7, 46.7], [32.6, 46.7], [32.6, 51.7], [0.3, 51.7]];
   s.holes.push(new THREE.Path(ring.map(([x, y]) => new THREE.Vector2(x - CX, -(y - CY)))));
   const g = new THREE.ShapeGeometry(s, 64); g.rotateX(-Math.PI / 2); g.translate(0, GRADE, 0); B.add('ground', 'grass', g);
   B.box('base', 'drive', 33.4, 55.6, 47, 82, GRADE - 0.3, GRADE + 0.08);
@@ -480,7 +481,7 @@ function site(B, P) {
   B.box('site', 'ashlar', 0, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', -0.12, 33.03, 52, 57.12, -0.55, -0.3);
   B.box('base', 'walk', 12.6, 20.6, 57, 59.4, GRADE - 0.3, -1.37); B.box('base', 'walk', 12.6, 20.6, 57, 58.2, GRADE - 0.3, -0.83);
   // Back porch, with steps around all three open sides.
-  const px = PATIO.x - P.m, py = PATIO.y, right = px + 0.34;
+  const px = PATIO.x - P.d, py = PATIO.y, right = px + 0.34;
   B.box('site', 'paver', -0.1, px, py - 0.1, 0, GRADE - 0.3, -0.3);
   B.box('site', 'paver', px, right, py - 0.1, -5 + P.dz, GRADE - 0.3, -0.3);
   for (const [d, z] of [[1.2, -0.83], [2.4, -1.37]]) {
@@ -503,7 +504,7 @@ function site(B, P) {
 function floors(B, o, P) {
   const slab = (g, m, x1, y1, x2, y2, z, t) => B.box(g, m, x1, x2, y1, y2, z - t, z);
   const f1 = (x1, y1, x2, y2) => slab('f1', 'wood', x1, y1, x2, y2, 0, 0.95);
-  f1(0.4, 0.4, 17.08, 21.91); f1(17.08, 0.4, 39.67, 21.91); f1(16.6 - P.m, -4.6 + P.dz, 31.6 - P.m, 0.4); f1(39.67, 0.4, 55.6, 9.7 + P.py); f1(11.58, 21.91, 32.3, 31.24); f1(4.91, 21.91, 11.58, 27.25); f1(0.4, 31.24, 32.5, 51.6);
+  f1(0.4, 0.4, 17.08, 21.91); f1(17.08, 0.4, 39.67, 21.91); f1(16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4); f1(39.67, 0.4, 55.6, 9.7 + P.py); f1(11.58, 21.91, 32.3, 31.24); f1(4.91, 21.91, 11.58, 27.25); f1(0.4, 31.24, 32.5, 51.6);
   f1(32.3, 21.91, 46.1, 22.3);
   if (o.dropSteps) {
     const x = 46.25 - P.inset, y = RECESS - 0.25; // the door wall and the wall beside the steps stand on the edges of the floor
@@ -564,8 +565,8 @@ export function buildHouse(o, materials, roofAngle, maxHeight) {
   if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 49, 4.5 / 12, [[56, 'brick']]); deck(B); } // the top meets the deck curb
   else shed(B, [32.9, 56.35], DECK.y[0], 47, 49, 2 / 12, [[56, 'brick']]); // as steep as the window sills above allow
   shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[37.67], [56, 'brick']]);
-  shed(B, [-0.35, 32.35 - P.m], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.m, 'brick'], [32.01 - P.m, 'brick']]); // dining room and back porch
-  B.box('roofLow', 'trim', -0.33, 16.16 - P.m, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
+  shed(B, [-0.35, 32.35 - P.d], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.d, 'brick'], [32.01 - P.d, 'brick']]); // dining room and back porch
+  B.box('roofLow', 'trim', -0.33, 16.16 - P.d, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
   const [[a1], [, b2]] = P.garage.doors; for (const x of [(32.92 + a1 - 0.2) / 2, (b2 + 0.2 + 56) / 2]) lantern(B, 'f1', x, 47, GARAGE_FLOOR + 6.3);
   // Frieze boards under the garage and wing eaves, and across the third dormer at the window head.
   B.box('f1', 'trim', 32.9, 56.05, 46.9, 47.06, 8.45, CEIL - 0.015);

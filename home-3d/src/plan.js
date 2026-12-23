@@ -30,6 +30,7 @@ export const OPTIONS = [
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
 ];
 export const MUD = { min: 72, max: 96 }; // mud room width in inches, starting from the plan's 6'-0"
+export const DINE = { min: 0, max: 36 }; // how far the dining room moves toward the fireplace, in inches
 
 const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, units, s: sill, h: head });
 
@@ -50,17 +51,20 @@ export function buildPlan(o) {
   const py = -4 / 12; // pantry 8'-0" deep instead of the 8'-4" drawn
   // A wider mud room moves the kitchen wall left. The kitchen and dining room move with it, so the sink counter keeps its 8 ft.
   const m = (o.mud - MUD.min) / 12;
-  const nook = Math.max(0, m - 5 / 12); // the fridge wall has 5" to spare before the study wall has to move
+  const stretch = o.dine / 12, d = m + stretch; // the dining room can also move away from the kitchen, which gains the space
+  const rear = Math.min(d, 1.5); // family room windows slide with the dining room, then narrow to fit beside the patio door
+  const sink = m + stretch / 2; // the sink and its window stay centered on the counter
+  const side = win(-3.8 + dz / 2, -0.8 + dz / 2); // one in each side wall of the dining room
   const inset = 2 * STEP; // how far the garage door sits inside the mud room
   const g = garageLayout(o);
 
   const ext1 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(4.02, 6.02), win(16.4, 18.4), win(24.33, 28.84, 2), win(33.42, 35.42, 1, 4), win(41.25, 47.74, 2)] },
-    { side: 'E', f: 0.33, a: 0.34, b: 17.08 - m, e1: -0.91, ops: [win(2.85 - Math.min(m, 1.5), 11.85 - Math.min(m, 1.5), 3), { kind: 'glassDoor', a: 12.95 - m, b: 15.95 - m, s: 0, h: 8 }] },
-    { side: 'N', f: 16.5 - m, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [] },
-    { side: 'E', f: -4.67 + dz, a: 16.5 - m, b: 31.67 - m, ops: [win(19.58 - m, 28.59 - m, 3)] },
-    { side: 'S', f: 31.67 - m, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [] },
-    { side: 'E', f: 0.33, a: 31.09 - m, b: 55.66, e0: -0.92, ops: [win(32.21 - m, 38.54 - m, 2, 3.5), win(44.33, 50.66, 2, 3.5)] },
+    { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8 }] },
+    { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
+    { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.59 - d, 3)] },
+    { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
+    { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [win(32.21 - sink, 38.54 - sink, 2, 3.5), win(44.33, 50.66, 2, 3.5)] },
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(4.67, 6.67, 1, 3.5), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 7 }] },
     { side: 'W', f: 46.66, a: 32.0, b: 55.66, e0: -0.92, ops: g.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
@@ -75,9 +79,9 @@ export function buildPlan(o) {
       ['x', RECESS - 0.5, RECESS, 45.66 - inset, 46.25],
       ['y', 45.66 - inset, 46.25 - inset, RECESS, 22.42, [door(18.5, 21.5, 'b', -1)]],
     ] : [['y', 45.66, 46.25, 9.67 + py, 22.42, [door(18.5, 21.5, 'b', -1)]]]),
-    ['x', 21.84, 22.42, 29.83 - nook, 46.25],
-    ['y', 29.83 - nook, 30.25 - nook, 19.34, 22.25],
-    ['x', 19.34, 19.75, 19.58, 30.25 - nook, [cased(23.0, 26.84)]],
+    ['x', 21.84, 22.42, 29.83 - m, 46.25],
+    ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
+    ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
     ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(39.41, 42.08, 'a', 1)]],
     ['y', 32.0, 32.58, 21.84, 51.08],
     ['x', 28.84, 29.25, 20, 32],
@@ -152,7 +156,7 @@ export function buildPlan(o) {
 
   // Sizes are width x depth as printed on the plans. Where the plans print none, they are measured from the linework.
   const rooms1 = [
-    ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - m)} x 21'-0"`], ['DINING', 24 - m, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `12'-1" x 20'-11"`],
+    ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 1 / 12 + stretch)} x 20'-11"`],
     ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-0"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x 12'-6"`],
     ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-4"`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ['WIC', 29.8, 37, `4'-6" x 3'-8"`],
     ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`], ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
@@ -172,5 +176,5 @@ export function buildPlan(o) {
   const living = [1994 - dz * (31.09 - 17.08) + py * (55.08 - 46.25) - (o.dropSteps ? inset * (21.84 - RECESS + 0.5) : 0), 2005 + (o.squareCorners ? bays - 24.33 : 0)]; // the angled bays total 24.33 ft wide
   const windows = [ext1, ext2].map((walls) => walls.flatMap((w) => w.ops).reduce((n, q) => n + (q.units ?? 0), 0)); // side-by-side windows count separately
 
-  return { ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, nook, inset, garage: g, rooms1, rooms2, living, windows };
+  return { ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, garage: g, rooms1, rooms2, living, windows };
 }

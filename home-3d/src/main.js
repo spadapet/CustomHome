@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
-import { OPTIONS, MUD, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
+import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
 import { buildHouse, toWorld } from './house.js';
 import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.min }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.min, dine: DINE.min }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -85,7 +85,7 @@ function rebuild() {
   const area = house.plan.living.map(Math.round), { windows } = house.plan;
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Whole house', area[0] + area[1], windows[0] + windows[1]]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
-  $('#mud').value = state.options.mud; $('#mudOut').textContent = feet(state.options.mud / 12); $('#mud').setAttribute('aria-valuetext', `${state.options.mud} inches`);
+  for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
   $('#batten-row').hidden = !state.options.dormerTrim;
   const over12 = Math.tan((state.roofAngle * Math.PI) / 180) * 12, pitch = `${+over12.toFixed(1)}:12`;
   $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
@@ -185,7 +185,7 @@ function look(c) {
 
 function ui() {
   $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
-  $('#mud').min = MUD.min; $('#mud').max = MUD.max;
+  for (const [id, r] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), r); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuild(); }); }
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('');
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -210,7 +210,6 @@ function ui() {
     const i = t.selectedIndex + step;
     if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
   });
-  $('#mud').addEventListener('input', (e) => { state.options.mud = +e.target.value; rebuild(); });
   for (const id of ['roofAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
     state[id] = +e.target.value; rebuild();
     if (framed && state.view === '3d' && state.level === 'all') { const h = home(); flight = null; persp.position.copy(h.pos); controls.target.copy(h.target); }
