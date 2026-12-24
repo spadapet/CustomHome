@@ -7,7 +7,7 @@ import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -42,12 +42,13 @@ controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistan
 const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
 for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = k.startsWith('glass') ? 0.6 : 0.25; }
 
-const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway' };
+const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', floor: 'Hardwood floor' };
+const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (part, c) => (c.tones ? average(c.tones) : c.hex ?? COLORS.stucco[state.colors.stucco].hex);
 function paint(part, i) {
   state.colors[part] = i; const c = COLORS[part][i];
-  materials.paint(part, part === 'batten' ? { hex: swatch(part, c) } : c);
+  materials.paint(part, part === 'batten' ? { hex: swatch(part, c) } : part === 'floor' ? { ...c, width: state.floorWidth } : c);
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(part, c);
   if (part === 'stucco' && !COLORS.batten[state.colors.batten]?.hex) paint('batten', state.colors.batten ?? 0);
 }
@@ -186,7 +187,8 @@ function look(c) {
 function ui() {
   $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
   for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuild(); }); }
-  $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('');
+  $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
+    + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
@@ -198,6 +200,7 @@ function ui() {
     const t = e.target;
     if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
+    if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') materials.grid.value = +t.checked;
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }

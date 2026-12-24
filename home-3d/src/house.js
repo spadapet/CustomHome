@@ -89,6 +89,23 @@ function wall(B, group, mat, axis, c1, c2, a, b, z1, z2, ops = []) {
   put(at, b, z1, z2);
 }
 
+const SILL = 5 / 12; // from the inside wall face to the window frame
+const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big front windows are divided
+
+// White inside trim around an opening: flat boards at the sides, and a header with a thin bead below and a projecting cap.
+// `put` takes a span along the wall, a depth out from the wall face, and heights. `jamb` is how deep to line the opening.
+function casing(put, { a, b, s, h }, jamb, floor, { sill = false, posts = [], rails = [] } = {}) {
+  const w = 3.5 / 12, t = 0.02, p = a - w, q = b + w, d = 1 / 16, foot = sill ? Math.max(floor, s - w) : s;
+  const top = h + Math.min(5.5 / 12, floor + CEIL - h - 1 / 12);
+  put(p, a, 0, d, foot, h); put(b, q, 0, d, foot, h);
+  put(p - d / 2, q + d / 2, 0, 0.1, h, h + d); put(p, q, 0, d, h, top); put(p - d, q + d, 0, 2 * d, top, top + 1 / 12);
+  if (jamb) { put(a, a + t, -jamb, 0, s, h); put(b - t, b, -jamb, 0, s, h); put(a, b, -jamb, 0, h - t, h); }
+  if (!sill) return;
+  put(a, b, 0, d, foot, s); put(a, b, -jamb, d, s, s + t);
+  for (const x of posts) put(x - w / 2, x + w / 2, -jamb, d, s, h);
+  for (const y of rails) put(a, b, -jamb, d, y - w / 2, y + w / 2);
+}
+
 // Plastered stud wall with an outside skin, plus its windows and doors.
 function exterior(B, group, w, base, z1, z2) {
   const along = w.side === 'N' || w.side === 'S' ? 'y' : 'x';
@@ -110,10 +127,10 @@ function exterior(B, group, w, base, z1, z2) {
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
   for (const o of ops) {
-    const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', plain = o.plain || along === 'x' && ['picture', 'entry', 'garage'].includes(o.kind);
+    const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = o.plain || along === 'x' && ['picture', 'entry', 'garage'].includes(o.kind);
     const lite = (p, q, r, u, back = 0) => {
-      put('frame', p, p + f, back - 0.22, back + 0.02, r, u); put('frame', q - f, q, back - 0.22, back + 0.02, r, u);
-      put('frame', p + f, q - f, back - 0.22, back + 0.02, u - f, u); put('frame', p + f, q - f, back - 0.22, back + 0.02, r, r + f);
+      put('frame', p, p + f, back - inner, back + 0.02, r, u); put('frame', q - f, q, back - inner, back + 0.02, r, u);
+      put('frame', p + f, q - f, back - inner, back + 0.02, u - f, u); put('frame', p + f, q - f, back - inner, back + 0.02, r, r + f);
       put('glass', p + f, q - f, back - 0.13, back - 0.08, r + f, u - f);
     };
     // Grid bars at the given fractions of a pane.
@@ -134,9 +151,14 @@ function exterior(B, group, w, base, z1, z2) {
       put('stone', a - 0.3, b + 0.3, t - 0.02, t + tr, h - 0.02, h + 0.62);
       if (isWin) put('stone', a - 0.22, b + 0.22, 0, t + 0.12, s - 0.26, s + 0.02);
     }
+    if (o.kind !== 'garage') {
+      const posts = o.kind === 'picture' ? PICTURE.slice(1, 3) : isWin ? Array.from({ length: o.units - 1 }, (_, i) => (i + 1) / o.units) : [];
+      casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), o, STUD - ({ entry: 0.36, slabDoor: 0.3 }[o.kind] ?? inner), base,
+        { sill: isWin, posts: posts.map((k) => a + (b - a) * k), rails: o.kind === 'picture' ? [PICTURE_BAR + base] : [] });
+    }
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {
-      const x = [0, 0.28, 0.71, 1].map((k) => a + (b - a) * k), z = 6.4 + base;
+      const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
       for (let i = 0; i < 3; i++) {
         lite(x[i], x[i + 1], s, z); lite(x[i], x[i + 1], z, h);
         bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]);
@@ -153,6 +175,7 @@ function exterior(B, group, w, base, z1, z2) {
       const y = (p) => w.f + p, m = (a + b) / 2, c = 0.15, d = 6.67;
       const outer = arc(a, b, o.spring, o.crown), inner = arc(a + c, b - c, o.spring - 0.04, o.crown - c);
       B.prism(group, skin, [...outer, [b, h], [a, h]], y(0), y(t));
+      B.prism(group, 'casing', [...outer, [b, h], [a, h]], y(-0.36), y(-0.01));
       B.prism(group, 'frame', [...outer, ...inner.toReversed()], y(-0.3), y(0.05));
       B.prism(group, 'glass', [...inner, [b - c, d + 0.18], [a + c, d + 0.18]], y(-0.18), y(-0.12));
       put('frame', a, a + c, -0.3, 0.05, s, o.spring); put('frame', b - c, b, -0.3, 0.05, s, o.spring); put('frame', a + c, b - c, -0.3, 0.02, d, d + 0.18);
@@ -186,8 +209,12 @@ function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
   const cap = 'cap' + group[1];
   axis === 'x' ? B.box(cap, 'cap', a, b, c1, c2, base + CEIL, base + CEIL + 0.03) : B.box(cap, 'cap', c1, c2, a, b, base + CEIL, base + CEIL + 0.03);
   for (const o of lifted) {
+    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) casing((p, q, r, u, z, y) => {
+      const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
+      axis === 'x' ? B.box(group, 'casing', p, q, d, e, z, y) : B.box(group, 'casing', d, e, p, q, z, y);
+    }, o, jamb, base);
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
-    // Leaves are drawn open at 90 degrees, on the side the plan shows them swinging to.
+    // Leaves are drawn open at 90 degrees, on the side they swing to.
     const leaf = (at, len) => {
       const c = o.swing > 0 ? c2 : c1, d = c + o.swing * len, [p, q] = [Math.min(c, d), Math.max(c, d)], t0 = at - 0.06, t1 = at + 0.06;
       const mat = o.glass ? 'glass' : 'leaf';

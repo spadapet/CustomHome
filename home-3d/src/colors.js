@@ -5,6 +5,9 @@ const brick = (...rows) => rows.map(([name, mortar, ...tones]) => ({ name, morta
 
 const LIGHT = '#c9c4b8', GRAY = '#a09d97', DARK = '#6a6764';
 
+// Floors list the main color, then how much the boards vary around it.
+const floor = (...rows) => rows.map(([name, hex, vary]) => ({ name, hex, vary }));
+
 export const COLORS = {
   brick: brick(
     ['Sand', '#c4b8a4', '#b9a184', '#ac9375', '#c5b094'],
@@ -59,6 +62,12 @@ export const COLORS = {
   shingle: list(
     ['Charcoal brown', '#3f3c39'], ['Black', '#262627'], ['Charcoal', '#3b3d40'], ['Pewter gray', '#66686a'], ['Light gray', '#8d8e8e'], ['Silver birch', '#a9a8a3'], ['Slate blue', '#4a5765'], ['Weathered wood', '#625a4e'], ['Driftwood', '#786c5c'],
     ['Taupe', '#6d6359'], ['Barkwood', '#51453a'], ['Dark brown', '#3a2d25'], ['Hickory', '#5c4331'], ['Cedar', '#80583a'], ['Desert tan', '#9c8768'], ['Hunter green', '#36473c'], ['Sage gray', '#6c7365'], ['Terracotta', '#8f5038'], ['Brick red', '#6b352c'], ['Burgundy', '#48292a'],
+  ),
+  floor: floor(
+    ['Natural hickory', '#b78f64', 1], ['Light hickory', '#c9ab84', 0.8], ['Honey hickory', '#b07c47', 0.9], ['Brown hickory', '#87613f', 0.9], ['Dark hickory', '#5a3f2b', 0.8],
+    ['Natural maple', '#d2b791', 0.35], ['White oak', '#bda380', 0.45], ['Golden oak', '#b3834c', 0.5], ['Red oak', '#b07d5a', 0.5], ['Gunstock', '#8c5836', 0.5], ['Cherry', '#7d4329', 0.5], ['Chestnut', '#6f4a31', 0.6],
+    ['Walnut', '#654a36', 0.7], ['Dark walnut', '#46321f', 0.6], ['Espresso', '#33251c', 0.5], ['Ebony', '#25211e', 0.4],
+    ['Whitewashed', '#d3c9b8', 0.4], ['Greige', '#a59683', 0.5], ['Driftwood', '#8f8170', 0.6], ['Light gray', '#b0aca4', 0.45], ['Weathered gray', '#7d7871', 0.6], ['Charcoal', '#4a4846', 0.5],
   ),
   walk: list(
     ['Warm gray', '#9f907a', '#baa88c'], ['Light concrete', '#c3c1bb'], ['Concrete gray', '#a19f9a'], ['Dark concrete', '#74736f'], ['Limestone', '#d3c8b0'], ['Ivory', '#ded6c4'], ['Sandstone', '#c0a680'], ['Buff', '#cbb28a'], ['Tan', '#a68c6b'],

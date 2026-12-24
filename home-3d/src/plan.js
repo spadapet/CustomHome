@@ -23,7 +23,7 @@ export const feet = (v) => { const n = Math.round(Math.abs(v) * 12); return `${M
 // `at` and `from` are [x, y, z] for the Show button. `level` is the floor view it opens.
 export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
-  { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', at: [7, 26.5, 2], from: [26, 40, 26] },
+  { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', on: true, at: [7, 26.5, 2], from: [26, 40, 26] },
   { id: 'garageDoors', level: 'all', title: 'Garage doors 8" to the left', at: [45, 47, 3], from: [50, 88, 10] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
@@ -103,7 +103,7 @@ export function buildPlan(o) {
     ['x', 33.91, 34.34, 7.42, 13.92, [pair(8.46, 12.46, 1)]],
     ['y', 13.5, 13.92, 31.25, 34.34],
     ['x', 37.67, 38.08, 0.92, 13.58],
-    ['y', 13.17, 13.58, 37.67, 51.08, [pair(41.91, 47.25, 1, true)]],
+    ['y', 13.17, 13.58, 37.67, 51.08, [pair(41.91, 47.25, -1, true)]],
   ];
 
   const w2 = (a, b, units = 1, sill = 2.5) => win(a, b, units, sill, 7.5);
