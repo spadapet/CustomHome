@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './builder.js';
 
 // Small repeatable random numbers, so nothing moves when the model rebuilds.
 export const dice = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -7,7 +7,7 @@ export const dice = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147
 // Furniture shapes shared by the rooms. Everything goes in group `G`.
 export function shapes(B, G) {
   const box = (m, x1, x2, y1, y2, z1, z2) => B.box(G, m, x1, x2, y1, y2, z1, z2);
-  const round = (m, x1, x2, y1, y2, z1, z2, r = 0.03) => B.place(G, m, new RoundedBoxGeometry(x2 - x1, z2 - z1, y2 - y1, r > 0.01 ? 3 : 1, r), (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+  const round = (m, x1, x2, y1, y2, z1, z2, r = 0.03) => B.place(G, m, roundedBox(x2 - x1, z2 - z1, y2 - y1, r > 0.01 ? 3 : 1, r), (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
   const lathe = (m, x, y, z, pts) => B.place(G, m, new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 28), x, y, z);
   const rod = (m, x, y, z1, z2, r) => lathe(m, x, y, z1, [[0.001, 0], [r, 0], [r, z2 - z1], [0.001, z2 - z1]]);
   const ball = (m, x, y, z, r) => B.place(G, m, new THREE.SphereGeometry(r, 20, 14), x, y, z);

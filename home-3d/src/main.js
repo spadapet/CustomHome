@@ -4,14 +4,15 @@ import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { HARDWARE } from './hardware.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
-import { buildHouse, toWorld } from './house.js';
+import { toWorld } from './builder.js';
+import { createHouse } from './house.js';
 import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
 const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', fireplace: 'ledge' }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 $('#view').append(renderer.domElement);
@@ -42,20 +43,25 @@ controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistan
 const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
 for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony'].includes(k) ? 0.06 : 0.25; }
 
+// The picture is drawn only when something in it changes. Sliders can move many times per frame, so the house waits for the next one.
+let drawn = false, waiting = false, afterRebuild = null;
+const redraw = () => { drawn = false; };
+const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
+
 const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (part, c) => (c.tones ? average(c.tones) : c.hex ?? COLORS.stucco[state.colors.stucco].hex);
 function paint(part, i) {
-  state.colors[part] = i; const c = COLORS[part][i];
+  redraw(); state.colors[part] = i; const c = COLORS[part][i];
   materials.paint(part, part === 'batten' ? { hex: swatch(part, c) } : part === 'floor' ? { ...c, width: state.floorWidth } : c);
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(part, c);
   if (part === 'stucco' && !COLORS.batten[state.colors.batten]?.hex) paint('batten', state.colors.batten ?? 0);
 }
-const resetColors = () => Object.keys(PAINTS).forEach((p) => paint(p, 0));
+const resetColors = () => Object.keys(PAINTS).forEach((p) => { if (state.colors[p] !== 0) paint(p, 0); });
 
-let house, labels = new THREE.Group(), marks = new THREE.Group();
-scene.add(labels, marks);
+const house = createHouse(materials), labels = new THREE.Group(), marks = new THREE.Group();
+scene.add(...Object.values(house.groups), labels, marks);
 
 // `text` may have a second line, drawn smaller.
 function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b', align = 0.5 } = {}) {
@@ -73,15 +79,22 @@ function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b'
 }
 const disposeGroup = (g) => { g.traverse((o) => { o.geometry?.dispose(); if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } }); g.clear(); };
 
+// Room labels are made the first time they are shown, and again only when a room's size changes.
+function drawLabels() {
+  const old = new Map(labels.children.map((s) => [s.userData.key, s]));
+  for (const [n, list, z] of [[1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) list.forEach(([text, x, y, size], i) => {
+    const key = [n, i, text, size].join('|'); let s = old.get(key); old.delete(key);
+    if (!s) {
+      s = textSprite(`${text}\n${size}`, 1.25); s.material.sizeAttenuation = false; labels.add(s);
+      Object.assign(s.userData, { key, floor: n, area: size.split('x').reduce((t, d) => t * (parseFloat(d) || 1), size.includes('x') ? 1 : 10) });
+    }
+    s.position.copy(toWorld(x, y, z));
+  });
+  for (const s of old.values()) { s.removeFromParent(); s.material.map.dispose(); s.material.dispose(); }
+}
 
 function rebuild() {
-  if (house) for (const g of Object.values(house.groups)) { scene.remove(g); g.traverse((o) => o.geometry?.dispose()); }
-  house = buildHouse(state.options, materials, state.roofAngle, state.maxHeight);
-  scene.add(...Object.values(house.groups));
-  disposeGroup(labels);
-  for (const [n, list, z] of [[1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) for (const [text, x, y, size] of list) {
-    const s = textSprite(`${text}\n${size}`, 1.25); s.position.copy(toWorld(x, y, z)); s.userData.floor = n; s.userData.area = size.split('x').reduce((t, d) => t * (parseFloat(d) || 1), size.includes('x') ? 1 : 10); s.material.sizeAttenuation = false; labels.add(s);
-  }
+  waiting = false; house.update(state.options, state.roofAngle, state.maxHeight);
   refresh(); drawMarks();
   const area = house.plan.living.map(Math.round), { windows } = house.plan;
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Whole house', area[0] + area[1], windows[0] + windows[1]]]
@@ -95,12 +108,14 @@ function rebuild() {
 }
 
 function refresh() {
+  redraw();
   const g = house.groups, L = state.level, elev = state.view !== '3d' && state.view !== 'top';
   g.roof.visible = L === 'all'; g.roofLow.visible = L !== '1';
   g.f2.visible = L !== '1'; g.cap2.visible = L === '2'; g.furn2.visible = L !== '1' && state.furniture;
   g.cap1.visible = L === '1'; g.furn.visible = state.furniture;
   g.base.visible = !elev;
   labels.visible = state.labels && L !== 'all' && !elev;
+  if (labels.visible) drawLabels();
   labels.children.forEach((s) => {
     s.visible = String(s.userData.floor) === L;
     const h = (state.view === '3d' ? 0.0165 : 1.55) * s.userData.lines; s.scale.set(h * s.userData.aspect, h, 1);
@@ -121,7 +136,8 @@ const VIEWS = {
 };
 
 function drawMarks() {
-  disposeGroup(marks);
+  const key = [state.view, state.level, house.ridge].join(); if (drawMarks.key === key) return;
+  drawMarks.key = key; disposeGroup(marks);
   const v = VIEWS[state.view]; $('#title').textContent = v ? v.name : ''; $('#title').hidden = !v;
   if (!v || state.level !== 'all') return;
   const mat = drawMarks.mat ??= new THREE.LineBasicMaterial({ color: 0x3f4a54, fog: false, depthTest: false });
@@ -137,6 +153,13 @@ function drawMarks() {
   const depth0 = PATIO.y, ends = side ? [depth0 - 26, 57 - 26] : [-28, 28], z = GRADE - 3.2, label = side ? feet(57 - depth0) : "56'-0\"";
   line(P(ends[0], z), P(ends[1], z)); for (const u of ends) line(P(u, z - 0.8), P(u, z + 0.8));
   const s = textSprite(label, 1.7, { bg: '#f5f4f0' }); s.position.copy(P((ends[0] + ends[1]) / 2, z)); marks.add(s);
+}
+
+// Starts building the graphics programs, so they are ready by the time the house is drawn.
+function buildPrograms() {
+  const g = new THREE.BufferGeometry(), all = new THREE.Scene(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(9), n));
+  for (const m of Object.values(materials)) if (m.isMaterial) all.add(new THREE.Mesh(g, m));
+  renderer.compile(all, persp, scene);
 }
 
 let flight = null, framed = true; // framed: the camera is still where a view button put it
@@ -173,7 +196,7 @@ function setLevel(l) { state.level = l; framed = true; if (state.view !== '3d' &
 
 // The panel covers the left edge (the bottom on narrow screens), so the picture is centered in the space left over.
 function frame() {
-  const w = innerWidth, h = innerHeight, pad = panelWidth(), foot = panelHeight();
+  redraw(); const w = innerWidth, h = innerHeight, pad = panelWidth(), foot = panelHeight();
   renderer.setSize(w, h); persp.aspect = w / h; persp.setViewOffset(w, h, -pad / 2, foot / 2, w, h); persp.updateProjectionMatrix();
   const k = ortho.userData.k ?? 0.1; Object.assign(ortho, { left: -(w * k) / 2 - (pad * k) / 2, right: (w * k) / 2 - (pad * k) / 2, top: ((h - foot) * k) / 2, bottom: -((h + foot) * k) / 2 }); ortho.updateProjectionMatrix();
 }
@@ -186,7 +209,7 @@ function look(c) {
 
 function ui() {
   $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
-  for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuild(); }); }
+  for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuildSoon(); }); }
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
   $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${Object.entries(HARDWARE).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === state.options.hardware ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('')}</select></label>`);
@@ -205,7 +228,7 @@ function ui() {
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
     if (t.id === 'hardware' || t.id === 'fireplace') { state.options[t.id] = t.value; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
-    if (t.id === 'grid') materials.grid.value = +t.checked;
+    if (t.id === 'grid') { materials.grid.value = +t.checked; redraw(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
   });
   // Styled dropdowns open on an arrow key, so step the color here. Alt+Down still opens the list.
@@ -217,8 +240,8 @@ function ui() {
     if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
   });
   for (const id of ['roofAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
-    state[id] = +e.target.value; rebuild();
-    if (framed && state.view === '3d' && state.level === 'all') { const h = home(); flight = null; persp.position.copy(h.pos); controls.target.copy(h.target); }
+    state[id] = +e.target.value;
+    rebuildSoon(() => { if (framed && state.view === '3d' && state.level === 'all') { const h = home(); flight = null; persp.position.copy(h.pos); controls.target.copy(h.target); } });
   });
 }
 // Where labels would cover each other, the smaller room's label waits until you zoom in.
@@ -235,18 +258,21 @@ function declutter() {
 }
 function resize() { if (state.view === '3d') frame(); else setView(state.view); }
 addEventListener('resize', resize);
+renderer.domElement.addEventListener('webglcontextrestored', redraw);
 controls.addEventListener('start', () => { flight = null; framed = false; });
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (waiting) { rebuild(); afterRebuild?.(); }
   if (flight) {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
-  controls.update(); declutter(); renderer.render(scene, camera);
+  if (controls.update()) redraw();
+  if (!drawn) { drawn = true; declutter(); renderer.render(scene, camera); }
 });
 
-ui(); resetColors(); rebuild(); frame(); setView('3d', true);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, get camera() { return camera; }, controls, scene, renderer };
+ui(); resetColors(); buildPrograms(); rebuild(); frame(); setView('3d', true);
+window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, get camera() { return camera; }, controls, scene, renderer, redraw };

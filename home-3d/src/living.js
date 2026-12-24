@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './builder.js';
 import { CEIL, HEARTH } from './plan.js';
 import { shapes, cushion, pillow, dice } from './shapes.js';
 
@@ -15,10 +15,14 @@ export function living(B, P, o) {
   const { box, round, lathe, rod, plant, glow, vase, swivel, wovenShade } = shapes(B, G), c = HEARTH;
   const put = (m, geo, x, y, z, smooth) => B.place(G, m, geo, x, y, z, smooth);
   const face = 2.0; // front of the fireplace
-  const back = 17.08 - P.d; // back of the couch, in line with the dining room wall
-  const tip = Math.max(back - 7.66, 5.6); // the couch's side section shortens when it would crowd the fire
+  const back = 17.08; // back of the couch, in line with the dining room wall before it slides
+  const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
 
-  fireplace(o.fireplace); rug(); couch(); chairs(); lampTable(); shades(); tree(); blankets(); piano();
+  B.section('fireplace', [o.fireplace], () => { fireplace(o.fireplace); blankets(); });
+  B.section('sofa', [tip], () => { couch(); lampTable(); }, -P.d);
+  B.section('rug and chairs', [P.d], () => { rug(); chairs(); });
+  B.section('living room shades', P.ext1.slice(0, 2), shades);
+  B.section('tree and piano', [], () => { tree(); piano(); });
 
   // A 48-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
   function fireplace(style) {
@@ -78,8 +82,8 @@ export function living(B, P, o) {
 
   // Runs the wood grain of the piece added last along the fireplace wall.
   function alongWall(m) {
-    const { position: p, uv } = B.parts.get(`${G}|${m}`).at(-1).attributes;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getY(i) - p.getX(i), p.getZ(i));
+    const { count, position: p, uv } = B.last(G, m);
+    for (let i = 0; i < count; i++) { uv[i * 2] = p[i * 3 + 1] - p[i * 3]; uv[i * 2 + 1] = p[i * 3 + 2]; }
   }
 
   // Brass wall lights in the strips between the fireplace and the windows.
@@ -126,7 +130,7 @@ export function living(B, P, o) {
   }
 
   function rug() {
-    const [x1, x2, y1, y2] = [Math.min(4.1, tip - 0.6), back - 1.6, c - 4.5, c + 5.7];
+    const [x1, x2, y1, y2] = [Math.min(4.1, tip - P.d - 0.6), back - P.d - 1.6, c - 4.5, c + 5.7];
     box('rugEdge', x1, x2, y1, y2, 0.021, 0.04);
     B.decal(G, 'rug', [[x1, y2, 0, 0], [x2, y2, 1, 0], [x2, y1, 1, 1], [x1, y1, 0, 1]].map(([x, y, u, v]) => ({ p: [x, y, 0.045], uv: [u, v] })));
   }
@@ -154,7 +158,7 @@ export function living(B, P, o) {
     const lean = (mat, x, y, size, turn, tilt = 0.3) => { 
       const g = pillow(size, 0.52), p = g.attributes.position, uv = [...g.index.array].flatMap((i) => [p.getZ(i), p.getY(i)]); // keeps the pattern straight on the curved cloth
       g.rotateZ(-tilt); g.rotateY(turn); put(mat, g, x, y, top + size * 0.48);
-      B.parts.get(`${G}|${mat}`).at(-1).setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      B.last(G, mat).uv.set(uv);
     };
     const px = cx - 0.62, py = cy + 0.62;
     lean('rust', px, y1 - arm - 0.72, 1.55, 0.12); lean('stripe', px - 0.28, y1 - arm - 1.5, 1.35, -0.1, 0.36); lean('stripe', px - 0.22, y0 + D + 0.3, 1.45, 0.08); lean('moss', px - 0.1, py + 0.35, 1.5, -0.7);
@@ -166,11 +170,11 @@ export function living(B, P, o) {
 
   // Round swivel chairs across from the side of the couch. The second one leaves when the couch comes closer.
   function chairs() {
-    const y = c + 4.55, room = back - 3.66;
+    const y = c + 4.55, room = back - P.d - 3.66;
     swivel(4.75, y, 0, -0.95, 'rust'); if (room > 10.4) swivel(8.55, y, 0, -2.0, 'moss');
   }
   function books(x, y, z, s) {
-    for (const [m, w, d, a] of [['rust', 0.62, 0.86, 0.1], ['cream', 0.56, 0.78, -0.12]]) { const g = new RoundedBoxGeometry(w * s * 1.3, 0.085, d * s * 1.3, 2, 0.012); g.rotateY(a); put(m, g, x, y, z + 0.043); z += 0.087; }
+    for (const [m, w, d, a] of [['rust', 0.62, 0.86, 0.1], ['cream', 0.56, 0.78, -0.12]]) { const g = roundedBox(w * s * 1.3, 0.085, d * s * 1.3, 2, 0.012); g.rotateY(a); put(m, g, x, y, z + 0.043); z += 0.087; }
   }
 
   // Small table and lamp at the open end of the couch.
@@ -247,7 +251,7 @@ export function living(B, P, o) {
     const a = x1 + 0.24, w = (x2 - x1 - 0.48) / 52; // 52 white keys, starting at A
     for (let i = 0; i < 52; i++) { box('ivory', a + i * w + 0.004, a + (i + 1) * w - 0.004, y1 + 0.05, y1 + 0.6, 2.28, key); if (i && [0, 1, 3, 4, 6].includes((i - 1) % 7)) box('dark', a + i * w - w * 0.28, a + i * w + w * 0.28, y1 + 0.23, y1 + 0.6, key, key + 0.04); }
     box('rust', a, x2 - 0.24, y1 + 0.6, y1 + 0.62, 2.28, key + 0.03); round(m, x1 + 0.2, x2 - 0.2, y1 + 0.62, yb + 0.05, 2.25, 2.62, 0.04);
-    const desk = new RoundedBoxGeometry(2.6, 0.95, 0.05, 2, 0.02); desk.rotateX(-0.18); put(m, desk, 4, yb - 0.12, 3.12);
+    const desk = roundedBox(2.6, 0.95, 0.05, 2, 0.02); desk.rotateX(-0.18); put(m, desk, 4, yb - 0.12, 3.12);
     for (const dx of [-0.52, 0.02]) { const sheet = new THREE.BoxGeometry(0.5, 0.68, 0.01); sheet.rotateX(-0.18); put('porcelain', sheet, 4 + dx + 0.25, yb - 0.16, 3.08, false); }
     for (const dx of [-0.24, 0, 0.24]) round('brass', 4 + dx - 0.045, 4 + dx + 0.045, yb - 0.3, yb + 0.02, 0.16, 0.2, 0.015);
     put('leather', cushion(3.3, 0.3, 1.08, 0.09, 0.04), 4, 18.86, 1.5); round(m, 2.42, 5.58, 18.37, 19.35, 1.18, 1.37, 0.02);

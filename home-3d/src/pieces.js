@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './builder.js';
 import { fronts } from './cabinets.js';
 import { CEIL } from './plan.js';
 import { shapes, cushion, pillow, dice } from './shapes.js';
@@ -20,7 +20,7 @@ export function pieces(B, G, base, style) {
     const put = (m, geo, u, v, z, smooth = true) => B.place(G, m, geo.rotateY(turn), ...X(u, v), h + z, smooth);
     const mid = (a, b) => (a + b) / 2;
     const box = (m, u1, u2, v1, v2, z1, z2) => { if (u2 - u1 > 1e-4 && v2 - v1 > 1e-4 && z2 - z1 > 1e-4) put(m, new THREE.BoxGeometry(u2 - u1, z2 - z1, v2 - v1), mid(u1, u2), mid(v1, v2), mid(z1, z2), false); };
-    const round = (m, u1, u2, v1, v2, z1, z2, r = 0.03) => put(m, new RoundedBoxGeometry(u2 - u1, z2 - z1, v2 - v1, r > 0.07 ? 2 : 1, Math.min(r, (u2 - u1) / 2, (v2 - v1) / 2, (z2 - z1) / 2)), mid(u1, u2), mid(v1, v2), mid(z1, z2));
+    const round = (m, u1, u2, v1, v2, z1, z2, r = 0.03) => put(m, roundedBox(u2 - u1, z2 - z1, v2 - v1, r > 0.07 ? 2 : 1, Math.min(r, (u2 - u1) / 2, (v2 - v1) / 2, (z2 - z1) / 2)), mid(u1, u2), mid(v1, v2), mid(z1, z2));
     const lathe = (m, u, v, z, pts, n = 20, long = 1) => put(m, new THREE.LatheGeometry(pts.map(([r, t]) => new THREE.Vector2(r, t)), n).scale(1, 1, long), u, v, z);
     const rod = (m, u, v, z1, z2, r, n = 12) => lathe(m, u, v, z1, [[0.001, 0], [r, 0], [r, z2 - z1], [0.001, z2 - z1]], n);
     const ball = (m, u, v, z, r) => put(m, new THREE.SphereGeometry(r, 14, 10), u, v, z);

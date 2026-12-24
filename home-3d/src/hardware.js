@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './builder.js';
 
 // Styles by group. The first one is the default.
 export const HARDWARE = {
@@ -21,7 +21,7 @@ let detail = 1; // below 1 outside the kitchen, where nobody looks as closely
 const sides = (n) => Math.max(8, Math.round((n * detail) / 2) * 2);
 
 // Pieces are drawn lying along x, standing out along z, with y up, then turned to suit the cabinet.
-const slab = (w, h, d, z, x = 0, r = 0.006) => new RoundedBoxGeometry(w, h, d, 3, r).translate(x, 0, z + d / 2);
+const slab = (w, h, d, z, x = 0, r = 0.006) => roundedBox(w, h, d, 3, r).translate(x, 0, z + d / 2);
 const post = (r, z1, z2, x = 0) => new THREE.CylinderGeometry(r, r, z2 - z1, sides(20)).rotateX(Math.PI / 2).translate(x, 0, (z1 + z2) / 2);
 const turned = (pts) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), sides(32)).rotateX(Math.PI / 2);
 

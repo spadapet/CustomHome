@@ -322,12 +322,12 @@ export function createMaterials(aniso) {
       }`);
   };
   for (const k of ['wood', 'tile', 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
-  const setMap = (part, c, ft) => { const m = M[part]; m.map?.dispose(); m.map = tex(c, ft, aniso); m.color.copy(TINT); m.needsUpdate = true; };
+  const setMap = (part, c, ft) => { const m = M[part], old = m.map; m.map = tex(c, ft, aniso); m.color.copy(TINT); if (old) old.dispose(); else m.needsUpdate = true; };
   const flat = (part, hex, map = '#ffffff') => M[part].color.copy(over(new THREE.Color(hex), new THREE.Color(map))).multiply(TINT);
   const CABINET = ['oak', 'oakAcross', 'oakPanel'], grains = CABINET.map((k) => M[k].map), TOEKICK = over(new THREE.Color('#4a3622'), new THREE.Color(OAK)), SEAM = over(new THREE.Color('#2c2016'), new THREE.Color(OAK));
   const cabinets = ({ hex, grain: stained }) => {
     const c = new THREE.Color(hex), tint = stained ? TINT : PAINT_TINT, face = (stained ? over(c, new THREE.Color(OAK)) : c.clone()).multiply(tint);
-    CABINET.forEach((k, i) => { M[k].map = stained ? grains[i] : null; M[k].color.copy(face).multiplyScalar(k === 'oakPanel' ? (stained ? 0.72 : 0.9) : 1); M[k].needsUpdate = true; });
+    CABINET.forEach((k, i) => { const map = stained ? grains[i] : null; if (!map !== !M[k].map) M[k].needsUpdate = true; M[k].map = map; M[k].color.copy(face).multiplyScalar(k === 'oakPanel' ? (stained ? 0.72 : 0.9) : 1); });
     for (const [k, tone, plain] of [['oakDark', TOEKICK, 0.4], ['gap', SEAM, 0.2]]) { M[k].color.copy(c).multiply(tint); stained ? M[k].color.multiply(tone) : M[k].color.multiplyScalar(plain); }
   };
   // Paints one part with an entry from COLORS.

@@ -1,14 +1,18 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './builder.js';
 import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
-import { CEIL } from './plan.js';
+import { CEIL, MUD } from './plan.js';
+
+const AT = (MUD.start - MUD.min) / 12;
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
 const WALL = 0.91; // inside face of the rear wall
 const SLAB = 0.03; // stone on the walls, thinner than the door and window trim
 
-export function kitchen(B, P, o) {
+export function kitchen(B, plan, o) {
+  // The whole kitchen slides with the mud room wall, so it is drawn for one mud room width and moved into place.
+  const slide = AT - plan.m, P = { m: AT, d: plan.d + slide, sink: plan.sink + slide };
   const k = 39.25 - P.m; // cooktop wall
   const { box, round, lathe, rod, ball, plant, glow } = shapes(B, G);
 
@@ -28,13 +32,18 @@ export function kitchen(B, P, o) {
 
   // Stone on both walls, cut around the openings and the window.
   const passages = [[3.34, 6], [16.34, 19]], wx = [32.21 - P.sink, 38.54 - P.sink], x0 = 31.13 - P.d;
-  let y = WALL;
-  for (const [a, b] of passages) { box('quartz', k - SLAB, k, y, a, 0, CEIL); box('quartz', k - SLAB, k, a, b, 8, CEIL); y = b; }
-  box('quartz', k - SLAB, k, y, 19.4, 0, CEIL);
-  box('quartz', x0, wx[0], WALL, WALL + SLAB, 0, CEIL); box('quartz', wx[1], k, WALL, WALL + SLAB, 0, CEIL);
-  box('quartz', ...wx, WALL, WALL + SLAB, 0, 3.5); box('quartz', ...wx, WALL, WALL + SLAB, 8, CEIL);
+  B.section('kitchen stone', [P.d, P.sink], () => {
+    let y = WALL;
+    for (const [a, b] of passages) { box('quartz', k - SLAB, k, y, a, 0, CEIL); box('quartz', k - SLAB, k, a, b, 8, CEIL); y = b; }
+    box('quartz', k - SLAB, k, y, 19.4, 0, CEIL);
+    box('quartz', x0, wx[0], WALL, WALL + SLAB, 0, CEIL); box('quartz', wx[1], k, WALL, WALL + SLAB, 0, CEIL);
+    box('quartz', ...wx, WALL, WALL + SLAB, 0, 3.5); box('quartz', ...wx, WALL, WALL + SLAB, 8, CEIL);
+  }, slide);
 
-  sinkRun(); cooktopRun(); tallBank(); island();
+  B.section('sink wall', [P.d, P.sink, o.undermount, o.hardware], sinkRun, slide);
+  B.section('cooktop wall', [o.hardware], cooktopRun, slide);
+  B.section('ovens and fridge', [o.fridgePair, o.hardware], tallBank, slide);
+  B.section('island', [o.hardware], island, slide);
 
   function sinkRun() {
     const back = WALL + SLAB, at = 2.93, s = (wx[0] + wx[1]) / 2, [a, b] = [s - 1.5, s + 1.5], dw = b + 2, f = face('+y', at), under = o.undermount, end = x0 + Math.min(1.5, (a - x0) * 0.55);
@@ -150,7 +159,7 @@ export function kitchen(B, P, o) {
 
     // Boards and utensils on one side, oils on the other.
     for (const [yy, len, wide, m, d] of [[c - 2.05, 1.25, 0.72, 'walnut', 0.1], [c - 2.35, 0.95, 0.6, 'board', 0.2]]) {
-      const board = new RoundedBoxGeometry(0.07, len, wide, 3, 0.03); board.rotateZ(-0.12); B.place(G, m, board, wall - d - len * 0.06, yy, TOP + len / 2);
+      const board = roundedBox(0.07, len, wide, 3, 0.03); board.rotateZ(-0.12); B.place(G, m, board, wall - d - len * 0.06, yy, TOP + len / 2);
     }
     const cx = k - 0.75, cy = c - 1.95;
     lathe('crock', cx, cy, TOP, [[0.001, 0], [0.19, 0], [0.2, 0.05], [0.2, 0.52], [0.17, 0.52], [0.17, 0.1], [0.001, 0.1]]);
@@ -233,6 +242,6 @@ export function kitchen(B, P, o) {
       B.beam(G, m, [x - 0.6, q, z - 0.03], [b - 0.1, q, z + 0.92], r * 2); B.beam(G, m, [x + 0.65, y + s * (h - 0.01), 0.62], [x - 0.71, y + s * (h - 0.01), 0.62], r * 1.6);
     }
     B.beam(G, m, [x + 0.65, y - h, 0.62], [x + 0.65, y + h, 0.62], r * 1.8); B.beam(G, m, [x - 0.71, y - h, 0.62], [x - 0.71, y + h, 0.62], r * 1.6);
-    const rest = new RoundedBoxGeometry(0.11, 0.5, h * 2 - 0.06, 3, 0.05); rest.rotateZ(0.1); B.place(G, 'leather', rest, b - 0.02, y, z + 0.68);
+    const rest = roundedBox(0.11, 0.5, h * 2 - 0.06, 3, 0.05); rest.rotateZ(0.1); B.place(G, 'leather', rest, b - 0.02, y, z + 0.68);
   }
 }
