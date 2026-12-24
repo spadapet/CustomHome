@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, TRUCK } from './plan.js';
+import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH, TRUCK } from './plan.js';
 import { kitchen } from './kitchen.js';
 
 const CX = 28, CY = 26;
@@ -470,15 +470,15 @@ function furniture(B, o, P) {
   // First floor
   const ty = P.dz - 1.5, m = P.m, d = P.d;
   const s = 17.08 - d; // back of the couch, in line with the dining room wall
-  const c = 10.88; // middle of the fireplace
+  const c = HEARTH;
   bx('sofa', s - 3.66, c - 5.63, s, c + 5.63, 0.3, 1.5); bx('sofa', s - 7.66, c - 5.63, s, c - 1.97, 0.3, 1.5); bx('sofa', s - 0.76, c - 5.63, s, c + 5.63, 1.5, 2.8); bx('sofa', s - 7.66, c - 5.63, s, c - 4.87, 1.5, 2.8);
   bx('sofa', s - 3.66, c + 5.23, s, c + 5.63, 1.5, 2.2); bx('sofa', s - 7.66, c - 5.63, s - 7.26, c - 1.97, 1.5, 2.2);
   bx('dark', 1.5, 19.68, 6.5, 21.85, 0, 2.3); bx('dark', 1.5, 20.71, 6.5, 21.85, 2.3, 4); bx('ceramic', 1.75, 19.71, 6.25, 20.51, 2.3, 2.36); bx('dark', 2.33, 18.31, 5.67, 19.41, 1.4, 1.6); // piano and bench
-  bx('stone', 0.92, 7.87, 1.42, 13.88, 0, 4.6); bx('dark', 1.38, 9.2, 1.46, 12.5, 0.9, 2.9); bx('table', 0.92, 7.7, 1.7, 14.05, 4.6, 4.85);
+  bx('stone', 0.92, c - 3, 1.42, c + 3, 0, 4.6); bx('dark', 1.38, c - 1.65, 1.46, c + 1.65, 0.9, 2.9); bx('table', 0.92, c - 3.18, 1.7, c + 3.18, 4.6, 4.85);
   const tx = 24.11 - d; // middle of the dining table
-  bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 2.3, tx + 2.3]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
-  for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.95 + ty, 1); chair(x, 3.7 + ty, -1); }
-  chair(tx - 3.65, 1.38 + ty, 1, true); chair(tx + 3.65, 1.38 + ty, -1, true);
+  bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 1.95, tx + 1.95]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
+  for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.29 + ty, 1); chair(x, 3.05 + ty, -1); }
+  chair(tx - 3, 1.38 + ty, 1, true); chair(tx + 3, 1.38 + ty, -1, true); // half of each seat is under the table
   kitchen(B, P, o);
   counter(39.67 - m, 0.95, 55.08, 3.0); basin(47.5, 2.05, 2.5, 1.5); // prep kitchen
   for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', CUBBY, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
@@ -582,7 +582,7 @@ export function buildHouse(o, materials, roofAngle, maxHeight) {
   P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2));
   B.box('roofLow', 'brick', 0, 32.92, 51.66, 52, CEIL, 10.3); // front wall behind the porch roof
   // Fireplace bump-out on the left wall.
-  B.box('f1', 'brick', -0.5, 0.1, 7.87, 13.88, GRADE - 0.15, 8.2); B.box('f1', 'stone', -0.62, 0.1, 7.75, 14, 8.2, 8.5);
+  B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, 8.2, 8.5);
   floors(B, o, P); stairs(B, o); furniture(B, o, P); site(B, P);
 
   // Upper roof: one hip per maximal rectangle of the second-floor outline. When the full slope would pass `maxHeight`,

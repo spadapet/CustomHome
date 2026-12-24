@@ -16,6 +16,7 @@ export const PATIO = { x: 16.16, y: -11.66 }; // back porch slab, from the rear-
 export const STEP = 11 / 12; // tread depth of the garage steps
 export const RECESS = 18.05; // near side of the garage door recess in the mud room
 export const CUBBY = 43.61; // front of the mud room cubbies, in line with the closet's side wall
+export const HEARTH = 11.21; // middle of the fireplace, centered between its two windows; the plan draws it 4" closer to the rear
 export const TRUCK = { width: 81.2 / 12, length: 232 / 12 };
 
 export const feet = (v) => { const n = Math.round(Math.abs(v) * 12); return `${Math.floor(n / 12)}'-${n % 12}"`; };
@@ -30,7 +31,7 @@ export const OPTIONS = [
   { id: 'dormerTrim', level: 'all', title: 'Vertical wood trim on the dormers', at: [24, 50, 15], from: [34, 88, 20] },
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [34.6, 1.9, 2.7], from: [33.2, 8, 6.8] },
-  { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', at: [34.25, 19.5, 3.9], from: [32.6, 6, 7.4] },
+  { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', on: true, at: [34.25, 19.5, 3.9], from: [32.6, 6, 7.4] },
 ];
 export const MUD = { min: 72, max: 96, start: 78 }; // mud room width in inches; the plan has 6'-0"
 export const DINE = { min: 0, max: 36, start: 6 }; // how far the dining room moves toward the fireplace, in inches
