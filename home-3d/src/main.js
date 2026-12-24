@@ -102,9 +102,9 @@ function setDormer(k, v) {
 const DORMER_VIEW = { id: 'dormers', level: 'all', at: [27, 48, 17], from: [36, 92, 21] };
 function dormerPanel() {
   const options = (all) => Object.entries(all).map(([id, name]) => `<option value="${id}">${name}</option>`).join(''), field = (k, label, list) => `<label class="field"><span>${label}</span><select id="dormer-${k}" data-dormer="${k}">${list}</select></label>`;
-  const groups = Object.entries(Object.groupBy(Object.entries(STYLES), ([, s]) => s.group)).map(([g, list]) => `<optgroup label="${g}">${options(Object.fromEntries(list.map(([id, s]) => [id, s.name])))}</optgroup>`).join('');
+  const grouped = (all) => Object.entries(Object.groupBy(Object.entries(all), ([, s]) => s.group)).map(([g, list]) => `<optgroup label="${g}">${options(Object.fromEntries(list.map(([id, s]) => [id, s.name])))}</optgroup>`).join(''), groups = grouped(STYLES);
   const color = (k) => `<label class="paint" id="dormer-${k}-color"><span>${DORMER_PARTS[k]}</span><i></i><select data-dormer-color="${k}"></select></label>`;
-  $('#dormers').innerHTML = `<div class="field"><span><label for="dormer-look">Look</label><button data-look="dormers" aria-label="Show: Dormers">Show</button></span><select id="dormer-look"><option value="">Custom</option>${options(Object.fromEntries(Object.entries(LOOKS).map(([id, l]) => [id, l.name])))}</select></div>`
+  $('#dormers').innerHTML = `<div class="field"><span><label for="dormer-look">Look</label><button data-look="dormers" aria-label="Show: Dormers">Show</button></span><select id="dormer-look"><option value="">Custom</option>${grouped(LOOKS)}</select></div>`
     + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
     + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
     + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim');

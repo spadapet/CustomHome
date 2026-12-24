@@ -239,7 +239,7 @@ const PRINTS = {
 };
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
-const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55); // the full tint turns pale paint blue in the kitchen
+const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55), SHINY_TINT = new THREE.Color().setRGB(1.48, 1.59, 1.78); // the full tint turns pale paint blue in the kitchen, and metal and glaze blue outside
 export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
@@ -349,12 +349,12 @@ export function createMaterials(aniso) {
   M.tone = (part, c) => { c.roof ? M[part].color.copy(M.trim.color) : flat(part, c.hex); M[part + 'Shade']?.color.copy(M[part].color).multiplyScalar(0.4); };
   // Covers the dormer walls ('clad') or gables ('gable') with a drawn material, in an entry from its color list.
   const drawn = new Map();
-  M.cover = (part, { art, rough = 0.9, metal = 0 }, c) => {
+  M.cover = (part, { art, rough = 0.9, metal = 0, shine = metal ? 0.02 : 0 }, c) => {
     const m = M[part], tones = c.tones && { mortar: c.mortar, tones: c.tones }, key = art + JSON.stringify(tones ?? ''); let map = drawn.get(key);
     if (!map) { reseed(); const [picture, ft] = art === 'brick' ? [brick(c.tones, c.mortar), [5.33, 5.33]] : siding(art, tones); drawn.set(key, (map = Object.assign(tex(picture, ft, aniso), { own: !!tones }))); }
     if (!m.map) m.needsUpdate = true;
-    m.map = map; m.roughness = rough; m.metalness = metal; m.envMapIntensity = metal ? 0.12 : 0; if (tones) m.color.copy(TINT); else flat(part, c.hex, BASE);
-    M[part + 'Shade'].color.copy(m.color).multiplyScalar(tones ? 0.2 : 0.42);
+    m.map = map; m.roughness = rough; m.metalness = metal; m.envMapIntensity = shine; const tint = shine ? SHINY_TINT : TINT; m.color.copy(tones ? tint : over(new THREE.Color(c.hex), new THREE.Color(BASE)).multiply(tint));
+    M[part + 'Shade'].color.copy(tones ? new THREE.Color(tones.tones[0]).multiply(tint) : m.color).multiplyScalar(tones ? 0.25 : 0.42);
     for (const [k, t] of drawn) if (t.own && t !== M.clad.map && t !== M.gable.map) { t.dispose(); drawn.delete(k); } // stone and brick are drawn per color
   };
   M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;

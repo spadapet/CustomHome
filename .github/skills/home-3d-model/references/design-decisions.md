@@ -25,8 +25,11 @@ anything under "Removed or rejected".
 - **Walls:** brick, including above the garage; no brick on dormer fronts by
   default. The garage dormer is as wide as the left front one (12 ft; the middle
   one is 4" wider) and dormer windows are centered.
-- **Dormers:** 19 wall styles in groups, decorative trim, shutters, flower
-  boxes, color choices and 12 complete looks.
+- **Dormers:** 39 wall styles in groups, decorative trim, shutters, flower
+  boxes, color choices and 43 complete looks. The owner wants plenty of looks
+  that never need repainting, so the "No repainting" groups use only stone, brick,
+  metal, slate, tile, vinyl and composite. Their trim colors assume aluminum,
+  cellular PVC, stone or copper trim. Stucco as on the plan stays the default.
 - **Garage doors:** 17 styles. Default is a carriage house door with arched
   windows. "Plain" is the original look. Wood colors show grain.
 - **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the

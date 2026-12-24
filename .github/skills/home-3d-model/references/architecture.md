@@ -106,7 +106,9 @@ These have their own coordinates. Check them after moving a wall:
   z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors.
 - `dormers.js`: `STYLES` entries have group, name, `art`, `colors`, `relief`, `out`
   and `trim`; `DRESSING` has the trim choices. Entries may add
-  `rough` and `metal`. `siding.js` entries are `[feet wide, feet tall, draw,
+  `rough`, `metal` and `shine` (sky reflection; more than about 0.05 turns light
+  and dark walls blue). `BY_GROUP` holds the complete looks under the headings the
+  Look dropdown shows. `siding.js` entries are `[feet wide, feet tall, draw,
   pixels wide, pixels tall]`; plain ones are gray and then tinted.
 - `baseboards.js`: traces wall edges on a grid, skipping doors, `TILED`
   rectangles, the garage and the outdoors. Stair pieces (`STEPS`) are by hand.
@@ -119,7 +121,7 @@ These have their own coordinates. Check them after moving a wall:
   garage doors and columns: `grain: true` entries use the oak texture, and
   switching needs `needsUpdate`.
 - Dormers use `M.cover` for the wall and gable material and `M.tone` for trim and
-  shutters, not `M.paint`.
+  shutters, not `M.paint`. Shiny walls use `SHINY_TINT`, which is less blue.
 
 ## Page (`main.js`, `template.html`)
 

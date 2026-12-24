@@ -109,9 +109,17 @@ export const DORMER_COLORS = {
     ['Terracotta', '#ad6a4c'], ['Rust', '#8a4b30'], ['Ochre', '#b98b45'], ['Sage', '#8d9880'], ['Slate blue', '#54697a'],
   ),
   metal: list(
-    ['Dark bronze', '#3c332b'], ['Black', '#1f2021'], ['Charcoal', '#45484b'], ['Zinc gray', '#7f868a'], ['Silver', '#b4b8b9'], ['Copper', '#a05f3c'], ['Aged copper', '#6f9a8a'],
-    ['White', '#e6e6e2'], ['Barn red', '#7a3029'], ['Forest green', '#36483b'], ['Slate blue', '#54697a'], ['Navy', '#29384a'],
+    ['Dark bronze', '#3c332b'], ['Black', '#2a2a2a'], ['Charcoal', '#494a4a'], ['Zinc gray', '#7f868a'], ['Silver', '#b4b8b9'], ['Copper', '#a05f3c'], ['Aged copper', '#7a9b8a'],
+    ['White', '#e9e7e1'], ['Barn red', '#7a3029'], ['Forest green', '#36483b'], ['Slate blue', '#54697a'], ['Navy', '#29384a'],
   ),
-  trim: [{ name: 'Same as the roof trim', roof: true, hex: '#f6f3ea' }, ...list(['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da']), { name: 'Same as the walls', walls: true }, ...STAINS, ...PAINT.filter((c) => /^(Greige|Taupe|Medium gray|Slate gray|Charcoal|Black|Sage|Forest green|Slate blue|Navy|Barn red)$/.test(c.name))],
+  steel: brick(['Rust', '#4a2a1b', '#7d4429', '#965431', '#66361f', '#a8653c'], ['Dark rust', '#33211a', '#5a3526', '#6d402b', '#472a20', '#7a4c34'], ['Orange rust', '#5a3018', '#a35a2c', '#b86c37', '#8a4823', '#c47f49']),
+  slate: brick(
+    ['Blue gray', '#2f3439', '#5a646d', '#4d565f', '#68727a', '#535a61'], ['Gray blend', '#37373a', '#6f7072', '#5f6063', '#818283', '#6a6763'], ['Charcoal', '#1f2022', '#414346', '#37393c', '#4c4e51', '#3b3b3c'],
+    ['Gray green', '#33382f', '#68715f', '#5a6354', '#767e6c', '#656860'], ['Plum', '#352d30', '#675659', '#59494d', '#75646a', '#615a5c'], ['Mixed blend', '#33322f', '#5e666c', '#6b6f5e', '#6d5a5a', '#7a7874', '#7c6a56'],
+  ),
+  clay: list(['Terracotta', '#ad6a4c'], ['Red clay', '#8a4a37'], ['Rust', '#7f492f'], ['Sand', '#c9b08c'], ['Cream', '#ddcfb4'], ['Light gray', '#bab7b0'], ['Gray', '#8b8883'], ['Charcoal', '#4c4a48'], ['Moss', '#7a7c62']),
+  glaze: list(['Bottle green', '#39523f'], ['Sage', '#86957c'], ['Teal', '#33656a'], ['Navy', '#26394f'], ['Dusty blue', '#7793a3'], ['White', '#eae8e1'], ['Cream', '#ddcfb0'], ['Honey', '#b07f3c'], ['Oxblood', '#642b28'], ['Charcoal', '#434649'], ['Black', '#26282a']),
+  porcelain: brick(['White marble', '', '#e7e5e0', '#8f8f90', '#a99a84'], ['Cream marble', '', '#ddd2bd', '#a98f6a', '#8c7558'], ['Travertine', '', '#c9b595', '#a58d68', '#e0d2b8'], ['Gray stone', '', '#a3a19c', '#6f6e6c', '#c6c4bf'], ['Charcoal stone', '', '#4d4e50', '#77787a', '#333436'], ['Black marble', '', '#2c2c2c', '#b9b4aa', '#8d7a55']),
+  trim: [{ name: 'Same as the roof trim', roof: true, hex: '#f6f3ea' }, ...list(['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da']), { name: 'Same as the walls', walls: true }, ...list(['Limestone', '#d3c7ad'], ['Dark bronze', '#3c332b'], ['Zinc gray', '#7f868a'], ['Copper', '#a05f3c']), ...STAINS, ...PAINT.filter((c) => /^(Greige|Taupe|Medium gray|Slate gray|Charcoal|Black|Sage|Forest green|Slate blue|Navy|Barn red)$/.test(c.name))],
   shutters: [...PAINT.filter((c) => c.name === 'Charcoal'), ...PAINT.filter((c) => c.name !== 'Charcoal'), ...STAINS],
 };

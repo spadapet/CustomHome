@@ -21,8 +21,28 @@ export const STYLES = {
   cut: { group: 'Stone', name: 'Cut stone', art: 'cut', colors: 'stone', rough: 0.95 },
   ledge: { group: 'Stone', name: 'Stacked ledgestone', art: 'ledge', colors: 'stone', rough: 0.95 },
   field: { group: 'Stone', name: 'Fieldstone', art: 'field', colors: 'stone', rough: 0.95 },
+  slabs: { group: 'Stone', name: 'Smooth stone blocks', art: 'slabs', colors: 'stone', rough: 0.9 },
   brick: { group: 'Brick', name: 'Brick', art: 'brick', colors: 'brick', rough: 0.95 },
+  longBrick: { group: 'Brick', name: 'Long thin brick', art: 'longBrick', colors: 'brick', rough: 0.95 },
+  endBrick: { group: 'Brick', name: 'Stacked upright brick', art: 'endBrick', colors: 'brick', rough: 0.95 },
   seams: { group: 'Metal', name: 'Standing seam metal', art: 'smooth', colors: 'metal', rough: 0.45, metal: 0.2, relief: 'seams', out: 0.12 },
+  flatlock: { group: 'Metal', name: 'Flat metal panels, staggered', art: 'flatlock', colors: 'metal', rough: 0.5, metal: 0.2 },
+  lozenge: { group: 'Metal', name: 'Metal diamonds', art: 'lozenge', colors: 'metal', rough: 0.5, metal: 0.2 },
+  corrugated: { group: 'Metal', name: 'Corrugated metal', art: 'corrugated', colors: 'metal', rough: 0.45, metal: 0.2 },
+  metalPanels: { group: 'Metal', name: 'Large metal panels', art: 'smooth', colors: 'metal', rough: 0.45, metal: 0.2, relief: 'joints', out: 0.015 },
+  steel: { group: 'Metal', name: 'Weathered steel panels', art: 'rust', colors: 'steel', rough: 0.95, relief: 'joints', out: 0.015 },
+  printed: { group: 'Metal', name: 'Wood-look aluminum, horizontal', art: 'printed', colors: 'wood', rough: 0.7 },
+  printedUp: { group: 'Metal', name: 'Wood-look aluminum, vertical', art: 'printedUp', colors: 'wood', rough: 0.7 },
+  slate: { group: 'Slate and tile', name: 'Slate shingles', art: 'square', colors: 'slate', rough: 0.85 },
+  slateRound: { group: 'Slate and tile', name: 'Fish scale slate', art: 'round', colors: 'slate', rough: 0.85 },
+  terracotta: { group: 'Slate and tile', name: 'Terracotta panels', art: 'terracotta', colors: 'clay', rough: 0.9 },
+  glazed: { group: 'Slate and tile', name: 'Glazed tile', art: 'glazed', colors: 'glaze', rough: 0.3, shine: 0.05 },
+  porcelain: { group: 'Slate and tile', name: 'Large porcelain panels', art: 'veined', colors: 'porcelain', rough: 0.4, shine: 0.015, relief: 'joints', out: 0.015 },
+  vinylLap: { group: 'Vinyl and composite', name: 'Vinyl lap siding', art: 'lap', colors: 'paint' },
+  vinylBattens: { group: 'Vinyl and composite', name: 'Vinyl board and batten', art: 'smooth', colors: 'paint', relief: 'battens', out: 0.07 },
+  vinylShakes: { group: 'Vinyl and composite', name: 'Vinyl shakes', art: 'shakes', colors: 'paint' },
+  vinylRound: { group: 'Vinyl and composite', name: 'Vinyl fish scales', art: 'round', colors: 'paint' },
+  composite: { group: 'Vinyl and composite', name: 'Composite boards, vertical', art: 'upright', colors: 'wood' },
 };
 
 // The other choices, in the order the panel shows them.
@@ -36,8 +56,11 @@ export const DRESSING = {
 };
 const PLAIN = { gable: 'same', decor: 'none', eaves: 'none', band: 'none', corners: 'none', window: 'plain', shutters: 'none', boxes: false };
 
-// Ready-made looks: a name, the choices, and a color for each part that is used. Null is the color that suits the walls.
-export const LOOKS = Object.fromEntries(Object.entries({
+// Ready-made looks by group: a name, the choices, and a color for each part that is used. Null is the color that suits the walls.
+// The "No repainting" groups use only materials and trim colors that come without paint or in a factory finish.
+const UPKEEP = 'Stucco, wood and fiber cement', STONE = 'No repainting: stone and brick', METAL = 'No repainting: metal', TILE = 'No repainting: slate and tile', VINYL = 'No repainting: vinyl and composite';
+const BY_GROUP = {
+  [UPKEEP]: {
   plan: ['Stucco, as on the plan', { walls: 'stucco', band: 'third' }, { walls: 'Linen', trim: null }],
   farmhouse: ['Modern farmhouse', { walls: 'battens', decor: 'vent', band: 'all', corners: 'boards' }, { walls: 'Bright white', trim: 'Bright white' }],
   craftsman: ['Craftsman', { walls: 'lap', gable: 'shakes', decor: 'truss', eaves: 'brackets', band: 'all', corners: 'boards', window: 'craftsman' }, { walls: 'Sage', gable: 'Cedar', trim: 'Soft white' }],
@@ -49,8 +72,49 @@ export const LOOKS = Object.fromEntries(Object.entries({
   french: ['French country', { walls: 'stucco', decor: 'round', eaves: 'dentils', band: 'all', corners: 'quoins', window: 'keystone', shutters: 'louvered', boxes: true }, { walls: 'Cream', trim: 'Soft white', shutters: 'Dusty blue' }],
   modern: ['Modern', { walls: 'panels', gable: 'woodHorizontal' }, { walls: 'Charcoal', gable: 'Natural pine', trim: 'Black' }],
   nordic: ['Nordic', { walls: 'woodVertical' }, { walls: 'Charred black', trim: 'Black' }],
+  },
+  [STONE]: {
+  limestone: ['Limestone manor', { walls: 'slabs', decor: 'round', band: 'all', corners: 'quoins', window: 'keystone' }, { walls: 'Limestone', trim: 'Limestone' }],
+  ranch: ['Hill country stone and bronze', { walls: 'cut', gable: 'seams', band: 'all', window: 'craftsman' }, { walls: 'Hill country blend', gable: 'Dark bronze', trim: 'Dark bronze' }],
+  alpine: ['Ledgestone and copper', { walls: 'ledge', gable: 'seams', band: 'all' }, { walls: 'Warm gray blend', gable: 'Copper', trim: 'Copper' }],
+  canyon: ['Rust ledgestone and black metal', { walls: 'ledge', gable: 'metalPanels', decor: 'truss' }, { walls: 'Rust blend', gable: 'Black', trim: 'Black' }],
+  cottage: ['Fieldstone cottage', { walls: 'field', gable: 'slate', decor: 'round', band: 'all', window: 'keystone' }, { walls: 'Warm gray blend', gable: 'Gray blend', trim: 'Limestone' }],
+  granite: ['Granite and zinc', { walls: 'slabs', gable: 'flatlock', band: 'all' }, { walls: 'Granite gray', gable: 'Zinc gray', trim: 'Zinc gray' }],
+  matching: ['Brick to match the house', { walls: 'brick', band: 'all', eaves: 'dentils', window: 'keystone' }, { walls: 'Same as the house', trim: 'Same as the roof trim' }],
+  georgian: ['House brick and limestone', { walls: 'brick', gable: 'slabs', decor: 'round', band: 'all', corners: 'quoins', window: 'keystone' }, { walls: 'Same as the house', gable: 'Limestone', trim: 'Limestone' }],
+  whiteBrick: ['White brick, black trim', { walls: 'brick', window: 'craftsman', decor: 'vent', shutters: 'paneled' }, { walls: 'White', trim: 'Black', shutters: 'Black' }],
+  longBrick: ['Long charcoal brick', { walls: 'longBrick', gable: 'printed' }, { walls: 'Charcoal', gable: 'Honey oak', trim: 'Black' }],
+  endBrick: ['Stacked upright brick', { walls: 'endBrick' }, { walls: 'Cream', trim: 'Dark bronze' }],
+  },
+  [METAL]: {
   industrial: ['Industrial', { walls: 'seams' }, { walls: 'Dark bronze', trim: 'Same as the walls' }],
-}).map(([id, [name, choices, colors]]) => [id, { name, choices: { ...PLAIN, ...choices }, colors }]));
+  whiteMetal: ['White metal farmhouse', { walls: 'seams', decor: 'vent', band: 'all', window: 'craftsman' }, { walls: 'White', trim: 'Bright white' }],
+  zinc: ['Zinc panels', { walls: 'flatlock' }, { walls: 'Zinc gray', trim: 'Charcoal' }],
+  diamonds: ['Zinc diamonds', { walls: 'lozenge', decor: 'round', band: 'all' }, { walls: 'Zinc gray', trim: 'Zinc gray' }],
+  copper: ['Copper diamonds', { walls: 'lozenge', band: 'all' }, { walls: 'Copper', trim: 'Dark bronze' }],
+  verdigris: ['Aged copper', { walls: 'seams', decor: 'round', band: 'all', window: 'craftsman' }, { walls: 'Aged copper', trim: 'Limestone' }],
+  corten: ['Weathered steel', { walls: 'steel' }, { walls: 'Rust', trim: 'Black' }],
+  barn: ['Corrugated barn', { walls: 'corrugated', gable: 'seams', decor: 'star', band: 'all', corners: 'boards' }, { walls: 'Silver', gable: 'Barn red', trim: 'Charcoal' }],
+  aluminum: ['Wood-look aluminum', { walls: 'printed', gable: 'seams' }, { walls: 'Natural pine', gable: 'Black', trim: 'Black' }],
+  blackMetal: ['Black metal and wood look', { walls: 'metalPanels', gable: 'printedUp' }, { walls: 'Black', gable: 'Cedar', trim: 'Black' }],
+  },
+  [TILE]: {
+  slate: ['Blue-gray slate', { walls: 'slate', band: 'all', window: 'craftsman' }, { walls: 'Blue gray', trim: 'Zinc gray' }],
+  storybook: ['Storybook slate and stone', { walls: 'cut', gable: 'slateRound', decor: 'round', eaves: 'scallops', band: 'all', corners: 'quoins', window: 'keystone', boxes: true }, { walls: 'Limestone', gable: 'Mixed blend', trim: 'Limestone' }],
+  terracotta: ['Terracotta', { walls: 'terracotta' }, { walls: 'Terracotta', trim: 'Dark bronze' }],
+  sandTerracotta: ['Sand terracotta and bronze', { walls: 'terracotta', gable: 'metalPanels', band: 'all' }, { walls: 'Sand', gable: 'Dark bronze', trim: 'Dark bronze' }],
+  marble: ['White marble porcelain', { walls: 'porcelain' }, { walls: 'White marble', trim: 'Black' }],
+  darkMarble: ['Dark porcelain and wood look', { walls: 'porcelain', gable: 'printed' }, { walls: 'Black marble', gable: 'Honey oak', trim: 'Black' }],
+  greenTile: ['Green glazed tile', { walls: 'glazed', band: 'all' }, { walls: 'Bottle green', trim: 'Dark bronze' }],
+  },
+  [VINYL]: {
+  vinylFarmhouse: ['Vinyl farmhouse', { walls: 'vinylBattens', gable: 'vinylShakes', decor: 'vent', band: 'all', corners: 'boards' }, { walls: 'Bright white', gable: 'Bright white', trim: 'Bright white' }],
+  vinylCraftsman: ['Vinyl craftsman', { walls: 'vinylLap', gable: 'vinylShakes', decor: 'truss', eaves: 'brackets', band: 'all', corners: 'boards', window: 'craftsman' }, { walls: 'Sage', gable: 'Khaki', trim: 'Soft white' }],
+  vinylCoastal: ['Vinyl coastal', { walls: 'vinylShakes', gable: 'vinylRound', decor: 'round', band: 'all', corners: 'boards', window: 'craftsman', shutters: 'louvered' }, { walls: 'Pale blue', gable: 'Pale gray', trim: 'Bright white', shutters: 'Navy' }],
+  composite: ['Composite and stone', { walls: 'slabs', gable: 'composite', band: 'all' }, { walls: 'Light gray', gable: 'Chestnut', trim: 'Charcoal' }],
+  },
+};
+export const LOOKS = Object.fromEntries(Object.entries(BY_GROUP).flatMap(([group, looks]) => Object.entries(looks).map(([id, [name, choices, colors]]) => [id, { group, name, choices: { ...PLAIN, ...choices }, colors }])));
 
 // Heights: ends of the walls and the window casing's outside edges. C is half the casing's width.
 const Z1 = 9.68, Z2 = PLATE2 - 0.03, S = FLOOR2 + 1.5, H = FLOOR2 + 8.2, C = 2.92, TRIM = 'dormerTrim';
