@@ -426,7 +426,7 @@ function furniture(B, o, P) {
   bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 2.3, tx + 2.3]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
   for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.95 + ty, 1); chair(x, 3.7 + ty, -1); }
   chair(tx - 3.65, 1.38 + ty, 1, true); chair(tx + 3.65, 1.38 + ty, -1, true);
-  counter(28.09 - m, 6.88, 32.09 - m, 14.88); counter(31.13 - d, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
+  counter(28.09 - m, 7.19, 32.09 - m, 15.19); counter(31.13 - d, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
   for (const x of [35.67 - P.sink, 47.5]) basin(x, 2.05, 2.5, 1.5);
   const k = 39.25 - m, sw = 1.5; // kitchen wall, half the cooktop width
   counter(k - 2.08, 6.34, k, 16.1);
