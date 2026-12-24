@@ -93,7 +93,7 @@ export function createMaterials(aniso) {
     cabinet: std({ color: 0xe9e6de, roughness: 0.6 }), counter: std({ color: 0x8d8f90, roughness: 0.3 }), ceramic: std({ color: 0xfbfbf9, roughness: 0.25 }), water: std({ color: 0xa9cfdc, roughness: 0.1 }),
     sofa: std({ color: 0x7c8b98, roughness: 1 }), chair: std({ color: 0x54483d }), table: std({ color: 0x7a5233, roughness: 0.6 }), bed: std({ color: 0xaebccb, roughness: 1 }),
     car: std({ color: 0x5b7286, roughness: 0.35, metalness: 0.4 }), truck: std({ color: 0x8c2f2b, roughness: 0.35, metalness: 0.4 }), carGlass: std({ color: 0x20262b, roughness: 0.1, metalness: 0.5 }),
-    shrub: std({ color: 0x4d6b38, roughness: 1 }), leafy: std({ color: 0x5b7b41, roughness: 1 }), bark: std({ color: 0x6b5646, roughness: 1 }),
+    shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
   M.shingle.side = THREE.DoubleSide;
   M.stucco.side = M.trim.side = THREE.DoubleSide;

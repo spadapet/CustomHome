@@ -99,7 +99,7 @@ function refresh() {
   g.roof.visible = L === 'all'; g.roofLow.visible = L !== '1';
   g.f2.visible = L !== '1'; g.cap2.visible = L === '2'; g.furn2.visible = L !== '1' && state.furniture;
   g.cap1.visible = L === '1'; g.furn.visible = state.furniture;
-  g.trees.visible = state.view === '3d'; g.base.visible = !elev;
+  g.base.visible = !elev;
   labels.visible = state.labels && L !== 'all' && !elev;
   labels.children.forEach((s) => {
     s.visible = String(s.userData.floor) === L;

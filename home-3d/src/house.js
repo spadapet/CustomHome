@@ -522,14 +522,6 @@ function site(B, P) {
   }
   for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.7, 1.0 + 0.12 * Math.sin(x * 3));
   for (const y of [4, 22, 32, 45]) shrub(B, -2, y, 1.3 + 0.2 * Math.sin(y)); for (const y of [27, 32, 37, 42]) shrub(B, 57, y, 0.85 + 0.08 * Math.sin(y));
-  for (const [x, y, h] of [[-22, 66, 24], [-26, 20, 30], [-20, -24, 27], [14, -44, 32], [46, -40, 28], [78, -22, 30], [82, 24, 26], [80, 66, 23]]) {
-    B.cyl('trees', 'bark', x, y, GRADE, h * 0.45, 0.75, 0.4, 10);
-    for (let i = 0; i < 5; i++) {
-      const r = h * (0.24 - i * 0.018), t = new THREE.IcosahedronGeometry(r, 2), p = t.attributes.position;
-      for (let k = 0; k < p.count; k++) { const q = 1 + 0.09 * Math.sin(p.getX(k) * 1.7 + i) * Math.sin(p.getY(k) * 1.9 + x) * Math.cos(p.getZ(k) * 1.5); p.setXYZ(k, p.getX(k) * q, p.getY(k) * q, p.getZ(k) * q); }
-      const w = toWorld(x + Math.sin(i * 2.4) * h * 0.13, y + Math.cos(i * 2.4) * h * 0.13, h * (0.5 + i * 0.09)); t.translate(w.x, w.y, w.z); B.add('trees', 'leafy', t, true);
-    }
-  }
 }
 
 function floors(B, o, P) {
@@ -566,7 +558,7 @@ function floors(B, o, P) {
 // `maxHeight` is the highest the roof may go, in feet above grade.
 export function buildHouse(o, materials, roofAngle, maxHeight) {
   const P = buildPlan(o), B = new Builder(), pitch = Math.tan((roofAngle * Math.PI) / 180), low = 3 / 12, ov = 1.25;
-  const groups = Object.fromEntries(['ground', 'site', 'trees', 'base', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof'].map((n) => [n, new THREE.Group()]));
+  const groups = Object.fromEntries(['ground', 'site', 'base', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof'].map((n) => [n, new THREE.Group()]));
 
   P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0));
   P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2));
