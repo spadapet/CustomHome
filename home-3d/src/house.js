@@ -388,16 +388,18 @@ function stairs(B, o) {
   B.box('base', 'concrete', 0.6, 0.92, 21.6, 31.5, -5.3, -1); B.box('base', 'concrete', 11.58, 11.9, 21.6, 31.5, -5.3, -1);
   B.box('base', 'concrete', 0.6, 11.9, 21.6, 21.91, -5.3, -1); B.box('base', 'concrete', 0.6, 11.9, 31.24, 31.5, -5.3, -1);
   for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [1, x0 + 7 * run, 31.17, 31.35], [x0 + 7 * run - 0.1, x0 + 7 * run + 0.08, dn[0] - 0.05, 31.24], [x0 + 7 * run, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
-  const rail = (p, q, g = 'f1') => {
-    B.beam(g, 'handrail', [p[0], p[1], p[2] + 3], [q[0], q[1], q[2] + 3], 0.2, 0.16);
-    const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.42));
-    for (let i = 0; i <= n; i++) { const t = i / n, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t, z = p[2] + (q[2] - p[2]) * t, k = i === 0 || i === n ? 0.13 : 0.03; B.box(g, k > 0.1 ? 'handrail' : 'metal', x - k, x + k, y - k, y + k, z, z + (k > 0.1 ? 3.15 : 3)); }
+  // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and the posts drop to the treads.
+  const rail = (p, q, { g = 'f1', drop = 0 } = {}) => {
+    const up = (v, h) => [v[0], v[1], v[2] + h], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3.6)), k = 0.065;
+    B.beam(g, 'handrail', up(p, 3), up(q, 3), 0.2, 0.14);
+    for (let i = 1; i <= 7; i++) B.beam(g, 'metal', up(p, i * 0.365), up(q, i * 0.365), 0.05);
+    for (let i = 0; i <= n; i++) { const [x, y, z] = p.map((v, j) => v + ((q[j] - v) * i) / n); B.box(g, 'metal', x - k, x + k, y - k, y + k, z - drop, z + 2.97); }
   };
-  const u = up[1] + 0.08, d = dn[0] - 0.08;
-  rail([11.4, u, rise], [x0, u, land]); rail([x0, d, land], [x0 + 7 * run, d, land + 7 * rise]);
+  const u = up[1] + 0.08, d = dn[0] - 0.08, top = x0 + 7 * run;
+  rail([11.5, u, rise], [x0, u, land], { drop: rise }); rail([x0, d, land + rise], [top, d, FLOOR2], { drop: rise });
   rail([x0, u, land], [x0, d, land]);
   rail([11.45, d, 0], [x0, d, 0]);
-  rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], 'f2');
+  rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
 }
 
 // Parked nose in, with the tail 1 ft from the inside of the garage door.
