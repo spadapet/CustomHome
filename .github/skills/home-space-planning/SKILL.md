@@ -8,7 +8,8 @@ description: "Use when designing floor plans, furnishing rooms, comparing furnit
 Adopted from Roomsmith's interior-design workflow and design-author,
 design-strategist and design-critic instructions under the [MIT license](./LICENSE).
 Use this workflow for design reasoning, then the existing
-[model-editing skill](../home-model-editing/SKILL.md) for implementation.
+[model-editing skill](../home-model-editing/SKILL.md) for implementation, or the
+[home-3d-model skill](../home-3d-model/SKILL.md) when the room is in `home-3d`.
 Instructions alone do not repair existing placements or prove a layout works.
 
 ## 1. Establish the room, not a camera impression

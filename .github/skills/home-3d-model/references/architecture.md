@@ -1,0 +1,136 @@
+# How the code works
+
+Check the source when a number matters; it wins over this page.
+
+## Plan (`plan.js`)
+
+- Constants: `FLOOR2` about 10.27, `CEIL` 9, `PLATE2` about 19.27, `GRADE` -1.9,
+  `GARAGE_FLOOR` -1.75, `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
+  to 56, front wall y 52, garage front y 47, porch to y 57.
+- `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
+  `bay3, bay4, bay5` (dormers), `garage`, `closet`, `living`, `windows` and
+  offsets: `m` is how far the mud room wall moved, `d` the dining room, `sink`
+  the kitchen sink, `dz` is -1 when the dining room is deeper.
+- Outside wall: `{ side: N left | S right | E rear | W front, f, a, b, e0, e1,
+  skin, bottom, ops }`. `f` is the outer stud face; the stud part goes inward.
+- Inside wall: `[axis, c1, c2, a, b, ops]`. Axis 'x' runs along x from a to b,
+  between y = c1 and c2. Axis 'y' is the same with x and y swapped.
+- Openings: `win(a, b, units, sill, head)`, `picture`, `sash`,
+  `door(a, b, hinge, swing)`, `pair(a, b, swing, glass)`, `cased`, and
+  `opens(window, units)` for cranks. `continued: true` keeps a window that spans
+  two floors from being counted twice. Side-by-side units count separately.
+- Code that depends on list position: `living.js` uses the first two windows of
+  `ext1[0]` and `ext1[1].ops[0]`; dining room shades use `ext1.slice(2, 5)`.
+
+### What does not follow the plan
+
+These have their own coordinates. Check them after moving a wall:
+
+- `house.js`: floor slabs and tile, the main roof blocks (`main` in `roof`),
+  lawn, porch and stairs
+- `kitchen.js`: the openings in its cabinet runs. The kitchen is drawn for the
+  78" mud room and then slid with `right`, so its numbers are not final positions.
+- `rooms.js` and `living.js`: most furniture
+- `baseboards.js`: `STEPS`, `TILED` (first list is the first floor, second the
+  second floor) and the points that mark indoors
+
+## Builder (`builder.js`)
+
+- `section(name, inputs, draw, right = 0)` redraws when the rounded JSON of
+  `inputs` changes. `right` slides a finished section sideways without redrawing
+  (kitchen, sofa, dining room). `start()` and `end()` drop unused sections.
+- Meshes are named `section: material`; the same name can exist in two groups.
+- `box(group, mat, x1, x2, y1, y2, z1, z2)`, `cyl`, `beam(group, mat, p, q, w, h)`,
+  `poly`, `tris`, `place(group, mat, geo, x, y, z, smooth)`, `add`,
+  `panel(group, mat, [x1, x2, z1, z2], holes, y1, y2)` and
+  `prism(group, mat, [[x, z]…], y1, y2)` (both face front or rear),
+  `decal(group, mat, corners)` with its own texture positions, and
+  `shiftGrain` to move the grain of the last piece.
+- `swing(pin, from, to, degrees, draw, move)` turns everything drawn inside about
+  a hinge at plan point `pin`, so what points along `from` heads toward `to`.
+  `slide(move, draw)` shifts it. Texture stays attached. They can be nested.
+- Texture positions are in feet, from each face's own plane. `wood` runs front
+  to back on level faces.
+
+## House (`house.js`)
+
+- `createHouse` runs all sections. `exterior()` and `interior()` draw walls with
+  openings, frames, glass and `casing()` (3.5" trim). They do not draw doors.
+- Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
+  `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
+  both roofs and shows cap1, the dark tops of cut walls.
+- `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, deck, dropSteps, undermount,
+  fridgePair. Each has a level, title, default and the view its Show button uses.
+- Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
+- Roof cap: `knee = half * pitch <= rise ? half : (rise - half * 3/12) / (pitch - 3/12)`.
+- The roof angle changes the main roof and the dormer gables. A gable's slope is
+  the smaller of the roof slope and what lets its ridge meet the main roof within
+  11 ft, so wide dormers stay flatter on steep roofs. An angle or height change
+  redraws 'roof', and 'dormer gables' only when a slope changes
+  and the gables have trim. Dormer walls do
+  not redraw. The porch, garage, dining room and other low roofs keep their own
+  slopes. `house.ridge` then moves the height marks and the camera.
+
+## Doors and appliances
+
+- `doors.js` draws each leaf closed inside `B.swing`. Sections 'doors 1' and
+  'doors 2' depend on the walls and the checkbox, so walls are not redrawn.
+  `o.hinge` is the 'a' or 'b' end; `o.swing` is the side it opens to.
+  `raise()` lays the garage doors flat under the ceiling.
+- `appliances.js`: `appliance(B, at, z0, { put, turn })` works on one front, with
+  `u` along it, `d` out from it and negative `d` inside. `kitchen.js` makes one
+  with `works(f, y, way)`, `pieces.js` with `spot(...).works(v)`.
+- Closed cabinets are solid. When open, `cut()` in `kitchen.js` leaves holes, and
+  the insides are drawn only then, so closed appliances cost nothing.
+
+## Kitchen, cabinets and furniture
+
+- `face(dir, at)` in `kitchen.js` and `spot(...).cab(at)` both return `fronts`:
+  `front`, `doors(u1, u2, z1, z2, hang, n)`, `drawers(u1, u2, zs)`, `pull`, `put`.
+- `oak`, `oakAcross`, `oakPanel` follow the cabinet color. Closets use `board`,
+  which does not.
+- The ovens are laid out in the pixels of the maker's photo, 1000 across.
+- `spot(x, y, turn, z0)` gives `box, round, lathe, rod, ball, beam, soft, toss,
+  pic, cab, works`. u is across, v is out from the back, z is up. Turns come from
+  `FACING`: FRONT, RIGHT, REAR, LEFT is the way the piece faces.
+- `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
+  baths, washers, lamps, art, baskets, plants and rugs. `dice(seed)` gives
+  repeatable variety.
+
+## Exterior styles
+
+- `garage.js`: `door()` has helpers `board, line, rings, pane, cells, section,
+  classic, carriage, strips, planks, glazed`, and a table from style id to
+  drawing at its end.
+- `columns.js`: each drawing returns how far its front face is from the middle at
+  z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors.
+- `dormers.js`: `STYLES` entries have group, name, `art`, `colors`, `relief`, `out`
+  and `trim`; `DRESSING` has the trim choices. Entries may add
+  `rough` and `metal`. `siding.js` entries are `[feet wide, feet tall, draw,
+  pixels wide, pixels tall]`; plain ones are gray and then tinted.
+- `baseboards.js`: traces wall edges on a grid, skipping doors, `TILED`
+  rectangles, the garage and the outdoors. Stair pieces (`STEPS`) are by hand.
+
+## Materials and color
+
+- `createMaterials` holds them all. `std`, `tinted(hex)`, `wooden`, `fabric`,
+  `mapped`. `TINT` cancels the warm light; `PAINT_TINT` is for painted cabinets.
+- `M.paint(part, entry)` recolors at once without a rebuild. `paintable()` serves
+  garage doors and columns: `grain: true` entries use the oak texture, and
+  switching needs `needsUpdate`.
+- Dormers use `M.cover` for the wall and gable material and `M.tone` for trim and
+  shutters, not `M.paint`.
+
+## Page (`main.js`, `template.html`)
+
+- `state` holds options, colors, dormer colors, level, view, roofAngle,
+  maxHeight, floorWidth, labels and furniture. Nothing is saved on refresh.
+- `rebuild()` runs the sections, `refresh()` sets visibility and panel text,
+  `rebuildSoon()` limits sliders to once per frame. `controls` must call `redraw`
+  on `change`, or pinch zoom shows nothing until the next move.
+- Panel sections are `<details>` with an icon, a heading and `now-…` text showing
+  the current setting. They open without animation, for speed. Width 340 px.
+- In Colors and Dormers, Up and Down on a dropdown apply each choice at once and
+  Alt+Down opens the list. Other dropdowns behave as the browser does.
+- `window.home3d` (for scripts): `state, setView, setLevel, rebuild, look, paint,
+  OPTIONS, COLORS, dormers, camera, controls, scene, renderer, redraw`.

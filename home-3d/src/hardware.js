@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { roundedBox } from './builder.js';
 
-// Styles by group. The first one is the default.
+// Styles by group. The default is in main.js.
 export const HARDWARE = {
   Simple: [
     ['arch', 'Arched pulls'], ['square', 'Square pulls'], ['bar', 'Bar pulls'], ['cup', 'Cup pulls and knobs'], ['knob', 'Round knobs'],

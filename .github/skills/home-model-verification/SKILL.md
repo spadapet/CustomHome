@@ -5,6 +5,9 @@ description: 'Use when visually verifying the CustomHome viewer, measuring Three
 
 # Verify the actual model
 
+This covers the older viewer, `floor-plan-3d.html`. For `home-3d`, use the
+[home-3d-model skill](../home-3d-model/SKILL.md) instead.
+
 Use this workflow for browser evidence alongside the Node tests, not as a
 replacement for [model editing](../home-model-editing/SKILL.md). For an audit,
 inspect and report without changing the design unless fixes were requested.

@@ -1,0 +1,138 @@
+# Design decisions
+
+The owner's choices for `home-3d`, newest version only. Do not bring back
+anything under "Removed or rejected".
+
+## Source
+
+- Built from two "Plan B" PDFs dated 12.18.26 (first and second floor, with
+  comments) and the architect's front elevation (sheet A40, drawing 2). They are
+  not in this repository; ask for them if needed. Their text cannot be
+  extracted. The walls in `plan.js` were measured from the lines in the PDFs, read
+  with pdf.js and scaled by the printed sizes. Room sizes are as printed, or
+  measured where none is printed.
+- There was no basement sheet, so there is no basement.
+- The plan's north arrow makes the front west, but the architect named the front
+  drawing "East Elevation". The model keeps front = west.
+
+## Outside
+
+- **Roof:** 54 degrees by default, at most 34 ft high. Sliders: 20 to 60
+  degrees and 30 to 38 ft. All shingles, no metal. Where the height limit cuts
+  off the ridge, a low 3:12 shingled cap replaces a flat top. Rear low roofs
+  have one slope. The dining room and back porch share one roof, which goes no
+  farther out than the dining room's.
+- **Walls:** brick, including above the garage; no brick on dormer fronts by
+  default. The garage dormer is as wide as the left front one (12 ft; the middle
+  one is 4" wider) and dormer windows are centered.
+- **Dormers:** 19 wall styles in groups, decorative trim, shutters, flower
+  boxes, color choices and 12 complete looks.
+- **Garage doors:** 17 styles. Default is a carriage house door with arched
+  windows. "Plain" is the original look. Wood colors show grain.
+- **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
+  style" gives timber styles cedar, modern ones black and others the roof trim
+  color. Brick follows the house and stone follows the walkway, so the color
+  choice changes only painted or wood parts.
+- **Lights:** on the two middle columns and beside the garage doors. None
+  between the garage doors.
+- **Site:** the walkway turns to the driveway. A curved walk runs from the
+  garage side door to the front driveway. The back porch has no columns and has
+  steps on all open sides. The garage roof reaches out 5 ft, in line with the
+  house front. No trees outside.
+- **Deck above the garage:** an option, off by default, solid concrete. When it
+  is off, its door becomes a window matching the other side.
+
+## Windows and doors
+
+- Windows are fixed glass unless they should open. Those have a crank at the
+  bottom middle. Of two units side by side only one has a crank. Triple windows
+  with a fixed middle keep a crank on each outer unit.
+- The big front windows of the office and guest room have no crank; each has a
+  side window that opens. The guest room's is 2 by 4 ft, sill at 4 ft.
+- The stair window is centered on the second floor level, clear of the stairs.
+- Doors are 8 ft where they fit. The front doors stay 6'-8" because of the arched
+  glass above. Office doors open into the room, the master closet door into the
+  closet.
+- **"Doors open"** covers every hinged door, inside and out, and lifts the
+  garage doors. Off by default. The front doors open 48 degrees because the
+  foyer walls are closer together than the doors.
+- **"Appliances open"** covers the refrigerator, freezer, both ovens, both
+  dishwashers, the microwave drawer, and the washers and dryers. Off by default.
+- White trim with sills and a decorative header. White 8" baseboards match the
+  door trim, everywhere except the garage, tiled showers and the tub.
+
+## Colors
+
+Defaults: brick Sand, dormers Linen, garage Soft white, windows dark bronze,
+roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
+Accessible Beige SW 7036, walkway Warm gray, cabinets Natural oak. Dormer trim
+matches the roof trim.
+
+## Kitchen and dining
+
+- Island centered, with 5 ft aisles as the goal. Cooktop centered, 36". Oak
+  Shaker cabinets, fluted pulls, several hardware styles and cabinet colors.
+- Apron sink, or undermount as an option. Brass gold faucet with a matching
+  built-in soap dispenser on its left. The hot water faucet belongs in the prep
+  kitchen, not here.
+- Fisher & Paykel DD24DT4DX2 dish drawers. Thermador MC30WP speed oven above a
+  PODS301B steam oven, drawn from the maker's front photos. Freezer and
+  refrigerator are behind oak panels, together by default.
+- Dining table 6 ft: two chairs on each long side and one at each end, half
+  tucked in, set toward the back wall. Side windows centered.
+- Pantry 8 ft. Mud room 78" wide (72 to 96), sage cubbies; its closet reaches
+  into the pantry. Dining room moved 6" left (0 to 36).
+
+## Family room and stairs
+
+- L-shaped sectional, 11'-3" by 7'-8", centered on the fireplace, its back in
+  line with the dining room wall. Two swivel chairs, rust and moss; one leaves
+  when the couch comes closer. One lamp table at the open end. No coffee table.
+- Gas fireplace 48" wide with still flames, in a 7.5 ft surround with a 65" TV
+  above and six styles. 3'-6" windows beside it.
+- 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs.
+- Stairs: solid hardwood treads, horizontal black rails with a wood handrail,
+  on both sides of the lower flight.
+
+## Other rooms
+
+- **Office:** two plain computer desks on different walls, facing different
+  directions, two monitors each; an elliptical, loveseat, rug and plant.
+- **Entry:** round brass mirror, umbrella basket, leather bench, patterned rug
+  and one picture. No table or lamp.
+- **Garage:** workbench, lawn mower, shop vac and hung rakes and snow shovel on
+  the wall in front of the blue car. Keep the way to the mud room door clear.
+  Five bikes in the back storage, two on the floor and three hung. Cars about
+  1 ft in from the garage doors.
+- **Master suite:** queen bed under a high picture window; tub built in with
+  tile; tall brass mirror in the closet between the bath door and the clothes.
+- **Bedrooms 2 to 4:** full bed, one nightstand and a desk. Closets reach the
+  ceiling.
+- **Kids' study:** two desks and a blackboard.
+- **Upstairs mechanical room:** furnace only. It is the steel box with a duct
+  to the ceiling in the 'laundry' section, not a refrigerator.
+- **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass;
+  woven wood shades.
+
+## Removed or rejected
+
+Fabric drapes, office library shelves, entry table and lamp, loft game table,
+water heater upstairs, coffee tables, dressers, bedroom rugs, floor lamps,
+built-ins beside the fireplace, burning-fire animation, metal roofs, outdoor
+trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
+the separate vertical wood trim checkbox.
+
+## Not settled
+
+- Suggested to the owner, no answer: 8 ft arched front doors, a wall handrail on
+  the upper stairs, updating the room pages to match these appliances, evening
+  out light on the shaded sides.
+- `docs/page-notes/flooring.md` says 7" boards; the model uses 7.5".
+- For the architect or builder: with the deck off the garage roof is about
+  1.7:12, below the usual 2:12 minimum for shingles. The 5 ft overhang probably
+  needs brackets or framing. A concrete deck needs structural design,
+  waterproofing and drainage. The plan draws the fireplace 4" off center.
+- Faint horizontal lines beside the laundry's front window were never explained.
+  They may come from software drawing; compare with `--gpu`.
+- The home page pictures `home-3d-front.png` and `home-3d-rear.png` are the
+  owner's own captures and are older than many of these changes.

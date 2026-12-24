@@ -1,0 +1,169 @@
+---
+name: home-3d-model
+description: "Use when changing, checking or explaining the 3D home in home-3d (the interactive 3D elevation and floor plan): roof, dormers, garage doors, porch columns, windows, doors, rooms, furniture, kitchen, colors, materials, camera views, the side panel, performance or its build."
+---
+
+# The 3D home in `home-3d`
+
+`home-3d/index.html` is one self-contained page: a three.js model of the whole
+house, inside and out, with a side panel of options. It is built from
+`home-3d/src`. It is separate from the older viewer (`floor-plan-3d.html` and
+`assets/js/floor-plan-*.js`), which has its own skill,
+[home-model-editing](../home-model-editing/SKILL.md). The two share no code and
+do not match each other. When the owner says "the 3D model" and mentions the
+panel, porch, colors, dormers, garage doors or the roof angle, they mean this one.
+
+Read what the task needs:
+
+- [design-decisions.md](references/design-decisions.md): what the owner asked
+  for, chose and rejected. Read it before changing how anything looks.
+- [architecture.md](references/architecture.md): how the code works, helper by
+  helper.
+- [testing.md](references/testing.md): pictures, page scripts, good camera
+  positions and traps.
+
+## Rules from the owner
+
+- Never push, rebase or amend. Add a new local commit for each request, then
+  stop so the owner can review.
+- Keep model changes inside `home-3d`. Do not update the room pages, plan
+  reference or `design-context.md` for them unless asked.
+- No explanatory notes, help text or badges in the page. Say it in the reply.
+- Options are simple, with short labels. A new look is a dropdown with many
+  choices; a new color choice goes in Colors.
+- Everything must update as fast as possible.
+- A picture from the owner is a design to match, so compare your result to it.
+- Newest request wins. Decide small details yourself and report what you chose.
+
+## Work loop
+
+1. Read the code you will change. Lines are long and dense; match that style.
+2. Edit `home-3d/src`. Never edit `home-3d/index.html` by hand.
+3. Build:
+
+   ```powershell
+   cd home-3d\src
+   npm install      # only when node_modules is missing
+   node build.mjs   # writes home-3d\index.html, which is committed
+   ```
+
+   To see it yourself, open `home-3d\index.html` straight from disk.
+
+4. Take pictures from several angles, open them and look closely. A build that
+   succeeds proves nothing about looks. From the repository root:
+
+   ```powershell
+   '[{"at":[37,18,3.5],"from":[33.5,9.5,5.5],"fov":70,"level":"1"}]' |
+     node .github\skills\home-3d-model\scripts\pictures.cjs "$env:TEMP\out.png" -
+   ```
+
+5. Check behavior with `scripts\run.cjs` (see [testing](references/testing.md)):
+   the control changes the state, only the expected sections redraw, and
+   changing it back restores the old look. "Reset colors" resets only the
+   lists in `PAINTS`, nothing else.
+6. Run the tests that cover the page:
+
+   ```powershell
+   node .github\skills\home-model-editing\scripts\check-model.cjs page-notes site-assets preview-server
+   git diff --check
+   ```
+
+7. Stage paths by name and commit. Delete temporary pictures.
+
+When a decision, helper or trap changes, update the reference files in the same
+commit so the next session starts with the truth.
+
+## Files in `home-3d/src`
+
+| File | What it holds |
+|---|---|
+| `plan.js` | `OPTIONS`; walls, openings, rooms and measurements for the chosen options (`buildPlan`) |
+| `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
+| `doors.js` | Every hinged door, closed or open, and lifting the garage doors |
+| `garage.js` | Garage door styles |
+| `columns.js` | Porch column styles |
+| `dormers.js`, `siding.js` | Dormer styles, trim and complete looks; siding pictures |
+| `baseboards.js` | Baseboards, traced from the walls |
+| `kitchen.js`, `cabinets.js`, `hardware.js` | Main kitchen; Shaker fronts; pulls and knobs |
+| `appliances.js` | Insides of open appliances, and the ways they open |
+| `living.js` | Fireplace, sofa, chairs, tree, piano |
+| `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
+| `builder.js` | Collects shapes into meshes, section by section |
+| `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
+| `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
+
+## Essentials
+
+- **Units:** plan feet. x runs left to right seen from the front, y from the
+  rear to the front, z is up from the first floor. The second floor is
+  z = 10.27 (`FLOOR2`). World coordinates are `(x - 28, z, y - 26)`.
+- **Sections:** all drawing happens inside `B.section(name, inputs, draw)`. It
+  is redrawn only when `inputs` changes, so list everything the drawing uses.
+  A missing input shows up as a control that does nothing. Sections cannot nest.
+- **Drawing on demand:** the picture is drawn only after `redraw()`. Anything
+  that changes the scene must end there; `rebuild()` and `refresh()` do.
+- **Groups:** a mesh is shown or hidden through its group (`f1`, `f2`, `furn`,
+  `furn2`, `roof`, `site` and others). Use the group for the right floor.
+- **Upstairs:** `spot` and the furniture in `pieces.js` add the floor height
+  themselves. `B.box` and the basic shapes that `pieces(...)` passes along from
+  `shapes.js` (`box`, `round`, `swivel`, `wovenShade`) do not, so add `FLOOR2`.
+
+## Recipes
+
+- **On/off option:** add it to `OPTIONS` in `plan.js`. `main.js` makes the
+  checkbox and its Show button from that list, so add no markup. Read `o.id`
+  where it is drawn and include it in that section's inputs. If it moves walls, change `buildPlan`.
+- **"Look inside" checkbox:** add an `id` checkbox beside `doors` in
+  `template.html`, a default in `state.options`, and the id to the line for
+  `doors` and `appliances` in `main.js`'s change handler. In `house.js` pass
+  `o.id` only to the sections it changes, and list it in their inputs; that is
+  what keeps the redraw small. Checkboxes that only show or hide something, such
+  as Labels and Furniture, set `state` and call `refresh()` instead.
+- **Panel section:** copy a `<details>` block in `template.html`, then set its
+  `now-…` summary text in `refresh()` or `rebuild()`.
+- **Color:** add an entry to the list in `colors.js`. The first is the default.
+  A new list also needs a row in `PAINTS` in `main.js` and handling in
+  `M.paint`.
+- **Garage door or column style:** add `[id, name]` to a group in `garage.js`
+  or `columns.js`, and a drawing under that id in the same file. Look at it up
+  close, from the street, in black paint and in a wood color.
+- **Dormer style:** add to `STYLES` in `dormers.js`, a texture in `siding.js`
+  if needed, and perhaps one of the `LOOKS`. A new `relief` name needs a `RIBS`
+  entry or its own branch, or it is drawn as panel joints. The trim is sized for
+  the present dormer window, so check it if that window changes.
+- **Furniture:** use the pieces in `pieces.js` before drawing something new.
+  `spot(x, y, turn)` stands a piece with the middle of its back at (x, y).
+  `chair` and `deskChair` go by the middle of the seat, and `swivel` by its
+  center, with its turn measured clockwise from facing right.
+  Check that it clears door swings, windows, walkways and baseboards.
+- **Window:** add a `win(...)` to the wall in `plan.js`. Wrap it in `opens()`
+  for a crank. The trim, wall cutout and window count follow.
+- **Shower or tub:** also add its rectangle to `TILED` in `baseboards.js`, or a
+  baseboard runs through the tile.
+- **Something that swings, drops or slides:** draw it closed, inside
+  `B.swing(...)` or `B.slide(...)`. For an appliance use the helpers returned
+  by `appliance(...)`: `side`, `drop`, `pull`, `shell`, `cold`, `oven`.
+- **Curved or slanted surface with a texture:** default texture positions
+  come from each flat face, so rows break on curves. Use `B.decal` with your
+  own positions, as the porch arch does. Shingle courses must run level and
+  line up with the roof beside them.
+- **Moving a wall:** changing `plan.js` moves the wall, its trim and most
+  baseboards, but not everything. See "What does not follow the plan" in
+  [architecture](references/architecture.md).
+
+## Traps
+
+- Two materials in the same plane flicker. Offset one by 0.01 to 0.02 ft.
+- There are no shadows. Grooves and panels need a darker edge to be seen.
+- The light is warm. Pale colors without `TINT` look tan.
+- A new shiny material reflects nothing until it is in the `envMap` list in
+  `main.js`. Glossy dark ones reflect blue sky; give them a low value there.
+- `rnd()` in `art.js` is one shared, seeded sequence. A new texture drawn once in
+  `createMaterials` goes at the end, or every later one changes. `M.paint` and
+  `M.cover` start the sequence over, so those are safe.
+- Do not change the shared index of `roundedBox`.
+- Some code finds windows by their position in `P.ext1`. Add new walls and
+  openings after existing ones, or check the uses listed in
+  [architecture](references/architecture.md).
+- Do not start pictures in parallel with the build, or open a picture in
+  parallel with taking it. You will see the old one.

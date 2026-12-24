@@ -1,6 +1,6 @@
 import { canvas, rnd, shade } from './art.js';
 
-// Drawn dormer materials. Each entry is [feet wide, feet tall, draw]. Plain ones are drawn in this gray and tinted, so a new
+// Drawn dormer materials. Each entry is [feet wide, feet tall, draw, pixels wide, pixels tall]. Plain ones are drawn in this gray and tinted, so a new
 // color needs no new drawing. Stone is drawn in its own colors.
 export const BASE = '#d8d8d8';
 const soft = (g, x, y, w, h, from, to) => { const f = g.createLinearGradient(0, y, 0, y + h); f.addColorStop(0, `rgba(0,0,0,${from})`); f.addColorStop(1, `rgba(0,0,0,${to})`); g.fillStyle = f; g.fillRect(x, y, w, h); };

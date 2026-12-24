@@ -4,6 +4,19 @@ This is a home-design study, not construction drawings. Read the current
 [plan reference](../floor-plan-reference.md) and [design context](../design-context.md)
 before changing a layout. Room pages describe the owner's requirements.
 
+There are two separate 3D models, and they share no code:
+
+- `home-3d/` is the current interactive 3D elevation and floor plan. For any
+  work on it use the [home-3d-model skill](skills/home-3d-model/SKILL.md) and
+  its [design decisions](skills/home-3d-model/references/design-decisions.md).
+  Its choices apply only to it: do not carry them into the room pages or the
+  older viewer, or the other way around, unless the owner asks.
+- `floor-plan-3d.html` with `assets/js/floor-plan-*.js` is the older furnished
+  viewer. The model rules below describe that one.
+
+For `home-3d` work, add one new local commit per request. Never push, rebase
+or amend; the owner reviews first.
+
 - Keep the viewer minimal and model-first. Add only UI needed for the owner's
   request; do not add unrequested banners, slogans, badges, explanatory panels,
   duplicate menus or links. Do not restore the removed top slogan, concept
@@ -69,7 +82,8 @@ into complete design studies while preserving the recorded constraints.
 - File-scoped guidance covers [geometry](instructions/model-geometry.instructions.md),
   [viewer behavior](instructions/viewer-behavior.instructions.md),
   [tests](instructions/model-tests.instructions.md),
-  [design notes](instructions/design-documentation.instructions.md) and
+  [design notes](instructions/design-documentation.instructions.md),
+  [the 3D home](instructions/home-3d.instructions.md) and
   [SVG plans](instructions/svg-plan.instructions.md).
   Keep detailed procedures there rather than expanding always-on guidance.
 

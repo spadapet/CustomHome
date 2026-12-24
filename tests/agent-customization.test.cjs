@@ -49,7 +49,7 @@ test('house design agent is discoverable and links to current project workflows'
 test('project skills have matching names, valid simple frontmatter and resolvable local links', () => {
   const directory = path.join(root, '.github', 'skills');
   const names = fs.readdirSync(directory, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
-  for (const required of ['home-model-editing', 'home-model-publishing', 'home-model-verification', 'home-product-research', 'home-space-planning']) {
+  for (const required of ['home-3d-model', 'home-model-editing', 'home-model-publishing', 'home-model-verification', 'home-product-research', 'home-space-planning']) {
     assert.ok(names.includes(required), `Required skill: ${required}`);
   }
   for (const name of names) {
@@ -116,9 +116,17 @@ test('adopted space planning retains attribution and is wired into design, editi
   }
 });
 
+test('home-3d references and the root agent guide have resolvable links', () => {
+  const references = path.join(root, '.github', 'skills', 'home-3d-model', 'references');
+  for (const file of [path.join(root, 'AGENTS.md'), ...fs.readdirSync(references).map(name => path.join(references, name))]) {
+    checkLocalLinks(file, fs.readFileSync(file, 'utf8'));
+  }
+});
+
 test('file instructions are scoped, linked and cover the intended repository surfaces', () => {
   const directory = path.join(root, '.github', 'instructions');
   const expected = new Map([
+    ['home-3d.instructions.md', 'home-3d/src/**'],
     ['model-geometry.instructions.md', 'assets/js/floor-plan-ground.js'],
     ['viewer-behavior.instructions.md', 'assets/js/floor-plan-3d.js'],
     ['model-tests.instructions.md', 'tests/**/*.cjs'],

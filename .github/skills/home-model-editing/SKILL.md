@@ -5,6 +5,9 @@ description: 'Edit and verify the CustomHome Three.js home model. Use when chang
 
 # Edit and verify the home model
 
+This covers the older viewer, `floor-plan-3d.html`. For `home-3d`, use the
+[home-3d-model skill](../home-3d-model/SKILL.md) instead.
+
 ## Read the current design
 
 Use the [plan reference](../../../floor-plan-reference.md),

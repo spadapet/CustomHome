@@ -5,6 +5,10 @@ description: 'Publish verified CustomHome model and documentation changes. Use w
 
 # Publish the completed design
 
+For `home-3d`, first rebuild and check it as the
+[home-3d-model skill](../home-3d-model/SKILL.md) describes. Its requests normally end
+with a local commit; publish only when the owner asks for it.
+
 1. Confirm the requested remote and target branch. Work on a topic branch;
    fetching remote refs must not discard pending model changes.
 2. Inspect working-tree and index paths. Include the owner's requested model,

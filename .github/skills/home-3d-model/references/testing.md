@@ -1,0 +1,78 @@
+# Checking the model
+
+The scripts need Node 20 or newer and Edge or Chrome. Set `HOME3D_BROWSER` to use
+another browser. Run them from the repository root after building.
+
+## Pictures
+
+`scripts\pictures.cjs OUT.png SHOTS.json|- [--gpu]` makes one sheet, two pictures
+per row. Six to twelve per sheet stay readable. Shot fields are described at the
+top of the script. The common ones:
+
+- `at` and `from`: what to look at and where the camera is, in plan feet. Add
+  10.27 to z upstairs.
+- `level`: "all", "1" or "2". Use a floor level for anything indoors.
+- `opt`, `colors`, `paint`, `dormer`, `look`: change the house first. They carry
+  over to later shots. `opt` skips the panel's own handler, so after changing
+  `columnStyle` add `"paint": { "columns": 0 }`.
+
+Good views:
+
+| What | at | from | Other |
+|---|---|---|---|
+| Porch | 12.5, 55.8, 3.7 | 8.5, 73, 5 | fov 42 |
+| Front doors | 16.6, 52, 3 | 16.6, 70, 5 | |
+| Garage doors | 44, 40, 2 | 40, 75, 5 | |
+| Refrigerator and ovens | 35, 18, 3.5 | 33.5, 9.5, 5.5 | fov 70, level 1 |
+| Sink wall | 31.5, 3, 1.5 | 28, 8, 6 | fov 50, level 1 |
+| Prep kitchen | 51, 2, 1.5 | 47, 8, 6 | fov 65, level 1 |
+| Workbench wall | 38.5, 22.4, 1.5 | 40, 36, 8 | fov 55, level 1 |
+| Back storage | 52, 13.5, 1 | 47.5, 25, 11 | level 1 |
+| First floor from above | 28, 24, 0 | 28, 30, 62 | fov 60, level 1 |
+| Master bedroom | 9, 5, 12 | 9, 20, 24 | fov 60, level 2 |
+| Master closet | 32, 8, 11 | 32, 20, 28 | fov 60, level 2 |
+| Laundry | 47, 26, 12 | 45, 32, 15.5 | fov 60, level 2 |
+| Second floor, right side | 43, 20, 13 | 43, 32, 40 | level 2 |
+
+A camera inside a wall shows one flat color; move it into the room or above the
+walls. Check both states of any option you touch, neighbors that could collide,
+and the same thing close up and from the street.
+
+## Scripts in the page
+
+`scripts\run.cjs SCRIPT.js|- [--gpu]` runs the body of an async function in the
+page and prints what it passes to `done(...)`. `H` is `window.home3d`. Page errors
+make it fail. This proves which sections a control redraws:
+
+```powershell
+@"
+const ids = () => { const m = new Map(); H.scene.traverse((o) => { if (o.isMesh) m.set(o.parent.name + '|' + o.name, o.geometry.uuid); }); return m; };
+const before = ids(); document.getElementById('doors').click(); const after = ids();
+done([...new Set([...after].filter(([k, v]) => before.get(k) !== v).map(([k]) => k.split('|').at(-1).split(':')[0]))]);
+"@ | node .github\skills\home-3d-model\scripts\run.cjs -
+```
+
+It prints `doors 1`, `garage doors` and `doors 2`. After a refactor that should
+change nothing, compare each mesh's positions before and after.
+
+## Traps
+
+- Headless time is simulated: durations read as 0 and animations barely run. To
+  measure speed, serve the page, time it in a real browser window and end with
+  `gl.readPixels`.
+- `look()` animates the camera, so do not take a picture right after it.
+- Faint light lines at joints come from software drawing. Try `--gpu` before
+  fixing them.
+- Read pixels in the same turn as `render`; the drawing buffer is not kept.
+- The panel can hide a problem at other widths. Under 760 px it is a sheet at the
+  bottom, 46vh tall.
+
+## Tests
+
+`page-notes`, `site-assets` and `preview-server` cover the page and its place on
+the site. `agent-customization` covers these documents: names, frontmatter, scopes
+and links. `mudroom-plan.test.cjs` belongs to the older viewer and already failed
+2 of 9 before this model existed, so a full run stops there.
+
+`preview-server.cjs` serves exact files only; open `/home-3d/index.html`. The page
+also works opened straight from disk.

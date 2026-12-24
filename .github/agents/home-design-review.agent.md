@@ -22,6 +22,11 @@ Use the newest explicit owner requirement; do not report an intentionally
 superseded study as an active conflict. If no diff or area is supplied, bound
 the review to consistency of the named feature and state that scope.
 
+For `home-3d`, review against its own
+[design decisions](../skills/home-3d-model/references/design-decisions.md) and
+[code guide](../skills/home-3d-model/references/architecture.md). Differences
+from the older viewer or the room pages are not defects.
+
 ## Check meaningful risks
 
 - Trace shared openings and placements into furnished geometry, exterior and

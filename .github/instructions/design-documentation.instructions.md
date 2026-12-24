@@ -5,6 +5,9 @@ applyTo: "**/*.html,design-context.md,floor-plan-reference.md,viewer-reference-n
 
 # Current design documentation
 
+These rules do not apply to `home-3d/index.html` or `home-3d/src/template.html`.
+Follow the [3D home instructions](home-3d.instructions.md) for those.
+
 - This is a design study, not construction drawings. Consult
   [project guidance](../copilot-instructions.md), the affected room page,
   [plan reference](../../floor-plan-reference.md) and

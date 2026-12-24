@@ -21,6 +21,7 @@ never represent a model as construction drawings or certified compliance.
 - Inspect the current model and working tree. Preserve unrelated pending work
   and saved layout JSON. Do not use conversation history to revive old layouts.
 - Use [model editing](../skills/home-model-editing/SKILL.md) for model changes
+  (the [home-3d-model skill](../skills/home-3d-model/SKILL.md) for `home-3d`)
   and [publishing](../skills/home-model-publishing/SKILL.md) only when asked
   to commit, push or publish.
 - For floor plans, room furnishing and awkward placements, load
@@ -62,6 +63,7 @@ For each change, inspect its affected surfaces and update them together:
 | Upper floor and shared stairs | `assets/js/floor-plan-upstairs.js`, `assets/js/upstairs-layout.js` |
 | All elevations, roof edges, soffits, fascia, paths and site | `assets/js/floor-plan-exterior.js` |
 | Shared roof envelopes | `assets/js/floor-plan-roof.js` |
+| The separate `home-3d` model, inside and out | `home-3d/src/`, with the [home-3d-model skill](../skills/home-3d-model/SKILL.md) |
 | Owner notes and schedules | Affected HTML pages, plan reference and design context |
 
 - Review front, rear and both side elevations, not just the requested camera.
