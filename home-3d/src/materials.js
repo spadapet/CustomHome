@@ -202,7 +202,7 @@ const flames = () => new THREE.ShaderMaterial({
     float hash(vec2 p) { return fract(sin(dot(mod(p, 289.0), vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
     void main() {
-      float t = 3.0, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 3.3 + seed, y = vUv.y;
+      float t = 3.0, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 3.8 + seed, y = vUv.y;
       x += (noise(vec2(x * 1.4, y * 2.2 - t * 1.3)) - 0.5) * 0.55 * y;
       float tall = (0.3 + 0.38 * noise(vec2(x * 0.9, t * 0.35)) + 0.42 * noise(vec2(x * 2.7 + 9.0, t * 0.8))) * smoothstep(0.0, 0.07, u) * smoothstep(1.0, 0.93, u);
       float lick = noise(vec2(x * 4.2, y * 3.4 - t * 2.1)) * 0.6 + noise(vec2(x * 8.5, y * 6.0 - t * 3.4)) * 0.4;

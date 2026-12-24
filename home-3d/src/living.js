@@ -23,9 +23,9 @@ export function living(B, P, o) {
 
   fireplace(o.fireplace); rug(); couch(); chairs(); lampTable(); shades(); tree(); blankets(); piano();
 
-  // A 42-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
+  // A 48-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
   function fireplace(style) {
-    const w = 3.75, f = 1.75, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72;
+    const w = 3.75, f = 2, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72;
     const parts = (put) => { // the face around the opening
       put(c - w, c + w, 0, z1); put(c - w, c - f, z1, z2); put(c + f, c + w, z1, z2); put(c - w, c + w, z2, HIGH);
     };
@@ -60,14 +60,14 @@ export function living(B, P, o) {
     box(trim, x1, x2, c - f - t, c + f + t, z1 - t, z1 + 0.02); box(trim, x1, x2, c - f - t, c + f + t, z2 - 0.02, z2 + t); for (const s of [-1, 1]) box(trim, x1, x2, ...[c + s * (f + t), c + s * (f - 0.02)].sort((a, b) => a - b), z1, z2);
     const mid = (deep + face) / 2, bed = z1 + 0.1, r = dice(11);
     box('ember', mid - 0.1, mid + 0.1, c - f + 0.22, c + f - 0.22, bed, bed + 0.025);
-    for (let i = 0; i < 58; i++) { const q = 0.035 + r() * 0.045, s = new THREE.IcosahedronGeometry(q, 0); s.scale(1, 0.75, 1); s.rotateY(r() * 6); put(r() < 0.3 ? 'ember' : 'char', s, mid - 0.32 + r() * 0.62, c - f + 0.15 + r() * (2 * f - 0.3), bed + 0.02, false); }
+    for (let i = 0; i < 66; i++) { const q = 0.035 + r() * 0.045, s = new THREE.IcosahedronGeometry(q, 0); s.scale(1, 0.75, 1); s.rotateY(r() * 6); put(r() < 0.3 ? 'ember' : 'char', s, mid - 0.32 + r() * 0.62, c - f + 0.15 + r() * (2 * f - 0.3), bed + 0.02, false); }
     for (let i = 0; i < 5; i++) {
       const y = c - f + 0.5 + (i * (2 * f - 1)) / 4, a = (r() - 0.5) * 1.1, l = 0.34 + r() * 0.14, z = bed + 0.11 + r() * 0.05, x = mid + (r() - 0.5) * 0.2;
       B.beam(G, i % 3 ? 'driftwood' : 'char', [x - Math.sin(a) * l, y - Math.cos(a) * l, z], [x + Math.sin(a) * l, y + Math.cos(a) * l, z + (r() - 0.3) * 0.14], 0.085 + r() * 0.03);
     }
     const sheet = (x, u, tall) => B.decal(G, 'flame', [[c - f + 0.12, bed, u, 0], [c + f - 0.12, bed, u + 1, 0], [c + f - 0.12, bed + tall, u + 1, 1], [c - f + 0.12, bed + tall, u, 1]].map(([y, z, p, q]) => ({ p: [x, y, z], uv: [p, q] })));
-    glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 2.3, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.1, 1, 0.85);
-    glow('z', bed + 0.004, [deep, face], [c - f, c + f], [mid, c], 1.2, 2.4, 'fireGlow');
+    glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 2.6, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.1, 1, 0.85);
+    glow('z', bed + 0.004, [deep, face], [c - f, c + f], [mid, c], 1.2, 2.7, 'fireGlow');
     const edge = style === 'plaster' ? face + 0.42 : face;
     glow('z', 0.055, [edge, face + 5], [c - 5.5, c + 5.5], [face, c], 4, 3.9, 'fireGlow'); if (style === 'plaster') glow('z', 0.785, [face, edge], [c - 4.7, c + 4.7], [face, c], 2, 3.4, 'fireGlow');
 
