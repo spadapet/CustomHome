@@ -7,8 +7,8 @@ import { kitchen } from './kitchen.js';
 const CX = 28, CY = 26;
 export const toWorld = (x, y, z) => new THREE.Vector3(x - CX, z, y - CY);
 
-// UVs in feet, taken from each face's own plane, so textures line up across pieces.
-function worldUV(geo, smooth) {
+// UVs in feet, taken from each face's own plane, so textures line up across pieces. `turned` runs the texture front to back on level faces.
+function worldUV(geo, smooth, turned) {
   if (smooth) { geo = mergeVertices(geo.deleteAttribute('uv').deleteAttribute('normal'), 1e-3); geo.computeVertexNormals(); }
   const g = geo.index ? geo.toNonIndexed() : geo;
   if (!smooth) g.computeVertexNormals();
@@ -17,7 +17,7 @@ function worldUV(geo, smooth) {
   for (let i = 0; i < p.count; i += 3) {
     v.forEach((q, j) => q.fromBufferAttribute(p, i + j));
     n.subVectors(v[1], v[0]).cross(e.subVectors(v[2], v[0])).normalize();
-    if (Math.abs(n.y) > 0.999) { u.set(1, 0, 0); w.set(0, 0, 1); } else { u.set(n.z, 0, -n.x).normalize(); w.crossVectors(n, u); }
+    if (Math.abs(n.y) > 0.999) { u.set(+!turned, 0, +!!turned); w.set(+!!turned, 0, +!turned); } else { u.set(n.z, 0, -n.x).normalize(); w.crossVectors(n, u); }
     v.forEach((q, j) => { uv[(i + j) * 2] = q.dot(u); uv[(i + j) * 2 + 1] = q.dot(w); });
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
@@ -29,7 +29,7 @@ class Builder {
   add(group, mat, geo, smooth = false) {
     const k = group + '|' + mat;
     if (!this.parts.has(k)) this.parts.set(k, []);
-    this.parts.get(k).push(worldUV(geo, smooth));
+    this.parts.get(k).push(worldUV(geo, smooth, mat === 'wood')); // floor boards run front to back
   }
   box(group, mat, x1, x2, y1, y2, z1, z2) {
     if (x2 - x1 < 1e-4 || y2 - y1 < 1e-4 || z2 - z1 < 1e-4) return;
