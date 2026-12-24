@@ -109,17 +109,27 @@ export function pieces(B, G, base, style) {
 
   // ---- Desks, tables and chairs ----
   function monitor(s, u, v, z, w = 2.05) { s.round('metal', u - 0.4, u + 0.4, v - 0.25, v + 0.25, z, z + 0.04, 0.02); s.box('metal', u - 0.05, u + 0.05, v - 0.08, v - 0.03, z, z + 0.7); s.round('matteBlack', u - w / 2, u + w / 2, v - 0.04, v + 0.05, z + 0.38, z + 0.38 + w * 0.58, 0.03); s.box('screen', u - w / 2 + 0.03, u + w / 2 - 0.03, v + 0.045, v + 0.054, z + 0.42, z + 0.35 + w * 0.58); }
-  function desk(x, y, turn, w = 4, d = 1.9, { m = 'mantel', leg = m, setup = 'homework', drawers = 1 } = {}) {
+  function desk(x, y, turn, w = 4, d = 1.9, { m = 'mantel', leg = m, drawers = 1 } = {}) {
     const s = spot(x, y, turn), h = 2.46, k = drawers; s.round(m, -w / 2, w / 2, 0.04, d, h - 0.13, h, 0.03);
     legs(s, leg, w - 0.22, 0.16, d - 0.14, h - 0.12, 0.14);
     if (k) { const a = k * (w / 2 - 0.2), b = k * (w / 2 - 1.45), [p, q] = [Math.min(a, b), Math.max(a, b)]; s.round(m, p, q, 0.14, d - 0.1, 0.55, h - 0.12, 0.02); for (const [z1, z2] of [[0.62, 1.36], [1.42, 1.86], [1.92, 2.28]]) { s.box('slatBack', p + 0.04, q - 0.04, d - 0.11, d - 0.094, z1 - 0.02, z2 + 0.02); s.round(m, p + 0.06, q - 0.06, d - 0.11, d - 0.07, z1, z2, 0.01); s.ball('brass', (p + q) / 2, d - 0.04, (z1 + z2) / 2, 0.04); } }
-    if (setup === 'work') { for (const e of [-1, 1]) monitor(s, e * 1.06, 0.48, h, 2.02); s.round('charcoal', -0.75, 0.62, 1.05, 1.45, h, h + 0.05, 0.02); s.round('charcoal', 0.86, 1.06, 1.08, 1.4, h, h + 0.09, 0.05); } else {
-      lamp(s, -k * (w / 2 - 0.42), 0.45, h, 'brass', 0.78); const g = new THREE.BoxGeometry(0.72, 0.02, 0.92).rotateY(0.12); s.put('pearl', g, 0.05, 1.18, h + 0.012, false);
-      s.lathe('crock', k * (w / 2 - 0.35), 0.42, h, [[0.001, 0], [0.13, 0], [0.13, 0.32], [0.11, 0.32], [0.1, 0.05], [0.001, 0.05]], 14); for (let i = 0; i < 5; i++) s.beam(['rust', 'moss', 'brass', 'denim', 'walnut'][i], [k * (w / 2 - 0.35), 0.42, h + 0.05], [k * (w / 2 - 0.35) + Math.cos(i * 1.3) * 0.13, 0.42 + Math.sin(i * 1.3) * 0.1, h + 0.56], 0.028);
-      books(s, k * (w / 2 - 1.5), k * (w / 2 - 1.5) + 0.62, 0.62, h, 0.72, dice(Math.round(x * 5 + y)), 0.46);
-    }
+    lamp(s, -k * (w / 2 - 0.42), 0.45, h, 'brass', 0.78); const g = new THREE.BoxGeometry(0.72, 0.02, 0.92).rotateY(0.12); s.put('pearl', g, 0.05, 1.18, h + 0.012, false);
+    s.lathe('crock', k * (w / 2 - 0.35), 0.42, h, [[0.001, 0], [0.13, 0], [0.13, 0.32], [0.11, 0.32], [0.1, 0.05], [0.001, 0.05]], 14); for (let i = 0; i < 5; i++) s.beam(['rust', 'moss', 'brass', 'denim', 'walnut'][i], [k * (w / 2 - 0.35), 0.42, h + 0.05], [k * (w / 2 - 0.35) + Math.cos(i * 1.3) * 0.13, 0.42 + Math.sin(i * 1.3) * 0.1, h + 0.56], 0.028);
+    books(s, k * (w / 2 - 1.5), k * (w / 2 - 1.5) + 0.62, 0.62, h, 0.72, dice(Math.round(x * 5 + y)), 0.46);
     return s;
   }
+  // IKEA IDASEN sit/stand desk 892.810.11, brown on dark gray, 63" x 31 1/2", set for sitting (it goes from 24 3/4" to 50"). `v` = 0 is its back edge.
+  function standingDesk(x, y, turn) {
+    const s = spot(x, y, turn), w = 5.25, d = 2.625, h = 2.42, t = 0.085, u0 = w / 2 - 0.72, mid = d / 2, m = 'deskFrame'; s.round('deskTop', -w / 2, w / 2, 0, d, h - t, h, 0.012);
+    for (const u of [-u0, u0]) {
+      s.rod(m, u, mid, 0.05, 1.86, 0.13, 24); s.rod(m, u, mid, 1.86, h - t - 0.05, 0.112, 24); s.box(m, u - 0.14, u + 0.14, mid - 0.95, mid + 0.95, h - t - 0.05, h - t); s.box(m, u - 0.1, u + 0.1, mid - 0.6, mid + 0.6, h - t - 0.1, h - t - 0.04);
+      for (const e of [-1, 1]) { s.beam(m, [u, mid + e * 1.02, 0.07], [u, mid + e * 0.07, 1.38], 0.12); s.beam(m, [u, mid + e * 1.02, 0.09], [u, mid, 0.09], 0.12, 0.05); s.put(m, new THREE.CylinderGeometry(0.1, 0.1, 0.06, 18), u, mid + e * 1.04, 0.03); }
+    }
+    s.box(m, -u0, u0, mid - 0.35, mid - 0.22, h - t - 0.08, h - t); s.round('dark', -u0 + 0.25, u0 - 0.25, mid - 0.2, mid + 0.45, h - t - 0.13, h - t - 0.02, 0.05); s.round('dark', w / 2 - 1.35, w / 2 - 1.08, d - 0.3, d - 0.02, h - t - 0.08, h - t, 0.02);
+    workstation(s, h);
+    return s;
+  }
+  function workstation(s, h) { for (const e of [-1, 1]) monitor(s, e * 1.06, 0.48, h, 2.02); s.round('charcoal', -0.75, 0.62, 1.05, 1.45, h, h + 0.05, 0.02); s.round('charcoal', 0.86, 1.06, 1.08, 1.4, h, h + 0.09, 0.05); }
   // The origin is the middle of the seat, and the back is behind it.
   function chair(x, y, turn, { m = 'boucle', leg = 'walnut' } = {}) {
     const s = spot(x, y, turn); s.soft(m, -0.76, 0.76, -0.7, 0.75, 1.36, 1.66, 0.1, 0.05); s.round(leg, -0.68, 0.68, -0.64, 0.68, 1.26, 1.4, 0.03);
@@ -240,5 +250,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (open) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; if (open) s.works(d).side(-0.88, 0.1, 1, door, 100); else door(); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, chair, deskChair, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
+  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
 }

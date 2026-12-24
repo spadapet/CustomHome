@@ -106,11 +106,10 @@ function first(B, F, P, o) {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [0]); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towel(spot(27.7, 34.42, REAR), 0, 1.4, 4.3); F.rug(24.3, 27.7, 31.5, 33.2, 'cream', 'linen');
   });
 
-  B.section('library', [], () => { // two plain desks on different walls, so nobody sits side by side
-    const desk = { setup: 'work', drawers: 0 };
-    F.desk(8.2, 38.08, FRONT, 4.6, 2.25, desk); F.deskChair(8.2, 41.15, REAR); F.art(spot(8.2, 38.08), 'hills', 3, 1.9, 5.7);
-    F.desk(1.2, 45.95, RIGHT, 4.6, 2.25, desk); F.deskChair(4.27, 45.95, LEFT);
-    elliptical(spot(1.98, 40.9, FRONT)); F.patternRug(5.7, 10.3, 42.9, 47.2); F.sofa(7.9, 50.65, REAR, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); F.tree(11.95, 49.75, 5.6);
+  B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the left one touches the window trim
+    F.standingDesk(8.2, 38.09, FRONT); F.deskChair(8.2, 41.3, REAR); F.art(spot(8.2, 38.08), 'hills', 3, 1.9, 5.7);
+    F.standingDesk(0.99, 46.35, RIGHT); F.deskChair(4.2, 46.35, LEFT);
+    elliptical(spot(1.98, 40.9, FRONT)); F.patternRug(5.7, 10.3, 42.9, 47.2); F.sofa(7.9, 50.65, REAR, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] });
   });
 
   B.section('foyer', [o.hardware], () => {

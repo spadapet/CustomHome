@@ -103,8 +103,9 @@ matches the roof trim.
 
 ## Other rooms
 
-- **Office:** two plain computer desks on different walls, facing different
-  directions, two monitors each; an elliptical, loveseat, rug and plant.
+- **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
+  63" x 31 1/2"), each against a different wall so they face different
+  directions, two monitors each; an elliptical, loveseat and rug. No plant.
 - **Entry:** round brass mirror, umbrella basket, leather bench, patterned rug
   and one picture. No table or lamp.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
@@ -127,7 +128,7 @@ matches the roof trim.
 
 ## Removed or rejected
 
-Fabric drapes, office library shelves, entry table and lamp, loft game table,
+Fabric drapes, office library shelves and plant, entry table and lamp, loft game table,
 water heater upstairs, coffee tables, dressers, bedroom rugs, floor lamps,
 built-ins beside the fireplace, burning-fire animation, metal roofs, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
