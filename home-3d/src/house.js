@@ -6,6 +6,7 @@ import { living } from './living.js';
 import { rooms } from './rooms.js';
 import { dormers } from './dormers.js';
 import { garageDoors } from './garage.js';
+import { baseboards } from './baseboards.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -318,7 +319,8 @@ function stairs(B, o) {
   B.box('base', 'concrete', 0.92, 11.58, 21.91, 31.24, -5.3, -5);
   B.box('base', 'concrete', 0.6, 0.92, 21.6, 31.5, -5.3, -1); B.box('base', 'concrete', 11.58, 11.9, 21.6, 31.5, -5.3, -1);
   B.box('base', 'concrete', 0.6, 11.9, 21.6, 21.91, -5.3, -1); B.box('base', 'concrete', 0.6, 11.9, 31.24, 31.5, -5.3, -1);
-  for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [1, x0 + 7 * run, 31.17, 31.35], [x0 + 7 * run - 0.1, x0 + 7 * run + 0.08, dn[0] - 0.05, 31.24], [x0 + 7 * run, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
+  for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [x0 + 7 * run - 0.1, x0 + 7 * run + 0.08, dn[0] - 0.05, 31.24], [x0 + 7 * run, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
+  B.box('f2', 'plaster', 0.92, x0 + 7 * run, 31.22, 31.35, CEIL, FLOOR2 + 0.02); // the wall beside the stairs carries on between the floors
   // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and the posts drop to the treads.
   const rail = (p, q, { g = 'f1', drop = 0 } = {}) => {
     const up = (v, h) => [v[0], v[1], v[2] + h], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3.6)), k = 0.065;
@@ -453,6 +455,7 @@ export function createHouse(materials) {
     B.start();
     B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
+    baseboards(B, P);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);

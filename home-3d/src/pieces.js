@@ -76,11 +76,6 @@ export function pieces(B, G, base, style) {
       for (let j = 0; j < 9; j++) { const g = new THREE.SphereGeometry(0.17, 6, 4).scale(0.42, 1, 0.16).rotateZ((r() - 0.5) * 2.6).rotateY(r() * 6), t = 0.45 + r() * 0.62; s.put('olive', g, end[0] * t + (r() - 0.5) * 0.4, end[1] * t + (r() - 0.5) * 0.4, tall * 0.55 + (end[2] - tall * 0.55) * t + (r() - 0.3) * 0.4); }
     }
   }
-  // Linen panels on a brass rod, centered on a window and hanging clear of the glass.
-  function curtains(x, y, turn, w, top = 8.35, panel = 1.05) {
-    const s = spot(x, y, turn); s.beam('brass', [-w / 2 - 0.25, 0.22, top], [w / 2 + 0.25, 0.22, top], 0.06); for (const k of [-1, 1]) { s.ball('brass', k * (w / 2 + 0.27), 0.22, top, 0.07); s.beam('brass', [k * (w / 2 + 0.08), 0, top], [k * (w / 2 + 0.08), 0.22, top], 0.04); }
-    for (const k of [-1, 1]) { const g = new THREE.PlaneGeometry(panel, top - 0.06, 40, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / panel) * 38) * 0.075); s.put('drape', g, k * (w / 2 + 0.05 - panel / 2), 0.2, (top + 0.06) / 2); }
-  }
 
   // ---- Bedrooms ----
   // `v` = 0 is the wall behind the headboard.
@@ -236,5 +231,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, curtains, bed, nightstand, bench, windowSeat, monitor, desk, chair, deskChair, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
+  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, chair, deskChair, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
 }

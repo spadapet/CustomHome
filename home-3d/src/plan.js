@@ -42,8 +42,8 @@ const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, 
 const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 8 });
 const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 8 });
 
-// Windows are fixed glass unless marked. `opens` lists the side-by-side units that crank open, or all of them.
-const opens = (w, units = [...Array(w.units).keys()]) => ({ ...w, opens: units });
+// Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only the first does.
+const opens = (w, units = [0]) => ({ ...w, opens: units });
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 
 const garageDoors = [[34.91, 43.92], [45, 54]];
@@ -75,8 +75,8 @@ export function buildPlan(o) {
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.5)), opens(win(44.33, 50.66, 2, 3.5))] },
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(4.67, 6.67, 1, 3.5)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
-    { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), { kind: 'entry', a: 13.25, b: 19.92, s: 0, spring: 7.75, crown: 8.4, h: 8.45 }, opens(picture(22.7, 30.3), SIDES)] },
+    { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [opens(win(47.95, 49.95, 1, 4))] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), { kind: 'entry', a: 13.25, b: 19.92, s: 0, spring: 7.75, crown: 8.4, h: 8.45 }, picture(22.7, 30.3)] },
   ];
 
   const int1 = [
@@ -94,7 +94,7 @@ export function buildPlan(o) {
     ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
     ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
     ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(39.41, 42.08, 'a', 1)]],
-    ['y', 32.0, 32.58, 21.84, 51.08],
+    ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
     ['y', 28.58, 29.0, 29.25, 35.0, [cased(31.75, 34.25)]],

@@ -292,7 +292,7 @@ export function createMaterials(aniso) {
   // Other rooms
   const fabric = (hex, p) => mapped(hex, '#d8d8d8', cloth, [2, 2], { roughness: 1, ...p });
   Object.assign(M, {
-    linen: fabric('#e4dac8'), denim: fabric('#66757f'), charcoal: fabric('#45423f'), drape: fabric('#dfd2bb', { side: THREE.DoubleSide }), sage: tinted('#a9b094', { roughness: 0.6 }),
+    linen: fabric('#e4dac8'), denim: fabric('#66757f'), charcoal: fabric('#45423f'), sage: tinted('#a9b094', { roughness: 0.6 }),
     mirror: std({ color: 0xcfd6d8, roughness: 0.06, metalness: 0.9 }), showerGlass: std({ color: 0xdcebe8, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false }),
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });

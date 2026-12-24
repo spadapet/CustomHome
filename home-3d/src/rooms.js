@@ -96,28 +96,23 @@ function first(B, F, P, o) {
     F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 29.25, FRONT] });
     F.washer(20.02, 36.61, RIGHT); F.washer(20.02, 36.61, RIGHT, { z0: 3.22 });
     F.closet(27.5, 36.745, RIGHT, [[2.3, 'double'], [1.53, 'shelves']], { d: 1.4, seed: 21 }); F.closet(30.48, 34.83, FRONT, [[3.04, 'long']], { d: 1.45, seed: 22 });
-    F.bed(32, 46.6, LEFT, { w: 5, l: 6.65, cover: 'cream', throwOver: 'moss', accents: ['rust', 'linen', 'rust'] }); for (const y of [43.15, 50.05]) F.nightstand(32, y, LEFT);
-    F.art(spot(32, 46.6, LEFT), 'hills', 3.4, 2.1, 6.2); F.mediaConsole(20, 45.8, RIGHT, 4.2, 50); F.swivel(21.75, 49.25, 0, -0.55, 'rust'); F.curtains(26.5, 51.08, REAR, 7.6);
+    F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream', throwOver: 'moss', accents: ['rust', 'linen', 'rust'] }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
+    F.art(spot(32, 45.9, LEFT), 'hills', 2.9, 1.9, 6.2); F.mediaConsole(20, 45.8, RIGHT, 4.2, 50); F.swivel(21.75, 49.25, 0, -0.55, 'rust');
   });
 
   B.section('guest bath', [o.hardware], () => {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [0]); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towel(spot(27.7, 34.42, REAR), 0, 1.4, 4.3); F.rug(24.3, 27.7, 31.5, 33.2, 'cream', 'linen');
   });
 
-  B.section('library', [], () => {
-    const s = spot(0, 38.08), r = dice(19), W = 'mantel'; // `u` is the plan's x
-    F.bookcase(1.68, 38.08, FRONT, { w: 1.5, h: 7.6, rows: 6, seed: 5 }); F.bookcase(12.43, 38.08, FRONT, { w: 1.46, h: 7.6, rows: 6, seed: 6 });
-    for (const [x, k] of [[4.74, -1], [9.38, 1]]) { F.desk(x, 38.08, FRONT, 4.6, 2.25, { m: W, setup: 'work', drawers: k }); F.deskChair(x, 41.15, REAR); }
-    for (const z of [5.25, 6.45, 7.52]) s.round(W, 2.44, 11.69, 0.02, 0.95, z, z + 0.08, 0.01); s.box(W, 2.44, 11.69, 0.01, 0.04, 5.2, 7.6); for (const u of [4.75, 7.06, 9.38]) s.box(W, u - 0.035, u + 0.035, 0.03, 0.93, 5.3, 7.55);
-    s.box('shade', 2.6, 11.5, 0.5, 0.6, 5.225, 5.25);
-    for (const z of [5.33, 6.53]) for (const [a, b] of [[2.5, 4.6], [4.85, 6.9], [7.15, 9.2], [9.5, 11.6]]) { const q = a + 0.9 + r() * 0.8; F.books(s, a, q, 0.8, z, 0.85, r); if (r() > 0.45) F.pot(s, (q + b) / 2, 0.45, z, 0.12, 'porcelain'); else F.stack(s, (q + b) / 2, 0.45, z, r, 3, Math.min(0.85, (b - q) / 0.8)); }
-    elliptical(spot(1.98, 45.2, REAR)); F.patternRug(3.7, 10.2, 43.1, 47.7); F.sofa(6.7, 50.65, REAR, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); F.curtains(6.3, 51.08, REAR, 7.5); F.tree(11.95, 49.75, 5.6);
+  B.section('library', [], () => { // two plain desks on different walls, so nobody sits side by side
+    const desk = { setup: 'work', drawers: 0 };
+    F.desk(8.2, 38.08, FRONT, 4.6, 2.25, desk); F.deskChair(8.2, 41.15, REAR); F.art(spot(8.2, 38.08), 'hills', 3, 1.9, 5.7);
+    F.desk(1.2, 45.95, RIGHT, 4.6, 2.25, desk); F.deskChair(4.27, 45.95, LEFT);
+    elliptical(spot(1.98, 40.9, FRONT)); F.patternRug(5.7, 10.3, 42.9, 47.2); F.sofa(7.9, 50.65, REAR, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); F.tree(11.95, 49.75, 5.6);
   });
 
   B.section('foyer', [o.hardware], () => {
-    const s = spot(19.58, 45.3, LEFT); s.round('mantel', -1.9, 1.9, 0.03, 1.05, 2.62, 2.75, 0.03); s.round('mantel', -1.8, 1.8, 0.08, 1.0, 0.55, 0.64, 0.02); for (const u of [-1.78, 1.78]) for (const v of [0.14, 0.94]) s.box('mantel', u - 0.06, u + 0.06, v - 0.06, v + 0.06, 0, 2.64);
-    for (const u of [-0.95, 0.95]) F.basket(s, u - 0.7, u + 0.7, 0.14, 0.94, 0.64, 0.95); F.lamp(s, -1.4, 0.52, 2.75, 'clay', 0.95); F.vase(s, 1.4, 0.52, 2.75, 0.75, 1.2, 6); s.lathe('board', 0.2, 0.55, 2.75, [[0.001, 0], [0.18, 0], [0.42, 0.2], [0.4, 0.22], [0.001, 0.06]]);
-    s.put('brass', new THREE.CylinderGeometry(1.25, 1.25, 0.08, 48).rotateX(Math.PI / 2), 0, 0.05, 5.3); s.put('mirror', new THREE.CylinderGeometry(1.19, 1.19, 0.03, 48).rotateX(Math.PI / 2), 0, 0.09, 5.3);
+    const s = spot(19.58, 45.3, LEFT); s.put('brass', new THREE.CylinderGeometry(1.25, 1.25, 0.08, 48).rotateX(Math.PI / 2), 0, 0.05, 5.3); s.put('mirror', new THREE.CylinderGeometry(1.19, 1.19, 0.03, 48).rotateX(Math.PI / 2), 0, 0.09, 5.3);
     F.patternRug(15.1, 18, 40.6, 47.4); F.bench(13.6, 40, RIGHT, 2.8, 'leather', 1.2); F.art(spot(13.58, 40, RIGHT), 'arches', 1.9, 2.4, 5.2);
     const u = spot(19.1, 42.85); u.lathe('basket', 0, 0, 0, [[0.001, 0], [0.33, 0], [0.36, 1.5], [0.31, 1.5], [0.28, 0.1], [0.001, 0.1]]); for (const [a, k] of [['rust', 0.12], ['denim', -0.1]]) { u.beam(a, [k, 0, 0.1], [k * 2, k, 2.3], 0.13); u.beam('walnut', [k * 2, k, 2.3], [k * 2.3, k * 1.2, 2.85], 0.05); }
     F.toilet(2.7, 31.66, FRONT); F.vanity(5.55, 31.66, FRONT, 2.84, 1.65, [0]); F.art(spot(2.7, 31.66), 'leaves', 1.5, 1.9, 5.1); F.towel(spot(3.6, 37.67, REAR), 0, 1.4, 4.3, 'linen');
@@ -155,8 +150,8 @@ function elliptical(s) { // faces the rear windows, 5'-5" x 1'-10"
 
 function garage(F, spot) {
   const g = GARAGE_FLOOR, r = dice(67);
-  { // workbench with a pegboard
-    const s = spot(51.5, 9.52, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
+  { // workbench with a pegboard, in front of the car
+    const s = spot(40.9, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     for (const u of [-2.3, -1.25]) s.round('basket', u - 0.45, u + 0.45, 0.3, 1.7, 0.7, 1.55, 0.05); s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('slat', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); for (let i = 0; i < 9; i++) { const u = -2.5 + i * 0.62, z = 6.1 - (i % 3) * 0.12; s.beam(['rust', 'walnut', 'dark'][i % 3], [u, 0.14, z], [u, 0.14, z - 0.55], 0.11); s.beam('bar', [u, 0.14, z - 0.5], [u, 0.14, z - 1.1 - (i % 2) * 0.35], 0.06); if (i % 4 === 1) s.round('metal', u - 0.27, u + 0.27, 0.08, 0.24, z - 1.3, z - 1.08, 0.03); }
     for (let i = 0; i < 5; i++) s.rod(['amber', 'crystal', 'steel'][i % 3], -2.6 + i * 0.34, 0.35, 3.15, 3.5, 0.12); s.round('dark', 1.7, 2.5, 0.5, 1.1, 3.15, 3.55, 0.05); s.rod('bar', 0.6, 1.7, 3.15, 3.55, 0.12);
@@ -165,12 +160,50 @@ function garage(F, spot) {
     const s = spot(46.27, 13.5, RIGHT, g); for (const u of [-3.5, 0, 3.5]) for (const v of [0.08, 1.52]) s.box('metal', u - 0.05, u + 0.05, v - 0.05, v + 0.05, 0, 7);
     for (const z of [0.4, 2.3, 4.2, 6.1]) { s.box('board', -3.5, 3.5, 0.04, 1.58, z, z + 0.08); for (const v of [0.05, 1.55]) s.beam('metal', [-3.5, v, z - 0.04], [3.5, v, z - 0.04], 0.07, 0.14); for (let i = 0; i < 4; i++) { const u = -2.62 + i * 1.75, h = 0.9 + r() * 0.35, c = ['denim', 'charcoal', 'sage', 'basket'][Math.floor(r() * 4)]; if (r() < 0.12) continue; s.round(c, u - 0.72, u + 0.72, 0.15, 1.45, z + 0.08, z + 0.08 + h, 0.06); s.round(c === 'basket' ? 'boucle' : 'dark', u - 0.76, u + 0.76, 0.11, 1.49, z + 0.08 + h, z + 0.17 + h, 0.03); } }
   }
-  for (const [x, y, k, c] of [[54.45, 14.75, 1, 'moss'], [53.3, 14.3, 0.8, 'rust']]) { // bikes on their stands
-    const s = spot(x, y, FRONT, g), R = 1.12 * k, a = [0, -1.75 * k, R], b = [0, 1.75 * k, R], seat = [0, -0.65 * k, 2.55 * k], head = [0, 1.25 * k, 2.6 * k], crank = [0, -0.2 * k, 0.95 * k];
-    for (const [, v] of [a, b]) { s.put('dark', new THREE.TorusGeometry(R - 0.07, 0.07, 8, 36).rotateY(Math.PI / 2), 0, v, R); s.put('bar', new THREE.TorusGeometry(R - 0.17, 0.03, 6, 36).rotateY(Math.PI / 2), 0, v, R); for (let i = 0; i < 8; i++) { const t = (i * Math.PI) / 8, e = R - 0.16; s.beam('bar', [0, v - Math.cos(t) * e, R - Math.sin(t) * e], [0, v + Math.cos(t) * e, R + Math.sin(t) * e], 0.014); } }
-    for (const [p, q] of [[seat, head], [seat, crank], [crank, head], [crank, a], [seat, a], [head, b]]) s.beam(c, p, q, 0.1 * k); s.beam('bar', head, [0, 1.12 * k, 3.05 * k], 0.07); s.beam('bar', [-0.75 * k, 1.05 * k, 3.1 * k], [0.75 * k, 1.05 * k, 3.1 * k], 0.07); for (const e of [-0.68, 0.68]) s.beam('leather', [e * k - 0.14, 1.03 * k, 3.1 * k], [e * k + 0.14, 1.03 * k, 3.1 * k], 0.11);
-    s.beam('bar', seat, [0, -0.72 * k, 2.85 * k], 0.07); s.round('leather', -0.2 * k, 0.2 * k, -1.15 * k, -0.3 * k, 2.83 * k, 3.0 * k, 0.07); s.put('bar', new THREE.CylinderGeometry(0.28 * k, 0.28 * k, 0.05, 20).rotateZ(Math.PI / 2), 0.09, crank[1], crank[2]); s.beam('metal', crank, [-0.42, -0.35 * k, 0], 0.05);
+  mower(spot(34.75, 23.75, RIGHT, g)); shopVac(spot(37.1, 23.45, FRONT, g)); yardTools(spot(34.6, 22.42, FRONT, g));
+  // Five bikes: two small ones on the floor, and three hung by the front wheel at staggered heights so the handlebars clear.
+  for (const [x, k, c] of [[54.35, 0.76, 'car'], [53.05, 0.66, 'truck']]) bike(spot(x, 9.62 + 2.87 * k, REAR, g), k, c);
+  for (const [y, z, k, c] of [[14.85, 3.6, 0.94, 'moss'], [16.05, 4.45, 1, 'charcoal'], [17.2, 3.6, 1, 'rust']]) bike(spot(55.08, y, LEFT, g), k, c, z);
+}
+
+// Stands on its wheels, or hangs on the wall with its middle at height `hung`. Points are [across, along, up from the tires].
+function bike(s, k, c, hung) {
+  const at = ([l, a, h]) => (hung ? [l * k, h * k + 0.03, hung + a * k] : [l * k, a * k, h * k]), beam = (m, p, q, t) => s.beam(m, at(p), at(q), t);
+  const R = 1.12, a = [0, -1.75, R], b = [0, 1.75, R], seat = [0, -0.65, 2.55], head = [0, 1.25, 2.6], crank = [0, -0.2, 0.95];
+  for (const w of [a, b]) {
+    const [u, v, z] = at(w), ring = (m, r, t, n) => s.put(m, new THREE.TorusGeometry(r, t, n, 36).rotateY(Math.PI / 2), u, v, z); ring('dark', R * k - 0.07, 0.07, 8); ring('bar', R * k - 0.17, 0.03, 6);
+    for (let i = 0; i < 8; i++) { const t = (i * Math.PI) / 8, e = R * k - 0.16; s.beam('bar', [u, v - Math.cos(t) * e, z - Math.sin(t) * e], [u, v + Math.cos(t) * e, z + Math.sin(t) * e], 0.014); }
   }
+  for (const [p, q] of [[seat, head], [seat, crank], [crank, head], [crank, a], [seat, a], [head, b]]) beam(c, p, q, 0.1 * k);
+  beam('bar', head, [0, 1.12, 3.05], 0.07); beam('bar', [-0.75, 1.05, 3.1], [0.75, 1.05, 3.1], 0.07); for (const e of [-0.68, 0.68]) beam('leather', [e - 0.14, 1.03, 3.1], [e + 0.14, 1.03, 3.1], 0.11);
+  beam('bar', seat, [0, -0.72, 2.85], 0.07); const p = at([-0.2, -1.15, 2.83]), q = at([0.2, -0.3, 3]); s.round('leather', p[0], q[0], p[1], q[1], p[2], q[2], 0.07);
+  const [, v, z] = at(crank); s.put('bar', new THREE.CylinderGeometry(0.28 * k, 0.28 * k, 0.05, 20).rotateZ(Math.PI / 2), 0.09, v, z);
+  if (hung) { const top = hung + 2.87 * k - 0.24; s.box('metal', -0.12, 0.12, 0, 0.04, top - 0.35, top + 0.35); s.beam('metal', [0, 0, top - 0.05], [0, 1.35 * k, top - 0.05], 0.05); s.beam('metal', [0, 1.35 * k, top - 0.07], [0, 1.35 * k, top + 0.14], 0.05); }
+  else beam('metal', crank, [-0.42 / k, -0.35, 0], 0.05);
+}
+
+// Push mower with its handle folded up. `v` runs from the back of the deck to the front.
+function mower(s) {
+  s.round('truck', -0.85, 0.85, -1.15, 1.35, 0.34, 0.8, 0.12); s.round('truck', -0.6, 0.6, -0.75, 1.0, 0.76, 0.92, 0.06); s.round('dark', -0.62, 0.62, -1.62, -1.1, 0.42, 1.25, 0.1);
+  s.rod('dark', 0, 0.15, 0.9, 1.25, 0.46, 20); s.rod('steel', 0, 0.15, 1.24, 1.33, 0.4, 20); s.round('dark', -0.17, 0.17, 0.62, 0.95, 0.9, 1.2, 0.04); s.rod('bar', 0.38, -0.42, 0.9, 1.12, 0.09, 10);
+  for (const u of [-0.94, 0.94]) for (const [v, r] of [[-0.95, 0.42], [1.05, 0.33]]) { s.put('dark', new THREE.CylinderGeometry(r, r, 0.18, 20).rotateZ(Math.PI / 2), u, v, r); s.put('steel', new THREE.CylinderGeometry(r * 0.55, r * 0.55, 0.2, 16).rotateZ(Math.PI / 2), u, v, r); }
+  const low = -1.0, top = [-1.45, 3.7]; for (const u of [-0.72, 0.72]) s.beam('metal', [u, low, 0.7], [u, ...top], 0.08); s.beam('dark', [-0.76, ...top], [0.76, ...top], 0.12); s.beam('metal', [-0.72, -1.27, 2.35], [0.72, -1.27, 2.35], 0.06);
+}
+
+function shopVac(s) {
+  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + (i * Math.PI) / 2; s.beam('dark', [0, 0, 0.27], [Math.cos(a) * 0.72, Math.sin(a) * 0.72, 0.27], 0.13); s.ball('dark', Math.cos(a) * 0.72, Math.sin(a) * 0.72, 0.12, 0.12); }
+  s.lathe('steel', 0, 0, 0.26, [[0.001, 0], [0.56, 0], [0.64, 0.12], [0.66, 1.2], [0.001, 1.2]], 28); s.lathe('dark', 0, 0, 1.46, [[0.7, 0], [0.7, 0.14], [0.58, 0.34], [0.001, 0.34]], 28); s.lathe('truck', 0, 0, 1.8, [[0.5, 0], [0.46, 0.32], [0.3, 0.42], [0.001, 0.42]], 24);
+  s.beam('dark', [-0.26, 0, 2.4], [0.26, 0, 2.4], 0.1); for (const u of [-0.24, 0.24]) s.beam('dark', [u, 0, 2.15], [u, 0, 2.42], 0.09);
+  const hose = new THREE.CatmullRomCurve3([[0, 1.15, 0.62], [0.1, 1.25, 1.0], [0.62, 0.8, 1.05], [0.95, 0.35, 0.55], [0.72, 0.12, -0.1], [0.92, 0.6, -0.5], [0.8, 1.7, -0.62], [0.5, 2.05, -0.35]].map((p) => new THREE.Vector3(...p))); s.put('dark', new THREE.TubeGeometry(hose, 48, 0.075, 8), 0, 0, 0);
+}
+
+// Leaf rake, garden rake and snow shovel on a rail, heads up.
+function yardTools(s) {
+  s.box('board', -1.75, 1.75, 0.01, 0.09, 5.55, 5.95); const pole = (u, m, z1) => { s.rod(m, u, 0.25, z1, 6.1, 0.05, 10); for (const e of [-0.09, 0.09]) s.beam('metal', [u + e, 0.08, 5.72], [u + e, 0.34, 5.72], 0.035); };
+  pole(-1.15, 'board', 1.5); for (let i = -6; i <= 6; i++) { const u = -1.15 + i * 0.115, z = 7.45 - Math.abs(i) * 0.035; s.beam('moss', [-1.15 + i * 0.02, 0.25, 6.05], [u, 0.25, z], 0.035); s.beam('moss', [u, 0.25, z], [u, 0.42, z + 0.05], 0.035); } s.beam('moss', [-1.6, 0.25, 6.8], [-0.7, 0.25, 6.8], 0.06);
+  pole(0.02, 'walnut', 1.5); s.beam('metal', [0.02, 0.25, 6.05], [0.02, 0.25, 6.62], 0.06); s.beam('metal', [-0.58, 0.25, 6.62], [0.62, 0.25, 6.62], 0.09); for (let i = 0; i < 12; i++) s.beam('metal', [-0.55 + i * 0.104, 0.25, 6.62], [-0.55 + i * 0.104, 0.5, 6.58], 0.035);
+  pole(1.15, 'board', 1.75); s.beam('dark', [0.95, 0.25, 1.62], [1.35, 0.25, 1.62], 0.1); for (const u of [0.95, 1.35]) s.beam('dark', [u, 0.25, 1.62], [1.15, 0.25, 1.95], 0.06);
+  for (let i = 0; i < 6; i++) { const t = (i - 2.5) / 2.5, u = 1.15 + (i - 2.5) * 0.25, v = 0.14 + 0.12 * t * t; s.box('car', u - 0.13, u + 0.13, v, v + 0.05, 6.0, 7.35); } s.beam('metal', [0.4, 0.2, 7.36], [1.9, 0.2, 7.36], 0.05);
 }
 
 function second(B, F, P, o) {
@@ -178,7 +211,7 @@ function second(B, F, P, o) {
 
   B.section('master bedroom', [], () => {
     F.bed(0.92, 9.2, RIGHT, { w: 5, l: 6.67, cover: 'cream', throwOver: 'rust', accents: ['moss', 'rust', 'moss'] }); for (const y of [5.4, 13]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
-    F.bench(8.45, 9.2, RIGHT, 4); F.mediaConsole(16.92, 8.8, LEFT, 4.2, 55); F.curtains(8.8, 0.91, FRONT, 8.67, 8.1); F.tree(15.85, 2.1, 5.8);
+    F.bench(8.45, 9.2, RIGHT, 4); F.mediaConsole(16.92, 8.8, LEFT, 4.2, 55); F.tree(15.85, 2.1, 5.8);
     F.swivel(3.0, 19.35, up, -1.05, 'moss'); F.swivel(7.5, 19.35, up, -2.1, 'rust'); sideTable(F, spot(5.25, 19.9)); F.art(spot(5.25, 21.5, REAR), 'sea', 3.6, 2.4, 5.7);
 
     F.shower(23.67, 27.67, 10.66, 16.66, { glass: [['N', 10.66, 14.2], 'E'], tiled: ['S', 'W'], head: [27.67, 13.3, LEFT], bench: [23.95, 27.64, 15.35, 16.63] }); tub(F, spot(0, 16.66, REAR), -23.67, -17.34);
@@ -187,6 +220,7 @@ function second(B, F, P, o) {
     F.closet(37.08, 7.58, LEFT, [[2.64, 'shelves'], [2.6, 'long'], [2.9, 'shoes'], [2.6, 'double'], [2.58, 'shelves']], { d: 1.6, seed: 54 }); F.closet(31.77, 14.25, REAR, [[2.46, 'double'], [2.45, 'long'], [2.45, 'double']], { d: 1.45, seed: 55 }); F.closet(28.09, 4.35, RIGHT, [[3.3, 'shelves']], { d: 1, seed: 56 });
     F.bench(32.4, 5.9, FRONT, 2.8, 'boucle', 1.8); { const s = spot(32.6, 0.91), z = 3.62; s.round('mantel', -0.9, 0.1, 0.5, 1.2, z, z + 0.05, 0.02); s.rod('amber', -0.62, 0.8, z + 0.05, z + 0.38, 0.09); s.rod('crystal', -0.3, 0.85, z + 0.05, z + 0.28, 0.08); F.vase(s, 0.95, 0.75, z, 0.5, 0.8, 4); }
     F.closet(32.585, 14.66, FRONT, [[3, 'bins'], [2.98, 'bins'], [3, 'bins']], { d: 1.4, seed: 57 });
+    F.mirror(spot(28.09, 11.77, RIGHT), 0, 1.75, 0.45, 6.95); // full length, between the closet door and the hanging clothes
   });
 
   B.section('loft', [], () => {
