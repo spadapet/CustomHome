@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { HARDWARE } from './hardware.js';
+import { GARAGE_DOORS, GARAGE_VIEW } from './garage.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
 import { toWorld } from './builder.js';
@@ -11,7 +12,7 @@ import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', fireplace: 'ledge', dormer: { ...LOOKS.plan.choices } }, colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', fireplace: 'ledge', dormer: { ...LOOKS.plan.choices } }, colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -49,7 +50,7 @@ let drawn = false, waiting = false, afterRebuild = null;
 const redraw = () => { drawn = false; };
 const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 
-const PAINTS = { brick: 'Brick', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
+const PAINTS = { brick: 'Brick', garage: 'Garage door color', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (c) => (c.tones ? average(c.tones) : c.hex);
@@ -265,7 +266,9 @@ function ui() {
   for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuildSoon(); }); }
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
-  $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${Object.entries(HARDWARE).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === state.options.hardware ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('')}</select></label>`);
+  const grouped = (all, chosen) => Object.entries(all).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === chosen ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('');
+  $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${grouped(HARDWARE, state.options.hardware)}</select></label>`);
+  $('#garage-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="garageDoor">Garage door style</label><button data-look="garageDoor" aria-label="Show: Garage doors">Show</button></span><select id="garageDoor">${grouped(GARAGE_DOORS, state.options.garageDoor)}</select></div>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i style="background:var(--${p})"></i>`).join('');
   // Opening a section brings as much of it into view as fits, and closing one keeps its heading in view.
@@ -278,7 +281,7 @@ function ui() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW].find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW, GARAGE_VIEW].find((c) => c.id === b.dataset.look));
     else if (b.id === 'resetColors') resetColors();
     else if (b.id === 'toggle') { const c = document.body.classList.toggle('closed'); b.setAttribute('aria-expanded', !c); b.textContent = c ? 'Show panel' : 'Hide panel'; resize(); }
   });
@@ -291,7 +294,7 @@ function ui() {
     if (t.id === 'dormer-look' && t.value) setLook(t.value);
     if (t.id === 'dormer-boxes') setDormer('boxes', t.checked);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
-    if (t.id === 'hardware' || t.id === 'fireplace') { state.options[t.id] = t.value; rebuild(); }
+    if (['hardware', 'fireplace', 'garageDoor'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') { materials.grid.value = +t.checked; redraw(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }

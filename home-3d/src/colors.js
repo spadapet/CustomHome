@@ -1,6 +1,7 @@
 // House colors for each dropdown, as they look on screen. The first in each list is the starting color.
 // Bricks list the tones that are mixed at random, then the mortar.
 const list = (...rows) => rows.map(([name, hex, base]) => ({ name, hex, base }));
+const stained = (names, all) => all.map((c) => (names.includes(c.name) ? { ...c, grain: true } : c)); // wood stains, which show the grain
 const brick = (...rows) => rows.map(([name, mortar, ...tones]) => ({ name, mortar, tones }));
 
 const LIGHT = '#c9c4b8', GRAY = '#a09d97', DARK = '#6a6764';
@@ -35,12 +36,12 @@ export const COLORS = {
     ['Old Chicago blend', '#bfb5a6', '#99604c', '#c0a48c', '#7a4a3c', '#ad7b62', '#d0c0ae'],
     ['Autumn blend', '#a89d8e', '#8c5138', '#6b4030', '#a67650', '#54382d'],
   ),
-  garage: list(
+  garage: stained(['Natural cedar', 'Golden oak', 'Cherry', 'Walnut', 'Espresso'], list(
     ['Soft white', '#e8e4da'], ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
     ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
     ['Natural cedar', '#a0683f'], ['Golden oak', '#ae7b41'], ['Cherry', '#74382a'], ['Walnut', '#553a28'], ['Espresso', '#2f221b'],
     ['Sage', '#8d9880'], ['Hunter green', '#2f4438'], ['Slate blue', '#54697a'], ['Navy', '#29384a'], ['Barn red', '#7a3029'],
-  ),
+  )),
   frame: list(
     ['Dark bronze', '#352d26'], ['Dark brown', '#311c11'], ['Black', '#1b1b1c'], ['Bronze', '#564738'], ['Espresso', '#241a16'], ['Chestnut', '#613c26'], ['Natural wood', '#a1703f'], ['Cherry', '#6e3325'],
     ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Clay', '#8f7f6d'],

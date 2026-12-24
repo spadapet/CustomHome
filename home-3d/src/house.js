@@ -5,6 +5,7 @@ import { kitchen } from './kitchen.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
 import { dormers } from './dormers.js';
+import { garageDoors } from './garage.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -142,12 +143,6 @@ function exterior(B, group, w, base, z1, z2) {
       put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); put('metal', a + 0.35, a + 0.5, -0.08, 0.1, s + 3, s + 3.15);
     } else if (o.kind === 'garage') {
       put('trim', a, a + 0.12, -0.2, t, s, h); put('trim', b - 0.12, b, -0.2, t, s, h); put('trim', a, b, -0.2, t, h - 0.12, h);
-      put('garage', a + 0.12, b - 0.12, -0.34, -0.12, s, h);
-      const m = (a + b) / 2, r = h - 1.95, u = h - 0.45;
-      for (const [p, q] of [[a + 0.35, m - 0.13], [m + 0.13, b - 0.35]]) {
-        put('frame', p - 0.06, q + 0.06, -0.12, -0.08, r - 0.06, u + 0.06); put('glassSolid', p, q, -0.08, -0.06, r, u);
-        bars(p, q, r, u, [0.25, 0.5, 0.75], [0.5], -0.06);
-      }
     }
   }
 }
@@ -461,6 +456,7 @@ export function createHouse(materials) {
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
+    garageDoors(B, P, o.garageDoor);
     B.section('vehicles', [P.garage.mid], () => { vehicle(B, P.garage.mid[0], false); vehicle(B, P.garage.mid[1], true); });
     B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [], () => yard(B)); B.section('patio', [P.d, P.dz], () => patio(B, P));
 

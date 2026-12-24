@@ -47,7 +47,7 @@ const opens = (w, units = [...Array(w.units).keys()]) => ({ ...w, opens: units }
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 
 const garageDoors = [[34.91, 43.92], [45, 54]];
-const garage = { doors: garageDoors, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
+const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
 export function buildPlan(o) {
   const dz = o.dining ? -1 : 0;
@@ -74,7 +74,7 @@ export function buildPlan(o) {
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.5)), opens(win(44.33, 50.66, 2, 3.5))] },
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(4.67, 6.67, 1, 3.5)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }] },
-    { side: 'W', f: 46.66, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
+    { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), { kind: 'entry', a: 13.25, b: 19.92, s: 0, spring: 7.75, crown: 8.4, h: 8.45 }, opens(picture(22.7, 30.3), SIDES)] },
   ];
