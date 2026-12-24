@@ -229,7 +229,7 @@ function second(B, F, P, o) {
 
   B.section('bedroom 2', [], () => {
     F.bed(41.7, 12.07, FRONT, { cover: 'cream', throwOver: 'denim', accents: ['denim', 'rust'], head: 'mantel' }); F.nightstand(44.9, 12.07, FRONT); F.art(spot(41.7, 12.07), 'arches', 2.4, 2.4, 5.7); F.wovenShade('x', 11.79, 45.54, 48.77, up + 7.5);
-    F.desk(43.6, 24.83, REAR, 4, 1.8); F.deskChair(43.6, 22.3, FRONT, 'couch'); F.art(spot(43.6, 24.83, REAR), 'sea', 2.6, 1.9, 5.3); F.bookcase(49.66, 18.3, LEFT, { w: 4.2, h: 2.8, rows: 2, cols: 2, seed: 13 }); topper(F, spot(49.66, 18.3, LEFT));
+    F.desk(42.25, 24.83, REAR, 3.67, 1.8); F.deskChair(42.25, 22.3, FRONT, 'couch'); F.art(spot(42.25, 24.83, REAR), 'sea', 2.6, 1.9, 5.3); F.swivel(45.58, 23.43, up, -1.75, 'denim'); // between the swings of the loft and closet doors
     F.closet(55.08, 24.33, LEFT, [[2.5, 'double'], [2.5, 'long']], { d: 1.6, seed: 61 }); F.closet(51.77, 26.83, REAR, [[1.68, 'shelves'], [1.7, 'shoes']], { d: 1.3, seed: 62 });
   });
 
@@ -246,12 +246,10 @@ function second(B, F, P, o) {
   });
 
   B.section('bedrooms 3 and 4', [], () => {
-    F.bed(32, 46.9, LEFT, { cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.nightstand(32, 43.65, LEFT, { shade: 'crock' }); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 6.1); F.desk(19.5, 43.6, RIGHT, 4, 1.8); F.deskChair(22.05, 43.6, LEFT, 'moss'); F.art(spot(19.5, 43.6, RIGHT), 'hills', 2.6, 1.9, 5.3);
-    F.bookcase(25.4, 38.08, FRONT, { w: 4.2, h: 2.8, rows: 2, cols: 2, seed: 14 }); topper(F, spot(25.4, 38.08));
+    F.bed(32, 46.9, LEFT, { cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.nightstand(32, 43.65, LEFT, { shade: 'crock' }); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 6.1); F.desk(19.5, 42.84, RIGHT, 3.67, 1.8); F.deskChair(22.05, 42.84, LEFT, 'moss'); F.art(spot(19.5, 42.84, RIGHT), 'hills', 2.6, 1.9, 5.3); F.swivel(20.9, 46.15, up, 0.15, 'moss');
     F.closet(16.3, 45.54, FRONT, [[2.8, 'double'], [2.78, 'double']], { d: 1.6, seed: 71 }); F.closet(13.5, 49.2, RIGHT, [[1.88, 'shelves'], [1.86, 'long']], { d: 1.4, seed: 72 });
 
-    F.bed(0.92, 45.75, RIGHT, { cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.nightstand(0.92, 42.5, RIGHT, { shade: 'denim' }); F.art(spot(0.92, 45.75, RIGHT), 'sea', 2.8, 2.1, 5.8); F.desk(13.09, 47.4, LEFT, 4, 1.8); F.deskChair(10.55, 47.4, RIGHT, 'rust'); F.art(spot(13.09, 47.4, LEFT), 'arches', 2, 2, 5.3);
-    F.bookcase(8, 37.07, FRONT, { w: 4.2, h: 2.8, rows: 2, cols: 2, seed: 15 }); topper(F, spot(8, 37.07));
+    F.bed(0.92, 45.75, RIGHT, { cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.nightstand(0.92, 42.5, RIGHT, { shade: 'denim' }); F.art(spot(0.92, 45.75, RIGHT), 'sea', 2.8, 2.1, 5.8); F.desk(6.18, 37.07, FRONT, 3.67, 1.8); F.deskChair(6.18, 39.6, REAR, 'rust'); F.art(spot(6.18, 37.07), 'arches', 2, 2, 5.3); F.swivel(9.48, 38.47, up, 1.4, 'rust');
     F.closet(16.3, 40.49, FRONT, [[2.8, 'double'], [2.78, 'shelves']], { d: 1.6, seed: 73 }); F.closet(19.09, 43.62, LEFT, [[2.94, 'double']], { d: 1.4, seed: 74 });
     F.closet(10.84, 34.16, RIGHT, [[2.48, 'linens'], [2.48, 'linens']], { d: 0.95, seed: 75 });
   });
@@ -265,7 +263,6 @@ function second(B, F, P, o) {
   });
 }
 
-function topper(F, s) { F.lamp(s, -1.5, 0.52, 2.8, 'crock', 0.8); F.pot(s, 1.45, 0.52, 2.8, 0.2); F.stack(s, 0.2, 0.55, 2.8, dice(83), 3, 0.9); }
 function sideTable(F, s) { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); }
 function linenCabinet(s) { const f = s.cab(1.0); s.box('oak', -1.05, 1.05, 0.02, 1.0, 0.3, 7.4); s.box('oakDark', -1.02, 1.02, 0.02, 0.8, 0, 0.32); s.box('gap', -1.04, 1.04, 1.0, 1.004, 0.32, 7.38); f.doors(-1.05, 1.05, 2.1, 7.38, 3.6); f.drawers(-1.05, 1.05, [0.32, 1.22, 2.1]); }
 // Built-in tub in a tiled alcove. `u1` is the shower end, where a tiled wall stands as tall as the shower glass.

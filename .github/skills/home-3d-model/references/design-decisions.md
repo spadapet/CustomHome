@@ -127,8 +127,9 @@ matches the roof trim.
   doors. No logos.
 - **Master suite:** queen bed under a high picture window; tub built in with
   tile; tall brass mirror in the closet between the bath door and the clothes.
-- **Bedrooms 2 to 4:** full bed, one nightstand and a desk. Closets reach the
-  ceiling.
+- **Bedrooms 2 to 4:** full bed, one nightstand and a desk with an armchair next
+  to it, clear of the door swings. No bookcases in any bedroom. Closets reach
+  the ceiling.
 - **Kids' study:** two desks and a blackboard.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
@@ -149,7 +150,7 @@ matches the roof trim.
 ## Removed or rejected
 
 Fabric drapes, mud room wicker baskets and bench cushion, office library shelves and plant, entry table and lamp, loft game table,
-water heater upstairs, coffee tables, dressers, bedroom rugs, floor lamps,
+water heater upstairs, coffee tables, dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation, metal roofs, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
 the separate vertical wood trim checkbox.
