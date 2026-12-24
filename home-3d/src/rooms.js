@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, RECESS, CUBBY, DECK } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
+import { cubbies } from './mudroom.js';
 import { pieces, FACING } from './pieces.js';
 import { dice } from './shapes.js';
 
@@ -70,17 +71,7 @@ function first(B, F, P, o) {
   B.section('pantry', [], () => pantry(F, spot(0, 8.9, REAR), -55.06, -CUBBY - 0.05));
 
   B.section('mud room', [m, P.py, P.closet], () => {
-    const s = spot(45.64, 0, LEFT), c1 = 9.83 + P.py, c2 = RECESS - 0.5, from = P.closet.y[1] + 0.42, w = (c2 - from) / 5, D = 45.64 - CUBBY, r = dice(41); // `u` is the plan's y
-    s.box('sage', c1, from, 0, D - 0.02, 0, 7.6); s.box('sage', c1, c2, 0, 0.06, 0, 7.6); s.box('sage', c1, c2, 0, 1.5, 7.5, 7.62); s.box('sage', from, c2, 0, D - 0.12, 0, 0.18);
-    for (let i = 0; i < 24; i++) s.box('sage', from + (i * (c2 - from)) / 24 + 0.015, from + ((i + 1) * (c2 - from)) / 24 - 0.015, 0.05, 0.085, 1.6, 6.2);
-    s.round('board', from, c2, 0.02, D + 0.03, 1.46, 1.6, 0.04); s.box('sage', from, c2, 0, 1.42, 6.2, 6.3); s.box('sage', from, c2, 0.08, 0.13, 5.0, 5.4);
-    for (let i = 0; i <= 5; i++) { const u = Math.min(c2 - 0.04, Math.max(from + 0.04, from + i * w)); s.box('sage', u - 0.04, u + 0.04, 0, D - 0.03, 0, 1.46); s.box('sage', u - 0.04, u + 0.04, 0, 1.42, 1.6, 7.5); }
-    for (let i = 0; i < 5; i++) {
-      const a = from + i * w, u = a + w / 2; F.basket(s, a + 0.12, a + w - 0.12, 0.2, 1.35, 6.3, 0.85); if (i % 2) F.basket(s, a + 0.12, a + w - 0.12, 0.5, D - 0.12, 0.2, 0.95); else F.shoes(s, u, 1.4, 0.2, ['leather', 'charcoal', 'rust'][i / 2]);
-      for (const e of [-0.3, 0.3]) { s.beam('brass', [u + e, 0.13, 5.24], [u + e, 0.42, 5.28], 0.05); s.ball('brass', u + e, 0.44, 5.3, 0.055); s.beam('brass', [u + e, 0.13, 5.12], [u + e, 0.3, 5.06], 0.04); }
-      if (i !== 2) { F.garment(s, ['denim', 'rust', '', 'moss', 'cream'][i], u, 0.42, 5.2, 2.5 + r() * 0.5, 0.2, true); } else { s.round('leather', u - 0.42, u + 0.42, 0.25, 0.6, 3.5, 4.5, 0.1); for (const e of [-0.28, 0.28]) s.beam('leather', [u + e, 0.42, 4.45], [u + e * 0.4, 0.42, 5.28], 0.06); }
-    }
-    s.soft('linen', from + w * 2 + 0.05, from + w * 4 - 0.05, 0.16, D - 0.05, 1.58, 1.86, 0.08, 0.03); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 11.6, 16.6, 0.021, 0.05);
+    cubbies(spot(45.64, 0, LEFT), F, P); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 11.6, 16.6, 0.021, 0.05);
     const west = 39.67 - m; F.art(spot(west, 14.7, RIGHT), 'leaves', 1.7, 2.2, 5.3);
     const [a, b] = P.closet.x; F.closet((a + b) / 2, P.closet.y[0], FRONT, [[b - a, 'long']], { d: 1.65, seed: 11 });
   });

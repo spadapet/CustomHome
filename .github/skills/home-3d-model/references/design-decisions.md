@@ -87,7 +87,7 @@ matches the roof trim.
   refrigerator are behind oak panels, together by default.
 - Dining table 6 ft: two chairs on each long side and one at each end, half
   tucked in, set toward the back wall. Side windows centered.
-- Pantry 8 ft. Mud room 78" wide (72 to 96), sage cubbies; its closet reaches
+- Pantry 8 ft. Mud room 78" wide (72 to 96); its closet reaches
   into the pantry. Dining room moved 6" left (0 to 36).
 
 ## Family room and stairs
@@ -103,6 +103,12 @@ matches the roof trim.
 
 ## Other rooms
 
+- **Mud room:** sage cubbies with open shelves above them to the ceiling. At the
+  garage door end is a floor to ceiling shelving tower with three chrome pull-out
+  wire baskets, for hats, gloves and socks. It has the 18" opening that
+  Rev-A-Shelf's CB-182007CR (18" x 20" x 7") was listed for; confirm the fit with
+  the product chosen. The cubby by the closet is deeper, reaching back beside the
+  closet to the pantry wall. Shoes, boots and coats, no wicker.
 - **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
   63" x 31 1/2"), each against a different wall so they face different
   directions, two monitors each; an elliptical, loveseat and rug. No plant.
@@ -128,7 +134,7 @@ matches the roof trim.
 
 ## Removed or rejected
 
-Fabric drapes, office library shelves and plant, entry table and lamp, loft game table,
+Fabric drapes, mud room wicker baskets and bench cushion, office library shelves and plant, entry table and lamp, loft game table,
 water heater upstairs, coffee tables, dressers, bedroom rugs, floor lamps,
 built-ins beside the fireplace, burning-fire animation, metal roofs, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

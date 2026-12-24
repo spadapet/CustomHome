@@ -88,6 +88,7 @@ commit so the next session starts with the truth.
 | `appliances.js` | Insides of open appliances, and the ways they open |
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
+| `mudroom.js` | Mud room cubbies and shelving tower |
 | `vehicles.js` | The two cars and the EV charger |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
