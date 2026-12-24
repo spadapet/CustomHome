@@ -118,30 +118,34 @@ const bend = (p, all) => { let r = [0, 0, 0]; for (const [n, w] of all) { const 
 // Where paint goes, by place on the unposed body, so that it doesn't depend on how the pictures are laid out.
 const smooth = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); }, along = (list, v) => { for (let i = 2; i < list.length; i += 2) if (v < list[i]) { const k = Math.max(0, (v - list[i - 2]) / (list[i] - list[i - 2])); return list[i - 1] + (list[i + 1] - list[i - 1]) * k; } return list.at(-1); };
 const nose = spot(rig.bones['levator06.L'].head)[1], mouth = (spot(rig.bones.oris01.tail)[1] + spot(rig.bones.oris05.tail)[1]) / 2, chin = spot(rig.bones.jaw.tail)[1], eye = spot(rig.bones['eye.L'].head)[1], collar = spot(rig.bones['clavicle.L'].tail)[1];
+// Fine skin grain by place on the head, so it carries on across the back, where the two edges of the skin's picture meet.
+const speck = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+const noise = (p, size) => { const q = p.map((v) => v / size), i = q.map(Math.floor), f = q.map((v, k) => smooth(0, 1, v - i[k])); let sum = 0; for (let c = 0; c < 8; c++) { const o = [c & 1, (c >> 1) & 1, c >> 2]; sum += speck(...i.map((v, k) => v + o[k])) * o.reduce((w, b, k) => w * (b ? f[k] : 1 - f[k]), 1); } return sum; };
 const PRINT = { wide: 2.7, top: collar - 0.75 };
 const PAINT = {
   // Across and down the print, from 0 to 1, on the chest and on the back.
   shirt: ([x, y], n) => { const u = (n[2] > 0 ? x : -x) / PRINT.wide + 0.5, v = (PRINT.top - y) / PRINT.wide; return Math.abs(n[2]) > 0.25 && Math.abs(x) < 1.6 ? [Math.max(0, Math.min(1, u)), Math.max(0, Math.min(1, v))] : [0, 0]; },
-  // How much stubble there is, and how much plain skin, over the painted hair on the scalp.
+  // How much stubble there is, how much plain skin over the painted hair on the scalp, and that skin's grain.
   head: ([x, y, z]) => {
     const w = Math.abs(x), top = along([0, nose - 0.08, 0.2, nose - 0.1, 0.34, mouth + 0.02, 0.48, mouth + 0.02, 0.6, mouth + 0.2, 0.68, eye - 0.25, 0.8, eye - 0.15], w), lips = Math.hypot(w / 0.27, (y - mouth) / 0.095);
     const beard = smooth(top + 0.08, top - 0.16, y) * smooth(chin - 0.55, chin - 0.1, y) * smooth(0.42, 0.8, z) * smooth(0.9, 1.15, lips);
-    const line = along([-1, eye - 0.6, 0.1, eye - 0.45, 0.35, eye + 0.1, 0.8, eye + 0.3, 1.2, eye + 0.62, 1.6, eye + 0.7], z);
+    const line = along([0.12, mouth - 0.4, 0.26, eye - 0.35, 0.35, eye + 0.1, 0.8, eye + 0.3, 1.2, eye + 0.62, 1.6, eye + 0.7], z);
     const neck = Math.max(smooth(chin + 0.3, chin - 0.1, y), smooth(mouth + 0.1, mouth - 0.3, y) * smooth(0.9, 0.5, z)) * smooth(1.6, 1.2, w); // hides the step between the head's skin and the body's
-    return [beard, Math.max(neck, smooth(line - 0.12, line + 0.16, y))];
+    return [beard, Math.max(neck, smooth(line - 0.12, line + 0.16, y)), noise([x, y, z], 0.03) * 0.65 + noise([x, y, z], 0.09) * 0.35];
   },
 };
-// Fills a map of the part's picture with two numbers for each dot.
+// Fills a map of the part's picture with three numbers for each dot, carried on a little past the edges.
 function paintMap(part, tris, place, pos) {
-  const [, , w, h] = part.at, map = Buffer.alloc(w * h * 4), set = new Uint8Array(w * h);
+  const [, , w, h] = part.at, map = Buffer.alloc(w * h * 6), set = new Uint8Array(w * h);
   for (const t of tris) {
     const p = t.map(([v]) => pos[v]), n = unit(cross(sub(p[1], p[0]), sub(p[2], p[0]))), c = t.map(([, uv]) => place(uv)), area = (c[1][0] - c[0][0]) * (c[2][1] - c[0][1]) - (c[2][0] - c[0][0]) * (c[1][1] - c[0][1]); if (!area) continue;
     for (let y = Math.max(0, Math.floor(Math.min(...c.map((q) => q[1])) - 1)); y <= Math.min(h - 1, Math.max(...c.map((q) => q[1])) + 1); y++) for (let x = Math.max(0, Math.floor(Math.min(...c.map((q) => q[0])) - 1)); x <= Math.min(w - 1, Math.max(...c.map((q) => q[0])) + 1); x++) {
       const px = x + 0.5, py = y + 0.5, b = ((px - c[0][0]) * (c[2][1] - c[0][1]) - (c[2][0] - c[0][0]) * (py - c[0][1])) / area, d = ((c[1][0] - c[0][0]) * (py - c[0][1]) - (px - c[0][0]) * (c[1][1] - c[0][1])) / area, a = 1 - b - d, inside = Math.min(a, b, d) >= 0, i = y * w + x;
-      if (!inside && (set[i] || Math.min(a, b, d) < -0.6)) continue; if (inside) set[i] = 1;
-      PAINT[part.paint](add(add(mul(p[0], a), mul(p[1], b)), mul(p[2], d)), n).forEach((v, k) => map.writeUInt16LE(Math.round(v * 65535), i * 4 + k * 2));
+      if (!inside && (set[i] === 1 || Math.min(a, b, d) < -0.6)) continue; if (inside) set[i] = 1;
+      PAINT[part.paint](add(add(mul(p[0], a), mul(p[1], b)), mul(p[2], d)), n).forEach((v, k) => map.writeUInt16LE(Math.round(v * 65535), i * 6 + k * 2)); set[i] ||= 2;
     }
   }
+  if (part.paint === 'head') for (let n = 0; n < 8; n++) { const from = set.slice(); for (let i = 0; i < w * h; i++) { if (from[i]) continue; const x = i % w, j = [x && i - 1, x < w - 1 && i + 1, i >= w && i - w, i < w * (h - 1) && i + w].find((k) => k !== false && from[k]); if (j !== undefined) { map.copy(map, i * 6, j * 6, j * 6 + 6); set[i] = 2; } } }
   return map.toString('base64');
 }
 
@@ -205,12 +209,12 @@ try {
     const ink = print.getContext('2d').getImageData(0, 0, P, P).data, inkAt = (u, v, k) => { const x = Math.min(P - 1.001, u * P), y = Math.min(P - 1.001, v * P), i = Math.floor(x), j = Math.floor(y), s = x - i, t = y - j, at = (a, b) => { const o = ((j + b) * P + i + a) * 4; return ink[o + 3] * (k < 3 ? ink[o + k] / 255 : 1); }; return (at(0, 0) * (1 - s) + at(1, 0) * s) * (1 - t) + (at(0, 1) * (1 - s) + at(1, 1) * s) * t; };
     let seed = 7; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const paint = {
-      shirt(d, map, w, h, folds) { for (let i = 0; i < w * h; i++) { const u = map[i * 2] / 65535, v = map[i * 2 + 1] / 65535, on = u > 0 && u < 1 && v > 0 && v < 1, a = on ? inkAt(u, v, 3) / 255 : 0, light = 1 + (folds[i * 4 + 1] - 128) / 128 * 0.9 + (folds[i * 4] - 128) / 128 * 0.35; for (let k = 0; k < 3; k++) d[i * 4 + k] = (${JSON.stringify(SHIRT)}[k] * (1 - a) + (a ? inkAt(u, v, k) : 0)) * (1 + (light - 1) * (1 - a * 0.5)); d[i * 4 + 3] = 255; } },
-      head(d, map, w, h, _, soft) { for (let i = 0; i < w * h; i++) { const beard = map[i * 2] / 65535, scalp = map[i * 2 + 1] / 65535, o = i * 4, fine = (d[o] + d[o + 1] + d[o + 2]) / (soft[o] + soft[o + 1] + soft[o + 2] || 1), hair = beard * (0.15 + 0.4 * random() ** 3); for (let k = 0; k < 3; k++) { const v = d[o + k] + (${JSON.stringify(SKIN_TONE)}[k] * (1 + (fine - 1) * 0.6) - d[o + k]) * scalp; d[o + k] = v + ([70, 62, 60][k] - v) * hair; } } },
+      shirt(d, map, w, h, folds) { for (let i = 0; i < w * h; i++) { const u = map[i * 3] / 65535, v = map[i * 3 + 1] / 65535, on = u > 0 && u < 1 && v > 0 && v < 1, a = on ? inkAt(u, v, 3) / 255 : 0, light = 1 + (folds[i * 4 + 1] - 128) / 128 * 0.9 + (folds[i * 4] - 128) / 128 * 0.35; for (let k = 0; k < 3; k++) d[i * 4 + k] = (${JSON.stringify(SHIRT)}[k] * (1 - a) + (a ? inkAt(u, v, k) : 0)) * (1 + (light - 1) * (1 - a * 0.5)); d[i * 4 + 3] = 255; } },
+      head(d, map, w, h) { for (let i = 0; i < w * h; i++) { const beard = map[i * 3] / 65535, scalp = map[i * 3 + 1] / 65535, o = i * 4, grain = 1 + (map[i * 3 + 2] / 65535 - 0.5) * 0.09, hair = beard * (0.15 + 0.4 * random() ** 3); for (let k = 0; k < 3; k++) { const v = d[o + k] + (${JSON.stringify(SKIN_TONE)}[k] * grain - d[o + k]) * scalp; d[o + k] = v + ([70, 62, 60][k] - v) * hair; } } },
     };
     for (const { at: [x, y, w, h], box, src, ao, tone, folds, map, paint: how } of images) {
       const m = shrink(await load(src), box, w, h); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.filter = tone ?? 'none'; g.drawImage(m, x, y, w, h); g.filter = 'none';
-      if (how) { const d = g.getImageData(x, y, w, h), bytes = Uint8Array.from(atob(map), (c) => c.charCodeAt(0)), blur = document.createElement('canvas'); blur.width = w; blur.height = h; const q = blur.getContext('2d'); q.filter = 'blur(6px)'; q.drawImage(m, 0, 0, w, h); paint[how](d.data, new Uint16Array(bytes.buffer), w, h, folds ? pixels(shrink(await load(folds), box, w, h), w, h) : null, q.getImageData(0, 0, w, h).data); g.putImageData(d, x, y); }
+      if (how) { const d = g.getImageData(x, y, w, h), bytes = Uint8Array.from(atob(map), (c) => c.charCodeAt(0)); paint[how](d.data, new Uint16Array(bytes.buffer), w, h, folds ? pixels(shrink(await load(folds), box, w, h), w, h) : null); g.putImageData(d, x, y); }
       if (ao) { g.globalCompositeOperation = 'multiply'; g.drawImage(shrink(await load(ao), box, w, h), x, y, w, h); }
       g.restore();
     }

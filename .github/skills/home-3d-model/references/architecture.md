@@ -139,6 +139,8 @@ These have their own coordinates. Check them after moving a wall:
   Microsoft trademark.
 - Stubble, bare scalp and the print are painted by place on the body (`PAINT`), not
   by place in the picture. Skin under clothes is left out so it cannot poke through.
+  The scalp's grain must stay that way too: the skin picture's two edges meet down the
+  back of the head, and any difference between them shows as a line.
 - It unpacks the first time third person is used. `step` moves 21 bones along
   walking or running curves, then fits each leg to the ground under its foot,
   which is what makes stairs work. The curves set the stride, so feet do not slide.
