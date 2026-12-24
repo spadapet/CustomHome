@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, TRUCK } from './plan.js';
+import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, TRUCK } from './plan.js';
 
 const CX = 28, CY = 26;
 export const toWorld = (x, y, z) => new THREE.Vector3(x - CX, z, y - CY);
@@ -436,9 +436,11 @@ function furniture(B, o, P) {
   const n0 = 30.25 - m, gap = (k - n0 - 8.5) / 4, oven = n0 + 3 + gap * 2;
   for (const [x, w] of [[n0 + gap, 3], [oven, 2.5], [oven + 2.5 + gap, 3]]) bx('steel', x, 19.4, x + w, 21.84, 0, 7);
   for (const z of [2.2, 4.1]) bx('dark', oven + 0.3, 19.34, oven + 2.2, 19.41, z, z + 1.6);
-  for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', 39.67 - m, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
-  bx('cabinet', 44.2, 10.9, 45.66, 17.1, 0, 1.5); bx('cabinet', 44.6, 10.9, 45.66, 17.1, 5.5, 7.5); for (let i = 0; i <= 5; i++) bx('cabinet', 44.4, 10.9 + i * 1.22, 45.66, 11 + i * 1.22, 1.5, 5.5);
-  shelf(39.67 - m, 9.83 + P.py, 44.2, 10.9);
+  for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', CUBBY, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
+  const c1 = 9.83 + P.py, c2 = RECESS - 0.5, front = P.closet.y[1] + 0.42; // the cubbies run from the pantry wall, and the first one starts behind the closet
+  bx('cabinet', CUBBY, c1, 45.66, c2, 0, 1.5); bx('cabinet', CUBBY + 0.6, c1, 45.66, c2, 5.5, 7.5);
+  for (const y of [c1, ...[1, 2, 3, 4].map((i) => front + (i * (c2 - front)) / 5 - 0.05), c2 - 0.1]) bx('cabinet', CUBBY + 0.3, y, 45.66, y + 0.1, 1.5, 5.5);
+  bx('cabinet', P.closet.x[0], P.closet.y[0], P.closet.x[1], P.closet.y[0] + 1.2, 5.7, 5.8); bx('metal', P.closet.x[0], P.closet.y[0] + 0.95, P.closet.x[1], P.closet.y[0] + 1.05, 5.4, 5.5);
   toilet(2.7, 31.75, 'W'); counter(4.1, 31.7, 7, 33.3); basin(5.7, 32.6); shelf(7.42, 31.7, 13.5, 32.7);
   shower(20, 29.25, 23, 34.42, ''); bx('glass', 22.95, 31, 23, 34.42, 0.12, 6.6); counter(23.42, 29.3, 28.58, 31.1); basin(26.05, 30.2); toilet(30.4, 29.35, 'W');
   bx('ceramic', 20.13, 35.36, 22.63, 37.86, 0, 3.2); bx('ceramic', 20.13, 35.36, 22.63, 37.86, 3.25, 6.4); shelf(27.5, 35, 28.6, 38.6); shelf(28.6, 35, 32, 36);
@@ -529,7 +531,7 @@ function floors(B, o, P) {
 
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, drop = o.dropSteps ? [[mud, 9.83 + P.py, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, 45.66 - P.inset, 21.84]] : [[mud, 9.83 + P.py, 45.66, 21.84]];
-  const sill = 45.66 - (o.dropSteps ? P.inset : 0); drop.push([sill, 18.5, sill + 0.59, 21.5]);
+  const sill = 45.66 - (o.dropSteps ? P.inset : 0); drop.push([sill, 18.5, sill + 0.59, 21.5], [mud, P.closet.y[0], P.closet.x[1], 9.83 + P.py]);
   lay('f1', 0, 'tile', [[0.92, 31.66, 7, 37.67], [20, 29.25, 32, 34.42], ...drop]);
   const b4 = o.squareCorners ? [0.92, 13.09] : [1.71, 12.55], b3 = o.squareCorners ? [19.5, 32] : [20.63, 31.8];
   lay('f2', FLOOR2, 'carpet', [[37.5, 12.07, 49.66, 24.83], [50.08, 21.83, 55.08, 26.83], [19.5, 38.08, 32, 51.07], [18.2, 37.07, 22.08, 40.08], [19.5, 38.08, 22.5, 40.08], [0.92, 37.07, 13.09, 51.07], [13.09, 37.07, 17.78, 40.08], [13.5, 40.49, 19.09, 45.12], [13.5, 45.54, 19.09, 51.07], [b4[0], 51.07, b4[1], 52.08], [b3[0], 51.07, b3[1], 52.08]]);

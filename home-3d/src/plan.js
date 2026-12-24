@@ -15,6 +15,7 @@ export const DECK = { x: [32.92, 55.66], y: [33.17, 45], z: FLOOR2 - 0.1, curb: 
 export const PATIO = { x: 16.16, y: -11.66 }; // back porch slab, from the rear-left corner of the house
 export const STEP = 11 / 12; // tread depth of the garage steps
 export const RECESS = 18.05; // near side of the garage door recess in the mud room
+export const CUBBY = 43.61; // front of the mud room cubbies, in line with the closet's side wall
 export const TRUCK = { width: 81.2 / 12, length: 232 / 12 };
 
 export const feet = (v) => { const n = Math.round(Math.abs(v) * 12); return `${Math.floor(n / 12)}'-${n % 12}"`; };
@@ -56,6 +57,8 @@ export function buildPlan(o) {
   const sink = m + stretch / 2; // the sink and its window stay centered on the counter
   const side = win(-3.8 + dz / 2, -0.8 + dz / 2); // one in each side wall of the dining room
   const inset = 2 * STEP; // how far the garage door sits inside the mud room
+  const west = 39.67 - m; // mud room side of the kitchen wall
+  const closet = { x: [west, CUBBY - 0.42], y: [7.92, 10] }; // inside faces; it reaches back into the pantry and widens with the mud room
   const g = garageLayout(o);
 
   const ext1 = [
@@ -73,7 +76,10 @@ export function buildPlan(o) {
 
   const int1 = [
     ['y', 39.25 - m, 39.67 - m, 0.91, 21.84, [cased(3.34, 6.0), cased(16.34, 19.0)]],
-    ['x', 9.25 + py, 9.83 + py, 39.67 - m, 55.08],
+    ['x', 9.25 + py, 9.83 + py, CUBBY, 55.08],
+    ['x', closet.y[0] - 0.42, closet.y[0], west, closet.x[1]],
+    ['x', closet.y[1], closet.y[1] + 0.42, west, closet.x[1], [door(west + 0.45, west + 3.12, 'a', 1)]],
+    ['y', closet.x[1], CUBBY, closet.y[0] - 0.42, closet.y[1] + 0.42],
     ...(o.dropSteps ? [
       ['y', 45.66, 46.25, 9.67 + py, RECESS],
       ['x', RECESS - 0.5, RECESS, 45.66 - inset, 46.25],
@@ -157,7 +163,7 @@ export function buildPlan(o) {
   // Sizes are width x depth as printed on the plans. Where the plans print none, they are measured from the linework.
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 1 / 12 + stretch)} x 20'-11"`],
-    ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-0"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x 12'-6"`],
+    ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-0"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x ${feet(21.84 - closet.y[1] - 0.42)}`], ['CLOSET', (closet.x[0] + closet.x[1]) / 2, 8.96, `${feet(closet.x[1] - closet.x[0])} x ${feet(closet.y[1] - closet.y[0])}`],
     ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-4"`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ['WIC', 29.8, 37, `4'-6" x 3'-8"`],
     ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`], ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
@@ -176,5 +182,5 @@ export function buildPlan(o) {
   const living = [1994 - dz * (31.09 - 17.08) + py * (55.08 - 46.25) - (o.dropSteps ? inset * (21.84 - RECESS + 0.5) : 0), 2005 + (o.squareCorners ? bays - 24.33 : 0)]; // the angled bays total 24.33 ft wide
   const windows = [ext1, ext2].map((walls) => walls.flatMap((w) => w.ops).reduce((n, q) => n + (q.units ?? 0), 0)); // side-by-side windows count separately
 
-  return { ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, garage: g, rooms1, rooms2, living, windows };
+  return { ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage: g, rooms1, rooms2, living, windows };
 }
