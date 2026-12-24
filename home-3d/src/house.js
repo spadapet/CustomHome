@@ -284,10 +284,12 @@ function porch(B, pitch) {
   const top = CEIL, z = top + HEEL, yE = 57.8, yB = 52, [L, R] = [-0.15, 33.2], [a, b] = [11.95, 21.15];
   shed(B, [L, a], yB, yB, yE, pitch, [[0.02]]); shed(B, [b, R], yB, yB, yE, pitch, [[32.9]]);
   const outer = arc(a, b, z, 10.42), mid = arc(a, b, top, 9.93), under = arc(a, b, 8.5, 9.46), zAt = (y) => z + (yE - y) * pitch, meet = (h) => yE - (h - z) / pitch;
+  // The arch keeps the shed's shingle courses. Faces this steep sideways would otherwise turn the shingles on end.
+  const course = (p) => ({ p, uv: [p[0] - CX, (zAt(p[1]) * pitch - (p[1] - CY)) / Math.hypot(1, pitch)] });
   for (let i = 0; i < outer.length - 1; i++) {
     const [[p, u], [q, v]] = [outer[i], outer[i + 1]], [[, c], [, d]] = [mid[i], mid[i + 1]];
     B.poly('roofLow', 'shingle', [[p, yB, zAt(yB)], [p, meet(u), u], [q, meet(v), v], [q, yB, zAt(yB)]]);
-    B.poly('roofLow', 'shingle', [[p, meet(u), u], [p, yE, u], [q, yE, v], [q, meet(v), v]]);
+    B.decal('roofLow', 'shingle', [[p, meet(u), u], [p, yE, u], [q, yE, v], [q, meet(v), v]].map(course));
     B.poly('roofLow', 'trim', [[q, yB, d], [q, yE, d], [p, yE, c], [p, yB, c]]);
   }
   B.prism('roofLow', 'trim', [...outer.map(([x, u]) => [x, u - 0.03]), ...mid.toReversed()], yE - 0.1, yE + 0.02);
