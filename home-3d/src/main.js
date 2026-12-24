@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { HARDWARE } from './hardware.js';
 import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
 import { buildHouse, toWorld } from './house.js';
 import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: HARDWARE[0][0] }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -187,6 +188,7 @@ function ui() {
   for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuild(); }); }
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
+  $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${HARDWARE.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>`);
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
@@ -199,6 +201,7 @@ function ui() {
     if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
+    if (t.id === 'hardware') { state.options.hardware = t.value; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') materials.grid.value = +t.checked;
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }

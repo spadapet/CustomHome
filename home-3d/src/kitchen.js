@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { hardware } from './hardware.js';
 import { CEIL } from './plan.js';
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
@@ -22,11 +23,10 @@ export function kitchen(B, P, o) {
       const [a, b] = [at + s * d1, at + s * d2].sort((p, q) => p - q);
       alongX ? shape(m, u1, u2, a, b, z1, z2, r) : shape(m, a, b, u1, u2, z1, z2, r);
     };
-    // Edge pull: a strip along the edge of a door or drawer with a short lip to grip. It has no loop or open bar ends to
-    // catch clothes, and stops short of the counter edge. `edge` is that edge, and `dir` points from it across the front.
-    const lip = (span) => { for (const [d1, d2, v] of [[0.06, 0.074, 0.1], [0.062, 0.115, 0.018], [0.099, 0.115, 0.045]]) span(d1, d2, v); };
-    const pull = (edge, dir, z, len) => lip((d1, d2, v) => put('brass', ...[edge, edge + dir * v].sort((p, q) => p - q), d1, d2, z - len / 2, z + len / 2, round, 0.006));
-    const drawerPull = (u, top, len) => lip((d1, d2, v) => put('brass', u - len / 2, u + len / 2, d1, d2, top - v, top, round, 0.006));
+    // Stands a piece of hardware on the face. It is drawn facing +z.
+    const turn = { '+y': 0, '-y': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 }[dir];
+    const mount = (m, geo, u, d, z) => B.place(G, m, geo.rotateY(turn), ...(alongX ? [u, at + s * d] : [at + s * d, u]), z);
+    const fit = hardware(o.hardware, { mount, put, round });
     // Shaker front: a slim frame around a recessed panel, with the grain moved so no two panels match.
     const front = (u1, u2, z1, z2) => {
       const g = GAP, w = Math.min(0.17, (z2 - z1) * 0.24), [a, b, c, d] = [u1 + g, u2 - g, z1 + g, z2 - g];
@@ -35,15 +35,16 @@ export function kitchen(B, P, o) {
       put('oakAcross', a + w, b - w, 0, 0.065, c, c + w); put('oakAcross', a + w, b - w, 0, 0.065, d - w, d);
     };
     return {
-      put, pull, front,
+      put, front, pull: fit.door,
       // `hang` is the height of the pulls: near the top of base doors, near the bottom of wall doors.
       doors(u1, u2, z1, z2, hang, n = 2) {
         const w = (u2 - u1) / n;
         for (let i = 0; i < n; i++) front(u1 + i * w, u1 + (i + 1) * w, z1, z2);
-        pull(u1 + w - GAP, -1, hang, 0.6); if (n === 2) pull(u1 + w + GAP, 1, hang, 0.6);
+        const base = hang > (z1 + z2) / 2;
+        fit.door(u1 + w - GAP, -1, hang, base); if (n === 2) fit.door(u1 + w + GAP, 1, hang, base);
       },
       drawers(u1, u2, zs) {
-        for (let i = 0; i < zs.length - 1; i++) { front(u1, u2, zs[i], zs[i + 1]); drawerPull((u1 + u2) / 2, zs[i + 1] - GAP, Math.min(1.2, (u2 - u1) * 0.45)); }
+        for (let i = 0; i < zs.length - 1; i++) { front(u1, u2, zs[i], zs[i + 1]); fit.drawer(u1, u2, zs[i] + GAP, zs[i + 1] - GAP); }
       },
     };
   };
@@ -73,7 +74,7 @@ export function kitchen(B, P, o) {
     f.put('gap', x0 + 0.02, a, 0, 0.004, TOE, BASE); f.put('gap', a, b, 0, 0.004, TOE, under ? BASE : 2.08); f.put('gap', b, k, 0, 0.004, TOE, BASE);
     f.drawers(x0, end, ROWS); f.doors(end, a, TOE, BASE, 2.45, 1); if (under) { f.front(a, b, 2.35, BASE); f.doors(a, b, TOE, 2.35, 1.9); } else f.doors(a, b, TOE, 2.08, 1.65);
     dishDrawers(f, b, dw, at);
-    f.front(dw, k, TOE, BASE); if (k - dw > 0.3) f.pull(dw + GAP, 1, 2.45, 0.6);
+    f.front(dw, k, TOE, BASE); if (k - dw > 0.3) f.pull(dw + GAP, 1, 2.45, true);
 
     const lip = at + 0.11, rim = 1.42;
     if (under) undermount(s, back, lip, rim); else {
@@ -211,7 +212,7 @@ export function kitchen(B, P, o) {
     for (const x of [a, o1 - e, o2, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
     for (const [x, hinge] of [[a + e, 1], [o2 + e, -1]]) {
       f.front(x, x + 3, TOE, split); f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4);
-      f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, 3);
+      f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, false, true);
     }
     f.drawers(o1, o2, [TOE, 0.87]);
     const w = 0.13;
