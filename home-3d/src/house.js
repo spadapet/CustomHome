@@ -30,8 +30,8 @@ const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big front wind
 // White inside trim around an opening: flat boards at the sides, and a header with a thin bead below and a projecting cap.
 // `put` takes a span along the wall, a depth out from the wall face, and heights. `jamb` is how deep to line the opening.
 function casing(put, { a, b, s, h }, jamb, floor, { sill = false, posts = [], rails = [] } = {}) {
-  const w = 3.5 / 12, t = 0.02, p = a - w, q = b + w, d = 1 / 16, foot = sill ? Math.max(floor, s - w) : s;
-  const top = h + Math.min(5.5 / 12, floor + CEIL - h - 1 / 12);
+  const w = 3.5 / 12, t = 0.02, p = a - w, q = b + w, d = 1 / 16, foot = sill ? s < floor ? s - w : Math.max(floor, s - w) : s;
+  const room = floor + CEIL - h - 1 / 12, top = h + (room > 0 ? Math.min(5.5 / 12, room) : 5.5 / 12); // a window that carries on upstairs has its header there
   put(p, a, 0, d, foot, h); put(b, q, 0, d, foot, h);
   put(p - d / 2, q + d / 2, 0, 0.1, h, h + d); put(p, q, 0, d, h, top); put(p - d, q + d, 0, 2 * d, top, top + 1 / 12);
   if (jamb) { put(a, a + t, -jamb, 0, s, h); put(b - t, b, -jamb, 0, s, h); put(a, b, -jamb, 0, h - t, h); }
@@ -48,7 +48,11 @@ function exterior(B, group, w, base, z1, z2) {
   const skin = w.skin ?? 'brick';
   const t = skin === 'brick' ? BRICK : STUCCO;
   const span = (p, q) => [Math.min(w.f + out * p, w.f + out * q), Math.max(w.f + out * p, w.f + out * q)];
-  const put = (mat, a, b, p, q, s, h) => { const [c, d] = span(p, q); along === 'x' ? B.box(group, mat, a, b, c, d, s, h) : B.box(group, mat, c, d, a, b, s, h); };
+  let cut = false; // set for a window that carries on into the other floor's wall
+  const put = (mat, a, b, p, q, s, h) => {
+    if (cut) { s = Math.max(s, z1); h = Math.min(h, z2); if (s >= h) return; }
+    const [c, d] = span(p, q); along === 'x' ? B.box(group, mat, a, b, c, d, s, h) : B.box(group, mat, c, d, a, b, s, h);
+  };
   const ops = w.ops.map((o) => ({ ...o, s: o.s + base, h: o.h + base }));
   const under = ops.map((o) => (['window', 'picture'].includes(o.kind) ? o : { ...o, s: o.s - 0.03 })); // the floor covers the wall in a doorway
   const s0 = w.a - (w.e0 ?? t), s1 = w.b + (w.e1 ?? t);
@@ -61,7 +65,14 @@ function exterior(B, group, w, base, z1, z2) {
   } else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
+  // Folding crank on the inside sill, at the bottom middle of a unit that opens.
+  const crank = (m, s, y) => {
+    put('metal', m - 0.17, m + 0.17, y - 0.11, y, s, s + 0.065); put('metal', m - 0.05, m + 0.05, y - 0.16, y - 0.05, s + 0.065, s + 0.11);
+    put('metal', m - 0.03, m + 0.3, y - 0.13, y - 0.08, s + 0.11, s + 0.14); put('metal', m + 0.25, m + 0.31, y - 0.24, y - 0.08, s + 0.1, s + 0.15);
+  };
+
   for (const o of ops) {
+    cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
     const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = o.plain || along === 'x' && ['picture', 'entry', 'garage'].includes(o.kind);
     const lite = (p, q, r, u, back = 0) => {
       put('frame', p, p + f, back - inner, back + 0.02, r, u); put('frame', q - f, q, back - inner, back + 0.02, r, u);
@@ -91,6 +102,7 @@ function exterior(B, group, w, base, z1, z2) {
       casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), o, STUD - ({ entry: 0.36, slabDoor: 0.3 }[o.kind] ?? inner), base,
         { sill: isWin, posts: posts.map((k) => a + (b - a) * k), rails: o.kind === 'picture' ? [PICTURE_BAR + base] : [] });
     }
+    for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
@@ -314,10 +326,10 @@ function stairs(B, o) {
   }
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
   B.box('f2', 'wood', x0 + 7 * run, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
-  B.box('f1', 'wood', 1.25, x0, 21.91, 31.24, land - 0.12, land);
+  B.box('f1', 'wood', 0.9, x0, 21.91, 31.24, land - 0.12, land);
   B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
-  B.box('f1', 'plaster', 1.25, x0, 21.91, 31.24, land - 0.9, land - 0.12); B.box('f1', 'riser', x0, x0 + 0.01, ...up, land - rise, land - 0.12);
-  B.box('f1', 'plaster', 1.25, x0, 21.91, 22.3, 0, land - 0.9); B.box('f1', 'plaster', 0.9, 1.25, 21.91, 22.3, 0, land); // wall under the landing, behind the piano
+  B.box('f1', 'plaster', 0.9, x0, 21.91, 31.24, land - 0.9, land - 0.12); B.box('f1', 'riser', x0, x0 + 0.01, ...up, land - rise, land - 0.12);
+  B.box('f1', 'plaster', 0.9, x0, 21.91, 22.3, 0, land - 0.9); // wall under the landing, behind the piano
   B.box('base', 'concrete', 0.92, 11.58, 21.91, 31.24, -5.3, -5);
   B.box('base', 'concrete', 0.6, 0.92, 21.6, 31.5, -5.3, -1); B.box('base', 'concrete', 11.58, 11.9, 21.6, 31.5, -5.3, -1);
   B.box('base', 'concrete', 0.6, 11.9, 21.6, 21.91, -5.3, -1); B.box('base', 'concrete', 0.6, 11.9, 31.24, 31.5, -5.3, -1);
