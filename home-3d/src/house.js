@@ -415,7 +415,7 @@ function furniture(B, o, P) {
   const shelf = (x1, y1, x2, y2) => { bx('cabinet', x1, y1, x2, y2, 5.4, 5.5); bx('cabinet', x1, y1, x2, y2, 0, 0.12); bx('cabinet', x1, y1, x2, y2, 2.8, 2.9); };
 
   // First floor
-  const ty = P.dz - 0.5, m = P.m, d = P.d;
+  const ty = P.dz - 1.5, m = P.m, d = P.d;
   const s = 17.08 - d; // back of the couch, in line with the dining room wall
   bx('sofa', s - 3.66, 6.7, s, 17.96, 0.3, 1.5); bx('sofa', s - 7.66, 14.3, s, 17.96, 0.3, 1.5); bx('sofa', s - 0.76, 6.7, s, 17.96, 1.5, 2.8); bx('sofa', s - 7.66, 17.2, s, 17.96, 1.5, 2.8);
   bx('sofa', s - 3.66, 6.7, s, 7.1, 1.5, 2.2); bx('sofa', s - 7.66, 14.3, s - 7.26, 17.96, 1.5, 2.2);
