@@ -37,9 +37,9 @@ const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, 
 
 const picture = (a, b) => ({ kind: 'picture', units: 3, a, b, s: 0.25, h: 8 });
 const sash = (a, b, units, sill = 1.7) => ({ ...win(a, b, units, sill, 8), plain: true });
-const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 7 });
-const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 7 });
-const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 7.5 });
+const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 8 });
+const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 8 });
+const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 8 });
 
 export function garageLayout(o) {
   const d = o.garageDoors ? -8 / 12 : 0;
@@ -68,7 +68,7 @@ export function buildPlan(o) {
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.59 - d, 3)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [win(32.21 - sink, 38.54 - sink, 2, 3.5), win(44.33, 50.66, 2, 3.5)] },
-    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(4.67, 6.67, 1, 3.5), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 7 }] },
+    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(4.67, 6.67, 1, 3.5), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }] },
     { side: 'W', f: 46.66, a: 32.0, b: 55.66, e0: -0.92, ops: g.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), { kind: 'entry', a: 13.25, b: 19.92, s: 0, spring: 7.75, crown: 8.4, h: 8.45 }, picture(22.7, 30.3)] },
@@ -116,7 +116,7 @@ export function buildPlan(o) {
     { side: 'S', f: 37.67, a: 0.33, b: 12.07, e0: 0.34, e1: -0.58, ops: [] },
     { side: 'E', f: 11.49, a: 37.09, b: 55.66, e0: -0.58, ops: [w2(45.49, 48.82, 1, 3.5)] },
     { side: 'S', f: 55.66, a: 11.49, b: 32.83, ops: [] },
-    { side: 'W', f: 32.83, a: 32.0, b: bay5[0] + STUD, e0: -0.92, e1: -STUD, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 7.5 } : sash(33.8, 36.3, 1, 3.4)] },
+    { side: 'W', f: 32.83, a: 32.0, b: bay5[0] + STUD, e0: -0.92, e1: -STUD, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : sash(33.8, 36.3, 1, 3.4)] },
     { side: 'W', f: 32.83, a: bay5[1] - STUD, b: 55.66, e0: -STUD, ops: [sash(51.33, 53.83, 1, 3.4)] },
     { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [w2(35.16, 37.16, 1, 4.6)] },
     ...(o.squareCorners ? [] : [
