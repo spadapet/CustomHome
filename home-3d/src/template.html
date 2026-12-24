@@ -9,16 +9,22 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#cfe0ec}
 #view{position:fixed;inset:0}#view canvas{display:block;touch-action:none}
-#panel{position:fixed;inset:0 auto 0 0;width:340px;background:#fff;overflow-y:auto;padding:0 18px 24px;border-top:58px solid #fff;border-right:1px solid var(--line)}
+#panel{position:fixed;inset:0 auto 0 0;width:340px;background:#e4e9ed;overflow-y:auto;padding:0 10px 16px;border-top:58px solid #e4e9ed;border-right:1px solid var(--line)}
 .closed #panel{display:none}
-#bar{position:fixed;left:18px;top:14px;z-index:3;display:flex;gap:6px}
-h2{font-size:15px;margin:22px 0 8px}.title{display:flex;justify-content:space-between;align-items:center}h2:first-child{margin-top:8px}
+#bar{position:fixed;left:10px;top:14px;z-index:3;display:flex;gap:6px}
+details{background:#fff;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 3px #20262b38}details>div{padding:12px 14px 14px}details>div>:first-child{margin-top:0}details>div>:last-child{margin-bottom:0}
+summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 14px 7px 8px;border-radius:10px;cursor:pointer;list-style:none;user-select:none}summary::-webkit-details-marker{display:none}summary:hover{background:#f0f4f7}summary:focus-visible{outline-offset:-3px}
+summary svg{width:34px;height:34px;padding:5px;flex:none;border-radius:8px;background:#e4edf3;fill:none;stroke:var(--on);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+summary::after{content:"";width:8px;height:8px;margin:-4px 2px 0 0;flex:none;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+h2{font-size:16px;font-weight:600;margin:0;white-space:nowrap}.now{flex:1;min-width:0;text-align:right;font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#now-colors{display:flex;justify-content:flex-end}#now-colors i{width:15px;height:20px;border:solid #20262b40;border-width:1px 0}#now-colors i:first-child{border-left-width:1px;border-radius:4px 0 0 4px}#now-colors i:last-child{border-right-width:1px;border-radius:0 4px 4px 0}
+[open]>summary{position:sticky;top:0;z-index:1;background:var(--on);color:#fff;border-radius:10px 10px 0 0}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}[open]>summary .now{visibility:hidden}
 button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
 #home{text-decoration:none}button:hover,#home:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
 :focus-visible{outline:3px solid #e39a2d;outline-offset:2px}
 .row{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}select{width:100%}
-.c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
-.c input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--on)}:is(.c, .field, .title) button{font-weight:400;padding:1px 8px;min-height:26px;font-size:13px}
+.c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.c:last-child{padding-bottom:0}
+.c input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--on)}:is(.c, .field) button{font-weight:400;padding:1px 8px;min-height:26px;font-size:13px}
 .field{display:block;margin:12px 0}.field>span{display:flex;justify-content:space-between;margin-bottom:4px}input[type=range]{width:100%;accent-color:var(--on)}
 .check{display:flex;gap:8px;align-items:center;margin:8px 0}.check input{width:16px;height:16px;accent-color:var(--on)}
 .paint{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;margin:10px 0}.paint[hidden],option[hidden]{display:none}.paint>span,:is(#floorWidth, #hardware){grid-column:1/3}
@@ -28,7 +34,7 @@ option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
 .note{font-size:13px;color:var(--soft);margin:6px 0}
 #title{position:fixed;right:24px;top:16px;font-size:20px;font-weight:600}
-@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:6px;border-right:0;border-top:1px solid var(--line)}#title{font-size:16px;top:56px}}
+@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:8px;border-right:0;border-top:1px solid var(--line)}#title{font-size:16px;top:56px}}
 </style>
 </head>
 <body>
@@ -36,29 +42,34 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div id="bar"><a id="home" href="../index.html">Home</a><button id="toggle" aria-expanded="true" aria-controls="panel">Hide panel</button></div>
 <div id="title" hidden></div>
 <aside id="panel">
-  <h2>View</h2>
+  <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h2>View</h2><span class="now" id="now-view"></span></summary><div>
   <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button></div>
   <p class="note">Drag to turn, right-drag to move, scroll to zoom.</p>
-  <h2>Look inside</h2>
+  </div></details>
+  <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20H4V4h16v16h-4M4 12h5M13 12h7M13 12V8"/></svg><h2>Look inside</h2><span class="now" id="now-inside"></span></summary><div>
   <div class="row"><button data-level="all">Exterior</button><button data-level="2">2nd floor</button><button data-level="1">1st floor</button></div>
   <label class="check"><input type="checkbox" id="labels">Room names and sizes</label>
   <label class="check"><input type="checkbox" id="furniture" checked>Furniture and vehicles</label>
   <label class="check"><input type="checkbox" id="grid">1' x 1' floor grid</label>
-  <h2 id="sizeTitle">House size</h2>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4.5M15 8v3"/></svg><h2 id="sizeTitle">House size</h2><span class="now" id="now-size"></span></summary><div>
   <table aria-labelledby="sizeTitle"><thead><tr><td></td><th scope="col">Living area</th><th scope="col">Windows</th></tr></thead><tbody id="size"></tbody></table>
-  <h2>Roof</h2>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path id="roofIcon" style="fill:var(--shingle)"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
   <label class="field"><span>Roof angle <output id="angleOut"></output></span><input type="range" id="roofAngle" min="20" max="60" step="1" value="54"></label>
   <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="34"></label>
-  <h2 class="title">Dormers<button data-look="dormers" aria-label="Show: Dormers">Show</button></h2>
-  <div id="dormers"></div>
-  <h2>Colors</h2>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--gable)" d="M3 12l9-9 9 9z"/><path style="fill:var(--dormer)" d="M5 12h14v9H5z"/><path style="fill:var(--frame)" d="M9 14.5h6V19H9z"/></svg><h2>Dormers</h2><span class="now" id="now-dormers"></span></summary><div id="dormers"></div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3v5h-9V15M9.5 15h3v6h-3z"/></svg><h2>Colors</h2><span class="now" id="now-colors"></span></summary><div>
   <div id="paints"></div>
   <button id="resetColors">Reset colors</button>
-  <h2>Options</h2>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><h2>Options</h2><span class="now" id="now-options"></span></summary><div>
   <label class="field"><span>Mud room width <output id="mudOut"></output></span><input type="range" id="mud" step="1"></label>
   <label class="field"><span>Move dining room left <output id="dineOut"></output></span><input type="range" id="dine" step="1"></label>
   <div class="field"><span><label for="fireplace">Living room fireplace</label><button data-look="fireplace" aria-label="Show: Living room fireplace">Show</button></span><select id="fireplace"></select></div>
   <div id="options"></div>
+  </div></details>
 </aside>
 <script>/*BUNDLE*/</script>
 </body>

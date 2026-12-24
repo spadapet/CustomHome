@@ -53,10 +53,11 @@ const PAINTS = { brick: 'Brick', garage: 'Garage doors', frame: 'Windows', shing
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (c) => (c.tones ? average(c.tones) : c.hex);
+const tint = (name, c) => $('#panel').style.setProperty(`--${name}`, swatch(c)); // colors in the section headings
 function paint(part, i) {
   redraw(); state.colors[part] = i; const c = COLORS[part][i];
   materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : c);
-  $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c);
+  $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
   if (part === 'brick') paintDormers();
 }
 
@@ -84,6 +85,7 @@ function paintDormers() {
   for (const k of ['walls', 'gable', ...Object.keys(DRESSING)]) $(`#dormer-${k}`).value = d[k];
   $('#dormer-boxes').checked = d.boxes;
   const look = Object.keys(LOOKS).find((id) => { const { choices, colors } = LOOKS[id]; return Object.keys(choices).every((k) => choices[k] === d[k]) && Object.keys(colors).every((k) => dormerColor(k).name === (colors[k] ?? dormerList(k)[0].name)); });
+  tint('dormer', real(dormerColor('walls'))); tint('gable', real(dormerColor(gable ? 'gable' : 'walls'))); $('#now-dormers').textContent = look ? LOOKS[look].name : 'Custom';
   $('#dormer-look').value = look ?? ''; $('#dormer-look option[value=""]').hidden = !!look;
 }
 function setLook(id) {
@@ -100,7 +102,7 @@ function dormerPanel() {
   const options = (all) => Object.entries(all).map(([id, name]) => `<option value="${id}">${name}</option>`).join(''), field = (k, label, list) => `<label class="field"><span>${label}</span><select id="dormer-${k}" data-dormer="${k}">${list}</select></label>`;
   const groups = Object.entries(Object.groupBy(Object.entries(STYLES), ([, s]) => s.group)).map(([g, list]) => `<optgroup label="${g}">${options(Object.fromEntries(list.map(([id, s]) => [id, s.name])))}</optgroup>`).join('');
   const color = (k) => `<label class="paint" id="dormer-${k}-color"><span>${DORMER_PARTS[k]}</span><i></i><select data-dormer-color="${k}"></select></label>`;
-  $('#dormers').innerHTML = `<label class="field"><span>Look</span><select id="dormer-look"><option value="">Custom</option>${options(Object.fromEntries(Object.entries(LOOKS).map(([id, l]) => [id, l.name])))}</select></label>`
+  $('#dormers').innerHTML = `<div class="field"><span><label for="dormer-look">Look</label><button data-look="dormers" aria-label="Show: Dormers">Show</button></span><select id="dormer-look"><option value="">Custom</option>${options(Object.fromEntries(Object.entries(LOOKS).map(([id, l]) => [id, l.name])))}</select></div>`
     + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
     + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
     + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim');
@@ -151,6 +153,8 @@ function rebuild() {
   $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
   $('#angleOut').textContent = `${state.roofAngle}\u00b0 (${pitch} pitch)`;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
+  $('#now-size').textContent = `${(area[0] + area[1]).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.roofAngle}\u00b0, ${state.maxHeight} ft`;
+  $('#roofIcon').setAttribute('d', `M4 16L12 ${(16 - Math.tan((state.roofAngle * Math.PI) / 180) * 8).toFixed(1)}L20 16z`);
 }
 
 function refresh() {
@@ -174,6 +178,8 @@ function refresh() {
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
+  $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent; $('#now-inside').textContent = $(`[data-level="${L}"]`).textContent;
+  $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
 }
 
 const VIEWS = {
@@ -261,6 +267,14 @@ function ui() {
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
   $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${Object.entries(HARDWARE).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === state.options.hardware ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('')}</select></label>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
+  $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i style="background:var(--${p})"></i>`).join('');
+  // Opening a section brings as much of it into view as fits, and closing one keeps its heading in view.
+  $('#panel').addEventListener('click', (e) => {
+    const s = e.target.closest('summary'), panel = $('#panel'); if (!s) return;
+    e.preventDefault(); const d = s.parentElement; d.open = !d.open;
+    const a = panel.getBoundingClientRect(), b = d.getBoundingClientRect(), above = b.top - a.top - panel.clientTop, below = b.bottom + 8 - a.bottom;
+    if (above < 0) panel.scrollTop += above; else if (d.open && below > 0) panel.scrollTop += Math.min(above, below);
+  });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
