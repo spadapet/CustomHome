@@ -6,6 +6,7 @@ import { living } from './living.js';
 import { rooms } from './rooms.js';
 import { dormers } from './dormers.js';
 import { garageDoors } from './garage.js';
+import { columns } from './columns.js';
 import { baseboards } from './baseboards.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
@@ -265,16 +266,6 @@ function lantern(B, group, x, y, z) {
   for (const s of [-1, 1]) for (const p of [0.09, 0.41]) B.box(group, 'metal', x + s * 0.17 - 0.025, x + s * 0.17 + 0.025, y + p, y + p + 0.05, z - 0.42, z + 0.34);
 }
 
-// Square porch column with a recessed center strip on every face.
-const COLUMN = 0.385; // half the width
-function column(B, x, y, top) {
-  const c = COLUMN, e = 0.12;
-  B.box('site', 'trim', x - c + 0.05, x + c - 0.05, y - c + 0.05, y + c - 0.05, -0.3, top);
-  for (const [p, q] of [[x - c, x - e], [x + e, x + c]]) for (const [r, s] of [[y - c, y - e], [y + e, y + c]]) B.box('site', 'trim', p, q, r, s, -0.3, top);
-  B.box('site', 'stone', x - 0.62, x + 0.62, y - 0.62, y + 0.62, -0.32, -0.02);
-  B.box('site', 'trim', x - 0.52, x + 0.52, y - 0.52, y + 0.52, top - 0.3, top);
-}
-
 // Porch roof: a shed with an eyebrow arch over the entry.
 function porch(B, pitch) {
   const top = CEIL, z = top + HEEL, yE = 57.8, yB = 52, [L, R] = [-0.15, 33.2], [a, b] = [11.95, 21.15];
@@ -292,10 +283,6 @@ function porch(B, pitch) {
   B.prism('roofLow', 'trim', [...mid, ...under.toReversed()], 55.4, 56.2);
   B.box('roofLow', 'trim', 1.0, a, 55.4, 56.2, 8.5, top); B.box('roofLow', 'trim', b, 31.9, 55.4, 56.2, 8.5, top);
   for (const x of [1.15, 31.05]) B.box('roofLow', 'trim', x, x + 0.7, yB, 55.5, 8.5, top - 0.02);
-  for (const x of [1.5, 11.05, 22.05, 31.4]) {
-    column(B, x, 55.8, 8.5);
-    if (x > 5 && x < 28) lantern(B, 'site', x, 55.8 + COLUMN, 5.9);
-  }
 }
 
 function stairs(B, o) {
@@ -471,6 +458,7 @@ export function createHouse(materials) {
       B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, 8.2, 8.5);
       shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[37.67], [56, 'brick']]);
     });
+    columns(B, o.columnStyle, (x, y, z) => lantern(B, 'site', x, y, z));
     B.section('garage roof', [o.deck, P.garage.doors], () => {
       // The garage roof reaches the front of the house, 5 ft past the garage doors.
       if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 52, 1.5 / 7, [[56, 'brick']]); deck(B); } // the top meets the deck curb

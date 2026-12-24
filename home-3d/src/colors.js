@@ -92,6 +92,8 @@ const STAINS = list(
   ['Driftwood', '#94877a'], ['Weathered gray', '#7b7873'], ['Silver gray', '#a3a19b'], ['Charred black', '#302e2d'],
 );
 
+COLORS.columns = [{ name: 'Suits the style', suits: true }, { name: 'Same as the roof trim', roof: true, hex: '#f6f3ea' }, ...PAINT, ...STAINS.map((c) => ({ ...c, grain: true }))];
+
 // Dormer colors, by kind of material. Stone lists its mortar, then the tones that are mixed at random.
 export const DORMER_COLORS = {
   paint: PAINT, wood: STAINS,

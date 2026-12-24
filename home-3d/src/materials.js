@@ -244,7 +244,7 @@ export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
     brick: std({ roughness: 0.95 }), ashlar: std({}), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
-    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
+    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
     lamp: std({ color: 0xffe3ad, emissive: 0xffc566, emissiveIntensity: 0.9 }),
@@ -324,10 +324,10 @@ export function createMaterials(aniso) {
     for (const [k, tone, plain] of [['oakDark', TOEKICK, 0.4], ['gap', SEAM, 0.2]]) { M[k].color.copy(c).multiply(tint); stained ? M[k].color.multiply(tone) : M[k].color.multiplyScalar(plain); }
   };
   // Stains show the grain, turned to run along each board.
-  const garage = ({ hex, grain: stained }) => {
+  const paintable = (parts, shadow, depth, { hex, grain: stained }) => {
     const c = new THREE.Color(hex);
-    ['garage', 'garageAcross'].forEach((k, i) => { const m = M[k], map = stained ? grains[i] : null; if (!map !== !m.map) m.needsUpdate = true; m.map = map; m.color.copy(stained ? over(c, new THREE.Color(OAK)) : c).multiply(TINT); });
-    M.garageShade.color.copy(c).multiply(TINT).multiplyScalar(0.42);
+    parts.forEach((k, i) => { const m = M[k], map = stained ? grains[i] : null; if (!map !== !m.map) m.needsUpdate = true; m.map = map; m.color.copy(stained ? over(c, new THREE.Color(OAK)) : c).multiply(TINT); });
+    M[shadow].color.copy(c).multiply(TINT).multiplyScalar(depth);
   };
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
@@ -340,7 +340,8 @@ export function createMaterials(aniso) {
       setMap('wood', art, ft); setMap('tread', treads(c.hex), [10, 7.2]);
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
-    else if (part === 'garage') garage(c);
+    else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
+    else if (part === 'columns') { paintable(['column'], 'columnShade', 0.55, c); if (c.roof) for (const [k, d] of [['column', 1], ['columnShade', 0.55]]) M[k].color.copy(M.trim.color).multiplyScalar(d); }
     else if (part === 'walls') flat('plaster', c.hex);
     else flat(part, c.hex);
   };
