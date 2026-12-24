@@ -62,7 +62,9 @@ anything under "Removed or rejected".
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, the microwave drawer, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
-  door trim, everywhere except the garage, tiled showers and the tub.
+  door trim, everywhere except the garage, tiled showers and the tub. Their top
+  is square and flat, with no profile. A small square-edged white strip, 1/2" by
+  2/3", runs along the floor instead of quarter round.
 
 ## Colors
 

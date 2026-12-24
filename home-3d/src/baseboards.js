@@ -1,6 +1,6 @@
 import { FLOOR2, STUD } from './plan.js';
 
-const TALL = 8 / 12, DEEP = 0.038, CASING = 3.5 / 12; // thinner than the door trim, so the ends stop cleanly against it
+const TALL = 8 / 12, DEEP = 0.033, SHOE = [0.5 / 12, 0.68 / 12], CASING = 3.5 / 12; // the flat board is thinner than the door trim, so it stops cleanly against it. SHOE is the square strip along the floor, as [depth, height]
 const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landing height, and the stairs as [x1, x2, y1, y2]
 
 // Tiled showers and the tub, which have no baseboard. Match these to the showers in rooms.js.
@@ -10,7 +10,7 @@ const TILED = [
 ];
 
 // Inside faces of a floor's walls, found on a grid made from the walls' own edges, so any change to the plan is followed.
-// Returns [axis, plane, side, from, to] where `side` is the direction the face looks, and which ends are outside corners.
+// Returns [axis, plane, side, from, to, corners] where `side` is the direction the face looks, and `corners` tells which ends are outside corners.
 function faces(ext, int, bare, outside) {
   const walls = [], cuts = []; // cuts: openings that reach the floor, on both faces of their wall
   const add = (axis, c1, c2, a, b, ops = []) => {
@@ -40,7 +40,7 @@ function faces(ext, int, bare, outside) {
       for (let i = 0; i < along.length; i++) {
         const none = i === along.length - 1 || bare(i);
         if (!none && from < 0) from = i;
-        if (none && from >= 0) { out.push([axis, across[c], side, along[from] - (corner(from - 1) ? DEEP : 0), along[i] + (corner(i) ? DEEP : 0)]); from = -1; }
+        if (none && from >= 0) { out.push([axis, across[c], side, along[from], along[i], [corner(from - 1), corner(i)]]); from = -1; }
       }
     }
   };
@@ -49,9 +49,9 @@ function faces(ext, int, bare, outside) {
 }
 
 export function baseboards(B, P) {
-  const run = (g, z, [axis, c, side, a, b]) => {
-    for (const [d, z1, z2] of [[DEEP, 0, TALL - 0.07], [DEEP * 0.55, TALL - 0.07, TALL]]) {
-      const p = Math.min(c, c + side * d), q = Math.max(c, c + side * d); axis === 'x' ? B.box(g, 'casing', a, b, p, q, z + z1, z + z2) : B.box(g, 'casing', p, q, a, b, z + z1, z + z2);
+  const run = (g, z, [axis, c, side, from, to, turns = []]) => {
+    for (const [m, d, low, tall] of [['casing', DEEP, 0, TALL], ['casing', DEEP + SHOE[0], 0, SHOE[1]], ['casingShade', DEEP + 0.002, SHOE[1], SHOE[1] + 0.012]]) { // the last is the shadow where the strip meets the board
+      const p = Math.min(c, c + side * d), q = Math.max(c, c + side * d), a = from - (turns[0] ? d : 0), b = to + (turns[1] ? d : 0); axis === 'x' ? B.box(g, m, a, b, p, q, z + low, z + tall) : B.box(g, m, p, q, a, b, z + low, z + tall);
     }
   };
   const yard = [-10, -10];
@@ -61,7 +61,7 @@ export function baseboards(B, P) {
     run('f1', LAND, ['y', 0.92, 1, STEPS[2], STEPS[3]]);
     // Along the wall beside the upper flight, following the steps.
     const slope = 7.25 / 10, line = (x) => LAND + 7.25 / 12 + 0.4 + (x - 4.82) * slope, meet = (z) => 4.82 + (z - LAND - 7.25 / 12 - 0.4) / slope, x1 = meet(LAND + TALL), x2 = meet(FLOOR2 + TALL);
-    B.box('f1', 'casing', 0.92, x1, STEPS[3] - DEEP, 31.25, LAND, LAND + TALL);
+    run('f1', LAND, ['x', STEPS[3], -1, 0.92, x1]);
     B.prism('f1', 'casing', [[x1, LAND], [4.91, LAND], [STEPS[1], line(STEPS[1]) - 1.05], [x2, FLOOR2], [x2, FLOOR2 + TALL], [x1, LAND + TALL]], STEPS[3] - 0.09, 31.25);
   });
   B.section('baseboards 2', [P.ext2, P.int2], () => { for (const f of faces(P.ext2, P.int2, [STEPS, ...TILED[1]], [yard])) run('f2', FLOOR2, f); });
