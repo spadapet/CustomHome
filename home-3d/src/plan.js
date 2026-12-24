@@ -58,7 +58,8 @@ export function buildPlan(o) {
   const stretch = o.dine / 12, d = m + stretch; // the dining room can also move away from the kitchen, which gains the space
   const rear = Math.min(d, 1.5); // family room windows slide with the dining room, then narrow to fit beside the patio door
   const sink = m + stretch / 2; // the sink and its window stay centered on the counter
-  const side = win(-3.8 + dz / 2, -0.8 + dz / 2); // one in each side wall of the dining room
+  const nook = (-4.09 + dz + 0.91) / 2, half = Math.min(1.5, -0.34 - nook); // the side walls of the dining room, inside; 3 ft windows only fit when the room is deeper
+  const side = win(nook - half, nook + half); // one centered in each side wall, with its outside trim clear of the family room brick
   const inset = 2 * STEP; // how far the garage door sits inside the mud room
   const west = 39.67 - m; // mud room side of the kitchen wall
   const closet = { x: [west, CUBBY - 0.42], y: [7.92, 10] }; // inside faces; it reaches back into the pantry and widens with the mud room
