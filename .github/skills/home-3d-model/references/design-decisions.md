@@ -58,6 +58,7 @@ anything under "Removed or rejected".
 - Doors are 8 ft where they fit. The front doors stay 6'-8" because of the arched
   glass above. Office doors open into the room, the master closet door into the
   closet.
+- Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. The front doors open 48 degrees because the
   foyer walls are closer together than the doors.

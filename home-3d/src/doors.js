@@ -19,12 +19,12 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.swing(point(0, 0), along.map((v) => v * e), away, open ? 90 : 0, () => {
-        const w = o.glass ? 0.25 : Math.min(0.38, len * 0.17), rails = o.glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [z + 3, z + 3.45], [h - 0.42, h]];
+        const w = o.glass ? 0.25 : Math.min(0.38, len * 0.17), rails = o.glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [h - 0.42, h]];
         for (const [p, q] of [[0, w], [len - w, len]]) put('leaf', p, q, -0.12, 0, z, h);
         for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);
         for (let i = 1; i < rails.length; i++) {
-          const s = rails[i - 1][1], t = rails[i][0], g = 0.05; if (o.glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
-          put('riser', w, len - w, -0.1, -0.02, s, t); put('leaf', w + g, len - w - g, -0.112, -0.008, s + g, t - g); // a groove around a flat panel
+          const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (o.glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
+          put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
         }
         const k = len - w * 0.5, y = base + 3.12;
         for (const s of [1, -1]) {
