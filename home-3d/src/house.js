@@ -415,7 +415,7 @@ function furniture(B, o, P) {
   const shelf = (x1, y1, x2, y2) => { bx('cabinet', x1, y1, x2, y2, 5.4, 5.5); bx('cabinet', x1, y1, x2, y2, 0, 0.12); bx('cabinet', x1, y1, x2, y2, 2.8, 2.9); };
 
   // First floor
-  const ty = P.dz, m = P.m, d = P.d;
+  const ty = P.dz - 0.5, m = P.m, d = P.d;
   const s = 17.08 - d; // back of the couch, in line with the dining room wall
   bx('sofa', s - 3.66, 6.7, s, 17.96, 0.3, 1.5); bx('sofa', s - 7.66, 14.3, s, 17.96, 0.3, 1.5); bx('sofa', s - 0.76, 6.7, s, 17.96, 1.5, 2.8); bx('sofa', s - 7.66, 17.2, s, 17.96, 1.5, 2.8);
   bx('sofa', s - 3.66, 6.7, s, 7.1, 1.5, 2.2); bx('sofa', s - 7.66, 14.3, s - 7.26, 17.96, 1.5, 2.2);
@@ -424,8 +424,8 @@ function furniture(B, o, P) {
   bx('stone', 0.92, 7.87, 1.42, 13.88, 0, 4.6); bx('dark', 1.38, 9.2, 1.46, 12.5, 0.9, 2.9); bx('table', 0.92, 7.7, 1.7, 14.05, 4.6, 4.85);
   const tx = 24.11 - d; // middle of the dining table
   bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 2.3, tx + 2.3]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
-  for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -1.35 + ty, 1); chair(x, 4.1 + ty, -1); }
-  chair(tx - 4.05, 1.38 + ty, 1, true); chair(tx + 4.05, 1.38 + ty, -1, true);
+  for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.95 + ty, 1); chair(x, 3.7 + ty, -1); }
+  chair(tx - 3.65, 1.38 + ty, 1, true); chair(tx + 3.65, 1.38 + ty, -1, true);
   counter(28.09 - m, 6.88, 32.09 - m, 14.88); counter(31.13 - d, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
   for (const x of [35.67 - P.sink, 47.5]) basin(x, 2.05, 2.5, 1.5);
   const k = 39.25 - m, sw = 1.5; // kitchen wall, half the cooktop width

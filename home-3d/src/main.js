@@ -7,7 +7,7 @@ import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.min, dine: DINE.min }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -185,7 +185,7 @@ function look(c) {
 
 function ui() {
   $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
-  for (const [id, r] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), r); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuild(); }); }
+  for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuild(); }); }
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('');
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;

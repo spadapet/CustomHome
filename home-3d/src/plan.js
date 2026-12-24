@@ -29,8 +29,8 @@ export const OPTIONS = [
   { id: 'dormerTrim', level: 'all', title: 'Vertical wood trim on the dormers', at: [24, 50, 15], from: [34, 88, 20] },
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
 ];
-export const MUD = { min: 72, max: 96 }; // mud room width in inches, starting from the plan's 6'-0"
-export const DINE = { min: 0, max: 36 }; // how far the dining room moves toward the fireplace, in inches
+export const MUD = { min: 72, max: 96, start: 78 }; // mud room width in inches; the plan has 6'-0"
+export const DINE = { min: 0, max: 36, start: 6 }; // how far the dining room moves toward the fireplace, in inches
 
 const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, units, s: sill, h: head });
 
