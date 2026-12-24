@@ -9,6 +9,10 @@ const FRONT = 0, RIGHT = Math.PI / 2, REAR = Math.PI, LEFT = -Math.PI / 2;
 export const FACING = { FRONT, RIGHT, REAR, LEFT }; // which way a piece faces
 
 const CLOTHES = ['cream', 'rust', 'moss', 'couch', 'denim', 'charcoal', 'linen', 'boucle', 'denim', 'cream'];
+// Rev-A-Shelf CB-241411CR closet basket: width (and opening), depth and height. Each needs 11 1/2" of height.
+const BASKET = [24 / 12, 14 / 12, 11 / 12];
+export const PANEL = 0.125; // thickness of closet panels
+const SHELF = 3.45, HIGH = 7; // closet shelves that line up from one section to the next: above the baskets and low rods, and above the high rods
 const COVERS = ['rust', 'moss', 'cream', 'denim', 'charcoal', 'leather', 'couch', 'linen'];
 
 // Whole pieces of furniture for one floor. `base` is the floor height and `style` the cabinet hardware.
@@ -181,26 +185,36 @@ export function pieces(B, G, base, style) {
     if (!across) g.rotateY(Math.PI / 2); s.put(m, g, u, v, z, false);
   }
   function hang(s, a, b, v, z, len, r, set = CLOTHES) {
-    s.beam('brass', [a, v, z], [b, v, z], 0.07); for (let u = a + 0.14; u < b - 0.12;) { const t = 0.09 + r() * 0.09; if (r() > 0.13) garment(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
+    s.put('matteBlack', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = 0.09 + r() * 0.09; if (r() > 0.13) garment(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
   }
-  // Built-in closet along one wall. Each section is [width, kind]. Full height closets have closed cabinets above, up to the ceiling.
-  function closet(x, y, turn, sections, { d = 1.7, h = 7.2, m = 'board', seed = 5, set } = {}) {
-    const total = sections.reduce((n, [w]) => n + w, 0), s = spot(x, y, turn), r = dice(seed * 131 + 7), t = 0.06; let a = -total / 2;
-    s.box(m, -total / 2, total / 2, 0.01, 0.04, 0, h); s.box(m, -total / 2, total / 2, 0.01, d, h - 0.07, h); s.box(m, -total / 2, total / 2, 0.01, d - 0.1, 0, 0.2);
+  // Chrome wire basket on side runners. `size` is the width, depth and height it is sold by, and the width is also the opening it needs. `v` is its front.
+  function wireBasket(s, u, v, z, [w, d, h], fill) {
+    const a = u - w / 2 + 0.045, b = u + w / 2 - 0.045, back = v - d, wire = (p, q, t = 0.014) => s.beam('bar', p, q, t);
+    const across = Math.round(w * 9.3), along = Math.round(d * 7.8); for (let i = 0; i <= across; i++) { const x = a + ((b - a) * i) / across; wire([x, v, z + h], [x, v, z]); wire([x, v, z], [x, back, z]); wire([x, back, z], [x, back, z + h]); }
+    for (let i = 1; i < along; i++) { const y = back + (d * i) / along; for (const x of [a, b]) wire([x, y, z], [x, y, z + h]); if (i % 3 === 0) wire([a, y, z - 0.012], [b, y, z - 0.012]); }
+    for (const [y, t] of [[z + h, 0.032], [z + h * 0.5, 0.018], [z, 0.024]]) { for (const x of [a, b]) wire([x, back, y], [x, v, y], t); for (const e of [back, v]) wire([a - t / 2, e, y], [b + t / 2, e, y], t); }
+    for (const e of [-1, 1]) { const x = u + e * (w / 2 - 0.018); s.box('steel', x - 0.018, x + 0.018, back, v - 0.03, z + h - 0.13, z + h - 0.03); }
+    fill(a + 0.03, b - 0.03, back + 0.04, v - 0.04, z + 0.015);
+  }
+  // Closet a carpenter can build: painted panels and fixed shelves against the wall, dark rods, no doors or drawers. Each section is [clear width, kind],
+  // with a panel at both ends and between sections. 'baskets' and 'combo' (clothes above baskets) must be as wide as the pull-outs.
+  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set } = {}) {
+    const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, m = 'casing', full = h > 7, pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
+    s.box(m, a, a + t, 0.005, d, 0, h); s.box(m, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
-      const b = a + w, v = d * 0.52, shelf = (z, p = 0.01, q = d) => s.box(m, a + t, b - t, p, q, z - 0.06, z); s.box(m, a, a + t / 2 + 0.01, 0.01, d, 0, h); s.box(m, b - t / 2 - 0.01, b, 0.01, d, 0, h);
-      const p = a + t + 0.04, q = b - t - 0.04, top = () => { shelf(h - 0.95); const n = Math.max(1, Math.round((q - p) / 1.25)); for (let i = 0; i < n; i++) basket(s, p + (i * (q - p)) / n + 0.04, p + ((i + 1) * (q - p)) / n - 0.04, 0.12, d - 0.14, h - 0.95, 0.68); };
-      if (kind === 'long') { top(); hang(s, a + t, b - t, v, h - 1.15, 4.3, r, set); for (let u = p + 0.4; u < q - 0.3; u += 0.8) shoes(s, u, v, 0.2, ['leather', 'charcoal', 'walnut'][Math.floor(r() * 3)]); } else if (kind === 'double') { top(); hang(s, a + t, b - t, v, h - 1.15, 2.3, r, set); hang(s, a + t, b - t, v, 3.2, 2.45, r, set); } else if (kind === 'drawers') {
-        const f = 3.5, z = [0.2, 1.05, 1.9, 2.7, f]; for (let i = 0; i < 4; i++) { s.box('slatBack', a + t, b - t, d - 0.09, d - 0.07, z[i], z[i + 1]); s.round(m, a + t + 0.015, b - t - 0.015, d - 0.08, d - 0.02, z[i] + 0.015, z[i + 1] - 0.015, 0.01); s.beam('brass', [(a + b) / 2 - 0.22, d + 0.05, (z[i] + z[i + 1]) / 2], [(a + b) / 2 + 0.22, d + 0.05, (z[i] + z[i + 1]) / 2], 0.035); for (const e of [-0.18, 0.18]) s.beam('brass', [(a + b) / 2 + e, d - 0.03, (z[i] + z[i + 1]) / 2], [(a + b) / 2 + e, d + 0.05, (z[i] + z[i + 1]) / 2], 0.025); }
-        shelf(f + 0.04); for (let zz = f + 1.0; zz < h - 0.4; zz += 0.95) shelf(zz); for (let zz = f + 0.04; zz < h - 0.7; zz += 0.95) folded(s, (a + b) / 2, v, zz, Math.min(1.15, w - 0.35), d * 0.72, 3 + Math.floor(r() * 3), r, set);
-      } else if (kind === 'shoes') { for (let z = 0.28; z < h - 0.5; z += 0.72) { shelf(z); for (let u = p + 0.36; u < q - 0.25; u += 0.76) if (r() > 0.12) shoes(s, u, v, z, ['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'][Math.floor(r() * 6)]); } } else {
-        const n = kind === 'linens' ? 6 : 5; for (let i = 0; i < n; i++) { const z = 0.24 + (i * (h - 0.35)) / n; shelf(z); const c = Math.max(1, Math.round((q - p) / 1.3)); for (let j = 0; j < c; j++) { const [e, g] = [p + (j * (q - p)) / c + 0.05, p + ((j + 1) * (q - p)) / c - 0.05]; if (kind !== 'bins' && (i + j) % 3) folded(s, (e + g) / 2, v, z, Math.min(1.15, g - e), d * 0.72, 3 + Math.floor(r() * 3), r, kind === 'linens' ? ['cream', 'linen', 'couch', 'moss'] : set); else basket(s, e, g, 0.12, d - 0.14, z, Math.min(0.85, (h - 0.35) / n - 0.2), kind === 'bins' ? ['basket', 'charcoal', 'sage'][Math.floor(r() * 3)] : 'basket'); } }
-      }
-      a = b;
-    }
-    if (h > 7) {
-      const n = Math.round(total / 1.5), w = total / n, top = CEIL - 0.02; s.box(m, -total / 2, total / 2, 0.01, d - 0.05, h, top); s.box('slatBack', -total / 2 + 0.02, total / 2 - 0.02, d - 0.05, d - 0.045, h + 0.02, top - 0.2); s.box(m, -total / 2, total / 2, 0.01, d + 0.02, top - 0.2, top);
-      for (let i = 0; i < n; i++) { const p = -total / 2 + i * w, k = p + (n === 1 || i % 2 ? 0.14 : w - 0.14); s.box(m, p + 0.012, p + w - 0.012, d - 0.05, d, h + 0.02, top - 0.215); s.beam('brass', [k, d + 0.06, h + 0.12], [k, d + 0.06, h + 0.52], 0.035); for (const z of [0.17, 0.47]) s.beam('brass', [k, d - 0.02, h + z], [k, d + 0.06, h + z], 0.025); }
+      const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(m, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
+      const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
+      const bins = (z, tall, mats = ['basket']) => { for (const [e, g] of split(1.35)) basket(s, e, g, 0.14, d - 0.12, z, tall, pick(mats)); }, pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
+      const pull = () => { const [bw, bd, bh] = BASKET, n = 3, step = (SHELF - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < 11.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, BASKET, (e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); }); };
+      s.box(m, q, q + t, 0.005, d, 0, h);
+      if (full) { shelf(HIGH); shelf(HIGH + 1); if (kind !== 'shoes') { if (r() > 0.45 || kind === 'bins') bins(HIGH, 0.68); else piles(HIGH, 0.7, kind === 'linens'); } if (r() > 0.4) bins(HIGH + 1, 0.62); }
+      if (kind === 'long') { hang(s, p, q, v, HIGH - 0.24, 4.1, r, set); shelf(1.3); pairs(1.3); pairs(0); }
+      if (kind === 'double') { hang(s, p, q, v, HIGH - 0.24, 2.6, r, set); shelf(SHELF); hang(s, p, q, v, SHELF - 0.24, 2.4, r, set); }
+      if (kind === 'combo') { hang(s, p, q, v, HIGH - 0.24, 2.6, r, set); shelf(SHELF); pull(); }
+      if (kind === 'baskets') pull();
+      if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
+      if (kind === 'shelves' || kind === 'linens' || kind === 'bins') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (kind === 'bins') bins(k, 0.85, ['basket', 'charcoal', 'sage']); else if (!i) bins(k, 0.8); else piles(k, 0.9, kind === 'linens'); }); }
+      a = q;
     }
     return s;
   }
@@ -261,5 +275,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (open) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; if (open) s.works(d).side(-0.88, 0.1, 1, door, 100); else door(); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
+  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, vanity, shower, washer };
 }

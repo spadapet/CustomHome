@@ -53,15 +53,7 @@ function glove(s, u, v, z, m, spin) {
 }
 
 // ---- Wire pull-out basket on side runners: Rev-A-Shelf CB-182007CR, 18" wide, 20" deep and 7" high. ----
-const WIRE = { w: 1.5, d: 20 / 12, h: 7 / 12 };
-function wireBasket(s, u, v, z, fill) { // `v` is its front
-  const { d, h } = WIRE, a = u - WIRE.w / 2 + 0.045, b = u + WIRE.w / 2 - 0.045, back = v - d, wire = (p, q, t = 0.014) => s.beam('bar', p, q, t);
-  const across = 14, along = 13; for (let i = 0; i <= across; i++) { const x = a + ((b - a) * i) / across; wire([x, v, z + h], [x, v, z]); wire([x, v, z], [x, back, z]); wire([x, back, z], [x, back, z + h]); }
-  for (let i = 1; i < along; i++) { const y = back + (d * i) / along; for (const x of [a, b]) wire([x, y, z], [x, y, z + h]); if (i % 3 === 0) wire([a, y, z - 0.012], [b, y, z - 0.012]); }
-  for (const [y, t] of [[z + h, 0.032], [z + h * 0.5, 0.018], [z, 0.024]]) { for (const x of [a, b]) wire([x, back, y], [x, v, y], t); for (const e of [back, v]) wire([a - t / 2, e, y], [b + t / 2, e, y], t); }
-  for (const e of [-1, 1]) { const x = u + e * (WIRE.w / 2 - 0.018); s.box('steel', x - 0.018, x + 0.018, back, v - 0.03, z + h - 0.13, z + h - 0.03); }
-  fill(a + 0.03, b - 0.03, back + 0.04, v - 0.04, z + 0.015);
-}
+const WIRE = [1.5, 20 / 12, 7 / 12];
 const FILL = {
   socks: (s, r) => (a, b, c, d, z) => { const set = ['ivory', 'charcoal', 'denim', 'rust', 'cream', 'moss', 'clay']; for (let k = 0; k < 2; k++) for (let i = 0; i < 5 - k; i++) for (let j = 0; j < 5 - k; j++) { const p = (i + 0.5 + k / 2) / 5, q = (j + 0.5 + k / 2) / 5; s.put(set[Math.floor(r() * set.length)], egg(0.13, 0.105, 0.16).rotateY(r() * 1.4 - 0.7), a + (b - a) * p, c + (d - c) * q, z + 0.11 + k * 0.17); } },
   gloves: (s, r) => (a, b, c, d, z) => { const set = ['denim', 'rust', 'leather', 'moss', 'cream', 'apple']; for (let k = 0; k < 4; k++) for (let i = 0; i < 3; i++) for (const e of [0, 1]) { const m = set[(k * 2 + i + e) % set.length]; glove(s, a + 0.24 + ((b - a - 0.48) * i) / 2, c + 0.36 + e * (d - c - 0.72), z + k * 0.075, m, (r() - 0.5) * 0.7 + (e ? 0 : Math.PI)); } },
@@ -71,7 +63,7 @@ const FILL = {
 // The storage wall. `s` looks along it, so `u` is the plan's y, from the closet to the garage door.
 export function cubbies(s, F, P) {
   const start = 9.83 + P.py, end = RECESS - 0.5, corner = P.closet.y[1] + 0.42, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, r = dice(41);
-  const tall = end - WIRE.w - 2 * t, w = (tall - corner) / 4; // shelving at the garage end has an 18" opening; the cubby by the closet also takes the space behind the closet's side wall
+  const tall = end - WIRE[0] - 2 * t, w = (tall - corner) / 4; // shelving at the garage end has an 18" opening; the cubby by the closet also takes the space behind the closet's side wall
   const edge = [start, 1, 2, 3, 4].map((v, i) => (i ? corner + i * w : v)), H = [6.3, 7.62], UP = 1.42, m = 'sage';
   s.box(m, start, end, 0, 0.05, 0, top); s.box(m, start, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
@@ -100,7 +92,7 @@ export function cubbies(s, F, P) {
   // Floor-to-ceiling shelves with three wire pull-outs: hats, gloves, socks.
   const a = tall + t, z2 = end - t, c = (a + z2) / 2, shelf = (z) => s.box(m, a, z2, 0.05, D - 0.05, z - t, z); for (const u of [tall, z2]) s.box(m, u, u + t, 0, D - 0.02, 0, top);
   s.box(m, a, z2, 0, D - 0.12, 0, 0.3); s.box(m, a, z2, 0, D - 0.02, top - 0.22, top); for (const z of [0.36, 1.5, 4.25, 5.25, H[0], H[1]]) shelf(z);
-  for (const [z, what] of [[1.62, 'socks'], [2.48, 'gloves'], [3.34, 'hats']]) wireBasket(s, c, D - 0.06, z, FILL[what](s, r));
+  for (const [z, what] of [[1.62, 'socks'], [2.48, 'gloves'], [3.34, 'hats']]) F.wireBasket(s, c, D - 0.06, z, WIRE, FILL[what](s, r));
   boots(s, c - 0.36, 1.35, 0.36, 'charcoal', 'boucle', 1); boots(s, c + 0.36, 1.35, 0.36, 'moss', 'moss', 0.92);
   pair(s, c - 0.36, 1.42, 4.25, 'ivory', 'rust', 0.95); pair(s, c + 0.35, 1.42, 4.25, 'leather', 'tire', 0.95); F.folded(s, c - 0.34, 1.4, 5.25, 0.62, 0.9, 5, r, ['rust', 'cream', 'moss', 'denim']); F.folded(s, c + 0.36, 1.4, 5.25, 0.6, 0.9, 3, r, ['cream', 'couch', 'denim']);
   duffel(s, c, 1.35, H[0], 'denim', 'leather'); shoeBox(s, c, 1.5, H[1], 'cream', 'clay'); shoeBox(s, c + 0.03, 1.49, H[1] + 0.41, 'sage', 'ivory', 0.36);

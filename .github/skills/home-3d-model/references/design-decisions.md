@@ -127,6 +127,14 @@ matches the roof trim.
   doors. No logos.
 - **Master suite:** queen bed under a high picture window; tub built in with
   tile; tall brass mirror in the closet between the bath door and the clothes.
+- **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
+  thick, fixed shelves to the ceiling, dark rods and a low shoe shelf, with the
+  wall as the back. No drawers, doors, base or wood finish. Drawers are the
+  owner's Rev-A-Shelf CB-241411CR pull-out wire baskets, 24" wide x 14" deep x 11"
+  high, three to a stack. Each stack needs exactly 24" between panels, 14" of
+  depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
+  master closet has two stacks under its window, and the guest room and bedrooms
+  2 to 4 have one each. The linen (11"), storage and hall closets have none.
 - **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
   the wall, and a desk with a lounge chair and footstool next to it, clear of the
   door swings. The owner did not want swivel armchairs here. Bedroom 2 has a
