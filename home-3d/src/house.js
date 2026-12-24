@@ -417,8 +417,8 @@ function furniture(B, o, P) {
   // First floor
   const ty = P.dz - 1.5, m = P.m, d = P.d;
   const s = 17.08 - d; // back of the couch, in line with the dining room wall
-  bx('sofa', s - 3.66, 6.7, s, 17.96, 0.3, 1.5); bx('sofa', s - 7.66, 14.3, s, 17.96, 0.3, 1.5); bx('sofa', s - 0.76, 6.7, s, 17.96, 1.5, 2.8); bx('sofa', s - 7.66, 17.2, s, 17.96, 1.5, 2.8);
-  bx('sofa', s - 3.66, 6.7, s, 7.1, 1.5, 2.2); bx('sofa', s - 7.66, 14.3, s - 7.26, 17.96, 1.5, 2.2);
+  bx('sofa', s - 3.66, 6.7, s, 17.96, 0.3, 1.5); bx('sofa', s - 7.66, 6.7, s, 10.36, 0.3, 1.5); bx('sofa', s - 0.76, 6.7, s, 17.96, 1.5, 2.8); bx('sofa', s - 7.66, 6.7, s, 7.46, 1.5, 2.8);
+  bx('sofa', s - 3.66, 17.56, s, 17.96, 1.5, 2.2); bx('sofa', s - 7.66, 6.7, s - 7.26, 10.36, 1.5, 2.2);
   bx('sofa', 4.2, 3.8, 6.9, 6.5, 0.4, 1.5); bx('sofa', 4.2, 3.8, 6.9, 4.4, 1.5, 2.8);
   bx('dark', 1.5, 19.68, 6.5, 21.85, 0, 2.3); bx('dark', 1.5, 20.71, 6.5, 21.85, 2.3, 4); bx('ceramic', 1.75, 19.71, 6.25, 20.51, 2.3, 2.36); bx('dark', 2.33, 18.31, 5.67, 19.41, 1.4, 1.6); // piano and bench
   bx('stone', 0.92, 7.87, 1.42, 13.88, 0, 4.6); bx('dark', 1.38, 9.2, 1.46, 12.5, 0.9, 2.9); bx('table', 0.92, 7.7, 1.7, 14.05, 4.6, 4.85);
@@ -566,8 +566,9 @@ export function buildHouse(o, materials, roofAngle, maxHeight) {
   const ridge = PLATE2 + HEEL + height(half);
 
   porch(B, low);
-  if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 49, 4.5 / 12, [[56, 'brick']]); deck(B); } // the top meets the deck curb
-  else shed(B, [32.9, 56.35], DECK.y[0], 47, 49, 2 / 12, [[56, 'brick']]); // as steep as the window sills above allow
+  // The garage roof reaches the front of the house, 5 ft past the garage doors.
+  if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 52, 1.5 / 7, [[56, 'brick']]); deck(B); } // the top meets the deck curb
+  else shed(B, [32.9, 56.35], DECK.y[0], 47, 52, 1.67 / 12, [[56, 'brick']]); // as steep as the window sills above allow
   shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[37.67], [56, 'brick']]);
   shed(B, [-0.35, 32.35 - P.d], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.d, 'brick'], [32.01 - P.d, 'brick']]); // dining room and back porch
   B.box('roofLow', 'trim', -0.33, 16.16 - P.d, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling

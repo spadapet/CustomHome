@@ -26,7 +26,7 @@ export const OPTIONS = [
   { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', at: [7, 26.5, 2], from: [26, 40, 26] },
   { id: 'garageDoors', level: 'all', title: 'Garage doors 8" to the left', at: [45, 47, 3], from: [50, 88, 10] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
-  { id: 'deck', level: 'all', title: 'Deck above the garage', on: true, at: [44, 40, 12], from: [50, 84, 30] },
+  { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'dormerTrim', level: 'all', title: 'Vertical wood trim on the dormers', at: [24, 50, 15], from: [34, 88, 20] },
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
 ];
