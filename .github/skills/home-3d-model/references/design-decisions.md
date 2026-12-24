@@ -24,7 +24,11 @@ anything under "Removed or rejected".
   farther out than the dining room's.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
   5" on the low ones, with 3 by 4" downspouts. They stop at the dormers, and the arch
-  over the front doors has none. Some main downspouts end on the lower roofs.
+  over the front doors has none. They hang just below the shingles, which lap over
+  them. Downspouts stay tight to a wall or column: the porch's run down its two end
+  columns, and the garage's down the house corner beside the driveway. At the ground
+  each goes into a buried drain pipe, never out over the grass. Some main downspouts
+  end on the lower roofs, and only those have a turned-out foot.
 - **Walls:** brick, including above the garage; no brick on dormer fronts by
   default. The garage dormer is as wide as the left front one (12 ft; the middle
   one is 4" wider) and dormer windows are centered.

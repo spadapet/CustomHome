@@ -133,7 +133,8 @@ commit so the next session starts with the truth.
   A new list also needs a row in `PAINTS` in `main.js` and handling in
   `M.paint`.
 - **Garage door or column style:** add `[id, name]` to a group in `garage.js`
-  or `columns.js`, and a drawing under that id in the same file. Look at it up
+  or `columns.js`, and a drawing under that id in the same file. A column wider or
+  narrower than usual also needs an entry in `SIDES`. Look at it up
   close, from the street, in black paint and in a wood color.
 - **Dormer style:** add to `STYLES` in `dormers.js`, a texture in `siding.js`
   if needed, and perhaps one of the `LOOKS`. A new `relief` name needs a `RIBS`

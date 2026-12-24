@@ -205,15 +205,16 @@ function frontGable(B, group, [x1, x2], yFront, yBack, top, pitch, ov) {
 
 // Low single-slope roof from `back` down to `eave`, with square closed ends. `wall` is the wall face under the eave,
 // and `ends` lists the [x, skin] of each end wall.
-function shed(B, [x1, x2], back, wall, eave, pitch, ends) {
+function shed(B, [x1, x2], back, wall, eave, pitch, ends = []) {
   const g = 'roofLow', z = CEIL + HEEL, zAt = (y) => z + Math.abs(eave - y) * pitch, k = 0.24, d = Math.sign(eave - back);
   const poly = (mat, pts) => B.poly(g, mat, d > 0 ? pts : pts.toReversed());
   poly('shingle', [[x1, back, zAt(back)], [x1, eave, z], [x2, eave, z], [x2, back, zAt(back)]]);
   poly('trim', [[x2, back, zAt(back) - k], [x2, eave, z - k], [x1, eave, z - k], [x1, back, zAt(back) - k]]);
   for (const x of [x1, x2]) poly('trim', [[x, back, zAt(back) - k], [x, eave, z - k], [x, eave, z], [x, back, zAt(back)]]);
+  // The overhang is boxed in at both ends, and behind where it passes the end walls. The gutter ends against this.
+  for (const x of [x1, x2]) poly('trim', [[x, wall, CEIL - 0.04], [x, eave, CEIL - 0.04], [x, eave, z - 0.02], [x, wall, zAt(wall) - 0.02]]);
+  poly('trim', [[x1, wall, CEIL - 0.04], [x2, wall, CEIL - 0.04], [x2, wall, zAt(wall) - 0.02], [x1, wall, zAt(wall) - 0.02]]);
   for (const [x, skin] of ends) {
-    poly('trim', [[x, wall, CEIL - 0.04], [x, eave, CEIL - 0.04], [x, eave, z - 0.02], [x, wall, zAt(wall) - 0.02]]);
-    if (!skin) continue;
     const end = [[x, back, CEIL - 0.05], [x, wall, CEIL - 0.05], [x, wall, zAt(wall) - 0.02], [x, back, zAt(back) - 0.02]];
     B.poly(g, skin, end); B.poly(g, skin, end.toReversed());
   }
@@ -249,7 +250,7 @@ function lantern(B, group, x, y, z) {
 // Porch roof: a shed with an eyebrow arch over the entry.
 function porch(B, pitch) {
   const top = CEIL, z = top + HEEL, yE = 57.8, yB = 52, [L, R] = [-0.15, 33.2], [a, b] = [11.95, 21.15];
-  shed(B, [L, a], yB, yB, yE, pitch, [[0.02]]); shed(B, [b, R], yB, yB, yE, pitch, [[32.9]]);
+  shed(B, [L, a], yB, yB, yE, pitch); shed(B, [b, R], yB, yB, yE, pitch);
   const outer = arc(a, b, z, 10.42), mid = arc(a, b, top, 9.93), under = arc(a, b, 8.5, 9.46), zAt = (y) => z + (yE - y) * pitch, meet = (h) => yE - (h - z) / pitch;
   // The arch keeps the shed's shingle courses. Faces this steep sideways would otherwise turn the shingles on end.
   const course = (p) => ({ p, uv: [p[0] - CX, (zAt(p[1]) * pitch - (p[1] - CY)) / Math.hypot(1, pitch)] });
@@ -424,7 +425,7 @@ export function createHouse(materials) {
       B.box('roofLow', 'brick', 0, 32.92, 51.66, 52, CEIL, 10.3); // front wall behind the porch roof
       // Fireplace bump-out on the left wall.
       B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, 8.2, 8.5);
-      shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[37.67], [56, 'brick']]);
+      shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[56, 'brick']]);
     });
     columns(B, o.columnStyle, (x, y, z) => lantern(B, 'site', x, y, z));
     B.section('garage roof', [o.deck, P.garage.doors], () => {
