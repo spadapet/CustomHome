@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, TRUCK } from './plan.js';
 import { kitchen } from './kitchen.js';
 
@@ -50,6 +51,12 @@ class Builder {
   shiftGrain(group, mat, u, v) {
     const uv = this.parts.get(group + '|' + mat).at(-1).attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + u, uv.getY(i) + v);
+  }
+  // Solid stair tread with rounded edges. Its grain runs across the stairs and over the front edge. `n` picks the plank.
+  tread(group, x1, x2, y1, y2, z, n) {
+    this.place(group, 'tread', new RoundedBoxGeometry(x2 - x1, 0.12, y2 - y1, 3, 0.045), (x1 + x2) / 2, (y1 + y2) / 2, z - 0.06);
+    const { position: p, uv } = this.parts.get(group + '|tread').at(-1).attributes;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getZ(i) + n * 2.3, (n % 6) * 1.2 + 0.05 + p.getX(i) - (x1 - CX) + z - p.getY(i));
   }
   // Flat four-sided piece with its own texture corners.
   decal(group, mat, corners) {
@@ -384,21 +391,20 @@ function porch(B, pitch) {
 
 function stairs(B, o) {
   const rise = 7.25 / 12, run = 10 / 12, x0 = 4.91, w = o.stairs ? 4.5 : 4, land = 9 * rise;
-  const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b], e) => [a - e, b + e]; // treads and their edges overhang the risers slightly
+  const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.04, b + 0.03], nose = 0.09; // treads overhang the sides slightly, and the risers by an inch
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
-    B.box('f1', 'tread', x - 0.08, x + run, ...wide(up, 0.02), z - 0.12, z);
+    B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
     B.box('f1', 'plaster', x, x + run, ...up, 0, z - 0.12);
-    B.box('f1', 'table', x + run - 0.1, x + run + 0.01, ...wide(up, 0.03), z - 0.05, z + 0.01); // dark tread edges, so the stairs read from above
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
-    B.box('f1', 'table', x2 - 0.01, x2 + 0.1, ...wide(dn, 0.03), z2 - 0.05, z2 + 0.01);
-    if (i < 7) { B.box('f1', 'tread', x2, x2 + run + 0.08, ...wide(dn, 0.02), z2 - 0.12, z2); B.box('f1', 'plaster', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
-    B.box('base', 'tread', x - 0.08, x + run, ...dn, -z - 0.12, -z);
+    if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'plaster', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
+    B.tread('base', x - nose, x + run, ...dn, -z, i + 18);
     B.box('base', 'concrete', x, x + run, ...dn, -5, -z - 0.12);
   }
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
   B.box('f2', 'wood', x0 + 7 * run, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
   B.box('f1', 'wood', 1.25, x0, 21.91, 31.24, land - 0.12, land);
+  B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
   B.box('f1', 'plaster', 1.25, x0, 21.91, 31.24, land - 0.9, land - 0.12);
   B.box('f1', 'plaster', 1.25, x0, 21.91, 22.3, 0, land - 0.9); B.box('f1', 'plaster', 0.9, 1.25, 21.91, 22.3, 0, land); // wall under the landing, behind the piano
   B.box('base', 'concrete', 0.92, 11.58, 21.91, 31.24, -5.3, -5);
@@ -412,9 +418,10 @@ function stairs(B, o) {
     for (let i = 1; i <= 7; i++) B.beam(g, 'metal', up(p, i * 0.365), up(q, i * 0.365), 0.05);
     for (let i = 0; i <= n; i++) { const [x, y, z] = p.map((v, j) => v + ((q[j] - v) * i) / n); B.box(g, 'metal', x - k, x + k, y - k, y + k, z - drop, z + 2.97); }
   };
-  const u = up[1] + 0.08, d = dn[0] - 0.08, top = x0 + 7 * run;
+  const u = up[1] + 0.08, d = dn[0] - 0.08, r = up[0] + 0.09, top = x0 + 7 * run;
   rail([11.5, u, rise], [x0, u, land], { drop: rise }); rail([x0, d, land + rise], [top, d, FLOOR2], { drop: rise });
   rail([x0, u, land], [x0, d, land]);
+  rail([11.5, r, rise], [x0, r, land], { drop: rise }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
   rail([11.45, d, 0], [x0, d, 0]);
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
 }

@@ -25,7 +25,7 @@ export function kitchen(B, P, o) {
     };
     // Stands a piece of hardware on the face. It is drawn facing +z.
     const turn = { '+y': 0, '-y': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 }[dir];
-    const mount = (m, geo, u, d, z) => B.place(G, m, geo.rotateY(turn), ...(alongX ? [u, at + s * d] : [at + s * d, u]), z);
+    const mount = (m, geo, u, d, z, smooth) => B.place(G, m, geo.rotateY(turn), ...(alongX ? [u, at + s * d] : [at + s * d, u]), z, smooth);
     const fit = hardware(o.hardware, { mount, put, round });
     // Shaker front: a slim frame around a recessed panel, with the grain moved so no two panels match.
     const front = (u1, u2, z1, z2) => {
@@ -204,13 +204,13 @@ export function kitchen(B, P, o) {
     for (const dy of [-0.09, 0.07]) { rod(dy < 0 ? 'porcelain' : 'walnut', ox - 0.18, oy + dy, TOP + 0.05, TOP + 0.33, 0.055); ball('steel', ox - 0.18, oy + dy, TOP + 0.34, 0.045); }
   }
 
-  // Freezer and refrigerator behind oak panels, with the ovens between them.
+  // Freezer and refrigerator behind oak panels, with the ovens between them or at the end by the cooktop wall.
   function tallBank() {
     const at = 19.5, back = 21.84, a = k - 9, e = 0.06, f = face('-y', at), mid = 2.76, split = 7.02;
     box('oak', a, k, at, back, TOE, HIGH); box('oakDark', a, k, at + 0.25, back, 0, TOE); f.put('gap', a + e, k - e, 0, 0.004, TOE, HIGH - 0.1); f.put('oakAcross', a, k, 0, 0.075, HIGH - 0.1, HIGH);
-    const o1 = a + e * 2 + 3, o2 = o1 + mid;
-    for (const x of [a, o1 - e, o2, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
-    for (const [x, hinge] of [[a + e, 1], [o2 + e, -1]]) {
+    const pair = o.fridgePair, o1 = a + e * 2 + 3 + (pair ? 3 + e : 0), o2 = o1 + mid, second = pair ? o1 - e - 3 : o2 + e;
+    for (const x of [a, a + e + 3, pair ? o1 - e : o2, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
+    for (const [x, hinge] of [[a + e, 1], [second, -1]]) {
       f.front(x, x + 3, TOE, split); f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4);
       f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, false, true);
     }

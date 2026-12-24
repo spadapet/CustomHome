@@ -64,8 +64,8 @@ export const COLORS = {
     ['Taupe', '#6d6359'], ['Barkwood', '#51453a'], ['Dark brown', '#3a2d25'], ['Hickory', '#5c4331'], ['Cedar', '#80583a'], ['Desert tan', '#9c8768'], ['Hunter green', '#36473c'], ['Sage gray', '#6c7365'], ['Terracotta', '#8f5038'], ['Brick red', '#6b352c'], ['Burgundy', '#48292a'],
   ),
   floor: floor(
-    ['Red golden oak', '#aa6b39', 0.5], ['Natural hickory', '#b78f64', 1], ['Light hickory', '#c9ab84', 0.8], ['Honey hickory', '#b07c47', 0.9], ['Brown hickory', '#87613f', 0.9], ['Dark hickory', '#5a3f2b', 0.8],
-    ['Natural maple', '#d2b791', 0.35], ['White oak', '#bda380', 0.45], ['Golden oak', '#b3834c', 0.5], ['Red oak', '#b07d5a', 0.5], ['Gunstock', '#8c5836', 0.5], ['Cherry', '#7d4329', 0.5], ['Chestnut', '#6f4a31', 0.6],
+    ['Golden oak', '#b3834c', 0.5], ['Red golden oak', '#aa6b39', 0.5], ['Natural hickory', '#b78f64', 1], ['Light hickory', '#c9ab84', 0.8], ['Honey hickory', '#b07c47', 0.9], ['Brown hickory', '#87613f', 0.9], ['Dark hickory', '#5a3f2b', 0.8],
+    ['Natural maple', '#d2b791', 0.35], ['White oak', '#bda380', 0.45], ['Red oak', '#b07d5a', 0.5], ['Gunstock', '#8c5836', 0.5], ['Cherry', '#7d4329', 0.5], ['Chestnut', '#6f4a31', 0.6],
     ['Walnut', '#654a36', 0.7], ['Dark walnut', '#46321f', 0.6], ['Espresso', '#33251c', 0.5], ['Ebony', '#25211e', 0.4],
     ['Whitewashed', '#d3c9b8', 0.4], ['Greige', '#a59683', 0.5], ['Driftwood', '#8f8170', 0.6], ['Light gray', '#b0aca4', 0.45], ['Weathered gray', '#7d7871', 0.6], ['Charcoal', '#4a4846', 0.5],
   ),

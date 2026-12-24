@@ -71,6 +71,24 @@ const boards = (hex, vary, rows) => canvas(2048, 2048, (g, w, h) => {
     }
   }
 });
+// Solid wood for the stair treads: six planks, 10 ft long and 1.2 ft wide, each a slightly different tone with unbroken grain.
+const TREAD_TONES = [1, 0.88, 1.07, 0.93, 1.02, 0.84];
+const treads = (hex) => canvas(2048, 1536, (g, w, h) => {
+  const k = h / TREAD_TONES.length;
+  TREAD_TONES.forEach((tone, n) => {
+    const col = shade(hex, tone);
+    g.save(); g.beginPath(); g.rect(0, n * k, w, k); g.clip(); g.globalAlpha = 1; g.fillStyle = col; g.fillRect(0, n * k, w, k);
+    const streak = (tall, color, alpha) => {
+      const y = (n + rnd()) * k, p = rnd() * 6, q = rnd() * 6, amp = 3 + rnd() * 9, f = (Math.PI * 2) / w;
+      g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = tall; g.beginPath();
+      for (let x = -16; x <= w + 16; x += 16) g.lineTo(x, y + Math.sin(x * f + p) * amp + Math.sin(x * f * 3 + q) * amp * 0.35);
+      g.stroke();
+    };
+    for (let i = 0; i < 5; i++) streak(20 + rnd() * 50, shade(col, i % 2 ? 0.88 : 1.1), 0.22);
+    for (let i = 0; i < 75; i++) streak(0.8 + rnd() * 2.6, shade(col, rnd() < 0.75 ? 0.66 : 1.2), 0.14 + rnd() * 0.24);
+    g.restore();
+  });
+});
 const tile = (col, n = 4) => canvas(256, 256, (g, w) => { g.fillStyle = shade(col, 0.75); g.fillRect(0, 0, w, w); const k = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = shade(col, 0.95 + rnd() * 0.1); g.fillRect(i * k + 1.5, j * k + 1.5, k - 3, k - 3); } });
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
 
@@ -154,6 +172,7 @@ export function createMaterials(aniso) {
   Object.assign(M, {
     oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), board: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
     quartz: std({ map: tex(quartzite('#d3c6ae'), [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
+    crystal: std({ color: 0xe6f0f2, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.6 }),
     brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), brassShade: std({ color: 0x7a5c30, roughness: 0.5, metalness: 0.2 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.08, 1.12, 1.17), roughness: 0.25, metalness: 0.2 }), ovenGlass: std({ color: new THREE.Color('#7c7f80').multiplyScalar(1.5), roughness: 0.3 }), bezel: std({ color: 0xa9adb0, roughness: 0.4 }),
     speedView: std({ map: tex(ovenView(1012, 352, [0.38, 0.46], []), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }), steamView: std({ map: tex(ovenView(1112, 738, [0.46, 0.22], [0.44, 0.66, 0.85]), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }),
     clock: std({ map: tex(clock(), [1, 1], aniso), emissive: 0xffffff, emissiveMap: tex(clock(), [1, 1], aniso), emissiveIntensity: 0.45 }),
@@ -196,7 +215,7 @@ export function createMaterials(aniso) {
     else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); }
     else if (part === 'floor') {
       const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows), ft = [20, (rows * c.width) / 12];
-      setMap('wood', art, ft); setMap('tread', art, ft); M.tread.map.rotation = Math.PI / 2; // boards run across the stairs
+      setMap('wood', art, ft); setMap('tread', treads(c.hex), [10, 7.2]);
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
     else flat(part, c.hex, part === 'stucco' ? '#e8e8e8' : undefined);
