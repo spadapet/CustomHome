@@ -145,6 +145,64 @@ const clock = () => canvas(384, 108, (g, w, h) => {
 });
 const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); for (const [t, v] of [[0, 255], [0.2, 190], [0.45, 90], [0.7, 28], [1, 0]]) f.addColorStop(t, `rgb(${v},${v},${v})`); g.fillStyle = f; g.fillRect(0, 0, w, w); });
 
+// Vintage-style rug with a faded medallion, 1 x 1 for the whole rug.
+const vintageRug = () => canvas(1024, 1024, (g, w) => {
+  const RUST = '#8a5f49', TAN = '#a8957c', CREAM = '#bfad93', BROWN = '#6b5747', SLATE = '#7b776d';
+  g.fillStyle = BROWN; g.fillRect(0, 0, w, w);
+  const frame = (i, c) => { g.fillStyle = c; g.fillRect(i, i, w - 2 * i, w - 2 * i); };
+  frame(14, CREAM); frame(26, RUST); frame(118, CREAM); frame(130, BROWN); frame(146, TAN);
+  const flower = (x, y, r, a, b, n = 8) => {
+    for (let i = 0; i < n; i++) { g.save(); g.translate(x, y); g.rotate((i * Math.PI * 2) / n); g.fillStyle = i % 2 ? a : b; g.beginPath(); g.ellipse(0, -r * 0.6, r * 0.2, r * 0.42, 0, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = CREAM; g.beginPath(); g.arc(x, y, r * 0.2, 0, 7); g.fill();
+  };
+  for (let i = 0; i < 12; i++) for (const [x, y] of [[72, 0], [w - 72, 0], [0, 72], [0, w - 72]]) { const t = 72 + (i * (w - 144)) / 11; flower(x || t, y || t, i % 2 ? 26 : 38, CREAM, i % 2 ? SLATE : TAN); }
+  g.strokeStyle = BROWN; g.lineWidth = 3;
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const x = 146 + 46 + i * 91.5, y = 146 + 46 + j * 91.5; g.beginPath(); g.moveTo(x, y - 45); g.lineTo(x + 45, y); g.lineTo(x, y + 45); g.lineTo(x - 45, y); g.closePath(); g.stroke(); flower(x, y, 27, (i + j) % 2 ? RUST : SLATE, CREAM); }
+  const diamond = (r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2, q = r * (0.86 + 0.14 * Math.cos(a * 8)) * (0.8 + 0.2 * Math.abs(Math.cos(a * 2))); g.lineTo(w / 2 + Math.cos(a) * q, w / 2 + Math.sin(a) * q); } g.fill(); };
+  diamond(300, CREAM); diamond(286, RUST); diamond(205, BROWN); diamond(195, TAN); flower(w / 2, w / 2, 165, RUST, SLATE, 16); flower(w / 2, w / 2, 80, CREAM, BROWN, 12);
+  for (const [x, y] of [[215, 215], [w - 215, 215], [215, w - 215], [w - 215, w - 215]]) { g.fillStyle = RUST; g.beginPath(); g.arc(x, y, 64, 0, 7); g.fill(); flower(x, y, 60, CREAM, SLATE, 12); }
+  g.globalAlpha = 0.24; frame(26, '#a18d76');
+  for (let i = 0; i < 90000; i++) { g.globalAlpha = 0.1 + rnd() * 0.3; g.fillStyle = rnd() < 0.62 ? '#b7a48a' : '#4c3b30'; g.fillRect(rnd() * w, rnd() * w, 1 + rnd() * 5, 1.5); } // worn pile
+  for (let i = 0; i < 60; i++) { const x = rnd() * w, y = rnd() * w, r = 50 + rnd() * 150, f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, '#b8a58c55'); f.addColorStop(1, '#b8a58c00'); g.globalAlpha = 1; g.fillStyle = f; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+});
+// Woven strips: `rows` reeds high, held by `cols` strings.
+const weave = (col, rows, cols, string) => canvas(256, 256, (g, w) => {
+  const k = w / rows; for (let r = 0; r < rows; r++) { g.fillStyle = shade(col, 0.72 + rnd() * 0.5); g.fillRect(0, r * k, w, k); g.fillStyle = shade(col, 0.35); g.fillRect(0, (r + 1) * k - Math.max(1, k * 0.16), w, Math.max(1, k * 0.16)); }
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) if ((r + c) % 2) { g.fillStyle = shade(col, string); g.fillRect((c * w) / cols, r * k, w / cols / (string > 1 ? 2 : 7), k); }
+});
+// Warm stone with soft level bands and small pits. Repeats every 6 ft.
+const banded = (col) => canvas(1024, 1024, (g, w) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 90; i++) { const y = rnd() * w, p = rnd() * 6, amp = 3 + rnd() * 9, n = 1 + Math.floor(rnd() * 3); g.globalAlpha = 0.1 + rnd() * 0.16; g.strokeStyle = shade(col, rnd() < 0.55 ? 0.72 : 1.18); g.lineWidth = 2 + rnd() * rnd() * 34; for (const o of [-w, 0, w]) { g.beginPath(); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + o + Math.sin((x / w) * n * Math.PI * 2 + p) * amp); g.stroke(); } }
+  g.fillStyle = shade(col, 0.45); for (let i = 0; i < 700; i++) { g.globalAlpha = 0.15 + rnd() * 0.35; g.beginPath(); g.ellipse(rnd() * w, rnd() * w, 1 + rnd() * 7, 0.8 + rnd() * 1.8, 0, 0, 7); g.fill(); }
+});
+// Hand-troweled plaster with a cloudy finish. Repeats every 8 ft.
+const cloudy = (col) => canvas(1024, 1024, (g, w) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 340; i++) { const x = rnd() * w, y = rnd() * w, r = 40 + rnd() * 120, a = rnd() * 3, c = shade(col, rnd() < 0.5 ? 0.8 : 1.12); for (const p of [-w, 0, w]) for (const q of [-w, 0, w]) { g.save(); g.translate(x + p, y + q); g.rotate(a); g.scale(1, 0.4); const f = g.createRadialGradient(0, 0, 0, 0, 0, r); f.addColorStop(0, c + '30'); f.addColorStop(1, c + '00'); g.fillStyle = f; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); } }
+});
+const stripes = () => canvas(256, 256, (g, w) => { g.fillStyle = '#d9ccb4'; g.fillRect(0, 0, w, w); for (const [x, k] of [[40, 16], [64, 5], [78, 5], [168, 16], [192, 5], [206, 5]]) { g.fillStyle = '#9a5a3d'; g.fillRect(x, 0, k, w); } g.fillStyle = '#6b5a48'; for (let i = 0; i < 5000; i++) { g.globalAlpha = 0.14; g.fillRect(rnd() * w, rnd() * w, 2, 1); } });
+
+// Gas flames on a flat sheet: tall tongues that sway and break up toward the top, with a little blue at the burner.
+const flames = (time) => new THREE.ShaderMaterial({
+  uniforms: { time }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `varying vec2 vUv; uniform float time;
+    float hash(vec2 p) { return fract(sin(dot(mod(p, 289.0), vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+    void main() {
+      float t = mod(time, 600.0) + 3.0, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 5.8 + seed, y = vUv.y;
+      x += (noise(vec2(x * 1.4, y * 2.2 - t * 1.3)) - 0.5) * 0.55 * y;
+      float tall = (0.3 + 0.38 * noise(vec2(x * 0.9, t * 0.35)) + 0.42 * noise(vec2(x * 2.7 + 9.0, t * 0.8))) * smoothstep(0.0, 0.07, u) * smoothstep(1.0, 0.93, u);
+      float lick = noise(vec2(x * 4.2, y * 3.4 - t * 2.1)) * 0.6 + noise(vec2(x * 8.5, y * 6.0 - t * 3.4)) * 0.4;
+      float heat = clamp(1.0 - y / max(tall, 0.02) + (lick - 0.5) * 1.15 * smoothstep(0.0, 0.3, y), 0.0, 1.0);
+      float body = smoothstep(0.02, 0.5, heat);
+      vec3 color = mix(vec3(0.85, 0.2, 0.02), vec3(1.0, 0.56, 0.1), smoothstep(0.1, 0.55, heat)); color = mix(color, vec3(1.0, 0.86, 0.5), smoothstep(0.5, 1.0, heat));
+      color = mix(vec3(0.16, 0.26, 0.7), color, smoothstep(0.0, 0.09, y));
+      gl_FragColor = vec4(color * body * (1.0 - smoothstep(0.86, 1.0, y)) * 0.8, 1.0);
+    }`,
+});
+
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55); // the full tint turns pale paint blue in the kitchen
 export function createMaterials(aniso) {
@@ -180,6 +238,22 @@ export function createMaterials(aniso) {
     glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool()), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
   });
   M.shingle.side = THREE.DoubleSide;
+  // Living room
+  M.time = { value: 0 }; // moves the flames
+  const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);
+  const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45), rattan = weave('#a07a4e', 12, 12, 1.25);
+  for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
+  Object.assign(M, {
+    mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),
+    travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
+    slat: wooden('#a5774d'), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
+    firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(M.time),
+    fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }), candle: tinted('#e9dcc0', { roughness: 0.6 }),
+    couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),
+    knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), stripe: mapped('#ffffff', '#ffffff', stripes(), [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),
+    woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), basket: mapped('#ffffff', '#ffffff', rattan, [0.8, 0.8], { roughness: 0.9 }), fig: tinted('#3f5a30', { roughness: 0.5 }), olive: tinted('#75805a', { roughness: 0.8 }),
+    ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
+  });
   M.stucco.side = M.trim.side = THREE.DoubleSide;
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };

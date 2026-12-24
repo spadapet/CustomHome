@@ -2,13 +2,14 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { HARDWARE } from './hardware.js';
+import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
 import { buildHouse, toWorld } from './house.js';
 import { createMaterials } from './materials.js';
 import { COLORS } from './colors.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted' }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', fireplace: 'ledge' }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -39,7 +40,7 @@ const controls = new OrbitControls(persp, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
 
 const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
-for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = k === 'crystal' ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack'].includes(k) ? 0.06 : 0.25; }
+for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = k === 'crystal' ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony'].includes(k) ? 0.06 : 0.25; }
 
 const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
@@ -189,10 +190,11 @@ function ui() {
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
   $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${Object.entries(HARDWARE).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === state.options.hardware ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('')}</select></label>`);
+  $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look(OPTIONS.find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW].find((c) => c.id === b.dataset.look));
     else if (b.id === 'resetColors') resetColors();
     else if (b.id === 'toggle') { const c = document.body.classList.toggle('closed'); b.setAttribute('aria-expanded', !c); b.textContent = c ? 'Show panel' : 'Hide panel'; resize(); }
   });
@@ -201,7 +203,7 @@ function ui() {
     if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
-    if (t.id === 'hardware') { state.options.hardware = t.value; rebuild(); }
+    if (t.id === 'hardware' || t.id === 'fireplace') { state.options[t.id] = t.value; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') materials.grid.value = +t.checked;
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
@@ -243,6 +245,7 @@ renderer.setAnimationLoop((now) => {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
+  if (!still) materials.time.value = now / 1000;
   controls.update(); declutter(); renderer.render(scene, camera);
 });
 

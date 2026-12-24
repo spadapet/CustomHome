@@ -15,7 +15,7 @@ export function shapes(B, G) {
       B.beam(G, 'herb', [x, y, z + r * 1.4], [x + Math.cos(a) * q, y + Math.sin(a) * q * 0.7, z + h], 0.012); B.place(G, 'herb', leaf, x + Math.cos(a) * q, y + Math.sin(a) * q * 0.7, z + h);
     }
   };
-  // Soft pool of light on a surface. `rect` limits it to that surface, so it never spills over an opening.
+  // Soft pool of light on a surface. The two spans limit it to that surface, so it never spills over an opening.
   const glow = (axis, at, [u1, u2], [v1, v2], [cu, cv], ru, rv = ru, m = 'glow') => {
     const a = Math.max(u1, cu - ru), b = Math.min(u2, cu + ru), c = Math.max(v1, cv - rv), d = Math.min(v2, cv + rv);
     if (b <= a || d <= c) return;

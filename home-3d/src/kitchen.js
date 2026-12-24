@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { hardware } from './hardware.js';
+import { shapes } from './shapes.js';
 import { CEIL } from './plan.js';
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
@@ -10,11 +11,7 @@ const SLAB = 0.03; // stone on the walls, thinner than the door and window trim
 
 export function kitchen(B, P, o) {
   const k = 39.25 - P.m; // cooktop wall
-  const box = (m, x1, x2, y1, y2, z1, z2) => B.box(G, m, x1, x2, y1, y2, z1, z2);
-  const round = (m, x1, x2, y1, y2, z1, z2, r = 0.03) => B.place(G, m, new RoundedBoxGeometry(x2 - x1, z2 - z1, y2 - y1, 3, r), (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
-  const lathe = (m, x, y, z, pts) => B.place(G, m, new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 28), x, y, z);
-  const rod = (m, x, y, z1, z2, r) => lathe(m, x, y, z1, [[0.001, 0], [r, 0], [r, z2 - z1], [0.001, z2 - z1]]);
-  const ball = (m, x, y, z, r) => B.place(G, m, new THREE.SphereGeometry(r, 20, 14), x, y, z);
+  const { box, round, lathe, rod, ball, plant, glow } = shapes(B, G);
 
   // Works on one cabinet face. `u` runs along the face, `d` is the distance out from it, and `dir` is the way it faces.
   const face = (dir, at) => {
@@ -49,13 +46,6 @@ export function kitchen(B, P, o) {
     };
   };
   const ROWS = [TOE, 1.35, 2.35, BASE];
-  // Soft pool of lamp light on a surface. `rect` limits it to that surface, so it never spills over an opening.
-  const glow = (axis, at, [u1, u2], [v1, v2], [cu, cv], ru, rv = ru) => {
-    const a = Math.max(u1, cu - ru), b = Math.min(u2, cu + ru), c = Math.max(v1, cv - rv), d = Math.min(v2, cv + rv);
-    if (b <= a || d <= c) return;
-    const at3 = { x: (u, v) => [at, u, v], y: (u, v) => [u, at, v], z: (u, v) => [u, v, at] }[axis];
-    B.decal(G, 'glow', [[a, c], [b, c], [b, d], [a, d]].map(([u, v]) => ({ p: at3(u, v), uv: [0.5 + (u - cu) / (2 * ru), 0.5 + (v - cv) / (2 * rv)] })));
-  };
 
   // Stone on both walls, cut around the openings and the window.
   const passages = [[3.34, 6], [16.34, 19]], wx = [32.21 - P.sink, 38.54 - P.sink], x0 = 31.13 - P.d;
@@ -151,14 +141,6 @@ export function kitchen(B, P, o) {
       B.place(G, 'porcelain', plate, x - 0.44 + i * 0.19, y, z + 0.44);
     }
     for (const s of [-0.2, 0.16]) lathe('porcelain', x + 0.42, y + s, z + 0.08, [[0.001, 0], [0.1, 0], [0.14, 0.34], [0.125, 0.34], [0.09, 0.03], [0.001, 0.03]]);
-  }
-
-  function plant(x, y, z, r, pot) {
-    lathe(pot, x, y, z, [[0.001, 0], [r * 0.72, 0], [r, r * 1.7], [r * 0.86, r * 1.7], [r * 0.8, r * 1.4], [0.001, r * 1.4]]);
-    for (let i = 0; i < 9; i++) {
-      const a = i * 2.4, q = r * (0.25 + 0.09 * i), h = r * (3.6 - 0.2 * i), leaf = new THREE.SphereGeometry(r * 0.36, 8, 6); leaf.scale(1, 1.5, 0.5); leaf.rotateY(a);
-      B.beam(G, 'herb', [x, y, z + r * 1.4], [x + Math.cos(a) * q, y + Math.sin(a) * q * 0.7, z + h], 0.012); B.place(G, 'herb', leaf, x + Math.cos(a) * q, y + Math.sin(a) * q * 0.7, z + h);
-    }
   }
 
   function cooktopRun() {
