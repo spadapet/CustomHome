@@ -85,13 +85,13 @@ export function kitchen(B, P, o) {
       box('porcelain', a + 0.03, b - 0.03, rim + 0.03, out - 0.05, 2.1, 2.2); rod('steel', s, 2.2, 2.2, 2.215, 0.12); rod('dark', s, 2.2, 2.21, 2.222, 0.07);
     }
 
-    // Brass faucet, and a soap bottle.
-    const y1 = 1.18, z1 = TOP + 1.25, y2 = y1 + 0.8, soap = s - 0.78;
+    // Brass faucet, and a matching soap dispenser built into the counter.
+    const y1 = 1.18, z1 = TOP + 1.25, y2 = y1 + 0.8, soap = s - 0.55;
     rod('brass', s, y1, TOP, TOP + 0.05, 0.09); rod('brass', s, y1, TOP, z1, 0.045);
     B.beam(G, 'brass', [s, y1 - 0.045, z1 - 0.045], [s, y2, z1 - 0.045], 0.09); rod('brass', s, y2 - 0.045, z1 - 0.27, z1, 0.045);
     B.beam(G, 'brass', [s, y1, TOP + 0.3], [s + 0.28, y1, TOP + 0.36], 0.04);
-    lathe('amber', soap, y1, TOP, [[0.001, 0], [0.11, 0], [0.12, 0.02], [0.12, 0.34], [0.05, 0.42], [0.05, 0.45], [0.001, 0.45]]);
-    rod('matteBlack', soap, y1, TOP + 0.44, TOP + 0.5, 0.055); rod('matteBlack', soap, y1, TOP + 0.5, TOP + 0.58, 0.015); box('matteBlack', soap - 0.025, soap + 0.025, y1 - 0.03, y1 + 0.13, TOP + 0.57, TOP + 0.6);
+    rod('brass', soap, y1, TOP, TOP + 0.03, 0.085); rod('brass', soap, y1, TOP, TOP + 0.24, 0.05); rod('brass', soap, y1, TOP + 0.24, TOP + 0.31, 0.022); rod('brass', soap, y1, TOP + 0.3, TOP + 0.37, 0.055);
+    B.beam(G, 'brass', [soap, y1, TOP + 0.335], [soap, y1 + 0.46, TOP + 0.335], 0.042); rod('brass', soap, y1 + 0.44, TOP + 0.27, TOP + 0.356, 0.021);
 
     dishRack((b + dw) / 2 + 0.1, 1.95);
     for (const [x, r] of [[s - 0.95, 0.1], [s + 1.05, 0.085]]) plant(x, 0.74, 3.52, r, x < s ? 'clay' : 'porcelain');
