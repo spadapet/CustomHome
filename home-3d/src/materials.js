@@ -1,14 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR2, GARAGE_FLOOR } from './plan.js';
-
-function canvas(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  return c;
-}
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const shade = (hex, k) => `#${new THREE.Color(hex).multiplyScalar(k).getHexString()}`;
+import { canvas, rnd, reseed, shade } from './art.js';
+import { siding, BASE } from './siding.js';
 
 const over = (a, b) => new THREE.Color().setRGB(a.r / b.r, a.g / b.g, a.b / b.b);
 
@@ -250,8 +243,8 @@ const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Co
 export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
-    brick: std({ roughness: 0.95 }), ashlar: std({}), stucco: std({ roughness: 1, map: tex(speckle('#e8e8e8', 0.025, 14000), [5, 5], aniso) }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
-    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), batten: std({ roughness: 0.8 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }),
+    brick: std({ roughness: 0.95 }), ashlar: std({}), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
+    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
     lamp: std({ color: 0xffe3ad, emissive: 0xffc566, emissiveIntensity: 0.9 }),
@@ -304,7 +297,7 @@ export function createMaterials(aniso) {
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });
   for (const [k, draw] of Object.entries(PRINTS)) M[k] = mapped('#ffffff', '#ffffff', canvas(512, k === 'chalk' ? 427 : 512, draw), [1, 1], { roughness: 0.9 });
-  M.stucco.side = M.trim.side = THREE.DoubleSide;
+  M.trim.side = THREE.DoubleSide;
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };
   const onFloor = [0, FLOOR2, GARAGE_FLOOR].map((z) => `(vGridPos.y > ${(z - 0.03).toFixed(3)} && vGridPos.y < ${(z + 0.14).toFixed(3)})`).join(' || ');
@@ -332,7 +325,7 @@ export function createMaterials(aniso) {
   };
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
-    seed = 7; // the same pattern every time, so only the color changes
+    reseed();
     if (part === 'brick') setMap('brick', brick(c.tones, c.mortar), [5.33, 5.33]);
     else if (part === 'shingle') setMap('shingle', shingle(c.hex), [6.5, 6.5]);
     else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); }
@@ -342,7 +335,18 @@ export function createMaterials(aniso) {
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
     else if (part === 'walls') flat('plaster', c.hex);
-    else flat(part, c.hex, part === 'stucco' ? '#e8e8e8' : undefined);
+    else flat(part, c.hex);
+  };
+  M.tone = (part, c) => { c.roof ? M[part].color.copy(M.trim.color) : flat(part, c.hex); M[part + 'Shade']?.color.copy(M[part].color).multiplyScalar(0.4); };
+  // Covers the dormer walls ('clad') or gables ('gable') with a drawn material, in an entry from its color list.
+  const drawn = new Map();
+  M.cover = (part, { art, rough = 0.9, metal = 0 }, c) => {
+    const m = M[part], tones = c.tones && { mortar: c.mortar, tones: c.tones }, key = art + JSON.stringify(tones ?? ''); let map = drawn.get(key);
+    if (!map) { reseed(); const [picture, ft] = art === 'brick' ? [brick(c.tones, c.mortar), [5.33, 5.33]] : siding(art, tones); drawn.set(key, (map = Object.assign(tex(picture, ft, aniso), { own: !!tones }))); }
+    if (!m.map) m.needsUpdate = true;
+    m.map = map; m.roughness = rough; m.metalness = metal; m.envMapIntensity = metal ? 0.12 : 0; if (tones) m.color.copy(TINT); else flat(part, c.hex, BASE);
+    M[part + 'Shade'].color.copy(m.color).multiplyScalar(tones ? 0.2 : 0.42);
+    for (const [k, t] of drawn) if (t.own && t !== M.clad.map && t !== M.gable.map) { t.dispose(); drawn.delete(k); } // stone and brick are drawn per color
   };
   M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;
   return M;

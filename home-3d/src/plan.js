@@ -27,7 +27,6 @@ export const OPTIONS = [
   { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', on: true, at: [7, 26.5, 2], from: [26, 40, 26] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
-  { id: 'dormerTrim', level: 'all', title: 'Vertical wood trim on the dormers', at: [24, 50, 15], from: [34, 88, 20] },
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [34.6, 1.9, 2.7], from: [33.2, 8, 6.8] },
   { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', on: true, at: [34.25, 19.5, 3.9], from: [32.6, 6, 7.4] },
@@ -131,9 +130,9 @@ export function buildPlan(o) {
     ]),
     { side: 'W', f: 51.66, a: bay4[1] - STUD, b: bay3[0] + STUD, e0: -STUD, e1: -STUD, ops: [sash(15.2, 18, 1)] },
     ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83]].map(([b, f]) => [b, f, opens(sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2))]).flatMap(([[a, b], f, w]) => [
-      { side: 'W', f, a, b, bottom: 9.7, skin: 'stucco', ops: [w] },
-      { side: 'N', f: a, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'stucco', ops: [] },
-      { side: 'S', f: b, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'stucco', ops: [] },
+      { side: 'W', f, a, b, bottom: 9.7, skin: 'clad', ops: [w] },
+      { side: 'N', f: a, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'clad', ops: [] },
+      { side: 'S', f: b, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'clad', ops: [] },
     ]),
   ];
 

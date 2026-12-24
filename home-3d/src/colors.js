@@ -35,19 +35,6 @@ export const COLORS = {
     ['Old Chicago blend', '#bfb5a6', '#99604c', '#c0a48c', '#7a4a3c', '#ad7b62', '#d0c0ae'],
     ['Autumn blend', '#a89d8e', '#8c5138', '#6b4030', '#a67650', '#54382d'],
   ),
-  stucco: list(
-    ['Linen', '#d9cdb8'], ['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Ivory', '#e6dcc4'], ['Sand', '#cdb995'], ['Tan', '#b39b7b'], ['Khaki', '#a2946f'],
-    ['Greige', '#b5aa9b'], ['Taupe', '#8f8274'], ['Mushroom', '#a3958a'], ['Mocha', '#76604f'], ['Chocolate', '#4a372c'],
-    ['Pale gray', '#d3d3d0'], ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#666b70'], ['Charcoal', '#45484b'], ['Black', '#262728'],
-    ['Pale sage', '#b9bfa9'], ['Sage', '#8d9880'], ['Olive', '#69694b'], ['Forest green', '#36483b'],
-    ['Pale blue', '#b7c5cc'], ['Dusty blue', '#7f95a3'], ['Slate blue', '#54697a'], ['Navy', '#29384a'],
-    ['Pale yellow', '#e3d5a1'], ['Terracotta', '#b0694b'], ['Barn red', '#7a3029'],
-  ),
-  // No color of its own means it follows the dormers.
-  batten: list(
-    ['Cream', '#c4b397'], ['Walnut', '#553a28'], ['Same as dormers'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Natural pine', '#c69a62'], ['Honey oak', '#ad7a42'], ['Cedar', '#96603a'], ['Redwood', '#7c4430'],
-    ['Chestnut', '#6b452d'], ['Dark walnut', '#3d2a1e'], ['Espresso', '#2b1f19'], ['Driftwood', '#94877a'], ['Weathered gray', '#7b7873'], ['Charcoal', '#45484b'], ['Black', '#262728'],
-  ),
   garage: list(
     ['Soft white', '#e8e4da'], ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
     ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
@@ -89,4 +76,39 @@ export const COLORS = {
     ['Travertine', '#c9b69b'], ['Silver gray', '#b0b1b0'], ['Granite gray', '#868787'], ['Slate gray', '#5e6468'], ['Bluestone', '#66737d'], ['Charcoal', '#484a4c'], ['Black', '#2c2d2e'],
     ['Flagstone brown', '#7e6853'], ['Dark brown', '#54422f'], ['Brick red', '#8a4a39'], ['Terracotta', '#ab6a4b'], ['Rose', '#ad8577'], ['Sage gray', '#868d7c'],
   ),
+};
+
+const PAINT = list(
+  ['Linen', '#d9cdb8'], ['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Ivory', '#e6dcc4'], ['Sand', '#cdb995'], ['Tan', '#b39b7b'], ['Khaki', '#a2946f'],
+  ['Greige', '#b5aa9b'], ['Taupe', '#8f8274'], ['Mushroom', '#a3958a'], ['Mocha', '#76604f'], ['Chocolate', '#4a372c'],
+  ['Pale gray', '#d3d3d0'], ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#666b70'], ['Charcoal', '#45484b'], ['Black', '#262728'],
+  ['Pale sage', '#b9bfa9'], ['Sage', '#8d9880'], ['Olive', '#69694b'], ['Forest green', '#36483b'],
+  ['Pale blue', '#b7c5cc'], ['Dusty blue', '#7f95a3'], ['Slate blue', '#54697a'], ['Navy', '#29384a'],
+  ['Pale yellow', '#e3d5a1'], ['Terracotta', '#b0694b'], ['Barn red', '#7a3029'],
+);
+const STAINS = list(
+  ['Cedar', '#87624a'], ['Natural pine', '#b3946c'], ['Honey oak', '#997650'], ['Redwood', '#754c40'], ['Chestnut', '#674a38'], ['Walnut', '#543f32'], ['Dark walnut', '#3f3028'], ['Espresso', '#2f2521'],
+  ['Driftwood', '#94877a'], ['Weathered gray', '#7b7873'], ['Silver gray', '#a3a19b'], ['Charred black', '#302e2d'],
+);
+
+// Dormer colors, by kind of material. Stone lists its mortar, then the tones that are mixed at random.
+export const DORMER_COLORS = {
+  paint: PAINT, wood: STAINS,
+  stone: brick(
+    ['Limestone', '#cfc5b0', '#d8ccb2', '#cdbfa2', '#e0d6c0', '#c4b594'], ['Hill country blend', '#cabb9f', '#d9c7a0', '#c9a873', '#b98f5f', '#e2d6ba', '#a9835a'], ['Sandstone', '#b9a688', '#c2a274', '#b08c5e', '#cfb48b', '#9c7a52'],
+    ['White', '#d2cec4', '#ece8df', '#e2ddd2', '#f1eee7', '#d6d0c3'], ['Warm gray blend', '#aaa294', '#9b9184', '#857b6f', '#b0a698', '#756c62', '#a58f76'], ['Light gray', '#cfcec9', '#b9b8b3', '#a8a7a3', '#c6c5c1', '#989794'],
+    ['Granite gray', '#a4a4a2', '#7e7f80', '#6c6e70', '#929394', '#5d5f62'], ['Bluestone', '#9a9fa2', '#66737d', '#57646e', '#788690', '#4b5760'], ['Charcoal', '#6a6967', '#474747', '#3a3a3b', '#565655', '#2f3031'],
+    ['Chestnut brown', '#9a8c78', '#6d5342', '#7d6550', '#5b4334', '#8f765c'], ['Rust blend', '#a5967f', '#9a5f3e', '#7c6a58', '#b78a5e', '#6b5a4d', '#8c7a66'],
+  ),
+  brick: [{ name: 'Same as the house', house: true }, ...COLORS.brick],
+  cement: list(
+    ['Natural gray', '#a5a39e'], ['Light gray', '#c4c3be'], ['White', '#e6e4de'], ['Sand', '#c9b89b'], ['Taupe', '#8f8274'], ['Graphite', '#66686a'], ['Charcoal', '#4a4b4c'], ['Black', '#2a2a2b'],
+    ['Terracotta', '#ad6a4c'], ['Rust', '#8a4b30'], ['Ochre', '#b98b45'], ['Sage', '#8d9880'], ['Slate blue', '#54697a'],
+  ),
+  metal: list(
+    ['Dark bronze', '#3c332b'], ['Black', '#1f2021'], ['Charcoal', '#45484b'], ['Zinc gray', '#7f868a'], ['Silver', '#b4b8b9'], ['Copper', '#a05f3c'], ['Aged copper', '#6f9a8a'],
+    ['White', '#e6e6e2'], ['Barn red', '#7a3029'], ['Forest green', '#36483b'], ['Slate blue', '#54697a'], ['Navy', '#29384a'],
+  ),
+  trim: [{ name: 'Same as the roof trim', roof: true, hex: '#f6f3ea' }, ...list(['Cream', '#c4b397'], ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da']), { name: 'Same as the walls', walls: true }, ...STAINS, ...PAINT.filter((c) => /^(Greige|Taupe|Medium gray|Slate gray|Charcoal|Black|Sage|Forest green|Slate blue|Navy|Barn red)$/.test(c.name))],
+  shutters: [...PAINT.filter((c) => c.name === 'Charcoal'), ...PAINT.filter((c) => c.name !== 'Charcoal'), ...STAINS],
 };

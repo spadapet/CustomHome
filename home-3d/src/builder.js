@@ -150,6 +150,11 @@ export class Builder {
     g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
     this.add(group, mat, g);
   }
+  // A front-facing wall, [x1, x2, z1, z2], with openings cut out, given depth from y1 to y2.
+  panel(group, mat, [x1, x2, z1, z2], holes, y1, y2) {
+    const ring = (T, [a, b, s, t]) => new T([[a, s], [b, s], [b, t], [a, t]].map(([x, z]) => new THREE.Vector2(x - CX, z))), shape = ring(THREE.Shape, [x1, x2, z1, z2]);
+    shape.holes = holes.map((o) => ring(THREE.Path, o)); this.add(group, mat, new THREE.ExtrudeGeometry(shape, { depth: y2 - y1, bevelEnabled: false }).translate(0, 0, y1 - CY));
+  }
   // A front-facing outline of [x, z] points, given depth from y1 to y2.
   prism(group, mat, pts, y1, y2) {
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x - CX, z))), { depth: y2 - y1, bevelEnabled: false });

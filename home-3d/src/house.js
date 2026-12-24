@@ -4,6 +4,7 @@ import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUC
 import { kitchen } from './kitchen.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
+import { dormers } from './dormers.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -62,7 +63,8 @@ function exterior(B, group, w, base, z1, z2) {
     // Set back 0.03 from the brick, so inside corners need a little extra length to meet.
     wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, -0.9, under);
     wall(B, group, skin, along, ...span(0, t), s0, s1, -0.9, z2, ops);
-  } else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
+  } else if (skin === 'clad' && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
+  else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
   // Folding crank on the inside sill, at the bottom middle of a unit that opens.
@@ -214,28 +216,14 @@ function frontGable(B, group, [x1, x2], yFront, yBack, top, pitch, ov) {
   const a = [m - half, z], r = [m, z + H], b = [m + half, z];
   B.poly(group, 'shingle', [[a[0], yBack, a[1]], [a[0], yf, a[1]], [r[0], yf, r[1]], [r[0], yBack, r[1]]]);
   B.poly(group, 'shingle', [[r[0], yBack, r[1]], [r[0], yf, r[1]], [b[0], yf, b[1]], [b[0], yBack, b[1]]]);
-  B.poly(group, 'trim', [[r[0], yBack, r[1] - s], [r[0], yf, r[1] - s], [a[0], yf, a[1] - s], [a[0], yBack, a[1] - s]]);
-  B.poly(group, 'trim', [[b[0], yBack, b[1] - s], [b[0], yf, b[1] - s], [r[0], yf, r[1] - s], [r[0], yBack, r[1] - s]]);
-  B.poly(group, 'trim', [[a[0], yf, a[1] - t], [r[0], yf, r[1] - t], [r[0], yf, r[1]], [a[0], yf, a[1]]]);
-  B.poly(group, 'trim', [[r[0], yf, r[1] - t], [b[0], yf, b[1] - t], [b[0], yf, b[1]], [r[0], yf, r[1]]]);
+  B.poly(group, 'dormerTrim', [[r[0], yBack, r[1] - s], [r[0], yf, r[1] - s], [a[0], yf, a[1] - s], [a[0], yBack, a[1] - s]]);
+  B.poly(group, 'dormerTrim', [[b[0], yBack, b[1] - s], [b[0], yf, b[1] - s], [r[0], yf, r[1] - s], [r[0], yBack, r[1] - s]]);
+  B.poly(group, 'dormerTrim', [[a[0], yf, a[1] - t], [r[0], yf, r[1] - t], [r[0], yf, r[1]], [a[0], yf, a[1]]]);
+  B.poly(group, 'dormerTrim', [[r[0], yf, r[1] - t], [b[0], yf, b[1] - t], [b[0], yf, b[1]], [r[0], yf, r[1]]]);
   const w = yFront + STUCCO, e = 0.2;
-  B.tris(group, 'stucco', [[a[0] + e, w, z - 0.3], [b[0] - e, w, z - 0.3], [m, w, z + H - e * pitch - 0.3]]);
+  B.tris(group, 'gable', [[a[0] + e, w, z - 0.3], [b[0] - e, w, z - 0.3], [m, w, z + H - e * pitch - 0.3]]);
   const back = yFront - 0.7;
-  for (const [p, q] of [[a[0], x1 - STUCCO], [x2 + STUCCO, b[0]]]) B.box(group, 'trim', p, q, back, yf + 0.03, top - 0.4, z + 0.01);
-}
-
-// Vertical boards on a dormer, stopping at the window casing and following the gable up to its soffit.
-function battens(B, [x1, x2], yFront, pitch, ov) {
-  const m = (x1 + x2) / 2, W = (x2 - x1) / 2 + STUCCO, y = yFront + STUCCO, r = 0.1, d = 0.08, n = Math.round((W - r) / 1.3);
-  const eave = PLATE2 + HEEL + (W - STUCCO + ov) * pitch - (0.374 * Math.hypot(1, pitch) - 0.06) + 0.03, top = (x) => eave - Math.abs(x - m) * pitch;
-  const [c, s, h] = [2.92, FLOOR2 + 1.5, FLOOR2 + 8.2], [z1, z2] = [9.68, PLATE2 - 0.03]; // outside edges of the window casing, ends of the boards
-  for (let i = -n; i <= n; i++) {
-    const x = m + (i * (W - r)) / n, p = x - r, q = x + r, by = [y - 0.02, y + d];
-    if (Math.abs(x - m) - r < c) { B.box('f2', 'batten', p, q, ...by, z1, s); B.box('f2', 'batten', p, q, ...by, h - 0.02, z2); }
-    else B.box('f2', 'batten', p, q, ...by, z1, z2);
-    B.prism('roof', 'batten', [[p, z2], [q, z2], [q, top(q)], ...(p < m && q > m ? [[m, top(m)]] : []), [p, top(p)]], ...by);
-  }
-  for (const [p, q] of [[x1 - STUCCO - d, x1 - STUCCO + 0.02], [x2 + STUCCO - 0.02, x2 + STUCCO + d]]) B.box('f2', 'batten', p, q, y - 0.2, y + d, z1, z2);
+  for (const [p, q] of [[a[0], x1 - STUCCO], [x2 + STUCCO, b[0]]]) B.box(group, 'dormerTrim', p, q, back, yf + 0.03, top - 0.4, z + 0.01);
 }
 
 // Low single-slope roof from `back` down to `eave`, with square closed ends. `wall` is the wall face under the eave,
@@ -449,15 +437,13 @@ function roof(B, P, o, roofAngle, maxHeight) {
   const rise = maxHeight + GRADE - PLATE2 - HEEL, half = (main[0][1] - main[0][0]) / 2 + ov, cap = 3 / 12; // half the widest block, eave to ridge
   const knee = half * pitch <= rise ? half : (rise - half * cap) / (pitch - cap);
   const height = (d) => Math.min(d, knee) * pitch + Math.max(0, d - knee) * cap;
-  B.section('roof', [roofAngle, maxHeight, P.bay3, P.bay4, P.bay5, o.dormerTrim], () => {
+  // Gables ease off when their ridge would not run into the main roof within 11 ft.
+  const bays = [[P.bay4, 52.66, 40], [P.bay3, 52.66, 40], [P.bay5, 33.83, 22]].map(([bay, front, back]) => ({ bay, front, back, slope: Math.min(pitch, height(11) / ((bay[1] - bay[0]) / 2 + ov)) }));
+  B.section('roof', [roofAngle, maxHeight, P.bay3, P.bay4, P.bay5], () => {
     main.forEach((r, i) => planeRoof(B, 'roof', 'shingle', r, i < 2 ? 'NSEW' : 'SEW', PLATE2, height, knee, ov, front));
-    for (const [bay, yf, yb] of [[P.bay4, 52.66, 40], [P.bay3, 52.66, 40], [P.bay5, 33.83, 22]]) {
-      // Gables ease off when their ridge would not run into the main roof within 11 ft.
-      const slope = Math.min(pitch, height(11) / ((bay[1] - bay[0]) / 2 + ov));
-      frontGable(B, 'roof', bay, yf, yb, PLATE2, slope, ov);
-      if (o.dormerTrim) battens(B, bay, yf, slope, ov);
-    }
+    for (const { bay, front: yf, back, slope } of bays) frontGable(B, 'roof', bay, yf, back, PLATE2, slope, ov);
   });
+  dormers(B, bays, o.dormer, { ov, deck: o.deck });
   return PLATE2 + HEEL + height(half);
 }
 
@@ -494,12 +480,10 @@ export function createHouse(materials) {
       shed(B, [-0.35, 32.35 - P.d], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.d, 'brick'], [32.01 - P.d, 'brick']]); // dining room and back porch
       B.box('roofLow', 'trim', -0.33, 16.16 - P.d, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
     });
-    // Frieze boards under the garage and wing eaves, and across the third dormer at the window head.
-    B.section('frieze', [P.bay5, o.dormerTrim], () => {
+    // Frieze boards under the garage and wing eaves.
+    B.section('frieze', [], () => {
       B.box('f1', 'trim', 32.9, 56.05, 46.9, 47.06, 8.45, CEIL - 0.015);
       B.box('f2', 'trim', 32.9, 56.06, 33.1, 33.24, 18.55, PLATE2 - 0.02);
-      const lip = o.dormerTrim ? 0.1 : 0.02; // the band covers the vertical boards
-      for (const [z1, z2, d] of [[18.47, 18.72, 0.07], [18.72, 19.0, 0.11]]) B.box('f2', 'trim', P.bay5[0] - STUCCO - lip, P.bay5[1] + STUCCO + lip, 33.8, 33.91 + d + lip, z1, z2);
     });
     B.end();
     house.plan = P;

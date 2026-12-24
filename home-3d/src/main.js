@@ -7,10 +7,11 @@ import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './
 import { toWorld } from './builder.js';
 import { createHouse } from './house.js';
 import { createMaterials } from './materials.js';
-import { COLORS } from './colors.js';
+import { COLORS, DORMER_COLORS } from './colors.js';
+import { STYLES, DRESSING, LOOKS } from './dormers.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', fireplace: 'ledge' }, colors: {}, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
+const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', fireplace: 'ledge', dormer: { ...LOOKS.plan.choices } }, colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -41,22 +42,68 @@ const controls = new OrbitControls(persp, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
 
 const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
-for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony'].includes(k) ? 0.06 : 0.25; }
+for (const k of ['clad', 'gable', 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony'].includes(k) ? 0.06 : 0.25; }
 
 // The picture is drawn only when something in it changes. Sliders can move many times per frame, so the house waits for the next one.
 let drawn = false, waiting = false, afterRebuild = null;
 const redraw = () => { drawn = false; };
 const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 
-const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
+const PAINTS = { brick: 'Brick', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
-const swatch = (part, c) => (c.tones ? average(c.tones) : c.hex ?? COLORS.stucco[state.colors.stucco].hex);
+const swatch = (c) => (c.tones ? average(c.tones) : c.hex);
 function paint(part, i) {
   redraw(); state.colors[part] = i; const c = COLORS[part][i];
-  materials.paint(part, part === 'batten' ? { hex: swatch(part, c) } : part === 'floor' ? { ...c, width: state.floorWidth } : c);
-  $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(part, c);
-  if (part === 'stucco' && !COLORS.batten[state.colors.batten]?.hex) paint('batten', state.colors.batten ?? 0);
+  materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : c);
+  $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c);
+  if (part === 'brick') paintDormers();
+}
+
+// Dormer colors are kept by name for each kind of material, so a color comes back when its material does.
+const DORMER_PARTS = { walls: 'Wall color', gable: 'Gable color', trim: 'Trim color', shutters: 'Shutter color' };
+const dormerList = (part) => DORMER_COLORS[STYLES[state.options.dormer[part]]?.colors ?? part];
+function dormerColor(part) {
+  const list = dormerList(part), d = state.options.dormer, kept = state.dormerColors[part], suits = STYLES[d.walls].trim ?? STYLES[d.gable]?.trim;
+  const name = list === DORMER_COLORS[part] ? kept ?? (part === 'trim' ? suits : null) : kept[STYLES[d[part]].colors];
+  return list?.find((c) => c.name === name) ?? list?.[0];
+}
+const real = (c) => (c.house ? COLORS.brick[state.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls'))) } : c);
+function setDormerColor(part, name) { if (part === 'walls' || part === 'gable') state.dormerColors[part][STYLES[state.options.dormer[part]].colors] = name; else state.dormerColors[part] = name; }
+function paintDormers() {
+  redraw(); const d = state.options.dormer, walls = STYLES[d.walls], gable = STYLES[d.gable];
+  materials.cover('clad', walls, real(dormerColor('walls'))); materials.cover('gable', gable ?? walls, real(dormerColor(gable ? 'gable' : 'walls')));
+  materials.tone('dormerTrim', real(dormerColor('trim'))); materials.tone('shutter', dormerColor('shutters'));
+  const used = { walls: true, gable: !!gable, trim: true, shutters: d.shutters !== 'none' };
+  for (const part of Object.keys(DORMER_PARTS)) {
+    const row = $(`#dormer-${part}-color`), select = row.querySelector('select'); row.hidden = !used[part]; if (!used[part]) continue;
+    const list = dormerList(part), c = dormerColor(part);
+    if (select.list !== list) { select.list = list; select.innerHTML = list.map((e) => `<option value="${e.name}">${e.hex || e.tones ? `<i style="background:${swatch(e)}"></i>` : ''}${e.name}</option>`).join(''); }
+    select.value = c.name; row.querySelector('i').style.background = swatch(real(c));
+  }
+  for (const k of ['walls', 'gable', ...Object.keys(DRESSING)]) $(`#dormer-${k}`).value = d[k];
+  $('#dormer-boxes').checked = d.boxes;
+  const look = Object.keys(LOOKS).find((id) => { const { choices, colors } = LOOKS[id]; return Object.keys(choices).every((k) => choices[k] === d[k]) && Object.keys(colors).every((k) => dormerColor(k).name === (colors[k] ?? dormerList(k)[0].name)); });
+  $('#dormer-look').value = look ?? ''; $('#dormer-look option[value=""]').hidden = !!look;
+}
+function setLook(id) {
+  const { choices, colors } = LOOKS[id]; Object.assign(state.options.dormer, choices); for (const [k, name] of Object.entries(colors)) setDormerColor(k, name);
+  paintDormers(); rebuildSoon();
+}
+function setDormer(k, v) {
+  const d = state.options.dormer; d[k] = v;
+  if (k === 'gable' && v !== 'same' && d.band === 'third') d.band = 'all'; // covers the joint between the two materials
+  paintDormers(); rebuildSoon();
+}
+const DORMER_VIEW = { id: 'dormers', level: 'all', at: [27, 48, 17], from: [36, 92, 21] };
+function dormerPanel() {
+  const options = (all) => Object.entries(all).map(([id, name]) => `<option value="${id}">${name}</option>`).join(''), field = (k, label, list) => `<label class="field"><span>${label}</span><select id="dormer-${k}" data-dormer="${k}">${list}</select></label>`;
+  const groups = Object.entries(Object.groupBy(Object.entries(STYLES), ([, s]) => s.group)).map(([g, list]) => `<optgroup label="${g}">${options(Object.fromEntries(list.map(([id, s]) => [id, s.name])))}</optgroup>`).join('');
+  const color = (k) => `<label class="paint" id="dormer-${k}-color"><span>${DORMER_PARTS[k]}</span><i></i><select data-dormer-color="${k}"></select></label>`;
+  $('#dormers').innerHTML = `<label class="field"><span>Look</span><select id="dormer-look"><option value="">Custom</option>${options(Object.fromEntries(Object.entries(LOOKS).map(([id, l]) => [id, l.name])))}</select></label>`
+    + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
+    + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
+    + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim');
 }
 const resetColors = () => Object.keys(PAINTS).forEach((p) => { if (state.colors[p] !== 0) paint(p, 0); });
 
@@ -100,7 +147,6 @@ function rebuild() {
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Whole house', area[0] + area[1], windows[0] + windows[1]]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
   for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
-  $('#batten-row').hidden = !state.options.dormerTrim;
   const over12 = Math.tan((state.roofAngle * Math.PI) / 180) * 12, pitch = `${+over12.toFixed(1)}:12`;
   $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
   $('#angleOut').textContent = `${state.roofAngle}\u00b0 (${pitch} pitch)`;
@@ -208,16 +254,17 @@ function look(c) {
 }
 
 function ui() {
+  dormerPanel();
   $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
   for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuildSoon(); }); }
-  $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(p, c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
+  $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${COLORS[p].map((c, i) => `<option value="${i}">${c.hex || c.tones ? `<i style="background:${swatch(c)}"></i>` : ''}${c.name}</option>`).join('')}</select></label>`).join('')
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
   $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${Object.entries(HARDWARE).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === state.options.hardware ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('')}</select></label>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW].find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW].find((c) => c.id === b.dataset.look));
     else if (b.id === 'resetColors') resetColors();
     else if (b.id === 'toggle') { const c = document.body.classList.toggle('closed'); b.setAttribute('aria-expanded', !c); b.textContent = c ? 'Show panel' : 'Hide panel'; resize(); }
   });
@@ -225,18 +272,22 @@ function ui() {
     const t = e.target;
     if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
+    if (t.dataset.dormer) setDormer(t.dataset.dormer, t.value);
+    if (t.dataset.dormerColor) { setDormerColor(t.dataset.dormerColor, t.value); paintDormers(); }
+    if (t.id === 'dormer-look' && t.value) setLook(t.value);
+    if (t.id === 'dormer-boxes') setDormer('boxes', t.checked);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
     if (t.id === 'hardware' || t.id === 'fireplace') { state.options[t.id] = t.value; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') { materials.grid.value = +t.checked; redraw(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
   });
-  // Styled dropdowns open on an arrow key, so step the color here. Alt+Down still opens the list.
-  $('#paints').addEventListener('keydown', (e) => {
+  // Styled dropdowns open on an arrow key, so step the choice here. Alt+Down still opens the list.
+  for (const box of ['#paints', '#dormers']) $(box).addEventListener('keydown', (e) => {
     const t = e.target, step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step || t.tagName !== 'SELECT' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const i = t.selectedIndex + step;
+    let i = t.selectedIndex + step; if (t.options[i]?.hidden) i += step;
     if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
   });
   for (const id of ['roofAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
@@ -259,6 +310,7 @@ function declutter() {
 function resize() { if (state.view === '3d') frame(); else setView(state.view); }
 addEventListener('resize', resize);
 renderer.domElement.addEventListener('webglcontextrestored', redraw);
+controls.addEventListener('change', redraw); // zooming moves the camera at once, before the next frame
 controls.addEventListener('start', () => { flight = null; framed = false; });
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -270,9 +322,9 @@ renderer.setAnimationLoop((now) => {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
-  if (controls.update()) redraw();
+  controls.update();
   if (!drawn) { drawn = true; declutter(); renderer.render(scene, camera); }
 });
 
 ui(); resetColors(); buildPrograms(); rebuild(); frame(); setView('3d', true);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, get camera() { return camera; }, controls, scene, renderer, redraw };
+window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, get camera() { return camera; }, controls, scene, renderer, redraw };
