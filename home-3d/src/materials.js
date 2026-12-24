@@ -147,7 +147,6 @@ const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55); // the full tint turns pale paint blue in the kitchen
-
 export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
@@ -156,7 +155,7 @@ export function createMaterials(aniso) {
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
     lamp: std({ color: 0xffe3ad, emissive: 0xffc566, emissiveIntensity: 0.9 }),
-    plaster: std({ color: 0xf1eee7 }), cap: std({ color: 0x3c4147 }), leaf: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.5 }),
+    plaster: std({}), riser: std({ color: 0xf1eee7 }), cap: std({ color: 0x3c4147 }), leaf: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.5 }),
     concrete: std({ map: tex(speckle('#a9a7a1', 0.08), [8, 8], aniso) }), concreteLight: std({ map: tex(speckle('#bcbab4', 0.06), [8, 8], aniso) }), drive: std({ map: tex(speckle('#a3a29d', 0.09), [9, 9], aniso) }),
     walk: std({}), paver: std({ map: tex(tile('#b9b2a5', 4), [6, 6], aniso) }), grass: std({ map: tex(speckle('#6f8a4c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
     wood: std({ roughness: 0.6 }), tread: std({ roughness: 0.6 }), handrail: std({ roughness: 0.6 }), casing: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.6 }), tile: std({ map: tex(tile('#cdd2d2'), [4, 4], aniso), roughness: 0.4 }), tileLight: std({ color: 0xe8ecec, roughness: 0.4 }),
@@ -218,6 +217,7 @@ export function createMaterials(aniso) {
       setMap('wood', art, ft); setMap('tread', treads(c.hex), [10, 7.2]);
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
+    else if (part === 'walls') flat('plaster', c.hex);
     else flat(part, c.hex, part === 'stucco' ? '#e8e8e8' : undefined);
   };
   return M;

@@ -395,9 +395,9 @@ function stairs(B, o) {
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
     B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
-    B.box('f1', 'plaster', x, x + run, ...up, 0, z - 0.12);
+    B.box('f1', 'plaster', x, x + run, ...up, 0, z - 0.12); B.box('f1', 'riser', x + run, x + run + 0.01, ...up, z - rise, z - 0.12);
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
-    if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'plaster', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
+    if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'riser', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
     B.tread('base', x - nose, x + run, ...dn, -z, i + 18);
     B.box('base', 'concrete', x, x + run, ...dn, -5, -z - 0.12);
   }
@@ -405,7 +405,7 @@ function stairs(B, o) {
   B.box('f2', 'wood', x0 + 7 * run, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
   B.box('f1', 'wood', 1.25, x0, 21.91, 31.24, land - 0.12, land);
   B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
-  B.box('f1', 'plaster', 1.25, x0, 21.91, 31.24, land - 0.9, land - 0.12);
+  B.box('f1', 'plaster', 1.25, x0, 21.91, 31.24, land - 0.9, land - 0.12); B.box('f1', 'riser', x0, x0 + 0.01, ...up, land - rise, land - 0.12);
   B.box('f1', 'plaster', 1.25, x0, 21.91, 22.3, 0, land - 0.9); B.box('f1', 'plaster', 0.9, 1.25, 21.91, 22.3, 0, land); // wall under the landing, behind the piano
   B.box('base', 'concrete', 0.92, 11.58, 21.91, 31.24, -5.3, -5);
   B.box('base', 'concrete', 0.6, 0.92, 21.6, 31.5, -5.3, -1); B.box('base', 'concrete', 11.58, 11.9, 21.6, 31.5, -5.3, -1);

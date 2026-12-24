@@ -63,6 +63,15 @@ export const COLORS = {
     ['Charcoal brown', '#3f3c39'], ['Black', '#262627'], ['Charcoal', '#3b3d40'], ['Pewter gray', '#66686a'], ['Light gray', '#8d8e8e'], ['Silver birch', '#a9a8a3'], ['Slate blue', '#4a5765'], ['Weathered wood', '#625a4e'], ['Driftwood', '#786c5c'],
     ['Taupe', '#6d6359'], ['Barkwood', '#51453a'], ['Dark brown', '#3a2d25'], ['Hickory', '#5c4331'], ['Cedar', '#80583a'], ['Desert tan', '#9c8768'], ['Hunter green', '#36473c'], ['Sage gray', '#6c7365'], ['Terracotta', '#8f5038'], ['Brick red', '#6b352c'], ['Burgundy', '#48292a'],
   ),
+  // Sherwin-Williams paints, with the colors from the maker's own data.
+  walls: list(
+    ['Accessible Beige SW 7036', '#d1c7b8'], ['Pure White SW 7005', '#edece6'], ['Alabaster SW 7008', '#edeae0'], ['Greek Villa SW 7551', '#f0ece2'], ['Creamy SW 7012', '#efe8db'], ['Shoji White SW 7042', '#e6dfd3'], ['Aesthetic White SW 7035', '#e3ddd3'], ['Antique White SW 6119', '#e8dcc6'],
+    ['Natural Linen SW 9109', '#dfd3c3'], ['Wool Skein SW 6148', '#d9cfba'], ['Kilim Beige SW 6106', '#d7c5ae'], ['Balanced Beige SW 7037', '#c0b2a2'], ['Tony Taupe SW 7038', '#b1a290'],
+    ['Agreeable Gray SW 7029', '#d1cbc1'], ['Worldly Gray SW 7043', '#cec6bb'], ['Repose Gray SW 7015', '#ccc9c0'], ['Mindful Gray SW 7016', '#bcb7ad'], ['Dovetail SW 7018', '#908a83'], ['Peppercorn SW 7674', '#585858'], ['Iron Ore SW 7069', '#434341'],
+    ['Sea Salt SW 6204', '#cdd2ca'], ['Rainwashed SW 6211', '#c2cdc5'], ['Clary Sage SW 6178', '#acad97'], ['Evergreen Fog SW 9130', '#95978a'], ['Pewter Green SW 6208', '#5e6259'],
+    ['Upward SW 6239', '#bfc9d0'], ['Rain SW 6219', '#abbebf'], ['Blustery Sky SW 9140', '#6f848c'], ['Naval SW 6244', '#2f3d4c'],
+    ['Intimate White SW 6322', '#f0e1d8'], ['Abalone Shell SW 6050', '#dbc7bd'], ['Redend Point SW 9081', '#ae8e7e'], ['Afterglow SW 6667', '#f6cd8e'],
+  ),
   floor: floor(
     ['Golden oak', '#b3834c', 0.5], ['Red golden oak', '#aa6b39', 0.5], ['Natural hickory', '#b78f64', 1], ['Light hickory', '#c9ab84', 0.8], ['Honey hickory', '#b07c47', 0.9], ['Brown hickory', '#87613f', 0.9], ['Dark hickory', '#5a3f2b', 0.8],
     ['Natural maple', '#d2b791', 0.35], ['White oak', '#bda380', 0.45], ['Red oak', '#b07d5a', 0.5], ['Gunstock', '#8c5836', 0.5], ['Cherry', '#7d4329', 0.5], ['Chestnut', '#6f4a31', 0.6],
