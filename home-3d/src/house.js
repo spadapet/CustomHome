@@ -428,11 +428,11 @@ function furniture(B, o, P) {
   chair(tx - 3.65, 1.38 + ty, 1, true); chair(tx + 3.65, 1.38 + ty, -1, true);
   counter(28.09 - m, 7.19, 32.09 - m, 15.19); counter(31.13 - d, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
   for (const x of [35.67 - P.sink, 47.5]) basin(x, 2.05, 2.5, 1.5);
-  const k = 39.25 - m, sw = 1.5; // kitchen wall, half the cooktop width
+  const k = 39.25 - m, sw = 1.5, cy = 11.22; // kitchen wall, half the cooktop width, middle of its counter
   counter(k - 2.08, 6.34, k, 16.1);
-  bx('steel', k - 2.25, 10.88 - sw, k - 0.05, 10.88 + sw, 0.1, 3.08); for (const y of [-0.6, 0.6]) for (const x of [k - 1.65, k - 0.75]) B.cyl(g, 'dark', x, 10.88 + y, 3.08, 3.14, 0.38);
-  bx('steel', k - 1.65, 10.88 - sw, k, 10.88 + sw, 5.8, 6.4); bx('steel', k - 0.85, 10.2, k, 11.5, 6.4, 9);
-  bx('cabinet', k - 1.05, 6.34, k, 10.88 - sw, 4.6, 7.8); bx('cabinet', k - 1.05, 10.88 + sw, k, 16.1, 4.6, 7.8);
+  bx('steel', k - 2.25, cy - sw, k - 0.05, cy + sw, 0.1, 3.08); for (const y of [-0.6, 0.6]) for (const x of [k - 1.65, k - 0.75]) B.cyl(g, 'dark', x, cy + y, 3.08, 3.14, 0.38);
+  bx('steel', k - 1.65, cy - sw, k, cy + sw, 5.8, 6.4); bx('steel', k - 0.85, cy - 0.65, k, cy + 0.65, 6.4, 9);
+  bx('cabinet', k - 1.05, 6.34, k, cy - sw, 4.6, 7.8); bx('cabinet', k - 1.05, cy + sw, k, 16.1, 4.6, 7.8);
   const n0 = 30.25 - m, gap = (k - n0 - 8.5) / 4, oven = n0 + 3 + gap * 2;
   for (const [x, w] of [[n0 + gap, 3], [oven, 2.5], [oven + 2.5 + gap, 3]]) bx('steel', x, 19.4, x + w, 21.84, 0, 7);
   for (const z of [2.2, 4.1]) bx('dark', oven + 0.3, 19.34, oven + 2.2, 19.41, z, z + 1.6);
