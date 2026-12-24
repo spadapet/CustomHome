@@ -12,7 +12,7 @@ home-page illustrations.
 The two exterior home-page pictures, `home-3d-front.png` and
 `home-3d-rear.png`, are the owner's own captures of
 [the 3D elevation model](../../../home-3d/index.html) from December 23, 2026,
-used unaltered at 2176 x 1651 and 1576 x 1342.
+used unaltered at 2281 x 1608 and 1576 x 1342.
 They replace `exterior-threequarter.png` and `exterior-rear-angle.png` there.
 
 The home page is curated to 12 pictures: front and rear angles, both floor
