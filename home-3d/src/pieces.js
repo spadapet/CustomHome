@@ -249,15 +249,15 @@ export function pieces(B, G, base, style) {
     s.beam('brass', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('brass', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04); for (const [u, m, k] of [[-1.12, 'amber', 0.5], [-0.9, 'porcelain', 0.42], [-0.68, 'moss', 0.46]]) s.rod(m, u, 0.12, 4.06, 4.06 + k, 0.07);
     if (seat) S.box('quartz', ...seat, z + 0.05, z + 1.5);
   }
-  function washer(x, y, turn, { z0 = 0, m = 'casing', open } = {}) {
-    const s = spot(x, y, turn, z0), h = 3.2, d = 2.45;
+  function washer(x, y, turn, { z0 = 0, m = 'casing', open, w = 2.24, h = 3.2, d = 2.45 } = {}) {
+    const s = spot(x, y, turn, z0), e = w / 2;
     if (open) { // a box with a round hole, and a steel drum behind it
-      const g = new THREE.Shape([[-1.12, 0.05], [1.12, 0.05], [1.12, h], [-1.12, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
+      const g = new THREE.Shape([[-e, 0.05], [e, 0.05], [e, h], [-e, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
       s.put(m, new THREE.ExtrudeGeometry(g, { depth: d - 0.05, bevelEnabled: false, curveSegments: 32 }), 0, 0.05, 0, false);
       s.put('steel', new THREE.LatheGeometry([[0.001, 0.4], [0.61, 0.4], [0.61, d - 0.01]].map(([r, k]) => new THREE.Vector2(r, k)).reverse(), 32).rotateX(Math.PI / 2), 0, 0, 1.42);
       s.soft('denim', -0.35, 0.2, 1.1, 2.1, 0.86, 1.15, 0.12, 0.05); s.soft('cream', -0.1, 0.4, 1.3, 2.2, 0.9, 1.2, 0.12, 0.05);
-    } else s.round(m, -1.12, 1.12, 0.05, d, 0.05, h, 0.05);
-    s.box('charcoal', -1.05, 1.05, d - 0.01, d + 0.012, h - 0.5, h - 0.1); s.box('screen', 0.1, 0.8, d, d + 0.018, h - 0.42, h - 0.18);
+    } else s.round(m, -e, e, 0.05, d, 0.05, h, 0.05);
+    s.box('charcoal', 0.07 - e, e - 0.07, d - 0.01, d + 0.012, h - 0.5, h - 0.1); s.box('screen', 0.1, 0.8, d, d + 0.018, h - 0.42, h - 0.18);
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (open) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; if (open) s.works(d).side(-0.88, 0.1, 1, door, 100); else door(); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 

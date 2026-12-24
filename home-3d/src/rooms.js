@@ -239,8 +239,10 @@ function second(B, F, P, o) {
   });
 
   B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
-    const s = spot(0, 25.27); baseRun(F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68); for (const x of [45.72, 48.32]) F.washer(x, 25.27, FRONT, { open: o.appliances });
-    s.box('wallTile', 37.52, 49.64, 0, 0.03, 3, 4.75); wallCabinets(s, 37.52, 49.64, 4.75, 7.9, 5); F.folded(s, 42.0, 1.1, 3, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); s.rod('porcelain', 43.4, 0.6, 3, 3.6, 0.2); s.rod('board', 43.4, 0.6, 3.6, 3.67, 0.2); s.rod('amber', 40.45, 0.45, 3, 3.5, 0.11); F.basket(s, 47.7, 49.0, 0.7, 1.9, 3.22, 0.7);
+    const s = spot(0, 25.27); baseRun(F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68);
+    for (const x of [45.89, 48.33]) F.washer(x, 25.44, FRONT, { open: o.appliances, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
+    s.box('quartz', 44.5, 44.61, 0.03, 2.56, 0.02, 3.44); s.box('quartz', 49.59, 49.65, 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, 44.46, 49.65, 0.02, 2.62, 3.44); // folding counter over both, on an end panel and a wall strip
+    s.box('wallTile', 37.52, 49.64, 0, 0.03, 3, 4.75); wallCabinets(s, 37.52, 49.64, 4.75, 7.9, 5); F.folded(s, 45.4, 1.5, 3.57, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); F.folded(s, 46.8, 1.55, 3.57, 0.95, 0.85, 3, dice(9), ['denim', 'moss', 'rust']); s.rod('porcelain', 43.4, 0.6, 3, 3.6, 0.2); s.rod('board', 43.4, 0.6, 3.6, 3.67, 0.2); s.rod('amber', 40.45, 0.45, 3, 3.5, 0.11); F.basket(s, 48.1, 49.4, 0.7, 1.9, 3.57, 0.7);
     const x = (P.bay5[0] + P.bay5[1]) / 2, b = spot(x, 33.2, REAR); for (const u of [-1.6, 0, 1.6]) { F.basket(b, u - 0.68, u + 0.68, 0.15, 1.35, 0, 1.6); b.soft('linen', u - 0.6, u + 0.6, 0.22, 1.28, 1.3, 1.75, 0.15, 0.08); } F.rug(39.6, 47.6, 28.2, 30.6, 'couch', 'charcoal');
     const f = spot(55.06, 29.75, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });

@@ -133,6 +133,9 @@ matches the roof trim.
   nightstand; in 3 and 4 the window seat meets the bed, so they have a wall lamp
   instead. No bookcases in any bedroom. Closets reach the ceiling.
 - **Kids' study:** two desks and a blackboard.
+- **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
+  counter raised above the sink counter. Its end panel runs to the floor, and it
+  stops short of the machine fronts so the controls show. From the owner's picture.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
 - **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass;
