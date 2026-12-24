@@ -82,8 +82,6 @@ class Builder {
       list.forEach((g) => Object.keys(g.attributes).forEach((a) => !['position', 'normal', 'uv'].includes(a) && g.deleteAttribute(a)));
       const m = new THREE.Mesh(mergeGeometries(list), materials[mat]);
       list.forEach((g) => g.dispose());
-      m.castShadow = mat !== 'glass' && mat !== 'glow' && group !== 'ground';
-      m.receiveShadow = true;
       groups[group].add(m);
     }
   }

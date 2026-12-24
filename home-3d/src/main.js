@@ -11,7 +11,6 @@ const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.o
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 $('#view').append(renderer.domElement);
 
@@ -30,8 +29,7 @@ const sunDir = new THREE.Vector3(0.48, 0.72, 0.62).normalize();
   scene.userData.env = pm.fromScene(s, 0.02, 0.1, 2000).texture; pm.dispose();
 }
 const sun = new THREE.DirectionalLight(0xffeed6, 2.3);
-sun.position.copy(sunDir).multiplyScalar(120); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
-Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 10, far: 260 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
+sun.position.copy(sunDir).multiplyScalar(120);
 scene.add(sun, new THREE.HemisphereLight(0xf6f4ef, 0xc4bba8, 2.0));
 
 const persp = new THREE.PerspectiveCamera(38, 1, 0.5, 900), ortho = new THREE.OrthographicCamera(-50, 50, 50, -50, 0.5, 900);
