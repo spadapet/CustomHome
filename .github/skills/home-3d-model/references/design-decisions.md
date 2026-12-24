@@ -141,7 +141,10 @@ matches the roof trim.
   person; Xbox controller and keyboard; upstairs, downstairs and outside.
 - Chosen here: doors and garage doors open for the walker and close behind, no
   jumping, no going down the basement stairs, and one line of controls that fades
-  after 9 seconds. The person is a man in a denim shirt and jeans.
+  after 9 seconds.
+- The person, as asked: a bald man with a 5 o'clock shadow, a short sleeve Visual
+  Studio t-shirt and blue jeans. Chosen here: a charcoal shirt with the 2026 icon
+  and name on the chest and, since the camera follows behind him, on the back.
 
 ## Removed or rejected
 

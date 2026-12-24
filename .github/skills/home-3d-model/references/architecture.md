@@ -134,7 +134,11 @@ These have their own coordinates. Check them after moving a wall:
   MakeHuman, whose shapes and clothes are CC0 (public domain): the `base.obj`,
   skeleton, weights and targets from the makehuman repository, and
   `makehuman_system_assets_cc0.zip` from files.makehumancommunity.org, unpacked in
-  `pack\`. It is 5.74 ft tall. Hair `short04` does not load; `short02` is used.
+  `pack\`. It is 5.74 ft tall. The shirt print needs
+  `vs.svg`, which is `Visual_Studio_Icon_2026.svg` from Wikimedia Commons, a
+  Microsoft trademark.
+- Stubble, bare scalp and the print are painted by place on the body (`PAINT`), not
+  by place in the picture. Skin under clothes is left out so it cannot poke through.
 - It unpacks the first time third person is used. `step` moves 21 bones along
   walking or running curves, then fits each leg to the ground under its foot,
   which is what makes stairs work. The curves set the stride, so feet do not slide.
