@@ -30,8 +30,7 @@ These have their own coordinates. Check them after moving a wall:
   lawn, porch and stairs
 - `kitchen.js`: the openings in its cabinet runs. The kitchen is drawn for the
   78" mud room and then slid with `right`, so its numbers are not final positions.
-- `gutters.js`: the eaves, and downspouts placed clear of windows, doors and shrubs.
-  The porch ones follow `PLACES` in `columns.js`
+- `gutters.js`: the eaves, and downspouts placed clear of windows, doors and shrubs
 - `rooms.js` and `living.js`: most furniture
 - `baseboards.js`: `STEPS`, `TILED` (first list is the first floor, second the
   second floor) and the points that mark indoors
@@ -157,7 +156,6 @@ These have their own coordinates. Check them after moving a wall:
   drawing at its end.
 - `columns.js`: each drawing returns how far its front face is from the middle at
   z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors.
-  `SIDES` has how far each style reaches sideways, which places the porch downspouts.
 - `dormers.js`: `STYLES` entries have group, name, `art`, `colors`, `relief`, `out`
   and `trim`; `DRESSING` has the trim choices. Entries may add
   `rough`, `metal` and `shine` (sky reflection; more than about 0.05 turns light

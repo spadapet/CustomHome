@@ -1,5 +1,4 @@
 import { CEIL, PLATE2, GRADE } from './plan.js';
-import { PLACES, columnSide } from './columns.js';
 
 const HEEL = 0.27, MAT = 'trim', INSIDE = 'trimShade';
 const PIPE = [0.25, 1 / 3], OFF = PIPE[0] / 2 + 0.02; // 3 x 4 inch downspouts, and how far their middle stands off the wall
@@ -46,7 +45,7 @@ function spout(B, g, at, out, far, z, z2, drain) {
 
 export function gutters(B, P, o) {
   const { bay3, bay4, bay5, d, dz } = P;
-  B.section('gutters', [bay3, bay4, bay5, d, dz, o.deck, o.columnStyle], () => {
+  B.section('gutters', [bay3, bay4, bay5, d, dz, o.deck], () => {
     // Gutters hang on the fascia a little below the shingles, whose edge laps over them.
     // Main roof. They stop at the dormers, whose gables reach 1.25 ft past their walls.
     const ov = 1.25, L = -1.35, R = 57.01, F = 52.7, [w, h] = BIG, edge = PLATE2 + HEEL, z = edge - 0.06, bottom = z - h, mid = w * 0.32, far = 1.35 + mid;
@@ -65,20 +64,15 @@ export function gutters(B, P, o) {
     const x1 = bay4[1] + ov + 0.2, x2 = Math.min(x1, 14.85), y1 = F + mid, y2 = 52 + OFF, turn = unit([y1 - y2, x2 - x1, 0]);
     pipe(B, 'roof', [[x1, y1, bottom + 0.03], [x1, y1, bottom - 0.15], [x2, y2, bottom - 0.5], [x2, y2, bottom - 0.65]], turn); down(B, [x2, 52], [0, 1], bottom - 0.65, CEIL + HEEL + 1.38, false);
 
-    // Low roofs. The arch over the front doors has none. The fascia is deeper here, so that the gutter fits on it.
+    // Low roofs. The front porch has none. The fascia is deeper here, so that the gutter fits on it.
     const top = CEIL + HEEL, [sw, sh] = SMALL, under = top - 0.11 - sh, m = sw * 0.32;
     const run = (from, to, y) => {
       const s = from < to ? -1 : 1, path = [[from, y], [to, y]]; gutter(B, 'roofLow', SMALL, top - 0.11, path);
       sweep(B, 'roofLow', path.map((p) => [...p, top]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingle');
       B.box('roofLow', MAT, Math.min(from, to), Math.max(from, to), Math.min(y, y - s * 0.08), Math.max(y, y - s * 0.08), 8.8, CEIL);
     };
-    run(33.2, 21.17, 57.82); run(11.93, -0.15, 57.82); run(56.35, 33.22, 52.02); run(37.67, 56.35, -1.02); run(-0.35, 32.35 - d, dz - 5.82);
+    run(56.35, 33.22, 52.02); run(37.67, 56.35, -1.02); run(-0.35, 32.35 - d, dz - 5.82);
     spout(B, 'roofLow', [55.3, -0.01], [0, -1], 1.01 + m, under, GRADE); spout(B, 'roofLow', [31.5 - d, dz - 5.01], [0, -1], 0.81 + m, under, GRADE);
-    // The porch drains down the outside of its two end columns.
-    for (const [x, s] of [[PLACES[0], -1], [PLACES.at(-1), 1]]) {
-      const face = x + s * columnSide(o.columnStyle), at = face + s * OFF, y = 55.88;
-      pipe(B, 'roofLow', [[at, 57.82 + m, under + 0.03], [at, 57.82 + m, under - 0.12], [at, y, 8.12], [at, y, 7.97]], [1, 0, 0], [PIPE[1], PIPE[0]]); down(B, [face, y], [s, 0], 7.97, -0.3);
-    }
     // The garage gutter ends at the corner of the house, so its pipe goes back and then over to the wall there.
     const gx = 33.45, gy = 51.7, wall = 32.92 + OFF;
     pipe(B, 'roofLow', [[gx, 52.02 + m, under + 0.03], [gx, 52.02 + m, under - 0.12], [gx, gy, 8.5], [gx, gy, 8.35]], [1, 0, 0], [PIPE[1], PIPE[0]]);

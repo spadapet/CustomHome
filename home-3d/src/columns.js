@@ -13,13 +13,8 @@ export const COLUMN_VIEW = { id: 'columnStyle', level: 'all', at: [10, 55.8, 3.9
 // The color that "Suits the style" picks. Other styles use the roof trim color.
 export const COLUMN_COLORS = Object.fromEntries([['Timber', 'Cedar'], ['Modern', 'Black']].flatMap(([group, color]) => COLUMNS[group].map(([id]) => [id, color])));
 
-export const PLACES = [1.5, 11.05, 22.05, 31.4]; // across the porch
-const G = 'site', Y = 55.8, LOW = -0.32, TOP = 8.5; // from just into the porch floor to the beam
+const G = 'site', PLACES = [1.5, 11.05, 22.05, 31.4], Y = 55.8, LOW = -0.32, TOP = 8.5; // from just into the porch floor to the beam
 const LIGHT = 5.9, OUT = 0.02; // height of the lights, and how far their plates sink into the column
-
-// How far a downspout beside a column must stay from its middle to clear everything but the foot.
-const SIDES = { panels: 0.54, flutes: 0.52, pedestal: 0.61, round: 0.55, roundFlutes: 0.56, scrolls: 0.57, turned: 0.39, twist: 0.49, taperBrick: 0.76, taperStone: 0.78, twin: 0.78, squareBrick: 0.7, timber: 0.63, braces: 0.36, curves: 0.36, cluster: 0.49, brick: 0.67, bands: 0.67, stone: 0.69, steel: 0.37, frame: 0.41, slats: 0.45 };
-export const columnSide = (style) => SIDES[style] ?? 0.53;
 
 // Draws the four porch columns, then a light on each of the middle two. `lantern(x, y, z)` hangs a light on a face at depth y.
 export function columns(B, style, lantern) {
