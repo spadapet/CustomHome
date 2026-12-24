@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { roundedBox } from './builder.js';
 import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
+import { appliance } from './appliances.js';
 import { CEIL, MUD } from './plan.js';
 
 const AT = (MUD.start - MUD.min) / 12;
@@ -28,6 +29,11 @@ export function kitchen(B, plan, o) {
     const mount = (m, geo, u, d, z, smooth) => B.place(G, m, geo.rotateY(turn), ...(alongX ? [u, at + s * d] : [at + s * d, u]), z, smooth);
     return fronts(B, G, o.hardware, { put, mount, round });
   };
+  const open = o.appliances;
+  // One appliance on the face at `y`, which faces toward `way` along y.
+  const works = (f, y, way) => appliance(B, (u, d) => [u, y + way * d], 0, { put: Object.assign((...a) => f.put(...a), { group: G }), turn: (m, u, d, z, pts) => lathe(m, u, y + way * d, z, pts) });
+  // A plate or box across a face, with openings cut for the appliances that are open.
+  const cut = (f, y, way, m, [a, b, z1, z2], d1, d2, holes) => (holes.length ? B.panel(G, m, [a, b, z1, z2], holes, ...[y + way * d1, y + way * d2].sort((p, q) => p - q)) : f.put(m, a, b, d1, d2, z1, z2));
   const ROWS = [TOE, 1.35, 2.35, BASE];
 
   // Stone on both walls, cut around the openings and the window.
@@ -40,18 +46,18 @@ export function kitchen(B, plan, o) {
     box('quartz', ...wx, WALL, WALL + SLAB, 0, 3.5); box('quartz', ...wx, WALL, WALL + SLAB, 8, CEIL);
   }, slide);
 
-  B.section('sink wall', [P.d, P.sink, o.undermount, o.hardware], sinkRun, slide);
+  B.section('sink wall', [P.d, P.sink, o.undermount, o.hardware, open], sinkRun, slide);
   B.section('cooktop wall', [o.hardware], cooktopRun, slide);
-  B.section('ovens and fridge', [o.fridgePair, o.hardware], tallBank, slide);
+  B.section('ovens and fridge', [o.fridgePair, o.hardware, open], tallBank, slide);
   B.section('island', [o.hardware], island, slide);
 
   function sinkRun() {
     const back = WALL + SLAB, at = 2.93, s = (wx[0] + wx[1]) / 2, [a, b] = [s - 1.5, s + 1.5], dw = b + 2, f = face('+y', at), under = o.undermount, end = x0 + Math.min(1.5, (a - x0) * 0.55);
-    box('oak', x0, a, back, at, TOE, BASE); box('oak', a, b, back, at, TOE, 2); box('oak', a, b, at - 0.06, at, 2, under ? BASE : 2.08); box('oak', b, k, back, at, TOE, BASE);
+    box('oak', x0, a, back, at, TOE, BASE); box('oak', a, b, back, at, TOE, 2); box('oak', a, b, at - 0.06, at, 2, under ? BASE : 2.08); const tub = open ? [[(b + dw) / 2 - 0.97, (b + dw) / 2 + 0.97, TOE + 0.02, BASE - 0.03]] : []; cut(f, at, 1, 'oak', [b, k, TOE, BASE], back - at, 0, tub);
     box('oakDark', x0 + 0.02, k, back, at - 0.25, 0, TOE);
-    f.put('gap', x0 + 0.02, a, 0, 0.004, TOE, BASE); f.put('gap', a, b, 0, 0.004, TOE, under ? BASE : 2.08); f.put('gap', b, k, 0, 0.004, TOE, BASE);
+    f.put('gap', x0 + 0.02, a, 0, 0.004, TOE, BASE); f.put('gap', a, b, 0, 0.004, TOE, under ? BASE : 2.08); cut(f, at, 1, 'gap', [b, k, TOE, BASE], 0, 0.004, tub);
     f.drawers(x0, end, ROWS); f.doors(end, a, TOE, BASE, 2.45, 1); if (under) { f.front(a, b, 2.35, BASE); f.doors(a, b, TOE, 2.35, 1.9); } else f.doors(a, b, TOE, 2.08, 1.65);
-    dishDrawers(f, b, dw, at);
+    dishDrawers(f, b, dw, at, tub);
     f.front(dw, k, TOE, BASE); if (k - dw > 0.3) f.pull(dw + GAP, 1, 2.45, true);
 
     const lip = at + 0.11, rim = 1.42;
@@ -103,17 +109,19 @@ export function kitchen(B, plan, o) {
   }
 
   // Fisher & Paykel DD24DT4DX2: a tall drawer over a shorter one, 23 9/16 in wide in a 24 in space.
-  function dishDrawers(f, u1, u2, at) {
+  function dishDrawers(f, u1, u2, at, tub) {
     const c = (u1 + u2) / 2, h = 23.5625 / 24, top = BASE - 0.015, split = top - 17.45 / 12;
-    f.put('matteBlack', u1, u2, 0, 0.01, TOE, BASE); f.put('matteBlack', c - h, c + h, 0, 0.07, split - 0.03, split + 0.003); f.put('matteBlack', c - h, c + h, -0.25, -0.235, 0, TOE);
-    for (const [z1, z2] of [[TOE, split - 0.027], [split, top]]) {
+    const w = works(f, at, 1); if (open) w.shell('charcoal', tub[0], 1.9, 0.02);
+    cut(f, at, 1, 'matteBlack', [u1, u2, TOE, BASE], 0, 0.01, tub); f.put('matteBlack', c - h, c + h, 0, 0.07, split - 0.03, split + 0.003); f.put('matteBlack', c - h, c + h, -0.25, -0.235, 0, TOE);
+    for (const [z1, z2, far] of [[TOE, split - 0.027, 1.6], [split, top, 0.95]]) w.pull(open ? far : 0, () => {
+      if (open) { w.tray('steel', c - 0.9, c + 0.9, z1 + 0.1, z2 - 0.12, 1.75); w.dishes(c - 0.8, c + 0.8, -1.65, -0.1, z1 + 0.16, z1 > 1 ? 3 : 8); }
       f.put('stainless', c - h, c + h, 0.01, 0.075, z1, z2);
       const z = z2 - 2.75 / 12, y = at + 0.2, bar = new THREE.CylinderGeometry(0.021, 0.021, 21.3 / 12, 20); bar.rotateZ(Math.PI / 2);
       B.place(G, 'bar', bar, c, y, z);
       for (const u of [c - 0.8, c + 0.8]) f.put('bar', u - 0.02, u + 0.02, 0.07, 0.2, z - 0.014, z + 0.014);
       const dial = new THREE.CylinderGeometry(0.021, 0.021, 0.012, 24), ring = new THREE.CylinderGeometry(0.026, 0.026, 0.006, 24); dial.rotateX(Math.PI / 2); ring.rotateX(Math.PI / 2);
       B.place(G, 'bar', dial, c + 0.82, at + 0.078, z2 - 0.107); B.place(G, 'dark', ring, c + 0.82, at + 0.076, z2 - 0.107); f.put('dark', c + 0.855, c + 0.875, 0.075, 0.077, z2 - 0.112, z2 - 0.102);
-    }
+    });
   }
 
   function dishRack(x, y) {
@@ -177,17 +185,20 @@ export function kitchen(B, plan, o) {
   // Freezer and refrigerator behind oak panels, with the ovens between them or at the end by the cooktop wall.
   function tallBank() {
     const at = 19.5, back = 21.84, a = k - 9, e = 0.06, f = face('-y', at), mid = 2.76, split = 7.02;
-    box('oak', a, k, at, back, TOE, HIGH); box('oakDark', a, k, at + 0.25, back, 0, TOE); f.put('gap', a + e, k - e, 0, 0.004, TOE, HIGH - 0.1); f.put('oakAcross', a, k, 0, 0.075, HIGH - 0.1, HIGH);
-    const pair = o.fridgePair, o1 = a + e * 2 + 3 + (pair ? 3 + e : 0), o2 = o1 + mid, second = pair ? o1 - e - 3 : o2 + e;
+    box('oakDark', a, k, at + 0.25, back, 0, TOE); f.put('oakAcross', a, k, 0, 0.075, HIGH - 0.1, HIGH);
+    const pair = o.fridgePair, o1 = a + e * 2 + 3 + (pair ? 3 + e : 0), o2 = o1 + mid, second = pair ? o1 - e - 3 : o2 + e, w = 0.13, works1 = works(f, at, -1);
+    const cold = open ? [a + e, second].map((x) => [x + 0.02, x + 2.98, TOE + 0.02, split - 0.02]) : [], hot = open ? [[56.1875, 240, 625], [36.3125, 240, 805]].map(([top, p, q]) => [(o1 + o2) / 2 - 1, (o1 + o2) / 2 + 1, top / 12 - (q * 29.75) / 12000, top / 12 - (p * 29.75) / 12000]) : [];
+    cut(f, at, -1, 'oak', [a, k, TOE, HIGH], at - back, 0, [...cold, ...hot]); cut(f, at, -1, 'gap', [a + e, k - e, TOE, HIGH - 0.1], 0, 0.004, [...cold, ...hot]);
+    cold.forEach((r, i) => works1.cold(r, 2.1, !i, 5 + i * 8)); hot.forEach((r, i) => works1.oven(r, 1.6, i + 1));
     for (const x of [a, a + e + 3, pair ? o1 - e : o2, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
     for (const [x, hinge] of [[a + e, 1], [second, -1]]) {
-      f.front(x, x + 3, TOE, split); f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4);
-      f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, false, true);
+      const door = () => { f.front(x, x + 3, TOE, split); f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, false, true); if (open) works1.bins(x, x + 3, TOE, split, hinge > 0, 9 + hinge); };
+      if (open) works1.side(hinge > 0 ? x + GAP : x + 3 - GAP, 0.07, hinge, door); else door();
+      f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4);
     }
     f.drawers(o1, o2, [TOE, 0.87]);
-    const w = 0.13;
     f.put('oak', o1, o1 + w, 0, 0.065, 0.87, 4.72); f.put('oak', o2 - w, o2, 0, 0.065, 0.87, 4.72);
-    f.put('gap', o1 + w, o2 - w, 0, 0.012, 0.87, 4.72); f.put('dark', o1 + w + 0.012, o2 - w - 0.012, 0, 0.098, 36.3 / 12, 36.57 / 12);
+    cut(f, at, -1, 'gap', [o1 + w, o2 - w, 0.87, 4.72], 0, 0.012, hot); f.put('dark', o1 + w + 0.012, o2 - w - 0.012, 0, 0.098, 36.3 / 12, 36.57 / 12);
     // Thermador Professional: MC30WP speed oven above the PODS301B steam oven, 1/4 in apart.
     oven(f, at, (o1 + o2) / 2, 56.1875 / 12, 19.625, 'speedView', [315, 555], [247, 753, 332, 508]);
     oven(f, at, (o1 + o2) / 2, 36.3125 / 12, 25.8125, 'steamView', [314, 782], [222, 778, 347, 716]);
@@ -200,7 +211,7 @@ export function kitchen(B, plan, o) {
     const put = (m, l, r, t, b, d1, d2) => f.put(m, X(r), X(l), d1, d2, Z(b), Z(t));
     const flat = (m, l, r, t, b, d) => B.decal(G, m, [[l, b, 0, 0], [r, b, 1, 0], [r, t, 1, 1], [l, t, 0, 1]].map(([p, q, u, v]) => ({ p: [X(p), at - d, Z(q)], uv: [u, v] })));
     const disc = (m, p, q, r, d1, d2, r2 = r) => { const g = new THREE.CylinderGeometry(r * k, r2 * k, d2 - d1, 36); g.rotateX(-Math.PI / 2); B.place(G, m, g, X(p), at - (d1 + d2) / 2, Z(q)); };
-    put('stainless', 0, 1000, 0, 180, 0, 0.1); put('stainless', 0, 1000, 196, low, 0, 0.12); put('dark', 6, 994, 180, 196, 0, 0.05);
+    put('stainless', 0, 1000, 0, 180, 0, 0.1); put('dark', 6, 994, 180, 196, 0, 0.05);
     if (low < end) { put('stainless', 30, 970, low + 4, end, 0, 0.07); for (let i = 0; i < 4; i++) put('dark', 292 + i * 105, 393 + i * 105, low + 8, low + 16, 0.06, 0.073); }
 
     put('bezel', 343, 659, 44, 170, 0.09, 0.112); flat('clock', 407, 593, 64, 117, 0.114);
@@ -210,12 +221,18 @@ export function kitchen(B, plan, o) {
       for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, [x, y] = [p + Math.sin(a) * 57, 100 - Math.cos(a) * 57]; put('dark', x - 2.5, x + 2.5, y - 2.5, y + 2.5, 0.095, 0.103); }
     }
 
+    const door = () => {
+    put('stainless', 0, 1000, 196, low, 0, 0.12); if (open) { put('bezel', 40, 960, 225, low - 25, -0.02, 0); put('ovenGlass', wl, wr, wt, wb, -0.03, -0.02); }
     put('bezel', 77, 923, glass[0] - 3, glass[1] + 3, 0.11, 0.124); put('ovenGlass', 82, 918, glass[0] + 3, glass[1] - 3, 0.12, 0.128);
-    put('dark', wl - 3, wr + 3, wt - 3, wb + 3, 0.12, 0.13); flat(view, wl, wr, wt, wb, 0.132);
+    put('dark', wl - 3, wr + 3, wt - 3, wb + 3, 0.12, 0.13); if (!open) flat(view, wl, wr, wt, wb, 0.132);
 
     // Round bar handle with a heavier cap and a post at each end.
     const out = 0.32, roll = (l, r, q) => { const g = new THREE.CylinderGeometry(q * k, q * k, (r - l) * k, 28); g.rotateZ(Math.PI / 2); B.place(G, 'bar', g, X((l + r) / 2), at - out, Z(257)); };
     roll(140, 860, 19); for (const [l, r] of [[66, 148], [852, 934]]) { roll(l, r, 25); disc('bar', (l + r) / 2, 257, 20, 0.11, out); }
+    };
+    if (!open) return door();
+    works(f, at, -1).drop(0.12, Z(low), door);
+    for (const [l, r, t, b] of [[0, 97, 196, low], [903, 1000, 196, low], [97, 903, 196, 240], [97, 903, low - 35, low]]) put('stainless', l, r, t, b, 0, 0.02);
   }
 
   // Stone top that turns down to the floor at both ends, with drawers facing the cooktop and four stools behind.

@@ -88,6 +88,7 @@ function write(part, p, index, smooth, turned) {
   }
 }
 
+const spot = new THREE.Vector3();
 const CUBE = Int8Array.from(new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attributes.position.array, Math.sign), corners = new Float32Array(CUBE.length);
 
 // Draws the house in sections. A section is drawn again only when the inputs it was drawn from change.
@@ -115,11 +116,27 @@ export class Builder {
   part(group, mat) { const k = group + '|' + mat; let p = this.parts.get(k); if (!p) this.parts.set(k, (p = new Part())); return p; }
   // Points and texture positions of the piece added last, to change in place.
   last(group, mat) { const { start, n, position, uv } = this.part(group, mat); return { count: n - start, position: position.subarray(start * 3, n * 3), uv: uv.subarray(start * 2, n * 2) }; }
-  add(group, mat, geo, smooth = false) { write(this.part(group, mat), geo.attributes.position.array, geo.index?.array, smooth, mat === 'wood'); } // floor boards run front to back
+  write(group, mat, ...piece) {
+    const part = this.part(group, mat); write(part, ...piece); if (!this.pose) return;
+    const { start, n, position, normal } = part;
+    for (let i = start * 3; i < n * 3; i += 3) { spot.fromArray(position, i).applyMatrix4(this.pose).toArray(position, i); spot.fromArray(normal, i).transformDirection(this.pose).toArray(normal, i); }
+  }
+  // Draws something turned around a hinge at the plan point `pin`, so that what points along `from` heads toward `to`. `move` shifts it first.
+  // Pieces keep the texture they have before the turn. Turns can be used inside one another.
+  swing(pin, from, to, degrees, draw, move) {
+    if (!degrees && !move) return draw();
+    const v = ([x, y, z = 0]) => new THREE.Vector3(x, z, y), at = toWorld(pin[0], pin[1], pin[2] ?? 0), before = this.pose;
+    const m = new THREE.Matrix4().makeTranslation(at).multiply(new THREE.Matrix4().makeRotationAxis(v(from).cross(v(to)).normalize(), (degrees * Math.PI) / 180)).multiply(new THREE.Matrix4().makeTranslation(at.negate()));
+    if (move) m.multiply(new THREE.Matrix4().makeTranslation(v(move)));
+    this.pose = before ? before.clone().multiply(m) : m; try { draw(); } finally { this.pose = before; }
+  }
+  // Draws something moved by [x, y, z] feet, like an open drawer.
+  slide(move, draw) { this.swing([0, 0, 0], [1, 0, 0], [0, 1, 0], 0, draw, move); }
+  add(group, mat, geo, smooth = false) { this.write(group, mat, geo.attributes.position.array, geo.index?.array, smooth, mat === 'wood'); } // floor boards run front to back
   box(group, mat, x1, x2, y1, y2, z1, z2) {
     if (x2 - x1 < 1e-4 || y2 - y1 < 1e-4 || z2 - z1 < 1e-4) return;
     for (let i = 0; i < corners.length; i += 3) { corners[i] = (CUBE[i] < 0 ? x1 : x2) - CX; corners[i + 1] = CUBE[i + 1] < 0 ? z1 : z2; corners[i + 2] = (CUBE[i + 2] < 0 ? y1 : y2) - CY; }
-    write(this.part(group, mat), corners, null, false, mat === 'wood');
+    this.write(group, mat, corners, null, false, mat === 'wood');
   }
   cyl(group, mat, x, y, z1, z2, r1, r2 = r1, seg = 20) {
     const g = new THREE.CylinderGeometry(r2, r1, z2 - z1, seg);
@@ -139,9 +156,9 @@ export class Builder {
   // Flat four-sided piece with its own texture corners.
   decal(group, mat, corners) {
     const list = [0, 1, 2, 0, 2, 3].map((i) => corners[i]);
-    write(this.part(group, mat), Float32Array.from(list.flatMap(({ p: [x, y, z] }) => [x - CX, z, y - CY])), null, false); this.last(group, mat).uv.set(list.flatMap((c) => c.uv));
+    this.write(group, mat, Float32Array.from(list.flatMap(({ p: [x, y, z] }) => [x - CX, z, y - CY])), null, false); this.last(group, mat).uv.set(list.flatMap((c) => c.uv));
   }
-  tris(group, mat, pts) { write(this.part(group, mat), Float32Array.from(pts.flatMap(([x, y, z]) => [x - CX, z, y - CY])), null, false, mat === 'wood'); }
+  tris(group, mat, pts) { this.write(group, mat, Float32Array.from(pts.flatMap(([x, y, z]) => [x - CX, z, y - CY])), null, false, mat === 'wood'); }
   poly(group, mat, pts) { for (let i = 1; i < pts.length - 1; i++) this.tris(group, mat, [pts[0], pts[i], pts[i + 1]]); }
   beam(group, mat, p, q, w, h = w) {
     const a = toWorld(...p), b = toWorld(...q), d = b.clone().sub(a);

@@ -1,4 +1,5 @@
 import { GARAGE_FLOOR } from './plan.js';
+import { raise } from './doors.js';
 
 // Styles by group. All have windows along the top unless the name says otherwise.
 export const GARAGE_DOORS = {
@@ -127,7 +128,7 @@ function door(B, [a, b], wall, style, first) {
   })[style]();
 }
 
-export function garageDoors(B, P, style) {
+export function garageDoors(B, P, style, open) {
   const { doors, face } = P.garage;
-  B.section('garage doors', [doors, face, style], () => doors.forEach((d, i) => door(B, d, face, style, i === 0)));
+  B.section('garage doors', [doors, face, style, open], () => raise(B, face, open, () => doors.forEach((d, i) => door(B, d, face, style, i === 0))));
 }

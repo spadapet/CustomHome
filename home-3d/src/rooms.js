@@ -14,13 +14,15 @@ export function rooms(B, P, o) {
 }
 
 // Row of base cabinets under a stone top. Each part is [from, to, kind, count].
-function baseRun(F, s, u1, u2, d, parts, sinks = []) {
+function baseRun(F, s, u1, u2, d, parts, sinks = [], open = false) {
   const top = 2.87, f = s.cab(d - 0.07); s.box('oakDark', u1, u2, 0.02, d - 0.3, 0, 0.36);
   for (const [a, b, kind, n = 1] of parts) {
-    const w = (b - a) / n, sink = kind === 'sink'; s.box('oak', a, b, 0.02, d - 0.07, 0.34, sink ? 1.8 : top); if (sink) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
+    const w = (b - a) / n, sink = kind === 'sink', full = open && kind === 'dishwasher' ? 0.36 : open && kind === 'microwave' ? 1.48 : top; s.box('oak', a, b, 0.02, d - 0.07, 0.34, sink ? 1.8 : full); if (sink) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
     if (kind === 'dishwasher' || kind === 'microwave') {
-      const low = kind === 'microwave' ? 1.5 : 0.4; s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05);
-      if (kind === 'microwave') { s.box('blackGlass', a + 0.2, b - 0.2, d - 0.01, d + 0.012, 1.68, 2.3); f.drawers(a, b, [0.36, 1.48]); }
+      const low = kind === 'microwave' ? 1.5 : 0.4, w = s.works(d - 0.08), face = () => { s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05); if (kind === 'microwave') s.box('blackGlass', a + 0.2, b - 0.2, d - 0.01, d + 0.012, 1.68, 2.3); };
+      if (!open) face(); else if (kind === 'dishwasher') { w.shell('steel', [a + 0.02, b - 0.02, low, top - 0.03], 1.8); w.drop(0.08, low, () => { face(); s.box('steel', a + 0.08, b - 0.08, d - 0.12, d - 0.079, low + 0.05, top - 0.08); s.box('charcoal', a + 0.7, a + 1, d - 0.13, d - 0.119, 1.4, 1.8); }); for (const z of [0.55, 1.65]) w.dishes(a + 0.12, b - 0.12, -1.65, -0.1, z, z > 1 ? 4 : 6); }
+      else { w.shell('charcoal', [a + 0.02, b - 0.02, low, top - 0.03], 1.7, 0.02); w.pull(1.15, () => { face(); w.tray('porcelain', a + 0.12, b - 0.12, low + 0.08, top - 0.2, 1.4); s.lathe('crock', (a + b) / 2, d - 0.75, low + 0.12, [[0.001, 0], [0.2, 0], [0.36, 0.26], [0.33, 0.26], [0.18, 0.04], [0.001, 0.04]]); }); }
+      if (kind === 'microwave') { f.drawers(a, b, [0.36, 1.48]); }
     } else for (let i = 0; i < n; i++) { const p = a + i * w; s.box('gap', p + 0.01, p + w - 0.01, d - 0.07, d - 0.066, 0.36, top); if (kind === 'drawers') f.drawers(p, p + w, [0.36, 1.25, 2.1, top]); else f.doors(p, p + w, 0.36, top, 2.42); }
   }
   F.stoneTop(s, u1, u2, 0.02, d + 0.05, top, sinks);
@@ -51,9 +53,9 @@ function first(B, F, P, o) {
     for (let i = 0; i < w.units; i++) F.wovenShade('x', wall - 0.28, w.a + i * unit + 0.08, w.a + (i + 1) * unit - 0.08, w.h);
   });
 
-  B.section('prep kitchen', [m, o.hardware], () => {
+  B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
     const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1; // `u` is the plan's x
-    baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'microwave'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]]);
+    baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'microwave'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
     F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72);
     for (const [a, b, z] of [[L, 43.95, 4.5], [43.95, 51.04, 3.2], [51.04, R, 4.5]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     wallCabinets(s, L, 43.85, 4.5, 8.1, 2 + (m > 1)); wallCabinets(s, 51.15, R, 4.5, 8.1, 2);
@@ -92,9 +94,9 @@ function first(B, F, P, o) {
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', kids: true, seed: 8 }); const t = spot(29.81 - m, 21.0, LEFT); t.lathe('rust', -0.6, 0.55, 2.6, [[0.001, 0], [0.3, 0.02], [0.32, 0.3], [0.001, 0.58]], 16); F.pot(t, 0.55, 0.5, 2.6, 0.17);
   });
 
-  B.section('guest room', [], () => {
+  B.section('guest room', [o.appliances], () => {
     F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 29.25, FRONT] });
-    F.washer(20.02, 36.61, RIGHT); F.washer(20.02, 36.61, RIGHT, { z0: 3.22 });
+    F.washer(20.02, 36.61, RIGHT, { open: o.appliances }); F.washer(20.02, 36.61, RIGHT, { z0: 3.22, open: o.appliances });
     F.closet(27.5, 36.745, RIGHT, [[2.3, 'double'], [1.53, 'shelves']], { d: 1.4, seed: 21 }); F.closet(30.48, 34.83, FRONT, [[3.04, 'long']], { d: 1.45, seed: 22 });
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream', throwOver: 'moss', accents: ['rust', 'linen', 'rust'] }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
     F.art(spot(32, 45.9, LEFT), 'hills', 2.9, 1.9, 6.2); F.mediaConsole(20, 45.8, RIGHT, 4.2, 50); F.swivel(21.75, 49.25, 0, -0.55, 'rust');
@@ -239,8 +241,8 @@ function second(B, F, P, o) {
     F.vanity(55.08, 13.85, LEFT, 3.5, 1.75, [0]); F.toilet(55.08, 17, LEFT); F.shower(50.08, 55.08, 18.41, 21.41, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.9, LEFT] }); F.rug(51.1, 53.1, 12.6, 15.1, 'cream', 'linen'); F.towel(spot(50.08, 16.7, RIGHT), 0, 1.5, 4.3);
   });
 
-  B.section('laundry', [P.bay5, o.hardware], () => {
-    const s = spot(0, 25.27); baseRun(F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68); for (const x of [45.72, 48.32]) F.washer(x, 25.27, FRONT);
+  B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
+    const s = spot(0, 25.27); baseRun(F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68); for (const x of [45.72, 48.32]) F.washer(x, 25.27, FRONT, { open: o.appliances });
     s.box('wallTile', 37.52, 49.64, 0, 0.03, 3, 4.75); wallCabinets(s, 37.52, 49.64, 4.75, 7.9, 5); F.folded(s, 42.0, 1.1, 3, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); s.rod('porcelain', 43.4, 0.6, 3, 3.6, 0.2); s.rod('board', 43.4, 0.6, 3.6, 3.67, 0.2); s.rod('amber', 40.45, 0.45, 3, 3.5, 0.11); F.basket(s, 47.7, 49.0, 0.7, 1.9, 3.22, 0.7);
     const x = (P.bay5[0] + P.bay5[1]) / 2, b = spot(x, 33.2, REAR); for (const u of [-1.6, 0, 1.6]) { F.basket(b, u - 0.68, u + 0.68, 0.15, 1.35, 0, 1.6); b.soft('linen', u - 0.6, u + 0.6, 0.22, 1.28, 1.3, 1.75, 0.15, 0.08); } F.rug(39.6, 47.6, 28.2, 30.6, 'couch', 'charcoal');
     const f = spot(55.06, 29.75, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);

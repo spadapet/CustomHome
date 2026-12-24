@@ -7,6 +7,7 @@ import { rooms } from './rooms.js';
 import { dormers } from './dormers.js';
 import { garageDoors } from './garage.js';
 import { columns } from './columns.js';
+import { doors } from './doors.js';
 import { baseboards } from './baseboards.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
@@ -121,8 +122,6 @@ function exterior(B, group, w, base, z1, z2) {
         lite(a + i * uw, a + (i + 1) * uw, s, h);
         if (plain) bars(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
       }
-    } else if (o.kind === 'glassDoor') {
-      lite(a, b, s, h); put('frame', a + f, b - f, -0.2, 0, s, s + 0.7); put('metal', b - 0.42, b - 0.34, 0.02, 0.14, s + 3, s + 3.6);
     } else if (o.kind === 'entry') {
       const y = (p) => w.f + p, m = (a + b) / 2, c = 0.15, d = 6.67;
       const outer = arc(a, b, o.spring, o.crown), inner = arc(a + c, b - c, o.spring - 0.04, o.crown - c);
@@ -131,18 +130,8 @@ function exterior(B, group, w, base, z1, z2) {
       B.prism(group, 'frame', [...outer, ...inner.toReversed()], y(-0.3), y(0.05));
       B.prism(group, 'glass', [...inner, [b - c, d + 0.18], [a + c, d + 0.18]], y(-0.18), y(-0.12));
       put('frame', a, a + c, -0.3, 0.05, s, o.spring); put('frame', b - c, b, -0.3, 0.05, s, o.spring); put('frame', a + c, b - c, -0.3, 0.02, d, d + 0.18);
-      put('door', a, b, -0.36, -0.3, s, d + 0.1);
-      for (const [p, q] of [[a + c, m - 0.015], [m + 0.015, b - c]]) {
-        const l = p + 0.48, r = q - 0.48, z = s + 0.95;
-        put('door', p, q, -0.3, -0.1, s, d);
-        B.prism(group, 'frame', [...arc(l - 0.07, r + 0.07, 5.97, 6.3), [r + 0.07, z - 0.07], [l - 0.07, z - 0.07]], y(-0.1), y(-0.07));
-        B.prism(group, 'glassSolid', [...arc(l, r, 5.92, 6.23), [r, z], [l, z]], y(-0.07), y(-0.05));
-        bars(l, r, z, 6.0, [0.5], [0.25, 0.5, 0.75], -0.05);
-      }
-      for (const x of [m - 0.25, m + 0.17]) put('metal', x, x + 0.08, -0.1, 0.06, s + 2.8, s + 4.2);
     } else if (o.kind === 'slabDoor') {
       put('frame', a, a + 0.15, -0.3, 0.05, s, h); put('frame', b - 0.15, b, -0.3, 0.05, s, h); put('frame', a, b, -0.3, 0.05, h - 0.15, h);
-      put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); put('metal', a + 0.35, a + 0.5, -0.08, 0.1, s + 3, s + 3.15);
     } else if (o.kind === 'garage') {
       put('trim', a, a + 0.12, -0.2, t, s, h); put('trim', b - 0.12, b, -0.2, t, s, h); put('trim', a, b, -0.2, t, h - 0.12, h);
     }
@@ -159,17 +148,6 @@ function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
       const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
       axis === 'x' ? B.box(group, 'casing', p, q, d, e, z, y) : B.box(group, 'casing', d, e, p, q, z, y);
     }, o, jamb, base);
-    if (o.kind !== 'door' && o.kind !== 'pair') continue;
-    // Leaves are drawn open at 90 degrees, on the side they swing to.
-    const leaf = (at, len) => {
-      const c = o.swing > 0 ? c2 : c1, d = c + o.swing * len, [p, q] = [Math.min(c, d), Math.max(c, d)], t0 = at - 0.06, t1 = at + 0.06;
-      const mat = o.glass ? 'glass' : 'leaf';
-      const put = (m, r, u, z1, z2, e = 0) => (axis === 'x' ? B.box(group, m, t0 + e, t1 - e, r + e, u - e, z1, z2) : B.box(group, m, r + e, u - e, t0 + e, t1 - e, z1, z2));
-      put(mat, p, q, o.s + 0.03, o.h - 0.05, o.glass ? 0.04 : 0);
-      if (o.glass) { put('leaf', p, p + 0.25, o.s, o.h); put('leaf', q - 0.25, q, o.s, o.h); put('leaf', p, q, o.s, o.s + 0.6); put('leaf', p, q, o.h - 0.3, o.h); }
-    };
-    if (o.kind === 'door') leaf(o.hinge === 'a' ? o.a + 0.07 : o.b - 0.07, o.b - o.a - 0.1);
-    else { leaf(o.a + 0.07, (o.b - o.a) / 2 - 0.05); leaf(o.b - 0.07, (o.b - o.a) / 2 - 0.05); }
   }
 }
 
@@ -442,11 +420,11 @@ export function createHouse(materials) {
     B.start();
     B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
-    baseboards(B, P);
+    baseboards(B, P); doors(B, P, o.doors, arc);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
-    garageDoors(B, P, o.garageDoor);
+    garageDoors(B, P, o.garageDoor, o.doors);
     B.section('vehicles', [P.garage.mid], () => { vehicle(B, P.garage.mid[0], false); vehicle(B, P.garage.mid[1], true); });
     B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [], () => yard(B)); B.section('patio', [P.d, P.dz], () => patio(B, P));
 
