@@ -214,6 +214,37 @@ const flames = () => new THREE.ShaderMaterial({
     }`,
 });
 
+// Stacked wall tile, 3" x 10", each one a little different, as handmade tile is. Covers 5 ft x 5 ft.
+const wallTile = (col, grout) => canvas(1024, 1024, (g, w, h) => {
+  g.fillStyle = grout; g.fillRect(0, 0, w, h); const cw = w / 6, rh = h / 20;
+  for (let r = 0; r < 20; r++) for (let c = 0; c < 6; c++) { g.fillStyle = shade(col, 0.9 + rnd() * 0.14); g.fillRect(c * cw + 1.5, r * rh + 1.5, cw - 3, rh - 3); }
+});
+// Framed prints, kept to the colors used in the rooms.
+const PRINTS = {
+  hills: (g, w, h) => { // layered hills under a low sun
+    g.fillStyle = '#ead9bc'; g.fillRect(0, 0, w, h); g.fillStyle = '#c98a55'; g.beginPath(); g.arc(w * 0.66, h * 0.36, w * 0.1, 0, 7); g.fill();
+    ['#c9b08a', '#a98e68', '#8a8862', '#5f6549', '#3f4735'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, h * (0.46 + i * 0.11) + Math.sin(x * (0.006 + i * 0.002) + i * 2.1) * h * 0.06 + Math.sin(x * 0.017 + i) * h * 0.015); g.lineTo(w, h); g.fill(); });
+  },
+  arches: (g, w, h) => { // nested arches
+    g.fillStyle = '#efe4cf'; g.fillRect(0, 0, w, h); const s = Math.min(w, h);
+    [['#8f5a40', 0.4], ['#efe4cf', 0.335], ['#c08a5c', 0.31], ['#efe4cf', 0.245], ['#68674c', 0.22], ['#efe4cf', 0.155], ['#d2b48c', 0.13]].forEach(([c, r]) => { g.fillStyle = c; g.beginPath(); g.arc(w / 2, h * 0.52, s * r, Math.PI, 0); g.lineTo(w / 2 + s * r, h * 0.84); g.lineTo(w / 2 - s * r, h * 0.84); g.fill(); });
+  },
+  leaves: (g, w, h) => { // one botanical stem
+    g.fillStyle = '#f1e9d8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#5f6549'; g.lineWidth = w * 0.012; g.beginPath(); g.moveTo(w * 0.47, h * 0.93); g.quadraticCurveTo(w * 0.56, h * 0.5, w * 0.5, h * 0.1); g.stroke();
+    for (let i = 0; i < 9; i++) { const t = i / 9, y = h * (0.82 - t * 0.7), x = w * (0.49 + Math.sin(t * 3) * 0.035), k = i % 2 ? 1 : -1; g.save(); g.translate(x, y); g.rotate(k * (0.95 - t * 0.3)); g.fillStyle = i % 3 ? '#7c8361' : '#596147'; g.beginPath(); g.ellipse(0, -h * 0.095, w * 0.045, h * 0.1 * (1 - t * 0.35), 0, 0, 7); g.fill(); g.restore(); }
+  },
+  sea: (g, w, h) => { // quiet abstract, in wide bands
+    ['#dfd3bd', '#cfc3ac', '#a9b0a6', '#7d8d90', '#5e7076', '#c4ab86', '#d9c7a6'].forEach((c, i, all) => { g.fillStyle = c; g.beginPath(); const y = (h * i) / all.length; g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, y + (i ? Math.sin(x * 0.009 + i * 1.7) * h * 0.022 : 0)); g.lineTo(w, h); g.fill(); });
+  },
+  chalk: (g, w, h) => {
+    g.fillStyle = '#2b302d'; g.fillRect(0, 0, w, h); g.globalAlpha = 0.06; g.fillStyle = '#ffffff'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(rnd() * w, rnd() * h, w * 0.2, h * 0.07, rnd(), 0, 7); g.fill(); }
+    g.globalAlpha = 0.85; g.lineWidth = w * 0.009; g.lineCap = 'round'; const line = (c, ...p) => { g.strokeStyle = c; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x * w, y * h)); g.stroke(); };
+    const c = '#f3efe2', y = '#eacb7a'; line(c, [0.14, 0.86], [0.14, 0.55], [0.42, 0.55], [0.42, 0.86], [0.14, 0.86]); line('#d99a80', [0.09, 0.57], [0.28, 0.33], [0.47, 0.57]); line(c, [0.24, 0.86], [0.24, 0.68], [0.32, 0.68], [0.32, 0.86]); line('#a9c08d', [0.04, 0.87], [0.95, 0.87]);
+    g.strokeStyle = y; g.beginPath(); g.arc(w * 0.8, h * 0.24, w * 0.06, 0, 7); g.stroke(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r = w / h; line(y, [0.8 + Math.cos(a) * 0.08, 0.24 + Math.sin(a) * 0.08 * r], [0.8 + Math.cos(a) * 0.115, 0.24 + Math.sin(a) * 0.115 * r]); }
+    g.fillStyle = c; g.font = `${h * 0.2}px "Segoe Print", "Comic Sans MS", cursive`; g.fillText('a b c', w * 0.53, h * 0.68);
+  },
+};
+
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55); // the full tint turns pale paint blue in the kitchen
 export function createMaterials(aniso) {
@@ -265,6 +296,14 @@ export function createMaterials(aniso) {
     pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
     ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
+  // Other rooms
+  const fabric = (hex, p) => mapped(hex, '#d8d8d8', cloth, [2, 2], { roughness: 1, ...p });
+  Object.assign(M, {
+    linen: fabric('#e4dac8'), denim: fabric('#66757f'), charcoal: fabric('#45423f'), drape: fabric('#dfd2bb', { side: THREE.DoubleSide }), sage: tinted('#a9b094', { roughness: 0.6 }),
+    mirror: std({ color: 0xcfd6d8, roughness: 0.06, metalness: 0.9 }), showerGlass: std({ color: 0xdcebe8, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false }),
+    wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
+  });
+  for (const [k, draw] of Object.entries(PRINTS)) M[k] = mapped('#ffffff', '#ffffff', canvas(512, k === 'chalk' ? 427 : 512, draw), [1, 1], { roughness: 0.9 });
   M.stucco.side = M.trim.side = THREE.DoubleSide;
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };

@@ -17,13 +17,16 @@ export const HARDWARE = {
 const FRAME = 0.065, PANEL = 0.03; // how far the frame and the panel of a door stand out from the cabinet
 const STILE = 0.085; // from the edge of a door to the middle of its frame
 
+let detail = 1; // below 1 outside the kitchen, where nobody looks as closely
+const sides = (n) => Math.max(8, Math.round((n * detail) / 2) * 2);
+
 // Pieces are drawn lying along x, standing out along z, with y up, then turned to suit the cabinet.
 const slab = (w, h, d, z, x = 0, r = 0.006) => new RoundedBoxGeometry(w, h, d, 3, r).translate(x, 0, z + d / 2);
-const post = (r, z1, z2, x = 0) => new THREE.CylinderGeometry(r, r, z2 - z1, 20).rotateX(Math.PI / 2).translate(x, 0, (z1 + z2) / 2);
-const turned = (pts) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 32).rotateX(Math.PI / 2);
+const post = (r, z1, z2, x = 0) => new THREE.CylinderGeometry(r, r, z2 - z1, sides(20)).rotateX(Math.PI / 2).translate(x, 0, (z1 + z2) / 2);
+const turned = (pts) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), sides(32)).rotateX(Math.PI / 2);
 
-const rodX = (r, x1, x2, z, seg = 24) => new THREE.CylinderGeometry(r, r, x2 - x1, seg).rotateZ(Math.PI / 2).translate((x1 + x2) / 2, 0, z);
-const ball = (r, x, y, z) => new THREE.SphereGeometry(r, 18, 12).translate(x, y, z);
+const rodX = (r, x1, x2, z, seg = sides(24)) => new THREE.CylinderGeometry(r, r, x2 - x1, seg).rotateZ(Math.PI / 2).translate((x1 + x2) / 2, 0, z);
+const ball = (r, x, y, z) => new THREE.SphereGeometry(r, sides(18), sides(12)).translate(x, y, z);
 // Turned foot that carries a bar of radius `r` whose middle is `out` from the door.
 const foot = (r, out, x) => turned([[0.001, 0], [r * 2.3, 0], [r * 2.3, 0.008], [r * 1.7, 0.016], [r * 0.95, 0.03], [r * 0.8, out * 0.6], [r * 1.1, out], [0.001, out]]).translate(x, 0, 0);
 // A curved sheet. `f(u, v)` gives a point for u and v from 0 to 1, and `back` faces it the other way.
@@ -89,7 +92,7 @@ const PULLS = {
     const turns = (e * 2) / (big ? 0.26 : 0.17);
     return [sweep(straight(-e, e, out), (t, a) => r * (0.98 + 0.24 * Math.cos(3 * (a - t * turns * Math.PI * 2))), Math.round(turns * 18), 24)];
   }),
-  fluted: (len, big) => footed(len, big, (r, out, e) => [sweep(straight(-e, e, out), (t, a) => r * (1.14 - 0.22 * Math.abs(Math.sin(5 * a))), 1, 60), ...collars(r, out, e)]),
+  fluted: (len, big) => footed(len, big, (r, out, e) => [sweep(straight(-e, e, out), (t, a) => r * (1.14 - 0.22 * Math.abs(Math.sin(5 * a))), 1, detail < 1 ? 20 : 60), ...collars(r, out, e)]),
   // The raised points of the grip alternate, which leaves a pattern of small diamonds.
   knurled: (len, big) => footed(len, big, (r, out, e) => {
     const g = e - r * 3, n = Math.round((g * 2) / (r * 0.39) / 2) * 2;
@@ -164,8 +167,9 @@ const ON_DOORS = { cup: 'knob', bail: 'drop', shell: 'shellKnob' };
 const LONG = { cup: 'arch', knob: 'arch', squareKnob: 'square', bail: 'plate', ring: 'arch', shell: 'arch', crystal: 'glass', porcelain: 'french', flower: 'french' }; // a refrigerator door is too heavy for a knob
 
 // Hardware for one cabinet face. `mount(mat, geo, u, d, z, smooth)` puts a piece on the face, and `put` and `round` draw boxes on it.
-export function hardware(kind, { mount, put, round }) {
+export function hardware(kind, { mount, put, round, fine = true }) {
   const fit = (name, u, d, z, { len, big = false, upright = false } = {}) => {
+    detail = fine ? 1 : 0.4;
     for (const p of PULLS[name](len, big)) { const { mat = 'brass', geo, flat = false } = p.geo ? p : { geo: p }; mount(mat, upright ? geo.rotateZ(Math.PI / 2) : geo, u, d, z, !flat); }
   };
   // Edge pull: a strip along the edge of a door or drawer with a short lip to grip.

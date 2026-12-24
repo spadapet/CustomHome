@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH, TRUCK } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { living } from './living.js';
+import { rooms } from './rooms.js';
 
 const CX = 28, CY = 26;
 export const toWorld = (x, y, z) => new THREE.Vector3(x - CX, z, y - CY);
@@ -449,58 +450,8 @@ function vehicle(B, x, truck) {
 }
 
 function furniture(B, o, P) {
-  let g = 'furn', base = 0;
-  const bx = (m, x1, y1, x2, y2, z1, z2) => B.box(g, m, x1, x2, y1, y2, base + z1, base + z2);
-  const counter = (x1, y1, x2, y2) => { bx('cabinet', x1, y1, x2, y2, 0, 2.9); bx('counter', x1 - 0.04, y1 - 0.04, x2 + 0.04, y2 + 0.04, 2.9, 3.02); };
-  const basin = (x, y, w = 1.4, d = 1.1, z = 3.02) => bx('ceramic', x - w / 2, y - d / 2, x + w / 2, y + d / 2, z, z + 0.06);
-  const toilet = (x, y, dir) => {
-    const [dx, dy] = { W: [0, 1], N: [-1, 0] }[dir];
-    dy ? bx('ceramic', x - 0.75, y, x + 0.75, y + 0.65, 0, 2.6) : bx('ceramic', x - 0.65, y - 0.75, x, y + 0.75, 0, 2.6);
-    B.cyl(g, 'ceramic', x + dx * 1.45, y + dy * 1.45, base, base + 1.4, 0.45, 0.68);
-  };
-  const shower = (x1, y1, x2, y2, open) => {
-    bx('tileLight', x1, y1, x2, y2, 0.02, 0.12);
-    const t = 0.05, h = 6.6;
-    if (open.includes('S')) bx('glass', x2 - t, y1, x2, y2, 0.12, h);
-    if (open.includes('N')) bx('glass', x1, y1, x1 + t, y2, 0.12, h);
-    if (open.includes('E')) bx('glass', x1, y1, x2, y1 + t, 0.12, h);
-  };
-  const chair = (x, y, s, end) => { bx('chair', x - 0.75, y - 0.75, x + 0.75, y + 0.75, 1.3, 1.55); end ? bx('chair', x - s * 0.75 - 0.08, y - 0.75, x - s * 0.75 + 0.08, y + 0.75, 1.5, 3) : bx('chair', x - 0.75, y - s * 0.75 - 0.08, x + 0.75, y - s * 0.75 + 0.08, 1.5, 3); for (const a of [-0.65, 0.65]) for (const b of [-0.65, 0.65]) bx('chair', x + a - 0.06, y + b - 0.06, x + a + 0.06, y + b + 0.06, 0, 1.3); };
-  const shelf = (x1, y1, x2, y2) => { bx('cabinet', x1, y1, x2, y2, 5.4, 5.5); bx('cabinet', x1, y1, x2, y2, 0, 0.12); bx('cabinet', x1, y1, x2, y2, 2.8, 2.9); };
-
-  // First floor
-  const ty = P.dz - 1.5, m = P.m, d = P.d;
-  const tx = 24.085 - d; // middle of the dining table, room and rear windows
-  bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 1.95, tx + 1.95]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
-  for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.29 + ty, 1); chair(x, 3.05 + ty, -1); }
-  chair(tx - 3, 1.38 + ty, 1, true); chair(tx + 3, 1.38 + ty, -1, true); // half of each seat is under the table
-  living(B, P, o); kitchen(B, P, o);
-  counter(39.67 - m, 0.95, 55.08, 3.0); basin(47.5, 2.05, 2.5, 1.5); // prep kitchen
-  for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', CUBBY, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
-  const c1 = 9.83 + P.py, c2 = RECESS - 0.5, front = P.closet.y[1] + 0.42; // the cubbies run from the pantry wall, and the first one starts behind the closet
-  bx('cabinet', CUBBY, c1, 45.66, c2, 0, 1.5); bx('cabinet', CUBBY + 0.6, c1, 45.66, c2, 5.5, 7.5);
-  for (const y of [c1, ...[1, 2, 3, 4].map((i) => front + (i * (c2 - front)) / 5 - 0.05), c2 - 0.1]) bx('cabinet', CUBBY + 0.3, y, 45.66, y + 0.1, 1.5, 5.5);
-  bx('cabinet', P.closet.x[0], P.closet.y[0], P.closet.x[1], P.closet.y[0] + 1.2, 5.7, 5.8); bx('metal', P.closet.x[0], P.closet.y[0] + 0.95, P.closet.x[1], P.closet.y[0] + 1.05, 5.4, 5.5);
-  toilet(2.7, 31.75, 'W'); counter(4.1, 31.7, 7, 33.3); basin(5.7, 32.6); shelf(7.42, 31.7, 13.5, 32.7);
-  shower(20, 29.25, 23, 34.42, ''); bx('glass', 22.95, 31, 23, 34.42, 0.12, 6.6); counter(23.42, 29.3, 28.58, 31.1); basin(26.05, 30.2); toilet(30.4, 29.35, 'W');
-  bx('ceramic', 20.13, 35.36, 22.63, 37.86, 0, 3.2); bx('ceramic', 20.13, 35.36, 22.63, 37.86, 3.25, 6.4); shelf(27.5, 35, 28.6, 38.6); shelf(28.6, 35, 32, 36);
+  living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
   vehicle(B, P.garage.mid[0], false); vehicle(B, P.garage.mid[1], true);
-
-  // Second floor
-  g = 'furn2'; base = FLOOR2;
-  bx('table', 0.95, 6.0, 1.3, 12.4, 0, 4); bx('bed', 1.3, 6.05, 8, 12.35, 0.6, 2.1); bx('ceramic', 1.4, 6.5, 2.9, 9, 2.1, 2.6); bx('ceramic', 1.4, 9.4, 2.9, 11.9, 2.1, 2.6);
-  bx('table', 0.95, 3.8, 2.6, 5.6, 0, 2); bx('table', 0.95, 12.8, 2.6, 14.6, 0, 2);
-  const tv = 9; bx('dark', 16.75, tv - 2.02, 16.92, tv + 2.02, 3.4, 5.7);
-  bx('sofa', 1.9, 17.9, 4.4, 20.4, 0.4, 1.5); bx('sofa', 1.9, 19.9, 4.4, 20.4, 1.5, 2.8);
-  counter(17.34, 0.95, 19.17, 8.9); basin(18.2, 2.1, 1.1, 1.4); basin(18.2, 7.7, 1.1, 1.4); bx('cabinet', 23.2, 0.95, 24.25, 3.1, 0, 7);
-  bx('ceramic', 17.69, 14.06, 23.29, 16.54, 0, 1.8); bx('water', 18, 14.35, 23, 16.25, 1.75, 1.82);
-  shower(23.67, 10.66, 27.67, 16.66, 'NE'); toilet(26.27, 1, 'W');
-  shelf(28.09, 0.95, 37.08, 2.4); shelf(35.6, 2.4, 37.08, 14.25); shelf(28.09, 12.8, 35.6, 14.25); shelf(28.09, 2.4, 29.1, 6.0); shelf(28.09, 14.66, 37.08, 15.7);
-  counter(53.3, 12.1, 55.08, 15.6); basin(54.1, 13.8, 1.1, 1.4); toilet(55.05, 17, 'N'); shower(50.08, 18.41, 55.08, 21.41, 'E'); shelf(54, 21.83, 55.08, 26.83);
-  counter(37.5, 25.3, 44.45, 27.35); basin(38.85, 26.35); bx('ceramic', 44.5, 25.35, 47, 27.85, 0, 3.2); bx('ceramic', 47.06, 25.35, 49.56, 27.85, 0, 3.2);
-  counter(0.95, 31.7, 4.35, 33.4); basin(2.7, 32.6); toilet(6.2, 31.72, 'W'); shower(7.42, 31.66, 10.42, 36.66, 'N'); shelf(10.84, 31.7, 11.8, 36.6);
-  shower(22.5, 32.66, 25.5, 37.66, 'S'); toilet(27.2, 32.72, 'W'); counter(28.7, 32.7, 32, 34.4); basin(30.8, 33.6);
-  shelf(13.5, 40.49, 18, 41.5); shelf(18, 40.49, 19.09, 45.1); shelf(13.5, 45.54, 19.09, 46.5); shelf(13.5, 46.5, 14.5, 51);
 }
 
 function shrub(B, x, y, r) {

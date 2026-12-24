@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { CEIL, HEARTH } from './plan.js';
-import { shapes, cushion, pillow } from './shapes.js';
+import { shapes, cushion, pillow, dice } from './shapes.js';
 
 const G = 'furn', WALL = 0.92, REAR = 0.91, HIGH = CEIL - 0.04; // inside faces of the left and rear walls, top of the fireplace
 
@@ -11,11 +11,8 @@ export const FIREPLACES = {
 };
 export const FIREPLACE_VIEW = { id: 'fireplace', level: '1', at: [1.6, 11.6, 4], from: [16.6, 14.4, 6.6] };
 
-// Small repeatable random numbers, so the stones stay put when the model rebuilds.
-const dice = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-
 export function living(B, P, o) {
-  const { box, round, lathe, rod, plant, glow } = shapes(B, G), c = HEARTH;
+  const { box, round, lathe, rod, plant, glow, vase, swivel, wovenShade } = shapes(B, G), c = HEARTH;
   const put = (m, geo, x, y, z, smooth) => B.place(G, m, geo, x, y, z, smooth);
   const face = 2.0; // front of the fireplace
   const back = 17.08 - P.d; // back of the couch, in line with the dining room wall
@@ -128,17 +125,6 @@ export function living(B, P, o) {
     vase(x, c + w - 0.45, z, 0.62, 1.15, 5);
   }
 
-  // Stoneware vase with olive branches.
-  function vase(x, y, z, k, tall, n) {
-    lathe('crock', x, y, z, [[0.001, 0], [0.2, 0], [0.32, 0.22], [0.33, 0.42], [0.2, 0.72], [0.12, 0.82], [0.14, 0.92], [0.1, 0.9], [0.001, 0.7]].map(([r, h]) => [r * k, h * k]));
-    const r = dice(3);
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * 6.28 + 0.4, q = tall * (0.12 + r() * 0.2), top = [x + Math.cos(a) * q * 0.8, y + Math.sin(a) * q, z + k * 0.85 + tall * (0.6 + r() * 0.4)], low = [x, y, z + k * 0.7];
-      B.beam(G, 'walnut', low, top, 0.012);
-      for (let j = 3; j < 11; j++) { const t = j / 10, s = j % 2 ? 1 : -1, leaf = new THREE.SphereGeometry(0.075, 6, 5); leaf.scale(0.35, 1, 0.2); leaf.rotateZ(s * 0.9); leaf.rotateY(a + j); put('olive', leaf, ...low.map((v, d) => v + (top[d] - v) * t + (d < 2 ? s * 0.035 : 0.03))); }
-    }
-  }
-
   function rug() {
     const [x1, x2, y1, y2] = [Math.min(4.1, tip - 0.6), back - 1.6, c - 4.5, c + 5.7];
     box('rugEdge', x1, x2, y1, y2, 0.021, 0.04);
@@ -181,22 +167,8 @@ export function living(B, P, o) {
   // Round swivel chairs across from the side of the couch. The second one leaves when the couch comes closer.
   function chairs() {
     const y = c + 4.55, room = back - 3.66;
-    swivel(4.75, y, -0.95); if (room > 10.4) { swivel(8.55, y, -2.0); }
+    swivel(4.75, y, 0, -0.95, 'rust'); if (room > 10.4) swivel(8.55, y, 0, -2.0, 'moss');
   }
-  function swivel(x, y, turn) {
-    const place = (m, g, z) => { g.rotateY(-turn); put(m, g, x, y, z); };
-    const r = 1.32, t = 0.34, a = 0.95, s = new THREE.Shape(), e = 0.09; // the open side faces `turn`
-    s.absarc(0, 0, r - e, a, 2 * Math.PI - a, false); s.absarc(0, 0, r - t + e, 2 * Math.PI - a, a, true);
-    const shell = new THREE.ExtrudeGeometry(s, { depth: 1.72, bevelEnabled: true, bevelSize: e, bevelThickness: e, bevelSegments: 4, curveSegments: 36 }); shell.rotateX(-Math.PI / 2);
-    const p = shell.attributes.position; // higher at the back than at the arms
-    for (let i = 0; i < p.count; i++) if (p.getY(i) > 1) p.setY(i, p.getY(i) - 0.3 * (1 + p.getX(i) / r) + 0.12);
-    place('boucle', shell, 0.42);
-    lathe('boucle', x, y, 0.33, [[0.001, 0], [1.02, 0], [1.07, 0.06], [1.07, 0.6], [1.0, 0.66], [0.001, 0.66]]);
-    const q = 0.98; lathe('boucle', x + Math.cos(turn) * 0.08, y + Math.sin(turn) * 0.08, 0.98, [[0.001, 0], [q - 0.1, 0], [q, 0.1], [q + 0.01, 0.24], [q - 0.07, 0.38], [q - 0.3, 0.45], [0.001, 0.48]]);
-    rod('walnut', x, y, 0.05, 0.34, 0.85);
-    const g = pillow(1.25, 0.42); g.rotateZ(0.28); g.translate(-0.52, 0, 0); place(turn > -1.5 ? 'rust' : 'moss', g, 1.95);
-  }
-
   function books(x, y, z, s) {
     for (const [m, w, d, a] of [['rust', 0.62, 0.86, 0.1], ['cream', 0.56, 0.78, -0.12]]) { const g = new RoundedBoxGeometry(w * s * 1.3, 0.085, d * s * 1.3, 2, 0.012); g.rotateY(a); put(m, g, x, y, z + 0.043); z += 0.087; }
   }
@@ -214,15 +186,10 @@ export function living(B, P, o) {
 
   // Woven wood shades, raised to the top of each window.
   function shades() {
-    const drop = (axis, a, b, top) => {
-      const z = top - 1.55, m = WALL - 0.28; // inside the window opening
-      const g = (n, p, q, d1, d2, s, t, r) => (axis === 'y' ? round(n, m + d1, m + d2, p, q, s, t, r) : round(n, p, q, m + d1, m + d2, s, t, r));
-      g('woven', a, b, -0.01, 0.02, z, top - 0.02, 0.004); g('woven', a, b, -0.02, 0.08, top - 0.5, top - 0.02, 0.01); for (const k of [0, 0.13]) g('woven', a, b, -0.03, 0.07 - k * 0.2, z - 0.02 + k, z + 0.11 + k, 0.03);
-    };
     const [left, rear] = P.ext1, ops = left.ops.filter((w) => w.kind === 'window').slice(0, 2);
-    for (const w of ops) drop('y', w.a + 0.05, w.b - 0.05, w.h);
+    for (const w of ops) wovenShade('y', WALL - 0.28, w.a + 0.05, w.b - 0.05, w.h);
     const w = rear.ops[0], u = (w.b - w.a) / w.units, post = 0.17;
-    for (let i = 0; i < w.units; i++) drop('x', w.a + i * u + (i ? post : 0.05), w.a + (i + 1) * u - (i < w.units - 1 ? post : 0.05), w.h);
+    for (let i = 0; i < w.units; i++) wovenShade('x', WALL - 0.28, w.a + i * u + (i ? post : 0.05), w.a + (i + 1) * u - (i < w.units - 1 ? post : 0.05), w.h);
   }
 
   // Christmas tree in the rear corner, 7'-6" tall, with an angel on top.

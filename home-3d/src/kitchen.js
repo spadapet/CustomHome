@@ -1,12 +1,11 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { hardware } from './hardware.js';
+import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
 import { CEIL } from './plan.js';
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
 const WALL = 0.91; // inside face of the rear wall
-const GAP = 0.012; // space around each door and drawer
 const SLAB = 0.03; // stone on the walls, thinner than the door and window trim
 
 export function kitchen(B, P, o) {
@@ -23,27 +22,7 @@ export function kitchen(B, P, o) {
     // Stands a piece of hardware on the face. It is drawn facing +z.
     const turn = { '+y': 0, '-y': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 }[dir];
     const mount = (m, geo, u, d, z, smooth) => B.place(G, m, geo.rotateY(turn), ...(alongX ? [u, at + s * d] : [at + s * d, u]), z, smooth);
-    const fit = hardware(o.hardware, { mount, put, round });
-    // Shaker front: a slim frame around a recessed panel, with the grain moved so no two panels match.
-    const front = (u1, u2, z1, z2) => {
-      const g = GAP, w = Math.min(0.17, (z2 - z1) * 0.24), [a, b, c, d] = [u1 + g, u2 - g, z1 + g, z2 - g];
-      put('oakPanel', a + w, b - w, 0, 0.03, c + w, d - w); B.shiftGrain(G, 'oakPanel', u1 * 1.7 + z1 * 0.9, u1 * 2.3 + z1);
-      put('oak', a, a + w, 0, 0.065, c, d); put('oak', b - w, b, 0, 0.065, c, d);
-      put('oakAcross', a + w, b - w, 0, 0.065, c, c + w); put('oakAcross', a + w, b - w, 0, 0.065, d - w, d);
-    };
-    return {
-      put, front, pull: fit.door,
-      // `hang` is the height of the pulls: near the top of base doors, near the bottom of wall doors.
-      doors(u1, u2, z1, z2, hang, n = 2) {
-        const w = (u2 - u1) / n;
-        for (let i = 0; i < n; i++) front(u1 + i * w, u1 + (i + 1) * w, z1, z2);
-        const base = hang > (z1 + z2) / 2;
-        fit.door(u1 + w - GAP, -1, hang, base); if (n === 2) fit.door(u1 + w + GAP, 1, hang, base);
-      },
-      drawers(u1, u2, zs) {
-        for (let i = 0; i < zs.length - 1; i++) { front(u1, u2, zs[i], zs[i + 1]); fit.drawer(u1, u2, zs[i] + GAP, zs[i + 1] - GAP); }
-      },
-    };
+    return fronts(B, G, o.hardware, { put, mount, round });
   };
   const ROWS = [TOE, 1.35, 2.35, BASE];
 

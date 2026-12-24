@@ -40,7 +40,7 @@ const controls = new OrbitControls(persp, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
 
 const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
-for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = k === 'crystal' ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony'].includes(k) ? 0.06 : 0.25; }
+for (const k of ['glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony'].includes(k) ? 0.06 : 0.25; }
 
 const PAINTS = { brick: 'Brick', stucco: 'Dormers', batten: 'Dormer trim', garage: 'Garage doors', frame: 'Windows', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
