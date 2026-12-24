@@ -74,6 +74,41 @@ const boards = (hex, vary, rows) => canvas(2048, 2048, (g, w, h) => {
 const tile = (col, n = 4) => canvas(256, 256, (g, w) => { g.fillStyle = shade(col, 0.75); g.fillRect(0, 0, w, w); const k = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = shade(col, 0.95 + rnd() * 0.1); g.fillRect(i * k + 1.5, j * k + 1.5, k - 3, k - 3); } });
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
 
+// Straight-grained oak, 4 ft wide and 8 ft along the grain. Everything is drawn twice across the edges, so it repeats cleanly.
+const oak = (col) => canvas(1024, 2048, (g, w, h) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, h);
+  const streak = (x, wide, color, alpha) => {
+    const p = rnd() * 6, amp = 2 + rnd() * 7, n = 1 + Math.floor(rnd() * 3);
+    g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = wide;
+    for (const o of [-w, 0, w]) { g.beginPath(); for (let y = 0; y <= h; y += 32) g.lineTo(x + o + Math.sin((y / h) * n * Math.PI * 2 + p) * amp, y); g.stroke(); }
+  };
+  for (let i = 0; i < 46; i++) streak(rnd() * w, 14 + rnd() * 60, shade(col, rnd() < 0.55 ? 0.8 : 1.16), 0.14);
+  for (let i = 0; i < 420; i++) streak(rnd() * w, 0.7 + rnd() * 2, shade(col, rnd() < 0.8 ? 0.62 : 1.25), 0.12 + rnd() * 0.22);
+  g.fillStyle = shade(col, 0.4);
+  for (let i = 0; i < 5200; i++) { g.globalAlpha = 0.1 + rnd() * 0.2; g.fillRect(rnd() * w, rnd() * h, 1.2, 8 + rnd() * 34); }
+});
+// Warm cream stone with long, soft gold and gray veins. Repeats every 14 ft.
+const quartzite = (col) => canvas(2048, 2048, (g, w, h) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, h);
+  const tiled = (draw) => { for (const x of [-w, 0, w]) for (const y of [-h, 0, h]) { g.save(); g.translate(x, y); draw(); g.restore(); } };
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * w, y = rnd() * h, r = 90 + rnd() * 260, a = rnd() * 3, c = new THREE.Color(rnd() < 0.5 ? '#b7a07a' : '#e6dccb').getHexString();
+    tiled(() => { g.translate(x, y); g.rotate(a); g.scale(1, 0.4); const f = g.createRadialGradient(0, 0, 0, 0, 0, r); f.addColorStop(0, '#' + c + '55'); f.addColorStop(1, '#' + c + '00'); g.fillStyle = f; g.fillRect(-r, -r, 2 * r, 2 * r); });
+  }
+  g.lineCap = g.lineJoin = 'round';
+  for (let i = 0; i < 17; i++) {
+    const main = i < 7, pts = [[rnd() * w, rnd() * h]]; let a = 0.5 + rnd() * 0.7 + (rnd() < 0.25 ? 1.3 : 0);
+    for (let n = 0; n < (main ? 46 : 20); n++) { a += (rnd() - 0.5) * 0.42; const [x, y] = pts.at(-1); pts.push([x + Math.cos(a) * 40, y + Math.sin(a) * 40]); }
+    const color = rnd() < 0.6 ? '#86683c' : '#746c5e', wide = main ? 3 + rnd() * 3 : 1.4;
+    for (const [k, alpha] of [[7, 0.05], [3, 0.1], [1, main ? 0.4 : 0.28]]) tiled(() => {
+      g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = wide * k; g.beginPath(); g.moveTo(...pts[0]);
+      for (let n = 1; n < pts.length - 1; n++) g.quadraticCurveTo(...pts[n], (pts[n][0] + pts[n + 1][0]) / 2, (pts[n][1] + pts[n + 1][1]) / 2);
+      g.stroke();
+    });
+  }
+});
+const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); for (const [t, v] of [[0, 255], [0.2, 190], [0.45, 90], [0.7, 28], [1, 0]]) f.addColorStop(t, `rgb(${v},${v},${v})`); g.fillStyle = f; g.fillRect(0, 0, w, w); });
+
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93);
 
@@ -95,6 +130,17 @@ export function createMaterials(aniso) {
     car: std({ color: 0x5b7286, roughness: 0.35, metalness: 0.4 }), truck: std({ color: 0x8c2f2b, roughness: 0.35, metalness: 0.4 }), carGlass: std({ color: 0x20262b, roughness: 0.1, metalness: 0.5 }),
     shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
+  // Kitchen
+  const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), grain = oak('#92765a'), across = tex(grain, [4, 8], aniso);
+  across.rotation = Math.PI / 2;
+  Object.assign(M, {
+    oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
+    quartz: std({ map: tex(quartzite('#d3c6ae'), [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
+    brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), display: std({ color: 0x101418, emissive: 0x8fc4e8, emissiveIntensity: 0.5 }),
+    leather: tinted('#7d4c2f', { roughness: 0.55 }), shade: std({ color: 0xfff1d6, emissive: 0xffd08a, emissiveIntensity: 0.75, side: THREE.DoubleSide }), herb: tinted('#5d7d3f'),
+    bottle: std({ color: 0x24381f, roughness: 0.12 }), amber: std({ color: 0x7a4a14, roughness: 0.12 }), apple: tinted('#a3261d', { roughness: 0.35 }), orange: tinted('#d9822b', { roughness: 0.6 }), pear: tinted('#8aa843', { roughness: 0.45 }), lemon: tinted('#e2c23c', { roughness: 0.5 }),
+    glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool()), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+  });
   M.shingle.side = THREE.DoubleSide;
   M.stucco.side = M.trim.side = THREE.DoubleSide;
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.

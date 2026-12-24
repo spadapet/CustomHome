@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, TRUCK } from './plan.js';
+import { kitchen } from './kitchen.js';
 
 const CX = 28, CY = 26;
 export const toWorld = (x, y, z) => new THREE.Vector3(x - CX, z, y - CY);
@@ -40,6 +41,24 @@ class Builder {
     g.translate(x - CX, (z1 + z2) / 2, y - CY);
     this.add(group, mat, g);
   }
+  // Rounded or turned shape, centered on a plan point.
+  place(group, mat, geo, x, y, z) {
+    const p = toWorld(x, y, z);
+    this.add(group, mat, geo.translate(p.x, p.y, p.z), true);
+  }
+  // Moves the texture on the piece added last.
+  shiftGrain(group, mat, u, v) {
+    const uv = this.parts.get(group + '|' + mat).at(-1).attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + u, uv.getY(i) + v);
+  }
+  // Flat four-sided piece with its own texture corners.
+  decal(group, mat, corners) {
+    const list = [0, 1, 2, 0, 2, 3].map((i) => corners[i]), g = new THREE.BufferGeometry().setFromPoints(list.map((c) => toWorld(...c.p)));
+    g.computeVertexNormals(); g.setAttribute('uv', new THREE.Float32BufferAttribute(list.flatMap((c) => c.uv), 2));
+    const k = group + '|' + mat;
+    if (!this.parts.has(k)) this.parts.set(k, []);
+    this.parts.get(k).push(g);
+  }
   tris(group, mat, pts) {
     const g = new THREE.BufferGeometry().setFromPoints(pts.map((p) => toWorld(...p)));
     this.add(group, mat, g);
@@ -63,7 +82,7 @@ class Builder {
       list.forEach((g) => Object.keys(g.attributes).forEach((a) => !['position', 'normal', 'uv'].includes(a) && g.deleteAttribute(a)));
       const m = new THREE.Mesh(mergeGeometries(list), materials[mat]);
       list.forEach((g) => g.dispose());
-      m.castShadow = mat !== 'glass' && group !== 'ground';
+      m.castShadow = mat !== 'glass' && mat !== 'glow' && group !== 'ground';
       m.receiveShadow = true;
       groups[group].add(m);
     }
@@ -455,16 +474,8 @@ function furniture(B, o, P) {
   bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 2.3, tx + 2.3]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
   for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.95 + ty, 1); chair(x, 3.7 + ty, -1); }
   chair(tx - 3.65, 1.38 + ty, 1, true); chair(tx + 3.65, 1.38 + ty, -1, true);
-  counter(28.09 - m, 7.19, 32.09 - m, 15.19); counter(31.13 - d, 0.95, 39.25 - m, 3.0); counter(39.67 - m, 0.95, 55.08, 3.0);
-  for (const x of [35.67 - P.sink, 47.5]) basin(x, 2.05, 2.5, 1.5);
-  const k = 39.25 - m, sw = 1.5, cy = 11.22; // kitchen wall, half the cooktop width, middle of its counter
-  counter(k - 2.08, 6.34, k, 16.1);
-  bx('steel', k - 2.25, cy - sw, k - 0.05, cy + sw, 0.1, 3.08); for (const y of [-0.6, 0.6]) for (const x of [k - 1.65, k - 0.75]) B.cyl(g, 'dark', x, cy + y, 3.08, 3.14, 0.38);
-  bx('steel', k - 1.65, cy - sw, k, cy + sw, 5.8, 6.4); bx('steel', k - 0.85, cy - 0.65, k, cy + 0.65, 6.4, 9);
-  bx('cabinet', k - 1.05, 6.34, k, cy - sw, 4.6, 7.8); bx('cabinet', k - 1.05, cy + sw, k, 16.1, 4.6, 7.8);
-  const n0 = 30.25 - m, gap = (k - n0 - 8.5) / 4, oven = n0 + 3 + gap * 2;
-  for (const [x, w] of [[n0 + gap, 3], [oven, 2.5], [oven + 2.5 + gap, 3]]) bx('steel', x, 19.4, x + w, 21.84, 0, 7);
-  for (const z of [2.2, 4.1]) bx('dark', oven + 0.3, 19.34, oven + 2.2, 19.41, z, z + 1.6);
+  kitchen(B, P);
+  counter(39.67 - m, 0.95, 55.08, 3.0); basin(47.5, 2.05, 2.5, 1.5); // prep kitchen
   for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', CUBBY, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
   const c1 = 9.83 + P.py, c2 = RECESS - 0.5, front = P.closet.y[1] + 0.42; // the cubbies run from the pantry wall, and the first one starts behind the closet
   bx('cabinet', CUBBY, c1, 45.66, c2, 0, 1.5); bx('cabinet', CUBBY + 0.6, c1, 45.66, c2, 5.5, 7.5);
