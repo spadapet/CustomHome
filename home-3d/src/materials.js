@@ -107,6 +107,7 @@ const quartzite = (col) => canvas(2048, 2048, (g, w, h) => {
     });
   }
 });
+const brushed = (col) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = shade(col, 0.93 + rnd() * 0.14); g.globalAlpha = 0.5; g.fillRect(rnd() * w - 60, rnd() * h, 60 + rnd() * 240, 1); } g.globalAlpha = 1; });
 const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); for (const [t, v] of [[0, 255], [0.2, 190], [0.45, 90], [0.7, 28], [1, 0]]) f.addColorStop(t, `rgb(${v},${v},${v})`); g.fillStyle = f; g.fillRect(0, 0, w, w); });
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
@@ -136,7 +137,7 @@ export function createMaterials(aniso) {
   Object.assign(M, {
     oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
     quartz: std({ map: tex(quartzite('#d3c6ae'), [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
-    brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), display: std({ color: 0x101418, emissive: 0x8fc4e8, emissiveIntensity: 0.5 }),
+    brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.2, 1.24, 1.3), roughness: 0.3, metalness: 0.1 }), display: std({ color: 0x101418, emissive: 0x8fc4e8, emissiveIntensity: 0.5 }),
     leather: tinted('#7d4c2f', { roughness: 0.55 }), shade: std({ color: 0xfff1d6, emissive: 0xffd08a, emissiveIntensity: 0.75, side: THREE.DoubleSide }), herb: tinted('#5d7d3f'),
     bottle: std({ color: 0x24381f, roughness: 0.12 }), amber: std({ color: 0x7a4a14, roughness: 0.12 }), apple: tinted('#a3261d', { roughness: 0.35 }), orange: tinted('#d9822b', { roughness: 0.6 }), pear: tinted('#8aa843', { roughness: 0.45 }), lemon: tinted('#e2c23c', { roughness: 0.5 }),
     glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool()), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),

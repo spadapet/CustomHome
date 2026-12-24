@@ -75,7 +75,7 @@ export function kitchen(B, P) {
     box('oakDark', x0 + 0.02, k, back, at - 0.25, 0, TOE);
     f.put('gap', x0 + 0.02, a, 0, 0.004, TOE, BASE); f.put('gap', a, b, 0, 0.004, TOE, 2.08); f.put('gap', b, k, 0, 0.004, TOE, BASE);
     f.drawers(x0, end, ROWS); f.doors(end, a, TOE, BASE, 2.45, 1); f.doors(a, b, TOE, 2.08, 1.65);
-    f.put('blackGlass', b + 0.012, dw - 0.012, 0, 0.065, TOE, BASE - 0.012); f.put('metal', b + 0.2, dw - 0.2, 0.12, 0.17, 2.55, 2.6); for (const u of [b + 0.25, dw - 0.3]) f.put('metal', u, u + 0.05, 0.06, 0.13, 2.55, 2.6);
+    dishDrawers(f, b, dw, at);
     f.front(dw, k, TOE, BASE); if (k - dw > 0.3) f.pull((dw + k) / 2, 2.45, 0.42, true);
 
     const lip = at + 0.12, rim = 1.42;
@@ -104,6 +104,20 @@ export function kitchen(B, P) {
       glow('y', back + 0.004, [p, q], [TOP, CEIL], [x, z], 1.7, 2.6);
       if (q > k - 0.1) glow('x', k - SLAB - 0.004, [WALL, passages[0][0] - 0.3], [TOP, CEIL], [yy, z], 2.1, 2.5);
       glow('z', TOP + 0.004, [Math.max(x0, x - 1), Math.min(k - SLAB, x + 1)], [back, 2.9], [x, yy], 1, 1.4);
+    }
+  }
+
+  // Fisher & Paykel DD24DT4DX2: a tall drawer over a shorter one, 23 9/16 in wide in a 24 in space.
+  function dishDrawers(f, u1, u2, at) {
+    const c = (u1 + u2) / 2, h = 23.5625 / 24, top = BASE - 0.015, split = top - 17.45 / 12;
+    f.put('matteBlack', u1, u2, 0, 0.01, TOE, BASE); f.put('matteBlack', c - h, c + h, 0, 0.07, split - 0.03, split + 0.003); f.put('matteBlack', c - h, c + h, -0.25, -0.235, 0, TOE);
+    for (const [z1, z2] of [[TOE, split - 0.027], [split, top]]) {
+      f.put('stainless', c - h, c + h, 0.01, 0.075, z1, z2);
+      const z = z2 - 2.75 / 12, y = at + 0.2, bar = new THREE.CylinderGeometry(0.021, 0.021, 21.3 / 12, 20); bar.rotateZ(Math.PI / 2);
+      B.place(G, 'bar', bar, c, y, z);
+      for (const u of [c - 0.8, c + 0.8]) f.put('bar', u - 0.02, u + 0.02, 0.07, 0.2, z - 0.014, z + 0.014);
+      const dial = new THREE.CylinderGeometry(0.021, 0.021, 0.012, 24), ring = new THREE.CylinderGeometry(0.026, 0.026, 0.006, 24); dial.rotateX(Math.PI / 2); ring.rotateX(Math.PI / 2);
+      B.place(G, 'bar', dial, c + 0.82, at + 0.078, z2 - 0.107); B.place(G, 'dark', ring, c + 0.82, at + 0.076, z2 - 0.107); f.put('dark', c + 0.855, c + 0.875, 0.075, 0.077, z2 - 0.112, z2 - 0.102);
     }
   }
 
