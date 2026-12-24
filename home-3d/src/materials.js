@@ -108,6 +108,23 @@ const quartzite = (col) => canvas(2048, 2048, (g, w, h) => {
   }
 });
 const brushed = (col) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = shade(col, 0.93 + rnd() * 0.14); g.globalAlpha = 0.5; g.fillRect(rnd() * w - 60, rnd() * h, 60 + rnd() * 240, 1); } g.globalAlpha = 1; });
+// Looking through an oven window at the fan on the back wall. `racks` are heights from the top, 0 to 1.
+const ovenView = (w, h, fan, racks) => canvas(w, h, (g) => {
+  const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#1d2123'); f.addColorStop(0.55, '#4a4f52'); f.addColorStop(1, '#17191a'); g.fillStyle = f; g.fillRect(0, 0, w, h);
+  const side = g.createLinearGradient(0, 0, w, 0); for (const [t, a] of [[0, 0.75], [0.16, 0], [0.84, 0], [1, 0.75]]) side.addColorStop(t, `rgba(10,12,13,${a})`); g.fillStyle = side; g.fillRect(0, 0, w, h);
+  const [x, y, r] = [w / 2, h * fan[0], h * fan[1]];
+  g.strokeStyle = '#23272a'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.fillStyle = '#25292b';
+  for (let k = 1; k < 7; k++) for (let i = 0; i < k * 8; i++) { const a = (i / (k * 8)) * Math.PI * 2; g.beginPath(); g.arc(x + (Math.cos(a) * r * k) / 8, y + (Math.sin(a) * r * k) / 8, r * 0.035, 0, 7); g.fill(); }
+  for (const q of racks) {
+    g.lineWidth = 2; g.strokeStyle = '#8b9093'; for (let i = 1; i < 30; i++) { g.beginPath(); g.moveTo(w * (0.06 + (i * 0.88) / 30), h * q - h * 0.045); g.lineTo(w * (0.03 + (i * 0.94) / 30), h * q); g.stroke(); }
+    g.lineWidth = 6; g.strokeStyle = '#b4b9bb'; g.beginPath(); g.moveTo(w * 0.02, h * q); g.lineTo(w * 0.98, h * q); g.stroke(); g.lineWidth = 3; g.beginPath(); g.moveTo(w * 0.05, h * (q - 0.045)); g.lineTo(w * 0.95, h * (q - 0.045)); g.stroke();
+  }
+});
+const clock = () => canvas(384, 108, (g, w, h) => {
+  g.fillStyle = '#e9e8e4'; g.fillRect(0, 0, w, h); g.fillStyle = g.strokeStyle = '#26292b';
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; g.beginPath(); g.arc(w / 2 + Math.cos(a) * 42, h / 2 + Math.sin(a) * 42, 2.6, 0, 7); g.fill(); }
+  g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, h / 2 - 30); g.lineTo(w / 2, h / 2); g.lineTo(w / 2 - 18, h / 2 + 10); g.stroke();
+});
 const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); for (const [t, v] of [[0, 255], [0.2, 190], [0.45, 90], [0.7, 28], [1, 0]]) f.addColorStop(t, `rgb(${v},${v},${v})`); g.fillStyle = f; g.fillRect(0, 0, w, w); });
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
@@ -137,7 +154,9 @@ export function createMaterials(aniso) {
   Object.assign(M, {
     oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
     quartz: std({ map: tex(quartzite('#d3c6ae'), [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
-    brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.2, 1.24, 1.3), roughness: 0.3, metalness: 0.1 }), display: std({ color: 0x101418, emissive: 0x8fc4e8, emissiveIntensity: 0.5 }),
+    brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.08, 1.12, 1.17), roughness: 0.25, metalness: 0.2 }), ovenGlass: std({ color: new THREE.Color('#7c7f80').multiplyScalar(1.5), roughness: 0.3 }), bezel: std({ color: 0xa9adb0, roughness: 0.4 }),
+    speedView: std({ map: tex(ovenView(1012, 352, [0.38, 0.46], []), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }), steamView: std({ map: tex(ovenView(1112, 738, [0.46, 0.22], [0.44, 0.66, 0.85]), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }),
+    clock: std({ map: tex(clock(), [1, 1], aniso), emissive: 0xffffff, emissiveMap: tex(clock(), [1, 1], aniso), emissiveIntensity: 0.45 }),
     leather: tinted('#7d4c2f', { roughness: 0.55 }), shade: std({ color: 0xfff1d6, emissive: 0xffd08a, emissiveIntensity: 0.75, side: THREE.DoubleSide }), herb: tinted('#5d7d3f'),
     bottle: std({ color: 0x24381f, roughness: 0.12 }), amber: std({ color: 0x7a4a14, roughness: 0.12 }), apple: tinted('#a3261d', { roughness: 0.35 }), orange: tinted('#d9822b', { roughness: 0.6 }), pear: tinted('#8aa843', { roughness: 0.45 }), lemon: tinted('#e2c23c', { roughness: 0.5 }),
     glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool()), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),

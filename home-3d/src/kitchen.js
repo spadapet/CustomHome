@@ -198,14 +198,37 @@ export function kitchen(B, P) {
       const u = hinge > 0 ? x + 2.82 : x + 0.18; f.put('brass', u - 0.028, u + 0.028, 0.15, 0.21, 2.2, 5.2); for (const z of [2.35, 5.05]) f.put('brass', u - 0.028, u + 0.028, 0.06, 0.16, z - 0.03, z + 0.03);
     }
     f.drawers(o1, o2, [TOE, 0.87]);
-    const w = 0.13, oven = (z1, z2, strip) => {
-      f.put('steel', o1 + w, o2 - w, 0, 0.07, z1, z2); f.put('blackGlass', o1 + w + 0.03, o2 - w - 0.03, 0.06, 0.085, z1 + 0.04, z2 - strip - 0.03); f.put('blackGlass', o1 + w + 0.03, o2 - w - 0.03, 0.06, 0.08, z2 - strip, z2 - 0.03);
-      const z = z2 - strip - 0.16; f.put('steel', o1 + w + 0.15, o2 - w - 0.15, 0.17, 0.215, z - 0.025, z + 0.025); for (const u of [o1 + w + 0.2, o2 - w - 0.25]) f.put('steel', u, u + 0.05, 0.08, 0.18, z - 0.025, z + 0.025);
-      f.put('display', (o1 + o2) / 2 - 0.2, (o1 + o2) / 2 + 0.2, 0.08, 0.082, z2 - strip * 0.72, z2 - strip * 0.4);
-    };
+    const w = 0.13;
     f.put('oak', o1, o1 + w, 0, 0.065, 0.87, 4.72); f.put('oak', o2 - w, o2, 0, 0.065, 0.87, 4.72);
-    oven(0.875, 2.51, 0.24); oven(2.53, 4.68, 0.26);
+    f.put('gap', o1 + w, o2 - w, 0, 0.012, 0.87, 4.72); f.put('dark', o1 + w + 0.012, o2 - w - 0.012, 0, 0.098, 36.3 / 12, 36.57 / 12);
+    // Thermador Professional: MC30WP speed oven above the PODS301B steam oven, 1/4 in apart.
+    oven(f, at, (o1 + o2) / 2, 56.1875 / 12, 19.625, 'speedView', [315, 555], [247, 753, 332, 508]);
+    oven(f, at, (o1 + o2) / 2, 36.3125 / 12, 25.8125, 'steamView', [314, 782], [222, 778, 347, 716]);
     f.doors(o1, o2, 4.72, split, 5.14); f.doors(o1, o2, split, HIGH - 0.1, split + 0.4);
+  }
+
+  // One oven face, laid out in the pixels of the maker's front photo: 1000 across is 29 3/4 in, measured from the top left.
+  function oven(f, at, c, top, tall, view, glass, [wl, wr, wt, wb]) {
+    const k = 29.75 / 12000, X = (p) => c - (p - 500) * k, Z = (p) => top - p * k, end = tall / 12 / k, low = view === 'steamView' ? end - 27 : end;
+    const put = (m, l, r, t, b, d1, d2) => f.put(m, X(r), X(l), d1, d2, Z(b), Z(t));
+    const flat = (m, l, r, t, b, d) => B.decal(G, m, [[l, b, 0, 0], [r, b, 1, 0], [r, t, 1, 1], [l, t, 0, 1]].map(([p, q, u, v]) => ({ p: [X(p), at - d, Z(q)], uv: [u, v] })));
+    const disc = (m, p, q, r, d1, d2, r2 = r) => { const g = new THREE.CylinderGeometry(r * k, r2 * k, d2 - d1, 36); g.rotateX(-Math.PI / 2); B.place(G, m, g, X(p), at - (d1 + d2) / 2, Z(q)); };
+    put('stainless', 0, 1000, 0, 180, 0, 0.1); put('stainless', 0, 1000, 196, low, 0, 0.12); put('dark', 6, 994, 180, 196, 0, 0.05);
+    if (low < end) { put('stainless', 30, 970, low + 4, end, 0, 0.07); for (let i = 0; i < 4; i++) put('dark', 292 + i * 105, 393 + i * 105, low + 8, low + 16, 0.06, 0.073); }
+
+    put('bezel', 343, 659, 44, 170, 0.09, 0.112); flat('clock', 407, 593, 64, 117, 0.114);
+    for (let i = 0; i < 6; i++) put('dark', 366 + i * 50, 383 + i * 50, 142, 145, 0.11, 0.114);
+    for (const p of [213, 786]) {
+      disc('bar', p, 100, 46, 0.09, 0.125); disc('stainless', p, 100, 36, 0.12, 0.2, 40); put('bar', p - 11, p + 11, 64, 136, 0.19, 0.235);
+      for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, [x, y] = [p + Math.sin(a) * 57, 100 - Math.cos(a) * 57]; put('dark', x - 2.5, x + 2.5, y - 2.5, y + 2.5, 0.095, 0.103); }
+    }
+
+    put('bezel', 77, 923, glass[0] - 3, glass[1] + 3, 0.11, 0.124); put('ovenGlass', 82, 918, glass[0] + 3, glass[1] - 3, 0.12, 0.128);
+    put('dark', wl - 3, wr + 3, wt - 3, wb + 3, 0.12, 0.13); flat(view, wl, wr, wt, wb, 0.132);
+
+    // Round bar handle with a heavier cap and a post at each end.
+    const out = 0.32, roll = (l, r, q) => { const g = new THREE.CylinderGeometry(q * k, q * k, (r - l) * k, 28); g.rotateZ(Math.PI / 2); B.place(G, 'bar', g, X((l + r) / 2), at - out, Z(257)); };
+    roll(140, 860, 19); for (const [l, r] of [[66, 148], [852, 934]]) { roll(l, r, 25); disc('bar', (l + r) / 2, 257, 20, 0.11, out); }
   }
 
   // Stone top that turns down to the floor at both ends, with drawers facing the cooktop and four stools behind.
