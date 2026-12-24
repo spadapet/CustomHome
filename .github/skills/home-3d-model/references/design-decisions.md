@@ -22,6 +22,9 @@ anything under "Removed or rejected".
   off the ridge, a low 3:12 shingled cap replaces a flat top. Rear low roofs
   have one slope. The dining room and back porch share one roof, which goes no
   farther out than the dining room's.
+- **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
+  5" on the low ones, with 3 by 4" downspouts. They stop at the dormers, and the arch
+  over the front doors has none. Some main downspouts end on the lower roofs.
 - **Walls:** brick, including above the garage; no brick on dormer fronts by
   default. The garage dormer is as wide as the left front one (12 ft; the middle
   one is 4" wider) and dormer windows are centered.

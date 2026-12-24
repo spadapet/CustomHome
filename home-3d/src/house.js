@@ -10,6 +10,7 @@ import { columns } from './columns.js';
 import { doors } from './doors.js';
 import { baseboards } from './baseboards.js';
 import { vehicles } from './vehicles.js';
+import { gutters } from './gutters.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -328,7 +329,7 @@ function yard(B) {
   B.box('site', 'ashlar', 0, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', -0.12, 33.03, 52, 57.12, -0.55, -0.3);
   B.box('base', 'walk', 12.6, 20.6, 57, 59.4, GRADE - 0.3, -1.37); B.box('base', 'walk', 12.6, 20.6, 57, 58.2, GRADE - 0.3, -0.83);
   for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.7, 1.0 + 0.12 * Math.sin(x * 3));
-  for (const y of [4, 22, 32, 45]) shrub(B, -2, y, 1.3 + 0.2 * Math.sin(y)); for (const y of [27, 32, 37, 42]) shrub(B, 57, y, 0.85 + 0.08 * Math.sin(y));
+  for (const y of [4, 22, 32, 45]) shrub(B, -2, y, 1.3 + 0.2 * Math.sin(y)); for (const y of [26, 30, 37, 42]) shrub(B, 57, y, 0.85 + 0.08 * Math.sin(y));
 }
 
 // Back porch, with steps around all three open sides.
@@ -436,6 +437,7 @@ export function createHouse(materials) {
       shed(B, [-0.35, 32.35 - P.d], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.d, 'brick'], [32.01 - P.d, 'brick']]); // dining room and back porch
       B.box('roofLow', 'trim', -0.33, 16.16 - P.d, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
     });
+    gutters(B, P, o);
     // Frieze boards under the garage and wing eaves.
     B.section('frieze', [], () => {
       B.box('f1', 'trim', 32.9, 56.05, 46.9, 47.06, 8.45, CEIL - 0.015);

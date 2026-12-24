@@ -79,6 +79,7 @@ commit so the next session starts with the truth.
 |---|---|
 | `plan.js` | `OPTIONS`; walls, openings, rooms and measurements for the chosen options (`buildPlan`) |
 | `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
+| `gutters.js` | Gutters and downspouts |
 | `doors.js` | Every hinged door, closed or open, and lifting the garage doors |
 | `garage.js` | Garage door styles |
 | `columns.js` | Porch column styles |

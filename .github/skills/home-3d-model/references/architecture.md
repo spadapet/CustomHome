@@ -30,6 +30,7 @@ These have their own coordinates. Check them after moving a wall:
   lawn, porch and stairs
 - `kitchen.js`: the openings in its cabinet runs. The kitchen is drawn for the
   78" mud room and then slid with `right`, so its numbers are not final positions.
+- `gutters.js`: the eaves, and downspouts placed clear of windows, doors and shrubs
 - `rooms.js` and `living.js`: most furniture
 - `baseboards.js`: `STEPS`, `TILED` (first list is the first floor, second the
   second floor) and the points that mark indoors
@@ -70,6 +71,8 @@ These have their own coordinates. Check them after moving a wall:
   and the gables have trim. Dormer walls do
   not redraw. The porch, garage, dining room and other low roofs keep their own
   slopes. `house.ridge` then moves the height marks and the camera.
+- `gutters.js`: `sweep` runs an outline along a path with mitred corners. A gutter
+  lies on the left of its path. Its inside is `trimShade`, because nothing casts shadows.
 
 ## Doors and appliances
 
