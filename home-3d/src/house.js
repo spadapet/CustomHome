@@ -343,13 +343,13 @@ function stairs(B, o) {
   const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b], e) => [a - e, b + e]; // treads and their edges overhang the risers slightly
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
-    B.box('f1', 'wood', x - 0.08, x + run, ...wide(up, 0.02), z - 0.12, z);
+    B.box('f1', 'tread', x - 0.08, x + run, ...wide(up, 0.02), z - 0.12, z);
     B.box('f1', 'plaster', x, x + run, ...up, 0, z - 0.12);
     B.box('f1', 'table', x + run - 0.1, x + run + 0.01, ...wide(up, 0.03), z - 0.05, z + 0.01); // dark tread edges, so the stairs read from above
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
     B.box('f1', 'table', x2 - 0.01, x2 + 0.1, ...wide(dn, 0.03), z2 - 0.05, z2 + 0.01);
-    if (i < 7) { B.box('f1', 'wood', x2, x2 + run + 0.08, ...wide(dn, 0.02), z2 - 0.12, z2); B.box('f1', 'plaster', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
-    B.box('base', 'wood', x - 0.08, x + run, ...dn, -z - 0.12, -z);
+    if (i < 7) { B.box('f1', 'tread', x2, x2 + run + 0.08, ...wide(dn, 0.02), z2 - 0.12, z2); B.box('f1', 'plaster', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
+    B.box('base', 'tread', x - 0.08, x + run, ...dn, -z - 0.12, -z);
     B.box('base', 'concrete', x, x + run, ...dn, -5, -z - 0.12);
   }
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
@@ -362,9 +362,9 @@ function stairs(B, o) {
   B.box('base', 'concrete', 0.6, 11.9, 21.6, 21.91, -5.3, -1); B.box('base', 'concrete', 0.6, 11.9, 31.24, 31.5, -5.3, -1);
   for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [1, x0 + 7 * run, 31.17, 31.35], [x0 + 7 * run - 0.1, x0 + 7 * run + 0.08, dn[0] - 0.05, 31.24], [x0 + 7 * run, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
   const rail = (p, q, g = 'f1') => {
-    B.beam(g, 'wood', [p[0], p[1], p[2] + 3], [q[0], q[1], q[2] + 3], 0.2, 0.16);
+    B.beam(g, 'handrail', [p[0], p[1], p[2] + 3], [q[0], q[1], q[2] + 3], 0.2, 0.16);
     const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.42));
-    for (let i = 0; i <= n; i++) { const t = i / n, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t, z = p[2] + (q[2] - p[2]) * t, k = i === 0 || i === n ? 0.13 : 0.03; B.box(g, k > 0.1 ? 'wood' : 'metal', x - k, x + k, y - k, y + k, z, z + (k > 0.1 ? 3.15 : 3)); }
+    for (let i = 0; i <= n; i++) { const t = i / n, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t, z = p[2] + (q[2] - p[2]) * t, k = i === 0 || i === n ? 0.13 : 0.03; B.box(g, k > 0.1 ? 'handrail' : 'metal', x - k, x + k, y - k, y + k, z, z + (k > 0.1 ? 3.15 : 3)); }
   };
   const u = up[1] + 0.08, d = dn[0] - 0.08;
   rail([11.4, u, rise], [x0, u, land]); rail([x0, d, land], [x0 + 7 * run, d, land + 7 * rise]);
@@ -417,9 +417,9 @@ function furniture(B, o, P) {
   // First floor
   const ty = P.dz - 1.5, m = P.m, d = P.d;
   const s = 17.08 - d; // back of the couch, in line with the dining room wall
-  bx('sofa', s - 3.66, 6.7, s, 17.96, 0.3, 1.5); bx('sofa', s - 7.66, 6.7, s, 10.36, 0.3, 1.5); bx('sofa', s - 0.76, 6.7, s, 17.96, 1.5, 2.8); bx('sofa', s - 7.66, 6.7, s, 7.46, 1.5, 2.8);
-  bx('sofa', s - 3.66, 17.56, s, 17.96, 1.5, 2.2); bx('sofa', s - 7.66, 6.7, s - 7.26, 10.36, 1.5, 2.2);
-  bx('sofa', 4.2, 3.8, 6.9, 6.5, 0.4, 1.5); bx('sofa', 4.2, 3.8, 6.9, 4.4, 1.5, 2.8);
+  const c = 10.88; // middle of the fireplace
+  bx('sofa', s - 3.66, c - 5.63, s, c + 5.63, 0.3, 1.5); bx('sofa', s - 7.66, c - 5.63, s, c - 1.97, 0.3, 1.5); bx('sofa', s - 0.76, c - 5.63, s, c + 5.63, 1.5, 2.8); bx('sofa', s - 7.66, c - 5.63, s, c - 4.87, 1.5, 2.8);
+  bx('sofa', s - 3.66, c + 5.23, s, c + 5.63, 1.5, 2.2); bx('sofa', s - 7.66, c - 5.63, s - 7.26, c - 1.97, 1.5, 2.2);
   bx('dark', 1.5, 19.68, 6.5, 21.85, 0, 2.3); bx('dark', 1.5, 20.71, 6.5, 21.85, 2.3, 4); bx('ceramic', 1.75, 19.71, 6.25, 20.51, 2.3, 2.36); bx('dark', 2.33, 18.31, 5.67, 19.41, 1.4, 1.6); // piano and bench
   bx('stone', 0.92, 7.87, 1.42, 13.88, 0, 4.6); bx('dark', 1.38, 9.2, 1.46, 12.5, 0.9, 2.9); bx('table', 0.92, 7.7, 1.7, 14.05, 4.6, 4.85);
   const tx = 24.11 - d; // middle of the dining table
@@ -532,9 +532,7 @@ function floors(B, o, P) {
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, drop = o.dropSteps ? [[mud, 9.83 + P.py, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, 45.66 - P.inset, 21.84]] : [[mud, 9.83 + P.py, 45.66, 21.84]];
   const sill = 45.66 - (o.dropSteps ? P.inset : 0); drop.push([sill, 18.5, sill + 0.59, 21.5], [mud, P.closet.y[0], P.closet.x[1], 9.83 + P.py]);
-  lay('f1', 0, 'tile', [[0.92, 31.66, 7, 37.67], [20, 29.25, 32, 34.42], ...drop]);
-  const b4 = o.squareCorners ? [0.92, 13.09] : [1.71, 12.55], b3 = o.squareCorners ? [19.5, 32] : [20.63, 31.8];
-  lay('f2', FLOOR2, 'carpet', [[37.5, 12.07, 49.66, 24.83], [50.08, 21.83, 55.08, 26.83], [19.5, 38.08, 32, 51.07], [18.2, 37.07, 22.08, 40.08], [19.5, 38.08, 22.5, 40.08], [0.92, 37.07, 13.09, 51.07], [13.09, 37.07, 17.78, 40.08], [13.5, 40.49, 19.09, 45.12], [13.5, 45.54, 19.09, 51.07], [b4[0], 51.07, b4[1], 52.08], [b3[0], 51.07, b3[1], 52.08]]);
+  lay('f1', 0, 'tile', [[20, 29.25, 32, 34.42], ...drop]);
   lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 16.66], [50.08, 12.07, 55.08, 21.41], [0.92, 31.66, 10.42, 36.66], [22.5, 32.66, 32, 37.66], [37.5, 25.25, 49.66, 32.25], [P.bay5[0] + STUD, 32.25, P.bay5[1] - STUD, 33.25], [50.08, 27.25, 55.08, 32.25]]);
 }
 

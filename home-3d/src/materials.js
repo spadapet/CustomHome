@@ -38,8 +38,35 @@ const ashlar = (col) => canvas(768, 256, (g, w, h) => {
 const shingle = (col) => canvas(512, 512, (g, w, h) => {
   const rows = 14, rh = h / rows; for (let r = 0; r < rows; r++) { let x = -20; while (x < w) { const k = 22 + rnd() * 34; g.fillStyle = shade(col, 0.72 + rnd() * 0.5); g.fillRect(x, r * rh, k, rh); x += k; } g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(0, r * rh, w, 3); }
 });
-const wood = (col) => canvas(512, 512, (g, w, h) => {
-  const n = 10, k = h / n; for (let i = 0; i < n; i++) { let x = -rnd() * 300; while (x < w) { const l = 180 + rnd() * 220; g.fillStyle = shade(col, 0.86 + rnd() * 0.26); g.fillRect(x, i * k, l - 1.5, k - 1.5); x += l; } }
+// Hickory boards 7.5 inches wide, mixing pale sapwood and brown heartwood. Covers HICKORY_FT.
+const HICKORY_FT = [20, 10], HICKORY = '#b58f66';
+const hickory = () => canvas(2048, 2048, (g, w, h) => {
+  const tones = ['#ccae86', '#c6a67b', '#bf9b70', '#b78f64', '#ac8359', '#a0764e', '#946a44'], rows = HICKORY_FT[1] / (7.5 / 12), k = h / rows, ft = w / HICKORY_FT[0];
+  const board = (l) => canvas(Math.ceil(l), k, (b, bw) => {
+    const t = Math.min(tones.length - 1, Math.floor(rnd() * rnd() * 9)), col = shade(tones[t], 0.95 + rnd() * 0.1);
+    b.fillStyle = col; b.fillRect(0, 0, bw, k);
+    const streak = (y, tall, color, alpha) => {
+      const p = rnd() * 6, amp = 2 + rnd() * 5, f = 0.004 + rnd() * 0.008;
+      b.globalAlpha = alpha; b.strokeStyle = color; b.lineWidth = tall; b.beginPath();
+      for (let x = -10; x <= bw + 10; x += 10) b.lineTo(x, y + Math.sin(x * f + p) * amp);
+      b.stroke();
+    };
+    if (rnd() < 0.35) streak(rnd() * k, k * (0.25 + rnd() * 0.35), t < 3 ? tones[5] : tones[1], 0.4); // heartwood and sapwood in one board
+    for (let n = 0; n < 26; n++) streak(rnd() * k, 0.8 + rnd() * 2.4, shade(col, rnd() < 0.75 ? 0.68 : 1.18), 0.16 + rnd() * 0.24);
+    if (rnd() < 0.22) {
+      const x = bw * (0.15 + rnd() * 0.7), y = k * (0.25 + rnd() * 0.5), r = 3 + rnd() * 5;
+      for (const [s, a] of [[2.6, 0.18], [1.7, 0.3], [1, 0.75]]) { b.globalAlpha = a; b.fillStyle = '#4a2f1d'; b.beginPath(); b.ellipse(x, y, r * s * 0.8, r * s, 0, 0, 7); b.fill(); }
+    }
+    b.globalAlpha = 0.55; b.fillStyle = '#3b2617'; b.fillRect(0, k - 2, bw, 2); b.fillRect(bw - 1.5, 0, 1.5, k);
+  });
+  for (let r = 0; r < rows; r++) {
+    const start = rnd() * w;
+    for (let x = 0; x < w;) {
+      let l = (2.5 + rnd() * 4.5) * ft; if (w - x - l < 2.5 * ft) l = w - x;
+      const c = board(l), at = (start + x) % w; g.drawImage(c, at, r * k); if (at + l > w) g.drawImage(c, at - w, r * k);
+      x += l;
+    }
+  }
 });
 const tile = (col, n = 4) => canvas(256, 256, (g, w) => { g.fillStyle = shade(col, 0.75); g.fillRect(0, 0, w, w); const k = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = shade(col, 0.95 + rnd() * 0.1); g.fillRect(i * k + 1.5, j * k + 1.5, k - 3, k - 3); } });
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
@@ -59,7 +86,7 @@ export function createMaterials(aniso) {
     plaster: std({ color: 0xf1eee7 }), cap: std({ color: 0x3c4147 }), leaf: std({ color: 0xffffff, roughness: 0.5 }),
     concrete: std({ map: tex(speckle('#a9a7a1', 0.08), [8, 8], aniso) }), concreteLight: std({ map: tex(speckle('#bcbab4', 0.06), [8, 8], aniso) }), drive: std({ map: tex(speckle('#a3a29d', 0.09), [9, 9], aniso) }),
     walk: std({}), paver: std({ map: tex(tile('#b9b2a5', 4), [6, 6], aniso) }), grass: std({ map: tex(speckle('#6f8a4c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
-    wood: std({ map: tex(wood('#b98a5c'), [5, 5], aniso), roughness: 0.6 }), tile: std({ map: tex(tile('#cdd2d2'), [4, 4], aniso), roughness: 0.4 }), carpet: std({ map: tex(speckle('#c9bfae', 0.07), [4, 4], aniso), roughness: 1 }), tileLight: std({ color: 0xe8ecec, roughness: 0.4 }),
+    wood: std({ map: tex(hickory(), HICKORY_FT, aniso), color: TINT, roughness: 0.6 }), handrail: std({ color: new THREE.Color(HICKORY).multiply(TINT), roughness: 0.6 }), tile: std({ map: tex(tile('#cdd2d2'), [4, 4], aniso), roughness: 0.4 }), tileLight: std({ color: 0xe8ecec, roughness: 0.4 }),
     metal: std({ color: 0x2b2d2f, roughness: 0.4, metalness: 0.6 }), steel: std({ color: 0xb9bdc0, roughness: 0.35, metalness: 0.6 }), dark: std({ color: 0x1f2123, roughness: 0.5 }),
     cabinet: std({ color: 0xe9e6de, roughness: 0.6 }), counter: std({ color: 0x8d8f90, roughness: 0.3 }), ceramic: std({ color: 0xfbfbf9, roughness: 0.25 }), water: std({ color: 0xa9cfdc, roughness: 0.1 }),
     sofa: std({ color: 0x7c8b98, roughness: 1 }), chair: std({ color: 0x54483d }), table: std({ color: 0x7a5233, roughness: 0.6 }), bed: std({ color: 0xaebccb, roughness: 1 }),
@@ -67,6 +94,7 @@ export function createMaterials(aniso) {
     shrub: std({ color: 0x4d6b38, roughness: 1 }), leafy: std({ color: 0x5b7b41, roughness: 1 }), bark: std({ color: 0x6b5646, roughness: 1 }),
   };
   M.shingle.side = THREE.DoubleSide;
+  M.tread = M.wood.clone(); M.tread.map = M.wood.map.clone(); M.tread.map.rotation = Math.PI / 2; // boards run across the stairs
   M.stucco.side = M.trim.side = THREE.DoubleSide;
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };
@@ -84,7 +112,7 @@ export function createMaterials(aniso) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.02, 0.03, 0.05), 0.7 * max(gridLine.x, gridLine.y));
       }`);
   };
-  for (const k of ['wood', 'tile', 'carpet', 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
+  for (const k of ['wood', 'tile', 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
   const setMap = (part, c, ft) => { const m = M[part]; m.map?.dispose(); m.map = tex(c, ft, aniso); m.color.copy(TINT); m.needsUpdate = true; };
   const flat = (part, hex, map = '#ffffff') => M[part].color.copy(over(new THREE.Color(hex), new THREE.Color(map))).multiply(TINT);
   // Paints one part with an entry from COLORS.
