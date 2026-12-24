@@ -29,6 +29,7 @@ export const OPTIONS = [
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'dormerTrim', level: 'all', title: 'Vertical wood trim on the dormers', at: [24, 50, 15], from: [34, 88, 20] },
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
+  { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [34.6, 1.9, 2.7], from: [33.2, 8, 6.8] },
 ];
 export const MUD = { min: 72, max: 96, start: 78 }; // mud room width in inches; the plan has 6'-0"
 export const DINE = { min: 0, max: 36, start: 6 }; // how far the dining room moves toward the fireplace, in inches

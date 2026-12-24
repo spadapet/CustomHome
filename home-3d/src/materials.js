@@ -128,7 +128,7 @@ const clock = () => canvas(384, 108, (g, w, h) => {
 const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); for (const [t, v] of [[0, 255], [0.2, 190], [0.45, 90], [0.7, 28], [1, 0]]) f.addColorStop(t, `rgb(${v},${v},${v})`); g.fillStyle = f; g.fillRect(0, 0, w, w); });
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
-const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93);
+const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55); // the full tint turns pale paint blue in the kitchen
 
 export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
@@ -149,10 +149,10 @@ export function createMaterials(aniso) {
     shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
   // Kitchen
-  const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), grain = oak('#92765a'), across = tex(grain, [4, 8], aniso);
+  const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), OAK = '#92765a', grain = oak(OAK), across = tex(grain, [4, 8], aniso);
   across.rotation = Math.PI / 2;
   Object.assign(M, {
-    oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
+    oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), board: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
     quartz: std({ map: tex(quartzite('#d3c6ae'), [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
     brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.08, 1.12, 1.17), roughness: 0.25, metalness: 0.2 }), ovenGlass: std({ color: new THREE.Color('#7c7f80').multiplyScalar(1.5), roughness: 0.3 }), bezel: std({ color: 0xa9adb0, roughness: 0.4 }),
     speedView: std({ map: tex(ovenView(1012, 352, [0.38, 0.46], []), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }), steamView: std({ map: tex(ovenView(1112, 738, [0.46, 0.22], [0.44, 0.66, 0.85]), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }),
@@ -182,6 +182,12 @@ export function createMaterials(aniso) {
   for (const k of ['wood', 'tile', 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
   const setMap = (part, c, ft) => { const m = M[part]; m.map?.dispose(); m.map = tex(c, ft, aniso); m.color.copy(TINT); m.needsUpdate = true; };
   const flat = (part, hex, map = '#ffffff') => M[part].color.copy(over(new THREE.Color(hex), new THREE.Color(map))).multiply(TINT);
+  const CABINET = ['oak', 'oakAcross', 'oakPanel'], grains = CABINET.map((k) => M[k].map), TOEKICK = over(new THREE.Color('#4a3622'), new THREE.Color(OAK)), SEAM = over(new THREE.Color('#2c2016'), new THREE.Color(OAK));
+  const cabinets = ({ hex, grain: stained }) => {
+    const c = new THREE.Color(hex), tint = stained ? TINT : PAINT_TINT, face = (stained ? over(c, new THREE.Color(OAK)) : c.clone()).multiply(tint);
+    CABINET.forEach((k, i) => { M[k].map = stained ? grains[i] : null; M[k].color.copy(face).multiplyScalar(k === 'oakPanel' ? (stained ? 0.72 : 0.9) : 1); M[k].needsUpdate = true; });
+    for (const [k, tone, plain] of [['oakDark', TOEKICK, 0.4], ['gap', SEAM, 0.2]]) { M[k].color.copy(c).multiply(tint); stained ? M[k].color.multiply(tone) : M[k].color.multiplyScalar(plain); }
+  };
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
     seed = 7; // the same pattern every time, so only the color changes
@@ -192,7 +198,8 @@ export function createMaterials(aniso) {
       const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows), ft = [20, (rows * c.width) / 12];
       setMap('wood', art, ft); setMap('tread', art, ft); M.tread.map.rotation = Math.PI / 2; // boards run across the stairs
       flat('handrail', c.hex);
-    } else flat(part, c.hex, part === 'stucco' ? '#e8e8e8' : undefined);
+    } else if (part === 'cabinets') cabinets(c);
+    else flat(part, c.hex, part === 'stucco' ? '#e8e8e8' : undefined);
   };
   return M;
 }

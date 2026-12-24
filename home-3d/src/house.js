@@ -42,9 +42,9 @@ class Builder {
     this.add(group, mat, g);
   }
   // Rounded or turned shape, centered on a plan point.
-  place(group, mat, geo, x, y, z) {
+  place(group, mat, geo, x, y, z, smooth = true) {
     const p = toWorld(x, y, z);
-    this.add(group, mat, geo.translate(p.x, p.y, p.z), true);
+    this.add(group, mat, geo.translate(p.x, p.y, p.z), smooth);
   }
   // Moves the texture on the piece added last.
   shiftGrain(group, mat, u, v) {
@@ -472,7 +472,7 @@ function furniture(B, o, P) {
   bx('table', tx - 3, -0.29 + ty, tx + 3, 3.05 + ty, 2.3, 2.5); for (const x of [tx - 2.3, tx + 2.3]) bx('table', x - 0.2, 0.9 + ty, x + 0.2, 1.9 + ty, 0, 2.3);
   for (const x of [tx - 1.3, tx + 1.3]) { chair(x, -0.95 + ty, 1); chair(x, 3.7 + ty, -1); }
   chair(tx - 3.65, 1.38 + ty, 1, true); chair(tx + 3.65, 1.38 + ty, -1, true);
-  kitchen(B, P);
+  kitchen(B, P, o);
   counter(39.67 - m, 0.95, 55.08, 3.0); basin(47.5, 2.05, 2.5, 1.5); // prep kitchen
   for (const z of [1.3, 2.8, 4.3, 5.8]) bx('cabinet', CUBBY, 8.2 + P.py, 55.08, 9.25 + P.py, z, z + 0.1);
   const c1 = 9.83 + P.py, c2 = RECESS - 0.5, front = P.closet.y[1] + 0.42; // the cubbies run from the pantry wall, and the first one starts behind the closet
