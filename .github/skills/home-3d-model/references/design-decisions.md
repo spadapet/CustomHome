@@ -52,6 +52,8 @@ anything under "Removed or rejected".
   with a fixed middle keep a crank on each outer unit.
 - The big front windows of the office and guest room have no crank; each has a
   side window that opens. The guest room's is 2 by 4 ft, sill at 4 ft.
+- The garage has three high fixed windows, 6 by 2 ft, sill 6 ft above the house
+  floor: two beside the truck and one in the back storage.
 - The stair window is centered on the second floor level, clear of the stairs.
 - Doors are 8 ft where they fit. The front doors stay 6'-8" because of the arched
   glass above. Office doors open into the room, the master closet door into the
@@ -105,10 +107,14 @@ matches the roof trim.
   directions, two monitors each; an elliptical, loveseat, rug and plant.
 - **Entry:** round brass mirror, umbrella basket, leather bench, patterned rug
   and one picture. No table or lamp.
-- **Garage:** workbench, lawn mower, shop vac and hung rakes and snow shovel on
-  the wall in front of the blue car. Keep the way to the mud room door clear.
-  Five bikes in the back storage, two on the floor and three hung. Cars about
-  1 ft in from the garage doors.
+- **Garage:** workbench in the left corner in front of the BMW, then lawn mower
+  and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
+  to the mud room door clear. Five bikes on the floor of the back storage, two
+  adult and three teenager size, none hung. EV charger on the inside of the
+  pillar between the garage doors.
+- **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), 2026 GMC
+  Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
+  doors. The owner gave no truck color; dark gray was chosen. No logos.
 - **Master suite:** queen bed under a high picture window; tub built in with
   tile; tall brass mirror in the closet between the bath door and the clothes.
 - **Bedrooms 2 to 4:** full bed, one nightstand and a desk. Closets reach the

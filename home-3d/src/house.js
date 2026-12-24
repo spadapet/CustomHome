@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH, TRUCK } from './plan.js';
+import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
@@ -9,6 +9,7 @@ import { garageDoors } from './garage.js';
 import { columns } from './columns.js';
 import { doors } from './doors.js';
 import { baseboards } from './baseboards.js';
+import { vehicles } from './vehicles.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -301,27 +302,6 @@ function stairs(B, o) {
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
 }
 
-// Parked nose in, with the tail 1 ft from the inside of the garage door.
-function vehicle(B, x, truck) {
-  const g = 'furn', L = truck ? TRUCK.length : 15.8, W = truck ? TRUCK.width : 6.1, y0 = 45.32 - L, z = GARAGE_FLOOR, m = truck ? 'truck' : 'car';
-  const bx = (mat, a, b, y1, y2, z1, z2) => B.box(g, mat, x + a, x + b, y0 + y1, y0 + y2, z + z1, z + z2);
-  const h = W / 2;
-  if (truck) {
-    bx(m, -h, h, 0, 5.2, 1.4, 3.9); bx(m, -h, h, 5.2, 13.2, 1.4, 4.1); bx(m, -h, -h + 0.3, 13.2, L, 1.4, 4.2); bx(m, h - 0.3, h, 13.2, L, 1.4, 4.2);
-    bx(m, -h, h, L - 0.3, L, 1.4, 4.2); bx('dark', -h + 0.02, h - 0.02, 13.2, L - 0.02, 1.42, 2.4);
-    bx('carGlass', -h + 0.35, h - 0.35, 6, 13, 4.1, 5.9); bx(m, -h + 0.3, h - 0.3, 6.5, 13, 5.9, 6.25);
-    for (const y of [9.6]) { bx(m, -h + 0.3, -h + 0.4, y - 0.15, y + 0.15, 4.1, 5.95); bx(m, h - 0.4, h - 0.3, y - 0.15, y + 0.15, 4.1, 5.95); }
-    bx('dark', -h + 0.6, h - 0.6, -0.08, 0.05, 2, 3.5); bx(m, -h - 0.6, -h, 6.1, 6.4, 4.1, 4.8); bx(m, h, h + 0.6, 6.1, 6.4, 4.1, 4.8);
-  } else {
-    bx(m, -h, h, 0, L, 0.8, 2.7); bx('carGlass', -h + 0.35, h - 0.35, 4.6, 13.6, 2.7, 4.2); bx(m, -h + 0.5, h - 0.5, 5.8, 12.4, 4.2, 4.5);
-    bx(m, -h - 0.4, -h, 4.9, 5.2, 2.7, 3.2); bx(m, h, h + 0.4, 4.9, 5.2, 2.7, 3.2);
-  }
-  const r = truck ? 1.35 : 1.1;
-  for (const y of [L * 0.17, L * 0.8]) for (const s of [-1, 1]) {
-    const c = new THREE.CylinderGeometry(r, r, 0.8, 24); c.rotateZ(Math.PI / 2); const q = toWorld(x + s * (h - 0.35), y0 + y, z + r); c.translate(q.x, q.y, q.z); B.add(g, 'dark', c);
-  }
-}
-
 function shrub(B, x, y, r) {
   const s = new THREE.IcosahedronGeometry(r, 2), p = s.attributes.position;
   for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), k = 1 + 0.07 * Math.sin(a * 9 + x) * Math.cos(b * 8 + y) + 0.05 * Math.sin(c * 13); p.setXYZ(i, a * k, b * k * 0.85, c * k); }
@@ -425,7 +405,7 @@ export function createHouse(materials) {
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
     garageDoors(B, P, o.garageDoor, o.doors);
-    B.section('vehicles', [P.garage.mid], () => { vehicle(B, P.garage.mid[0], false); vehicle(B, P.garage.mid[1], true); });
+    vehicles(B, P.garage);
     B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [], () => yard(B)); B.section('patio', [P.d, P.dz], () => patio(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);

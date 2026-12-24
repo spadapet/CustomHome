@@ -255,7 +255,8 @@ export function createMaterials(aniso) {
     metal: std({ color: 0x2b2d2f, roughness: 0.4, metalness: 0.6 }), steel: std({ color: 0xb9bdc0, roughness: 0.35, metalness: 0.6 }), dark: std({ color: 0x1f2123, roughness: 0.5 }),
     cabinet: std({ color: 0xe9e6de, roughness: 0.6 }), counter: std({ color: 0x8d8f90, roughness: 0.3 }), ceramic: std({ color: 0xfbfbf9, roughness: 0.25 }), water: std({ color: 0xa9cfdc, roughness: 0.1 }),
     sofa: std({ color: 0x7c8b98, roughness: 1 }), chair: std({ color: 0x54483d }), table: std({ color: 0x7a5233, roughness: 0.6 }), bed: std({ color: 0xaebccb, roughness: 1 }),
-    car: std({ color: 0x5b7286, roughness: 0.35, metalness: 0.4 }), truck: std({ color: 0x8c2f2b, roughness: 0.35, metalness: 0.4 }), carGlass: std({ color: 0x20262b, roughness: 0.1, metalness: 0.5 }),
+    car: std({ color: 0x5b7286, roughness: 0.35, metalness: 0.4 }), truck: std({ color: 0x8c2f2b, roughness: 0.35, metalness: 0.4 }), carGlass: std({ color: 0x20262b, roughness: 0.1, metalness: 0.5 }), carPaint: std({ color: new THREE.Color('#eeeeec').multiply(new THREE.Color().setRGB(1.46, 1.53, 1.62)), roughness: 0.3 }), truckPaint: std({ color: new THREE.Color('#585c5f').multiply(SHINY_TINT), roughness: 0.32, metalness: 0.25 }), carSeam: std({ color: 0x3a3d40, roughness: 0.8 }), tire: std({ color: 0x1a1a1b, roughness: 0.95 }),
+    headlamp: std({ color: 0xf2f6f8, emissive: 0xdfeaf2, emissiveIntensity: 0.45, roughness: 0.2 }), taillamp: std({ color: 0xa81812, emissive: 0x8a0d08, emissiveIntensity: 0.4, roughness: 0.25 }), caliper: std({ color: 0x1f5fae, roughness: 0.4 }), led: std({ color: 0x4fd08a, emissive: 0x38c878, emissiveIntensity: 1 }),
     shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
   // Kitchen

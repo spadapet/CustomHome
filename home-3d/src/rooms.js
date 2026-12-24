@@ -152,8 +152,8 @@ function elliptical(s) { // faces the rear windows, 5'-5" x 1'-10"
 
 function garage(F, spot) {
   const g = GARAGE_FLOOR, r = dice(67);
-  { // workbench with a pegboard, in front of the car
-    const s = spot(40.9, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
+  { // workbench with a pegboard, in the corner in front of the car
+    const s = spot(35.62, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     for (const u of [-2.3, -1.25]) s.round('basket', u - 0.45, u + 0.45, 0.3, 1.7, 0.7, 1.55, 0.05); s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('slat', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); for (let i = 0; i < 9; i++) { const u = -2.5 + i * 0.62, z = 6.1 - (i % 3) * 0.12; s.beam(['rust', 'walnut', 'dark'][i % 3], [u, 0.14, z], [u, 0.14, z - 0.55], 0.11); s.beam('bar', [u, 0.14, z - 0.5], [u, 0.14, z - 1.1 - (i % 2) * 0.35], 0.06); if (i % 4 === 1) s.round('metal', u - 0.27, u + 0.27, 0.08, 0.24, z - 1.3, z - 1.08, 0.03); }
     for (let i = 0; i < 5; i++) s.rod(['amber', 'crystal', 'steel'][i % 3], -2.6 + i * 0.34, 0.35, 3.15, 3.5, 0.12); s.round('dark', 1.7, 2.5, 0.5, 1.1, 3.15, 3.55, 0.05); s.rod('bar', 0.6, 1.7, 3.15, 3.55, 0.12);
@@ -162,15 +162,14 @@ function garage(F, spot) {
     const s = spot(46.27, 13.5, RIGHT, g); for (const u of [-3.5, 0, 3.5]) for (const v of [0.08, 1.52]) s.box('metal', u - 0.05, u + 0.05, v - 0.05, v + 0.05, 0, 7);
     for (const z of [0.4, 2.3, 4.2, 6.1]) { s.box('board', -3.5, 3.5, 0.04, 1.58, z, z + 0.08); for (const v of [0.05, 1.55]) s.beam('metal', [-3.5, v, z - 0.04], [3.5, v, z - 0.04], 0.07, 0.14); for (let i = 0; i < 4; i++) { const u = -2.62 + i * 1.75, h = 0.9 + r() * 0.35, c = ['denim', 'charcoal', 'sage', 'basket'][Math.floor(r() * 4)]; if (r() < 0.12) continue; s.round(c, u - 0.72, u + 0.72, 0.15, 1.45, z + 0.08, z + 0.08 + h, 0.06); s.round(c === 'basket' ? 'boucle' : 'dark', u - 0.76, u + 0.76, 0.11, 1.49, z + 0.08 + h, z + 0.17 + h, 0.03); } }
   }
-  mower(spot(34.75, 23.75, RIGHT, g)); shopVac(spot(37.1, 23.45, FRONT, g)); yardTools(spot(34.6, 22.42, FRONT, g));
-  // Five bikes: two small ones on the floor, and three hung by the front wheel at staggered heights so the handlebars clear.
-  for (const [x, k, c] of [[54.35, 0.76, 'car'], [53.05, 0.66, 'truck']]) bike(spot(x, 9.62 + 2.87 * k, REAR, g), k, c);
-  for (const [y, z, k, c] of [[14.85, 3.6, 0.94, 'moss'], [16.05, 4.45, 1, 'charcoal'], [17.2, 3.6, 1, 'rust']]) bike(spot(55.08, y, LEFT, g), k, c, z);
+  mower(spot(40.75, 23.75, RIGHT, g)); shopVac(spot(43.25, 23.45, FRONT, g)); yardTools(spot(40.6, 22.42, FRONT, g)); leafBlower(spot(43.6, 22.42, FRONT, g));
+  // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
+  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i * 1.1, 12.55, i % 2 ? FRONT : REAR, g), k, c));
 }
 
-// Stands on its wheels, or hangs on the wall with its middle at height `hung`. Points are [across, along, up from the tires].
-function bike(s, k, c, hung) {
-  const at = ([l, a, h]) => (hung ? [l * k, h * k + 0.03, hung + a * k] : [l * k, a * k, h * k]), beam = (m, p, q, t) => s.beam(m, at(p), at(q), t);
+// Points are [across, along, up from the tires], for a bike 5'-9" long.
+function bike(s, k, c) {
+  const at = ([l, a, h]) => [l * k, a * k, h * k], beam = (m, p, q, t) => s.beam(m, at(p), at(q), t);
   const R = 1.12, a = [0, -1.75, R], b = [0, 1.75, R], seat = [0, -0.65, 2.55], head = [0, 1.25, 2.6], crank = [0, -0.2, 0.95];
   for (const w of [a, b]) {
     const [u, v, z] = at(w), ring = (m, r, t, n) => s.put(m, new THREE.TorusGeometry(r, t, n, 36).rotateY(Math.PI / 2), u, v, z); ring('dark', R * k - 0.07, 0.07, 8); ring('bar', R * k - 0.17, 0.03, 6);
@@ -180,8 +179,15 @@ function bike(s, k, c, hung) {
   beam('bar', head, [0, 1.12, 3.05], 0.07); beam('bar', [-0.75, 1.05, 3.1], [0.75, 1.05, 3.1], 0.07); for (const e of [-0.68, 0.68]) beam('leather', [e - 0.14, 1.03, 3.1], [e + 0.14, 1.03, 3.1], 0.11);
   beam('bar', seat, [0, -0.72, 2.85], 0.07); const p = at([-0.2, -1.15, 2.83]), q = at([0.2, -0.3, 3]); s.round('leather', p[0], q[0], p[1], q[1], p[2], q[2], 0.07);
   const [, v, z] = at(crank); s.put('bar', new THREE.CylinderGeometry(0.28 * k, 0.28 * k, 0.05, 20).rotateZ(Math.PI / 2), 0.09, v, z);
-  if (hung) { const top = hung + 2.87 * k - 0.24; s.box('metal', -0.12, 0.12, 0, 0.04, top - 0.35, top + 0.35); s.beam('metal', [0, 0, top - 0.05], [0, 1.35 * k, top - 0.05], 0.05); s.beam('metal', [0, 1.35 * k, top - 0.07], [0, 1.35 * k, top + 0.14], 0.05); }
-  else beam('metal', crank, [-0.42 / k, -0.35, 0], 0.05);
+  beam('metal', crank, [-0.42 / k, -0.35, 0], 0.05);
+}
+
+// Cordless leaf blower on a hook, nozzle down.
+function leafBlower(s) {
+  s.box('board', -0.35, 0.35, 0.01, 0.09, 5.6, 5.9); s.beam('metal', [0, 0.08, 5.75], [0, 0.42, 5.75], 0.05); s.beam('metal', [0, 0.42, 5.73], [0, 0.42, 5.86], 0.05);
+  for (const [p, q] of [[[0, 0.62, 5.05], [0, 0.6, 5.62]], [[0, 0.6, 5.62], [0, 0.3, 5.66]], [[0, 0.3, 5.66], [0, 0.26, 5.05]]]) s.beam('dark', p, q, 0.12);
+  s.round('moss', -0.3, 0.3, 0.12, 0.76, 4.5, 5.15, 0.14); s.round('dark', -0.2, 0.2, 0.62, 0.9, 4.6, 5.05, 0.05); s.put('dark', new THREE.CylinderGeometry(0.22, 0.22, 0.05, 20).rotateZ(Math.PI / 2), 0.3, 0.42, 4.82);
+  s.lathe('dark', 0, 0.42, 2.75, [[0.001, 0], [0.11, 0], [0.13, 0.1], [0.15, 1.0], [0.2, 1.75], [0.001, 1.75]], 20); s.round('dark', -0.2, 0.2, 0.33, 0.51, 2.6, 2.9, 0.05);
 }
 
 // Push mower with its handle folded up. `v` runs from the back of the deck to the front.

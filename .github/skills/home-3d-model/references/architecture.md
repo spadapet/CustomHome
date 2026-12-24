@@ -96,6 +96,10 @@ These have their own coordinates. Check them after moving a wall:
 - `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
   baths, washers, lamps, art, baskets, plants and rugs. `dice(seed)` gives
   repeatable variety.
+- `vehicles.js`: `body()` makes a car from curves by distance from the nose
+  (`top`, `belt`, `plan`, `bow`) and mirrors it. Lights, grilles and seams are flat
+  outlines laid on it with `nose`, `tail`, `flank` and `pane`; give them at least
+  0.012 ft of offset, or they flicker.
 
 ## Exterior styles
 
