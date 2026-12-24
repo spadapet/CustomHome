@@ -104,6 +104,41 @@ These have their own coordinates. Check them after moving a wall:
   outlines laid on it with `nose`, `tail`, `flank` and `pane`; give them at least
   0.012 ft of offset, or they flicker.
 
+## Walking around (`walk.js`)
+
+- `setView('walk')` starts it and `stopWalk()` in `main.js` ends it; both rebuild,
+  because `o.walk` turns each door leaf into its own section (`B.hang`,
+  `house.moving`) that `openDoor` turns, and adds the 'ceilings' section (group
+  `lids`). Outside a walk doors are fixed parts and there are no ceilings.
+- Heading 0 faces the rear and turns right in radians. Eyes are at 5.3 ft; walking
+  is 5.2 and running 12 feet per second.
+- Controller (standard layout): left stick or D-pad walks, right stick looks,
+  triggers or a left stick click run, Y changes view, B leaves, Menu starts or
+  leaves. Keys: WASD and up/down walk, left/right and Q/E turn, Shift runs, V
+  changes view, Esc leaves. Dragging looks, and a click locks the mouse. On touch
+  the left half walks and the right half looks.
+- `solid.js` cuts the house into 1/8 ft cells with a row of bits for height. Each
+  mesh's cells are kept, so an option only works out what was redrawn.
+  `free(x, y, z)` is room to stand, `floor(x, y, z)` the ground within a step,
+  `reach` how far a line goes. The basement stairs are blocked on purpose.
+- `getReady()` in `main.js` works out the cells and builds the mirror programs in
+  idle moments after loading. Without it, starting takes about a second.
+- Indoors the sun is softer, the sky brighter and the glass clearer. `w.stop()`
+  puts all of it back.
+- Ceilings hang just under the roof's edge boards, whose bottom is `PLATE2` - 0.32.
+  Higher, and thin lines show through upstairs.
+
+### The person
+
+- `person.cjs` in `scripts` bakes `person.bin` (gzip) and `person.webp` from
+  MakeHuman, whose shapes and clothes are CC0 (public domain): the `base.obj`,
+  skeleton, weights and targets from the makehuman repository, and
+  `makehuman_system_assets_cc0.zip` from files.makehumancommunity.org, unpacked in
+  `pack\`. It is 5.74 ft tall. Hair `short04` does not load; `short02` is used.
+- It unpacks the first time third person is used. `step` moves 21 bones along
+  walking or running curves, then fits each leg to the ground under its foot,
+  which is what makes stairs work. The curves set the stride, so feet do not slide.
+
 ## Exterior styles
 
 - `garage.js`: `door()` has helpers `board, line, rings, pane, cells, section,
@@ -142,4 +177,4 @@ These have their own coordinates. Check them after moving a wall:
 - In Colors and Dormers, Up and Down on a dropdown apply each choice at once and
   Alt+Down opens the list. Other dropdowns behave as the browser does.
 - `window.home3d` (for scripts): `state, setView, setLevel, rebuild, look, paint,
-  OPTIONS, COLORS, dormers, camera, controls, scene, renderer, redraw`.
+  OPTIONS, COLORS, dormers, camera, controls, scene, renderer, redraw, walk, house`.

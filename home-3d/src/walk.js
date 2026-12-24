@@ -1,0 +1,142 @@
+// Walking around the house, seen through the walker's eyes or from behind. An Xbox controller, the keyboard and the mouse all work at once.
+import * as THREE from 'three';
+import { CX, CY, toWorld } from './builder.js';
+import { FLOOR2, CEIL, GRADE, PLATE2 } from './plan.js';
+import { Solid, STEP_UP } from './solid.js';
+import { openDoor } from './doors.js';
+import { createPerson } from './person.js';
+import { createMirrors } from './mirrors.js';
+
+const EYE = 5.3, WALK = 5.2, RUN = 12, TURN = 2.5, FAR = 130; // feet, feet per second, turns in radians per second, and how far from the house the walk goes
+const FOLLOW = 7.5, FOV = 64, DROP = 3;
+const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [24, 27, FLOOR2, -1.2] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
+const KEYS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] }, TURNS = { ArrowLeft: -1, KeyQ: -1, ArrowRight: 1, KeyE: 1 };
+const HINTS = {
+  keys: 'W A S D to walk, arrows or drag to turn, Shift to run, V to change view',
+  pad: 'Left stick to walk, right stick to look, trigger to run, Y to change view, B to exit',
+  touch: 'Drag on the left to walk, on the right to look',
+};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (dt, rate) => 1 - Math.exp(-dt * rate), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, enter, leave }) {
+  const solid = new Solid(), keys = new Set(), at = { x: 0, y: 0, z: 0 }, speed = [0, 0], person = createPerson(scene, redraw, (x, y, z) => solid.floor(x, y, z)), opened = new Map(), clear = { color: new THREE.Color(0xc9d6d8), opacity: 0.13, metalness: 0.1 };
+  const bright = lights.map(([light, inside]) => [light, light.intensity, inside]); // softer sun and more even light indoors
+  const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), w = { on: false, third: false, at, solid, person }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0;
+
+  w.start = (level) => {
+    if (w.on) return; const [x, y, z, h] = STARTS[level]; Object.assign(at, { x, y, z }); yaw = facing = h; pitch = 0; eye = z; speed.fill(0); keys.clear(); opened.clear(); away = FOLLOW; indoors = level === 'all' ? 0 : 1;
+    w.on = true; stale = true; w.fresh = false; const { color, opacity, metalness } = materials.glass; dark ??= { color: color.clone(), opacity, metalness }; bar.hidden = false; show(); tell(matchMedia('(pointer: coarse)').matches ? 'touch' : pads().length ? 'pad' : 'keys', true);
+  };
+  w.stop = () => { if (!w.on) return; w.on = false; bar.hidden = true; person.visible = false; mirrors.stop(); if (document.pointerLockElement) document.exitPointerLock(); glass(0); opened.clear(); camera.rotation.set(0, 0, 0); };
+  w.changed = () => { stale = true; if (w.on) mirrors.changed(); }; // the house was drawn again
+  w.view = (third) => { w.third = third; if (third) pitch = Math.min(pitch, -0.12); show(); redraw(); };
+  const show = () => bar.querySelectorAll('[data-walk]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.walk === (w.third ? 'third' : 'first'))));
+  function tell(kind, again) { if (kind === shown && !again) return; shown = kind; hint.textContent = HINTS[kind]; hint.classList.remove('gone'); clearTimeout(fade); fade = setTimeout(() => hint.classList.add('gone'), 9000); }
+  const glass = (k) => { const g = materials.glass; if (!dark) return; for (const [light, a, b] of bright) light.intensity = a + (b - a) * k; g.color.lerpColors(dark.color, clear.color, k); g.opacity = dark.opacity + (clear.opacity - dark.opacity) * k; g.metalness = dark.metalness + (clear.metalness - dark.metalness) * k; };
+  const pads = () => [...(navigator.getGamepads?.() ?? [])].filter((p) => p?.connected);
+
+  // Keyboard and mouse.
+  const typing = (e) => /^(SELECT|INPUT|TEXTAREA|OPTION|SUMMARY)$/.test(e.target.tagName);
+  addEventListener('keydown', (e) => {
+    if (!w.on || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'Escape') { if (performance.now() - freed > 300 && !typing(e)) leave(); return; }
+    if (typing(e)) return;
+    if (KEYS[e.code] || TURNS[e.code] || e.key === 'Shift') { keys.add(e.key === 'Shift' ? 'Shift' : e.code); tell('keys'); e.preventDefault(); }
+    else if (e.code === 'KeyV' && !e.repeat) w.view(!w.third);
+  });
+  addEventListener('keyup', (e) => keys.delete(e.key === 'Shift' ? 'Shift' : e.code)); addEventListener('blur', () => keys.clear());
+  const turnBy = (x, y) => { yaw = wrap(yaw + x); pitch = clamp(pitch + y, w.third ? -1.1 : -1.4, w.third ? 0.5 : 1.4); redraw(); };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!w.on) return; document.activeElement?.blur(); canvas.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'touch' && e.clientX < innerWidth / 2 && !touch) { touch = { id: e.pointerId, x: e.clientX, y: e.clientY, move: [0, 0] }; tell('touch'); } else drag = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0 };
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!w.on) return;
+    if (document.pointerLockElement === canvas) turnBy(e.movementX * 0.0024, -e.movementY * 0.0024);
+    else if (touch?.id === e.pointerId) touch.move = [(e.clientX - touch.x) / 60, (touch.y - e.clientY) / 60];
+    else if (drag?.id === e.pointerId) { const x = e.clientX - drag.x, y = e.clientY - drag.y; drag.far += Math.abs(x) + Math.abs(y); drag.x = e.clientX; drag.y = e.clientY; turnBy(-x * 0.005, y * 0.005); }
+  });
+  const lift = (e) => {
+    if (touch?.id === e.pointerId) touch = null; if (drag?.id !== e.pointerId) return;
+    if (w.on && e.type === 'pointerup' && drag.far < 4 && e.pointerType === 'mouse' && !document.pointerLockElement) canvas.requestPointerLock?.()?.catch?.(() => {}); drag = null; // a click lets the mouse look around freely
+  };
+  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+  document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) freed = performance.now(); });
+  bar.addEventListener('click', (e) => { const v = e.target.closest('button')?.dataset.walk; if (!v) return; e.target.blur(); if (v === 'exit') leave(); else w.view(v === 'third'); });
+
+  // A stick's tilt, with no response near its center.
+  const stick = (p, i) => { const x = p.axes[i] ?? 0, y = p.axes[i + 1] ?? 0, l = Math.hypot(x, y), k = l < 0.18 ? 0 : Math.min(1, (l - 0.18) / 0.77) / l; return [x * k, y * k]; };
+  // Reads the controllers and keys: how to move (right, forward), how to turn, and whether to run.
+  function read() {
+    const move = [0, 0], look = [0, 0]; let run = keys.has('Shift');
+    for (const p of pads()) {
+      const down = (i) => p.buttons[i]?.pressed || p.buttons[i]?.value > 0.35, was = held[p.index] ?? {}, hit = (i) => down(i) && !was[i], a = stick(p, 0), b = stick(p, 2);
+      if (hit(9)) { if (w.on) leave(); else enter(); } else if (w.on && hit(1)) leave(); else if (w.on && hit(3)) w.view(!w.third);
+      held[p.index] = Object.fromEntries([1, 3, 9].map((i) => [i, down(i)]));
+      move[0] += a[0] + down(15) - down(14); move[1] += -a[1] + down(12) - down(13); look[0] += b[0] * Math.abs(b[0]) ** 0.5; look[1] -= b[1] * Math.abs(b[1]) ** 0.5; run ||= down(6) || down(7) || down(10);
+      if (w.on && (a[0] || a[1] || b[0] || b[1])) tell('pad');
+    }
+    for (const k of keys) { if (KEYS[k]) { move[0] += KEYS[k][0]; move[1] += KEYS[k][1]; } if (TURNS[k]) look[0] += TURNS[k] * 0.8; }
+    if (touch) { move[0] += touch.move[0]; move[1] += touch.move[1]; }
+    const l = Math.hypot(...move); if (l > 1) { move[0] /= l; move[1] /= l; }
+    return { move, look, run };
+  }
+
+  // Takes one short step, sliding along whatever is in the way. Returns how far it went.
+  function step(dx, dy) {
+    const l = Math.hypot(dx, dy); if (l < 1e-5) return 0;
+    for (const a of [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2, 1.4, -1.4]) {
+      const c = Math.cos(a), s = Math.sin(a), k = a ? c : 1, x = at.x + (dx * c - dy * s) * k, y = at.y + (dx * s + dy * c) * k, z = solid.floor(x, y, at.z);
+      if (at.z - z > DROP || Math.hypot(x - CX, y - CY) > FAR || !solid.free(x, y, z)) continue; Object.assign(at, { x, y, z }); return l * k;
+    }
+    return 0;
+  }
+  // If the house changed around the walker, moves to the nearest open spot.
+  function settle() {
+    solid.build(house.groups); stale = false; at.z = solid.floor(at.x, at.y, at.z);
+    for (let r = 0; r < 12; r += 0.25) for (let a = 0; a < 6.28; a += r ? 0.5 / Math.max(r, 0.5) : 7) { const x = at.x + r * Math.cos(a), y = at.y + r * Math.sin(a), z = solid.floor(x, y, at.z); if (Math.abs(z - at.z) < STEP_UP + 0.1 && solid.free(x, y, z)) { Object.assign(at, { x, y, z }); return; } }
+  }
+  // Doors open for someone who walks or looks toward them from close by, and close again behind them.
+  function swing(dt, all) {
+    let moving = false; const go = Math.hypot(...speed), [hx, hy] = go > 0.5 ? speed.map((v) => v / go) : [Math.sin(yaw), -Math.cos(yaw)];
+    for (const d of house.moving) {
+      const x = d.at[0] - at.x, y = d.at[1] - at.y, l = Math.hypot(x, y), was = opened.get(d.name) ?? { t: 0, want: false }, near = Math.abs(d.at[2] - at.z) < 3, size = d.garage ? 2 : 1;
+      if (all) was.want = true; else if (!near || l > (was.want ? 7.5 : 5 + go * 0.25) * size) was.want = false;
+      else if (l < 1.6 * size) was.want = true; else { const toward = (x * hx + y * hy) / l > (l < 3.5 * size ? 0.5 : 0.75); was.want = was.want ? toward || l < 4 * size : toward && solid.reach([at.x, at.y, at.z + 4], [x / l, y / l, 0], l) > l - 0.9; }
+      const t = clamp(was.t + (was.want ? dt : -dt) * (d.garage ? 0.45 : 1.7), 0, 1); if (t !== was.t || was.leaves !== d.leaves) { openDoor(d, t * t * (3 - 2 * t)); moving = true; } was.t = t; was.leaves = d.leaves; opened.set(d.name, was);
+    }
+    return moving;
+  }
+  const inside = () => at.z > -1.8 && (at.z > 5 || (at.x > 0.4 && at.x < 55.6 && at.y > (at.x > 16.8 - house.plan.d && at.x < 31.4 - house.plan.d ? -4.6 + house.plan.dz : 0.4) && at.y < (at.x > 32.6 ? 46.6 : 51.6))) && !(house.plan.rooms2.some(([n]) => n === 'DECK') && at.z > 9 && at.x > 32.6 && at.y > 32.9);
+
+  function place(dt) {
+    const c = Math.cos(pitch), look = [Math.sin(yaw) * c, -Math.cos(yaw) * c, Math.sin(pitch)];
+    if (w.third) {
+      const from = [at.x, at.y, Math.min(eye + 5.95, inside() ? (at.z < 5 ? CEIL : PLATE2) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
+      away = room < away ? room : away + (room - away) * ease(dt, 4); camera.position.copy(toWorld(...from.map((v, i) => v - look[i] * away)));
+    } else camera.position.copy(toWorld(at.x, at.y, eye + EYE));
+    camera.rotation.set(pitch, -yaw, 0, 'YXZ'); person.visible = w.third && away > 1.7;
+    return w.third && away < FOLLOW - 0.02 && dt > 0 ? away : 0;
+  }
+
+  // Moves everything on by `dt` seconds. `all` keeps every door open.
+  w.tick = (dt, all) => {
+    const { move, look, run } = read(); if (!w.on) return; if (stale) { settle(); eye = at.z; redraw(); }
+    if (look[0] || look[1]) turnBy(look[0] * TURN * dt, look[1] * TURN * 0.6 * dt);
+    const s = Math.sin(yaw), c = Math.cos(yaw), top = run ? RUN : WALK, k = ease(dt, 11);
+    [move[0] * c + move[1] * s, move[0] * s - move[1] * c].forEach((v, i) => { speed[i] += (v * top - speed[i]) * k; if (Math.abs(speed[i]) < 0.03) speed[i] = 0; });
+    const want = Math.hypot(...speed), n = Math.max(1, Math.ceil((want * dt) / 0.25)); let went = 0; for (let i = 0; i < n && want; i++) went += step((speed[0] * dt) / n, (speed[1] * dt) / n);
+    const real = dt ? went / dt : 0, rise = at.z - eye; eye = Math.abs(rise) < 0.004 ? at.z : eye + rise * ease(dt, 10);
+    if (want > 0.3) { const d = wrap(Math.atan2(speed[0], -speed[1]) - facing); facing = wrap(facing + d * ease(dt, 9)); if (Math.abs(d) > 0.01) redraw(); }
+    const inn = clamp(indoors + (inside() ? dt : -dt) * 3, 0, 1); if (inn !== indoors || w.fresh !== true) { indoors = inn; glass(indoors); w.fresh = true; redraw(); }
+    const doors = swing(dt, all), before = away; place(dt); if (went || rise || doors || Math.abs(before - away) > 0.002) redraw();
+    if (mirrors.step(at.x, at.y, at.z)) redraw();
+    if (w.third && person.step(dt, { x: at.x, y: at.y, z: eye, floor: at.z, facing, speed: real })) redraw();
+  };
+  // Does the slow work of starting ahead of time, a little in each idle moment.
+  w.prepare = (enough) => solid.prepare(house.groups, enough);
+  // Goes straight to a spot, for tests and pictures.
+  w.go = (x, y, z, h = yaw, p = pitch) => { if (stale) settle(); Object.assign(at, { x, y, z: solid.floor(x, y, z) }); eye = at.z; yaw = facing = h; pitch = p; away = FOLLOW; speed.fill(0); indoors = +inside(); w.fresh = false; redraw(); };
+  w.doors = opened; w.keys = keys; w.step = step; Object.defineProperty(w, 'heading', { get: () => yaw });
+  return w;
+}

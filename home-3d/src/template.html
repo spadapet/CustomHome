@@ -22,6 +22,8 @@ h2{font-size:16px;font-weight:600;margin:0;white-space:nowrap}.now{flex:1;min-wi
 button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
 #home{text-decoration:none}button:hover,#home:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
 :focus-visible{outline:3px solid #e39a2d;outline-offset:2px}
+.wide{grid-column:1/-1}
+#walk{position:fixed;left:0;right:0;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}#walk[hidden]{display:none}#walk>div{display:flex;gap:6px;pointer-events:auto}#hint{margin:0 10px;padding:4px 12px;border-radius:6px;background:#ffffffe0;font-size:14px;text-align:center;transition:opacity .6s}#hint.gone{opacity:0}body:not(.closed) #walk{left:340px}
 .row{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}select{width:100%}
 .c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.c:last-child{padding-bottom:0}
 .c input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--on)}:is(.c, .field) button{font-weight:400;padding:1px 8px;min-height:26px;font-size:13px}
@@ -34,16 +36,17 @@ option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
 .note{font-size:13px;color:var(--soft);margin:6px 0}
 #title{position:fixed;right:24px;top:16px;font-size:20px;font-weight:600}
-@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:8px;border-right:0;border-top:1px solid var(--line)}#title{font-size:16px;top:56px}}
+@media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:8px;border-right:0;border-top:1px solid var(--line)}body:not(.closed) #walk{left:0;bottom:calc(46vh + 10px)}#title{font-size:16px;top:56px}}
 </style>
 </head>
 <body>
 <div id="view"></div>
 <div id="bar"><a id="home" href="../index.html">Home</a><button id="toggle" aria-expanded="true" aria-controls="panel">Hide panel</button></div>
 <div id="title" hidden></div>
+<div id="walk" hidden><p id="hint" role="status"></p><div role="group" aria-label="Walk around"><button data-walk="first">First person</button><button data-walk="third">Third person</button><button data-walk="exit">Exit</button></div></div>
 <aside id="panel">
   <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h2>View</h2><span class="now" id="now-view"></span></summary><div>
-  <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button></div>
+  <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="walk" class="wide">Walk around</button></div>
   <p class="note">Drag to turn, right-drag to move, scroll to zoom.</p>
   </div></details>
   <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20H4V4h16v16h-4M4 12h5M13 12h7M13 12V8"/></svg><h2>Look inside</h2><span class="now" id="now-inside"></span></summary><div>

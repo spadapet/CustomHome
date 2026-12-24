@@ -88,6 +88,7 @@ function write(part, p, index, smooth, turned) {
   }
 }
 
+const plan = ([x, y, z = 0]) => new THREE.Vector3(x, z, y), hinge = (from, to) => plan(from).cross(plan(to)).normalize();
 const spot = new THREE.Vector3();
 const CUBE = Int8Array.from(new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attributes.position.array, Math.sign), corners = new Float32Array(CUBE.length);
 
@@ -125,10 +126,16 @@ export class Builder {
   // Pieces keep the texture they have before the turn. Turns can be used inside one another.
   swing(pin, from, to, degrees, draw, move) {
     if (!degrees && !move) return draw();
-    const v = ([x, y, z = 0]) => new THREE.Vector3(x, z, y), at = toWorld(pin[0], pin[1], pin[2] ?? 0), before = this.pose;
-    const m = new THREE.Matrix4().makeTranslation(at).multiply(new THREE.Matrix4().makeRotationAxis(v(from).cross(v(to)).normalize(), (degrees * Math.PI) / 180)).multiply(new THREE.Matrix4().makeTranslation(at.negate()));
-    if (move) m.multiply(new THREE.Matrix4().makeTranslation(v(move)));
+    const at = toWorld(pin[0], pin[1], pin[2] ?? 0), before = this.pose;
+    const m = new THREE.Matrix4().makeTranslation(at).multiply(new THREE.Matrix4().makeRotationAxis(hinge(from, to), (degrees * Math.PI) / 180)).multiply(new THREE.Matrix4().makeTranslation(at.negate()));
+    if (move) m.multiply(new THREE.Matrix4().makeTranslation(plan(move)));
     this.pose = before ? before.clone().multiply(m) : m; try { draw(); } finally { this.pose = before; }
+  }
+  // A door leaf, turned by `degrees` when `open`. While someone walks around, `leaves` is a list, and each leaf becomes a closed section of its own that `openDoor` can turn.
+  hang(pin, from, to, degrees, open, draw) {
+    if (!this.leaves) return this.swing(pin, from, to, open ? degrees : 0, draw);
+    const name = `${this.door} ${this.leaves.length}`; this.section(name, [pin, from, to, this.doorway], draw);
+    this.leaves.push({ meshes: this.sections.get(name).meshes, pin: toWorld(pin[0], pin[1], 0), axis: hinge(from, to), turn: (degrees * Math.PI) / 180 });
   }
   // Draws something moved by [x, y, z] feet, like an open drawer.
   slide(move, draw) { this.swing([0, 0, 0], [1, 0, 0], [0, 1, 0], 0, draw, move); }

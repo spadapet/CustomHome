@@ -11,6 +11,7 @@ import { createHouse } from './house.js';
 import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
+import { createWalk } from './walk.js';
 
 const $ = (s) => document.querySelector(s);
 const state = { options: { ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', columnStyle: 'groove', fireplace: 'ledge', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } }, colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
@@ -36,7 +37,8 @@ const sunDir = new THREE.Vector3(0.48, 0.72, 0.62).normalize();
 }
 const sun = new THREE.DirectionalLight(0xffeed6, 2.3);
 sun.position.copy(sunDir).multiplyScalar(120);
-scene.add(sun, new THREE.HemisphereLight(0xf6f4ef, 0xc4bba8, 2.0));
+const sky = new THREE.HemisphereLight(0xf6f4ef, 0xc4bba8, 2.0);
+scene.add(sun, sky);
 
 const persp = new THREE.PerspectiveCamera(38, 1, 0.5, 900), ortho = new THREE.OrthographicCamera(-50, 50, 50, -50, 0.5, 900);
 let camera = persp;
@@ -145,7 +147,7 @@ function drawLabels() {
 }
 
 function rebuild() {
-  waiting = false; house.update(state.options, state.roofAngle, state.maxHeight);
+  waiting = false; house.update({ ...state.options, walk: walk.on }, state.roofAngle, state.maxHeight);
   refresh(); drawMarks();
   const area = house.plan.living.map(Math.round), { windows } = house.plan;
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Whole house', area[0] + area[1], windows[0] + windows[1]]]
@@ -161,11 +163,11 @@ function rebuild() {
 
 function refresh() {
   redraw();
-  const g = house.groups, L = state.level, elev = state.view !== '3d' && state.view !== 'top';
+  const g = house.groups, walking = state.view === 'walk', L = walking ? 'all' : state.level, elev = !!VIEWS[state.view];
   g.roof.visible = L === 'all'; g.roofLow.visible = L !== '1';
   g.f2.visible = L !== '1'; g.cap2.visible = L === '2'; g.furn2.visible = L !== '1' && state.furniture;
   g.cap1.visible = L === '1'; g.furn.visible = state.furniture;
-  g.base.visible = !elev;
+  g.base.visible = !elev; g.lids.visible = walking; walk.changed();
   labels.visible = state.labels && L !== 'all' && !elev;
   if (labels.visible) drawLabels();
   labels.children.forEach((s) => {
@@ -176,9 +178,9 @@ function refresh() {
   // Elevations are lit from over the viewer's shoulder so every side reads clearly.
   const d = elev ? VIEWS[state.view].dir : null;
   sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
-  scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : 190; scene.fog.far = elev ? 1e6 : 420;
+  scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
-  document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === L));
+  document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
   $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent; $('#now-inside').textContent = $(`[data-level="${L}"]`).textContent;
   $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
@@ -216,11 +218,21 @@ function buildPrograms() {
   renderer.compile(all, persp, scene);
 }
 
+// Gets the walk ready while nothing else is going on. Mirrors draw the room without the screen's color conversion, which takes programs of its own.
+function getReady() {
+  const idle = window.requestIdleCallback ?? ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 60)); let programs = false;
+  idle(function more(time) {
+    if (!programs) { programs = true; const plain = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); renderer.setRenderTarget(plain); buildPrograms(); renderer.setRenderTarget(null); plain.dispose(); return idle(more); }
+    if (!walk.on && !walk.prepare(() => time.timeRemaining() < 3)) idle(more);
+  });
+}
+
 let flight = null, framed = true; // framed: the camera is still where a view button put it
 function fly(pos, target) { flight = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target }; }
 function useCamera(c) { camera = c; controls.object = c; }
 
 function setView(name, instant) {
+  if (name === 'walk') return startWalk(); if (stopWalk()) instant = true;
   state.view = name; framed = true; if (VIEWS[name]) state.level = 'all'; // elevations show the whole outside
   const v = VIEWS[name], w = innerWidth, h = innerHeight - panelHeight(), pad = panelWidth();
   if (v || name === 'top') {
@@ -246,7 +258,7 @@ const home = () => {
 const panelHeight = () => (!document.body.classList.contains('closed') && innerWidth < 760 ? innerHeight * 0.46 : 0);
 const panelWidth = () => (document.body.classList.contains('closed') || innerWidth < 760 ? 0 : 340);
 
-function setLevel(l) { state.level = l; framed = true; if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else refresh(); }
+function setLevel(l) { const walked = stopWalk(); state.level = l; framed = true; if (walked) return setView('3d', true); if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else refresh(); }
 
 // The panel covers the left edge (the bottom on narrow screens), so the picture is centered in the space left over.
 function frame() {
@@ -256,7 +268,7 @@ function frame() {
 }
 
 function look(c) {
-  framed = false;
+  stopWalk(); framed = false;
   if (state.view !== '3d') { state.view = '3d'; useCamera(persp); controls.enableRotate = true; persp.position.copy(home().pos); }
   state.level = c.level; refresh(); drawMarks(); fly(toWorld(...c.from), toWorld(...c.at));
 }
@@ -285,7 +297,7 @@ function ui() {
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
     else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW, GARAGE_VIEW, COLUMN_VIEW].find((c) => c.id === b.dataset.look));
     else if (b.id === 'resetColors') resetColors();
-    else if (b.id === 'toggle') { const c = document.body.classList.toggle('closed'); b.setAttribute('aria-expanded', !c); b.textContent = c ? 'Show panel' : 'Hide panel'; resize(); }
+    else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
   });
   document.addEventListener('change', (e) => {
     const t = e.target;
@@ -327,7 +339,7 @@ function declutter() {
     if (s.visible) placed.push(b);
   }
 }
-function resize() { if (state.view === '3d') frame(); else setView(state.view); }
+function resize() { if (state.view === '3d' || walk.on) frame(); else setView(state.view); }
 addEventListener('resize', resize);
 renderer.domElement.addEventListener('webglcontextrestored', redraw);
 controls.addEventListener('change', redraw); // zooming moves the camera at once, before the next frame
@@ -336,15 +348,28 @@ controls.addEventListener('start', () => { flight = null; framed = false; });
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; walk.tick(dt, state.options.doors);
   if (waiting) { rebuild(); afterRebuild?.(); }
   if (flight) {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
-  controls.update();
+  if (!walk.on) controls.update();
   if (!drawn) { drawn = true; declutter(); renderer.render(scene, camera); }
 });
 
-ui(); resetColors(); buildPrograms(); rebuild(); frame(); setView('3d', true);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, get camera() { return camera; }, controls, scene, renderer, redraw };
+// Walking around uses the same camera with a wider, closer view, and every part of the house at once.
+const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walk'), hint: $('#hint'), redraw, enter: () => setView('walk'), leave: () => setView('3d', true) });
+let panelWasOpen = false;
+function showPanel(open) { document.body.classList.toggle('closed', !open); const b = $('#toggle'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide panel' : 'Show panel'; }
+function lens(fov, near) { persp.fov = fov; persp.near = near; frame(); }
+function startWalk() {
+  if (walk.on) return; const from = VIEWS[state.view] ? 'all' : state.level; flight = null; useCamera(persp); controls.enabled = false; document.activeElement?.blur();
+  state.view = 'walk'; walk.start(from); panelWasOpen = !document.body.classList.contains('closed'); showPanel(false); lens(64, 0.12); rebuild();
+}
+function stopWalk() {
+  if (!walk.on) return false; walk.stop(); controls.enabled = true; state.view = '3d'; if (panelWasOpen) showPanel(true); lens(38, 0.5); rebuild(); return true;
+}
+
+ui(); resetColors(); buildPrograms(); rebuild(); frame(); setView('3d', true); setTimeout(getReady, 1200);
+window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, house };

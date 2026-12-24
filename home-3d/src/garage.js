@@ -128,7 +128,9 @@ function door(B, [a, b], wall, style, first) {
   })[style]();
 }
 
-export function garageDoors(B, P, style, open) {
-  const { doors, face } = P.garage;
+// While someone walks around, returns the two doors as separate sections for `openDoor` to move.
+export function garageDoors(B, P, style, open, walk) {
+  const { doors, face, mid } = P.garage;
+  if (walk) return doors.map((d, i) => { const name = `garage door ${i}`; B.section(name, [d, face, style], () => door(B, d, face, style, i === 0)); return { name, at: [mid[i], face, GARAGE_FLOOR], garage: true, leaves: [{ meshes: B.sections.get(name).meshes, roll: face }] }; });
   B.section('garage doors', [doors, face, style, open], () => raise(B, face, open, () => doors.forEach((d, i) => door(B, d, face, style, i === 0))));
 }

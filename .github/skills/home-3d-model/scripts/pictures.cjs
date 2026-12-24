@@ -6,6 +6,9 @@
 //   { "at": [x,y,z], "from": [x,y,z], "fov": 45, "near": 0.2, "level": "all" | "1" | "2",
 //     "opt": { "deck": true }, "set": { "roofAngle": 60 }, "look": "tudor", "dormer": { "walls": "ledge" },
 //     "colors": { "walls": "Sage" }, "paint": { "brick": 3, "walls": "Sea Salt" }, "name": "caption" }
+// A shot taken while walking has `walk` instead of `at` and `from`:
+//   { "walk": [x,y,z,heading,pitch], "third": true, "keys": ["KeyW"], "ticks": 40 }, plus `at` and `from` to see the person from elsewhere, or `beside` ([x,y,z] from the person's feet)
+// Heading 0 faces the rear and turns right, in radians. `keys` are held for that many thirtieths of a second first.
 // Points are plan feet: x left to right, y rear to front, z up. Add 10.27 to z for second-floor rooms.
 const fs = require('node:fs');
 const { open, parse } = require('./page.cjs');
@@ -32,16 +35,16 @@ const script = `
       for (const [part, name] of Object.entries(t.colors ?? {})) H.dormers.color(part, name);
       for (const [part, c] of Object.entries(t.paint ?? {})) { const i = typeof c === 'number' ? c : H.COLORS[part].findIndex((e) => e.name === c); if (!H.COLORS[part][i]) throw new Error('No ' + part + ' color ' + c); H.paint(part, i); }
       if (t.dormer || t.colors) H.dormers.apply();
-      H.rebuild(); H.setLevel(t.level ?? 'all');
-      const c = H.camera.clone(); c.clearViewOffset(); c.aspect = ${W / H}; c.fov = t.fov ?? 45; c.near = t.near ?? 0.2; c.far = 2000;
-      c.position.set(...world(t.from)); c.lookAt(...world(t.at)); c.updateProjectionMatrix(); c.updateMatrixWorld();
+      H.rebuild(); if (t.walk) { H.setView('walk'); H.walk.view(!!t.third); H.walk.go(...t.walk); for (const k of t.keys ?? []) H.walk.keys.add(k); if (t.third) await H.walk.person.ready(); for (let i = 0; i < (t.ticks ?? 40); i++) H.walk.tick(1 / 30, s.options.doors); H.walk.keys.clear(); if (t.beside) { const p = H.walk.at, [a, b, c] = t.beside; t.at = [p.x, p.y, p.z + 2.8]; t.from = [p.x + a, p.y + b, p.z + c]; } } else H.setLevel(t.level ?? 'all');
+      const c = H.camera.clone(); c.clearViewOffset(); c.aspect = ${W / H}; if (!t.walk || t.from) { c.fov = t.fov ?? 45; c.near = t.near ?? 0.2; c.far = 2000; c.position.set(...world(t.from)); c.lookAt(...world(t.at)); }
+      c.updateProjectionMatrix(); c.updateMatrixWorld();
       H.renderer.setSize(${W}, ${H}, false); H.renderer.render(H.scene, c);
-      const img = new Image(); img.src = H.renderer.domElement.toDataURL('image/jpeg', 0.92); box.append(tile(img)); await img.decode();
+      const copy = Object.assign(document.createElement('canvas'), { width: ${W}, height: ${H} }); copy.getContext('2d').drawImage(H.renderer.domElement, 0, 0, ${W}, ${H}); box.append(tile(copy)); // copied at once, because waiting for an image to decode can use up the time
     } catch (e) { box.textContent = e.stack; box.style.color = '#f66'; }
     if (t.name) { const n = document.createElement('div'); n.textContent = t.name; n.style.cssText = 'position:absolute;left:0;bottom:0;background:#000a;padding:4px 8px'; box.append(n); }
   }
   if (document.body.dataset.error) { sheet.textContent = document.body.dataset.error; sheet.style.color = '#f66'; }
 `;
 const rows = Math.ceil(shots.length / 2);
-open(script, { html: options.html, gpu: options.gpu, png, size: [1600, Math.round(rows * (798 * H) / W + (rows - 1) * 4)], budget: 15000 + shots.length * 3000 });
+open(script, { html: options.html, gpu: options.gpu, png, size: [1600, Math.round(rows * (798 * H) / W + (rows - 1) * 4)], budget: 15000 + shots.length * 3000 + (shots.some((t) => t.third) ? 60000 : 0) });
 console.log(png);

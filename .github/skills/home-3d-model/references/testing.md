@@ -16,6 +16,11 @@ top of the script. The common ones:
   over to later shots. `opt` skips the panel's own handler, so after changing
   `columnStyle` add `"paint": { "columns": 0 }`.
 
+- `walk`: `[x, y, floor, heading, pitch]`, seen by someone walking. `third` shows
+  the person, `keys` and `ticks` walk first, for example
+  `{"walk":[16.6,70,-1.9,0,0],"third":true,"keys":["KeyW"],"ticks":40}`. Add `at`
+  and `from`, or `beside` (feet from the person), to watch from elsewhere.
+
 Good views:
 
 | What | at | from | Other |
@@ -55,11 +60,18 @@ done([...new Set([...after].filter(([k, v]) => before.get(k) !== v).map(([k]) =>
 It prints `doors 1`, `garage doors` and `doors 2`. After a refactor that should
 change nothing, compare each mesh's positions before and after.
 
+For a walk, `H.setView('walk')`, then `H.walk.go(x, y, floor, heading, pitch)`, add
+to `H.walk.keys` and call `H.walk.tick(0.03)` as often as needed; `H.walk.at` is the
+result. Wait for `H.walk.person.ready()` with `--budget 900000` when the person
+matters. To test the controller, replace `navigator.getGamepads`. After changing
+walls, furniture or `solid.js`, flood fill from the driveway with `H.walk.step` or
+`solid.free` and check that every room is reached.
+
 ## Traps
 
 - Headless time is simulated: durations read as 0 and animations barely run. To
-  measure speed, serve the page, time it in a real browser window and end with
-  `gl.readPixels`.
+  measure speed, serve the page to headless Edge without `--virtual-time-budget`, send
+  the times back with `fetch`, and end with `gl.readPixels`.
 - `look()` animates the camera, so do not take a picture right after it.
 - Faint light lines at joints come from software drawing. Try `--gpu` before
   fixing them.

@@ -374,6 +374,14 @@ function floors(B, o, P) {
   lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 16.66], [50.08, 12.07, 55.08, 21.41], [0.92, 31.66, 10.42, 36.66], [22.5, 32.66, 32, 37.66], [37.5, 25.25, 49.66, 32.25], [P.bay5[0] + STUD, 32.25, P.bay5[1] - STUD, 33.25], [50.08, 27.25, 55.08, 32.25]]);
 }
 
+// Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.
+function ceilings(B, o, P) {
+  const w = o.stairs ? 4.5 : 4, y0 = 21.91, y1 = 31.24 - w, x1 = 11.58, x0 = 4.91 + 70 / 12, lay = (z, list) => list.forEach(([a, b, c, d]) => B.box('lids', 'ceiling', a, c, b, d, z, z + 0.03));
+  lay(CEIL - 0.02, [[0.4, 0.4, 39.6, y0], [16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4], [39.6, 0.4, 55.6, 9.7 + P.py], [39.6, 9.7 + P.py, 46.2, 22.4], [46.2, 9.7 + P.py, 55.6, 22.4], [32.3, 22.4, 55.6, 46.7], [x1, y0, 32.3, 31.24], [x0, y1, x1, 31.24], [0.4, 31.24, 32.3, 51.6]]);
+  lay(PLATE2 - 0.35, [[0.4, 0.4, 32.6, 51.6], [32.6, 0.4, 37.6, 32.8], [37.6, 11.6, 55.6, 32.8], ...[P.bay3, P.bay4].map(([a, b]) => [a, 51.6, b, 52.6]), [P.bay5[0], 32.8, P.bay5[1], 33.8]]);
+  for (const [a, b, c, d] of [[x1 - 0.03, 11.78, y0, y1], [0.92, x1, y0 - 0.12, y0 + 0.08], [x0 - 0.11, x0 + 0.09, y1 - 0.06, 31.24], [x0, 11.78, y1 - 0.06, y1 + 0.14]]) B.box('lids', 'ceiling', a, b, c, d, CEIL - 0.02, FLOOR2 + 0.03); // edge of the stair opening
+}
+
 // Upper roof: one hip per maximal rectangle of the second-floor outline. When the full slope would pass `maxHeight`,
 // it stops at `knee` and a low-slope shingled cap carries on to a ridge at the maximum. Returns the ridge height.
 function roof(B, P, o, roofAngle, maxHeight) {
@@ -392,7 +400,7 @@ function roof(B, P, o, roofAngle, maxHeight) {
 }
 
 export function createHouse(materials) {
-  const groups = Object.fromEntries(['ground', 'site', 'base', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
+  const groups = Object.fromEntries(['ground', 'site', 'base', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
   const house = { groups };
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade.
   house.update = (o, roofAngle, maxHeight) => {
@@ -400,11 +408,12 @@ export function createHouse(materials) {
     B.start();
     B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
-    baseboards(B, P); doors(B, P, o.doors, arc);
+    baseboards(B, P); const swinging = doors(B, P, o, arc);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
-    garageDoors(B, P, o.garageDoor, o.doors);
+    const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling] : [];
+    if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => ceilings(B, o, P));
     vehicles(B, P.garage);
     B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [], () => yard(B)); B.section('patio', [P.d, P.dz], () => patio(B, P));
 

@@ -1,6 +1,6 @@
 ---
 name: home-3d-model
-description: "Use when changing, checking or explaining the 3D home in home-3d (the interactive 3D elevation and floor plan): roof, dormers, garage doors, porch columns, windows, doors, rooms, furniture, kitchen, colors, materials, camera views, the side panel, performance or its build."
+description: "Use when changing, checking or explaining the 3D home in home-3d (the interactive 3D elevation and floor plan): roof, dormers, garage doors, porch columns, windows, doors, rooms, furniture, kitchen, colors, materials, camera views, walking around in first or third person, controller and keyboard controls, the side panel, performance or its build."
 ---
 
 # The 3D home in `home-3d`
@@ -91,6 +91,10 @@ commit so the next session starts with the truth.
 | `mudroom.js` | Mud room cubbies and shelving tower |
 | `tools.js` | Garage pegboards, shelves and tools |
 | `vehicles.js` | The two cars and the EV charger |
+| `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
+| `solid.js` | What a walker stands on and bumps into |
+| `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
+| `mirrors.js` | Mirrors that show the room during a walk |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
@@ -153,6 +157,12 @@ commit so the next session starts with the truth.
 - **Moving a wall:** changing `plan.js` moves the wall, its trim and most
   baseboards, but not everything. See "What does not follow the plan" in
   [architecture](references/architecture.md).
+
+- **Something new to walk past:** nothing to do; `solid.js` reads the finished
+  meshes. A new section people walk on must be added to its `GROUND` list, or
+  its edges block them. Then check that the rooms can still be reached.
+- **Another person:** run `scripts\person.cjs`; its source files are listed at
+  "The person" in [architecture](references/architecture.md).
 
 ## Traps
 

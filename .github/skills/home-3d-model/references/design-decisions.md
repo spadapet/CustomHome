@@ -135,6 +135,14 @@ matches the roof trim.
 - **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass;
   woven wood shades.
 
+## Walking around
+
+- Asked for: first person first, third person as a choice, with an average size
+  person; Xbox controller and keyboard; upstairs, downstairs and outside.
+- Chosen here: doors and garage doors open for the walker and close behind, no
+  jumping, no going down the basement stairs, and one line of controls that fades
+  after 9 seconds. The person is a man in a denim shirt and jeans.
+
 ## Removed or rejected
 
 Fabric drapes, mud room wicker baskets and bench cushion, office library shelves and plant, entry table and lamp, loft game table,
