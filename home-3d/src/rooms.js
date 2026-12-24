@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
 import { cubbies } from './mudroom.js';
+import { toolWall } from './tools.js';
 import { pieces, FACING } from './pieces.js';
 import { dice } from './shapes.js';
 
@@ -111,7 +112,7 @@ function first(B, F, P, o) {
     F.closet(10.46, 31.66, FRONT, [[3.04, 'long'], [3.04, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
-  B.section('garage', [], () => garage(F, spot));
+  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR)));
 }
 
 // White-backed open shelves, stocked. `s` faces the room.
@@ -145,7 +146,7 @@ function garage(F, spot) {
   { // workbench with a pegboard, in the corner in front of the car
     const s = spot(35.62, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     for (const u of [-2.3, -1.25]) s.round('basket', u - 0.45, u + 0.45, 0.3, 1.7, 0.7, 1.55, 0.05); s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
-    s.box('slat', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); for (let i = 0; i < 9; i++) { const u = -2.5 + i * 0.62, z = 6.1 - (i % 3) * 0.12; s.beam(['rust', 'walnut', 'dark'][i % 3], [u, 0.14, z], [u, 0.14, z - 0.55], 0.11); s.beam('bar', [u, 0.14, z - 0.5], [u, 0.14, z - 1.1 - (i % 2) * 0.35], 0.06); if (i % 4 === 1) s.round('metal', u - 0.27, u + 0.27, 0.08, 0.24, z - 1.3, z - 1.08, 0.03); }
+    s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); for (let i = 0; i < 9; i++) { const u = -2.5 + i * 0.62, z = 6.1 - (i % 3) * 0.12; s.beam(['rust', 'walnut', 'dark'][i % 3], [u, 0.14, z], [u, 0.14, z - 0.55], 0.11); s.beam('bar', [u, 0.14, z - 0.5], [u, 0.14, z - 1.1 - (i % 2) * 0.35], 0.06); if (i % 4 === 1) s.round('metal', u - 0.27, u + 0.27, 0.08, 0.24, z - 1.3, z - 1.08, 0.03); }
     for (let i = 0; i < 5; i++) s.rod(['amber', 'crystal', 'steel'][i % 3], -2.6 + i * 0.34, 0.35, 3.15, 3.5, 0.12); s.round('dark', 1.7, 2.5, 0.5, 1.1, 3.15, 3.55, 0.05); s.rod('bar', 0.6, 1.7, 3.15, 3.55, 0.12);
   }
   { // steel shelving

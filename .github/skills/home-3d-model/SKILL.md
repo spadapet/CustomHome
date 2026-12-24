@@ -89,6 +89,7 @@ commit so the next session starts with the truth.
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
 | `mudroom.js` | Mud room cubbies and shelving tower |
+| `tools.js` | Garage pegboards, shelves and tools |
 | `vehicles.js` | The two cars and the EV charger |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |

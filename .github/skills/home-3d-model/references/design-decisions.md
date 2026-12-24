@@ -118,7 +118,9 @@ matches the roof trim.
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
   to the mud room door clear. Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. EV charger on the inside of the
-  pillar between the garage doors.
+  pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
+  pegboards and two 16" shelves above them, with saws, drills and other tools.
+  Its floor stays clear for the car door.
 - **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), white 2026
   GMC Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
   doors. No logos.

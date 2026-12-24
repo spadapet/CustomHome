@@ -83,6 +83,9 @@ const treads = (hex) => canvas(2048, 1536, (g, w, h) => {
   });
 });
 const tile = (col, n = 4) => canvas(256, 256, (g, w) => { g.fillStyle = shade(col, 0.75); g.fillRect(0, 0, w, w); const k = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = shade(col, 0.95 + rnd() * 0.1); g.fillRect(i * k + 1.5, j * k + 1.5, k - 3, k - 3); } });
+// Pegboard, one foot square with a hole every inch.
+const pegs = (col) => canvas(384, 384, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); g.fillStyle = shade(col, 0.32); for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { g.beginPath(); g.arc((i + 0.5) * w / 12, (j + 0.5) * h / 12, 4.5, 0, 7); g.fill(); } });
+
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
 
 // Straight-grained oak, 4 ft wide and 8 ft along the grain. Everything is drawn twice across the edges, so it repeats cleanly.
@@ -281,7 +284,7 @@ export function createMaterials(aniso) {
   Object.assign(M, {
     mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),
     travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
-    slat: wooden('#a5774d'), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
+    slat: wooden('#a5774d'), pegboard: mapped('#ffffff', '#ffffff', pegs('#b98f62'), [1, 1]), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
     firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(),
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }), candle: tinted('#e9dcc0', { roughness: 0.6 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),

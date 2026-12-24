@@ -98,6 +98,7 @@ These have their own coordinates. Check them after moving a wall:
   repeatable variety.
 - `mudroom.js`: `cubbies(s, F, P)` draws the whole mud room wall. `u` is the plan's y
   and `v` comes out toward the room. Its shoes, wire baskets and duffels are local.
+- `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.
 - `vehicles.js`: `body()` makes a car from curves by distance from the nose
   (`top`, `belt`, `plan`, `bow`) and mirrors it. Lights, grilles and seams are flat
   outlines laid on it with `nose`, `tail`, `flank` and `pane`; give them at least
