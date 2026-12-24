@@ -21,11 +21,11 @@ export function living(B, P, o) {
   const back = 17.08 - P.d; // back of the couch, in line with the dining room wall
   const tip = Math.max(back - 7.66, 5.6); // the couch's side section shortens when it would crowd the fire
 
-  fireplace(o.fireplace); rug(); couch(); chairs(); lampTable(); shades(); corner(); piano();
+  fireplace(o.fireplace); rug(); couch(); chairs(); lampTable(); shades(); tree(); blankets(); piano();
 
-  // A 6 ft wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
+  // A 42-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
   function fireplace(style) {
-    const w = 3.75, f = 3, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72;
+    const w = 3.75, f = 1.75, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72;
     const parts = (put) => { // the face around the opening
       put(c - w, c + w, 0, z1); put(c - w, c - f, z1, z2); put(c + f, c + w, z1, z2); put(c - w, c + w, z2, HIGH);
     };
@@ -60,16 +60,16 @@ export function living(B, P, o) {
     box(trim, x1, x2, c - f - t, c + f + t, z1 - t, z1 + 0.02); box(trim, x1, x2, c - f - t, c + f + t, z2 - 0.02, z2 + t); for (const s of [-1, 1]) box(trim, x1, x2, ...[c + s * (f + t), c + s * (f - 0.02)].sort((a, b) => a - b), z1, z2);
     const mid = (deep + face) / 2, bed = z1 + 0.1, r = dice(11);
     box('ember', mid - 0.1, mid + 0.1, c - f + 0.22, c + f - 0.22, bed, bed + 0.025);
-    for (let i = 0; i < 95; i++) { const q = 0.035 + r() * 0.045, s = new THREE.IcosahedronGeometry(q, 0); s.scale(1, 0.75, 1); s.rotateY(r() * 6); put(r() < 0.3 ? 'ember' : 'char', s, mid - 0.32 + r() * 0.62, c - f + 0.15 + r() * (2 * f - 0.3), bed + 0.02, false); }
-    for (let i = 0; i < 8; i++) {
-      const y = c - f + 0.5 + (i * (2 * f - 1)) / 7, a = (r() - 0.5) * 1.1, l = 0.34 + r() * 0.14, z = bed + 0.11 + r() * 0.05, x = mid + (r() - 0.5) * 0.2;
+    for (let i = 0; i < 58; i++) { const q = 0.035 + r() * 0.045, s = new THREE.IcosahedronGeometry(q, 0); s.scale(1, 0.75, 1); s.rotateY(r() * 6); put(r() < 0.3 ? 'ember' : 'char', s, mid - 0.32 + r() * 0.62, c - f + 0.15 + r() * (2 * f - 0.3), bed + 0.02, false); }
+    for (let i = 0; i < 5; i++) {
+      const y = c - f + 0.5 + (i * (2 * f - 1)) / 4, a = (r() - 0.5) * 1.1, l = 0.34 + r() * 0.14, z = bed + 0.11 + r() * 0.05, x = mid + (r() - 0.5) * 0.2;
       B.beam(G, i % 3 ? 'driftwood' : 'char', [x - Math.sin(a) * l, y - Math.cos(a) * l, z], [x + Math.sin(a) * l, y + Math.cos(a) * l, z + (r() - 0.3) * 0.14], 0.085 + r() * 0.03);
     }
     const sheet = (x, u, tall) => B.decal(G, 'flame', [[c - f + 0.12, bed, u, 0], [c + f - 0.12, bed, u + 1, 0], [c + f - 0.12, bed + tall, u + 1, 1], [c - f + 0.12, bed + tall, u, 1]].map(([y, z, p, q]) => ({ p: [x, y, z], uv: [p, q] })));
-    glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 3.6, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.1, 1, 0.85);
-    glow('z', bed + 0.004, [deep, face], [c - f, c + f], [mid, c], 1.2, 3.8, 'fireGlow');
+    glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 2.3, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.1, 1, 0.85);
+    glow('z', bed + 0.004, [deep, face], [c - f, c + f], [mid, c], 1.2, 2.4, 'fireGlow');
     const edge = style === 'plaster' ? face + 0.42 : face;
-    glow('z', 0.055, [edge, face + 5], [c - 5.5, c + 5.5], [face, c], 4.4, 5.2, 'fireGlow'); if (style === 'plaster') glow('z', 0.785, [face, edge], [c - 4.7, c + 4.7], [face, c], 2, 4.4, 'fireGlow');
+    glow('z', 0.055, [edge, face + 5], [c - 5.5, c + 5.5], [face, c], 4, 3.9, 'fireGlow'); if (style === 'plaster') glow('z', 0.785, [face, edge], [c - 4.7, c + 4.7], [face, c], 2, 3.4, 'fireGlow');
 
     if (style !== 'slab') sconces();
 
@@ -225,18 +225,47 @@ export function living(B, P, o) {
     for (let i = 0; i < w.units; i++) drop('x', w.a + i * u + (i ? post : 0.05), w.a + (i + 1) * u - (i < w.units - 1 ? post : 0.05), w.h);
   }
 
-  // Tall leafy plant in the rear corner, and a basket of blankets beside the fire.
-  function corner() {
-    const x = 2.35, y = 2.35, r = dice(17), pot = 0.02;
-    lathe('basket', x, y, pot, [[0.001, 0], [0.55, 0], [0.68, 0.3], [0.7, 0.75], [0.62, 1.15], [0.56, 1.15], [0.5, 1.0], [0.001, 1.0]]);
-    for (const [dx, dy, h] of [[0.1, 0.05, 5.6], [-0.16, 0.12, 4.6], [0.05, -0.17, 3.7]]) {
-      const top = [x + dx * 3.2, y + dy * 3.2, pot + h]; B.beam(G, 'walnut', [x + dx, y + dy, pot + 0.95], top, 0.05);
-      for (let i = 0; i < 17; i++) {
-        const t = 0.36 + (i / 17) * 0.66, a = i * 2.4 + dx * 20, q = 0.42 + r() * 0.2, leaf = new THREE.SphereGeometry(0.34, 10, 6), base = [x + dx, y + dy, pot + 0.95].map((v, k) => v + (top[k] - v) * t);
-        leaf.scale(1, 0.07, 0.62); leaf.rotateZ(0.35 + r() * 0.35); leaf.rotateY(-a); // droops slightly outward from the stem
-        put(i % 3 ? 'fig' : 'olive', leaf, base[0] + Math.cos(a) * q, base[1] + Math.sin(a) * q, base[2] + 0.12);
+  // Christmas tree in the rear corner, 7'-6" tall, with an angel on top.
+  function tree() {
+    const x = 2.78, y = 2.78, foot = 0.85, top = 7.5, wide = 1.72, r = dice(41), turn = 2.39996; // golden angle, so nothing lines up
+    const reach = (z) => wide * ((top - z) / (top - foot)) ** 0.88, at = (a, q, z) => [x + Math.cos(a) * q, y + Math.sin(a) * q, z];
+    lathe('basket', x, y, 0, [[0.001, 0], [0.92, 0], [0.76, 0.62], [0.72, 0.62], [0.72, 0.5], [0.001, 0.5]]); rod('walnut', x, y, 0.4, foot + 0.2, 0.12); rod('pineDark', x, y, foot, top - 0.2, 0.05);
+    lathe('pineDark', x, y, foot - 0.1, [[0.001, 0], [wide * 0.62, 0.12], [0.001, top - foot - 0.25]]);
+    const n = 430; // each branch is two crossed sheets, plus a drooping tip that faces outward
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) ** 1.45, z = top - 0.12 - (1 - t) * (top - foot - 0.12), q = reach(z) * (0.86 + r() * 0.24) + 0.08, a = i * turn + r() * 0.3, l = Math.min(q, 1.0), s = 0.13 + l * 0.27, drop = 0.1 + (1 - t) * 0.16 - t * 0.2;
+      const base = at(a, q - l, z + drop * 0.6), tip = at(a, q, z - drop * 0.4), side = [-Math.sin(a) * s, Math.cos(a) * s, 0], up = [0, 0, s * 0.8];
+      const sheet = (p1, p2, v) => B.decal(G, 'pine', [[p1, -1, 0, 0], [p1, 1, 1, 0], [p2, 1, 1, 1], [p2, -1, 0, 1]].map(([p, k, u, w]) => ({ p: p.map((c, d) => c + v[d] * k), uv: [u, w] })));
+      sheet(base, tip, side); sheet(base, tip, up); sheet(at(a, q * 0.72 - 0.03, z + s * 1.1), at(a, q * 0.97, z - s * 0.9), side);
+    }
+    for (let i = 0; i < 190; i++) { const z = foot + 0.05 + (top - foot - 0.35) * (1 - Math.sqrt(1 - i / 190)) , p = at(i * 0.36, reach(z) * 0.97 + 0.03, z); put('lamp', new THREE.IcosahedronGeometry(0.026, 1), ...p); }
+    for (let i = 0; i < 72; i++) {
+      const z = foot + 0.1 + (top - foot - 0.75) * (1 - Math.sqrt(1 - i / 72)), k = 0.075 + r() * 0.045 - (z / top) * 0.02, [bx, by, bz] = at(i * turn + 0.5, reach(z) * 0.98 + 0.02, z - 0.06);
+      put(['brass', 'bauble', 'pearl', 'brass', 'bauble', 'copper'][i % 6], new THREE.SphereGeometry(k, 14, 10), bx, by, bz); rod('brass', bx, by, bz + k - 0.01, bz + k + 0.03, 0.016);
+    }
+    angel(x, y, top - 0.22);
+  }
+  // Drawn facing +z, then turned to face the room.
+  function angel(x, y, z) {
+    const add = (m, g, dx, dy, dz) => { g.translate(dx, dy, dz); g.rotateY(Math.PI / 4); put(m, g, x, y, z); };
+    const turned = (pts) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 24);
+    const limb = (m, p, q, r) => { const a = new THREE.Vector3(...p), b = new THREE.Vector3(...q), d = b.clone().sub(a), g = new THREE.CapsuleGeometry(r, d.length(), 4, 10); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); add(m, g, ...a.add(b).multiplyScalar(0.5).toArray()); };
+    add('pearl', turned([[0.001, 0], [0.27, 0], [0.265, 0.05], [0.2, 0.26], [0.13, 0.46], [0.115, 0.56], [0.06, 0.63], [0.001, 0.64]]), 0, 0, 0);
+    add('brass', turned([[0.26, 0], [0.285, 0], [0.28, 0.045], [0.26, 0.045]]), 0, 0, 0); add('brass', turned([[0.12, 0], [0.138, 0], [0.132, 0.035], [0.115, 0.035]]), 0, 0.44, 0);
+    add('skin', new THREE.SphereGeometry(0.088, 18, 14), 0, 0.73, 0.01); const hair = new THREE.SphereGeometry(0.1, 18, 14); hair.scale(1.04, 1.12, 0.86); add('hair', hair, 0, 0.735, -0.032);
+    const halo = new THREE.TorusGeometry(0.105, 0.011, 8, 28); halo.rotateX(Math.PI / 2 + 0.25); add('lamp', halo, 0, 0.89, -0.02);
+    for (const s of [-1, 1]) {
+      limb('pearl', [s * 0.11, 0.55, 0.02], [s * 0.15, 0.42, 0.1], 0.042); limb('pearl', [s * 0.15, 0.42, 0.1], [s * 0.03, 0.44, 0.2], 0.034); limb('skin', [s * 0.018, 0.45, 0.215], [s * 0.012, 0.49, 0.225], 0.018);
+      for (const [m, k, dz] of [['brass', 1, -0.135], ['pearl', 0.9, -0.118]]) { // feathered wing with a gold edge
+        const w = new THREE.Shape(), p = (a, b) => [s * (0.03 + a * k), 0.45 + b * k]; w.moveTo(...p(0, 0.1));
+        for (const [a, b, c, d] of [[0.1, 0.42, 0.42, 0.44], [0.45, 0.32, 0.38, 0.2], [0.42, 0.12, 0.33, 0.06], [0.35, -0.02, 0.26, -0.06], [0.26, -0.14, 0.17, -0.16], [0.08, -0.16, 0, -0.06]]) w.quadraticCurveTo(...p(a, b), ...p(c, d));
+        const g = new THREE.ExtrudeGeometry(w, { depth: 0.018, bevelEnabled: false, curveSegments: 8 }); g.rotateY(s * 0.22); add(m, g, 0, 0, dz);
       }
     }
+  }
+
+  // Basket of blankets beside the fire.
+  function blankets() {
     const bx = 1.72, by = c + 4.47 + (o.fireplace === 'plaster' ? 0.92 : 0.4);
     lathe('basket', bx, by, 0, [[0.001, 0], [0.5, 0], [0.6, 0.25], [0.6, 0.95], [0.55, 0.98], [0.54, 0.3], [0.001, 0.28]]);
     for (const [m, dy, z] of [['knit', -0.2, 0.62], ['rust', 0.05, 0.68], ['cream', 0.27, 0.6]]) { const g = cushion(0.78, 0.95, 0.24, 0.1, 0.03); g.rotateX(dy * 0.3); put(m, g, bx, by + dy, z + 0.1); }

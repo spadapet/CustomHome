@@ -183,15 +183,26 @@ const cloudy = (col) => canvas(1024, 1024, (g, w) => {
 });
 const stripes = () => canvas(256, 256, (g, w) => { g.fillStyle = '#d9ccb4'; g.fillRect(0, 0, w, w); for (const [x, k] of [[40, 16], [64, 5], [78, 5], [168, 16], [192, 5], [206, 5]]) { g.fillStyle = '#9a5a3d'; g.fillRect(x, 0, k, w); } g.fillStyle = '#6b5a48'; for (let i = 0; i < 5000; i++) { g.globalAlpha = 0.14; g.fillRect(rnd() * w, rnd() * w, 2, 1); } });
 
-// Gas flames on a flat sheet: tall tongues that sway and break up toward the top, with a little blue at the burner.
-const flames = (time) => new THREE.ShaderMaterial({
-  uniforms: { time }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+// Fir branch with needles, on a clear background. The tip is at the top.
+const fir = () => canvas(256, 256, (g, w) => {
+  g.lineCap = 'round';
+  const twig = (x, y, a, l, k) => {
+    const dx = Math.cos(a), dy = Math.sin(a); g.strokeStyle = '#5b4a30'; g.lineWidth = k; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * l, y + dy * l); g.stroke();
+    for (let t = 0; t <= 1; t += 3.2 / l) for (const s of [-1, 1]) { const b = a + s * (0.75 + rnd() * 0.35), n = (17 + rnd() * 7) * (1 - t * 0.35), p = [x + dx * l * t, y + dy * l * t]; g.strokeStyle = ['#3c5a33', '#4b6d3d', '#2f4a2c', '#5a7d48'][Math.floor(rnd() * 4)]; g.lineWidth = 2.6; g.beginPath(); g.moveTo(...p); g.lineTo(p[0] + Math.cos(b) * n, p[1] + Math.sin(b) * n); g.stroke(); }
+  };
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) twig(w / 2, w - 20 - i * 34, -Math.PI / 2 + s * 0.85, 96 - i * 13, 3);
+  twig(w / 2, w, -Math.PI / 2, w - 26, 5);
+});
+
+// Gas flames on a flat sheet: tall tongues that break up toward the top, with a little blue at the burner. They don't move.
+const flames = () => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `varying vec2 vUv; uniform float time;
+  fragmentShader: `varying vec2 vUv;
     float hash(vec2 p) { return fract(sin(dot(mod(p, 289.0), vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
     void main() {
-      float t = mod(time, 600.0) + 3.0, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 5.8 + seed, y = vUv.y;
+      float t = 3.0, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 3.3 + seed, y = vUv.y;
       x += (noise(vec2(x * 1.4, y * 2.2 - t * 1.3)) - 0.5) * 0.55 * y;
       float tall = (0.3 + 0.38 * noise(vec2(x * 0.9, t * 0.35)) + 0.42 * noise(vec2(x * 2.7 + 9.0, t * 0.8))) * smoothstep(0.0, 0.07, u) * smoothstep(1.0, 0.93, u);
       float lick = noise(vec2(x * 4.2, y * 3.4 - t * 2.1)) * 0.6 + noise(vec2(x * 8.5, y * 6.0 - t * 3.4)) * 0.4;
@@ -239,7 +250,6 @@ export function createMaterials(aniso) {
   });
   M.shingle.side = THREE.DoubleSide;
   // Living room
-  M.time = { value: 0 }; // moves the flames
   const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);
   const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45), rattan = weave('#a07a4e', 12, 12, 1.25);
   for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
@@ -247,11 +257,12 @@ export function createMaterials(aniso) {
     mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),
     travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
     slat: wooden('#a5774d'), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
-    firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(M.time),
+    firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(),
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }), candle: tinted('#e9dcc0', { roughness: 0.6 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),
     knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), stripe: mapped('#ffffff', '#ffffff', stripes(), [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),
-    woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), basket: mapped('#ffffff', '#ffffff', rattan, [0.8, 0.8], { roughness: 0.9 }), fig: tinted('#3f5a30', { roughness: 0.5 }), olive: tinted('#75805a', { roughness: 0.8 }),
+    woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), basket: mapped('#ffffff', '#ffffff', rattan, [0.8, 0.8], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
+    pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
     ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
   M.stucco.side = M.trim.side = THREE.DoubleSide;
@@ -294,5 +305,6 @@ export function createMaterials(aniso) {
     else if (part === 'walls') flat('plaster', c.hex);
     else flat(part, c.hex, part === 'stucco' ? '#e8e8e8' : undefined);
   };
+  M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;
   return M;
 }
