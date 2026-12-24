@@ -80,19 +80,19 @@ export function pieces(B, G, base, style) {
   }
 
   // ---- Bedrooms ----
-  // `v` = 0 is the wall behind the headboard.
+  // `v` = 0 is the wall behind the headboard. A twin is trimmed closer, to stand with one side against a wall.
   function bed(x, y, turn, { w = 4.5, l = 6.25, cover = 'cream', throwOver = 'rust', accents = ['rust', 'moss'], head = 'couch' } = {}) {
-    const s = spot(x, y, turn), h = w / 2, wood = head === 'mantel' || head === 'walnut', tall = wood ? 3.5 : 4.3;
+    const s = spot(x, y, turn), h = w / 2, wood = head === 'mantel' || head === 'walnut', tall = wood ? 3.5 : 4.3, twin = w < 4, lip = twin ? 0 : 0.08, over = twin ? 0.05 : 0.12;
     if (wood) {
-      for (const k of [-1, 1]) s.round(head, k * h - 0.1 + k * 0.08, k * h + 0.1 + k * 0.08, 0.06, 0.28, 0, tall, 0.04); s.round(head, -h - 0.1, h + 0.1, 0.05, 0.29, tall - 0.2, tall, 0.04);
+      for (const k of [-1, 1]) s.round(head, k * h - 0.1 + k * lip, k * h + 0.1 + k * lip, 0.06, 0.28, 0, tall, 0.04); s.round(head, -h - 0.1, h + 0.1, 0.05, 0.29, tall - 0.2, tall, 0.04);
       const n = Math.round(w / 0.42); for (let i = 0; i < n; i++) s.round(head, -h + (i * w) / n + 0.02, -h + ((i + 1) * w) / n - 0.02, 0.1, 0.22, 0.9, tall - 0.18, 0.02);
-    } else { s.round(head, -h - 0.16, h + 0.16, 0.05, 0.26, 0.1, tall, 0.08); const n = Math.round(w / 0.8); for (let i = 0; i < n; i++) s.soft(head, -h - 0.12 + (i * (w + 0.24)) / n, -h - 0.12 + ((i + 1) * (w + 0.24)) / n, 0.18, 0.46, 0.9, tall - 0.04, 0.1, 0.04); }
+    } else { s.round(head, -h - lip - 0.08, h + lip + 0.08, 0.05, 0.26, 0.1, tall, 0.08); const n = Math.round(w / 0.8), e = h + lip + 0.04; for (let i = 0; i < n; i++) s.soft(head, -e + (i * 2 * e) / n, -e + ((i + 1) * 2 * e) / n, 0.18, 0.46, 0.9, tall - 0.04, 0.1, 0.04); }
     const v0 = 0.45, v1 = v0 + l, side = wood ? head : 'couch';
     s.round(side, -h - 0.1, h + 0.1, v0 - 0.2, v1 + 0.1, 0.5, 1.02, 0.05); legs(s, 'walnut', w - 0.3, v0 + 0.2, v1 - 0.2, 0.52, 0.16);
     s.soft('linen', -h, h, v0, v1, 0.98, 1.72, 0.12, 0.02); // mattress
-    s.soft(cover, -h - 0.12, h + 0.12, v0 + 1.9, v1 + 0.13, 0.92, 1.96, 0.15, 0.05); s.soft('linen', -h - 0.1, h + 0.1, v0 + 1.6, v0 + 2.5, 1.45, 2.02, 0.1, 0.03);
-    if (throwOver) s.soft(throwOver, -h - 0.17, h + 0.17, v1 - 1.65, v1 - 0.4, 0.88, 2.04, 0.13, 0.05);
-    for (const k of [-1, 1]) for (const [d, z, m] of [[0.55, 2.2, 'linen'], [0.95, 2.12, w > 5 ? cover : 'cream']]) s.soft(m, k * h * 0.5 - h * 0.46, k * h * 0.5 + h * 0.46, v0 + d - 0.65, v0 + d + 0.65, z - 0.23, z + 0.23, 0.2, 0.14, 0.95 - d * 0.2);
+    s.soft(cover, -h - over, h + over, v0 + 1.9, v1 + 0.13, 0.92, 1.96, 0.15, 0.05); s.soft('linen', -h - over + 0.02, h + over - 0.02, v0 + 1.6, v0 + 2.5, 1.45, 2.02, 0.1, 0.03);
+    if (throwOver) s.soft(throwOver, -h - over - 0.05, h + over + 0.05, v1 - 1.65, v1 - 0.4, 0.88, 2.04, 0.13, 0.05);
+    for (const k of twin ? [0] : [-1, 1]) for (const [d, z, m] of [[0.55, 2.2, 'linen'], [0.95, 2.12, w > 5 ? cover : 'cream']]) s.soft(m, k * h * 0.5 - h * (twin ? 0.8 : 0.46), k * h * 0.5 + h * (twin ? 0.8 : 0.46), v0 + d - 0.65, v0 + d + 0.65, z - 0.23, z + 0.23, 0.2, 0.14, 0.95 - d * 0.2);
     accents.forEach((m, i) => s.toss(m, (i - (accents.length - 1) / 2) * 1.25, v0 + 1.62 - (i % 2) * 0.08, 1.86, 1.25, -0.5));
   }
   function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5 } = {}) {
@@ -139,6 +139,17 @@ export function pieces(B, G, base, style) {
     const s = spot(x, y, turn); for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 + 0.3; s.beam('metal', [0, 0, 0.3], [Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.2], 0.09); s.ball('dark', Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.1, 0.1); }
     s.rod('metal', 0, 0, 0.25, 1.4, 0.07); s.soft(m, -0.8, 0.8, -0.76, 0.8, 1.38, 1.7, 0.12, 0.05); s.soft(m, -0.74, 0.74, -0.92, -0.7, 1.82, 3.5, 0.1, 0.05, -0.1); s.beam('metal', [0, -0.6, 1.4], [0, -0.92, 2.3], 0.16, 0.05);
     for (const u of [-0.84, 0.84]) { s.beam('metal', [u, -0.1, 1.5], [u, -0.1, 2.16], 0.06); s.round('dark', u - 0.09, u + 0.09, -0.5, 0.36, 2.14, 2.24, 0.04); }
+  }
+  // Lounge chair with a wood frame, leaning back, and its footstool.
+  function lounge(x, y, turn, { m = 'boucle', accent = 'rust', wood = 'walnut' } = {}) {
+    const s = spot(x, y, turn);
+    for (const k of [-1, 1]) {
+      s.beam(wood, [k * 1.12, 2.3, 2.04], [k * 1.16, 2.5, 0], 0.13); s.beam(wood, [k * 1.12, 0.72, 2.04], [k * 1.16, 0.3, 0], 0.13); s.round(wood, k * 1.12 - 0.14, k * 1.12 + 0.14, 0.42, 2.58, 2.0, 2.1, 0.04);
+      s.beam(wood, [k * 1.12, 0.52, 1.0], [k * 1.12, 2.42, 1.2], 0.12); s.beam(wood, [k * 0.86, 0.98, 1.05], [k * 0.86, 0.12, 3.5], 0.1);
+    }
+    for (const [v, z] of [[0.6, 1.02], [2.36, 1.18]]) s.beam(wood, [-1.12, v, z], [1.12, v, z], 0.12); for (let i = 0; i < 5; i++) { const t = 0.3 + i * 0.165; s.beam(wood, [-0.86, 0.98 - 0.86 * t, 1.05 + 2.45 * t], [0.86, 0.98 - 0.86 * t, 1.05 + 2.45 * t], 0.09); }
+    s.soft(m, -0.95, 0.95, 0.72, 2.6, 1.18, 1.66, 0.15, 0.06, -0.1); s.soft(m, -0.93, 0.93, 0.56, 0.98, 1.5, 3.78, 0.16, 0.08, -0.34); s.toss(accent, 0.12, 1.24, 1.68, 1.15, -0.42, 0.1);
+    const [a, b] = [3.0, 4.4]; s.soft(m, -0.95, 0.95, a, b, 1.06, 1.46, 0.14, 0.06); for (const v of [a + 0.14, b - 0.14]) s.beam(wood, [-0.92, v, 0.99], [0.92, v, 0.99], 0.12); for (const k of [-1, 1]) { s.beam(wood, [k * 0.86, a + 0.1, 0.99], [k * 0.86, b - 0.1, 0.99], 0.12); for (const [v, e] of [[a + 0.14, -0.08], [b - 0.14, 0.08]]) s.beam(wood, [k * 0.86, v, 1.0], [k * 0.92, v + e, 0], 0.11); }
   }
   function sofa(x, y, turn, { w = 7.5, d = 3.1, n = 3, m = 'couch', accents = ['rust', 'cream', 'moss'] } = {}) {
     const s = spot(x, y, turn), h = w / 2, arm = 0.52, a = -h + arm, k = (w - 2 * arm) / n; s.round(m, -h + 0.06, h - 0.06, 0.05, d - 0.08, 0.3, 1.02, 0.06); legs(s, 'walnut', w - 0.5, 0.3, d - 0.35, 0.32, 0.16);
@@ -250,5 +261,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (open) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; if (open) s.works(d).side(-0.88, 0.1, 1, door, 100); else door(); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
+  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, closet, toilet, stoneTop, faucet, vanity, shower, washer };
 }

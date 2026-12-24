@@ -228,8 +228,8 @@ function second(B, F, P, o) {
   });
 
   B.section('bedroom 2', [], () => {
-    F.bed(41.7, 12.07, FRONT, { cover: 'cream', throwOver: 'denim', accents: ['denim', 'rust'], head: 'mantel' }); F.nightstand(44.9, 12.07, FRONT); F.art(spot(41.7, 12.07), 'arches', 2.4, 2.4, 5.7); F.wovenShade('x', 11.79, 45.54, 48.77, up + 7.5);
-    F.desk(42.25, 24.83, REAR, 3.67, 1.8); F.deskChair(42.25, 22.3, FRONT, 'couch'); F.art(spot(42.25, 24.83, REAR), 'sea', 2.6, 1.9, 5.3); F.swivel(45.58, 23.43, up, -1.75, 'denim'); // between the swings of the loft and closet doors
+    F.bed(39.26, 12.07, FRONT, { w: 3.17, cover: 'cream', throwOver: 'denim', accents: ['denim', 'rust'], head: 'mantel' }); F.nightstand(41.85, 12.07, FRONT); F.art(spot(39.26, 12.07), 'arches', 2.4, 2.4, 5.7); F.wovenShade('x', 11.79, 45.54, 48.77, up + 7.5);
+    F.desk(42.25, 24.83, REAR, 3.67, 1.8); F.deskChair(42.25, 22.3, FRONT, 'couch'); F.art(spot(42.25, 24.83, REAR), 'sea', 2.6, 1.9, 5.3); F.lounge(45.7, 24.75, REAR, { accent: 'denim' }); // between the swings of the loft and closet doors
     F.closet(55.08, 24.33, LEFT, [[2.5, 'double'], [2.5, 'long']], { d: 1.6, seed: 61 }); F.closet(51.77, 26.83, REAR, [[1.68, 'shelves'], [1.7, 'shoes']], { d: 1.3, seed: 62 });
   });
 
@@ -246,19 +246,19 @@ function second(B, F, P, o) {
   });
 
   B.section('bedrooms 3 and 4', [], () => {
-    F.bed(32, 46.9, LEFT, { cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.nightstand(32, 43.65, LEFT, { shade: 'crock' }); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 6.1); F.desk(19.5, 42.84, RIGHT, 3.67, 1.8); F.deskChair(22.05, 42.84, LEFT, 'moss'); F.art(spot(19.5, 42.84, RIGHT), 'hills', 2.6, 1.9, 5.3); F.swivel(20.9, 46.15, up, 0.15, 'moss');
+    F.bed(30.24, 51.07, REAR, { w: 3.17, cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.sconce(spot(32, 49.6, LEFT), 0, 4.9); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 5.5); F.desk(19.5, 42.84, RIGHT, 3.67, 1.8); F.deskChair(22.05, 42.84, LEFT, 'moss'); F.art(spot(19.5, 42.84, RIGHT), 'hills', 2.6, 1.9, 5.3); F.lounge(19.58, 46.22, RIGHT, { accent: 'moss' });
     F.closet(16.3, 45.54, FRONT, [[2.8, 'double'], [2.78, 'double']], { d: 1.6, seed: 71 }); F.closet(13.5, 49.2, RIGHT, [[1.88, 'shelves'], [1.86, 'long']], { d: 1.4, seed: 72 });
 
-    F.bed(0.92, 45.75, RIGHT, { cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.nightstand(0.92, 42.5, RIGHT, { shade: 'denim' }); F.art(spot(0.92, 45.75, RIGHT), 'sea', 2.8, 2.1, 5.8); F.desk(6.18, 37.07, FRONT, 3.67, 1.8); F.deskChair(6.18, 39.6, REAR, 'rust'); F.art(spot(6.18, 37.07), 'arches', 2, 2, 5.3); F.swivel(9.48, 38.47, up, 1.4, 'rust');
+    F.bed(2.68, 51.07, REAR, { w: 3.17, cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.sconce(spot(0.92, 49.6, RIGHT), 0, 4.9); F.art(spot(0.92, 46.7, RIGHT), 'sea', 2.8, 2.1, 5.5); F.desk(6.18, 37.07, FRONT, 3.67, 1.8); F.deskChair(6.18, 39.6, REAR, 'rust'); F.art(spot(6.18, 37.07), 'arches', 2, 2, 5.3); F.lounge(9.5, 37.15, FRONT, { accent: 'rust' });
     F.closet(16.3, 40.49, FRONT, [[2.8, 'double'], [2.78, 'shelves']], { d: 1.6, seed: 73 }); F.closet(19.09, 43.62, LEFT, [[2.94, 'double']], { d: 1.4, seed: 74 });
     F.closet(10.84, 34.16, RIGHT, [[2.48, 'linens'], [2.48, 'linens']], { d: 0.95, seed: 75 });
   });
 
   B.section('window seats and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
-    const seat = (bay, m, accents) => { const x = (bay[0] + bay[1]) / 2; F.windowSeat(x, 52.08, REAR, 5.8, m, accents); for (const k of [-1, 0]) F.wovenShade('x', 52.3, x + k * 2.72 + 0.07, x + (k + 1) * 2.72 - 0.07, up + 8); };
-    seat(P.bay3, 'boucle', ['moss', 'rust', 'cream']);
+    const seat = (bay, [x1, x2], m, accents) => { const x = (bay[0] + bay[1]) / 2; F.windowSeat((x1 + x2) / 2, 52.08, REAR, x2 - x1, m, accents); /* each stops at the bed */ for (const k of [-1, 0]) F.wovenShade('x', 52.3, x + k * 2.72 + 0.07, x + (k + 1) * 2.72 - 0.07, up + 8); };
+    seat(P.bay3, [23.31, 28.5], 'boucle', ['moss', 'rust', 'cream']);
     F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.vanity(30.33, 32.66, FRONT, 3.3, 1.75, [0]); F.towel(spot(27.1, 37.66, REAR), 0, 1.6, 4.3); F.rug(28.9, 31.6, 34.8, 36.5, 'cream', 'linen');
-    seat(P.bay4, 'couch', ['rust', 'denim', 'cream']);
+    seat(P.bay4, [4.42, 10.02], 'couch', ['rust', 'denim', 'cream']);
     F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.vanity(2.66, 31.66, FRONT, 3.44, 1.75, [0]); F.towel(spot(5.6, 36.66, REAR), 0, 1.6, 4.3); F.rug(1.4, 4, 33.8, 35.5, 'cream', 'linen');
   });
 }

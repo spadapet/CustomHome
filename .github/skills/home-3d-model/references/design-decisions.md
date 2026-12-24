@@ -127,9 +127,11 @@ matches the roof trim.
   doors. No logos.
 - **Master suite:** queen bed under a high picture window; tub built in with
   tile; tall brass mirror in the closet between the bath door and the clothes.
-- **Bedrooms 2 to 4:** full bed, one nightstand and a desk with an armchair next
-  to it, clear of the door swings. No bookcases in any bedroom. Closets reach
-  the ceiling.
+- **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
+  the wall, and a desk with a lounge chair and footstool next to it, clear of the
+  door swings. The owner did not want swivel armchairs here. Bedroom 2 has a
+  nightstand; in 3 and 4 the window seat meets the bed, so they have a wall lamp
+  instead. No bookcases in any bedroom. Closets reach the ceiling.
 - **Kids' study:** two desks and a blackboard.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
