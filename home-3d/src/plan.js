@@ -66,7 +66,7 @@ export function buildPlan(o) {
   const g = garageLayout(o);
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(4.02, 6.02), win(16.4, 18.4), win(24.33, 28.84, 2), win(33.42, 35.42, 1, 4), win(41.25, 47.74, 2)] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), win(24.33, 28.84, 2), win(33.42, 35.42, 1, 4), win(41.25, 47.74, 2)] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8 }] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.59 - d, 3)] },
