@@ -157,7 +157,7 @@ function i4(B, x) {
 
 // GMC Sierra EV Denali: 233.4" long, 83.8" wide without mirrors, 78" high, on a 146" wheelbase with 24" wheels and a 5'-10" bed.
 function sierra(B, x) {
-  const L = 19.45, y0 = TAIL - L, FRONT = 3.15, REAR = 15.32, R = 1.45, P = 'truckPaint', CAB = 13.4;
+  const L = 19.45, y0 = TAIL - L, FRONT = 3.15, REAR = 15.32, R = 1.45, P = 'carPaint', CAB = 13.4;
   const c = body(B, x, y0, {
     paint: P, from: 0.42, to: L - 0.16, sill: 1.12, arches: [[FRONT, 1.64, 1.42], [REAR, 1.64, 1.42]], lean: 0.33, crown: 0.2, rail: 0.16, panes: [4.95, CAB], cab: CAB, rails: P,
     top: [[0.42, 4.12], [0.62, 4.28], [1.4, 4.4], [3, 4.5], [4.95, 4.62], [6, 5.36], [7.2, 6.12], [8.1, 6.42], [9.4, 6.5], [12, 6.46], [13.1, 6.34], [13.4, 6.26]],

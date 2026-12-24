@@ -44,7 +44,7 @@ const controls = new OrbitControls(persp, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
 
 const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
-for (const k of ['clad', 'gable', 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'truckPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'truckPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
+for (const k of ['clad', 'gable', 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
 
 // The picture is drawn only when something in it changes. Sliders can move many times per frame, so the house waits for the next one.
 let drawn = false, waiting = false, afterRebuild = null;

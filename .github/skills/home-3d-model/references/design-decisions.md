@@ -113,9 +113,9 @@ matches the roof trim.
   to the mud room door clear. Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. EV charger on the inside of the
   pillar between the garage doors.
-- **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), 2026 GMC
-  Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
-  doors. The owner gave no truck color; dark gray was chosen. No logos.
+- **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), white 2026
+  GMC Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
+  doors. No logos.
 - **Master suite:** queen bed under a high picture window; tub built in with
   tile; tall brass mirror in the closet between the bath door and the clothes.
 - **Bedrooms 2 to 4:** full bed, one nightstand and a desk. Closets reach the
