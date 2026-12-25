@@ -215,6 +215,7 @@ const wallTile = (col, grout) => canvas(1024, 1024, (g, w, h) => {
   g.fillStyle = grout; g.fillRect(0, 0, w, h); const cw = w / 6, rh = h / 20;
   for (let r = 0; r < 20; r++) for (let c = 0; c < 6; c++) { g.fillStyle = shade(col, 0.9 + rnd() * 0.14); g.fillRect(c * cw + 1.5, r * rh + 1.5, cw - 3, rh - 3); }
 });
+const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back; g.fillRect(0, 0, w, h); g.fillStyle = '#f3f3f0'; g.font = `600 ${h * 0.42}px "Segoe UI", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2, w * 0.94); });
 // Framed prints, kept to the colors used in the rooms.
 const PRINTS = {
   hills: (g, w, h) => { // layered hills under a low sun
@@ -284,7 +285,8 @@ export function createMaterials(aniso) {
   Object.assign(M, {
     mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),
     travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
-    slat: wooden('#a5774d'), pegboard: mapped('#ffffff', '#ffffff', pegs('#b98f62'), [1, 1]), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
+    slat: wooden('#a5774d'), cedar: wooden('#a87b52', { roughness: 0.9 }), cedarDark: wooden('#94683f', { roughness: 0.9 }), cedarShade: tinted('#4a3423', { roughness: 1 }),
+    ...Object.fromEntries(Object.entries({ Gray: ['#4b4e50', 'garbage', 'GARBAGE'], Blue: ['#245a9c', 'recycle', 'RECYCLE'], Green: ['#3f6b3a', 'yardWaste', 'YARD WASTE'] }).flatMap(([c, [hex, name, words]]) => [['can' + c, tinted(hex, { roughness: 0.6 })], [name, mapped('#ffffff', '#ffffff', sign(words, hex), [1, 1], { roughness: 0.6 })]])), pegboard: mapped('#ffffff', '#ffffff', pegs('#b98f62'), [1, 1]), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
     firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(),
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }), candle: tinted('#e9dcc0', { roughness: 0.6 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),

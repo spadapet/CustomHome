@@ -72,9 +72,9 @@ function first(B, F, P, o) {
   B.section('pantry', [], () => pantry(F, spot(0, 8.9, REAR), -55.06, -CUBBY - 0.05));
 
   B.section('mud room', [m, P.py, P.closet], () => {
-    cubbies(spot(45.64, 0, LEFT), F, P); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 11.6, 16.6, 0.021, 0.05);
+    cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F, P); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 11.6, 16.6, 0.021, 0.05);
     const west = 39.67 - m; F.art(spot(west, 14.7, RIGHT), 'leaves', 1.7, 2.2, 5.3);
-    const [a, b] = P.closet.x; F.closet((a + b) / 2, P.closet.y[0], FRONT, [[b - a - 2 * PANEL - 0.01, 'long']], { d: 1.65, seed: 11 });
+    const [a, b] = P.closet.x; F.closet((a + b) / 2, P.closet.y[0], FRONT, [[b - a - 2 * PANEL - 0.01, 'long']], { d: 1.65, seed: 11, high: false });
   });
 
   B.section('kids study', [m], () => {
@@ -142,16 +142,12 @@ function elliptical(s) { // faces the rear windows, 5'-5" x 1'-10"
 }
 
 function garage(F, spot) {
-  const g = GARAGE_FLOOR, r = dice(67);
+  const g = GARAGE_FLOOR;
   { // workbench with a pegboard, in the corner in front of the car
     const s = spot(35.62, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     for (const u of [-2.3, -1.25]) s.round('basket', u - 0.45, u + 0.45, 0.3, 1.7, 0.7, 1.55, 0.05); s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); for (let i = 0; i < 9; i++) { const u = -2.5 + i * 0.62, z = 6.1 - (i % 3) * 0.12; s.beam(['rust', 'walnut', 'dark'][i % 3], [u, 0.14, z], [u, 0.14, z - 0.55], 0.11); s.beam('bar', [u, 0.14, z - 0.5], [u, 0.14, z - 1.1 - (i % 2) * 0.35], 0.06); if (i % 4 === 1) s.round('metal', u - 0.27, u + 0.27, 0.08, 0.24, z - 1.3, z - 1.08, 0.03); }
     for (let i = 0; i < 5; i++) s.rod(['amber', 'crystal', 'steel'][i % 3], -2.6 + i * 0.34, 0.35, 3.15, 3.5, 0.12); s.round('dark', 1.7, 2.5, 0.5, 1.1, 3.15, 3.55, 0.05); s.rod('bar', 0.6, 1.7, 3.15, 3.55, 0.12);
-  }
-  { // steel shelving
-    const s = spot(46.27, 13.5, RIGHT, g); for (const u of [-3.5, 0, 3.5]) for (const v of [0.08, 1.52]) s.box('metal', u - 0.05, u + 0.05, v - 0.05, v + 0.05, 0, 7);
-    for (const z of [0.4, 2.3, 4.2, 6.1]) { s.box('board', -3.5, 3.5, 0.04, 1.58, z, z + 0.08); for (const v of [0.05, 1.55]) s.beam('metal', [-3.5, v, z - 0.04], [3.5, v, z - 0.04], 0.07, 0.14); for (let i = 0; i < 4; i++) { const u = -2.62 + i * 1.75, h = 0.9 + r() * 0.35, c = ['denim', 'charcoal', 'sage', 'basket'][Math.floor(r() * 4)]; if (r() < 0.12) continue; s.round(c, u - 0.72, u + 0.72, 0.15, 1.45, z + 0.08, z + 0.08 + h, 0.06); s.round(c === 'basket' ? 'boucle' : 'dark', u - 0.76, u + 0.76, 0.11, 1.49, z + 0.08 + h, z + 0.17 + h, 0.03); } }
   }
   mower(spot(40.75, 23.75, RIGHT, g)); shopVac(spot(43.25, 23.45, FRONT, g)); yardTools(spot(40.6, 22.42, FRONT, g)); leafBlower(spot(43.6, 22.42, FRONT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.

@@ -4,8 +4,8 @@
 import { CX, CY } from './builder.js';
 import { GRADE } from './plan.js';
 
-const K = 8, X0 = -12, Y0 = -22, Z0 = -2.5, NX = 82 * K, NY = 100 * K, WORDS = 5, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
-const RADIUS = 0.56, HEAD = 5.7, LOW = 0.3, KNEE = 0.8, TILES_X = 82, TILES_Y = 100;
+const K = 8, X0 = -14, Y0 = -38, Z0 = -2.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 5, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
+const RADIUS = 0.56, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
 export const STEP_UP = 0.75;
 const GROUND = new Set(['floors', 'stairs', 'yard', 'patio', 'garage roof', 'ceilings', 'walls 1', 'walls 2']); // sections with surfaces to walk on; their edges can be stepped over
 const MOVING = /^(door|garage door|lawn)/, SOFT = /: (glow|flame|grass|lamplight)$/;

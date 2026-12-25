@@ -198,7 +198,8 @@ export function pieces(B, G, base, style) {
   }
   // Closet a carpenter can build: painted panels and fixed shelves against the wall, dark rods, no doors or drawers. Each section is [clear width, kind],
   // with a panel at both ends and between sections. 'baskets' and 'combo' (clothes above baskets) must be as wide as the pull-outs.
-  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set } = {}) {
+  // With `high` off, the two shelves near the ceiling stay empty.
+  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true } = {}) {
     const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, m = 'casing', full = h > 7, pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
     s.box(m, a, a + t, 0.005, d, 0, h); s.box(m, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
@@ -207,7 +208,7 @@ export function pieces(B, G, base, style) {
       const bins = (z, tall, mats = ['basket']) => { for (const [e, g] of split(1.35)) basket(s, e, g, 0.14, d - 0.12, z, tall, pick(mats)); }, pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
       const pull = () => { const [bw, bd, bh] = BASKET, n = 3, step = (SHELF - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < 11.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, BASKET, (e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); }); };
       s.box(m, q, q + t, 0.005, d, 0, h);
-      if (full) { shelf(HIGH); shelf(HIGH + 1); if (kind !== 'shoes') { if (r() > 0.45 || kind === 'bins') bins(HIGH, 0.68); else piles(HIGH, 0.7, kind === 'linens'); } if (r() > 0.4) bins(HIGH + 1, 0.62); }
+      if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes') { if (r() > 0.45 || kind === 'bins') bins(HIGH, 0.68); else piles(HIGH, 0.7, kind === 'linens'); } if (high && r() > 0.4) bins(HIGH + 1, 0.62); }
       if (kind === 'long') { hang(s, p, q, v, HIGH - 0.24, 4.1, r, set); shelf(1.3); pairs(1.3); pairs(0); }
       if (kind === 'double') { hang(s, p, q, v, HIGH - 0.24, 2.6, r, set); shelf(SHELF); hang(s, p, q, v, SHELF - 0.24, 2.4, r, set); }
       if (kind === 'combo') { hang(s, p, q, v, HIGH - 0.24, 2.6, r, set); shelf(SHELF); pull(); }

@@ -37,8 +37,16 @@ anything under "Removed or rejected".
   that never need repainting, so the "No repainting" groups use only stone, brick,
   metal, slate, tile, vinyl and composite. Their trim colors assume aluminum,
   cellular PVC, stone or copper trim. Stucco as on the plan stays the default.
-- **Garage doors:** 17 styles. Default is a carriage house door with arched
+- **Garage doors:** 34 styles in three groups, some without windows. Default is a carriage house door with arched
   windows. "Plain" is the original look. Wood colors show grain.
+- **Garage side:** pavers from the house to the fence, front corner to rear corner,
+  with no grass or shrubs.
+- **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
+  from the dining room), 6 ft from the garage side and 11'-9" from the left side.
+  A gate on each side of the house, opening toward the back: a pair behind the garage
+  downspout and a single 4 ft one on the left. Height, material and side distances
+  were chosen here; no survey or local rule has been checked. Garbage, recycling and
+  yard waste cans stand along the wall behind the right gate, clear of the side door.
 - **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color
@@ -116,7 +124,10 @@ matches the roof trim.
   wire baskets, for hats, gloves and socks. It has the 18" opening that
   Rev-A-Shelf's CB-182007CR (18" x 20" x 7") was listed for; confirm the fit with
   the product chosen. The cubby by the closet is deeper, reaching back beside the
-  closet to the pantry wall. Shoes, boots and coats, no wicker.
+  closet to the pantry wall. Each cubby has a jacket and a backpack on hooks on both
+  its left and right walls, none on the back, and one shoe row under the bench, with
+  no half shelf. The mud room closet's high shelves are out of reach, so they
+  stay empty. No wicker.
 - **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
   63" x 31 1/2"), each against a different wall so they face different
   directions, two monitors each; an elliptical, loveseat and rug. No plant.
@@ -125,7 +136,7 @@ matches the roof trim.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
   to the mud room door clear. Five bikes on the floor of the back storage, two
-  adult and three teenager size, none hung. EV charger on the inside of the
+  adult and three teenager size, none hung, and no shelving there. EV charger on the inside of the
   pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
   pegboards and two 16" shelves above them, with saws, drills and other tools.
   Its floor stays clear for the car door.
