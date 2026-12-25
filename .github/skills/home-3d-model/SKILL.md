@@ -97,7 +97,7 @@ commit so the next session starts with the truth.
 | `tools.js` | Garage pegboards, shelves and tools |
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
-| `use.js` | The use button: opens cabinets and appliances, sits, takes the broom, runs water, lights the fire |
+| `use.js` | The use button: opens cabinets and appliances, sits, lies down, takes the broom, runs water, lights the fire |
 | `solid.js` | What a walker stands on and bumps into |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |

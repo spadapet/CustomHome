@@ -223,11 +223,12 @@ matches the roof trim.
 - Chosen here: doors and garage doors open for the walker and close behind, no
   jumping, no going down the basement stairs, and one line of controls that fades
   after 9 seconds.
-- One button, as asked: opens and closes cabinets and appliances, sits down, takes
-  the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
+- One button, as asked: opens and closes cabinets and appliances, sits down, lies
+  down in a bed, takes the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
   the controller's A, in both views; a white dot marks what it will use; walking
-  stands him up; water stops when he leaves; everything is put back after the walk.
-  Beds, toilets, desk drawers and nightstands do not respond.
+  gets him up; water stops when he leaves; everything is put back after the walk.
+  In bed he lies on the side he came from, on his back, shoes on; the small pillows
+  move down beside his legs. Toilets, desk drawers and nightstands do not respond.
 - The person, as asked: a bald man with a 5 o'clock shadow, a short sleeve Visual
   Studio t-shirt and blue jeans. Chosen here: a charcoal shirt with the 2026 icon
   and name on the chest and, since the camera follows behind him, on the back.

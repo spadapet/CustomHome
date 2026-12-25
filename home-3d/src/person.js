@@ -71,10 +71,10 @@ export function createPerson(scene, redraw, ground) {
 
   const euler = new THREE.Euler(), q = new THREE.Quaternion(), back = new THREE.Quaternion(), v = new THREE.Vector3(), q0 = new THREE.Vector3(), set = (name, x = 0, y = 0, z = 0) => bones[name].quaternion.setFromEuler(euler.set(x, y, z));
   function pose(dt, { x, y, z, floor, facing, sit }) {
-    const down = sit?.k ?? 0, { phase, moving: m, running: r } = look, w = curves.walk, g = curves.run, two = 2 * Math.PI, wave = Math.cos(two * phase), f = [Math.sin(facing), -Math.cos(facing)];
+    const down = sit?.k ?? 0, flat = sit?.flat ?? 0, { phase, moving: m, running: r } = look, w = curves.walk, g = curves.run, two = 2 * Math.PI, wave = Math.cos(two * phase), f = [Math.sin(facing), -Math.cos(facing)];
     // Hips: turn with the leading leg, dip toward the lifted leg, and sway over the standing one.
     const yaw = -wave * m * mix(5, 8, r) * rad, side = Math.sin(two * phase), roll = side * m * mix(2.5, 3, r) * rad, sway = side * m * mix(0.05, 0.02, r), lean = m * mix(1.5, 9, r) * rad;
-    back.copy(set('hips', lean * 0.3 + (sit ? sit.lean * down : 0), yaw, roll)).invert(); const legs = [];
+    back.copy(set('hips', lean * 0.3 + (sit ? mix(sit.lean, -1.5, flat) * down : 0), yaw, roll)).invert(); const legs = [];
     for (const i of [0, 1]) {
       const p = phase + i * 0.5, joint = (key) => m * mix(read(w[key], p), read(g[key], p), r), hip = joint('hip'), knee = joint('knee') + (1 - m) * 0.03, pitch = hip - knee + joint('ankle') + (1 - m) * 0.03, a = ankle(hip, knee), part = ((p % 1) + 1) % 1, end = mix(w.stance, g.stance, r), down = mix(1, 1 - smooth(clamp((part - end + 0.06) / 0.12)) + smooth(clamp((part - 0.94) / 0.06)), m);
       v.set(...rest[i ? 'thighR' : 'thighL']).sub(q0.set(...rest.hips)).applyQuaternion(bones.hips.quaternion); legs.push({ i, hip, knee, pitch, a, down, from: [v.y, v.z], x: v.x, base: sole(pitch)[0] });
@@ -89,7 +89,9 @@ export function createPerson(scene, redraw, ground) {
     const reach = (leg.long + leg.low) * 0.998; let drop = 0;
     for (const l of legs) { const most = l.high + Math.sqrt(Math.max(0, reach * reach - l.a[1] * l.a[1])); drop = Math.max(drop, (up + l.from[0] - most) * l.down); } up -= drop; up = look.up = look.moving && dt && look.up ? look.up + (up - look.up) * ease(dt, 20) : up;
     // Sitting: the hips on the seat, and the feet in front of it.
-    if (sit) { const [far, high] = sit.feet, tip = high > 1 ? 1 : 0; up = mix(up, sit.height + 0.36 - legs[0].from[0], down); for (const l of legs) { l.high = mix(l.high, high - sole(tip)[0], down); l.a[1] = mix(l.a[1], far - l.from[1], down); l.pitch = mix(l.pitch, tip, down); } }
+    if (sit) { const [far, high] = sit.feet, tip = high > 1 ? 1 : 0; up = mix(up, sit.height + mix(0.36, 0.29, flat) - legs[0].from[0], down); for (const l of legs) { l.high = mix(l.high, high - sole(tip)[0], down); l.a[1] = mix(l.a[1], far - l.from[1], down); l.pitch = mix(l.pitch, tip, down); }
+      // Lying down: the legs out along the bed, one knee a little higher.
+      for (const l of legs) { l.high = mix(l.high, sit.height - leg.heel[1], sit.legs); l.a[1] = mix(l.a[1], (leg.long + leg.low) * (l.i ? 0.985 : 0.94), sit.legs); l.pitch = mix(l.pitch, 1.25, sit.legs); } }
     bones.hips.position.set(sway, up, 0);
     for (const l of legs) {
       const s = l.i ? 'R' : 'L', dy = l.high - up - l.from[0], dz = l.a[1], d = Math.min(reach, Math.hypot(dy, dz)), A = leg.long, B = leg.low, along = Math.atan2(dz, -dy), open = Math.acos(clamp((A * A + d * d - B * B) / (2 * A * d), -1, 1)), fold = Math.PI - Math.acos(clamp((A * A + B * B - d * d) / (2 * A * B), -1, 1));
@@ -97,10 +99,10 @@ export function createPerson(scene, redraw, ground) {
       bones[`thigh${s}`].quaternion.copy(back).multiply(q); set(`shin${s}`, hip - shin); set(`foot${s}`, shin - pitch); set(`toe${s}`, -clamp(-pitch, 0, 0.75) * l.down);
     }
     // Upper body: leans, rests the hands on the lap or on the table in front, turns against the hips, and swings the arms opposite the legs while the head stays level.
-    const twist = -yaw * 1.7; set('spine', lean * 0.35, twist * 0.5, -roll * 0.6); set('chest', lean * 0.35, twist * 0.5, -roll * 0.4); set('neck', -lean * 0.4, -(yaw + twist) * 0.5); set('head', -lean * 0.35, -(yaw + twist) * 0.5);
+    const twist = -yaw * 1.7; set('spine', lean * 0.35, twist * 0.5, -roll * 0.6); set('chest', lean * 0.35 + 0.12 * flat, twist * 0.5, -roll * 0.4); set('neck', -lean * 0.4 + 0.3 * flat, -(yaw + twist) * 0.5); set('head', -lean * 0.35 + 0.1 * flat, -(yaw + twist) * 0.5);
     for (const [i, s] of [[0, 'L'], [1, 'R']]) {
       const o = i ? -1 : 1, swing = -Math.cos(two * (phase + i * 0.5) - 0.25) * m, arm = swing * mix(19, 36, r) * rad + m * mix(-2, -8, r) * rad, elbow = m * mix(14 + 11 * swing, 82 + 18 * swing, r) * rad;
-      set(`shoulder${s}`, 0, 0, 0); const hold = i ? look.hold : 0; set(`upper${s}`, mix(mix(-arm, -0.42, down), -0.3, hold), o * (r * m * -0.25 - 0.45 * down * (1 - hold)), o * mix(0, 0.12, r * m)); set(`fore${s}`, mix(mix(-elbow, sit?.lean > -0.1 ? -0.85 : -0.55, down), -1.3, hold), 0, 0); set(`hand${s}`, 0, 0, 0);
+      set(`shoulder${s}`, 0, 0, 0); const hold = i ? look.hold : 0; set(`upper${s}`, mix(mix(-arm, mix(-0.42, 0.05, flat), down), -0.3, hold), o * (r * m * -0.25 - mix(0.45, 0.95, flat) * down * (1 - hold)), o * mix(0, 0.12, r * m)); set(`fore${s}`, mix(mix(-elbow, mix(sit?.lean > -0.1 && !sit.legs ? -0.85 : -0.55, -0.98, flat), down), -1.3, hold), 0, 0); set(`hand${s}`, 0, 0, 0);
     }
     group.position.copy(toWorld(x, y, z)); group.rotation.y = Math.PI - facing; shadow.position.y = floor - z + 0.05;
   }
@@ -115,7 +117,7 @@ export function createPerson(scene, redraw, ground) {
       if (!body) { load(); return false; }
       const k = (n, to, rate) => { const d = to - look[n]; look[n] = Math.abs(d) < 0.002 ? to : look[n] + d * ease(dt, rate); }; k('moving', clamp(at.speed / 4.2) ** 0.7, at.speed > 0.2 ? 9 : 7); k('running', clamp((at.speed - 6) / 4), 7); k('hold', at.hold ? 1 : 0, 9);
       if (look.moving) look.phase = (look.phase + (Math.max(at.speed, look.moving * 1.2) * dt) / (mix(curves.walk.stride * Math.max(0.3, look.moving), curves.run.stride, look.running) * clamp(at.speed / mix(5.2, 12, look.running), 1, 1.25))) % 1; else look.phase = 0;
-      const now = [at.x, at.y, at.z, at.facing, look.moving, look.feet[0], look.feet[1], at.sit?.k ?? 0, look.hold].map((n) => n.toFixed(4)).join(); if (now === still && !look.moving) return false; still = now; pose(dt, at); return true;
+      const now = [at.x, at.y, at.z, at.facing, look.moving, look.feet[0], look.feet[1], at.sit?.k ?? 0, at.sit?.legs ?? 0, at.sit?.flat ?? 0, look.hold].map((n) => n.toFixed(4)).join(); if (now === still && !look.moving) return false; still = now; pose(dt, at); return true;
     },
   };
 }

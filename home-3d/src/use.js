@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { CX, CY, toWorld } from './builder.js';
 
-const WORDS = { open: ['Open', 'Close'], sit: ['Sit down', 'Stand up'], broom: ['Take broom', 'Put broom away'], sink: ['Water on', 'Water off'], fire: ['Fire on', 'Fire off'] };
+const WORDS = { open: ['Open', 'Close'], sit: ['Sit down', 'Stand up'], lie: ['Lie down', 'Get up'], broom: ['Take broom', 'Put broom away'], sink: ['Water on', 'Water off'], fire: ['Fire on', 'Fire off'] };
 const REACH = 3.4, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (k) => k * k * (3 - 2 * k), ease = (dt, rate) => 1 - Math.exp(-dt * rate);
 export const heading = ([x, y]) => Math.atan2(x, -y); // which way a plan direction faces
 
@@ -22,10 +22,10 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     const before = known; known = new Map(); u.target = null;
     u.items = house.uses.map((use) => {
       const it = before.get(use) ?? { use, kind: use.kind, t: 0, on: false, fresh: use.start }, shift = use.section.right ?? 0; known.set(use, it); before.delete(use);
-      if (use.box) {
+      if (use.kind === 'open') {
         const l = Math.hypot(use.out[0], use.out[1]), out = [Math.round(use.out[0] / l), Math.round(use.out[1] / l)], b = use.box, x = [b.min.x + CX + shift, b.max.x + CX + shift], y = [b.min.z + CY, b.max.z + CY], i = out[0] ? 0 : 1, side = i ? x : y, front = (i ? y : x)[out[i] > 0 ? 1 : 0];
         const slides = !!use.leaves[0].move; Object.assign(it, { out, at: i ? [(side[0] + side[1]) / 2, front] : [front, (side[0] + side[1]) / 2], half: (side[1] - side[0]) / 2, z: [b.min.y, b.max.y], reach: slides ? l : use.leaves[0].axis.y ? (side[1] - side[0]) / use.leaves.length : b.max.y - b.min.y, slides });
-      } else Object.assign(it, { at: [use.at[0] + shift, use.at[1]], out: use.out, ...{ sink: { half: 0.8, z: [use.z - 0.8, use.z + 0.5] }, broom: { half: 0.4, z: [0, 5.3] }, fire: { half: 2, z: [0.9, 2.4] }, sit: { z: [use.z, use.z] } }[it.kind] });
+      } else Object.assign(it, { at: [use.at[0] + shift, use.at[1]], out: use.out, ...{ sink: { half: 0.8, z: [use.z - 0.8, use.z + 0.5] }, broom: { half: 0.4, z: [0, 5.3] }, fire: { half: 2, z: [0.9, 2.4] }, sit: { z: [use.z, use.z] }, lie: { z: [use.z, use.z] } }[it.kind] });
       return it;
     });
     for (const it of before.values()) shut(it); if (u.held && !known.has(u.held.use)) u.held = null;
@@ -37,7 +37,8 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   // Moves the triangles of a door or drawer part way, from 0 (closed) to 1.
   const m4 = new THREE.Matrix4(), v = new THREE.Vector3();
   function move(it, t) {
-    for (const { spans, pin, axis, turn, move: far, tuck } of it.use.leaves) {
+    for (const { spans, pin, axis, turn, move: far, tuck, side } of it.use.leaves) {
+      if (side && side !== it.way?.side) continue;
       if (far) m4.makeTranslation(far.x * t, far.y * t, far.z * t); else m4.makeRotationAxis(axis, turn * t).setPosition(v.copy(pin).applyMatrix4(m4).negate().add(pin));
       if (tuck) m4.premultiply(home.makeTranslation(tuck.x * t, tuck.y * t, tuck.z * t));
       for (const s of spans) {
@@ -51,13 +52,23 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     }
   }
 
+  // Moves the pillows of a bed out of the way, from 0 to 1.
+  u.pillows = (it, t) => { if (it.kind === 'lie' && it.t !== t) move(it, (it.t = t)); };
+  // The nearest side of a bed that has room to get in.
+  function way(it, at) {
+    let best = null, near = 3.6; const { use } = it, shift = use.section.right ?? 0;
+    for (const { at: [x, y], out, to, side } of use.ways) { const l = Math.hypot(x + shift - at.x, y - at.y); if (l < near && solid.free(x + shift + out[0] * 1.5, y + out[1] * 1.5, use.floor)) { near = l; best = { at: [x + shift, y], out, to: [to[0] + shift, to[1]], side }; } }
+    return best;
+  }
+
   // Finds what the walker faces: the thing nearest to where they look. In third person the camera looks down from behind, so the aim follows its tilt more strongly.
   function aim({ at, yaw, pitch, third }) {
     const dir = [Math.sin(yaw), -Math.cos(yaw)], from = at.z + (third ? 4.8 : 5.3), slope = Math.tan(clamp(third ? pitch * 2 : pitch, -1.35, 1.35)), list = [];
     for (const it of u.items) {
-      const x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held) continue; const [a, b] = it.z, mid = (a + b) / 2 - at.z; if (mid < -0.5 || mid > 9.5) continue;
+      let x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held) continue; const [a, b] = it.z, mid = (a + b) / 2 - at.z; if (mid < -0.5 || mid > 9.5) continue;
+      if (it.kind === 'lie') { const near = way(it, at); if (!near) continue; it.way = near; it.at = near.at; x = it.at[0] - at.x; y = it.at[1] - at.y; }
       let score, l;
-      if (it.kind === 'sit') { l = Math.hypot(x, y); if (l > 3.6 || x * dir[0] + y * dir[1] < 0.5 * l) continue; score = 0.45 + Math.abs(x * dir[1] - y * dir[0]) + 0.3 * l; }
+      if (it.kind === 'sit' || it.kind === 'lie') { l = Math.hypot(x, y); if (l > 3.6 || x * dir[0] + y * dir[1] < 0.5 * l) continue; score = 0.45 + Math.abs(x * dir[1] - y * dir[0]) + 0.3 * l; }
       else {
         const far = -(x * it.out[0] + y * it.out[1]), toward = -(dir[0] * it.out[0] + dir[1] * it.out[1]); if (far < -0.4 || far > (it.kind === 'fire' ? 7 : it.on && it.reach ? REACH + it.reach : REACH) || toward < 0.35) continue;
         l = Math.max(0.05, far / toward); const side = (it.out[0] ? y - dir[1] * l : x - dir[0] * l), z = from + slope * l, du = Math.max(0, Math.abs(side) - it.half), dz = Math.max(0, a - z, z - b); if (du > 0.7 || dz > 4.5) continue;
@@ -93,10 +104,10 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     for (const m of meshes()) { m.matrix.copy(swing).multiply(home.makeTranslation(m.position.x, m.position.y, m.position.z)); m.matrixWorldNeedsUpdate = true; }
   };
 
-  // Uses what is in front. Returns a seat to sit on, if that is what it was.
+  // Uses what is in front. Returns a seat or bed, if that is what it was.
   u.press = () => {
     const it = u.target; if (!it) { if (u.held) store(); return null; } redraw();
-    if (it.kind === 'sit') { if (u.held) store(); return it; }
+    if (it.kind === 'sit' || it.kind === 'lie') { if (u.held) store(); return it; }
     if (it.kind === 'broom') u.held = it; else if (it.kind === 'fire') u.fire = !u.fire; else { it.on = !it.on; if (it.kind === 'sink') { if (it.on) pour(it); else shut(it); } else it.back = it.on ? 0.8 : 0; }
     return null;
   };
@@ -116,8 +127,8 @@ export function createUse({ house, scene, materials, person, solid, button, redr
       }
     }
     const was = u.target; u.target = seated ? null : aim(view); if (u.target !== was) moved = true;
-    const it = u.target, word = seated ? WORDS.sit[1] : it ? WORDS[it.kind][+(it.kind === 'fire' ? u.fire : it.on)] : u.held ? WORDS.broom[1] : ''; if (button.textContent !== word) button.textContent = word; button.hidden = !word;
-    dot.visible = !!it; if (it) { const f = it.kind === 'open' ? 0.05 + (it.slides ? it.reach * smooth(it.t) : 0) : 0, out = it.out ?? [0, 0]; dot.position.copy(toWorld(it.at[0] + out[0] * f, it.at[1] + out[1] * f, it.kind === 'broom' ? 3.2 : it.kind === 'sit' ? it.z[0] + 0.25 : (it.z[0] + it.z[1]) / 2)); }
+    const it = u.target, word = seated ? WORDS[seated][1] : it ? WORDS[it.kind][+(it.kind === 'fire' ? u.fire : it.on)] : u.held ? WORDS.broom[1] : ''; if (button.textContent !== word) button.textContent = word; button.hidden = !word;
+    dot.visible = !!it; if (it) { const f = it.kind === 'open' ? 0.05 + (it.slides ? it.reach * smooth(it.t) : 0) : 0, out = it.out ?? [0, 0]; dot.position.copy(toWorld(it.at[0] + out[0] * f, it.at[1] + out[1] * f, it.kind === 'broom' ? 3.2 : it.kind === 'sit' || it.kind === 'lie' ? it.z[0] + 0.25 : (it.z[0] + it.z[1]) / 2)); }
     return moved;
   };
   return u;

@@ -144,7 +144,7 @@ These have their own coordinates. Check them after moving a wall:
 ### The use button (`use.js`)
 
 - `B.use(item)` notes something while it is drawn; `house.uses` lists them. Kinds are
-  `open` (made by `leaf`; `B.pair` joins doors that open together), `sit`, `sink`,
+  `open` (made by `leaf`; `B.pair` joins doors that open together), `sit`, `lie`, `sink`,
   `broom` and `fire`.
 - `aim` picks what he faces, by height too: looking down gets the lower cabinets.
   In third person the camera's tilt counts double.
@@ -153,6 +153,9 @@ These have their own coordinates. Check them after moving a wall:
 - `solid.js` does not see open doors; he is stepped back from an opening one.
 - A seat gives its height, where the feet go and how far to lean. A redraw while he
   sits stands him up, since the seat may have moved.
+- A bed lists its `ways` in: both long sides and the foot. `way` takes the nearest one
+  with room to stand, which rules out walls and the bench. He sits on the edge (`k`),
+  then swings his legs up and lies back (`l`). Its pillows are leaves, moved with `l`.
 - `M.fire` has the flames' `time` and `power`; 0 and 1 are the still picture. The page
   redraws steadily only while the fire or running water is near.
 

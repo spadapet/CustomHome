@@ -116,8 +116,13 @@ export function pieces(B, G, base, style) {
     s.soft('linen', -h, h, v0, v1, 0.98, 1.72, 0.12, 0.02); // mattress
     s.soft(cover, -h - over, h + over, v0 + 1.9, v1 + 0.13, 0.92, 1.96, 0.15, 0.05); s.soft('linen', -h - over + 0.02, h + over - 0.02, v0 + 1.6, v0 + 2.5, 1.45, 2.02, 0.1, 0.03);
     if (throwOver) s.soft(throwOver, -h - over - 0.05, h + over + 0.05, v1 - 1.65, v1 - 0.4, 0.88, 2.04, 0.13, 0.05);
-    for (const k of twin ? [0] : [-1, 1]) for (const [d, z, m] of [[0.55, 2.2, 'linen'], [0.95, 2.12, w > 5 ? cover : 'cream']]) s.soft(m, k * h * 0.5 - h * (twin ? 0.8 : 0.46), k * h * 0.5 + h * (twin ? 0.8 : 0.46), v0 + d - 0.65, v0 + d + 0.65, z - 0.23, z + 0.23, 0.2, 0.14, 0.95 - d * 0.2);
-    accents.forEach((m, i) => s.toss(m, (i - (accents.length - 1) / 2) * 1.25, v0 + 1.62 - (i % 2) * 0.08, 1.86, 1.25, -0.5));
+    // Someone lying down gets in from the nearest open side. The sleeping pillows go flat under the head, and the small ones move down beside the legs.
+    const hips = v0 + 3.3, [X0, X1] = [s.X(0, 0), s.X(1, 0)], across = [X1[0] - X0[0], X1[1] - X0[1]], ahead = s.X(0, 1).map((n, i) => n - X0[i]), sides = twin ? [0] : [-1, 1], edge = h + over - 0.5, down = [0, 0, -1], toHead = [-ahead[0], -ahead[1], 0];
+    const shift = (u, v, z) => [u * across[0] + v * ahead[0], u * across[1] + v * ahead[1], z];
+    B.pair(() => {
+      for (const k of sides) for (const [d, z, m] of [[0.55, 2.2, 'linen'], [0.95, 2.12, w > 5 ? cover : 'cream']]) { const low = d < 0.9, tilt = 0.95 - d * 0.2; B.leaf({ pin: [...s.X(k * h * 0.5, v0 + d), s.up(z)], from: toHead, to: down, degrees: tilt / (Math.PI / 180) - (low ? 0 : 6), tuck: shift(0, (low ? 0.72 : 0.8) - d, (low ? 1.9 : 2.2) - z), side: k }, false, () => s.soft(m, k * h * 0.5 - h * (twin ? 0.8 : 0.46), k * h * 0.5 + h * (twin ? 0.8 : 0.46), v0 + d - 0.65, v0 + d + 0.65, z - 0.23, z + 0.23, 0.2, 0.14, tilt)); }
+      accents.forEach((m, i) => { const u = (i - (accents.length - 1) / 2) * 1.25, v = v0 + 1.62 - (i % 2) * 0.08, draw = () => s.toss(m, u, v, 1.86, 1.25, -0.5); if (!twin && !u) draw(); else B.leaf({ pin: [...s.X(u, v), s.up(2.435)], from: [0, 0, 1], to: toHead, degrees: 61, tuck: shift((twin ? Math.sign(u) * 1.1 : 0) - u, v0 + 4.75 - v, -0.2), side: twin ? 0 : Math.sign(u) }, false, draw); });
+    }, { kind: 'lie', at: s.X(0, hips), z: s.up(1.98), floor: s.up(0), face: ahead, ways: [...[-1, 1].map((k) => ({ at: s.X(k * edge, hips), out: across.map((n) => n * k), to: s.X(twin ? 0 : (k * w) / 4, hips), side: twin ? 0 : k })), ...sides.map((k) => ({ at: s.X((k * w) / 4, v1 - 0.37), out: ahead, to: s.X((k * w) / 4, hips), side: k }))] });
   }
   function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5 } = {}) {
     const s = spot(x, y, turn), h = 2.05; s.round(m, -w / 2, w / 2, 0.06, 1.36, 0.62, h, 0.03); legs(s, m, w - 0.2, 0.18, 1.24, 0.64, 0.11);

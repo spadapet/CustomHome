@@ -142,18 +142,18 @@ export class Builder {
   }
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
-  // Doors that open together.
-  pair(draw) {
+  // Doors that open together, or whatever else `unit` needs moved while it is used.
+  pair(draw, unit = { kind: 'open' }) {
     if (!this.walk || this.unit) return draw();
-    this.unit = { kind: 'open', leaves: [], start: false }; draw(); this.found.push(this.unit); this.unit = null;
+    this.unit = { ...unit, leaves: [], start: false }; draw(); this.found.push(this.unit); this.unit = null;
   }
   // A cabinet or appliance door that turns like `swing`, or a drawer that slides by `move`. While someone walks around it is drawn closed, and remembers which triangles it owns so they can be moved. `tuck` is how far the hinges pull an open door back in.
-  leaf({ pin = [0, 0, 0], from = [1, 0, 0], to, degrees = 0, move, tuck }, open, draw) {
+  leaf({ pin = [0, 0, 0], from = [1, 0, 0], to, degrees = 0, move, tuck, side }, open, draw) {
     if (!this.walk) return open ? this.swing(pin, from, to ?? [0, 1, 0], degrees, draw, move) : draw();
     this.pair(() => {
       const before = new Map([...this.parts].map(([k, p]) => [k, p.n])); draw();
       const spans = [...this.parts].filter(([k, p]) => p.n > (before.get(k) ?? 0)).map(([k, p]) => ({ part: k, from: before.get(k) ?? 0, to: p.n }));
-      this.unit.leaves.push({ spans, pin: toWorld(pin[0], pin[1], pin[2] ?? 0), axis: hinge(from, to ?? [0, 1, 0]), turn: (degrees * Math.PI) / 180, move: move && plan(move), tuck: tuck && plan(tuck) }); this.unit.out = move ?? to; this.unit.start ||= open;
+      this.unit.leaves.push({ spans, pin: toWorld(pin[0], pin[1], pin[2] ?? 0), axis: hinge(from, to ?? [0, 1, 0]), turn: (degrees * Math.PI) / 180, move: move && plan(move), tuck: tuck && plan(tuck), side }); this.unit.out = move ?? to; this.unit.start ||= open;
     });
   }
   // Draws something moved by [x, y, z] feet, like an open drawer.
