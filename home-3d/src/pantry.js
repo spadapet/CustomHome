@@ -4,12 +4,12 @@ import { dice } from './shapes.js';
 
 const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; // shelf depth and heights
 
-// White-backed open shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
+// Painted white shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
 // The last bay has no shelves below 4.2 ft, which leaves room on the floor for the wet mop and the robot vacuum.
 export function pantry(s, u1, u2) {
   const r = dice(53), n = 4, w = (u2 - u1) / n, open = u2 - w; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1, open, 0, D - 0.08, 0, 0.16);
   for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
-  H.forEach((z, j) => s.box('board', u1, j < 3 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
+  H.forEach((z, j) => s.box('casing', u1, j < 3 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
   const low = [produce, sacks, bottles], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
@@ -20,7 +20,7 @@ export function pantry(s, u1, u2) {
     else if (kind === 'boxes') for (let u = a; u < b - 0.2;) { const t = 0.2 + r() * 0.35, h = Math.min(tall, 0.6 + r() * 0.4); s.box(['rust', 'cream', 'moss', 'boucle', 'denim', 'leather'][Math.floor(r() * 6)], u, Math.min(b, u + t), 0.25, D - 0.12, z, z + h); u += t + 0.03; }
     else for (const u of [a + 0.45, b - 0.5]) for (let k = 0; k < 6; k++) s.rod(k % 2 ? 'porcelain' : 'crock', u, D * 0.52, z + k * 0.07, z + k * 0.07 + 0.055, 0.4, 24);
   }
-  dock(s, open + 0.04 + 0.1 + 0.7375); wetMop(s, u2 - 0.08 - 0.1 - 0.5);
+  dock(s, open + 0.04 + 0.2 + 0.625); wetMop(s, u2 - 0.08 - 0.1 - 0.5);
 }
 
 // ---- Food, each kind filling one shelf from `a` to `b` ----
@@ -67,12 +67,17 @@ function wetMop(s, u) {
   s.rod('steel', u, v - 0.12, 2.15, 3.15, 0.05); s.round('charcoal', u - 0.08, u + 0.08, v - 0.2, v - 0.04, 3.05, 3.3, 0.04);
   for (const k of [-1, 1]) s.beam('charcoal', [u, v - 0.12 + k * 0.1, 3.25], [u, v - 0.12 + k * 0.13, 3.75], 0.07); s.round('charcoal', u - 0.04, u + 0.04, v - 0.29, v + 0.05, 3.72, 3.833, 0.035); s.box('pear', u - 0.02, u + 0.02, v + 0.045, v + 0.056, 3.4, 3.55);
 }
-// Robot vacuum, 14" across, parked in a self-emptying dock 17.7" wide, 12.4" deep and 18.6" tall.
+// Roborock Saros 20, a robot vacuum and mop: 14" across and 3.1" tall, parked in a dock 15" wide, 18.7" deep and 19.2" tall.
 function dock(s, u) {
-  const h = 0.7375, [v1, v2] = [0.05, 1.083], tall = 1.55, up = 0.5; s.round('metal', u - h, u + h, v1, v2, up, tall, 0.09); s.box('dark', u - h + 0.06, u + h - 0.06, v1, v1 + 0.12, 0.02, up + 0.05);
-  for (const k of [-1, 1]) s.box('metal', u + k * (h - 0.05) - 0.045, u + k * (h - 0.05) + 0.045, v1 + 0.04, v2 - 0.06, 0.01, up + 0.06); s.round('dark', u - h + 0.08, u + h - 0.08, v1 + 0.05, v2 + 0.1, 0.01, 0.04, 0.012);
-  for (let i = 1; i < 14; i++) s.box('dark', u - h + 0.1 + (i * (h * 2 - 0.2)) / 14 - 0.008, u - h + 0.1 + (i * (h * 2 - 0.2)) / 14 + 0.008, v2 - 0.002, v2 + 0.006, up + 0.1, tall - 0.3); s.box('steel', u - h + 0.08, u + h - 0.08, v2 - 0.004, v2 + 0.008, tall - 0.24, tall - 0.22); s.box('lamp', u - 0.05, u + 0.05, v2 - 0.004, v2 + 0.01, tall - 0.17, tall - 0.15);
-  const v = 0.83, r = 0.583; s.lathe('dark', u, v, 0.05, [[0.001, 0], [r - 0.03, 0], [r, 0.03], [r, 0.24], [r - 0.03, 0.28], [0.001, 0.28]], 40); s.lathe('metal', u, v, 0.33, [[0.001, 0], [r - 0.09, 0], [r - 0.1, 0.02], [0.001, 0.02]], 40); s.lathe('steel', u, v + 0.38, 0.345, [[0.001, 0], [0.085, 0], [0.08, 0.018], [0.001, 0.018]], 24); s.box('lamp', u - 0.02, u + 0.02, v + 0.36, v + 0.4, 0.36, 0.366);
+  const h = 0.625, v1 = 0.05, v2 = v1 + 1.558, face = 1.12, up = 0.5, top = 1.601, r = 0.579, v = v2 - r - 0.03;
+  s.round('dark', u - h + 0.01, u + h - 0.01, v1, v2, 0, 0.035, 0.012); for (const k of [-1, 1]) for (let i = 0; i < 9; i++) s.box('bar', u + k * 0.49 - 0.09, u + k * 0.49 + 0.09, v2 - 0.36 + i * 0.036, v2 - 0.352 + i * 0.036, 0.034, 0.038);
+  s.box('dark', u - h + 0.04, u + h - 0.04, v1, v1 + 0.3, 0.02, up + 0.05); for (const k of [-1, 1]) s.box('dark', u + k * (h - 0.05) - 0.03, u + k * (h - 0.05) + 0.03, v1 + 0.05, face - 0.1, 0.02, up + 0.05);
+  s.round('dark', u - h + 0.02, u + h - 0.02, v1, face - 0.03, up, top - 0.012, 0.07);
+  const p = new THREE.Shape(), c = 0.09, [a, b] = [top - up, h]; p.moveTo(-b + c, 0); p.lineTo(b - c, 0); p.quadraticCurveTo(b, 0, b, c); p.lineTo(b, a - c); p.quadraticCurveTo(b, a, b - c, a); p.lineTo(-b + c, a); p.quadraticCurveTo(-b, a, -b, a - c); p.lineTo(-b, c); p.quadraticCurveTo(-b, 0, -b + c, 0);
+  s.put('dockGray', new THREE.ExtrudeGeometry(p, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 2, curveSegments: 8 }), u, face - 0.06, up, false);
+  s.box('dark', u - h + 0.004, u + h - 0.004, face - 0.02, face - 0.001, up + 0.4, up + 0.408); s.box('lamp', u - 0.03, u + 0.03, face - 0.02, face, up + 0.4, up + 0.408); s.pic('roborock', u - 0.11, u + 0.11, face + 0.001, up + 0.305, up + 0.385);
+  s.lathe('dark', u, v, 0.05, [[0.001, 0], [r - 0.04, 0], [r, 0.03], [r, 0.15], [r - 0.02, 0.175], [0.001, 0.175]], 48); s.lathe('blackGlass', u, v, 0.225, [[0.001, 0], [r - 0.03, 0], [r - 0.035, 0.026], [r - 0.07, 0.036], [0.001, 0.036]], 48);
+  for (const k of [0, 1]) s.rod('bar', u, v + 0.28 + k * 0.06, 0.258, 0.2635, 0.017, 16); s.round('blackGlass', u - 0.13, u + 0.13, v + r - 0.08, v + r + 0.006, 0.1, 0.18, 0.012); s.box('bar', u - 0.1, u - 0.05, v + r, v + r + 0.009, 0.125, 0.145);
 }
 // Corn broom in a wall clip, its bristles just above the baseboard.
 export function broom(s) {

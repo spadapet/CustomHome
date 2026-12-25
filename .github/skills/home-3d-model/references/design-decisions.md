@@ -118,11 +118,16 @@ matches the roof trim.
   kitchen is the only microwave. Upper cabinets and the pantry shelves across
   from them both reach the ceiling: 36" doors with short doors above, like the
   main kitchen, and a top shelf at 7.5 ft left empty because it is out of reach.
-- Pantry shelves (`pantry.js`) hold food, with no wicker baskets. The bay next to the
+- Prep kitchen sink: the kitchen's soap pump left of the faucet and an InSinkErator
+  FHC3010 hot and cold drinking water dispenser on the right (9" tall, 4" reach, one
+  1-3/8" to 1-1/2" hole). Drawn in its brushed gold finish, 45394AX, to match the faucet;
+  the finish in the owner's link could not be read.
+- Pantry shelves (`pantry.js`) are painted white MDF, not wood grain. They hold food, with no wicker baskets. The bay next to the
   mud room closet has no shelves below 4.2 ft: a 33" wide, 49.6" tall opening for a
-  Bissell CrossWave (46" tall, 12" x 10.5") and an iRobot in a self-emptying dock
-  (17.7" x 12.4" x 18.6"). iRobot asks for 1.5 ft clear beside that dock, which this
-  opening does not give, and both need an outlet there. A corn broom hangs on the
+  Bissell CrossWave (46" tall, 12" x 10.5") and a Roborock robot vacuum and mop.
+  The owner asked for Roborock, not iRobot; the Saros 20 is drawn. Its dock is 15" wide,
+  18.7" deep and 19.2" tall, so its pad sticks out 6" past the shelves. Roborock asks for
+  0.5 m clear on each side, which this opening does not give, and both need an outlet there. A corn broom hangs on the
   closet's outside wall beside the shelves.
 - Pantry 8 ft. Mud room 78" wide (72 to 96); its closet reaches
   into the pantry. Dining room moved 6" left (0 to 36).

@@ -3,7 +3,7 @@ import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
 import { cubbies } from './mudroom.js';
 import { broom, pantry } from './pantry.js';
 import { toolWall } from './tools.js';
-import { pieces, FACING, PANEL } from './pieces.js';
+import { pieces, soapPump, FACING, PANEL } from './pieces.js';
 import { dice } from './shapes.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
@@ -62,7 +62,7 @@ function first(B, F, P, o) {
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
     const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1; // `u` is the plan's x
     baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
-    F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72);
+    F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0);
     for (const [a, b, z] of [[L, 43.95, 4.5], [43.95, 51.04, 3.2], [51.04, R, 4.5]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     ceilingCabinets(s, L, 43.85, 4.5, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, 4.5, 2);
     for (const [u, r, h] of [[L + 0.4, 0.24, 0.72], [L + 0.93, 0.2, 0.58], [L + 1.38, 0.17, 0.46]]) { s.lathe('porcelain', u, 0.62, 3, [[0.001, 0], [r * 0.95, 0], [r, 0.05], [r, h], [0.001, h]]); s.rod('board', u, 0.62, 3 + h, 3 + h + 0.07, r * 1.02, 20); s.ball('brass', u, 0.62, 3.1 + h, 0.045); }

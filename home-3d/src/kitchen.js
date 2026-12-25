@@ -4,6 +4,7 @@ import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
 import { appliance } from './appliances.js';
 import { CEIL, MUD } from './plan.js';
+import { soapPump } from './pieces.js';
 
 const AT = (MUD.start - MUD.min) / 12;
 
@@ -74,8 +75,7 @@ export function kitchen(B, plan, o) {
     rod('brass', s, y1, TOP, TOP + 0.05, 0.09); rod('brass', s, y1, TOP, z1, 0.045);
     B.beam(G, 'brass', [s, y1 - 0.045, z1 - 0.045], [s, y2, z1 - 0.045], 0.09); rod('brass', s, y2 - 0.045, z1 - 0.27, z1, 0.045);
     B.beam(G, 'brass', [s, y1, TOP + 0.3], [s + 0.28, y1, TOP + 0.36], 0.04);
-    rod('brass', soap, y1, TOP, TOP + 0.03, 0.085); rod('brass', soap, y1, TOP, TOP + 0.24, 0.05); rod('brass', soap, y1, TOP + 0.24, TOP + 0.31, 0.022); rod('brass', soap, y1, TOP + 0.3, TOP + 0.37, 0.055);
-    B.beam(G, 'brass', [soap, y1, TOP + 0.335], [soap, y1 + 0.46, TOP + 0.335], 0.042); rod('brass', soap, y1 + 0.44, TOP + 0.27, TOP + 0.356, 0.021);
+    soapPump({ rod, beam: (...p) => B.beam(G, ...p) }, soap, y1, TOP);
 
     dishRack((b + dw) / 2 + 0.1, 1.95);
     for (const [x, r] of [[s - 0.95, 0.1], [s + 1.05, 0.085]]) plant(x, 0.74, 3.52, r, x < s ? 'clay' : 'porcelain');

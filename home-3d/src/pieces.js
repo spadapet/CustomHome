@@ -16,6 +16,11 @@ const SHELF = 3.45, HIGH = 7; // closet shelves that line up from one section to
 const COVERS = ['rust', 'moss', 'cream', 'denim', 'charcoal', 'leather', 'couch', 'linen'];
 
 // Whole pieces of furniture for one floor. `base` is the floor height and `style` the cabinet hardware.
+// Soap pump built into a counter at height `z`.
+export function soapPump(s, u, v, z) {
+  s.rod('brass', u, v, z, z + 0.03, 0.085); s.rod('brass', u, v, z, z + 0.24, 0.05); s.rod('brass', u, v, z + 0.24, z + 0.31, 0.022); s.rod('brass', u, v, z + 0.3, z + 0.37, 0.055);
+  s.beam('brass', [u, v, z + 0.335], [u, v + 0.46, z + 0.335], 0.042); s.rod('brass', u, v + 0.44, z + 0.27, z + 0.356, 0.021);
+}
 export function pieces(B, G, base, style) {
   const S = shapes(B, G);
 
@@ -239,6 +244,15 @@ export function pieces(B, G, base, style) {
     s.rod('brass', u, v, z, z + 0.04, 0.09); s.rod('brass', u, v, z, z + h, 0.045); s.beam('brass', [u, v - 0.045, z + h - 0.045], [u, v + reach, z + h - 0.045], 0.08); s.rod('brass', u, v + reach - 0.04, z + h - 0.18, z + h, 0.035);
     for (const e of [-0.32, 0.32]) { s.rod('brass', u + e, v, z, z + 0.14, 0.055); s.beam('brass', [u + e, v, z + 0.15], [u + e * 1.45, v, z + 0.17], 0.035); }
   }
+  // Hot and cold drinking water, after InSinkErator's FHC3010: 9" tall, with a lever on each side and a 4" reach.
+  function waterDispenser(s, u, v, z) {
+    s.lathe('brass', u, v, z, [[0.001, 0], [0.081, 0], [0.081, 0.018], [0.064, 0.024], [0.063, 0.314], [0.058, 0.32], [0.001, 0.32]], 28);
+    const path = [[0, 0.3], [0, 0.44], [0, 0.55], [0.028, 0.655], [0.095, 0.718], [0.17, 0.724], [0.243, 0.682], [0.3, 0.61], [0.33, 0.535]].map(([a, b]) => new THREE.Vector3(0, b, a)); s.put('brass', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 40, 0.022, 14), u, v, z);
+    for (const e of [-1, 1]) {
+      s.put('brass', new THREE.CylinderGeometry(0.056, 0.056, 0.125, 24).rotateZ(Math.PI / 2), u + e * 0.0675, v, z + 0.215); s.put('brassShade', new THREE.CylinderGeometry(0.0545, 0.0555, 0.006, 24).rotateZ(Math.PI / 2), u + e * 0.132, v, z + 0.215); s.put('brass', new THREE.CylinderGeometry(0.056, 0.056, 0.05, 24).rotateZ(Math.PI / 2), u + e * 0.16, v, z + 0.215);
+      s.rod('brass', u + e * 0.16, v, z + 0.26, z + 0.4, 0.0135);
+    }
+  }
   // `sinks` are the middles of the sinks. Each one gets a mirror and a pair of lights.
   function vanity(x, y, turn, w, d, sinks, { mirrorTop = 6.7, seed = 1 } = {}) {
     const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55; s.box('oak', -h, h, 0.02, d - 0.07, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); s.box('gap', -h + 0.02, h - 0.02, d - 0.07, d - 0.066, 0.36, z);
@@ -276,5 +290,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (open) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; if (open) s.works(d).side(-0.88, 0.1, 1, door, 100); else door(); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, vanity, shower, washer };
+  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
 }
