@@ -131,13 +131,18 @@ matches the roof trim.
   counter, so the blender clears by 1.4", the mixer by 4.2" and the air fryer by 6.1".
   Keep the toaster and rice cooker in front of the window, not under a cabinet, for heat and steam.
   Ninja asks for 6" around the air fryer in use, so it slides forward from the wall to cook.
-- Pantry shelves (`pantry.js`) are painted white MDF, not wood grain. They hold food, with no wicker baskets. The bay next to the
-  mud room closet has no shelves below 4.2 ft: a 33" wide, 49.6" tall opening for a
-  Bissell CrossWave (46" tall, 12" x 10.5") and a Roborock robot vacuum and mop.
-  The owner asked for Roborock, not iRobot; the Saros 20 is drawn. Its dock is 15" wide,
-  18.7" deep and 19.2" tall, so its pad sticks out 6" past the shelves. Roborock asks for
-  0.5 m clear on each side, which this opening does not give, and both need an outlet there. A corn broom hangs on the
-  closet's outside wall beside the shelves.
+- Pantry shelves (`pantry.js`) are painted white MDF, not wood grain. They hold food, with no
+  wicker baskets. A corn broom hangs on the closet's outside wall beside them.
+- The pantry bay next to the mud room closet has no shelves below 4.2 ft: a 33" wide, 49.6" tall
+  opening for a Shark Navigator Lift-Away upright (45.5" tall, 11.4" x 15"; sticks out about 2.5")
+  and a Bissell CrossWave wet mop (46" tall, 12" x 10.5"). The owner asked for a "real" vacuum
+  beside the wet mop; the model is a pick.
+- The pantry bay at the outside wall holds the Roborock robot vacuum and mop, which the owner
+  wants away from the wet mop. The owner asked for Roborock, not iRobot; the Saros 20 is drawn.
+  Its dock is 15" wide, 18.7" deep and 19.2" tall, so its pad sticks out 6" past the shelves. The
+  shelf above it and the board at the floor are out, so the next shelf is 16.6" above the
+  dock; Roborock asks for 0.4 m (15.7") to lift the tanks out. It also asks for 1.2 m in front,
+  which fits, and 0.5 m on each side, which does not: there is about 9". Both bays need an outlet.
 - Pantry 8 ft. Mud room 78" wide (72 to 96); its closet reaches
   into the pantry. Dining room moved 6" left (0 to 36).
 

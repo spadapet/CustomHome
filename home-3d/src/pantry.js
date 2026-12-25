@@ -5,22 +5,23 @@ import { dice } from './shapes.js';
 const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; // shelf depth and heights
 
 // Painted white shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
-// The last bay has no shelves below 4.2 ft, which leaves room on the floor for the wet mop and the robot vacuum.
+// The first bay, at the outside wall, starts at 3.05 ft so the robot vacuum's dock fits under it and its water tanks can lift out.
+// The last bay has no shelves below 4.2 ft, which leaves room on the floor for the vacuum and the wet mop.
 export function pantry(s, u1, u2) {
-  const r = dice(53), n = 4, w = (u2 - u1) / n, open = u2 - w; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1, open, 0, D - 0.08, 0, 0.16);
+  const r = dice(53), n = 4, w = (u2 - u1) / n, open = u2 - w; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1 + w, open, 0, D - 0.08, 0, 0.16);
   for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
-  H.forEach((z, j) => s.box('casing', u1, j < 3 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
+  H.forEach((z, j) => s.box('casing', j < 2 ? u1 + w : u1, j < 3 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
-  const low = [produce, sacks, bottles], high = [cereal, chips, oats, pasta];
+  const low = [null, sacks, bottles], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
-    const a = u1 + i * w + 0.12, b = a + w - 0.24, z = H[j], tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if (i === n - 1 && j < 3) continue;
-    if (j === 0 || j === 5) (j ? high : low)[i](s, a, b, z);
+    const a = u1 + i * w + 0.12, b = a + w - 0.24, z = H[j], tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === n - 1 && j < 3) || (i === 0 && j < 2)) continue;
+    if (i === 0 && j === 2) produce(s, a, b, z); else if (j === 0 || j === 5) (j ? high : low)[i](s, a, b, z);
     else if (kind === 'jars') for (let u = a + 0.24; u < b - 0.15; u += 0.45) jar(u, z, 0.5 + Math.floor(r() * 3) * 0.12);
     else if (kind === 'cans') for (let u = a + 0.16; u < b - 0.1; u += 0.3) for (let k = 0; k < (r() > 0.35 ? 2 : 1); k++) { s.rod(['rust', 'moss', 'cream', 'denim'][Math.floor(r() * 4)], u, D * 0.6, z + k * 0.37 + 0.03, z + k * 0.37 + 0.33, 0.128, 14); s.rod('bar', u, D * 0.6, z + k * 0.37, z + k * 0.37 + 0.36, 0.125, 14); }
     else if (kind === 'boxes') for (let u = a; u < b - 0.2;) { const t = 0.2 + r() * 0.35, h = Math.min(tall, 0.6 + r() * 0.4); s.box(['rust', 'cream', 'moss', 'boucle', 'denim', 'leather'][Math.floor(r() * 6)], u, Math.min(b, u + t), 0.25, D - 0.12, z, z + h); u += t + 0.03; }
     else for (const u of [a + 0.45, b - 0.5]) for (let k = 0; k < 6; k++) s.rod(k % 2 ? 'porcelain' : 'crock', u, D * 0.52, z + k * 0.07, z + k * 0.07 + 0.055, 0.4, 24);
   }
-  dock(s, open + 0.04 + 0.2 + 0.625); wetMop(s, u2 - 0.08 - 0.1 - 0.5);
+  dock(s, u1 + 0.02 + w / 2); upright(s, open + 0.04 + 0.26 + 0.475); wetMop(s, u2 - 0.08 - 0.26 - 0.5);
 }
 
 // ---- Food, each kind filling one shelf from `a` to `b` ----
@@ -66,6 +67,20 @@ function wetMop(s, u) {
   s.round('pear', u - 0.15, u + 0.15, v + 0.1, v + 0.14, 1.66, 2.02, 0.02); s.round('crystal', u - 0.2, u + 0.2, v - 0.4, v - 0.24, 1.2, 2.1, 0.05);
   s.rod('steel', u, v - 0.12, 2.15, 3.15, 0.05); s.round('charcoal', u - 0.08, u + 0.08, v - 0.2, v - 0.04, 3.05, 3.3, 0.04);
   for (const k of [-1, 1]) s.beam('charcoal', [u, v - 0.12 + k * 0.1, 3.25], [u, v - 0.12 + k * 0.13, 3.75], 0.07); s.round('charcoal', u - 0.04, u + 0.04, v - 0.29, v + 0.05, 3.72, 3.833, 0.035); s.box('pear', u - 0.02, u + 0.02, v + 0.045, v + 0.056, 3.4, 3.55);
+}
+// Shark Navigator Lift-Away, a corded upright vacuum: 11.4" wide, 15" deep and 45.5" tall.
+function upright(s, u) {
+  const v = 0.42, tube = (m, pts, r, closed = false) => s.put(m, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), 48, r, 10, closed), u, 0, 0); // points are across, up and out from the wall
+  s.round('canBlue', u - 0.475, u + 0.475, 0.72, 1.29, 0.04, 0.3, 0.09); s.round('charcoal', u - 0.47, u + 0.47, 1.1, 1.307, 0.03, 0.14, 0.03); s.round('smoke', u - 0.3, u + 0.3, 0.86, 1.16, 0.26, 0.315, 0.03); for (const k of [-1, 1]) s.box('lamp', u + k * 0.3 - 0.07, u + k * 0.3 + 0.07, 1.27, 1.294, 0.17, 0.2);
+  s.round('charcoal', u - 0.17, u + 0.17, 0.3, 0.85, 0.1, 0.32, 0.08); s.round('charcoal', u - 0.12, u + 0.12, 0.2, 0.5, 0.2, 0.5, 0.05); for (const k of [-1, 1]) { s.put('charcoal', new THREE.CylinderGeometry(0.17, 0.17, 0.08, 28).rotateZ(Math.PI / 2), u + k * 0.3, 0.32, 0.17); s.put('bar', new THREE.CylinderGeometry(0.08, 0.08, 0.09, 20).rotateZ(Math.PI / 2), u + k * 0.3, 0.32, 0.17); } s.beam('charcoal', [u - 0.3, 0.32, 0.17], [u + 0.3, 0.32, 0.17], 0.06);
+  s.round('canBlue', u - 0.27, u + 0.27, v - 0.24, v + 0.25, 0.42, 1.0, 0.12); for (let i = 0; i < 5; i++) s.box('charcoal', u - 0.13, u + 0.13, v + 0.24, v + 0.254, 0.58 + i * 0.055, 0.605 + i * 0.055);
+  s.rod('bar', u, v, 1.0, 1.72, 0.11, 24); s.rod('smoke', u, v, 0.99, 1.74, 0.23, 32); s.rod('charcoal', u, v, 1.72, 1.84, 0.24, 32); s.round('canBlue', u - 0.22, u + 0.22, v - 0.22, v + 0.2, 1.82, 2.08, 0.1);
+  tube('charcoal', [[0, 1.98, v + 0.16], [0, 2.06, v + 0.3], [0, 1.9, v + 0.36], [0, 1.74, v + 0.24]], 0.032); // carry handle
+  s.round('charcoal', u - 0.1, u + 0.1, 0.07, 0.22, 0.45, 2.25, 0.04); s.rod('steel', u, 0.18, 2.2, 3.25, 0.052, 18); s.round('canBlue', u - 0.075, u + 0.075, 0.1, 0.26, 3.1, 3.32, 0.04);
+  s.put('charcoal', new THREE.TorusGeometry(0.16, 0.038, 12, 36).rotateY(Math.PI / 2).scale(1, 1.25, 1), u, 0.262, 3.543);
+  tube('dark', [[0.03, 3.14, 0.2], [0.18, 3.02, 0.22], [0.3, 2.6, 0.26], [0.33, 1.9, 0.3], [0.33, 1.2, 0.32], [0.3, 0.82, 0.36], [0.22, 0.7, 0.38]], 0.05); // hose
+  for (let i = 0; i < 4; i++) tube('dark', [[-0.05 - i * 0.012, 2.92 + i * 0.015, 0.12], [-0.14 - i * 0.012, 2.8, 0.13 + i * 0.012], [-0.15 - i * 0.012, 2.5, 0.13 + i * 0.012], [-0.06 - i * 0.012, 2.36 - i * 0.015, 0.12], [-0.03, 2.64, 0.11]], 0.012, true); // cord on its two hooks
+  for (const y of [2.42, 2.88]) s.round('charcoal', u - 0.12, u + 0.04, 0.09, 0.2, y - 0.025, y + 0.025, 0.02);
 }
 // Roborock Saros 20, a robot vacuum and mop: 14" across and 3.1" tall, parked in a dock 15" wide, 18.7" deep and 19.2" tall.
 function dock(s, u) {
