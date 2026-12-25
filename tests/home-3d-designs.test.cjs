@@ -1,0 +1,34 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const src = path.resolve(__dirname, '..', 'home-3d', 'src');
+const load = file => import(pathToFileURL(path.join(src, file)).href);
+// The model needs its own packages: npm install in home-3d/src.
+const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
+
+// The page skips a name it does not know, so a typing mistake in a design would otherwise go unseen.
+test('Every ready-made design is different and uses only colors and styles the panel offers', options, async () => {
+  const [{ DESIGNS }, { COLORS, DORMER_COLORS }, { STYLES, DRESSING }, { defaults }, ...styles] = await Promise.all(
+    ['designs.js', 'colors.js', 'dormers.js', 'house.js', 'frontdoors.js', 'garage.js', 'columns.js', 'windowtrim.js', 'hardware.js', 'living.js'].map(load));
+  const [frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace] = ['FRONT_DOORS', 'GARAGE_DOORS', 'COLUMNS', 'WINDOW_TRIMS', 'HARDWARE', 'FIREPLACES'].map((name, i) => {
+    assert.ok(styles[i][name], name);
+    return Object.entries(styles[i][name]).flatMap(([key, group]) => (Array.isArray(group) ? group.map(([id]) => id) : key));
+  });
+  const offered = { frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace };
+  const start = defaults();
+  const problem = (key, value) => {
+    const [kind, name, list] = key.split('.');
+    if (kind === 'colors') return !COLORS[name]?.some(color => color.name === value);
+    if (kind === 'dormerColors') return !DORMER_COLORS[list ?? name]?.some(color => color.name === value);
+    if (kind !== 'options') return typeof value !== 'number';
+    if (name === 'dormer') return list === 'walls' ? !STYLES[value] : list === 'gable' ? value !== 'same' && !STYLES[value] : DRESSING[list] ? !Object.hasOwn(DRESSING[list][1], value) : typeof value !== 'boolean';
+    return offered[name] ? !offered[name].includes(value) : typeof value !== typeof start[name];
+  };
+  const designs = DESIGNS.flatMap(group => group.designs);
+  assert.deepEqual(designs.flatMap(({ name, settings }) => Object.entries(settings).filter(([key, value]) => problem(key, value)).map(entry => [name, ...entry])), []);
+  for (const pick of [design => design.name.toLowerCase(), design => JSON.stringify(Object.entries(design.settings).sort())]) assert.equal(new Set(designs.map(pick)).size, designs.length);
+});

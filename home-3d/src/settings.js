@@ -2,19 +2,19 @@
 // `sections` lists each section's settings by where they are in `state`, such as `options.deck`. A saved choice that is no longer offered is ignored.
 const KEY = 'home3d';
 
+// The browser can refuse to store anything. The page then works as usual and starts over next time.
+export function stored(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
+export function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
+
 export function createSettings(state, sections, { pack, unpack }) {
-  const place = (path) => { const keys = path.split('.'), last = keys.pop(); return [keys.reduce((o, k) => o[k], state), last]; };
-  const get = (path) => { const [o, k] = place(path); return o[k]; }, set = (path, v) => { const [o, k] = place(path); o[k] = v; };
-  const all = Object.values(sections).flat(), start = Object.fromEntries(all.map((path) => [path, get(path)])), changed = (paths) => paths.filter((path) => get(path) !== start[path]);
-  return {
-    sections, get,
-    // The browser can refuse to store anything. The page then works as usual and starts over next time.
-    save() { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(changed(all).map((path) => [path, pack(path, get(path))])))); } catch { /* not saved */ } },
-    load() {
-      let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch { /* start over */ }
-      for (const path of all) if (saved && Object.hasOwn(saved, path)) { const v = unpack(path, saved[path], start[path]); if (v !== undefined) set(path, v); }
-    },
-    // Returns the settings that were not at their start.
-    reset(section) { const list = changed(sections[section]); for (const path of list) set(path, start[path]); return list; },
-  };
+  const place = (path, s) => { const keys = path.split('.'), last = keys.pop(); return [keys.reduce((o, k) => o[k], s), last]; };
+  const get = (path, s = state) => { const [o, k] = place(path, s); return o[k]; };
+  const all = Object.values(sections).flat(), start = Object.fromEntries(all.map((path) => [path, get(path)]));
+  const read = (paths) => Object.fromEntries(paths.map((path) => [path, pack(path, get(path))]));
+  // Sets each path to its value in `saved`, or to its start. Returns the settings that changed.
+  const write = (paths, saved, s = state) => paths.filter((path) => {
+    const [o, k] = place(path, s), v = (saved && Object.hasOwn(saved, path) ? unpack(path, saved[path], start[path]) : undefined) ?? start[path], changed = o[k] !== v;
+    o[k] = v; return changed;
+  });
+  return { sections, get, read, write, save: () => store(KEY, read(all.filter((path) => get(path) !== start[path]))), load: () => write(all, stored(KEY)) };
 }

@@ -107,7 +107,8 @@ commit so the next session starts with the truth.
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
-| `settings.js` | Saves the panel's choices between visits and resets a section |
+| `settings.js` | Saves the panel's choices between visits; reads and sets groups of them |
+| `designs.js` | The ready-made designs in the Design list |
 
 ## Essentials
 
@@ -139,8 +140,13 @@ commit so the next session starts with the truth.
 - **Panel section:** copy a `<details>` block in `template.html`, then set its
   `now-…` summary text in `refresh()` or `rebuild()`. Give it a `data-reset` button.
 - **Any new control:** list its place in `state` under its section in `settings` in
-  `main.js`, so it is saved between visits and reset with the section. `control(path)`
-  must find it.
+  `main.js`, so it is saved between visits, reset with the section and, outside View and
+  Look inside, part of every design. `control(path)` must find it. Consider using it in
+  some of the ready-made designs, with a field in `settings()` in `designs.js`.
+- **Ready-made design:** add a line to a group in `designs.js`, naming colors and styles as
+  the lists do. An unknown name is skipped without an error, so run the
+  `home-3d-designs` tests. Look at the street view, the kitchen and the living room, and
+  compare it with its neighbors in the list. Renaming one is safe.
 - **Color:** add a paint to `PAINTS` or a wood to `WOODS` in `colors.js`, and every
   color dropdown gets it. A color for one material goes in that list's `special` group; a
   list's own shade of a shared color goes in its `paint` or `wood`. The first entry in a

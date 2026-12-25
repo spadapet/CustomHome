@@ -5,7 +5,7 @@
 // and options, colors and dormer choices carry over to the shots after them:
 //   { "at": [x,y,z], "from": [x,y,z], "fov": 45, "near": 0.2, "level": "all" | "1" | "2",
 //     "opt": { "deck": true }, "set": { "roofAngle": 60 }, "look": "tudor", "dormer": { "walls": "ledge" },
-//     "colors": { "walls": "Sage" }, "paint": { "brick": 3, "walls": "Sea Salt" }, "name": "caption" }
+//     "colors": { "walls": "Sage" }, "paint": { "brick": 3, "walls": "Sea Salt" }, "design": "Red barn", "name": "caption" }
 // A shot taken while walking has `walk` instead of `at` and `from`:
 //   { "walk": [x,y,z,heading,pitch], "third": true, "keys": ["KeyW"], "ticks": 40 }, plus `at` and `from` to see the person from elsewhere, or `beside` ([x,y,z] from the person's feet)
 // Heading 0 faces the rear and turns right, in radians. `keys` are held for that many thirtieths of a second first.
@@ -31,6 +31,7 @@ const script = `
     const box = document.createElement('div'); sheet.append(box);
     box.style.cssText = 'position:relative;aspect-ratio:${W}/${H};font:16px sans-serif;color:#fff';
     try {
+      if (t.design) { const d = H.designs.all.find((e) => e.name === t.design); if (!d) throw new Error('No design ' + t.design); H.designs.pick(d); }
       if (t.look) H.dormers.look(t.look);
       Object.assign(s.options, t.opt); Object.assign(s.options.dormer, t.dormer); Object.assign(s, t.set);
       for (const [part, name] of Object.entries(t.colors ?? {})) H.dormers.color(part, name);

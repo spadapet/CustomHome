@@ -14,7 +14,8 @@ import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 import { createWalk } from './walk.js';
-import { createSettings } from './settings.js';
+import { createSettings, stored, store } from './settings.js';
+import { DESIGNS } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
 const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true, grid: false };
@@ -75,21 +76,21 @@ function paint(part, i) {
 
 // Dormer colors are kept by name for each kind of material, so a color comes back when its material does.
 const DORMER_PARTS = { walls: 'Wall color', gable: 'Gable color', trim: 'Trim color', shutters: 'Shutter color' };
-const dormerList = (part) => DORMER_COLORS[STYLES[state.options.dormer[part]]?.colors ?? part];
-function dormerColor(part) {
-  const list = dormerList(part), d = state.options.dormer, kept = state.dormerColors[part], suits = STYLES[d.walls].trim ?? STYLES[d.gable]?.trim;
+const dormerList = (part, s = state) => DORMER_COLORS[STYLES[s.options.dormer[part]]?.colors ?? part];
+const hasDormer = (part, { gable, shutters } = state.options.dormer) => (part === 'gable' ? !!STYLES[gable] : part !== 'shutters' || shutters !== 'none');
+function dormerColor(part, s = state) {
+  const list = dormerList(part, s), d = s.options.dormer, kept = s.dormerColors[part], suits = STYLES[d.walls].trim ?? STYLES[d.gable]?.trim;
   const name = list === DORMER_COLORS[part] ? kept ?? (part === 'trim' ? suits : null) : kept[STYLES[d[part]].colors];
   return list?.find((c) => c.name === name) ?? list?.[0];
 }
-const real = (c) => (c.house ? COLORS.brick[state.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls'))), grain: real(dormerColor('walls')).grain } : c);
+const real = (c, s = state) => (c.house ? COLORS.brick[s.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls', s), s)), grain: real(dormerColor('walls', s), s).grain } : c);
 function setDormerColor(part, name) { if (part === 'walls' || part === 'gable') state.dormerColors[part][STYLES[state.options.dormer[part]].colors] = name; else state.dormerColors[part] = name; }
 function paintDormers() {
   redraw(); const d = state.options.dormer, walls = STYLES[d.walls], gable = STYLES[d.gable];
   materials.cover('clad', walls, real(dormerColor('walls'))); materials.cover('gable', gable ?? walls, real(dormerColor(gable ? 'gable' : 'walls')));
   materials.tone('dormerTrim', real(dormerColor('trim'))); materials.tone('shutter', dormerColor('shutters'));
-  const used = { walls: true, gable: !!gable, trim: true, shutters: d.shutters !== 'none' };
   for (const part of Object.keys(DORMER_PARTS)) {
-    const row = $(`#dormer-${part}-color`), select = row.querySelector('select'); row.hidden = !used[part]; if (!used[part]) continue;
+    const row = $(`#dormer-${part}-color`), select = row.querySelector('select'); row.hidden = !hasDormer(part); if (row.hidden) continue;
     const list = dormerList(part), c = dormerColor(part);
     if (select.list !== list) { select.list = list; select.innerHTML = colorOptions(list, (e) => e.name); }
     select.value = c.name; row.querySelector('i').style.background = swatch(real(c));
@@ -140,13 +141,75 @@ const settings = createSettings(state, {
 });
 // The checkbox, slider or dropdown for a setting. Colors, views and floors show themselves.
 function control(path) { const k = path.split('.').at(-1); return $(path.startsWith('options.dormer.') ? `#dormer-${k}` : OPTIONS.some((c) => c.id === k) ? `#c-${k}` : k === 'windowTrim' ? '#windowTrimStyle' : `#${k}`); }
-function showSettings(section) { for (const path of settings.sections[section]) if (!/^(view|level|colors|dormerColors)\b/.test(path)) { const c = control(path), v = settings.get(path); if (c.type === 'checkbox') c.checked = v; else c.value = v; } }
-function reset(section) {
-  const changed = settings.reset(section); showSettings(section);
+function showSettings(paths) { for (const path of paths) if (!/^(view|level|colors|dormerColors)\b/.test(path)) { const c = control(path), v = settings.get(path); if (c.type === 'checkbox') c.checked = v; else c.value = v; } }
+// Sets everything in `paths` to what is in `saved`, or to its start, and redraws only what changed.
+function apply(paths, saved) {
+  const changed = settings.write(paths, saved); showSettings(changed);
   for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', windowTrim: 'options.windowTrim', columns: 'options.columnStyle' }[p])) paint(p, state.colors[p]);
-  if (section === 'dormers') paintDormers();
-  if (section !== 'view') rebuildSoon(section === 'roof' ? reframe : null); else setView('3d');
+  if (changed.some((path) => /^(options\.)?dormer/.test(path))) paintDormers();
+  if (changed.length) rebuildSoon(changed.includes('roofAngle') || changed.includes('maxHeight') ? reframe : null);
+  return changed;
+}
+function reset(section) {
+  const changed = apply(settings.sections[section]);
+  if (section === 'view') setView('3d');
   if (changed.includes('level') && !walk.on) setLevel(state.level);
+}
+
+// The Design list holds the ready-made designs, the owner's own, and Custom: the last choices that are in no design, so trying a design never loses them.
+// A design covers the house itself, and not how it is being looked at.
+const HOUSE = ['roof', 'dormers', 'colors', 'options'].flatMap((k) => settings.sections[k]), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
+const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.settings === 'object';
+const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
+let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
+// Two sets of choices that give the same house have the same `key`. Colors of parts that are not there do not count.
+const stateKey = (s) => JSON.stringify([...HOUSE.filter((path) => !path.startsWith('dormerColors')).map((path) => settings.get(path, s)), ...Object.keys(DORMER_PARTS).filter((p) => hasDormer(p, s.options.dormer)).map((p) => dormerColor(p, s).name)]);
+function designOption({ name, settings: saved }, o = document.createElement('option')) {
+  const s = structuredClone(state); settings.write(HOUSE, saved, s);
+  const colors = [COLORS.shingle[s.colors.shingle], real(dormerColor('walls', s), s), COLORS.brick[s.colors.brick], COLORS.entry[s.colors.entry], COLORS.cabinets[s.colors.cabinets]];
+  const chips = document.createElement('span'); for (const c of colors) chips.append(Object.assign(document.createElement('i'), { style: `background:${swatch(c)}` }));
+  o.replaceChildren(chips, name); return Object.assign(o, { design: { name, settings: saved }, key: stateKey(s) });
+}
+const designGroup = (label, designs) => { const g = Object.assign(document.createElement('optgroup'), { label }); g.append(...designs.map((d) => designOption(d))); return g; };
+function listMine() { $('#mine')?.remove(); if (mine.length) $('#design').options[0].after(Object.assign(designGroup('My designs', mine), { id: 'mine' })); }
+const isMine = (name) => mine.some((d) => d.name === name);
+function showDesign() {
+  const select = $('#design'), first = select.options[0], key = stateKey(state), same = [...select.options].filter((o) => o !== first && o.key === key);
+  const shown = same.find((o) => o.design.name === picked) ?? same[0];
+  if (!shown && first.key !== key) { custom = settings.read(HOUSE); designOption({ name: 'Custom', settings: custom }, first); }
+  if (shown) picked = shown.design.name; if (shown && first.key === key) { custom = null; first.key = null; }
+  first.hidden = !custom; (shown ?? first).selected = true;
+  $('[data-design=delete]').hidden = !shown || !isMine(picked); $('[data-design=undo]').hidden = !removed;
+  store(CUSTOM, { name: picked, settings: custom });
+}
+function pickDesign(d) { picked = d.name === 'Custom' ? picked : d.name; apply(HOUSE, d.settings); showDesign(); }
+function saveMine(change) { const before = mine; mine = change(myDesigns()); if (store(MINE, mine)) { listMine(); return true; } mine = before; return false; }
+function nameDesign(open) { $('#designForm').hidden = !open; $('#designButtons').hidden = open; if (!open) $('[data-design=save]').focus(); else { const t = $('#designName'); t.value = isMine(picked) ? picked : ''; checkName(); t.focus(); t.select(); } }
+const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+function checkName() {
+  const name = $('#designName').value.trim(), taken = name && [{ name: 'Custom' }, ...DESIGNS.flatMap((g) => g.designs)].some((d) => sameName(d.name, name));
+  $('#designName').setCustomValidity(!name ? 'Type a name.' : taken ? 'That name is taken. Pick another.' : '');
+  $('#designForm button').textContent = mine.some((d) => sameName(d.name, name)) ? 'Replace' : 'Save';
+}
+function saveDesign() {
+  const name = $('#designName').value.trim(), d = { name, settings: settings.read(HOUSE) };
+  const done = saveMine((all) => { const i = all.findIndex((e) => sameName(e.name, name)); return i < 0 ? [...all, d] : all.with(i, d); });
+  if (!done) { $('#designName').setCustomValidity('This browser is not letting the page save.'); $('#designName').reportValidity(); return; }
+  picked = name; removed = null; nameDesign(false); showDesign();
+}
+function designButton(what) {
+  if (what === 'save' || what === 'cancel') nameDesign(what === 'save');
+  if (what === 'delete') {
+    const d = mine.find((e) => e.name === picked); if (!saveMine((all) => all.filter((e) => e.name !== d.name))) return;
+    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : DESIGNS[0].designs[0]); $('[data-design=undo]').focus();
+  }
+  if (what === 'undo') { const d = removed; if (saveMine((all) => [...all.filter((e) => e.name !== d.name), d])) { removed = null; pickDesign(d); $('[data-design=delete]').focus(); } }
+}
+function designPanel() {
+  $('#design').append(...DESIGNS.map(({ group, designs }) => designGroup(group, designs))); mine = myDesigns(); listMine();
+  const last = stored(CUSTOM); picked = last?.name ?? null; if (last?.settings && typeof last.settings === 'object') { custom = last.settings; designOption({ name: 'Custom', settings: custom }, $('#design').options[0]); }
+  $('#designName').addEventListener('input', checkName); $('#designName').addEventListener('keydown', (e) => { if (e.key === 'Escape') nameDesign(false); });
+  $('#designForm').addEventListener('submit', (e) => { e.preventDefault(); saveDesign(); });
 }
 
 const house = createHouse(materials), labels = new THREE.Group(), marks = new THREE.Group();
@@ -336,12 +399,13 @@ function ui() {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
     else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW].find((c) => c.id === b.dataset.look));
-    else if (b.dataset.reset) reset(b.dataset.reset);
+    else if (b.dataset.reset) reset(b.dataset.reset); else if (b.dataset.design) designButton(b.dataset.design);
     else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
-    settings.save();
+    settings.save(); showDesign();
   });
   document.addEventListener('change', (e) => {
-    const t = e.target;
+    const t = e.target; if (t.id === 'designName') return; removed = null;
+    if (t.id === 'design') pickDesign(t.selectedOptions[0].design);
     if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
     if (t.dataset.dormer) setDormer(t.dataset.dormer, t.value);
@@ -355,10 +419,10 @@ function ui() {
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') { state.grid = t.checked; refresh(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
-    settings.save();
+    settings.save(); showDesign();
   });
   // Styled dropdowns open on an arrow key, so step the choice here. Alt+Down still opens the list.
-  for (const box of ['#paints', '#dormers']) $(box).addEventListener('keydown', (e) => {
+  for (const box of ['#designs', '#paints', '#dormers']) $(box).addEventListener('keydown', (e) => {
     const t = e.target, step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step || t.tagName !== 'SELECT' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
@@ -414,7 +478,7 @@ function stopWalk() {
   if (!walk.on) return false; walk.stop(); controls.enabled = true; state.view = '3d'; if (panelWasOpen) showPanel(true); lens(38, 0.5); rebuild(); return true;
 }
 
-ui(); settings.load(); Object.keys(settings.sections).forEach(showSettings);
+ui(); settings.load(); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (p !== 'windowTrim') paint(p, state.colors[p]); // brick paints the window trim too
-buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, house };
+designPanel(); showDesign(); buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
+window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, house };

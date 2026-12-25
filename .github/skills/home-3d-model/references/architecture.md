@@ -231,12 +231,17 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   the defaults in `localStorage` (`home3d`) after every click and change, house colors by
   name. The camera angle, open sections and a walk are not saved. A new default does not
   show for an owner who picked something else there, until the section is reset.
+- The Design list covers Roof, Dormers, Colors and Options (`HOUSE` in `main.js`), not View
+  or Look inside. The owner's own designs are full copies in `home3d-designs`. The last
+  choices that match no design show as Custom and are kept in `home3d-custom`, so trying a
+  design does not lose them. `showDesign()` runs after every click and change, and finds
+  the match by `stateKey`, not by what was picked last.
 - `rebuild()` runs the sections, `refresh()` sets visibility and panel text,
   `rebuildSoon()` limits sliders to once per frame. `controls` must call `redraw`
   on `change`, or pinch zoom shows nothing until the next move.
 - Panel sections are `<details>` with an icon, a heading and `now-…` text showing
   the current setting. They open without animation, for speed. Width 340 px.
-- In Colors and Dormers, Up and Down on a dropdown apply each choice at once and
+- In Design, Colors and Dormers, Up and Down on a dropdown apply each choice at once and
   Alt+Down opens the list. Other dropdowns behave as the browser does.
 - `window.home3d` (for scripts): `state, setView, setLevel, rebuild, look, paint,
-  OPTIONS, COLORS, dormers, camera, controls, scene, renderer, redraw, walk, house`.
+  OPTIONS, COLORS, dormers, designs, camera, controls, scene, renderer, redraw, walk, house`.

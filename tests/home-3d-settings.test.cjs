@@ -26,7 +26,7 @@ test('Panel choices survive a refresh, and a section resets on its own', async t
 
   const second = visit();
   assert.deepEqual(second.state, { options: { deck: true, door: 'arched' }, roofAngle: 45 });
-  assert.deepEqual(second.settings.reset('roof'), ['roofAngle']);
+  assert.deepEqual(second.settings.write(second.settings.sections.roof), ['roofAngle']);
   assert.deepEqual(second.state, { options: { deck: true, door: 'arched' }, roofAngle: 54 });
 
   const [key] = stored.keys();

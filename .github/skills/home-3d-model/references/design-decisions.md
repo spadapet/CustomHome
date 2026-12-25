@@ -106,6 +106,12 @@ All of them share the same 46 paints and 29 woods, after any colors made for tha
 such as real brick blends or Sherwin-Williams wall paints. Brick, stone, slate, shingles and the
 porch and walkway take a wood's color without grain ("Wood colors"), and so does stucco.
 
+Design list, as asked: above all the sections, one choice sets everything; a large set such
+as a talented designer would pick; the owner saves the present choices under a name and
+removes only his own. Chosen here: 52 in 8 groups, the first one, As planned, being the
+defaults; View and Look inside are left alone and room sizes go back to their start; Custom
+keeps choices not saved yet; a removed design can be brought back until the next change.
+
 ## Kitchen and dining
 
 - Island centered, with 5 ft aisles as the goal. Cooktop centered, 36". Oak

@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;overflow:hidden;font:15px/1.45 "Segoe UI",system-
 #panel{position:fixed;inset:0 auto 0 0;width:340px;background:#e4e9ed;overflow-y:auto;padding:0 10px 16px;border-top:58px solid #e4e9ed;border-right:1px solid var(--line)}
 .closed #panel{display:none}
 #bar{position:fixed;left:10px;top:14px;z-index:3;display:flex;gap:6px}
-details{background:#fff;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 3px #20262b38}details>div{padding:12px 14px 14px}details>div>:first-child{margin-top:0}details>div>:last-child{margin-bottom:0}
+:is(details, #designs){background:#fff;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 3px #20262b38}details>div{padding:12px 14px 14px}details>div>:first-child{margin-top:0}details>div>:last-child{margin-bottom:0}
 summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 14px 7px 8px;border-radius:10px;cursor:pointer;list-style:none;user-select:none}summary::-webkit-details-marker{display:none}summary:hover{background:#f0f4f7}summary:focus-visible{outline-offset:-3px}
 summary svg{width:34px;height:34px;padding:5px;flex:none;border-radius:8px;background:#e4edf3;fill:none;stroke:var(--on);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 summary::after{content:"";width:8px;height:8px;margin:-4px 2px 0 0;flex:none;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -32,9 +32,11 @@ button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid 
 .paint{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;margin:10px 0}.paint[hidden],option[hidden]{display:none}.paint>span,:is(#floorWidth, #hardware){grid-column:1/3}
 .paint i{display:block;width:28px;height:28px;border:1px solid #aab2b8;border-radius:5px}
 @supports(appearance:base-select){select,::picker(select){appearance:base-select}select{display:flex;justify-content:space-between;align-items:center}::picker(select){max-height:min(440px,60vh);margin:4px 0;padding:4px;border:1px solid #aab2b8;border-radius:6px;background:#fff;box-shadow:0 6px 20px #0003}
-option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px}option:hover,option:focus{background:#e6edf2}option:checked{font-weight:600}option::checkmark{order:1;margin-left:auto}optgroup{font-size:13px;color:var(--soft)}option{font-size:15px;color:#20262b}option i{width:36px;height:22px;flex:none}}
+option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px}option:hover,option:focus{background:#e6edf2}option:checked{font-weight:600}option::checkmark{order:1;margin-left:auto}optgroup{font-size:13px;color:var(--soft)}option{font-size:15px;color:#20262b}option>i{width:36px;height:22px;flex:none}}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
 .note{font-size:13px;color:var(--soft);margin:6px 0}
+#designs{padding:10px 14px 14px}#designs label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}:is(#designButtons, #designForm){display:flex;gap:6px;margin-top:8px}:is(#designButtons, #designForm)[hidden]{display:none}#designName{flex:1;min-width:0;font:inherit;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px}
+option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px #20262b40}option span i{width:13px;height:22px;border:solid #20262b40;border-width:1px 0}option span i:first-child{border-left-width:1px;border-radius:4px 0 0 4px}option span i:last-child{border-right-width:1px;border-radius:0 4px 4px 0}
 #title{position:fixed;right:24px;top:16px;font-size:20px;font-weight:600}
 @media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:8px;border-right:0;border-top:1px solid var(--line)}body:not(.closed) #walkbar{left:0;bottom:calc(46vh + 10px)}#title{font-size:16px;top:56px}}
 </style>
@@ -45,6 +47,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div id="title" hidden></div>
 <div id="walkbar" hidden><p id="hint" role="status"></p><button data-use hidden></button><div role="group" aria-label="Walk around"><button data-walk="first">First person</button><button data-walk="third">Third person</button><button data-walk="exit">Exit</button></div></div>
 <aside id="panel">
+  <div id="designs"><label for="design">Design</label><select id="design"><option hidden>Custom</option></select>
+  <div id="designButtons"><button data-design="save">Save as</button><button data-design="delete" hidden>Delete</button><button data-design="undo" hidden>Undo delete</button></div>
+  <form id="designForm" hidden><input id="designName" aria-label="Design name" placeholder="Name" maxlength="40" autocomplete="off"><button>Save</button><button type="button" data-design="cancel">Cancel</button></form></div>
   <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h2>View</h2><span class="now" id="now-view"></span></summary><div>
   <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="walk" class="wide">Walk around</button></div>
   <p class="note">Drag to turn, right-drag to move, scroll to zoom.</p>
