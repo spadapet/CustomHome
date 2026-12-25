@@ -26,7 +26,7 @@ export function living(B, P, o) {
 
   // A 48-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
   function fireplace(style) {
-    const w = 3.75, f = 2, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72;
+    const w = 3.75, f = 2, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72; B.note('fireplace', { wide: 2 * w, opening: [2 * f, z2 - z1, z1], deep: face - WALL, mantel: beam ? 4.5 : null, tv: low });
     const parts = (put) => { // the face around the opening
       put(c - w, c + w, 0, z1); put(c - w, c - f, z1, z2); put(c + f, c + w, z1, z2); put(c - w, c + w, z2, HIGH);
     };

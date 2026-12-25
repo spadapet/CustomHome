@@ -176,6 +176,15 @@ These have their own coordinates. Check them after moving a wall:
   walking or running curves, then fits each leg to the ground under its foot,
   which is what makes stairs work. The curves set the stride, so feet do not slide.
 
+## Measurements page
+
+`measurements.html` is generated: change the model or `measurements.mjs`, never the page.
+`measure.mjs` draws the house in Node with stand-in materials and the opening choices
+(`defaults()` in `house.js`). Pieces report their sizes with `B.note(kind, sizes)`, which does
+nothing in the browser. Rooms are filled outward from the plan's labels on a grid, so a new
+room without a label needs a line in `MORE`, and an open boundary one in `PARTS`. A new kind
+of note needs a line in `extras()`. The menus and footer come from `doors.html`.
+
 ## Exterior styles
 
 - `garage.js`: `door()` has helpers `board, line, rings, pane, cells, section,

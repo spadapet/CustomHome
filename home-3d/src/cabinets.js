@@ -38,6 +38,8 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
   };
   // One door from `u1` to `u2`. `way` is 1 when its hinges are at `u1` and -1 when they are at `u2`.
   const door = (u1, u2, z1, z2, hang, way, base = hang > (z1 + z2) / 2) => B.leaf({ pin: at(way > 0 ? u1 + GAP : u2 - GAP, FACE), from: along.map((v) => v * way), to: out, degrees: 90, tuck: out.map((v) => v * -0.055) }, false, () => { front(u1, u2, z1, z2); fit.door(way > 0 ? u2 - GAP : u1 + GAP, -way, hang, base); });
+  // One cabinet box, for the measurements page.
+  const note = (u1, u2, z1, z2, more) => B.note('cabinet', { floor: G, at: at((u1 + u2) / 2, 0), w: u2 - u1, z1, z2, deep: deep + FACE, ...more });
   return {
     put, front, pull: fit.door, hollow,
     // The cabinet box behind the fronts.
@@ -49,7 +51,7 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
     gap(u1, u2, z1, z2) { if (!B.walk) put('gap', u1, u2, 0, 0.004, z1, z2); },
     // `hang` is the height of the pulls: near the top of base doors, near the bottom of wall doors. Under a sink the cabinet stops at `top`.
     doors(u1, u2, z1, z2, hang, n = 2, top) {
-      const w = (u2 - u1) / n;
+      const w = (u2 - u1) / n; note(u1, u2, z1, z2, { doors: n, sink: top !== undefined });
       if (B.walk) {
         hollow(u1, u2, z1, z2, top); const high = (top ?? z2) - z1 - 2 * T, rows = top ? 1 : Math.max(1, Math.round(high / 1.2)), r = dice(Math.round(1000 * Math.abs(at(u1, 0)[0] * 3 + at(u1, 0)[1] * 7 + z1)) + 17);
         for (let i = 0; i < rows; i++) { const z = z1 + T + (i * high) / rows; if (i) put('oak', u1 + T, u2 - T, T - deep, -0.1, z - T, z); if (!top) dishes(u1 + T, u2 - T, z + 0.002, high / rows, r); }
@@ -57,8 +59,9 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
       B.pair(() => { door(u1, u1 + w, z1, z2, hang, 1); if (n === 2) door(u1 + w, u2, z1, z2, hang, -1); });
     },
     // One door with its hinges on the far side.
-    door(u1, u2, z1, z2, hang) { if (B.walk) hollow(u1, u2, z1, z2); door(u1, u2, z1, z2, hang, -1); },
+    door(u1, u2, z1, z2, hang) { note(u1, u2, z1, z2, { doors: 1 }); if (B.walk) hollow(u1, u2, z1, z2); door(u1, u2, z1, z2, hang, -1); },
     drawers(u1, u2, zs) {
+      note(u1, u2, zs[0], zs.at(-1), { drawers: zs.length - 1 });
       if (B.walk) { hollow(u1, u2, zs[0], zs.at(-1)); for (const z of zs.slice(1, -1)) put('gap', u1 + T, u2 - T, -0.004, 0.004, z - T / 2, z + T / 2); }
       for (let i = 0; i < zs.length - 1; i++) B.leaf({ move: out.map((v) => v * Math.min(1.5, deep * 0.8)) }, false, () => {
         front(u1, u2, zs[i], zs[i + 1]); fit.drawer(u1, u2, zs[i] + GAP, zs[i + 1] - GAP); if (!B.walk) return;

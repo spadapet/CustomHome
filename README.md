@@ -41,6 +41,7 @@ assets/
 scripts/              Asset validation tools
 tests/                Dependency-free regression tests
 home-3d/              Interactive 3D elevation and floor plan, one self-contained page
+measurements.html     Sizes and counts for every room, generated with the 3D home
   src/                Its source and build script
 ```
 

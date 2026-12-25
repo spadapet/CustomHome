@@ -12,7 +12,7 @@ const CLOTHES = ['cream', 'rust', 'moss', 'couch', 'denim', 'charcoal', 'linen',
 // Rev-A-Shelf CB-241411CR closet basket: width (and opening), depth and height. Each needs 11 1/2" of height.
 const BASKET = [24 / 12, 14 / 12, 11 / 12];
 export const PANEL = 0.125; // thickness of closet panels
-const SHELF = 3.45, HIGH = 7; // closet shelves that line up from one section to the next: above the baskets and low rods, and above the high rods
+export const SHELF = 3.45, HIGH = 7; // closet shelves that line up from one section to the next: above the baskets and low rods, and above the high rods
 const COVERS = ['rust', 'moss', 'cream', 'denim', 'charcoal', 'leather', 'couch', 'linen'];
 
 // Whole pieces of furniture for one floor. `base` is the floor height and `style` the cabinet hardware.
@@ -131,7 +131,7 @@ export function pieces(B, G, base, style) {
   }
   function bench(x, y, turn, w = 4, m = 'boucle', d = 1.4) { const s = spot(x, y, turn); for (const u of w > 3 ? [-w / 4, w / 4] : [0]) s.sit(u, d * 0.5, 1.55, [1.4, 0], -0.1); s.soft(m, -w / 2, w / 2, 0, d, 1.02, 1.55, 0.1, 0.05); s.round('walnut', -w / 2 + 0.06, w / 2 - 0.06, 0.06, d - 0.06, 0.92, 1.05, 0.02); legs(s, 'walnut', w - 0.36, 0.2, d - 0.2, 0.94, 0.11); }
   function windowSeat(x, y, turn, w, m, accents) { // drawers below, cushion on top
-    const s = spot(x, y, turn), d = 1.62, f = s.cab(d - 0.07, { deep: d - 0.07 }); f.body(-w / 2, w / 2, 0.05, 1.3); for (const u of [-0.9, 0.9]) s.sit(u, 0.95, 1.64, [1.35, 0], -0.1); s.box('oakDark', -w / 2 + 0.03, w / 2 - 0.03, 0, d - 0.12, 0, 0.1);
+    const s = spot(x, y, turn), d = 1.62, f = s.cab(d - 0.07, { deep: d - 0.07 }); B.note('windowSeat', { floor: G, at: s.X(0, d), w, deep: d, box: 1.3, top: 1.64 }); f.body(-w / 2, w / 2, 0.05, 1.3); for (const u of [-0.9, 0.9]) s.sit(u, 0.95, 1.64, [1.35, 0], -0.1); s.box('oakDark', -w / 2 + 0.03, w / 2 - 0.03, 0, d - 0.12, 0, 0.1);
     for (let i = 0; i < 2; i++) f.drawers(-w / 2 + (i * w) / 2, -w / 2 + ((i + 1) * w) / 2, [0.12, 1.28]);
     s.soft(m, -w / 2, w / 2, 0.02, d + 0.03, 1.3, 1.64, 0.08, 0.03); accents.forEach((a, i) => s.toss(a, (i % 2 ? 1 : -1) * (w / 2 - 0.72 - Math.floor(i / 2) * 0.8), 0.42, 1.62, 1.15, -0.22));
   }
@@ -225,7 +225,7 @@ export function pieces(B, G, base, style) {
   // with a panel at both ends and between sections. 'baskets' and 'combo' (clothes above baskets) must be as wide as the pull-outs.
   // With `high` off, the two shelves near the ceiling stay empty.
   function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true } = {}) {
-    const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, m = 'casing', full = h > 7, pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
+    const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, m = 'casing', full = h > 7; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
     s.box(m, a, a + t, 0.005, d, 0, h); s.box(m, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(m, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
@@ -276,7 +276,7 @@ export function pieces(B, G, base, style) {
   }
   // `sinks` are the middles of the sinks. Each one gets a mirror and a pair of lights.
   function vanity(x, y, turn, w, d, sinks, { mirrorTop = 6.7, seed = 1 } = {}) {
-    const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55; if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
+    const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55; B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length }); if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h; const fill = (a, b) => { const n = Math.max(1, Math.round((b - a) / 1.9)); for (let i = 0; i < n; i++) f.drawers(a + (i * (b - a)) / n, a + ((i + 1) * (b - a)) / n, [0.36, 1.2, 2.02, z]); };
     for (const u of [...sinks].sort((a, b) => a - b)) { let [a, b] = [u - 1.15, u + 1.15]; if (a - at < 0.8) a = at; if (h - b < 0.8) b = h; if (a > at) fill(at, a); f.doors(a, b, 0.36, z, 2.3, 2, box + 0.04); at = b; } if (h - at > 0.1) fill(at, h);
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map((u) => [u, d * 0.56, 1.45, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
@@ -290,6 +290,7 @@ export function pieces(B, G, base, style) {
   // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to].
   function shower(x1, x2, y1, y2, { glass, tiled, head, bench: seat }) {
     const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w) => [m, x1, x1 + w, a, b], S: (a, b, m, w) => [m, x2 - w, x2, a, b], E: (a, b, m, w) => [m, a, b, y1, y1 + w], W: (a, b, m, w) => [m, a, b, y2 - w, y2] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
+    B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: !!seat });
     S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); S.box(...side[q](a ?? p0, b ?? p1, 'wallTile', 0.03), z, z + 8.4); }
     for (const k of glass) {
       const [q, a0, b0] = [].concat(k), [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1; S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, z + 0.26); S.box(...side[q](a, b, 'showerGlass', t), z + 0.26, z + h); S.box(...side[q](a, b, 'brass', 0.07), z + h, z + h + 0.08);
@@ -300,7 +301,7 @@ export function pieces(B, G, base, style) {
     if (seat) S.box('quartz', ...seat, z + 0.05, z + 1.5);
   }
   function washer(x, y, turn, { z0 = 0, m = 'casing', open, w = 2.24, h = 3.2, d = 2.45 } = {}) {
-    const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk;
+    const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
     if (inside) { // a box with a round hole, and a steel drum behind it
       const g = new THREE.Shape([[-e, 0.05], [e, 0.05], [e, h], [-e, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
       s.put(m, new THREE.ExtrudeGeometry(g, { depth: d - 0.05, bevelEnabled: false, curveSegments: 32 }), 0, 0.05, 0, false);
@@ -311,5 +312,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (inside) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; s.works(d, open).side(-0.88, 0.1, 1, door, 100); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
+  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
 }

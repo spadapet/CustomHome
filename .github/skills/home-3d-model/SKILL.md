@@ -44,7 +44,7 @@ Read what the task needs:
    ```powershell
    cd home-3d\src
    npm install      # only when node_modules is missing
-   node build.mjs   # writes home-3d\index.html, which is committed
+   node build.mjs   # writes home-3d\index.html and measurements.html, both committed
    ```
 
    To see it yourself, open `home-3d\index.html` straight from disk.
@@ -64,7 +64,7 @@ Read what the task needs:
 6. Run the tests that cover the page:
 
    ```powershell
-   node .github\skills\home-model-editing\scripts\check-model.cjs page-notes site-assets preview-server
+   node .github\skills\home-model-editing\scripts\check-model.cjs measurements page-notes site-assets preview-server
    git diff --check
    ```
 
@@ -103,6 +103,7 @@ commit so the next session starts with the truth.
 | `solid.js` | What a walker stands on and bumps into |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |
+| `measure.mjs`, `measurements.mjs` | Rooms, windows, doors and sizes read from the model; the site's `measurements.html` made from them |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |

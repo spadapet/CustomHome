@@ -7,10 +7,11 @@ const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; /
 // Painted white shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
 // The first bay, at the outside wall, starts at 3.05 ft so the robot vacuum's dock fits under it and its water tanks can lift out.
 // The last bay has no shelves below 5.35 ft, which leaves room to lift out the vacuum and the wet mop.
-export function pantry(s, u1, u2) {
+export function pantry(F, s, u1, u2) {
   const r = dice(53), n = 4, w = (u2 - u1) / n, open = u2 - w; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1 + w, open, 0, D - 0.08, 0, 0.16);
   for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
   H.forEach((z, j) => s.box('casing', j < 2 ? u1 + w : u1, j < 4 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
+  F.note('pantry', { long: u2 - u1, bay: w - 0.08, bays: n, deep: D, high: HIGH, shelves: H, robot: H[2] - 0.07, vacuum: H[4] - 0.07 });
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
   const low = [null, sacks, bottles], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {

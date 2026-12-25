@@ -140,6 +140,8 @@ export class Builder {
     const name = `${this.door} ${this.leaves.length}`; this.section(name, [pin, from, to, this.doorway], draw);
     this.leaves.push({ meshes: this.sections.get(name).meshes, pin: toWorld(pin[0], pin[1], 0), axis: hinge(from, to), turn: (degrees * Math.PI) / 180 });
   }
+  // Reports a size to `measure.mjs`, which replaces this. The page itself ignores it.
+  note() {}
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
   // Doors that open together, or whatever else `unit` needs moved while it is used.

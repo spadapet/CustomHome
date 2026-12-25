@@ -4,9 +4,10 @@ import { pieces } from './pieces.js';
 
 // Wood fence, 6 ft high, along both sides and across the back, 35 ft behind the rear wall, with 9' clear on the left side and 9'-9" on the garage side. Lines are the middle of the fence, in plan feet.
 const LEFT_X = -9.09, RIGHT_X = 65.84, BACK_Y = -35, LEFT_Y = 38.5, RIGHT_Y = 31.6, HIGH = 6, G = 'base';
+export const YARD = { left: LEFT_X, right: RIGHT_X, back: BACK_Y, high: HIGH };
 export const PAVED = RIGHT_X - 0.09; // the side pavers run up to the fence
 // The right gate is two leaves beside the garage, just behind the downspout. The left one hangs at the corner, clear of the shrubs.
-const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66, pair: true }, { y: LEFT_Y, a: LEFT_X + 0.4, b: LEFT_X + 4.4 }];
+export const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66, pair: true }, { y: LEFT_Y, a: LEFT_X + 0.4, b: LEFT_X + 4.4 }];
 
 const upright = (B, x, y, top) => { const r = 0.17; B.box(G, 'cedarDark', x - r, x + r, y - r, y + r, GRADE - 0.3, GRADE + top); };
 // Boards from `a` to `b`, with a rail along the top and bottom on both sides. `put` takes a material, a span along the fence, a span through it, and heights above the ground.

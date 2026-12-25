@@ -61,7 +61,7 @@ export function kitchen(B, plan, o) {
     dishDrawers(f, b, dw, at, tub);
     if (last) f.door(dw, k, TOE, BASE, 2.45); else f.front(dw, k, TOE, BASE);
 
-    const lip = at + 0.11, rim = 1.42;
+    const lip = at + 0.11, rim = 1.42; B.note('counter', { name: 'Sink counter', long: k - x0, deep: lip - WALL, top: TOP }); B.note('dishwasher', { name: 'Dish drawers', w: dw - b, h: BASE - TOE }); B.note('sink', { name: under ? 'Undermount sink' : 'Apron sink', w: b - a });
     if (under) undermount(s, back, lip, rim); else {
       round('quartz', x0 - 0.05, a, back, lip, BASE, TOP, 0.025); round('quartz', b, k - SLAB, back, lip, BASE, TOP, 0.025); box('quartz', a - 0.03, b + 0.03, back, rim, BASE, TOP);
       // Apron sink, one deep bowl.
@@ -140,7 +140,7 @@ export function kitchen(B, plan, o) {
     const wall = k - SLAB, at = k - 2.0, [a, b] = [6.42, 15.92], c = (a + b) / 2, w = (b - a) / 3, f = face('-x', at, wall - at);
     f.body(a, b, TOE, BASE); box('oakDark', at + 0.25, wall, a + 0.02, b - 0.02, 0, TOE); f.gap(a + 0.02, b - 0.02, TOE, BASE);
     for (let i = 0; i < 3; i++) f.drawers(a + i * w, a + (i + 1) * w, ROWS);
-    round('quartz', at - 0.12, wall, a - 0.04, b + 0.04, BASE, TOP, 0.025);
+    round('quartz', at - 0.12, wall, a - 0.04, b + 0.04, BASE, TOP, 0.025); B.note('counter', { name: 'Cooktop counter', long: b - a + 0.08, deep: k - at + 0.12, top: TOP });
 
     // Induction cooktop with six marked zones.
     const [p, q] = [k - 1.86, k - 0.24], z = TOP + 0.02;
@@ -151,6 +151,7 @@ export function kitchen(B, plan, o) {
 
     // Plaster hood between two-tier wall cabinets.
     const h = 2, hood = k - 1.75, low = 5.75, u = face('-x', k - 1.0, 1 - SLAB), z1 = TOP + 20 / 12, z2 = z1 + 3; // 20" above the counter, like the prep kitchen: 36" cabinets with 15" ones above
+    B.note('hood', { w: 2 * h, deep: k - hood, z: low, gap: low - TOP, cooktop: 3, upper: z1 - TOP });
     round('hood', hood, wall, c - h, c + h, low + 0.24, HIGH, 0.03); round('hood', hood - 0.05, wall, c - h + 0.001, c + h - 0.001, low, low + 0.27, 0.025);
     box('steel', hood + 0.25, wall - 0.2, c - 1.5, c + 1.5, low - 0.02, low + 0.01);
     for (const [y1, y2] of [[a, c - h], [c + h, b]]) {
@@ -184,6 +185,7 @@ export function kitchen(B, plan, o) {
     const at = 19.5, back = 21.84, a = k - 9, e = 0.06, f = face('-y', at, back - at), mid = 2.76, split = 7.02, steam = 42.3125, speed = 62.1875, [low, high] = [1.37, 5.22]; // tops of the two ovens in inches, and the bay around them
     box('oakDark', a, k, at + 0.25, back, 0, TOE); f.put('oakAcross', a, k, 0, 0.075, HIGH - 0.1, HIGH);
     const pair = o.fridgePair, o1 = a + e * 2 + 3 + (pair ? 3 + e : 0), o2 = o1 + mid, second = pair ? o1 - e - 3 : o2 + e, w = 0.13, works1 = works(f, at, -1);
+    B.note('tall', { long: 9, deep: back - at, fridge: [3, split - TOE], ovens: [mid - 2 * w, high - low, low] });
     const inside = open || B.walk, cold = inside ? [a + e, second].map((x) => [x + 0.02, x + 2.98, TOE + 0.02, split - 0.02]) : [], hot = inside ? [[speed, 240, 625], [steam, 240, 805]].map(([top, p, q]) => [(o1 + o2) / 2 - 1, (o1 + o2) / 2 + 1, top / 12 - (q * 29.75) / 12000, top / 12 - (p * 29.75) / 12000]) : [];
     const holes = [...cold, ...hot, ...(B.walk ? [[a + e, a + e + 3, split, HIGH - 0.1], [second, second + 3, split, HIGH - 0.1], [o1, o2, split, HIGH - 0.1], [o1, o2, high, split], [o1, o2, TOE, low]].map(([p, q, s, t]) => [p + 0.03, q - 0.03, s + 0.03, t - 0.03]) : [])];
     cut(f, at, -1, 'oak', [a, k, TOE, HIGH], at - back, 0, holes); cut(f, at, -1, 'gap', [a + e, k - e, TOE, HIGH - 0.1], 0, 0.004, holes);
@@ -235,6 +237,7 @@ export function kitchen(B, plan, o) {
   // Stone top that turns down to the floor at both ends, with drawers facing the cooktop and four stools behind.
   function island() {
     const [x1, x2, y1, y2] = [28.09 - P.m, 32.09 - P.m, 7.19, 15.19], t = 0.21, at = x2 - 0.12, back = x1 + 1.2, f = face('+x', at, at - back), r = face('-x', back), w = (y2 - y1 - 2 * t) / 3;
+    B.note('island', { long: y2 - y1, deep: x2 - x1, top: TOP, seating: back - x1, cooktop: k - 2.12 - x2, sink: y1 - 3.04, tall: 19.435 - y2 });
     round('quartz', x1, x2, y1, y2, TOP - 0.17, TOP, 0.025); for (const [p, q] of [[y1, y1 + t], [y2 - t, y2]]) round('quartz', x1 + 0.002, x2 - 0.002, p + 0.001, q - 0.001, 0, TOP - 0.03, 0.02);
     f.body(y1 + t, y2 - t, TOE, TOP - 0.17); box('oakDark', back + 0.05, at - 0.25, y1 + t, y2 - t, 0, TOE);
     f.gap(y1 + t, y2 - t, TOE, TOP - 0.17); r.put('gap', y1 + t, y2 - t, 0, 0.004, TOE, TOP - 0.17);

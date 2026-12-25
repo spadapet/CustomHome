@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH } from './plan.js';
+import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
-import { dormers } from './dormers.js';
+import { dormers, LOOKS } from './dormers.js';
 import { garageDoors } from './garage.js';
 import { columns } from './columns.js';
 import { doors } from './doors.js';
@@ -36,7 +36,7 @@ function wall(B, group, mat, axis, c1, c2, a, b, z1, z2, ops = []) {
 }
 
 const SILL = 5 / 12; // from the inside wall face to the window frame
-const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big front windows are divided
+export const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big front windows are divided
 
 // White inside trim around an opening: flat boards at the sides, and a header with a thin bead below and a projecting cap.
 // `put` takes a span along the wall, a depth out from the wall face, and heights. `jamb` is how deep to line the opening.
@@ -279,7 +279,7 @@ function porch(B, pitch) {
 
 function stairs(B, o) {
   const rise = 7.25 / 12, run = 10 / 12, x0 = 4.91, w = o.stairs ? 4.5 : 4, land = 9 * rise;
-  const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.04, b + 0.03], nose = 0.09; // treads overhang the sides slightly, and the risers by an inch
+  const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.04, b + 0.03], nose = 0.09; B.note('stairs', { rise, run, wide: w, risers: 17, landing: 9 }); // treads overhang the sides slightly, and the risers by an inch
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
     B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
@@ -410,6 +410,9 @@ function roof(B, P, o, roofAngle, maxHeight) {
   dormers(B, bays, o.dormer, { ov, deck: o.deck });
   return PLATE2 + HEEL + height(half);
 }
+
+// The choices the page opens with, which the measurements page describes.
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', frontDoor: 'arched', windowTrim: 'lintel', columnStyle: 'groove', fireplace: 'ledge', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
