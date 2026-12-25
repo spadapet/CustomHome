@@ -58,6 +58,8 @@ anything under "Removed or rejected".
   unless a color is chosen, and with stone parts the color changes only the stone.
 - **Lights:** on the two middle columns and beside the garage doors. None
   between the garage doors.
+- **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
+  its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A curved walk runs from the
   garage side door to the front driveway. The back porch has no columns and has
   steps on all open sides. The garage roof reaches out 5 ft, in line with the

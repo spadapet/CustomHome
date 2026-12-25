@@ -243,6 +243,19 @@ function lantern(B, group, x, y, z) {
   for (const s of [-1, 1]) for (const p of [0.09, 0.41]) B.box(group, 'metal', x + s * 0.17 - 0.025, x + s * 0.17 + 0.025, y + p, y + p + 0.05, z - 0.42, z + 0.34);
 }
 
+// Black metal mailbox on the brick to the right of the front door, 15" wide, with a sloped lid at chest height.
+function mailbox(B) {
+  const x = 21.2, y = 52, z = 3.35, w = 0.625, side = (mat, x1, x2, pts) => { // an outline of [out from the wall, up], carried from x1 to x2
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([p, u]) => new THREE.Vector2(CY - y - p, z + u))), { depth: x2 - x1, bevelEnabled: false }); B.add('f1', mat, g.rotateY(Math.PI / 2).translate(x1 - CX, 0, 0));
+  };
+  side('metal', x - w, x + w, [[-0.02, 0], [0.4, 0], [0.4, 0.76], [-0.02, 0.98]]);
+  side('dark', x - w + 0.012, x + w - 0.012, [[0, 0.7], [0.412, 0.7], [0.412, 0.79], [0, 1]]); // gap under the lid
+  side('metal', x - w - 0.03, x + w + 0.03, [[-0.02, 1.0], [0.45, 0.78], [0.45, 0.71], [0.475, 0.71], [0.475, 0.8], [-0.02, 1.035]]);
+  B.box('f1', 'brass', x - 0.05, x + 0.05, y + 0.47, y + 0.52, z + 0.725, z + 0.765);
+  const line = (p, q) => { const n = Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.009, [u, v] = [(p[1] - q[1]) / n, (q[0] - p[0]) / n]; B.prism('f1', 'brass', [[p[0] - u, p[1] - v], [q[0] - u, q[1] - v], [q[0] + u, q[1] + v], [p[0] + u, p[1] + v]].map(([i, j]) => [x + i, z + 0.36 + j]), y + 0.39, y + 0.412); };
+  const e = [[-0.24, -0.15], [0.24, -0.15], [0.24, 0.15], [-0.24, 0.15]]; e.forEach((p, i) => line(p, e[(i + 1) % 4])); line(e[3], [0, -0.03]); line([0, -0.03], e[2]); // an envelope on the front
+}
+
 // Porch roof: a shed with an eyebrow arch over the entry.
 function porch(B, pitch) {
   const top = CEIL, z = top + HEEL, yE = 57.8, yB = 52, [L, R] = [-0.15, 33.2], [a, b] = [11.95, 21.15];
@@ -422,6 +435,7 @@ export function createHouse(materials) {
       B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, 8.2, 8.5);
       shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[56, 'brick']]);
     });
+    B.section('mailbox', [], () => mailbox(B));
     columns(B, o.columnStyle, (x, y, z) => lantern(B, 'site', x, y, z));
     B.section('garage roof', [o.deck, P.garage.doors], () => {
       // The garage roof reaches the front of the house, 5 ft past the garage doors.
