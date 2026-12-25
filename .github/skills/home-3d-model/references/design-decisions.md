@@ -102,6 +102,8 @@ matches the roof trim.
 
 - Island centered, with 5 ft aisles as the goal. Cooktop centered, 36". Oak
   Shaker cabinets, fluted pulls, several hardware styles and cabinet colors.
+- The owner wants the same 20" from counter to upper cabinets in the kitchen and the prep
+  kitchen. Both use 36" cabinets with 15" ones above, and those doors line up.
 - Apron sink, or undermount as an option. Brass gold faucet with a matching
   built-in soap dispenser on its left. The hot water faucet belongs in the prep
   kitchen, not here.

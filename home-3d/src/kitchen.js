@@ -150,7 +150,7 @@ export function kitchen(B, plan, o) {
     for (let i = 0; i < 9; i++) box('zone', p + 0.1, p + 0.13, c - 0.5 + i * 0.12, c - 0.46 + i * 0.12, z - 0.005, z + 0.002);
 
     // Plaster hood between two-tier wall cabinets.
-    const h = 2, hood = k - 1.75, low = 5.75, u = face('-x', k - 1.0, 1 - SLAB), [z1, z2] = [4.55, 7.5];
+    const h = 2, hood = k - 1.75, low = 5.75, u = face('-x', k - 1.0, 1 - SLAB), z1 = TOP + 20 / 12, z2 = z1 + 3; // 20" above the counter, like the prep kitchen: 36" cabinets with 15" ones above
     round('hood', hood, wall, c - h, c + h, low + 0.24, HIGH, 0.03); round('hood', hood - 0.05, wall, c - h + 0.001, c + h - 0.001, low, low + 0.27, 0.025);
     box('steel', hood + 0.25, wall - 0.2, c - 1.5, c + 1.5, low - 0.02, low + 0.01);
     for (const [y1, y2] of [[a, c - h], [c + h, b]]) {
