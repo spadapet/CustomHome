@@ -36,7 +36,8 @@ const shingle = (col) => canvas(512, 512, (g, w, h) => {
 });
 // Hardwood boards, mixing paler and darker wood as hickory does. Covers 20 ft of length and a whole number of boards.
 const BOARD_TONES = ['#ccae86', '#c6a67b', '#bf9b70', '#b78f64', '#ac8359', '#a0764e', '#946a44'].map((t) => over(new THREE.Color(t), new THREE.Color('#b78f64')));
-const boards = (hex, vary, rows) => canvas(2048, 2048, (g, w, h) => {
+// Painted boards hide nearly all of the grain.
+const boards = (hex, vary, rows, wood = true) => canvas(2048, 2048, (g, w, h) => {
   const base = new THREE.Color(hex), k = h / rows, ft = w / 20;
   const tones = BOARD_TONES.map((t) => `#${new THREE.Color(1, 1, 1).lerp(t, vary).multiply(base).getHexString()}`);
   const board = (l) => canvas(Math.ceil(l), Math.ceil(k), (b, bw) => {
@@ -44,13 +45,13 @@ const boards = (hex, vary, rows) => canvas(2048, 2048, (g, w, h) => {
     b.fillStyle = col; b.fillRect(0, 0, bw, k);
     const streak = (y, tall, color, alpha) => {
       const p = rnd() * 6, amp = 2 + rnd() * 5, f = 0.004 + rnd() * 0.008;
-      b.globalAlpha = alpha; b.strokeStyle = color; b.lineWidth = tall; b.beginPath();
+      b.globalAlpha = wood ? alpha : alpha * 0.2; b.strokeStyle = color; b.lineWidth = tall; b.beginPath();
       for (let x = -10; x <= bw + 10; x += 10) b.lineTo(x, y + Math.sin(x * f + p) * amp);
       b.stroke();
     };
-    if (rnd() < 0.35) streak(rnd() * k, k * (0.25 + rnd() * 0.35), t < 3 ? tones[5] : tones[1], 0.4); // heartwood and sapwood in one board
+    if (rnd() < 0.35 && wood) streak(rnd() * k, k * (0.25 + rnd() * 0.35), t < 3 ? tones[5] : tones[1], 0.4); // heartwood and sapwood in one board
     for (let n = 0; n < k / 5; n++) streak(rnd() * k, 0.8 + rnd() * 2.4, shade(col, rnd() < 0.75 ? 0.68 : 1.18), 0.16 + rnd() * 0.24);
-    if (rnd() < 0.22) {
+    if (rnd() < 0.22 && wood) {
       const x = bw * (0.15 + rnd() * 0.7), y = k * (0.25 + rnd() * 0.5), r = Math.min(k / 12, 3 + rnd() * 5);
       for (const [s, a] of [[2.6, 0.18], [1.7, 0.3], [1, 0.75]]) { b.globalAlpha = a; b.fillStyle = shade(col, 0.16); b.beginPath(); b.ellipse(x, y, r * s * 0.8, r * s, 0, 0, 7); b.fill(); }
     }
@@ -67,14 +68,14 @@ const boards = (hex, vary, rows) => canvas(2048, 2048, (g, w, h) => {
 });
 // Solid wood for the stair treads: six planks, 10 ft long and 1.2 ft wide, each a slightly different tone with unbroken grain.
 const TREAD_TONES = [1, 0.88, 1.07, 0.93, 1.02, 0.84];
-const treads = (hex) => canvas(2048, 1536, (g, w, h) => {
+const treads = (hex, wood = true) => canvas(2048, 1536, (g, w, h) => {
   const k = h / TREAD_TONES.length;
   TREAD_TONES.forEach((tone, n) => {
     const col = shade(hex, tone);
     g.save(); g.beginPath(); g.rect(0, n * k, w, k); g.clip(); g.globalAlpha = 1; g.fillStyle = col; g.fillRect(0, n * k, w, k);
     const streak = (tall, color, alpha) => {
       const y = (n + rnd()) * k, p = rnd() * 6, q = rnd() * 6, amp = 3 + rnd() * 9, f = (Math.PI * 2) / w;
-      g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = tall; g.beginPath();
+      g.globalAlpha = wood ? alpha : alpha * 0.2; g.strokeStyle = color; g.lineWidth = tall; g.beginPath();
       for (let x = -16; x <= w + 16; x += 16) g.lineTo(x, y + Math.sin(x * f + p) * amp + Math.sin(x * f * 3 + q) * amp * 0.35);
       g.stroke();
     };
@@ -337,8 +338,9 @@ export function createMaterials(aniso) {
   const paintable = (parts, shadow, depth, { hex, grain: stained }) => {
     const c = new THREE.Color(hex);
     parts.forEach((k, i) => { const m = M[k], map = stained ? grains[i] : null; if (!map !== !m.map) m.needsUpdate = true; m.map = map; m.color.copy(stained ? over(c, new THREE.Color(OAK)) : c).multiply(TINT); });
-    M[shadow].color.copy(c).multiply(TINT).multiplyScalar(depth);
+    M[shadow]?.color.copy(c).multiply(TINT).multiplyScalar(depth);
   };
+  let paneling;
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
     reseed();
@@ -346,8 +348,8 @@ export function createMaterials(aniso) {
     else if (part === 'shingle') setMap('shingle', shingle(c.hex), [6.5, 6.5]);
     else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); }
     else if (part === 'floor') {
-      const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows), ft = [20, (rows * c.width) / 12];
-      setMap('wood', art, ft); setMap('tread', treads(c.hex), [10, 7.2]);
+      const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows, c.grain), ft = [20, (rows * c.width) / 12];
+      setMap('wood', art, ft); setMap('tread', treads(c.hex, c.grain), [10, 7.2]);
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
     else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
@@ -356,15 +358,17 @@ export function createMaterials(aniso) {
     else if (part === 'windowTrim') { // `house` is the brick on the walls, and `bricks` is true when the color is for the bricks
       const own = c.bricks && !c.tones ? [0.93, 1, 1.07].map((k) => shade(c.hex, k)) : c.house.tones; setMap('lintelBrick', brickTones(own), [8, 8]); flat('lintelMortar', c.house.mortar);
       if (!c.hex) return; paintable(['lintelUp', 'lintel'], 'lintelShade', 0.42, c); if (c.roof) for (const [k, d] of [['lintelUp', 1], ['lintel', 1], ['lintelShade', 0.42]]) M[k].color.copy(M.trim.color).multiplyScalar(d);
-    } else if (part === 'walls') flat('plaster', c.hex);
-    else flat(part, c.hex);
+    } else if (part === 'walls') { // wood is upright boards
+      const map = c.grain ? (paneling ??= tex(...siding('upright'), aniso)) : null; if (!map !== !M.plaster.map) M.plaster.needsUpdate = true;
+      M.plaster.map = map; flat('plaster', c.hex, map ? BASE : '#ffffff');
+    } else paintable([part], '', 0, c);
   };
-  M.tone = (part, c) => { c.roof ? M[part].color.copy(M.trim.color) : flat(part, c.hex); M[part + 'Shade']?.color.copy(M[part].color).multiplyScalar(0.4); };
+  M.tone = (part, c) => { paintable([part], part + 'Shade', 0.4, c); if (c.roof) M[part].color.copy(M.trim.color); };
   // Covers the dormer walls ('clad') or gables ('gable') with a drawn material, in an entry from its color list.
   const drawn = new Map();
   M.cover = (part, { art, rough = 0.9, metal = 0, shine = metal ? 0.02 : 0 }, c) => {
-    const m = M[part], tones = c.tones && { mortar: c.mortar, tones: c.tones }, key = art + JSON.stringify(tones ?? ''); let map = drawn.get(key);
-    if (!map) { reseed(); const [picture, ft] = art === 'brick' ? [brick(c.tones, c.mortar), [5.33, 5.33]] : siding(art, tones); drawn.set(key, (map = Object.assign(tex(picture, ft, aniso), { own: !!tones }))); }
+    const m = M[part], tones = c.tones && { mortar: c.mortar, tones: c.tones }; if (!tones && ['rust', 'veined'].includes(art)) art = 'smooth'; const key = art + JSON.stringify(tones ?? !!c.grain); let map = drawn.get(key);
+    if (!map) { reseed(); const [picture, ft] = art === 'brick' ? [brick(c.tones, c.mortar), [5.33, 5.33]] : siding(art, tones, tones ? null : c.grain ? 'wood' : 'paint'); drawn.set(key, (map = Object.assign(tex(picture, ft, aniso), { own: !!tones }))); }
     if (!m.map) m.needsUpdate = true;
     m.map = map; m.roughness = rough; m.metalness = metal; m.envMapIntensity = shine; const tint = shine ? SHINY_TINT : TINT; m.color.copy(tones ? tint : over(new THREE.Color(c.hex), new THREE.Color(BASE)).multiply(tint));
     M[part + 'Shade'].color.copy(tones ? new THREE.Color(tones.tones[0]).multiply(tint) : m.color).multiplyScalar(tones ? 0.25 : 0.42);

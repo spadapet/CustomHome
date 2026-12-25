@@ -88,6 +88,17 @@ function write(part, p, index, smooth, turned) {
   }
 }
 
+// Pieces of one material that lie in every direction. Their grain runs along the longest side.
+const GRAINED = new Set(['frame', 'dormerTrim', 'shutter']), low = [0, 0, 0], high = [0, 0, 0];
+function alongSide(part) {
+  const { start, n, position: p } = part; low.fill(Infinity); high.fill(-Infinity);
+  for (let i = start * 3; i < n * 3; i++) { const k = i % 3; if (p[i] < low[k]) low[k] = p[i]; if (p[i] > high[k]) high[k] = p[i]; }
+  const [x, y, z] = low.map((v, i) => high[i] - v); along(part, y >= x && y >= z ? [0, 1, 0] : x >= z ? [1, 0, 0] : [0, 0, 1]);
+}
+function along({ start, n, position: p, uv }, [dx, dy, dz]) {
+  for (let i = start; i < n; i++) { const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2]; uv[i * 2] = dz ? x + y : y * dx - x * dy + z; uv[i * 2 + 1] = x * dx + y * dy + z * dz; }
+}
+
 const plan = ([x, y, z = 0]) => new THREE.Vector3(x, z, y), hinge = (from, to) => plan(from).cross(plan(to)).normalize();
 const spot = new THREE.Vector3();
 const CUBE = Int8Array.from(new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attributes.position.array, Math.sign), corners = new Float32Array(CUBE.length);
@@ -121,7 +132,7 @@ export class Builder {
   // Points and texture positions of the piece added last, to change in place.
   last(group, mat) { const { start, n, position, uv } = this.part(group, mat); return { count: n - start, position: position.subarray(start * 3, n * 3), uv: uv.subarray(start * 2, n * 2) }; }
   write(group, mat, ...piece) {
-    const part = this.part(group, mat); write(part, ...piece); if (!this.pose) return;
+    const part = this.part(group, mat); write(part, ...piece); if (GRAINED.has(mat)) alongSide(part); if (!this.pose) return;
     const { start, n, position, normal } = part;
     for (let i = start * 3; i < n * 3; i += 3) { spot.fromArray(position, i).applyMatrix4(this.pose).toArray(position, i); spot.fromArray(normal, i).transformDirection(this.pose).toArray(normal, i); }
   }
@@ -175,6 +186,8 @@ export class Builder {
   place(group, mat, geo, x, y, z, smooth = true) { this.add(group, mat, geo.translate(x - CX, z, y - CY), smooth); }
   // Moves the texture on the piece added last.
   shiftGrain(group, mat, u, v) { const { uv } = this.last(group, mat); for (let i = 0; i < uv.length; i += 2) { uv[i] += u; uv[i + 1] += v; } }
+  // Turns the grain of the piece added last to run along [x, z] on the front.
+  grainAlong(group, mat, [x, z]) { if (GRAINED.has(mat)) along(this.part(group, mat), [x, z, 0]); }
   // Solid stair tread with rounded edges. Its grain runs across the stairs and over the front edge. `n` picks the plank.
   tread(group, x1, x2, y1, y2, z, n) {
     this.place(group, 'tread', roundedBox(x2 - x1, 0.12, y2 - y1, 3, 0.045), (x1 + x2) / 2, (y1 + y2) / 2, z - 0.06);

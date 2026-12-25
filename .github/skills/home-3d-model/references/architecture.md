@@ -216,8 +216,11 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 - `createMaterials` holds them all. `std`, `tinted(hex)`, `wooden`, `fabric`,
   `mapped`. `TINT` cancels the warm light; `PAINT_TINT` is for painted cabinets.
 - `M.paint(part, entry)` recolors at once without a rebuild. `paintable()` serves
-  front doors, garage doors and columns: `grain: true` entries use the oak texture, and
-  switching needs `needsUpdate`.
+  doors, windows, columns, dormer trim and shutters: `grain: true` entries use the oak
+  texture, and switching needs `needsUpdate`. `grainAlong` in `builder.js` turns the grain
+  along each piece. Inside walls in a wood color use the upright boards picture.
+- `siding.js` draws grain over panels, siding and tiles for a wood color, and hides most of
+  the drawn grain for a painted board.
 - Dormers use `M.cover` for the wall and gable material and `M.tone` for trim and
   shutters, not `M.paint`. Shiny walls use `SHINY_TINT`, which is less blue.
 

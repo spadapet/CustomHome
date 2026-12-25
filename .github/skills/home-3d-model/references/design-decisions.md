@@ -41,7 +41,7 @@ anything under "Removed or rejected".
   panel, black lever, white arched trim. 14 styles in four groups. The opening is 5'-6" wide, not the
   old 6'-8", because the hall is only 6 ft wide; now the doors open all the way. Each
   door of a pair is about 2'-8", so the builder should confirm which door is the
-  required exit. Front and garage doors share 28 wood stains and 19 paints.
+  required exit. Colors are the shared lists; see Colors.
 - **Garage doors:** 34 styles in three groups, some without windows. Default is a carriage house door with arched
   windows. "Plain" is the original look. Wood colors show grain.
 - **Garage side:** pavers from the house to the fence, front corner to rear corner,
@@ -100,6 +100,11 @@ Defaults: brick Sand, dormers Linen, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
 Accessible Beige SW 7036, walkway Warm gray, cabinets Natural oak. Dormer trim
 matches the roof trim.
+
+The owner wants every color dropdown to have the full selection of colors and wood grains.
+All of them share the same 46 paints and 29 woods, after any colors made for that material,
+such as real brick blends or Sherwin-Williams wall paints. Brick, stone, slate, shingles and the
+porch and walkway take a wood's color without grain ("Wood colors"), and so does stucco.
 
 ## Kitchen and dining
 

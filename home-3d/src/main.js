@@ -58,9 +58,9 @@ const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
-const swatch = (c) => (c.tones ? average(c.tones) : c.hex);
-const colorOptions = (all) => {
-  const option = (c) => `<option value="${all.indexOf(c)}">${c.hex || c.tones ? `<i style="background:${swatch(c)}"></i>` : ''}${c.name}</option>`;
+const swatch = (c) => c.hex ?? average(c.tones);
+const colorOptions = (all, value = (c) => all.indexOf(c)) => {
+  const option = (c) => `<option value="${value(c)}">${c.hex || c.tones ? `<i style="background:${swatch(c)}"></i>` : ''}${c.name}</option>`;
   return Object.entries(Object.groupBy(all, (c) => c.group ?? '')).map(([group, list]) => { const html = list.map(option).join(''); return group ? `<optgroup label="${group}">${html}</optgroup>` : html; }).join('');
 };
 const tint = (name, c) => $('#panel').style.setProperty(`--${name}`, swatch(c)); // colors in the section headings
@@ -80,7 +80,7 @@ function dormerColor(part) {
   const name = list === DORMER_COLORS[part] ? kept ?? (part === 'trim' ? suits : null) : kept[STYLES[d[part]].colors];
   return list?.find((c) => c.name === name) ?? list?.[0];
 }
-const real = (c) => (c.house ? COLORS.brick[state.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls'))) } : c);
+const real = (c) => (c.house ? COLORS.brick[state.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls'))), grain: real(dormerColor('walls')).grain } : c);
 function setDormerColor(part, name) { if (part === 'walls' || part === 'gable') state.dormerColors[part][STYLES[state.options.dormer[part]].colors] = name; else state.dormerColors[part] = name; }
 function paintDormers() {
   redraw(); const d = state.options.dormer, walls = STYLES[d.walls], gable = STYLES[d.gable];
@@ -90,7 +90,7 @@ function paintDormers() {
   for (const part of Object.keys(DORMER_PARTS)) {
     const row = $(`#dormer-${part}-color`), select = row.querySelector('select'); row.hidden = !used[part]; if (!used[part]) continue;
     const list = dormerList(part), c = dormerColor(part);
-    if (select.list !== list) { select.list = list; select.innerHTML = list.map((e) => `<option value="${e.name}">${e.hex || e.tones ? `<i style="background:${swatch(e)}"></i>` : ''}${e.name}</option>`).join(''); }
+    if (select.list !== list) { select.list = list; select.innerHTML = colorOptions(list, (e) => e.name); }
     select.value = c.name; row.querySelector('i').style.background = swatch(real(c));
   }
   for (const k of ['walls', 'gable', ...Object.keys(DRESSING)]) $(`#dormer-${k}`).value = d[k];
@@ -369,7 +369,7 @@ renderer.setAnimationLoop((now) => {
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.
-const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walk'), hint: $('#hint'), redraw, calm: still, enter: () => setView('walk'), leave: () => setView('3d', true) });
+const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walkbar'), hint: $('#hint'), redraw, calm: still, enter: () => setView('walk'), leave: () => setView('3d', true) });
 let panelWasOpen = false;
 function showPanel(open) { document.body.classList.toggle('closed', !open); const b = $('#toggle'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide panel' : 'Show panel'; }
 function lens(fov, near) { persp.fov = fov; persp.near = near; frame(); }

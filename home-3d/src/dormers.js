@@ -140,7 +140,7 @@ function pen(B, g, D) {
     box: (mat, x1, x2, d1, d2, z1, z2) => B.box(g, mat, m + x1, m + x2, y + d1, y + d2, z1, z2),
     shape: (mat, pts, d1, d2) => B.prism(g, mat, pts.map(([x, z]) => [m + x, z]), y + d1, y + d2),
     // A straight bar `w` wide between two points on the face.
-    bar: (mat, [ax, az], [bx, bz], w, d1, d2) => { const l = Math.hypot(bx - ax, bz - az), u = (-(bz - az) / l) * (w / 2), v = ((bx - ax) / l) * (w / 2); p.shape(mat, [[ax - u, az - v], [bx - u, bz - v], [bx + u, bz + v], [ax + u, az + v]], d1, d2); },
+    bar: (mat, [ax, az], [bx, bz], w, d1, d2) => { const l = Math.hypot(bx - ax, bz - az), u = (-(bz - az) / l) * (w / 2), v = ((bx - ax) / l) * (w / 2); p.shape(mat, [[ax - u, az - v], [bx - u, bz - v], [bx + u, bz + v], [ax + u, az + v]], d1, d2); B.grainAlong(g, mat, [(bx - ax) / l, (bz - az) / l]); },
     both: (f) => { f(-1); f(1); },
     // Boxes given by the distance out from the middle, on each side.
     pair: (mat, a, b, ...rest) => { p.box(mat, a, b, ...rest); p.box(mat, -b, -a, ...rest); },

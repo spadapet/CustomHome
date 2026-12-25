@@ -137,9 +137,12 @@ commit so the next session starts with the truth.
   as Labels and Furniture, set `state` and call `refresh()` instead.
 - **Panel section:** copy a `<details>` block in `template.html`, then set its
   `now-…` summary text in `refresh()` or `rebuild()`.
-- **Color:** add an entry to the list in `colors.js`. The first is the default.
-  A new list also needs a row in `PAINTS` in `main.js` and handling in
-  `M.paint`.
+- **Color:** add a paint to `PAINTS` or a wood to `WOODS` in `colors.js`, and every
+  color dropdown gets it. A color for one material goes in that list's `special` group; a
+  list's own shade of a shared color goes in its `paint` or `wood`. The first entry in a
+  list is the default. A new list uses `full()`, and needs a row in `PAINTS` in `main.js`
+  and handling in `M.paint`. Its key becomes the dropdown's `id`, so it can't match an
+  `id` in `template.html`.
 - **Front door, garage door, column or window trim style:** add `[id, name]` to a group in
   `frontdoors.js`, `garage.js`, `columns.js` or `windowtrim.js`, and a drawing under that id in the same file. Look at it up
   close, from the street, in black paint and in a wood color.

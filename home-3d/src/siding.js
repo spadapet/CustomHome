@@ -20,19 +20,27 @@ const lap = (g, w, h) => {
   }
 };
 
-const planks = (g, w, h) => {
-  const rows = 16, k = h / rows;
+// Paint hides most of the grain and evens out the boards.
+const planks = (g, w, h, colors, look) => {
+  const rows = 16, k = h / rows, painted = look === 'paint';
   for (let r = 0; r < rows; r++) {
-    const y = r * k, tone = shade(BASE, 0.8 + rnd() * 0.32); g.fillStyle = tone; g.fillRect(0, y, w, k);
+    const y = r * k, tone = shade(BASE, painted ? 0.96 + rnd() * 0.06 : 0.8 + rnd() * 0.32); g.fillStyle = tone; g.fillRect(0, y, w, k);
     g.save(); g.beginPath(); g.rect(0, y, w, k); g.clip();
     for (let i = 0; i < 26; i++) {
-      const z = y + rnd() * k, p = rnd() * 6, amp = 1 + rnd() * 4, n = 1 + Math.floor(rnd() * 3); g.globalAlpha = 0.12 + rnd() * 0.25; g.strokeStyle = shade(tone, rnd() < 0.7 ? 0.66 : 1.15); g.lineWidth = 0.8 + rnd() * 2.6;
+      const z = y + rnd() * k, p = rnd() * 6, amp = 1 + rnd() * 4, n = 1 + Math.floor(rnd() * 3); g.globalAlpha = (0.12 + rnd() * 0.25) * (painted ? 0.25 : 1); g.strokeStyle = shade(tone, rnd() < 0.7 ? 0.66 : 1.15); g.lineWidth = 0.8 + rnd() * 2.6;
       g.beginPath(); for (let x = 0; x <= w; x += 16) g.lineTo(x, z + Math.sin((x / w) * n * Math.PI * 2 + p) * amp); g.stroke();
     }
     g.restore(); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, y + k - 3, w, 3); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(0, y, w, 2);
   }
 };
-const upright = (draw) => (g, w, h) => { g.translate(w, 0); g.rotate(Math.PI / 2); draw(g, h, w); };
+const upright = (draw) => (g, w, h, ...rest) => { g.save(); g.translate(w, 0); g.rotate(Math.PI / 2); draw(g, h, w, ...rest); g.restore(); };
+// Wood grain over any other drawing, for siding, panels and tiles in a wood color.
+const grain = (g, w, h) => {
+  for (let i = 0; i < h / 4; i++) {
+    const z = rnd() * h, p = rnd() * 6, amp = 1 + rnd() * 5, n = 1 + Math.floor(rnd() * 3); g.strokeStyle = rnd() < 0.75 ? `rgba(0,0,0,${0.04 + rnd() * 0.14})` : `rgba(255,255,255,${0.04 + rnd() * 0.1})`; g.lineWidth = 0.8 + rnd() * 2.8;
+    g.beginPath(); for (let x = 0; x <= w; x += 16) g.lineTo(x, z + Math.sin((x / w) * n * Math.PI * 2 + p) * amp); g.stroke();
+  }
+};
 
 // Upper courses overlap the ones below, so rows are drawn from the bottom up. The last row also hangs over the top edge.
 const courses = (rows, h, row) => { for (let r = rows - 1; r >= -1; r--) row((r + rows) % rows, (r * h) / rows); };
@@ -159,11 +167,11 @@ const corrugated = (g, w, h) => {
   specks(g, w, h, 1500, 0.04, 0.04);
 };
 // Aluminum boards printed with wood grain: straighter and more even than real wood.
-const printed = (g, w, h) => {
-  const rows = 16, k = h / rows;
+const printed = (g, w, h, colors, look) => {
+  const rows = 16, k = h / rows, faint = look === 'paint' ? 0.25 : 1;
   for (let r = 0; r < rows; r++) {
     const y = r * k, tone = shade(BASE, 0.94 + rnd() * 0.12); g.fillStyle = tone; g.fillRect(0, y, w, k); g.save(); g.beginPath(); g.rect(0, y, w, k); g.clip();
-    for (let i = 0; i < 22; i++) { const z = y + rnd() * k, p = rnd() * 6; g.globalAlpha = 0.1 + rnd() * 0.18; g.strokeStyle = shade(tone, rnd() < 0.7 ? 0.7 : 1.12); g.lineWidth = 0.8 + rnd() * 2; g.beginPath(); for (let x = 0; x <= w; x += 32) g.lineTo(x, z + Math.sin((x / w) * Math.PI * 2 + p) * 2); g.stroke(); }
+    for (let i = 0; i < 22; i++) { const z = y + rnd() * k, p = rnd() * 6; g.globalAlpha = (0.1 + rnd() * 0.18) * faint; g.strokeStyle = shade(tone, rnd() < 0.7 ? 0.7 : 1.12); g.lineWidth = 0.8 + rnd() * 2; g.beginPath(); for (let x = 0; x <= w; x += 32) g.lineTo(x, z + Math.sin((x / w) * Math.PI * 2 + p) * 2); g.stroke(); }
     g.restore(); g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(0, y + k - 6, w, 6); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(0, y, w, 2);
   }
 };
@@ -217,5 +225,9 @@ const DRAW = {
   flatlock: [8, 6, flatlock, 1024, 768], lozenge: [6, 6, lozenge, 768, 768], corrugated: [4, 4, corrugated, 768, 256], printed: [8, 8, printed, 1024, 1024], printedUp: [8, 8, upright(printed), 1024, 1024],
   rust: [8, 8, rust, 1024, 1024], veined: [8, 8, veined, 1024, 1024], terracotta: [8, 5, terracotta, 1024, 640], glazed: [4, 4, glazed, 640, 640],
 };
-// Draws a material and returns the picture with the [width, height] in feet it covers.
-export const siding = (name, colors) => { const [fw, fh, draw, w, h] = DRAW[name]; return [canvas(w, h, (g) => draw(g, w, h, colors)), [fw, fh]]; };
+const GRAIN = { lap: grain, ...Object.fromEntries(['smooth', 'square', 'round', 'point', 'cement', 'flatlock', 'lozenge', 'corrugated', 'terracotta', 'glazed'].map((k) => [k, upright(grain)])) };
+// Draws a material and returns the picture with the [width, height] in feet it covers. `look` is 'wood' or 'paint' for a plain color.
+export const siding = (name, colors, look) => {
+  const [fw, fh, draw, pw, ph] = DRAW[name], lines = look === 'wood' && GRAIN[name], k = lines ? Math.max(1, 1024 / pw) : 1, w = pw * k, h = ph * k;
+  return [canvas(w, h, (g) => { draw(g, w, h, colors, look); if (lines) lines(g, w, h); }), [fw, fh]];
+};
