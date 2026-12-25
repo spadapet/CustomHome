@@ -185,7 +185,9 @@ matches the roof trim.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
   to the mud room door clear. Five bikes on the floor of the back storage, two
-  adult and three teenager size, none hung, and no shelving there. EV charger on the inside of the
+  adult and three teenager size, none hung. Asked for later: high shelves above them, three 16"
+  deep and 8 ft long on the back wall, the lowest 5 ft up, with helmets, balls, camping
+  gear and bins; they stop short of the high window. EV charger on the inside of the
   pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
   pegboards and two 16" shelves above them, with saws, drills and other tools.
   Its floor stays clear for the car door.

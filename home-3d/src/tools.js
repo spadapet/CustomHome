@@ -42,14 +42,17 @@ function bin(s, u, v, z, w, m, lid = 'matteBlack', h = 0.82) { s.round(m, u - w 
 function paint(s, u, v, z, m) { s.rod('bar', u, v, z, z + 0.62, 0.27, 22); s.rod(m, u, v, z + 0.07, z + 0.53, 0.274, 22); s.lathe('bar', u, v, z + 0.6, [[0.2, 0], [0.275, 0], [0.275, 0.035], [0.2, 0.035]], 22); s.put('bar', ring(0.27, 0.01, Math.PI, Math.PI).rotateX(-0.25), u, v + 0.1, z + 0.52); }
 function spray(s, u, v, z, m) { s.rod(m, u, v, z, z + 0.55, 0.1, 14); s.lathe('bar', u, v, z + 0.55, [[0.1, 0], [0.05, 0.06], [0.001, 0.06]], 14); s.rod(m, u, v, z + 0.58, z + 0.72, 0.075, 12); }
 
+// A board on brackets `gap` feet apart, with its top at `z`.
+function shelf(s, wide, deep, z, gap) {
+  s.box('board', -wide / 2, wide / 2, 0.02, deep, z - 0.0625, z); s.box('board', -wide / 2, wide / 2, deep - 0.03, deep, z - 0.13, z - 0.06);
+  for (let i = 0, n = Math.round(wide / gap); i <= n; i++) { const u = Math.max(-wide / 2 + 0.2, Math.min(wide / 2 - 0.2, -wide / 2 + i * gap)); s.box('metal', u - 0.05, u + 0.05, 0.005, 0.045, z - 0.85, z - 0.06); s.beam('metal', [u, 0.03, z - 0.09], [u, deep - 0.08, z - 0.09], 0.09, 0.05); s.beam('metal', [u, 0.05, z - 0.8], [u, deep - 0.25, z - 0.11], 0.07, 0.05); }
+}
+
 export const TOOLS = { wide: 20, panel: 4, low: 2.2, high: 6.2, shelves: [6.65, 8.15], deep: 4 / 3 };
 export function toolWall(s) {
   const { wide, panel, low, high, shelves, deep } = TOOLS, n = wide / panel, v = 0.12, at = (i) => -wide / 2 + panel * (i + 0.5);
   for (let i = 0; i < n; i++) { const u = at(i), a = u - panel / 2 + 0.01, b = u + panel / 2 - 0.01; s.box('pegboard', a, b, 0.05, 0.07, low, high); for (const e of [a + 0.05, b - 0.13]) s.box('slatBack', e, e + 0.08, 0.005, 0.05, low + 0.04, high - 0.04); }
-  for (const z of shelves) {
-    s.box('board', -wide / 2, wide / 2, 0.02, deep, z - 0.0625, z); s.box('board', -wide / 2, wide / 2, deep - 0.03, deep, z - 0.13, z - 0.06);
-    for (let i = 0; i <= n; i++) { const u = Math.max(-wide / 2 + 0.2, Math.min(wide / 2 - 0.2, -wide / 2 + i * panel)); s.box('metal', u - 0.05, u + 0.05, 0.005, 0.045, z - 0.85, z - 0.06); s.beam('metal', [u, 0.03, z - 0.09], [u, deep - 0.08, z - 0.09], 0.09, 0.05); s.beam('metal', [u, 0.05, z - 0.8], [u, deep - 0.25, z - 0.11], 0.07, 0.05); }
-  }
+  for (const z of shelves) shelf(s, wide, deep, z, panel);
 
   // Pegboard, from the garage door to the workbench. The top 6" stays clear for the shelf brackets.
   const top = high - 0.65; let u = at(0);
@@ -69,4 +72,25 @@ export function toolWall(s) {
   compressor(s, 1.35, mid, low1); toolCase(s, 2.95, mid, low1, 1.5, 0.95, 'apple'); for (const [i, m] of ['pearl', 'sage', 'denim', 'clay'].entries()) paint(s, 4.25 + i * 0.62, mid, low1, m); for (const [i, m] of ['apple', 'matteBlack', 'pearl', 'orange', 'denim', 'lemon'].entries()) spray(s, 6.75 + (i % 3) * 0.26, mid - 0.15 + (i > 2 ? 0.3 : 0), low1, m); bin(s, 8.55, mid, low1, 1.7, 'crock');
   for (const [u2, w, m, lid] of [[-8.9, 1.8, 'denim', 'matteBlack'], [-6.95, 1.8, 'denim', 'matteBlack'], [-5, 1.8, 'crock', 'apple'], [-3.05, 1.8, 'crock', 'apple'], [2.1, 1.8, 'moss', 'matteBlack'], [4.05, 1.8, 'moss', 'matteBlack'], [6, 1.8, 'denim', 'matteBlack'], [8.6, 1.8, 'crock', 'apple']]) bin(s, u2, mid, top1, w, m, lid, 1.05);
   toolCase(s, -0.9, mid, top1, 1.7, 0.6, 'matteBlack'); toolCase(s, -0.9, mid, top1 + 0.61, 1.5, 0.45, 'lemon'); toolCase(s, 0.55, mid, top1, 0.95, 1, 'denim'); s.put('orange', ring(0.4, 0.09), 7.32, mid - 0.2, top1 + 0.49);
+}
+
+// ---- Above the bikes ----
+function helmet(s, u, v, z, m) { // faces the room
+  s.put(m, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.29, 0.42, 0.4), u, v, z + 0.09); s.put('matteBlack', new THREE.CylinderGeometry(1, 0.94, 0.09, 20).scale(0.285, 1, 0.395), u, v, z + 0.045);
+  for (const e of [-0.14, 0, 0.14]) s.put('matteBlack', new THREE.TorusGeometry(1, 0.055, 5, 14, Math.PI * 0.64).rotateZ(Math.PI * 0.18).rotateY(Math.PI / 2).scale(0.4, 0.42 * Math.sqrt(1 - (e / 0.29) ** 2), 0.4 * Math.sqrt(1 - (e / 0.29) ** 2)), u + e, v, z + 0.085);
+}
+function basketball(s, u, v, z) { const r = 0.39; s.ball('orange', u, v, z + r, r); for (const turn of [0, Math.PI / 2]) s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 5, 32).rotateY(turn + 0.5), u, v, z + r); s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 5, 32).rotateX(Math.PI / 2 + 0.2), u, v, z + r); }
+function soccerBall(s, u, v, z) { const r = 0.36, p = new THREE.IcosahedronGeometry(1, 0).rotateX(0.3).rotateY(0.4).attributes.position, seen = new Set(); s.ball('porcelain', u, v, z + r, r); for (let i = 0; i < p.count; i++) { const d = new THREE.Vector3().fromBufferAttribute(p, i), key = d.toArray().map((n) => n.toFixed(2)).join(); if (seen.has(key)) continue; seen.add(key); d.multiplyScalar(0.175); s.put('matteBlack', new THREE.SphereGeometry(0.2, 10, 8), u + d.x, v + d.z, z + r + d.y); } }
+function cooler(s, u, v, z, m) { s.round(m, u - 0.85, u + 0.85, v - 0.5, v + 0.5, z, z + 0.82, 0.07); s.round('pearl', u - 0.89, u + 0.89, v - 0.54, v + 0.54, z + 0.8, z + 1.02, 0.06); for (const e of [-1, 1]) { s.beam('pearl', [u + e * 0.87, v - 0.22, z + 0.62], [u + e * 0.87, v + 0.22, z + 0.62], 0.08); s.box('matteBlack', u + e * 0.4 - 0.07, u + e * 0.4 + 0.07, v + 0.49, v + 0.555, z + 0.68, z + 0.86); } }
+function roll(s, u, v, z, r, long, m, strap) { s.put(m, across(r, long, 24), u, v, z + r); for (const e of [-0.27, 0.27]) s.put(strap, across(r + 0.012, 0.07, 24), u + e * long, v, z + r); s.beam(strap, [u - 0.16, v + r + 0.04, z + r], [u + 0.16, v + r + 0.04, z + r], 0.05); for (const e of [-1, 1]) for (const k of [0.35, 0.7]) s.put(strap, ring(r * k, 0.012).rotateY(Math.PI / 2), u + (e * long) / 2, v, z + r); }
+function lantern(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.001, 0], [0.24, 0], [0.24, 0.16], [0.17, 0.24], [0.001, 0.24]], 18); s.rod('amber', u, v, z + 0.24, z + 0.6, 0.15, 16); s.lathe(m, u, v, z + 0.6, [[0.2, 0], [0.2, 0.05], [0.1, 0.17], [0.001, 0.17]], 18); for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2 + 0.6; s.rod('bar', u + Math.cos(a) * 0.17, v + Math.sin(a) * 0.17, z + 0.2, z + 0.62, 0.012, 6); } s.put('bar', ring(0.19, 0.013, Math.PI), u, v, z + 0.64); }
+function suitcase(s, u, v, z, w, h, m) { s.round(m, u - w / 2, u + w / 2, v - 0.38, v + 0.38, z + 0.05, z + h, 0.1); for (let i = -2; i <= 2; i++) s.round(m, u + i * w * 0.17 - 0.03, u + i * w * 0.17 + 0.03, v + 0.34, v + 0.4, z + 0.18, z + h - 0.14, 0.02); s.beam('matteBlack', [u - 0.22, v, z + h + 0.06], [u + 0.22, v, z + h + 0.06], 0.06); for (const e of [-1, 1]) { s.beam('matteBlack', [u + e * 0.22, v, z + h - 0.02], [u + e * 0.22, v, z + h + 0.08], 0.05); s.round('matteBlack', u + e * w * 0.36 - 0.07, u + e * w * 0.36 + 0.07, v - 0.3, v + 0.3, z, z + 0.08, 0.02); } }
+
+// Three shelves on the back wall, 8 ft long. The bottom one is 2 ft above the handlebars, and the ends stop short of the high window on the side wall. `z` is up from the garage floor.
+export const BIKE_SHELVES = { wide: 8, deep: 4 / 3, shelves: [5.1, 6.7, 8.3] };
+export function bikeShelves(s) {
+  const { wide, deep, shelves } = BIKE_SHELVES, [z1, z2, z3] = shelves, mid = 0.72; for (const z of shelves) shelf(s, wide, deep, z, wide / 3);
+  for (const [i, m] of ['charcoal', 'pearl', 'apple', 'sage', 'denim'].entries()) helmet(s, -3.55 + i * 0.74, mid, z1, m); basketball(s, 0.35, mid, z1); soccerBall(s, 1.25, mid, z1); bin(s, 2.85, mid, z1, 1.9, 'denim', 'matteBlack', 0.95);
+  cooler(s, -2.95, mid, z2, 'apple'); lantern(s, -1.65, mid - 0.1, z2, 'moss'); lantern(s, -1.05, mid + 0.1, z2, 'orange'); roll(s, 0.35, mid, z2, 0.42, 1.7, 'denim', 'matteBlack'); roll(s, 2.55, mid - 0.24, z2, 0.33, 2.3, 'moss', 'matteBlack'); roll(s, 2.55, mid + 0.34, z2, 0.24, 1.9, 'orange', 'matteBlack');
+  bin(s, -3, mid, z3, 1.85, 'crock', 'apple', 1.05); bin(s, -1.05, mid, z3, 1.85, 'crock', 'apple', 1.05); suitcase(s, 0.95, mid, z3, 1.4, 1.5, 'charcoal'); bin(s, 2.9, mid, z3, 1.85, 'moss', 'matteBlack', 1.05);
 }

@@ -3,7 +3,7 @@ import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { cubbies } from './mudroom.js';
 import { broom, broomClip, pantry } from './pantry.js';
-import { toolWall } from './tools.js';
+import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL } from './pieces.js';
 import { dice } from './shapes.js';
 
@@ -116,7 +116,7 @@ function first(B, F, P, o) {
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
-  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR)));
+  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR))); B.section('bike shelves', [], () => bikeShelves(spot(50.25, 9.5, FRONT, GARAGE_FLOOR)));
 }
 
 function elliptical(s) { // faces the rear windows, 5'-5" x 1'-10"
