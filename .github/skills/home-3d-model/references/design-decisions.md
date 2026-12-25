@@ -105,6 +105,12 @@ matches the roof trim.
 - Apron sink, or undermount as an option. Brass gold faucet with a matching
   built-in soap dispenser on its left. The hot water faucet belongs in the prep
   kitchen, not here.
+- The main kitchen and prep kitchen sinks both use the Delta Essa 9113T-DST pull-down touch
+  faucet (`essa` in `pieces.js`; 15-3/4" tall, 9-1/4" reach). It replaced a Delta Renaldi
+  9184TL-DST the owner linked by mistake. The finish in the link could not be read, so it is
+  drawn in the kitchen's brass gold; Champagne Bronze, 9113T-CZ-DST, is the closest Delta
+  finish. Its touch control needs batteries or an AC adapter under the sink. The other sinks
+  keep their own faucets.
 - Fisher & Paykel DD24DT4DX2 dish drawers. Thermador MC30WP speed oven above a
   PODS301B steam oven, drawn from the maker's front photos. The owner asked
   for both to be raised 6" for easier opening: steam oven 16.5" to 42.3"

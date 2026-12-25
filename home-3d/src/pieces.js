@@ -21,6 +21,19 @@ export function soapPump(s, u, v, z) {
   s.rod('brass', u, v, z, z + 0.03, 0.085); s.rod('brass', u, v, z, z + 0.24, 0.05); s.rod('brass', u, v, z + 0.24, z + 0.31, 0.022); s.rod('brass', u, v, z + 0.3, z + 0.37, 0.055);
   s.beam('brass', [u, v, z + 0.335], [u, v + 0.46, z + 0.335], 0.042); s.rod('brass', u, v + 0.44, z + 0.27, z + 0.356, 0.021);
 }
+// Delta Essa 9113T-DST pull-down touch faucet: 15 3/4" tall with a 9 1/4" reach. Sizes are in inches.
+export function essa(s, u, v, z) {
+  const tilt = 0.318, R = 4.15, high = 11.05, N = 72, out = [-Math.cos(tilt), Math.sin(tilt)], seam = [high + R * Math.sin(tilt) + 0.8 * out[0], R + R * Math.cos(tilt) + 0.8 * out[1]];
+  const put = (m, g) => s.put(m, g.scale(1 / 12, 1 / 12, 1 / 12), u, v, z), turned = (pts, n = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n), at = (a) => new THREE.Vector3(0, high + R * Math.sin(a), R - R * Math.cos(a));
+  put('dark', turned([[0.001, 0], [1.17, 0], [1.17, 0.06], [1.06, 0.3], [1.02, 0.5], [0.001, 0.5]]));
+  put('brass', turned([[0.001, 0.5], [0.98, 0.5], [0.97, 1.5], [0.95, 2.6], [0.91, 3.6], [0.83, 4.7], [0.72, 6], [0.62, 7.3], [0.565, 8.28], [0.53, 8.3]])); put('dark', turned([[0.545, 8.29], [0.545, 8.35]]));
+  // The spout goes straight up, over, and down at a slant.
+  const path = new THREE.CurvePath(); path.add(new THREE.LineCurve3(new THREE.Vector3(0, 8.34, 0), at(0))); path.add(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => at(((Math.PI - tilt) * i) / 24)))); path.add(new THREE.LineCurve3(at(Math.PI - tilt), new THREE.Vector3(0, ...seam))); put('brass', new THREE.TubeGeometry(path, N, 0.56, 24));
+  const head = (m, g) => put(m, g.rotateX(-tilt).translate(0, ...seam)); head('dark', turned([[0.001, -0.05], [0.545, -0.05], [0.545, 0.01], [0.001, 0.01]]));
+  head('brass', turned([[0.78, -2.98], [0.86, -2.99], [0.885, -2.94], [0.86, -2.5], [0.78, -1.7], [0.67, -0.8], [0.59, -0.2], [0.57, -0.04], [0.001, -0.04]])); head('dark', turned([[0.001, -2.94], [0.8, -2.94], [0.8, -2.85], [0.001, -2.85]])); head('dark', roundedBox(0.42, 1.25, 0.34, 2, 0.08).rotateX(0.1).translate(0, -1.3, -0.77));
+  const hub = (m, r, a, b) => put(m, new THREE.CylinderGeometry(r, r, b - a, 36).rotateZ(Math.PI / 2).translate((a + b) / 2, 3, 0)); hub('brass', 0.76, 0.5, 1.9); hub('dark', 0.73, 1.9, 1.98); hub('brass', 0.8, 1.98, 2.98); hub('brass', 0.75, 2.98, 3.02);
+  const lever = turned([[0.001, 3.6], [0.17, 3.6], [0.175, 4.6], [0.21, 5.6], [0.27, 6.6], [0.001, 6.6]], 24), p = lever.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 6.5) p.setY(i, 6.6 - p.getX(i) * 0.55); put('brass', lever.translate(2.72, 0, 0)); // its top is cut at a slant
+}
 export function pieces(B, G, base, style) {
   const S = shapes(B, G);
 

@@ -4,7 +4,7 @@ import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
 import { appliance } from './appliances.js';
 import { CEIL, MUD } from './plan.js';
-import { soapPump } from './pieces.js';
+import { essa, soapPump } from './pieces.js';
 
 const AT = (MUD.start - MUD.min) / 12;
 
@@ -71,10 +71,7 @@ export function kitchen(B, plan, o) {
     }
 
     // Brass faucet, and a matching soap dispenser built into the counter.
-    const y1 = 1.18, z1 = TOP + 1.25, y2 = y1 + 0.8, soap = s - 0.55;
-    rod('brass', s, y1, TOP, TOP + 0.05, 0.09); rod('brass', s, y1, TOP, z1, 0.045);
-    B.beam(G, 'brass', [s, y1 - 0.045, z1 - 0.045], [s, y2, z1 - 0.045], 0.09); rod('brass', s, y2 - 0.045, z1 - 0.27, z1, 0.045);
-    B.beam(G, 'brass', [s, y1, TOP + 0.3], [s + 0.28, y1, TOP + 0.36], 0.04);
+    const y1 = 1.18, soap = s - 0.55; essa({ put: (m, g, x, y, z) => B.place(G, m, g, x, y, z) }, s, y1, TOP);
     soapPump({ rod, beam: (...p) => B.beam(G, ...p) }, soap, y1, TOP);
 
     dishRack((b + dw) / 2 + 0.1, 1.95);
