@@ -66,8 +66,8 @@ function first(B, F, P, o) {
     F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0);
     for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     ceilingCabinets(s, L, 43.85, low, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, low, 2);
-    counterRow(s, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
-    s.round('walnut', 53.2, 54.7, 0.08, 0.16, 3, 4.2, 0.05); s.round('board', 53.7, 54.55, 0.16, 0.24, 3, 3.85, 0.05); F.pot(s, 49.6, 0.5, 3, 0.18);
+    counterRow(s, L, R, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
+    F.pot(s, 49.6, 0.5, 3, 0.18);
     F.box('couch', 43.2, 51.2, 4.3, 6.6, 0.021, 0.05);
   });
 
