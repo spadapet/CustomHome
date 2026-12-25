@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
 import { cubbies } from './mudroom.js';
+import { broom, pantry } from './pantry.js';
 import { toolWall } from './tools.js';
 import { pieces, FACING, PANEL } from './pieces.js';
 import { dice } from './shapes.js';
@@ -72,7 +73,7 @@ function first(B, F, P, o) {
     F.box('couch', 43.2, 51.2, 4.3, 6.6, 0.021, 0.05);
   });
 
-  B.section('pantry', [], () => pantry(F, spot(0, 8.9, REAR), -55.06, -CUBBY - 0.05));
+  B.section('pantry', [], () => { pantry(spot(0, 8.9, REAR), -55.06, -CUBBY - 0.05); broom(spot(CUBBY - 0.75, P.closet.y[0] - 0.42, REAR)); }); // the broom is on the closet's outside wall
 
   B.section('mud room', [m, P.py, P.closet], () => {
     cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F, P); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 11.6, 16.6, 0.021, 0.05);
@@ -116,22 +117,6 @@ function first(B, F, P, o) {
   });
 
   B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR)));
-}
-
-// White-backed open shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
-function pantry(F, s, u1, u2) {
-  const r = dice(53), n = 4, w = (u2 - u1) / n, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1, u2, 0, D - 0.08, 0, 0.16);
-  for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
-  for (const z of H) s.box('board', u1, u2, 0.03, D + 0.01, z - 0.07, z);
-  const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
-  for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
-    const a = u1 + i * w + 0.12, b = a + w - 0.24, z = H[j], tall = H[j + 1] - z - 0.15, kind = j < 1 || j === 5 ? 'basket' : ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5];
-    if (kind === 'basket') for (let k = 0; k < 2; k++) F.basket(s, a + (k * (b - a)) / 2 + 0.03, a + ((k + 1) * (b - a)) / 2 - 0.03, 0.12, D - 0.06, z, Math.min(1.05, tall * 0.8));
-    else if (kind === 'jars') for (let u = a + 0.24; u < b - 0.15; u += 0.45) jar(u, z, 0.5 + Math.floor(r() * 3) * 0.12);
-    else if (kind === 'cans') for (let u = a + 0.16; u < b - 0.1; u += 0.3) for (let k = 0; k < (r() > 0.35 ? 2 : 1); k++) { s.rod(['rust', 'moss', 'cream', 'denim'][Math.floor(r() * 4)], u, D * 0.6, z + k * 0.37 + 0.03, z + k * 0.37 + 0.33, 0.128, 14); s.rod('bar', u, D * 0.6, z + k * 0.37, z + k * 0.37 + 0.36, 0.125, 14); }
-    else if (kind === 'boxes') for (let u = a; u < b - 0.2;) { const t = 0.2 + r() * 0.35, h = Math.min(tall, 0.6 + r() * 0.4); s.box(['rust', 'cream', 'moss', 'boucle', 'denim', 'leather'][Math.floor(r() * 6)], u, Math.min(b, u + t), 0.25, D - 0.12, z, z + h); u += t + 0.03; }
-    else for (const u of [a + 0.45, b - 0.5]) for (let k = 0; k < 6; k++) s.rod(k % 2 ? 'porcelain' : 'crock', u, D * 0.52, z + k * 0.07, z + k * 0.07 + 0.055, 0.4, 24);
-  }
 }
 
 function elliptical(s) { // faces the rear windows, 5'-5" x 1'-10"
