@@ -42,10 +42,11 @@ anything under "Removed or rejected".
 - **Garage side:** pavers from the house to the fence, front corner to rear corner,
   with no grass or shrubs.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
-  from the dining room), 6 ft from the garage side and 11'-9" from the left side.
+  from the dining room). The owner set the clear space from the brick to the fence: 9'
+  on the left and 9'-9" on the garage side.
   A gate on each side of the house, opening toward the back: a pair behind the garage
-  downspout and a single 4 ft one on the left. Height, material and side distances
-  were chosen here; no survey or local rule has been checked. Garbage, recycling and
+  downspout and a single 4 ft one on the left. Height and material were
+  chosen here; no survey or local rule has been checked. Garbage, recycling and
   yard waste cans stand along the wall behind the right gate, clear of the side door.
 - **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
