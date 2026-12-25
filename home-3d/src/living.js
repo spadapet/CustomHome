@@ -19,7 +19,7 @@ export function living(B, P, o) {
   const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
 
   B.section('fireplace', [o.fireplace], () => { fireplace(o.fireplace); blankets(); });
-  B.section('sofa', [tip], () => { couch(); lampTable(); }, -P.d);
+  B.section('sofa', [tip], () => B.slim(() => { couch(); lampTable(); }), -P.d);
   B.section('rug and chairs', [P.d], () => { rug(); chairs(); });
   B.section('living room shades', P.ext1.slice(0, 2), shades);
   B.section('tree and piano', [], () => { tree(); piano(); });
@@ -257,8 +257,10 @@ export function living(B, P, o) {
     for (const dx of [-0.52, 0.02]) { const sheet = new THREE.BoxGeometry(0.5, 0.68, 0.01); sheet.rotateX(-0.18); put('porcelain', sheet, 4 + dx + 0.25, yb - 0.16, 3.08, false); }
     for (const dx of [-0.24, 0, 0.24]) round('brass', 4 + dx - 0.045, 4 + dx + 0.045, yb - 0.3, yb + 0.02, 0.16, 0.2, 0.015);
     B.use({ kind: 'sit', at: [4, 18.8], z: 1.65, floor: 0, face: [0, 1], feet: [1.35, 0], lean: 0 });
-    put('leather', cushion(3.3, 0.3, 1.08, 0.09, 0.04), 4, 18.86, 1.5); round(m, 2.42, 5.58, 18.37, 19.35, 1.18, 1.37, 0.02);
-    for (const x of [2.55, 5.45]) for (const y of [18.5, 19.22]) B.beam(G, m, [x, y, 1.2], [x, y, 0], 0.13);
+    B.slim(() => { // bench
+      put('leather', cushion(3.3, 0.3, 1.08, 0.09, 0.04), 4, 18.86, 1.5); round(m, 2.42, 5.58, 18.37, 19.35, 1.18, 1.37, 0.02);
+      for (const x of [2.55, 5.45]) for (const y of [18.5, 19.22]) B.beam(G, m, [x, y, 1.2], [x, y, 0], 0.13);
+    });
     vase(2.2, 21.3, 4.02, 0.5, 0.9, 4); plant(5.9, 21.3, 4.02, 0.16, 'clay');
   }
 }

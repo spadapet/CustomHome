@@ -116,12 +116,13 @@ export class Builder {
       old.used = true; if (old.right !== right) { old.right = right; for (const m of old.meshes) { m.position.x = right; m.updateMatrix(); } }
       return;
     }
-    this.parts = new Map(); this.found = []; this.asked = false; draw(); if (old) this.remove(old);
+    this.parts = new Map(); this.found = []; this.slims = []; this.asked = false; draw(); if (old) this.remove(old);
     const meshes = [...this.parts].map(([k, part]) => {
       const [group, mat] = k.split('|'), m = new THREE.Mesh(part.geometry(), this.materials[mat]);
       m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${mat}`; this.groups[group].add(m); return m;
     });
     const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found }, names = [...this.parts.keys()]; this.sections.set(name, done); this.parts = null;
+    for (const { part, from, to } of this.slims) (meshes[names.indexOf(part)].userData.slim ??= []).push([from, to]);
     for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { s.mesh = meshes[names.indexOf(s.part)]; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
   }
   // Clears away sections that this version of the house doesn't have.
@@ -155,6 +156,13 @@ export class Builder {
   note() {}
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
+  // Draws something, and lists the corners it added to each part.
+  spans(draw) {
+    const before = new Map([...this.parts].map(([k, p]) => [k, p.n])); draw();
+    return [...this.parts].filter(([k, p]) => p.n > (before.get(k) ?? 0)).map(([k, p]) => ({ part: k, from: before.get(k) ?? 0, to: p.n }));
+  }
+  // Draws a chair, couch or table, which someone walking around can brush past. `solid.js` gives it a smaller hit box.
+  slim(draw) { if (this.slimming) return draw(); let made; this.slimming = true; this.slims.push(...this.spans(() => { made = draw(); })); this.slimming = false; return made; }
   // Doors that open together, or whatever else `unit` needs moved while it is used.
   pair(draw, unit = { kind: 'open' }) {
     if (!this.walk || this.unit) return draw();
@@ -164,8 +172,7 @@ export class Builder {
   leaf({ pin = [0, 0, 0], from = [1, 0, 0], to, degrees = 0, move, tuck, side }, open, draw) {
     if (!this.walk) return open ? this.swing(pin, from, to ?? [0, 1, 0], degrees, draw, move) : draw();
     this.pair(() => {
-      const before = new Map([...this.parts].map(([k, p]) => [k, p.n])); draw();
-      const spans = [...this.parts].filter(([k, p]) => p.n > (before.get(k) ?? 0)).map(([k, p]) => ({ part: k, from: before.get(k) ?? 0, to: p.n }));
+      const spans = this.spans(draw);
       this.unit.leaves.push({ spans, pin: toWorld(pin[0], pin[1], pin[2] ?? 0), axis: hinge(from, to ?? [0, 1, 0]), turn: (degrees * Math.PI) / 180, move: move && plan(move), tuck: tuck && plan(tuck), side }); this.unit.out = move ?? to; this.unit.start ||= open;
     });
   }

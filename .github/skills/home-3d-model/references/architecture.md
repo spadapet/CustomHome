@@ -135,6 +135,10 @@ These have their own coordinates. Check them after moving a wall:
   just past the fence; enlarge it (`X0`, `Y0`, `TILES_X`, `TILES_Y`) for anything farther out.
   `free(x, y, z)` is room to stand, `floor(x, y, z)` the ground within a step,
   `reach` how far a line goes. The basement stairs are blocked on purpose.
+- Most things stop him 0.56 ft away. What is drawn inside `B.slim(draw)` stops him only
+  0.3 ft inside its edge (`SLIM`). The helpers for chairs, couches, benches, desks, nightstands and
+  side tables do that themselves; `F.slim(draw)` is the same for a new one. Each piece must be
+  over 0.7 ft wide both ways, or he walks through it.
 - `getReady()` in `main.js` works out the cells and builds the mirror programs in
   idle moments after loading. Without it, starting takes about a second.
 - Indoors the sun is softer, the sky brighter and the glass clearer. `w.stop()`

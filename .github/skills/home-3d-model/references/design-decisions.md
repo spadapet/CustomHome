@@ -249,6 +249,9 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - Chosen here: doors and garage doors open for the walker and close behind, no
   jumping, no going down the basement stairs, and one line of controls that fades
   after 9 seconds.
+- Chairs, couches and tables have a small hit box, as asked, so he doesn't get stuck on
+  them. In third person he can overlap their edges a little. Beds, cabinets, the
+  island, window seats and walls keep their full size.
 - One button, as asked: opens and closes cabinets and appliances, sits down, lies
   down in a bed, takes the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
   the controller's A, in both views; a white dot marks what it will use; walking

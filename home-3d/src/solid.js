@@ -5,7 +5,7 @@ import { CX, CY } from './builder.js';
 import { GRADE } from './plan.js';
 
 const K = 8, X0 = -14, Y0 = -38, Z0 = -2.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 5, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
-const RADIUS = 0.56, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
+const RADIUS = 0.56, SLIM = 0.3, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
 export const STEP_UP = 0.75;
 const GROUND = new Set(['floors', 'stairs', 'yard', 'patio', 'garage roof', 'ceilings', 'walls 1', 'walls 2']); // sections with surfaces to walk on; their edges can be stepped over
 const MOVING = /^(door|garage door|lawn|broom)/, SOFT = /: (glow|flame|grass|lamplight)$/;
@@ -13,7 +13,7 @@ const NO_CELLAR = [4.6, 11.7, 26.74, 31.24]; // the basement stairs lead nowhere
 
 const isGround = (m) => GROUND.has(m.name.split(':')[0]);
 const disc = (r) => { const list = []; for (let i = -Math.ceil(r * K); i <= r * K + 1; i++) for (let j = -Math.ceil(r * K); j <= r * K + 1; j++) if (Math.hypot(i, j) <= r * K) list.push([i, j]); return list; };
-const BODY = disc(RADIUS);
+const BODY = disc(RADIUS), CORE = disc(SLIM); // how close a walker gets to most things, and how far inside the edge of a chair, couch or table he is stopped
 
 let P = new Float64Array(36), Q = new Float64Array(36);
 // Keeps the part of the polygon in P with coordinate `k` between `lo` and `hi`. Returns how many corners are left.
@@ -31,26 +31,29 @@ function trim(from, n, k, lo, hi, to) {
 }
 
 export class Solid {
-  all = new Uint32Array(NX * NY * WORDS); loose = new Uint32Array(NX * NY * WORDS); // everything, and everything but floors, steps and walls
+  all = new Uint32Array(NX * NY * WORDS); loose = new Uint32Array(NX * NY * WORDS); slim = new Uint32Array(NX * NY * WORDS); // floors, steps and walls; chairs, couches and tables; and everything else
   sheet = new Uint32Array(NX * NY * WORDS); touched = []; pieces = []; known = new WeakMap(); // the mesh being worked out, and those already done
   constructor() {
     const [x1, x2, y1, y2] = NO_CELLAR; for (let i = (x1 - X0) * K | 0; i < (x2 - X0) * K; i++) for (let j = (y1 - Y0) * K | 0; j < (y2 - Y0) * K; j++) this.mark(i, j, 0, (3.2 - Z0) * K);
     this.cellar = this.take();
   }
   build(groups) {
-    this.all.fill(0); this.loose.fill(0); this.tiles = Array.from({ length: TILES_X * TILES_Y }, () => null); this.put(this.all, this.cellar);
-    for (const m of this.meshes(groups)) this.put(isGround(m) ? this.all : this.loose, this.cells(m));
+    this.all.fill(0); this.loose.fill(0); this.slim.fill(0); this.tiles = Array.from({ length: TILES_X * TILES_Y }, () => null); this.put(this.all, this.cellar);
+    for (const m of this.meshes(groups)) { const c = this.cells(m); this.put(isGround(m) ? this.all : this.loose, c); if (c.slim) this.put(this.slim, c.slim); }
   }
   // Works out meshes ahead of time, until `enough()`. Returns true when all are done.
   prepare(groups, enough) { for (const m of this.meshes(groups)) if (this.known.get(m)?.x !== m.position.x) { if (enough()) return false; this.cells(m); } return true; }
   *meshes(groups) { for (const [name, g] of Object.entries(groups)) if (g.visible && name !== 'roof') for (const m of g.children) if (!MOVING.test(m.name) && !SOFT.test(m.name)) yield m; }
-  cells(m) { let c = this.known.get(m); if (c?.x !== m.position.x) { this.mesh(m, isGround(m)); this.known.set(m, (c = this.take())); c.x = m.position.x; } return c; }
+  cells(m) { let c = this.known.get(m); if (c?.x !== m.position.x) {
+    const n = m.geometry.attributes.position.count, spans = m.userData.slim ?? [], ground = isGround(m); let at = 0; for (const [from, to] of spans) { this.mesh(m, ground, at, from); at = to; } this.mesh(m, ground, at, n); this.known.set(m, (c = this.take())); c.x = m.position.x;
+    if (spans.length) { for (const [from, to] of spans) this.mesh(m, ground, from, to); c.slim = this.take(); }
+  } return c; }
   // Moves what was marked on the sheet into a list, and leaves the sheet empty.
   take() { const at = Uint32Array.from(this.touched), bits = at.map((i) => this.sheet[i]), pieces = this.pieces; for (const i of at) this.sheet[i] = 0; this.touched = []; this.pieces = []; return { at, bits, pieces }; }
   put(grid, { at, bits, pieces }) { for (let i = 0; i < at.length; i++) grid[at[i]] |= bits[i]; for (const [tile, t] of pieces) (this.tiles[tile] ??= []).push(t); }
-  mesh(m, ground) {
+  mesh(m, ground, from, to) {
     const p = m.geometry.attributes.position.array, dx = CX + m.position.x - X0, dy = CY - Y0;
-    for (let i = 0; i < p.length; i += 9) {
+    for (let i = from * 3; i < to * 3; i += 9) {
       const az = p[i + 1], bz = p[i + 4], cz = p[i + 7]; if (Math.min(az, bz, cz) > TOP - 1.5) continue;
       const ax = p[i] + dx, ay = p[i + 2] + dy, bx = p[i + 3] + dx, by = p[i + 5] + dy, cx = p[i + 6] + dx, cy = p[i + 8] + dy;
       if (ground) this.surface(ax, ay, az, bx, by, bz, cx, cy, cz);
@@ -96,7 +99,7 @@ export class Solid {
       const a = i + p, b = j + q; if (a < 0 || b < 0 || a >= NX || b >= NY) continue;
       if (this.hit(this.all, a, b, bit(KNEE), bit(HEAD)) || this.hit(this.loose, a, b, bit(LOW), bit(HEAD))) return false;
     }
-    return true;
+    return !CORE.every(([p, q]) => { const a = i + p, b = j + q; return a >= 0 && b >= 0 && a < NX && b < NY && this.hit(this.slim, a, b, bit(LOW), bit(HEAD)); });
   }
   // Height of the highest surface here that is no more than a step above z.
   floor(x, y, z) {
@@ -111,7 +114,7 @@ export class Solid {
   reach([x, y, z], [dx, dy, dz], far, r = 0) {
     for (let d = 0; d < far; d += 0.1) for (const [a, b, c] of r ? [[r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]] : [[0, 0, 0]]) {
       const i = Math.floor((x + dx * d + a - X0) * K), j = Math.floor((y + dy * d + b - Y0) * K), k = Math.floor((z + dz * d + c - Z0) * K); if (z + dz * d + c < GRADE + 0.1) return d;
-      if (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= WORDS * 32) continue; if (this.hit(this.all, i, j, k, k) || this.hit(this.loose, i, j, k, k)) return d;
+      if (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= WORDS * 32) continue; if (this.hit(this.all, i, j, k, k) || this.hit(this.loose, i, j, k, k) || this.hit(this.slim, i, j, k, k)) return d;
     }
     return far;
   }

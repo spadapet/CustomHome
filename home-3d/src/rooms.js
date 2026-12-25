@@ -47,11 +47,13 @@ function first(B, F, P, o) {
 
   B.section('dining room', [dz], () => {
     const ty = dz - 1.5, tx = 24.085, s = spot(tx, 1.38 + ty), chairs = [[-1.3, -1.67, FRONT], [1.3, -1.67, FRONT], [-1.3, 1.67, REAR], [1.3, 1.67, REAR], [-3, 0, RIGHT], [3, 0, LEFT]];
-    s.round('mantel', -3, 3, -1.67, 1.67, 2.34, 2.5, 0.05); s.round('mantel', -2.75, 2.75, -1.4, 1.4, 2.24, 2.36, 0.03);
-    for (const u of [-1.75, 1.75]) { s.round('mantel', u - 0.17, u + 0.17, -1.15, 1.15, 0, 0.2, 0.04); s.round('mantel', u - 0.15, u + 0.15, -1.1, 1.1, 2.08, 2.26, 0.04); for (const k of [-1, 1]) s.beam('mantel', [u, k * 0.95, 0.12], [u, k * 0.3, 2.16], 0.22); }
-    s.beam('mantel', [-1.75, 0, 0.62], [1.75, 0, 0.62], 0.2);
-    for (const [u, v, turn] of chairs) F.chair(tx + u, 1.38 + ty + v, turn); // half of each seat is under the table
-    s.round('linen', -2.3, 2.3, -0.42, 0.42, 2.5, 2.52, 0.005); F.vase(s, 0, 0, 2.52, 0.75, 1.15, 7); for (const [u, h] of [[-0.85, 0.75], [-1.15, 0.5], [0.95, 0.6]]) { s.rod('brass', u, 0, 2.52, 2.58, 0.16); s.rod('candle', u, 0, 2.58, 2.58 + h, 0.05); }
+    B.slim(() => { // table
+      s.round('mantel', -3, 3, -1.67, 1.67, 2.34, 2.5, 0.05); s.round('mantel', -2.75, 2.75, -1.4, 1.4, 2.24, 2.36, 0.03);
+      for (const u of [-1.75, 1.75]) { s.round('mantel', u - 0.17, u + 0.17, -1.15, 1.15, 0, 0.2, 0.04); s.round('mantel', u - 0.15, u + 0.15, -1.1, 1.1, 2.08, 2.26, 0.04); for (const k of [-1, 1]) s.beam('mantel', [u, k * 0.95, 0.12], [u, k * 0.3, 2.16], 0.22); }
+      s.beam('mantel', [-1.75, 0, 0.62], [1.75, 0, 0.62], 0.2);
+      for (const [u, v, turn] of chairs) F.chair(tx + u, 1.38 + ty + v, turn); // half of each seat is under the table
+      s.round('linen', -2.3, 2.3, -0.42, 0.42, 2.5, 2.52, 0.005); F.vase(s, 0, 0, 2.52, 0.75, 1.15, 7); for (const [u, h] of [[-0.85, 0.75], [-1.15, 0.5], [0.95, 0.6]]) { s.rod('brass', u, 0, 2.52, 2.58, 0.16); s.rod('candle', u, 0, 2.58, 2.58 + h, 0.05); }
+    });
     // Slim brass light over the table.
     s.round('brass', -0.75, 0.75, -0.14, 0.14, CEIL - 0.08, CEIL, 0.02); for (const u of [-0.6, 0.6]) s.rod('brass', u, 0, 5.62, CEIL - 0.05, 0.022, 8); s.beam('brass', [-2.05, 0, 5.6], [2.05, 0, 5.6], 0.08);
     for (let i = 0; i < 6; i++) { const u = -1.9 + i * 0.76; s.rod('brass', u, 0, 5.6, 5.76, 0.09); s.lathe('shade', u, 0, 5.74, [[0.24, 0], [0.16, 0.42], [0.155, 0.42], [0.235, 0]]); }
@@ -89,7 +91,7 @@ function first(B, F, P, o) {
     F.art(spot(24.85, 28.84, REAR), 'hills', 2, 2, 5.3); F.art(spot(28.95, 28.84, REAR), 'arches', 2, 2, 5.3);
     F.bookcase(32, 23.9, LEFT, { w: 2.5, d: 1, h: 6, rows: 5, m: 'board', back: 'casing', kids: true, seed: 4 });
     const b = spot(20, 27.2, RIGHT); b.round('board', -1.5, 1.5, 0.01, 0.1, 2, 4.5, 0.02); b.pic('chalk', -1.4, 1.4, 0.105, 2.1, 4.4); b.box('board', -1.4, 1.4, 0.08, 0.3, 2.0, 2.06); for (const [u, m2] of [[-0.6, 'pearl'], [-0.3, 'rust'], [0.1, 'pearl']]) b.beam(m2, [u, 0.2, 2.085], [u + 0.22, 0.2, 2.085], 0.04);
-    const r = spot(26.6 - m / 2, 23.75); r.rod('rugEdge', 0, 0, 0.021, 0.04, 2.05, 48); r.rod('knit', 0, 0, 0.03, 0.055, 1.95, 48); r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24); F.stack(r, -0.7, 0.5, 0.055, dice(77), 2, 0.9);
+    const r = spot(26.6 - m / 2, 23.75); r.rod('rugEdge', 0, 0, 0.021, 0.04, 2.05, 48); r.rod('knit', 0, 0, 0.03, 0.055, 1.95, 48); B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24)); F.stack(r, -0.7, 0.5, 0.055, dice(77), 2, 0.9);
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', kids: true, seed: 8 }); const t = spot(29.81 - m, 21.0, LEFT); t.lathe('rust', -0.6, 0.55, 2.6, [[0.001, 0], [0.3, 0.02], [0.32, 0.3], [0.001, 0.58]], 16); F.pot(t, 0.55, 0.5, 2.6, 0.17);
   });
 
@@ -251,7 +253,7 @@ function second(B, F, P, o) {
   });
 }
 
-function sideTable(F, s) { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); }
+const sideTable = (F, s) => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); });
 function linenCabinet(s) { const f = s.cab(1.0, { fill: 'linens' }); f.body(-1.05, 1.05, 0.3, 7.4); s.box('oakDark', -1.02, 1.02, 0.02, 0.8, 0, 0.32); f.gap(-1.04, 1.04, 0.32, 7.38); f.doors(-1.05, 1.05, 2.1, 7.38, 3.6); f.drawers(-1.05, 1.05, [0.32, 1.22, 2.1]); }
 // Built-in tub in a tiled alcove. `u1` is the shower end, where a tiled wall stands as tall as the shower glass.
 function tub(F, s, u1, u2) {

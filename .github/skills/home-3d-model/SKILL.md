@@ -181,7 +181,7 @@ commit so the next session starts with the truth.
   [architecture](references/architecture.md).
 
 - **Something new to walk past:** nothing to do; `solid.js` reads the finished
-  meshes. A new section people walk on must be added to its `GROUND` list, or
+  meshes. Draw a chair, couch or table inside `B.slim(...)` for its smaller hit box. A new section people walk on must be added to its `GROUND` list, or
   its edges block them. Then check that the rooms can still be reached.
 - **Something new to use while walking:** cabinets made with `doors` and `drawers`
   and appliances made with `appliance(...)` work by themselves. For the rest call
