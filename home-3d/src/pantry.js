@@ -6,15 +6,15 @@ const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; /
 
 // Painted white shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
 // The first bay, at the outside wall, starts at 3.05 ft so the robot vacuum's dock fits under it and its water tanks can lift out.
-// The last bay has no shelves below 4.2 ft, which leaves room on the floor for the vacuum and the wet mop.
+// The last bay has no shelves below 5.35 ft, which leaves room to lift out the vacuum and the wet mop.
 export function pantry(s, u1, u2) {
   const r = dice(53), n = 4, w = (u2 - u1) / n, open = u2 - w; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1 + w, open, 0, D - 0.08, 0, 0.16);
   for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
-  H.forEach((z, j) => s.box('casing', j < 2 ? u1 + w : u1, j < 3 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
+  H.forEach((z, j) => s.box('casing', j < 2 ? u1 + w : u1, j < 4 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
   const low = [null, sacks, bottles], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
-    const a = u1 + i * w + 0.12, b = a + w - 0.24, z = H[j], tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === n - 1 && j < 3) || (i === 0 && j < 2)) continue;
+    const a = u1 + i * w + 0.12, b = a + w - 0.24, z = H[j], tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
     if (i === 0 && j === 2) produce(s, a, b, z); else if (j === 0 || j === 5) (j ? high : low)[i](s, a, b, z);
     else if (kind === 'jars') for (let u = a + 0.24; u < b - 0.15; u += 0.45) jar(u, z, 0.5 + Math.floor(r() * 3) * 0.12);
     else if (kind === 'cans') for (let u = a + 0.16; u < b - 0.1; u += 0.3) for (let k = 0; k < (r() > 0.35 ? 2 : 1); k++) { s.rod(['rust', 'moss', 'cream', 'denim'][Math.floor(r() * 4)], u, D * 0.6, z + k * 0.37 + 0.03, z + k * 0.37 + 0.33, 0.128, 14); s.rod('bar', u, D * 0.6, z + k * 0.37, z + k * 0.37 + 0.36, 0.125, 14); }

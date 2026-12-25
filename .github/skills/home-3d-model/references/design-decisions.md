@@ -141,10 +141,11 @@ matches the roof trim.
   fryer in use, and heat and steam rise from the toaster and rice cooker, so pull them forward to cook.
 - Pantry shelves (`pantry.js`) are painted white MDF, not wood grain. They hold food, with no
   wicker baskets. A corn broom hangs on the closet's outside wall beside them.
-- The pantry bay next to the mud room closet has no shelves below 4.2 ft: a 33" wide, 49.6" tall
+- The pantry bay next to the mud room closet has no shelves below 5.35 ft: a 33" wide, 63.4" tall
   opening for a Shark Navigator Lift-Away upright (45.5" tall, 11.4" x 15"; sticks out about 2.5")
   and a Bissell CrossWave wet mop (46" tall, 12" x 10.5"). The owner asked for a "real" vacuum
-  beside the wet mop; the model is a pick.
+  beside the wet mop; the model is a pick. The owner also wants room to lift them out, so keep
+  the 17" or so above them clear.
 - The pantry bay at the outside wall holds the Roborock robot vacuum and mop, which the owner
   wants away from the wet mop. The owner asked for Roborock, not iRobot; the Saros 20 is drawn.
   Its dock is 15" wide, 18.7" deep and 19.2" tall, so its pad sticks out 6" past the shelves. The
