@@ -122,6 +122,15 @@ matches the roof trim.
   FHC3010 hot and cold drinking water dispenser on the right (9" tall, 4" reach, one
   1-3/8" to 1-1/2" hole). Drawn in its brushed gold finish, 45394AX, to match the faucet;
   the finish in the owner's link could not be read.
+- Prep kitchen counter (`counter.js`), left of the sink, backs about 1.4" from the wall and in this
+  order: stand mixer facing the room, Breville Super Q blender (18" tall), Ninja AF101 air fryer
+  (11" x 13.6" x 13.3" tall), toaster (assumed 7" x 11.3" x 7.6"), Zojirushi NS-ZCC10 rice cooker
+  (10.1" x 13" x 8.1"). No canisters. The owner named the blender; the other models are picks.
+  The upper cabinets start 20" above the counter, not 18", because the blender is exactly 18" tall;
+  that is a 36" cabinet with a 15" one above. The light bars under both runs are 19.4" above the
+  counter, so the blender clears by 1.4", the mixer by 4.2" and the air fryer by 6.1".
+  Keep the toaster and rice cooker in front of the window, not under a cabinet, for heat and steam.
+  Ninja asks for 6" around the air fryer in use, so it slides forward from the wall to cook.
 - Pantry shelves (`pantry.js`) are painted white MDF, not wood grain. They hold food, with no wicker baskets. The bay next to the
   mud room closet has no shelves below 4.2 ft: a 33" wide, 49.6" tall opening for a
   Bissell CrossWave (46" tall, 12" x 10.5") and a Roborock robot vacuum and mop.

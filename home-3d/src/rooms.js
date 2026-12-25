@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
+import { counterRow, underLight } from './counter.js';
 import { cubbies } from './mudroom.js';
 import { broom, pantry } from './pantry.js';
 import { toolWall } from './tools.js';
@@ -32,7 +33,7 @@ function wallCabinets(s, u1, u2, z1, z2, n, d = 1.12) {
   const f = s.cab(d - 0.07), w = (u2 - u1) / n; s.box('oak', u1, u2, 0.02, d - 0.07, z1, z2); s.box('gap', u1 + 0.01, u2 - 0.01, d - 0.07, d - 0.066, z1, z2); s.box('oak', u1, u2, 0.02, d + 0.04, z2, z2 + 0.14);
   for (let i = 0; i < n; i++) f.doors(u1 + i * w, u1 + (i + 1) * w, z1, z2, z1 + 0.5);
 }
-// Two rows of doors, a 36" cabinet under an 18" one, with a rail at the ceiling like the main kitchen's.
+// Two rows of doors, a 36" cabinet under a 15" one, with a rail at the ceiling like the main kitchen's.
 function ceilingCabinets(s, u1, u2, z1, n, d = 1.12) {
   const f = s.cab(d - 0.07), w = (u2 - u1) / n, mid = z1 + 3, end = HIGH - 0.1; s.box('oak', u1, u2, 0.02, d - 0.07, z1, HIGH); s.box('gap', u1 + 0.01, u2 - 0.01, d - 0.07, d - 0.066, z1, end); s.box('oak', u1, u2, d - 0.07, d + 0.005, end, HIGH);
   for (let i = 0; i < n; i++) { const a = u1 + i * w; f.doors(a, a + w, z1, mid, z1 + 0.5); f.doors(a, a + w, mid, end, mid + 0.38); }
@@ -60,15 +61,12 @@ function first(B, F, P, o) {
   });
 
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
-    const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1; // `u` is the plan's x
+    const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1, low = 3 + 20 / 12; // `u` is the plan's x, and the wall cabinets start 20" above the counter
     baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
     F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0);
-    for (const [a, b, z] of [[L, 43.95, 4.5], [43.95, 51.04, 3.2], [51.04, R, 4.5]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
-    ceilingCabinets(s, L, 43.85, 4.5, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, 4.5, 2);
-    for (const [u, r, h] of [[L + 0.4, 0.24, 0.72], [L + 0.93, 0.2, 0.58], [L + 1.38, 0.17, 0.46]]) { s.lathe('porcelain', u, 0.62, 3, [[0.001, 0], [r * 0.95, 0], [r, 0.05], [r, h], [0.001, h]]); s.rod('board', u, 0.62, 3 + h, 3 + h + 0.07, r * 1.02, 20); s.ball('brass', u, 0.62, 3.1 + h, 0.045); }
-    { // stand mixer
-      const u = 42.9, v = 0.85; s.round('sage', u - 0.38, u + 0.72, v - 0.36, v + 0.36, 3, 3.12, 0.06); s.round('sage', u - 0.36, u - 0.02, v - 0.2, v + 0.2, 3.1, 3.95, 0.1); s.round('sage', u - 0.42, u + 0.72, v - 0.21, v + 0.21, 3.85, 4.27, 0.18); s.rod('bar', u + 0.42, v, 3.6, 3.9, 0.05); s.lathe('bar', u + 0.42, v, 3.12, [[0.001, 0], [0.18, 0], [0.33, 0.26], [0.35, 0.5], [0.33, 0.5], [0.001, 0.12]]);
-    }
+    for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
+    ceilingCabinets(s, L, 43.85, low, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, low, 2);
+    counterRow(s, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
     s.round('walnut', 53.2, 54.7, 0.08, 0.16, 3, 4.2, 0.05); s.round('board', 53.7, 54.55, 0.16, 0.24, 3, 3.85, 0.05); F.pot(s, 49.6, 0.5, 3, 0.18);
     F.box('couch', 43.2, 51.2, 4.3, 6.6, 0.021, 0.05);
   });
