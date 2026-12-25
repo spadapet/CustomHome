@@ -59,8 +59,8 @@ Read what the task needs:
 
 5. Check behavior with `scripts\run.cjs` (see [testing](references/testing.md)):
    the control changes the state, only the expected sections redraw, and
-   changing it back restores the old look. "Reset colors" resets only the
-   lists in `PAINTS`, nothing else.
+   changing it back restores the old look. It is still there after a refresh, and
+   only its own section's Reset button sets it back.
 6. Run the tests that cover the page:
 
    ```powershell
@@ -107,6 +107,7 @@ commit so the next session starts with the truth.
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
+| `settings.js` | Saves the panel's choices between visits and resets a section |
 
 ## Essentials
 
@@ -136,7 +137,10 @@ commit so the next session starts with the truth.
   what keeps the redraw small. Checkboxes that only show or hide something, such
   as Labels and Furniture, set `state` and call `refresh()` instead.
 - **Panel section:** copy a `<details>` block in `template.html`, then set its
-  `now-…` summary text in `refresh()` or `rebuild()`.
+  `now-…` summary text in `refresh()` or `rebuild()`. Give it a `data-reset` button.
+- **Any new control:** list its place in `state` under its section in `settings` in
+  `main.js`, so it is saved between visits and reset with the section. `control(path)`
+  must find it.
 - **Color:** add a paint to `PAINTS` or a wood to `WOODS` in `colors.js`, and every
   color dropdown gets it. A color for one material goes in that list's `special` group; a
   list's own shade of a shared color goes in its `paint` or `wood`. The first entry in a

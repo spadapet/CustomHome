@@ -227,7 +227,10 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 ## Page (`main.js`, `template.html`)
 
 - `state` holds options, colors, dormer colors, level, view, roofAngle,
-  maxHeight, floorWidth, labels and furniture. Nothing is saved on refresh.
+  maxHeight, floorWidth, labels, furniture and grid. `settings.js` saves what differs from
+  the defaults in `localStorage` (`home3d`) after every click and change, house colors by
+  name. The camera angle, open sections and a walk are not saved. A new default does not
+  show for an owner who picked something else there, until the section is reset.
 - `rebuild()` runs the sections, `refresh()` sets visibility and panel text,
   `rebuildSoon()` limits sliders to once per frame. `controls` must call `redraw`
   on `change`, or pinch zoom shows nothing until the next move.

@@ -22,7 +22,7 @@ h2{font-size:16px;font-weight:600;margin:0;white-space:nowrap}.now{flex:1;min-wi
 button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
 #home{text-decoration:none}button:hover,#home:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
 :focus-visible{outline:3px solid #e39a2d;outline-offset:2px}
-.wide{grid-column:1/-1}
+.wide{grid-column:1/-1}[data-reset]{display:block;margin-top:12px}
 #walkbar{position:fixed;left:0;right:0;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}#walkbar[hidden]{display:none}#walkbar>div{display:flex;gap:6px;pointer-events:auto}#walkbar>button{pointer-events:auto;padding:8px 18px;font-weight:600}#hint{margin:0 10px;padding:4px 12px;border-radius:6px;background:#ffffffe0;font-size:14px;text-align:center;transition:opacity .6s}#hint.gone{opacity:0}body:not(.closed) #walkbar{left:340px}
 .row{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}select{width:100%}
 .c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.c:last-child{padding-bottom:0}
@@ -48,6 +48,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h2>View</h2><span class="now" id="now-view"></span></summary><div>
   <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="walk" class="wide">Walk around</button></div>
   <p class="note">Drag to turn, right-drag to move, scroll to zoom.</p>
+  <button data-reset="view" aria-label="Reset view">Reset</button>
   </div></details>
   <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20H4V4h16v16h-4M4 12h5M13 12h7M13 12V8"/></svg><h2>Look inside</h2><span class="now" id="now-inside"></span></summary><div>
   <div class="row"><button data-level="all">Exterior</button><button data-level="2">2nd floor</button><button data-level="1">1st floor</button></div>
@@ -56,6 +57,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   <label class="check"><input type="checkbox" id="doors">Doors open</label>
   <label class="check"><input type="checkbox" id="appliances">Appliances open</label>
   <label class="check"><input type="checkbox" id="grid">1' x 1' floor grid</label>
+  <button data-reset="inside" aria-label="Reset inside">Reset</button>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4.5M15 8v3"/></svg><h2 id="sizeTitle">House size</h2><span class="now" id="now-size"></span></summary><div>
   <table aria-labelledby="sizeTitle"><thead><tr><td></td><th scope="col">Living area</th><th scope="col">Windows</th></tr></thead><tbody id="size"></tbody></table>
@@ -63,17 +65,19 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path id="roofIcon" style="fill:var(--shingle)"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
   <label class="field"><span>Roof angle <output id="angleOut"></output></span><input type="range" id="roofAngle" min="20" max="60" step="1" value="54"></label>
   <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="34"></label>
+  <button data-reset="roof" aria-label="Reset roof">Reset</button>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--gable)" d="M3 12l9-9 9 9z"/><path style="fill:var(--dormer)" d="M5 12h14v9H5z"/><path style="fill:var(--frame)" d="M9 14.5h6V19H9z"/></svg><h2>Dormers</h2><span class="now" id="now-dormers"></span></summary><div id="dormers"></div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3v5h-9V15M9.5 15h3v6h-3z"/></svg><h2>Colors</h2><span class="now" id="now-colors"></span></summary><div>
   <div id="paints"></div>
-  <button id="resetColors">Reset colors</button>
+  <button data-reset="colors" aria-label="Reset colors">Reset</button>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><h2>Options</h2><span class="now" id="now-options"></span></summary><div>
   <label class="field"><span>Mud room width <output id="mudOut"></output></span><input type="range" id="mud" step="1"></label>
   <label class="field"><span>Move dining room left <output id="dineOut"></output></span><input type="range" id="dine" step="1"></label>
   <div class="field"><span><label for="fireplace">Living room fireplace</label><button data-look="fireplace" aria-label="Show: Living room fireplace">Show</button></span><select id="fireplace"></select></div>
   <div id="options"></div>
+  <button data-reset="options" aria-label="Reset options">Reset</button>
   </div></details>
 </aside>
 <script>/*BUNDLE*/</script>

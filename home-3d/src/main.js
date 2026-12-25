@@ -14,9 +14,10 @@ import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 import { createWalk } from './walk.js';
+import { createSettings } from './settings.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true, grid: false };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -116,9 +117,37 @@ function dormerPanel() {
   $('#dormers').innerHTML = `<div class="field"><span><label for="dormer-look">Look</label><button data-look="dormers" aria-label="Show: Dormers">Show</button></span><select id="dormer-look"><option value="">Custom</option>${grouped(LOOKS)}</select></div>`
     + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
     + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
-    + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim');
+    + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim') + '<button data-reset="dormers" aria-label="Reset dormers">Reset</button>';
 }
-const resetColors = () => Object.keys(PAINTS).forEach((p) => { if (state.colors[p] !== 0) paint(p, 0); });
+
+// Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
+for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
+const settings = createSettings(state, {
+  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
+  dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => [`dormerColors.walls.${list}`, `dormerColors.gable.${list}`]), 'dormerColors.trim', 'dormerColors.shutters'],
+  colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle'].map((k) => `options.${k}`)],
+  options: ['mud', 'dine', 'fireplace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+}, {
+  // House colors are saved by name, because their places in the lists can change. A walk is not saved.
+  pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
+  unpack: (path, v, start) => {
+    if (path.startsWith('colors.')) { const i = COLORS[path.slice(7)].findIndex((c) => c.name === v); return i < 0 ? undefined : i; }
+    if (path.startsWith('dormerColors.')) return typeof v === 'string' ? v : undefined;
+    if (typeof v !== typeof start) return undefined;
+    if (path === 'view' || path === 'level') return [...document.querySelectorAll(`[data-${path}]`)].some((b) => b.dataset[path] === v) ? v : undefined;
+    const c = control(path); return c.type === 'checkbox' || (c.type === 'range' ? v >= c.min && v <= c.max : [...c.options].some((o) => o.value === String(v))) ? v : undefined;
+  },
+});
+// The checkbox, slider or dropdown for a setting. Colors, views and floors show themselves.
+function control(path) { const k = path.split('.').at(-1); return $(path.startsWith('options.dormer.') ? `#dormer-${k}` : OPTIONS.some((c) => c.id === k) ? `#c-${k}` : k === 'windowTrim' ? '#windowTrimStyle' : `#${k}`); }
+function showSettings(section) { for (const path of settings.sections[section]) if (!/^(view|level|colors|dormerColors)\b/.test(path)) { const c = control(path), v = settings.get(path); if (c.type === 'checkbox') c.checked = v; else c.value = v; } }
+function reset(section) {
+  const changed = settings.reset(section); showSettings(section);
+  for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', windowTrim: 'options.windowTrim', columns: 'options.columnStyle' }[p])) paint(p, state.colors[p]);
+  if (section === 'dormers') paintDormers();
+  if (section !== 'view') rebuildSoon(section === 'roof' ? reframe : null); else setView('3d');
+  if (changed.includes('level') && !walk.on) setLevel(state.level);
+}
 
 const house = createHouse(materials), labels = new THREE.Group(), marks = new THREE.Group();
 scene.add(...Object.values(house.groups), labels, marks);
@@ -169,7 +198,7 @@ function rebuild() {
 }
 
 function refresh() {
-  redraw();
+  redraw(); materials.grid.value = +state.grid;
   const g = house.groups, walking = state.view === 'walk', L = walking ? 'all' : state.level, elev = !!VIEWS[state.view];
   g.roof.visible = L === 'all'; g.roofLow.visible = L !== '1';
   g.f2.visible = L !== '1'; g.cap2.visible = L === '2'; g.furn2.visible = L !== '1' && state.furniture;
@@ -262,6 +291,8 @@ const home = () => {
   const pos = state.level === 'all' ? [43, 24 + up, 98] : state.level === '2' ? [9, 92, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 9 + up : state.level === '2' ? 8 : 0, 1);
   return { pos: new THREE.Vector3(...pos).sub(t).multiplyScalar(z * (1 + tall * 0.012)).add(t), target: t };
 };
+// Keeps a taller or lower roof in the picture, unless the camera has been moved.
+function reframe() { if (framed && state.view === '3d' && state.level === 'all') { const h = home(); flight = null; persp.position.copy(h.pos); controls.target.copy(h.target); } }
 const panelHeight = () => (!document.body.classList.contains('closed') && innerWidth < 760 ? innerHeight * 0.46 : 0);
 const panelWidth = () => (document.body.classList.contains('closed') || innerWidth < 760 ? 0 : 340);
 
@@ -305,8 +336,9 @@ function ui() {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
     else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW].find((c) => c.id === b.dataset.look));
-    else if (b.id === 'resetColors') resetColors();
+    else if (b.dataset.reset) reset(b.dataset.reset);
     else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
+    settings.save();
   });
   document.addEventListener('change', (e) => {
     const t = e.target;
@@ -321,8 +353,9 @@ function ui() {
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
-    if (t.id === 'grid') { materials.grid.value = +t.checked; redraw(); }
+    if (t.id === 'grid') { state.grid = t.checked; refresh(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
+    settings.save();
   });
   // Styled dropdowns open on an arrow key, so step the choice here. Alt+Down still opens the list.
   for (const box of ['#paints', '#dormers']) $(box).addEventListener('keydown', (e) => {
@@ -334,7 +367,7 @@ function ui() {
   });
   for (const id of ['roofAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
     state[id] = +e.target.value;
-    rebuildSoon(() => { if (framed && state.view === '3d' && state.level === 'all') { const h = home(); flight = null; persp.position.copy(h.pos); controls.target.copy(h.target); } });
+    rebuildSoon(reframe);
   });
 }
 // Where labels would cover each other, the smaller room's label waits until you zoom in.
@@ -381,5 +414,7 @@ function stopWalk() {
   if (!walk.on) return false; walk.stop(); controls.enabled = true; state.view = '3d'; if (panelWasOpen) showPanel(true); lens(38, 0.5); rebuild(); return true;
 }
 
-ui(); resetColors(); buildPrograms(); rebuild(); frame(); setView('3d', true); setTimeout(getReady, 1200);
+ui(); settings.load(); Object.keys(settings.sections).forEach(showSettings);
+for (const p of Object.keys(PAINTS)) if (p !== 'windowTrim') paint(p, state.colors[p]); // brick paints the window trim too
+buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
 window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, house };
