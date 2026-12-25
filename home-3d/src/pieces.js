@@ -170,17 +170,6 @@ export function pieces(B, G, base, style) {
     s.rod('metal', 0, 0, 0.25, 1.4, 0.07); s.soft(m, -0.8, 0.8, -0.76, 0.8, 1.38, 1.7, 0.12, 0.05); s.soft(m, -0.74, 0.74, -0.92, -0.7, 1.82, 3.5, 0.1, 0.05, -0.1); s.beam('metal', [0, -0.6, 1.4], [0, -0.92, 2.3], 0.16, 0.05);
     for (const u of [-0.84, 0.84]) { s.beam('metal', [u, -0.1, 1.5], [u, -0.1, 2.16], 0.06); s.round('dark', u - 0.09, u + 0.09, -0.5, 0.36, 2.14, 2.24, 0.04); }
   }
-  // Lounge chair with a wood frame, leaning back, and its footstool.
-  function lounge(x, y, turn, { m = 'boucle', accent = 'rust', wood = 'walnut' } = {}) {
-    const s = spot(x, y, turn); s.sit(0, 1.5, 1.62, [2.45, 1.5], -0.32);
-    for (const k of [-1, 1]) {
-      s.beam(wood, [k * 1.12, 2.3, 2.04], [k * 1.16, 2.5, 0], 0.13); s.beam(wood, [k * 1.12, 0.72, 2.04], [k * 1.16, 0.3, 0], 0.13); s.round(wood, k * 1.12 - 0.14, k * 1.12 + 0.14, 0.42, 2.58, 2.0, 2.1, 0.04);
-      s.beam(wood, [k * 1.12, 0.52, 1.0], [k * 1.12, 2.42, 1.2], 0.12); s.beam(wood, [k * 0.86, 0.98, 1.05], [k * 0.86, 0.12, 3.5], 0.1);
-    }
-    for (const [v, z] of [[0.6, 1.02], [2.36, 1.18]]) s.beam(wood, [-1.12, v, z], [1.12, v, z], 0.12); for (let i = 0; i < 5; i++) { const t = 0.3 + i * 0.165; s.beam(wood, [-0.86, 0.98 - 0.86 * t, 1.05 + 2.45 * t], [0.86, 0.98 - 0.86 * t, 1.05 + 2.45 * t], 0.09); }
-    s.soft(m, -0.95, 0.95, 0.72, 2.6, 1.18, 1.66, 0.15, 0.06, -0.1); s.soft(m, -0.93, 0.93, 0.56, 0.98, 1.5, 3.78, 0.16, 0.08, -0.34); s.toss(accent, 0.12, 1.24, 1.68, 1.15, -0.42, 0.1);
-    const [a, b] = [3.0, 4.4]; s.soft(m, -0.95, 0.95, a, b, 1.06, 1.46, 0.14, 0.06); for (const v of [a + 0.14, b - 0.14]) s.beam(wood, [-0.92, v, 0.99], [0.92, v, 0.99], 0.12); for (const k of [-1, 1]) { s.beam(wood, [k * 0.86, a + 0.1, 0.99], [k * 0.86, b - 0.1, 0.99], 0.12); for (const [v, e] of [[a + 0.14, -0.08], [b - 0.14, 0.08]]) s.beam(wood, [k * 0.86, v, 1.0], [k * 0.92, v + e, 0], 0.11); }
-  }
   function sofa(x, y, turn, { w = 7.5, d = 3.1, n = 3, m = 'couch', accents = ['rust', 'cream', 'moss'] } = {}) {
     const s = spot(x, y, turn), h = w / 2, arm = 0.52, a = -h + arm, k = (w - 2 * arm) / n; s.round(m, -h + 0.06, h - 0.06, 0.05, d - 0.08, 0.3, 1.02, 0.06); legs(s, 'walnut', w - 0.5, 0.3, d - 0.35, 0.32, 0.16);
     s.soft(m, -h, h, 0, 0.5, 0.35, 2.62, 0.14, 0); for (const e of [-1, 1]) s.soft(m, e * (h - arm / 2) - arm / 2, e * (h - arm / 2) + arm / 2, 0.04, d, 0.35, 2.05, 0.15, 0.02);
@@ -341,5 +330,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), windowSeat, monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), lounge: slim(lounge), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
+  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), windowSeat, monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
 }

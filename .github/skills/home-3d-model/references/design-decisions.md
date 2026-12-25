@@ -231,8 +231,9 @@ keeps choices not saved yet; a removed design can be brought back until the next
   dresses and other long clothes, as asked: one high rod with 65 1/2" down to the shoe shelf
   (the guest room's reaches the floor). Bedrooms 2 to 4 gave up their folded-clothes shelves for it.
 - **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
-  the wall, and a desk with a lounge chair and footstool next to it, clear of the
-  door swings. The owner did not want swivel armchairs here. Bedroom 2 has a
+  the wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
+  The owner asked for love seats instead of lounge chairs with footstools, and did
+  not want swivel armchairs here. Bedroom 2 has a
   nightstand; in 3 and 4 the window seat meets the bed, so they have a wall lamp
   instead. No bookcases in any bedroom. Closets reach the ceiling.
 - **Kids' study:** two desks and a blackboard.

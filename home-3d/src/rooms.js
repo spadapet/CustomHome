@@ -215,9 +215,10 @@ function second(B, F, P, o) {
     F.bookcase(37.08, 26.8, LEFT, { w: 4.2, h: 2.8, rows: 2, cols: 2, seed: 12 }); F.art(spot(37.08, 26.8, LEFT), 'hills', 3, 2.2, 5.3);
   });
 
+  const loveSeat = (...accents) => ({ w: 4.4, d: 2.75, n: 2, m: 'boucle', accents }); // one in each kids' bedroom
   B.section('bedroom 2', [], () => {
     F.bed(39.26, 12.07, FRONT, { w: 3.17, cover: 'cream', throwOver: 'denim', accents: ['denim', 'rust'], head: 'mantel' }); F.nightstand(41.85, 12.07, FRONT); F.art(spot(39.26, 12.07), 'arches', 2.4, 2.4, 5.7); F.wovenShade('x', 11.79, 45.54, 48.77, up + 7.5);
-    F.desk(42.25, 24.83, REAR, 3.67, 1.8); F.deskChair(42.25, 22.3, FRONT, 'couch'); F.art(spot(42.25, 24.83, REAR), 'sea', 2.6, 1.9, 5.3); F.lounge(45.7, 24.75, REAR, { accent: 'denim' }); // between the swings of the loft and closet doors
+    F.desk(45, 12.07, FRONT, 3.67, 1.8); F.deskChair(45, 14.6, REAR, 'couch'); F.art(spot(43.75, 24.83, REAR), 'sea', 2.6, 1.9, 5.3); F.sofa(43.75, 24.75, REAR, loveSeat('denim', 'rust')); // between the swings of the loft and closet doors
     F.closet(55.08, 22.965, LEFT, [[2, 'combo']], { d: WALK_IN, seed: 61 }); F.closetCorner(55.08, 26.83, REAR, LEFT, [2.99, 2.74], { d: WALK_IN, seed: 63 }); F.closet(51.09, 26.83, REAR, [[1.75, 'dresses']], { d: WALK_IN, seed: 62 });
   });
 
@@ -236,10 +237,10 @@ function second(B, F, P, o) {
   });
 
   B.section('bedrooms 3 and 4', [], () => {
-    F.bed(30.24, 51.07, REAR, { w: 3.17, cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.sconce(spot(32, 49.6, LEFT), 0, 4.9); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 5.5); F.desk(19.5, 42.84, RIGHT, 3.67, 1.8); F.deskChair(22.05, 42.84, LEFT, 'moss'); F.art(spot(19.5, 42.84, RIGHT), 'hills', 2.6, 1.9, 5.3); F.lounge(19.58, 46.22, RIGHT, { accent: 'moss' });
+    F.bed(30.24, 51.07, REAR, { w: 3.17, cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.sconce(spot(32, 49.6, LEFT), 0, 4.9); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 5.5); F.desk(19.5, 45.4, RIGHT, 3.67, 1.8); F.deskChair(22.05, 45.4, LEFT, 'moss'); F.art(spot(19.5, 45.4, RIGHT), 'hills', 2.6, 1.9, 5.3); F.sofa(25.5, 38.16, FRONT, loveSeat('moss', 'rust'));
     F.closet(17.955, 45.54, FRONT, [[2, 'combo']], { d: WALK_IN, seed: 71 }); F.closetCorner(13.5, 45.54, FRONT, RIGHT, [3.33, 3.27], { d: WALK_IN, seed: 76 }); F.closet(13.5, 49.935, RIGHT, [[2, 'dresses']], { d: WALK_IN, seed: 72 });
 
-    F.bed(2.68, 51.07, REAR, { w: 3.17, cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.sconce(spot(0.92, 49.6, RIGHT), 0, 4.9); F.art(spot(0.92, 46.7, RIGHT), 'sea', 2.8, 2.1, 5.5); F.desk(6.18, 37.07, FRONT, 3.67, 1.8); F.deskChair(6.18, 39.6, REAR, 'rust'); F.art(spot(6.18, 37.07), 'arches', 2, 2, 5.3); F.lounge(9.5, 37.15, FRONT, { accent: 'rust' });
+    F.bed(2.68, 51.07, REAR, { w: 3.17, cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.sconce(spot(0.92, 49.6, RIGHT), 0, 4.9); F.art(spot(0.92, 46.7, RIGHT), 'sea', 2.8, 2.1, 5.5); F.desk(6.18, 37.07, FRONT, 3.67, 1.8); F.deskChair(6.18, 39.6, REAR, 'rust'); F.art(spot(6.18, 37.07), 'arches', 2, 2, 5.3); F.sofa(13.01, 47.4, LEFT, loveSeat('rust', 'denim'));
     F.closet(14.635, 40.49, FRONT, [[2, 'combo']], { d: WALK_IN, seed: 73 }); F.closetCorner(19.09, 40.49, FRONT, LEFT, [3.33, 2.87], { d: WALK_IN, seed: 77 }); F.closet(19.09, 44.235, LEFT, [[1.5, 'dresses']], { d: WALK_IN, seed: 74 });
     F.closet(10.84, 34.16, RIGHT, [[2.29, 'linens'], [2.29, 'linens']], { d: 0.95, seed: 75 });
   });
