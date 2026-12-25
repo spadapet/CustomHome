@@ -37,6 +37,7 @@ export function shapes(B, G) {
   };
   // Round swivel chair. `turn` is the way it faces, clockwise from the right.
   const swivel = (x, y, z0, turn, accent) => {
+    B.use({ kind: 'sit', at: [x + Math.cos(turn) * 0.1, y + Math.sin(turn) * 0.1], z: z0 + 1.42, floor: z0, face: [Math.cos(turn), Math.sin(turn)], feet: [1.5, 0], lean: -0.14 });
     const place = (m, g, z) => { g.rotateY(-turn); B.place(G, m, g, x, y, z0 + z); };
     const r = 1.32, t = 0.34, a = 0.95, s = new THREE.Shape(), e = 0.09; // the open side faces `turn`
     s.absarc(0, 0, r - e, a, 2 * Math.PI - a, false); s.absarc(0, 0, r - t + e, 2 * Math.PI - a, a, true);

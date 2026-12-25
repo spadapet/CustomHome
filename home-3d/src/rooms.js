@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { cubbies } from './mudroom.js';
-import { broom, pantry } from './pantry.js';
+import { broom, broomClip, pantry } from './pantry.js';
 import { toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL } from './pieces.js';
 import { dice } from './shapes.js';
@@ -18,24 +18,24 @@ export function rooms(B, P, o) {
 }
 
 // Row of base cabinets under a stone top. Each part is [from, to, kind, count].
-function baseRun(F, s, u1, u2, d, parts, sinks = [], open = false) {
-  const top = 2.87, f = s.cab(d - 0.07); s.box('oakDark', u1, u2, 0.02, d - 0.3, 0, 0.36);
+function baseRun(B, F, s, u1, u2, d, parts, sinks = [], open = false) {
+  const top = 2.87, f = s.cab(d - 0.07), walk = B.walk; s.box('oakDark', u1, u2, 0.02, d - 0.3, 0, 0.36);
   for (const [a, b, kind, n = 1] of parts) {
-    const w = (b - a) / n, sink = kind === 'sink', full = open && kind === 'dishwasher' ? 0.36 : top; s.box('oak', a, b, 0.02, d - 0.07, 0.34, sink ? 1.8 : full); if (sink) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
-    if (kind === 'dishwasher') {
-      const low = 0.4, w = s.works(d - 0.08), face = () => { s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05); };
-      if (!open) face(); else { w.shell('steel', [a + 0.02, b - 0.02, low, top - 0.03], 1.8); w.drop(0.08, low, () => { face(); s.box('steel', a + 0.08, b - 0.08, d - 0.12, d - 0.079, low + 0.05, top - 0.08); s.box('charcoal', a + 0.7, a + 1, d - 0.13, d - 0.119, 1.4, 1.8); }); for (const z of [0.55, 1.65]) w.dishes(a + 0.12, b - 0.12, -1.65, -0.1, z, z > 1 ? 4 : 6); }
-    } else for (let i = 0; i < n; i++) { const p = a + i * w; s.box('gap', p + 0.01, p + w - 0.01, d - 0.07, d - 0.066, 0.36, top); if (kind === 'drawers') f.drawers(p, p + w, [0.36, 1.25, 2.1, top]); else f.doors(p, p + w, 0.36, top, 2.42); }
+    const w = (b - a) / n, sink = kind === 'sink', dish = kind === 'dishwasher', inside = open || walk; if (dish) s.box('oak', a, b, 0.02, d - 0.07, 0.34, inside ? 0.36 : top); else f.body(a, b, 0.34, !sink ? top : walk ? 2.36 : 1.8); if (sink && !walk) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
+    if (dish) {
+      const low = 0.4, w = s.works(d - 0.08, open), face = () => { s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05); };
+      if (!inside) face(); else { w.shell('steel', [a + 0.02, b - 0.02, low, top - 0.03], 1.8); w.drop(0.08, low, () => { face(); s.box('steel', a + 0.08, b - 0.08, d - 0.12, d - 0.079, low + 0.05, top - 0.08); s.box('charcoal', a + 0.7, a + 1, d - 0.13, d - 0.119, 1.4, 1.8); }); for (const z of [0.55, 1.65]) w.dishes(a + 0.12, b - 0.12, -1.65, -0.1, z, z > 1 ? 4 : 6); }
+    } else for (let i = 0; i < n; i++) { const p = a + i * w; f.gap(p + 0.01, p + w - 0.01, 0.36, top); if (kind === 'drawers') f.drawers(p, p + w, [0.36, 1.25, 2.1, top]); else f.doors(p, p + w, 0.36, top, 2.42, 2, sink ? 2.36 : undefined); }
   }
   F.stoneTop(s, u1, u2, 0.02, d + 0.05, top, sinks);
 }
 function wallCabinets(s, u1, u2, z1, z2, n, d = 1.12) {
-  const f = s.cab(d - 0.07), w = (u2 - u1) / n; s.box('oak', u1, u2, 0.02, d - 0.07, z1, z2); s.box('gap', u1 + 0.01, u2 - 0.01, d - 0.07, d - 0.066, z1, z2); s.box('oak', u1, u2, 0.02, d + 0.04, z2, z2 + 0.14);
+  const f = s.cab(d - 0.07, { fill: 'linens' }), w = (u2 - u1) / n; f.body(u1, u2, z1, z2); f.gap(u1 + 0.01, u2 - 0.01, z1, z2); s.box('oak', u1, u2, 0.02, d + 0.04, z2, z2 + 0.14);
   for (let i = 0; i < n; i++) f.doors(u1 + i * w, u1 + (i + 1) * w, z1, z2, z1 + 0.5);
 }
 // Two rows of doors, a 36" cabinet under a 15" one, with a rail at the ceiling like the main kitchen's.
 function ceilingCabinets(s, u1, u2, z1, n, d = 1.12) {
-  const f = s.cab(d - 0.07), w = (u2 - u1) / n, mid = z1 + 3, end = HIGH - 0.1; s.box('oak', u1, u2, 0.02, d - 0.07, z1, HIGH); s.box('gap', u1 + 0.01, u2 - 0.01, d - 0.07, d - 0.066, z1, end); s.box('oak', u1, u2, d - 0.07, d + 0.005, end, HIGH);
+  const f = s.cab(d - 0.07), w = (u2 - u1) / n, mid = z1 + 3, end = HIGH - 0.1; f.body(u1, u2, z1, HIGH); f.gap(u1 + 0.01, u2 - 0.01, z1, end); s.box('oak', u1, u2, d - 0.07, d + 0.005, end, HIGH);
   for (let i = 0; i < n; i++) { const a = u1 + i * w; f.doors(a, a + w, z1, mid, z1 + 0.5); f.doors(a, a + w, mid, end, mid + 0.38); }
 }
 
@@ -62,8 +62,8 @@ function first(B, F, P, o) {
 
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
     const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1, low = 3 + 20 / 12; // `u` is the plan's x, and the wall cabinets start 20" above the counter
-    baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
-    essa(s, 47.5, 0.28, 3.0); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0);
+    baseRun(B, F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
+    essa(s, 47.5, 0.28, 3.0); B.use({ kind: 'sink', at: s.X(47.5, 1.052), z: 3.73, low: 2.49, out: [0, 1] }); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0);
     for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     ceilingCabinets(s, L, 43.85, low, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, low, 2);
     counterRow(s, L, R, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
@@ -71,7 +71,9 @@ function first(B, F, P, o) {
     F.box('couch', 43.2, 51.2, 4.3, 6.6, 0.021, 0.05);
   });
 
-  B.section('pantry', [], () => { pantry(spot(0, 8.9, REAR), -55.06, -CUBBY - 0.05); broom(spot(CUBBY - 0.75, P.closet.y[0] - 0.42, REAR)); }); // the broom is on the closet's outside wall
+  const onCloset = spot(CUBBY - 0.75, P.closet.y[0] - 0.42, REAR); // the broom's place, on the closet's outside wall
+  B.section('pantry', [], () => { pantry(spot(0, 8.9, REAR), -55.06, -CUBBY - 0.05); broomClip(onCloset); });
+  B.section('broom', [P.closet.y[0]], () => { broom(onCloset); B.use({ kind: 'broom', at: onCloset.X(0, 0.2), z: 0.74, out: [0, -1] }); });
 
   B.section('mud room', [m, P.py, P.closet], () => {
     cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F, P); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 11.6, 16.6, 0.021, 0.05);
@@ -221,7 +223,7 @@ function second(B, F, P, o) {
   });
 
   B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
-    const s = spot(0, 25.27); baseRun(F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68);
+    const s = spot(0, 25.27); baseRun(B, F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68);
     for (const x of [45.89, 48.33]) F.washer(x, 25.44, FRONT, { open: o.appliances, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
     s.box('quartz', 44.5, 44.61, 0.03, 2.56, 0.02, 3.44); s.box('quartz', 49.59, 49.65, 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, 44.46, 49.65, 0.02, 2.62, 3.44); // folding counter over both, on an end panel and a wall strip
     s.box('wallTile', 37.52, 49.64, 0, 0.03, 3, 4.75); wallCabinets(s, 37.52, 49.64, 4.75, 7.9, 5); F.folded(s, 45.4, 1.5, 3.57, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); F.folded(s, 46.8, 1.55, 3.57, 0.95, 0.85, 3, dice(9), ['denim', 'moss', 'rust']); s.rod('porcelain', 43.4, 0.6, 3, 3.6, 0.2); s.rod('board', 43.4, 0.6, 3.6, 3.67, 0.2); s.rod('amber', 40.45, 0.45, 3, 3.5, 0.11); F.basket(s, 48.1, 49.4, 0.7, 1.9, 3.57, 0.7);
@@ -248,7 +250,7 @@ function second(B, F, P, o) {
 }
 
 function sideTable(F, s) { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); }
-function linenCabinet(s) { const f = s.cab(1.0); s.box('oak', -1.05, 1.05, 0.02, 1.0, 0.3, 7.4); s.box('oakDark', -1.02, 1.02, 0.02, 0.8, 0, 0.32); s.box('gap', -1.04, 1.04, 1.0, 1.004, 0.32, 7.38); f.doors(-1.05, 1.05, 2.1, 7.38, 3.6); f.drawers(-1.05, 1.05, [0.32, 1.22, 2.1]); }
+function linenCabinet(s) { const f = s.cab(1.0, { fill: 'linens' }); f.body(-1.05, 1.05, 0.3, 7.4); s.box('oakDark', -1.02, 1.02, 0.02, 0.8, 0, 0.32); f.gap(-1.04, 1.04, 0.32, 7.38); f.doors(-1.05, 1.05, 2.1, 7.38, 3.6); f.drawers(-1.05, 1.05, [0.32, 1.22, 2.1]); }
 // Built-in tub in a tiled alcove. `u1` is the shower end, where a tiled wall stands as tall as the shower glass.
 function tub(F, s, u1, u2) {
   const h = 1.78, t = 0.1, front = 2.46, w = 0.35, a = u1 + w, mid = (a + u2) / 2, half = (u2 - a) / 2 - 0.3, v1 = 0.42, v2 = front - 0.24, H = 7;

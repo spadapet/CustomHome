@@ -415,7 +415,7 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade.
   house.update = (o, roofAngle, maxHeight) => {
     const P = buildPlan(o), low = 3 / 12;
-    B.start();
+    B.walking = !!o.walk; B.start();
     B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o, arc);
@@ -454,7 +454,7 @@ export function createHouse(materials) {
       B.box('f2', 'trim', 32.9, 56.06, 33.1, 33.24, 18.55, PLATE2 - 0.02);
     });
     B.end();
-    house.plan = P;
+    house.plan = P; house.uses = [...B.sections.values()].flatMap((s) => s.found);
   };
   return house;
 }

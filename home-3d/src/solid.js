@@ -8,7 +8,7 @@ const K = 8, X0 = -14, Y0 = -38, Z0 = -2.5, TILES_X = 84, TILES_Y = 116, NX = TI
 const RADIUS = 0.56, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
 export const STEP_UP = 0.75;
 const GROUND = new Set(['floors', 'stairs', 'yard', 'patio', 'garage roof', 'ceilings', 'walls 1', 'walls 2']); // sections with surfaces to walk on; their edges can be stepped over
-const MOVING = /^(door|garage door|lawn)/, SOFT = /: (glow|flame|grass|lamplight)$/;
+const MOVING = /^(door|garage door|lawn|broom)/, SOFT = /: (glow|flame|grass|lamplight)$/;
 const NO_CELLAR = [4.6, 11.7, 26.74, 31.24]; // the basement stairs lead nowhere yet
 
 const isGround = (m) => GROUND.has(m.name.split(':')[0]);

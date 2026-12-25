@@ -363,7 +363,7 @@ renderer.setAnimationLoop((now) => {
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.
-const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walk'), hint: $('#hint'), redraw, enter: () => setView('walk'), leave: () => setView('3d', true) });
+const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walk'), hint: $('#hint'), redraw, calm: still, enter: () => setView('walk'), leave: () => setView('3d', true) });
 let panelWasOpen = false;
 function showPanel(open) { document.body.classList.toggle('closed', !open); const b = $('#toggle'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide panel' : 'Show panel'; }
 function lens(fov, near) { persp.fov = fov; persp.near = near; frame(); }

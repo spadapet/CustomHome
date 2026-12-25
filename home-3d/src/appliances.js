@@ -4,12 +4,13 @@ import { dice } from './shapes.js';
 // What shows when the appliances are open. Everything is measured on the front of one appliance:
 // `u` runs along it, `d` is the distance out from it (negative is inside), and `z` is up.
 // `put` places a box, `turn` a round shape standing at a point, and `at` gives the plan point for (u, d).
-export function appliance(B, at, z0, { put, turn }) {
+// Doors and drawers are drawn open when `open` is on. While someone walks around they start that way and can be moved.
+export function appliance(B, at, z0, { put, turn }, open) {
   const o = at(0, 0), along = [at(1, 0)[0] - o[0], at(1, 0)[1] - o[1]], out = [at(0, 1)[0] - o[0], at(0, 1)[1] - o[1]];
   // A door with hinges at `u`, reaching toward `way`. The pin is at the front of the door, so the open door clears whatever is beside it.
-  const side = (u, d, way, draw, degrees = 90) => B.swing(at(u, d), along.map((v) => v * way), out, degrees, draw);
-  const drop = (d, z, draw) => B.swing([...at(0, d), z0 + z], [0, 0, 1], out, 90, draw);
-  const pull = (far, draw) => B.slide(out.map((v) => v * far), draw);
+  const side = (u, d, way, draw, degrees = 90) => B.leaf({ pin: at(u, d), from: along.map((v) => v * way), to: out, degrees }, open, draw);
+  const drop = (d, z, draw) => B.leaf({ pin: [...at(0, d), z0 + z], from: [0, 0, 1], to: out, degrees: 90 }, open, draw);
+  const pull = (far, draw) => B.leaf({ move: out.map((v) => v * far) }, open, draw);
 
   // The inside of a box, `deep` feet deep.
   const shell = (m, [a, b, z1, z2], deep, t = 0.06) => {

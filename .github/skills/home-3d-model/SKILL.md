@@ -97,6 +97,7 @@ commit so the next session starts with the truth.
 | `tools.js` | Garage pegboards, shelves and tools |
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
+| `use.js` | The use button: opens cabinets and appliances, sits, takes the broom, runs water, lights the fire |
 | `solid.js` | What a walker stands on and bumps into |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |
@@ -166,6 +167,9 @@ commit so the next session starts with the truth.
 - **Something new to walk past:** nothing to do; `solid.js` reads the finished
   meshes. A new section people walk on must be added to its `GROUND` list, or
   its edges block them. Then check that the rooms can still be reached.
+- **Something new to use while walking:** cabinets made with `doors` and `drawers`
+  and appliances made with `appliance(...)` work by themselves. For the rest call
+  `B.use(...)`; see "The use button" in [architecture](references/architecture.md).
 - **Another person:** run `scripts\person.cjs`; its source files are listed at
   "The person" in [architecture](references/architecture.md).
 

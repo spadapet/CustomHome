@@ -6,30 +6,36 @@ import { Solid, STEP_UP } from './solid.js';
 import { openDoor } from './doors.js';
 import { createPerson } from './person.js';
 import { createMirrors } from './mirrors.js';
+import { createUse, heading } from './use.js';
 
 const EYE = 5.3, WALK = 5.2, RUN = 12, TURN = 2.5, FAR = 130; // feet, feet per second, turns in radians per second, and how far from the house the walk goes
 const FOLLOW = 7.5, FOV = 64, DROP = 3;
 const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [24, 27, FLOOR2, -1.2] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
 const KEYS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] }, TURNS = { ArrowLeft: -1, KeyQ: -1, ArrowRight: 1, KeyE: 1 };
 const HINTS = {
-  keys: 'W A S D to walk, arrows or drag to turn, Shift to run, V to change view',
-  pad: 'Left stick to walk, right stick to look, trigger to run, Y to change view, B to exit',
+  keys: 'W A S D to walk, arrows or drag to turn, Shift to run, F to use, V to change view',
+  pad: 'Left stick to walk, right stick to look, trigger to run, A to use, Y to change view, B to exit',
   touch: 'Drag on the left to walk, on the right to look',
 };
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (dt, rate) => 1 - Math.exp(-dt * rate), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (dt, rate) => 1 - Math.exp(-dt * rate), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k, smooth = (k) => k * k * (3 - 2 * k);
 
-export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, enter, leave }) {
+export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, calm, enter, leave }) {
   const solid = new Solid(), keys = new Set(), at = { x: 0, y: 0, z: 0 }, speed = [0, 0], person = createPerson(scene, redraw, (x, y, z) => solid.floor(x, y, z)), opened = new Map(), clear = { color: new THREE.Color(0xc9d6d8), opacity: 0.13, metalness: 0.1 };
   const bright = lights.map(([light, inside]) => [light, light.intensity, inside]); // softer sun and more even light indoors
-  const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), w = { on: false, third: false, at, solid, person }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0;
+  const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), button = bar.querySelector('[data-use]'), use = createUse({ house, scene, materials, person, solid, button, redraw, calm }), w = { on: false, third: false, at, solid, person, use }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0, sat = null; // sat: the seat, how far they are into it, and where they stood before
 
   w.start = (level) => {
     if (w.on) return; const [x, y, z, h] = STARTS[level]; Object.assign(at, { x, y, z }); yaw = facing = h; pitch = 0; eye = z; speed.fill(0); keys.clear(); opened.clear(); away = FOLLOW; indoors = level === 'all' ? 0 : 1;
     w.on = true; stale = true; w.fresh = false; const { color, opacity, metalness } = materials.glass; dark ??= { color: color.clone(), opacity, metalness }; bar.hidden = false; show(); tell(matchMedia('(pointer: coarse)').matches ? 'touch' : pads().length ? 'pad' : 'keys', true);
   };
-  w.stop = () => { if (!w.on) return; w.on = false; bar.hidden = true; person.visible = false; mirrors.stop(); if (document.pointerLockElement) document.exitPointerLock(); glass(0); opened.clear(); camera.rotation.set(0, 0, 0); };
-  w.changed = () => { stale = true; if (w.on) mirrors.changed(); }; // the house was drawn again
-  w.view = (third) => { w.third = third; if (third) pitch = Math.min(pitch, -0.12); show(); redraw(); };
+  w.stop = () => { if (!w.on) return; w.on = false; bar.hidden = true; person.visible = false; sat = null; use.stop(); mirrors.stop(); if (document.pointerLockElement) document.exitPointerLock(); glass(0); opened.clear(); camera.rotation.set(0, 0, 0); };
+  w.changed = () => { stale = true; if (!w.on) return; mirrors.changed(); if (sat) { Object.assign(at, sat.from); sat = null; } use.changed(); }; // the house was drawn again
+  w.view = (third) => { w.third = third; if (third) pitch = Math.min(pitch, -0.12); else if (sat) yaw = sat.heading; show(); redraw(); };
+  // The use button. Someone sitting stands up.
+  w.use.go = () => {
+    if (sat) { sat.leaving = true; return redraw(); } const seat = use.press(); if (!seat) return;
+    sat = { seat, k: 0, heading: heading(seat.use.face), from: { x: at.x, y: at.y, z: at.z }, facing, height: seat.use.z - seat.use.floor }; speed.fill(0); keys.clear();
+  };
   const show = () => bar.querySelectorAll('[data-walk]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.walk === (w.third ? 'third' : 'first'))));
   function tell(kind, again) { if (kind === shown && !again) return; shown = kind; hint.textContent = HINTS[kind]; hint.classList.remove('gone'); clearTimeout(fade); fade = setTimeout(() => hint.classList.add('gone'), 9000); }
   const glass = (k) => { const g = materials.glass; if (!dark) return; for (const [light, a, b] of bright) light.intensity = a + (b - a) * k; g.color.lerpColors(dark.color, clear.color, k); g.opacity = dark.opacity + (clear.opacity - dark.opacity) * k; g.metalness = dark.metalness + (clear.metalness - dark.metalness) * k; };
@@ -42,7 +48,7 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
     if (e.code === 'Escape') { if (performance.now() - freed > 300 && !typing(e)) leave(); return; }
     if (typing(e)) return;
     if (KEYS[e.code] || TURNS[e.code] || e.key === 'Shift') { keys.add(e.key === 'Shift' ? 'Shift' : e.code); tell('keys'); e.preventDefault(); }
-    else if (e.code === 'KeyV' && !e.repeat) w.view(!w.third);
+    else if (e.code === 'KeyV' && !e.repeat) w.view(!w.third); else if (e.code === 'KeyF' && !e.repeat) use.go();
   });
   addEventListener('keyup', (e) => keys.delete(e.key === 'Shift' ? 'Shift' : e.code)); addEventListener('blur', () => keys.clear());
   const turnBy = (x, y) => { yaw = wrap(yaw + x); pitch = clamp(pitch + y, w.third ? -1.1 : -1.4, w.third ? 0.5 : 1.4); redraw(); };
@@ -62,6 +68,7 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
   };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
   document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) freed = performance.now(); });
+  button.addEventListener('click', () => { button.blur(); use.go(); });
   bar.addEventListener('click', (e) => { const v = e.target.closest('button')?.dataset.walk; if (!v) return; e.target.blur(); if (v === 'exit') leave(); else w.view(v === 'third'); });
 
   // A stick's tilt, with no response near its center.
@@ -71,8 +78,8 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
     const move = [0, 0], look = [0, 0]; let run = keys.has('Shift');
     for (const p of pads()) {
       const down = (i) => p.buttons[i]?.pressed || p.buttons[i]?.value > 0.35, was = held[p.index] ?? {}, hit = (i) => down(i) && !was[i], a = stick(p, 0), b = stick(p, 2);
-      if (hit(9)) { if (w.on) leave(); else enter(); } else if (w.on && hit(1)) leave(); else if (w.on && hit(3)) w.view(!w.third);
-      held[p.index] = Object.fromEntries([1, 3, 9].map((i) => [i, down(i)]));
+      if (hit(9)) { if (w.on) leave(); else enter(); } else if (w.on && hit(1)) leave(); else if (w.on && hit(3)) w.view(!w.third); else if (w.on && hit(0)) use.go();
+      held[p.index] = Object.fromEntries([0, 1, 3, 9].map((i) => [i, down(i)]));
       move[0] += a[0] + down(15) - down(14); move[1] += -a[1] + down(12) - down(13); look[0] += b[0] * Math.abs(b[0]) ** 0.5; look[1] -= b[1] * Math.abs(b[1]) ** 0.5; run ||= down(6) || down(7) || down(10);
       if (w.on && (a[0] || a[1] || b[0] || b[1])) tell('pad');
     }
@@ -110,33 +117,43 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
   const inside = () => at.z > -1.8 && (at.z > 5 || (at.x > 0.4 && at.x < 55.6 && at.y > (at.x > 16.8 - house.plan.d && at.x < 31.4 - house.plan.d ? -4.6 + house.plan.dz : 0.4) && at.y < (at.x > 32.6 ? 46.6 : 51.6))) && !(house.plan.rooms2.some(([n]) => n === 'DECK') && at.z > 9 && at.x > 32.6 && at.y > 32.9);
 
   function place(dt) {
-    const c = Math.cos(pitch), look = [Math.sin(yaw) * c, -Math.cos(yaw) * c, Math.sin(pitch)];
+    const down = sat ? smooth(sat.k) : 0, c = Math.cos(pitch), look = [Math.sin(yaw) * c, -Math.cos(yaw) * c, Math.sin(pitch)];
     if (w.third) {
-      const from = [at.x, at.y, Math.min(eye + 5.95, inside() ? (at.z < 5 ? CEIL : PLATE2) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
+      const from = [at.x, at.y, Math.min(eye + mix(5.95, (sat?.height ?? 0) + 3, down), inside() ? (at.z < 5 ? CEIL : PLATE2) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
       away = room < away ? room : away + (room - away) * ease(dt, 4); camera.position.copy(toWorld(...from.map((v, i) => v - look[i] * away)));
-    } else camera.position.copy(toWorld(at.x, at.y, eye + EYE));
+    } else camera.position.copy(toWorld(at.x, at.y, eye + mix(EYE, (sat?.height ?? 0) + 2.55, down)));
     camera.rotation.set(pitch, -yaw, 0, 'YXZ'); person.visible = w.third && away > 1.7;
     return w.third && away < FOLLOW - 0.02 && dt > 0 ? away : 0;
+  }
+
+  // Lowers the walker onto the seat, or back to where they stood.
+  function sit(dt, move) {
+    if (!sat.leaving && sat.k === 1 && Math.hypot(...move) > 0.3) sat.leaving = true;
+    const k = clamp(sat.k + ((sat.leaving ? -dt : dt) * (calm ? 99 : 1.5)), 0, 1), e = smooth(k), { from, seat } = sat; if (k !== sat.k) redraw();
+    if (!w.third && k > sat.k) yaw = wrap(yaw + wrap(sat.heading - yaw) * (1 - (1 - e) / (1 - smooth(sat.k)))); sat.k = k;
+    at.x = mix(from.x, seat.at[0], e); at.y = mix(from.y, seat.at[1], e); at.z = mix(from.z, seat.use.floor, e); eye = at.z; facing = wrap(sat.facing + wrap(sat.heading - sat.facing) * e); if (!k && sat.leaving) { Object.assign(at, from); sat = null; }
   }
 
   // Moves everything on by `dt` seconds. `all` keeps every door open.
   w.tick = (dt, all) => {
     const { move, look, run } = read(); if (!w.on) return; if (stale) { settle(); eye = at.z; redraw(); }
     if (look[0] || look[1]) turnBy(look[0] * TURN * dt, look[1] * TURN * 0.6 * dt);
-    const s = Math.sin(yaw), c = Math.cos(yaw), top = run ? RUN : WALK, k = ease(dt, 11);
+    const s = Math.sin(yaw), c = Math.cos(yaw); if (sat) { sit(dt, move); move.fill(0); } const top = run ? RUN : WALK, k = ease(dt, 11);
     [move[0] * c + move[1] * s, move[0] * s - move[1] * c].forEach((v, i) => { speed[i] += (v * top - speed[i]) * k; if (Math.abs(speed[i]) < 0.03) speed[i] = 0; });
     const want = Math.hypot(...speed), n = Math.max(1, Math.ceil((want * dt) / 0.25)); let went = 0; for (let i = 0; i < n && want; i++) went += step((speed[0] * dt) / n, (speed[1] * dt) / n);
+    if (use.tick(dt, { at, yaw, pitch, third: w.third, seated: !!sat }, step)) redraw();
     const real = dt ? went / dt : 0, rise = at.z - eye; eye = Math.abs(rise) < 0.004 ? at.z : eye + rise * ease(dt, 10);
     if (want > 0.3) { const d = wrap(Math.atan2(speed[0], -speed[1]) - facing); facing = wrap(facing + d * ease(dt, 9)); if (Math.abs(d) > 0.01) redraw(); }
     const inn = clamp(indoors + (inside() ? dt : -dt) * 3, 0, 1); if (inn !== indoors || w.fresh !== true) { indoors = inn; glass(indoors); w.fresh = true; redraw(); }
     const doors = swing(dt, all), before = away; place(dt); if (went || rise || doors || Math.abs(before - away) > 0.002) redraw();
     if (mirrors.step(at.x, at.y, at.z)) redraw();
-    if (w.third && person.step(dt, { x: at.x, y: at.y, z: eye, floor: at.z, facing, speed: real })) redraw();
+    if (w.third && person.step(dt, { x: at.x, y: at.y, z: eye, floor: at.z, facing, speed: real, sit: sat && { k: smooth(sat.k), height: sat.height, feet: sat.seat.use.feet, lean: sat.seat.use.lean }, hold: !!use.held })) redraw();
+    if (use.held) use.carry({ at, eye, facing, yaw, third: w.third });
   };
   // Does the slow work of starting ahead of time, a little in each idle moment.
   w.prepare = (enough) => solid.prepare(house.groups, enough);
   // Goes straight to a spot, for tests and pictures.
-  w.go = (x, y, z, h = yaw, p = pitch) => { if (stale) settle(); Object.assign(at, { x, y, z: solid.floor(x, y, z) }); eye = at.z; yaw = facing = h; pitch = p; away = FOLLOW; speed.fill(0); indoors = +inside(); w.fresh = false; redraw(); };
+  w.go = (x, y, z, h = yaw, p = pitch) => { sat = null; if (stale) settle(); Object.assign(at, { x, y, z: solid.floor(x, y, z) }); eye = at.z; yaw = facing = h; pitch = p; away = FOLLOW; speed.fill(0); indoors = +inside(); w.fresh = false; redraw(); };
   w.doors = opened; w.keys = keys; w.step = step; Object.defineProperty(w, 'heading', { get: () => yaw });
   return w;
 }

@@ -160,7 +160,7 @@ matches the roof trim.
 - L-shaped sectional, 11'-3" by 7'-8", centered on the fireplace, its back in
   line with the dining room wall. Two swivel chairs, rust and moss; one leaves
   when the couch comes closer. One lamp table at the open end. No coffee table.
-- Gas fireplace 48" wide with still flames, in a 7.5 ft surround with a 65" TV
+- Gas fireplace 48" wide, its flames moving only during a walk, in a 7.5 ft surround with a 65" TV
   above and six styles. 3'-6" windows beside it.
 - 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs.
 - Stairs: solid hardwood treads, horizontal black rails with a wood handrail,
@@ -223,6 +223,11 @@ matches the roof trim.
 - Chosen here: doors and garage doors open for the walker and close behind, no
   jumping, no going down the basement stairs, and one line of controls that fades
   after 9 seconds.
+- One button, as asked: opens and closes cabinets and appliances, sits down, takes
+  the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
+  the controller's A, in both views; a white dot marks what it will use; walking
+  stands him up; water stops when he leaves; everything is put back after the walk.
+  Beds, toilets, desk drawers and nightstands do not respond.
 - The person, as asked: a bald man with a 5 o'clock shadow, a short sleeve Visual
   Studio t-shirt and blue jeans. Chosen here: a charcoal shirt with the 2026 icon
   and name on the chest and, since the camera follows behind him, on the back.
@@ -231,7 +236,7 @@ matches the roof trim.
 
 Fabric drapes, mud room wicker baskets and bench cushion, office library shelves and plant, entry table and lamp, loft game table,
 water heater upstairs, coffee tables, dressers, bedroom rugs and bookcases, floor lamps,
-built-ins beside the fireplace, burning-fire animation, metal roofs, outdoor
+built-ins beside the fireplace, burning-fire animation outside a walk, metal roofs, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
 the separate vertical wood trim checkbox.
 

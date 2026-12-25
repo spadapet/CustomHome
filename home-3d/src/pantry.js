@@ -94,11 +94,13 @@ function dock(s, u) {
   s.lathe('dark', u, v, 0.05, [[0.001, 0], [r - 0.04, 0], [r, 0.03], [r, 0.15], [r - 0.02, 0.175], [0.001, 0.175]], 48); s.lathe('blackGlass', u, v, 0.225, [[0.001, 0], [r - 0.03, 0], [r - 0.035, 0.026], [r - 0.07, 0.036], [0.001, 0.036]], 48);
   for (const k of [0, 1]) s.rod('bar', u, v + 0.28 + k * 0.06, 0.258, 0.2635, 0.017, 16); s.round('blackGlass', u - 0.13, u + 0.13, v + r - 0.08, v + r + 0.006, 0.1, 0.18, 0.012); s.box('bar', u - 0.1, u - 0.05, v + r, v + r + 0.009, 0.125, 0.145);
 }
-// Corn broom in a wall clip, its bristles just above the baseboard.
+// Corn broom, hanging with its bristles just above the baseboard.
 export function broom(s) {
   const v = 0.2, z = 0.74; s.lathe('straw', 0, v, z, [[0.001, 0], [0.45, 0], [0.4, 0.45], [0.34, 0.75], [0.2, 0.98], [0.07, 1.12], [0.001, 1.12]], 28, 0.36);
   for (let i = -5; i <= 5; i++) { const k = i / 5, d = (r) => v + 0.36 * r * Math.sqrt(1 - (k * 0.94) ** 2) + 0.002; s.beam('slat', [k * 0.94 * 0.45, d(0.45), z], [k * 0.94 * 0.34, d(0.34), z + 0.75], 0.012); }
   for (const [y, r] of [[0.55, 0.386], [0.68, 0.36]]) s.lathe('apple', 0, v, z + y, [[r - 0.02, 0], [r + 0.008, 0], [r + 0.002, 0.03], [r - 0.02, 0.03]], 28, 0.37); s.rod('apple', 0, v, z + 1.06, z + 1.2, 0.062, 14);
   s.rod('walnut', 0, v, z + 1.1, z + 4.55, 0.042, 12); s.ball('walnut', 0, v, z + 4.55, 0.043);
-  s.round('matteBlack', -0.13, 0.13, 0, 0.04, 4.82, 5.06, 0.02); for (const k of [-1, 1]) s.beam('matteBlack', [k * 0.065, 0.03, 4.94], [k * 0.065, v + 0.05, 4.94], 0.035);
+}
+export function broomClip(s) {
+  s.round('matteBlack', -0.13, 0.13, 0, 0.04, 4.82, 5.06, 0.02); for (const k of [-1, 1]) s.beam('matteBlack', [k * 0.065, 0.03, 4.94], [k * 0.065, 0.25, 4.94], 0.035);
 }

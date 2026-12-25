@@ -95,20 +95,23 @@ const CUBE = Int8Array.from(new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attrib
 // Draws the house in sections. A section is drawn again only when the inputs it was drawn from change.
 export class Builder {
   constructor(materials, groups) { this.materials = materials; this.groups = groups; this.sections = new Map(); }
+  // True while someone walks around. A section that asks is drawn again when the answer changes.
+  get walk() { this.asked = true; return !!this.walking; }
   start() { for (const s of this.sections.values()) s.used = false; }
   // `inputs` must list everything `draw` depends on that can change. `right` slides the finished section sideways, in feet.
   section(name, inputs, draw, right = 0) {
     const key = JSON.stringify(inputs, (k, v) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v)), old = this.sections.get(name);
-    if (old?.key === key) {
+    if (old?.key === key && (old.walk ?? !!this.walking) === !!this.walking) {
       old.used = true; if (old.right !== right) { old.right = right; for (const m of old.meshes) { m.position.x = right; m.updateMatrix(); } }
       return;
     }
-    this.parts = new Map(); draw(); if (old) this.remove(old);
+    this.parts = new Map(); this.found = []; this.asked = false; draw(); if (old) this.remove(old);
     const meshes = [...this.parts].map(([k, part]) => {
       const [group, mat] = k.split('|'), m = new THREE.Mesh(part.geometry(), this.materials[mat]);
       m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${mat}`; this.groups[group].add(m); return m;
     });
-    this.sections.set(name, { key, meshes, right, used: true }); this.parts = null;
+    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found }, names = [...this.parts.keys()]; this.sections.set(name, done); this.parts = null;
+    for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { s.mesh = meshes[names.indexOf(s.part)]; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
   }
   // Clears away sections that this version of the house doesn't have.
   end() { for (const [name, s] of this.sections) if (!s.used) { this.remove(s); this.sections.delete(name); } }
@@ -136,6 +139,22 @@ export class Builder {
     if (!this.leaves) return this.swing(pin, from, to, open ? degrees : 0, draw);
     const name = `${this.door} ${this.leaves.length}`; this.section(name, [pin, from, to, this.doorway], draw);
     this.leaves.push({ meshes: this.sections.get(name).meshes, pin: toWorld(pin[0], pin[1], 0), axis: hinge(from, to), turn: (degrees * Math.PI) / 180 });
+  }
+  // Notes something that a person walking around can use, like a seat or a sink.
+  use(item) { this.found.push(item); }
+  // Doors that open together.
+  pair(draw) {
+    if (!this.walk || this.unit) return draw();
+    this.unit = { kind: 'open', leaves: [], start: false }; draw(); this.found.push(this.unit); this.unit = null;
+  }
+  // A cabinet or appliance door that turns like `swing`, or a drawer that slides by `move`. While someone walks around it is drawn closed, and remembers which triangles it owns so they can be moved. `tuck` is how far the hinges pull an open door back in.
+  leaf({ pin = [0, 0, 0], from = [1, 0, 0], to, degrees = 0, move, tuck }, open, draw) {
+    if (!this.walk) return open ? this.swing(pin, from, to ?? [0, 1, 0], degrees, draw, move) : draw();
+    this.pair(() => {
+      const before = new Map([...this.parts].map(([k, p]) => [k, p.n])); draw();
+      const spans = [...this.parts].filter(([k, p]) => p.n > (before.get(k) ?? 0)).map(([k, p]) => ({ part: k, from: before.get(k) ?? 0, to: p.n }));
+      this.unit.leaves.push({ spans, pin: toWorld(pin[0], pin[1], pin[2] ?? 0), axis: hinge(from, to ?? [0, 1, 0]), turn: (degrees * Math.PI) / 180, move: move && plan(move), tuck: tuck && plan(tuck) }); this.unit.out = move ?? to; this.unit.start ||= open;
+    });
   }
   // Draws something moved by [x, y, z] feet, like an open drawer.
   slide(move, draw) { this.swing([0, 0, 0], [1, 0, 0], [0, 1, 0], 0, draw, move); }

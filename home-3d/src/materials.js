@@ -191,15 +191,16 @@ const fir = () => canvas(256, 256, (g, w) => {
   twig(w / 2, w, -Math.PI / 2, w - 26, 5);
 });
 
-// Gas flames on a flat sheet: tall tongues that break up toward the top, with a little blue at the burner. They don't move.
-const flames = () => new THREE.ShaderMaterial({
+// Gas flames on a flat sheet: tall tongues that break up toward the top, with a little blue at the burner. They move with `time`, and stay still while it doesn't change. `power` is 0 when the fire is out.
+const flames = (fire) => new THREE.ShaderMaterial({
+  uniforms: fire,
   transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `varying vec2 vUv;
+  fragmentShader: `varying vec2 vUv; uniform float time, power;
     float hash(vec2 p) { return fract(sin(dot(mod(p, 289.0), vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
     void main() {
-      float t = 3.0, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 3.8 + seed, y = vUv.y;
+      float t = 3.0 + time, seed = floor(vUv.x) * 17.0, u = fract(vUv.x), x = u * 3.8 + seed, y = vUv.y;
       x += (noise(vec2(x * 1.4, y * 2.2 - t * 1.3)) - 0.5) * 0.55 * y;
       float tall = (0.3 + 0.38 * noise(vec2(x * 0.9, t * 0.35)) + 0.42 * noise(vec2(x * 2.7 + 9.0, t * 0.8))) * smoothstep(0.0, 0.07, u) * smoothstep(1.0, 0.93, u);
       float lick = noise(vec2(x * 4.2, y * 3.4 - t * 2.1)) * 0.6 + noise(vec2(x * 8.5, y * 6.0 - t * 3.4)) * 0.4;
@@ -207,7 +208,7 @@ const flames = () => new THREE.ShaderMaterial({
       float body = smoothstep(0.02, 0.5, heat);
       vec3 color = mix(vec3(0.85, 0.2, 0.02), vec3(1.0, 0.56, 0.1), smoothstep(0.1, 0.55, heat)); color = mix(color, vec3(1.0, 0.86, 0.5), smoothstep(0.5, 1.0, heat));
       color = mix(vec3(0.16, 0.26, 0.7), color, smoothstep(0.0, 0.09, y));
-      gl_FragColor = vec4(color * body * (1.0 - smoothstep(0.86, 1.0, y)) * 0.8, 1.0);
+      gl_FragColor = vec4(color * body * (1.0 - smoothstep(0.86, 1.0, y)) * 0.8 * power, 1.0);
     }`,
 });
 
@@ -288,7 +289,7 @@ export function createMaterials(aniso) {
     travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
     slat: wooden('#a5774d'), cedar: wooden('#a87b52', { roughness: 0.9 }), cedarDark: wooden('#94683f', { roughness: 0.9 }), cedarShade: tinted('#4a3423', { roughness: 1 }),
     ...Object.fromEntries(Object.entries({ Gray: ['#4b4e50', 'garbage', 'GARBAGE'], Blue: ['#245a9c', 'recycle', 'RECYCLE'], Green: ['#3f6b3a', 'yardWaste', 'YARD WASTE'] }).flatMap(([c, [hex, name, words]]) => [['can' + c, tinted(hex, { roughness: 0.6 })], [name, mapped('#ffffff', '#ffffff', sign(words, hex), [1, 1], { roughness: 0.6 })]])), ...Object.fromEntries(Object.entries({ Flour: '#4a627c', Rice: '#8e3b2c', Sugar: '#6b5a48', Oats: '#8e3b2c', Cereal: '#33465c', Pasta: '#33465c', Chips: '#33465c' }).map(([k, hex]) => ['label' + k, mapped('#ffffff', '#ffffff', sign(k.toUpperCase(), hex), [1, 1], { roughness: 0.7 })])), dockGray: tinted('#7b7875', { roughness: 0.5 }), ninja: mapped('#ffffff', '#ffffff', sign('NINJA', '#121211'), [1, 1], { roughness: 0.6 }), roborock: mapped('#ffffff', '#ffffff', sign('roborock', '#7b7875'), [1, 1], { roughness: 0.5 }), potato: tinted('#b08a5c', { roughness: 0.9 }), straw: tinted('#d2b06c', { roughness: 0.9 }), oil: tinted('#d9a93a', { roughness: 0.15 }), smoke: std({ color: 0x5d666c, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.75 }), pegboard: mapped('#ffffff', '#ffffff', pegs('#b98f62'), [1, 1]), slatBack: tinted('#2a1e15'), mantel: wooden('#7a5334', { roughness: 0.65 }), bronze: std({ color: 0x5a4126, roughness: 0.4, metalness: 0.4 }),
-    firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(),
+    firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(M.fire = { time: { value: 0 }, power: { value: 1 } }),
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }), candle: tinted('#e9dcc0', { roughness: 0.6 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),
     knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), stripe: mapped('#ffffff', '#ffffff', stripes(), [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),

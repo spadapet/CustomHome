@@ -52,13 +52,15 @@ export function pieces(B, G, base, style) {
     const toss = (m, u, v, z, size, lean = -0.3, spin = 0) => { const g = pillow(size, 0.45, 16); g.rotateY(-Math.PI / 2 + spin); g.rotateX(lean); put(m, g, u, v, z + size * 0.46); };
     // A picture that fills its frame.
     const pic = (m, u1, u2, v, z1, z2) => B.decal(G, m, [[u1, z1, 0, 0], [u2, z1, 1, 0], [u2, z2, 1, 1], [u1, z2, 0, 1]].map(([u, z, a, b]) => ({ p: [...X(u, v), h + z], uv: [a, b] })));
-    const works = (v) => appliance(B, (a, d) => X(a, v + d), h, { put: Object.assign((m, u1, u2, d1, d2, z1, z2) => box(m, u1, u2, v + d1, v + d2, z1, z2), { group: G }), turn: (m, u, d, z, pts) => lathe(m, u, v + d, z, pts) });
+    const works = (v, open) => appliance(B, (a, d) => X(a, v + d), h, { put: Object.assign((m, u1, u2, d1, d2, z1, z2) => box(m, u1, u2, v + d1, v + d2, z1, z2), { group: G }), turn: (m, u, d, z, pts) => lathe(m, u, v + d, z, pts) }, open);
     // Cabinet fronts standing at depth `at`, matching the kitchen.
-    const cab = (at) => fronts(B, G, style, {
+    const cab = (at, { deep = at - 0.02, fill } = {}) => fronts(B, G, style, {
       put: (m, u1, u2, d1, d2, z1, z2, shape = box, r) => shape(m, u1, u2, at + d1, at + d2, z1, z2, r),
-      mount: (m, geo, u, d, z, smooth) => put(m, geo, u, at + d, z, smooth), round, fine: false,
+      mount: (m, geo, u, d, z, smooth) => put(m, geo, u, at + d, z, smooth), round, fine: false, at: (u, d) => X(u, at + d), deep, fill,
     });
-    return { X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, soft, toss, pic, cab, works };
+    // A place to sit, with the hips at (u, v) on a seat `z` high. `feet` is how far in front of the hips the feet are, and their height.
+    const sit = (u, v, z, feet = [1.45, 0], lean = -0.12) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean });
+    return { sit, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, soft, toss, pic, cab, works };
   };
 
   const legs = (s, m, w, v1, v2, z, r = 0.09) => { for (const u of [-w / 2, w / 2]) for (const v of [v1, v2]) s.beam(m, [u, v, z], [u, v, 0], r); };
@@ -122,9 +124,9 @@ export function pieces(B, G, base, style) {
     for (const [a, b] of [[0.72, 1.28], [1.34, 1.93]]) { s.box('slatBack', -w / 2 + 0.07, w / 2 - 0.07, 1.35, 1.366, a - 0.02, b + 0.02); s.round(m, -w / 2 + 0.09, w / 2 - 0.09, 1.35, 1.39, a, b, 0.01); s.ball('brass', 0, 1.42, (a + b) / 2, 0.045); }
     lamp(s, 0, 0.52, h, shade, 0.95); stack(s, 0.24, 1.02, h, dice(Math.round(x * 11)), 2, 0.7);
   }
-  function bench(x, y, turn, w = 4, m = 'boucle', d = 1.4) { const s = spot(x, y, turn); s.soft(m, -w / 2, w / 2, 0, d, 1.02, 1.55, 0.1, 0.05); s.round('walnut', -w / 2 + 0.06, w / 2 - 0.06, 0.06, d - 0.06, 0.92, 1.05, 0.02); legs(s, 'walnut', w - 0.36, 0.2, d - 0.2, 0.94, 0.11); }
+  function bench(x, y, turn, w = 4, m = 'boucle', d = 1.4) { const s = spot(x, y, turn); for (const u of w > 3 ? [-w / 4, w / 4] : [0]) s.sit(u, d * 0.5, 1.55, [1.4, 0], -0.1); s.soft(m, -w / 2, w / 2, 0, d, 1.02, 1.55, 0.1, 0.05); s.round('walnut', -w / 2 + 0.06, w / 2 - 0.06, 0.06, d - 0.06, 0.92, 1.05, 0.02); legs(s, 'walnut', w - 0.36, 0.2, d - 0.2, 0.94, 0.11); }
   function windowSeat(x, y, turn, w, m, accents) { // drawers below, cushion on top
-    const s = spot(x, y, turn), d = 1.62, f = s.cab(d - 0.07); s.box('oak', -w / 2, w / 2, 0, d - 0.07, 0.05, 1.3); s.box('oakDark', -w / 2 + 0.03, w / 2 - 0.03, 0, d - 0.12, 0, 0.1);
+    const s = spot(x, y, turn), d = 1.62, f = s.cab(d - 0.07, { deep: d - 0.07 }); f.body(-w / 2, w / 2, 0.05, 1.3); for (const u of [-0.9, 0.9]) s.sit(u, 0.95, 1.64, [1.35, 0], -0.1); s.box('oakDark', -w / 2 + 0.03, w / 2 - 0.03, 0, d - 0.12, 0, 0.1);
     for (let i = 0; i < 2; i++) f.drawers(-w / 2 + (i * w) / 2, -w / 2 + ((i + 1) * w) / 2, [0.12, 1.28]);
     s.soft(m, -w / 2, w / 2, 0.02, d + 0.03, 1.3, 1.64, 0.08, 0.03); accents.forEach((a, i) => s.toss(a, (i % 2 ? 1 : -1) * (w / 2 - 0.72 - Math.floor(i / 2) * 0.8), 0.42, 1.62, 1.15, -0.22));
   }
@@ -154,17 +156,17 @@ export function pieces(B, G, base, style) {
   function workstation(s, h) { for (const e of [-1, 1]) monitor(s, e * 1.06, 0.48, h, 2.02); s.round('charcoal', -0.75, 0.62, 1.05, 1.45, h, h + 0.05, 0.02); s.round('charcoal', 0.86, 1.06, 1.08, 1.4, h, h + 0.09, 0.05); }
   // The origin is the middle of the seat, and the back is behind it.
   function chair(x, y, turn, { m = 'boucle', leg = 'walnut' } = {}) {
-    const s = spot(x, y, turn); s.soft(m, -0.76, 0.76, -0.7, 0.75, 1.36, 1.66, 0.1, 0.05); s.round(leg, -0.68, 0.68, -0.64, 0.68, 1.26, 1.4, 0.03);
+    const s = spot(x, y, turn); s.sit(0, -0.34, 1.66, [1.6, 0], -0.08); s.soft(m, -0.76, 0.76, -0.7, 0.75, 1.36, 1.66, 0.1, 0.05); s.round(leg, -0.68, 0.68, -0.64, 0.68, 1.26, 1.4, 0.03);
     s.soft(m, -0.72, 0.72, -0.86, -0.66, 1.72, 3.02, 0.09, 0.03, -0.1); for (const u of [-0.62, 0.62]) { s.beam(leg, [u, -0.66, 1.3], [u, -0.86, 2.6], 0.1); s.beam(leg, [u, -0.62, 1.32], [u * 1.06, -0.76, 0], 0.11); s.beam(leg, [u, 0.6, 1.32], [u * 1.04, 0.66, 0], 0.11); }
   }
   function deskChair(x, y, turn, m = 'leather') {
-    const s = spot(x, y, turn); for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 + 0.3; s.beam('metal', [0, 0, 0.3], [Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.2], 0.09); s.ball('dark', Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.1, 0.1); }
+    const s = spot(x, y, turn); s.sit(0, -0.3, 1.7, [1.5, 0], -0.08); for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 + 0.3; s.beam('metal', [0, 0, 0.3], [Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.2], 0.09); s.ball('dark', Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.1, 0.1); }
     s.rod('metal', 0, 0, 0.25, 1.4, 0.07); s.soft(m, -0.8, 0.8, -0.76, 0.8, 1.38, 1.7, 0.12, 0.05); s.soft(m, -0.74, 0.74, -0.92, -0.7, 1.82, 3.5, 0.1, 0.05, -0.1); s.beam('metal', [0, -0.6, 1.4], [0, -0.92, 2.3], 0.16, 0.05);
     for (const u of [-0.84, 0.84]) { s.beam('metal', [u, -0.1, 1.5], [u, -0.1, 2.16], 0.06); s.round('dark', u - 0.09, u + 0.09, -0.5, 0.36, 2.14, 2.24, 0.04); }
   }
   // Lounge chair with a wood frame, leaning back, and its footstool.
   function lounge(x, y, turn, { m = 'boucle', accent = 'rust', wood = 'walnut' } = {}) {
-    const s = spot(x, y, turn);
+    const s = spot(x, y, turn); s.sit(0, 1.5, 1.62, [2.45, 1.5], -0.32);
     for (const k of [-1, 1]) {
       s.beam(wood, [k * 1.12, 2.3, 2.04], [k * 1.16, 2.5, 0], 0.13); s.beam(wood, [k * 1.12, 0.72, 2.04], [k * 1.16, 0.3, 0], 0.13); s.round(wood, k * 1.12 - 0.14, k * 1.12 + 0.14, 0.42, 2.58, 2.0, 2.1, 0.04);
       s.beam(wood, [k * 1.12, 0.52, 1.0], [k * 1.12, 2.42, 1.2], 0.12); s.beam(wood, [k * 0.86, 0.98, 1.05], [k * 0.86, 0.12, 3.5], 0.1);
@@ -176,7 +178,7 @@ export function pieces(B, G, base, style) {
   function sofa(x, y, turn, { w = 7.5, d = 3.1, n = 3, m = 'couch', accents = ['rust', 'cream', 'moss'] } = {}) {
     const s = spot(x, y, turn), h = w / 2, arm = 0.52, a = -h + arm, k = (w - 2 * arm) / n; s.round(m, -h + 0.06, h - 0.06, 0.05, d - 0.08, 0.3, 1.02, 0.06); legs(s, 'walnut', w - 0.5, 0.3, d - 0.35, 0.32, 0.16);
     s.soft(m, -h, h, 0, 0.5, 0.35, 2.62, 0.14, 0); for (const e of [-1, 1]) s.soft(m, e * (h - arm / 2) - arm / 2, e * (h - arm / 2) + arm / 2, 0.04, d, 0.35, 2.05, 0.15, 0.02);
-    for (let i = 0; i < n; i++) { const [p, q] = [a + i * k + 0.01, a + (i + 1) * k - 0.01]; s.soft(m, p, q, 0.45, d + 0.03, 1.0, 1.52, 0.12, 0.05); s.soft(m, p, q, 0.46, 1.02, 1.5, 2.82, 0.18, 0.1, -0.16); }
+    for (let i = 0; i < n; i++) { const [p, q] = [a + i * k + 0.01, a + (i + 1) * k - 0.01]; s.sit((p + q) / 2, d - 1.35, 1.52, [1.6, 0], -0.2); s.soft(m, p, q, 0.45, d + 0.03, 1.0, 1.52, 0.12, 0.05); s.soft(m, p, q, 0.46, 1.02, 1.5, 2.82, 0.18, 0.1, -0.16); }
     accents.forEach((c, i) => s.toss(c, [a + 0.6, -a - 0.62, a + 1.55][i], 1.22 + (i > 1 ? 0.16 : 0), 1.5, 1.35, -0.35, [0.12, -0.12, 0.2][i]));
     return s;
   }
@@ -253,7 +255,8 @@ export function pieces(B, G, base, style) {
     }
     s.box('quartz', at, u2, v1, v2, z, z + t);
   }
-  function faucet(s, u, v, z, h = 0.72, reach = 0.5) {
+  function faucet(s, u, v, z, h = 0.72, reach = 0.5) { // on a stone top with a sink cut in
+    const [a, b] = [s.X(0, 0), s.X(0, 1)]; B.use({ kind: 'sink', at: s.X(u, v + reach - 0.04), z: s.up(z + h - 0.18), low: s.up(z - 0.515), out: [b[0] - a[0], b[1] - a[1]] });
     s.rod('brass', u, v, z, z + 0.04, 0.09); s.rod('brass', u, v, z, z + h, 0.045); s.beam('brass', [u, v - 0.045, z + h - 0.045], [u, v + reach, z + h - 0.045], 0.08); s.rod('brass', u, v + reach - 0.04, z + h - 0.18, z + h, 0.035);
     for (const e of [-0.32, 0.32]) { s.rod('brass', u + e, v, z, z + 0.14, 0.055); s.beam('brass', [u + e, v, z + 0.15], [u + e * 1.45, v, z + 0.17], 0.035); }
   }
@@ -268,9 +271,9 @@ export function pieces(B, G, base, style) {
   }
   // `sinks` are the middles of the sinks. Each one gets a mirror and a pair of lights.
   function vanity(x, y, turn, w, d, sinks, { mirrorTop = 6.7, seed = 1 } = {}) {
-    const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55; s.box('oak', -h, h, 0.02, d - 0.07, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); s.box('gap', -h + 0.02, h - 0.02, d - 0.07, d - 0.066, 0.36, z);
+    const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55; if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h; const fill = (a, b) => { const n = Math.max(1, Math.round((b - a) / 1.9)); for (let i = 0; i < n; i++) f.drawers(a + (i * (b - a)) / n, a + ((i + 1) * (b - a)) / n, [0.36, 1.2, 2.02, z]); };
-    for (const u of sinks) { let [a, b] = [u - 1.15, u + 1.15]; if (a - at < 0.8) a = at; if (h - b < 0.8) b = h; if (a > at) fill(at, a); f.doors(a, b, 0.36, z, 2.3); at = b; } if (h - at > 0.1) fill(at, h);
+    for (const u of [...sinks].sort((a, b) => a - b)) { let [a, b] = [u - 1.15, u + 1.15]; if (a - at < 0.8) a = at; if (h - b < 0.8) b = h; if (a > at) fill(at, a); f.doors(a, b, 0.36, z, 2.3, 2, box + 0.04); at = b; } if (h - at > 0.1) fill(at, h);
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map((u) => [u, d * 0.56, 1.45, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
     for (const u of sinks) {
       const mw = Math.min(2.1, w - 1.1), room = h - Math.abs(u) > mw / 2 + 0.42; faucet(s, u, 0.24, z + 0.13); mirror(s, u, mw, 3.55, mirrorTop); if (room) for (const e of [-1, 1]) sconce(s, u + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [u - 0.7, 0.05, mirrorTop + 0.3], [u + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', u + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
@@ -292,15 +295,15 @@ export function pieces(B, G, base, style) {
     if (seat) S.box('quartz', ...seat, z + 0.05, z + 1.5);
   }
   function washer(x, y, turn, { z0 = 0, m = 'casing', open, w = 2.24, h = 3.2, d = 2.45 } = {}) {
-    const s = spot(x, y, turn, z0), e = w / 2;
-    if (open) { // a box with a round hole, and a steel drum behind it
+    const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk;
+    if (inside) { // a box with a round hole, and a steel drum behind it
       const g = new THREE.Shape([[-e, 0.05], [e, 0.05], [e, h], [-e, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
       s.put(m, new THREE.ExtrudeGeometry(g, { depth: d - 0.05, bevelEnabled: false, curveSegments: 32 }), 0, 0.05, 0, false);
       s.put('steel', new THREE.LatheGeometry([[0.001, 0.4], [0.61, 0.4], [0.61, d - 0.01]].map(([r, k]) => new THREE.Vector2(r, k)).reverse(), 32).rotateX(Math.PI / 2), 0, 0, 1.42);
       s.soft('denim', -0.35, 0.2, 1.1, 2.1, 0.86, 1.15, 0.12, 0.05); s.soft('cream', -0.1, 0.4, 1.3, 2.2, 0.9, 1.2, 0.12, 0.05);
     } else s.round(m, -e, e, 0.05, d, 0.05, h, 0.05);
     s.box('charcoal', 0.07 - e, e - 0.07, d - 0.01, d + 0.012, h - 0.5, h - 0.1); s.box('screen', 0.1, 0.8, d, d + 0.018, h - 0.42, h - 0.18);
-    const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (open) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; if (open) s.works(d).side(-0.88, 0.1, 1, door, 100); else door(); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
+    const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (inside) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; s.works(d, open).side(-0.88, 0.1, 1, door, 100); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
   return { ...S, spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };

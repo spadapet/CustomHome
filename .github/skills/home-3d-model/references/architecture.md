@@ -50,6 +50,9 @@ These have their own coordinates. Check them after moving a wall:
 - `swing(pin, from, to, degrees, draw, move)` turns everything drawn inside about
   a hinge at plan point `pin`, so what points along `from` heads toward `to`.
   `slide(move, draw)` shifts it. Texture stays attached. They can be nested.
+- `leaf({ pin, from, to, degrees, move, tuck }, open, draw)` is either of those for
+  something the walker can open. Asking `B.walk` in a section's drawing makes it
+  redraw when a walk starts or ends.
 - Texture positions are in feet, from each face's own plane. `wood` runs front
   to back on level faces.
 
@@ -88,13 +91,14 @@ These have their own coordinates. Check them after moving a wall:
 - `appliances.js`: `appliance(B, at, z0, { put, turn })` works on one front, with
   `u` along it, `d` out from it and negative `d` inside. `kitchen.js` makes one
   with `works(f, y, way)`, `pieces.js` with `spot(...).works(v)`.
-- Closed cabinets are solid. When open, `cut()` in `kitchen.js` leaves holes, and
-  the insides are drawn only then, so closed appliances cost nothing.
+- Closed cabinets are solid. When open or in a walk, `cut()` in `kitchen.js` leaves
+  holes and the insides are drawn, so closed appliances cost nothing otherwise.
 
 ## Kitchen, cabinets and furniture
 
 - `face(dir, at)` in `kitchen.js` and `spot(...).cab(at)` both return `fronts`:
-  `front`, `doors(u1, u2, z1, z2, hang, n)`, `drawers(u1, u2, zs)`, `pull`, `put`.
+  `front`, `doors(u1, u2, z1, z2, hang, n, top)`, `drawers(u1, u2, zs)`, `pull`, `put`,
+  and `body`, the box behind them, which is hollow and filled during a walk.
 - `oak`, `oakAcross`, `oakPanel` follow the cabinet color. Closets use `board`,
   which does not.
 - The ovens are laid out in the pixels of the maker's photo, 1000 across.
@@ -122,8 +126,8 @@ These have their own coordinates. Check them after moving a wall:
   is 5.2 and running 12 feet per second.
 - Controller (standard layout): left stick or D-pad walks, right stick looks,
   triggers or a left stick click run, Y changes view, B leaves, Menu starts or
-  leaves. Keys: WASD and up/down walk, left/right and Q/E turn, Shift runs, V
-  changes view, Esc leaves. Dragging looks, and a click locks the mouse. On touch
+  leaves, A uses. Keys: WASD and up/down walk, left/right and Q/E turn, Shift runs,
+  V changes view, F uses, Esc leaves. Dragging looks, and a click locks the mouse. On touch
   the left half walks and the right half looks.
 - `solid.js` cuts the house into 1/8 ft cells with a row of bits for height. Each
   mesh's cells are kept, so an option only works out what was redrawn. The grid ends
@@ -136,6 +140,21 @@ These have their own coordinates. Check them after moving a wall:
   puts all of it back.
 - Ceilings hang just under the roof's edge boards, whose bottom is `PLATE2` - 0.32.
   Higher, and thin lines show through upstairs.
+
+### The use button (`use.js`)
+
+- `B.use(item)` notes something while it is drawn; `house.uses` lists them. Kinds are
+  `open` (made by `leaf`; `B.pair` joins doors that open together), `sit`, `sink`,
+  `broom` and `fire`.
+- `aim` picks what he faces, by height too: looking down gets the lower cabinets.
+  In third person the camera's tilt counts double.
+- A door moves by changing its own vertices in the shared mesh, so opening one costs
+  no redraw. The closed ones are kept and put back exactly.
+- `solid.js` does not see open doors; he is stepped back from an opening one.
+- A seat gives its height, where the feet go and how far to lean. A redraw while he
+  sits stands him up, since the seat may have moved.
+- `M.fire` has the flames' `time` and `power`; 0 and 1 are the still picture. The page
+  redraws steadily only while the fire or running water is near.
 
 ### The person
 

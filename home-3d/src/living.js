@@ -53,6 +53,7 @@ export function living(B, P, o) {
       mantelDecor(4.5, w);
     }
 
+    B.use({ kind: 'fire', at: [face, c], z: z1, out: [1, 0] });
     // Firebox: dark lining, stones and driftwood on a glowing bed, and two sheets of flame.
     const deep = 1.0, t = 0.06;
     box('firebox', WALL + 0.02, deep, c - f, c + f, z1, z2); box('firebox', deep, face - 0.03, c - f, c + f, z1 - 0.02, z1 + 0.1); box('firebox', deep, face - 0.03, c - f, c + f, z2 - 0.03, z2 + 0.01);
@@ -148,7 +149,8 @@ export function living(B, P, o) {
     pad(x0, back - 0.05, y1 - arm, y1, 0.3, 2.08, 0.16, 0.02); pad(tip, tip + arm, y0 + 0.05, y0 + D, 0.3, 2.08, 0.16, 0.02); // arms
 
     const run = (a, b, n) => Array.from({ length: n }, (_, i) => [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n]);
-    const main = run(y0 + D, y1 - arm, 3), side = run(tip + arm, x0, x0 - tip - arm > 2.9 ? 2 : 1);
+    const main = run(y0 + D, y1 - arm, 3), side = run(tip + arm, x0, x0 - tip - arm > 2.9 ? 2 : 1), sit = (x, y, face) => B.use({ kind: 'sit', at: [x, y], z: top, floor: 0, face, feet: [1.8, 0], lean: -0.24 });
+    for (const [a, b] of main) sit(x0 + 1.6, (a + b) / 2, [-1, 0]); for (const [a, b] of side) sit((a + b) / 2, y0 + D - 1.6, [0, 1]);
     pad(x0, back - bk, y0 + bk, y0 + D, seat, top); for (const [a, b] of main) pad(x0, back - bk, a, b, seat, top); for (const [a, b] of side) pad(a, b, y0 + bk, y0 + D, seat, top);
     const cx = back - bk - 0.36, cy = y0 + bk + 0.36, up = [top - 0.04, 2.86];
     for (const [a, b] of [[y0 + bk + 0.72, y0 + D], ...main]) pad(cx - 0.33, cx + 0.33, a, b, ...up, 0.2, 0.1, -0.16);
@@ -254,6 +256,7 @@ export function living(B, P, o) {
     const desk = roundedBox(2.6, 0.95, 0.05, 2, 0.02); desk.rotateX(-0.18); put(m, desk, 4, yb - 0.12, 3.12);
     for (const dx of [-0.52, 0.02]) { const sheet = new THREE.BoxGeometry(0.5, 0.68, 0.01); sheet.rotateX(-0.18); put('porcelain', sheet, 4 + dx + 0.25, yb - 0.16, 3.08, false); }
     for (const dx of [-0.24, 0, 0.24]) round('brass', 4 + dx - 0.045, 4 + dx + 0.045, yb - 0.3, yb + 0.02, 0.16, 0.2, 0.015);
+    B.use({ kind: 'sit', at: [4, 18.8], z: 1.65, floor: 0, face: [0, 1], feet: [1.35, 0], lean: 0 });
     put('leather', cushion(3.3, 0.3, 1.08, 0.09, 0.04), 4, 18.86, 1.5); round(m, 2.42, 5.58, 18.37, 19.35, 1.18, 1.37, 0.02);
     for (const x of [2.55, 5.45]) for (const y of [18.5, 19.22]) B.beam(G, m, [x, y, 1.2], [x, y, 0], 0.13);
     vase(2.2, 21.3, 4.02, 0.5, 0.9, 4); plant(5.9, 21.3, 4.02, 0.16, 'clay');
