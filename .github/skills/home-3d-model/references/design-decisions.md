@@ -82,8 +82,9 @@ anything under "Removed or rejected".
 - The garage has three high fixed windows, 6 by 2 ft, sill 6 ft above the house
   floor: two beside the truck and one in the back storage.
 - The stair window is centered on the second floor level, clear of the stairs.
-- Doors are 8 ft where they fit. The arched front doors reach 8 ft at the top of the arch. Office doors open into the room, the master closet door into the
-  closet.
+- Doors are 8 ft where they fit. The arched front doors reach 8 ft at the top of the arch. Office doors open into the room. Every closet door opens out
+  of the closet, never into it.
+- Bath 2 has a 2 by 3.5 ft crank window in its rear wall, sill at 4 ft, like Bath 4.
 - Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default.

@@ -220,7 +220,7 @@ function second(B, F, P, o) {
   });
 
   B.section('master bath and bath 2', [o.hardware], () => {
-    F.vanity(17.34, 4.93, RIGHT, 7.94, 1.83, [2.83, -2.77], { mirrorTop: 7 }); F.rug(19.8, 21.9, 1.9, 8, 'cream', 'linen'); linenCabinet(spot(24.25, 2.02, LEFT)); F.toilet(26.2, 0.91, FRONT); F.towel(spot(26.1, 7.33), 0, 2, 4.4);
+    F.vanity(17.34, 4.93, RIGHT, 7.94, 1.83, [2.83, -2.77], { mirrorTop: 7 }); F.rug(19.8, 21.9, 1.9, 8, 'cream', 'linen'); linenCabinet(spot(24.25, 2.02, LEFT)); F.toilet(26.2, 0.91, FRONT); F.towel(spot(17.34, 9.95, RIGHT), 0, 1.5, 4.4);
     F.vanity(55.08, 13.85, LEFT, 3.5, 1.75, [0]); F.toilet(55.08, 17, LEFT); F.shower(50.08, 55.08, 18.41, 21.41, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.9, LEFT] }); F.rug(51.1, 53.1, 12.6, 15.1, 'cream', 'linen'); F.towel(spot(50.08, 16.7, RIGHT), 0, 1.5, 4.3);
   });
 

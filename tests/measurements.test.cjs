@@ -41,3 +41,11 @@ test('Bedroom walk-in closets are 16 inches deep with corners left open', option
     for (const { corner, deep } of corners) for (const arm of corner) assert.ok((arm - deep) * 12 >= 10.5, `${name} corner is too tight`);
   }
 });
+
+test('Closet doors open out of the closet', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const room of measure().rooms.filter(({ name }) => /closet/i.test(name))) {
+    assert.ok(room.doors.length, `${room.name} has no door`);
+    for (const door of room.doors) assert.notEqual(door.rooms[door.swing > 0 ? 1 : 0].name, room.name, `${room.name} door opens inward`);
+  }
+});
