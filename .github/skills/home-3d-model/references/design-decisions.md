@@ -47,7 +47,7 @@ anything under "Removed or rejected".
   A gate on each side of the house, opening toward the back: a pair behind the garage
   downspout and a single 4 ft one on the left. Height and material were
   chosen here; no survey or local rule has been checked. Garbage, recycling and
-  yard waste cans stand along the wall behind the right gate, clear of the side door.
+  yard waste cans stand along the wall behind the garage's side door, on the back yard side, as asked.
 - **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color

@@ -49,11 +49,11 @@ export function gates(B, open, walk) {
   return GATES.map((g, i) => { const name = B.door = `door gate ${i}`; B.doorway = g; B.leaves = []; try { gate(B, g, false); return { name, at: [(g.a + g.b) / 2, g.y, GRADE], leaves: B.leaves }; } finally { B.leaves = null; } });
 }
 
-// Three 64 gallon rolling cans, 2'-1" wide, along the wall between the side door and the gate.
+// Three 64 gallon rolling cans, 2'-1" wide, along the wall behind the garage's side door.
 export function cans(B) {
   const { spot } = pieces(B, G, GRADE);
   [['canGray', 'garbage'], ['canBlue', 'recycle'], ['canGreen', 'yardWaste']].forEach(([m, sign], i) => {
-    const s = spot(56.12, 27.4 - i * 2.22, Math.PI / 2, 0.07), w = 1.0, d = 2.1; // `v` runs out from the wall, so the lids open toward the walk
+    const s = spot(56.12, 16.4 - i * 2.22, Math.PI / 2, 0.07), w = 1.0, d = 2.1; // `v` runs out from the wall, so the lids open toward the walk
     const at = (t) => [w * (0.8 + 0.2 * t), 0.42 - 0.12 * t, d - 0.24 + 0.24 * t], ring = (t, z) => { const [h, p, q] = at(t); return [[-h, p, z], [h, p, z], [h, q, z], [-h, q, z]].map(([u, v, k]) => [...s.X(u, v), s.up(k)]); };
     const low = ring(0, 0.16), high = ring(1, 3.02); for (let j = 0; j < 4; j++) { const k = (j + 1) % 4; B.poly(G, m, [low[k], low[j], high[j], high[k]]); } B.poly(G, m, low);
     s.round(m, -w - 0.05, w + 0.05, 0.25, d + 0.06, 2.9, 3.06, 0.03); s.round(m, -w - 0.04, w + 0.04, 0.2, d + 0.1, 3.08, 3.26, 0.07); s.round(m, -w * 0.72, w * 0.72, 0.4, d - 0.25, 3.22, 3.36, 0.06); s.round(m, -0.4, 0.4, d + 0.04, d + 0.17, 3.06, 3.16, 0.03);
