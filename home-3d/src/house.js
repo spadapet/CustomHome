@@ -12,6 +12,7 @@ import { baseboards } from './baseboards.js';
 import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
 import { cans, fence, gates, PAVED } from './fence.js';
+import { isCased, windowTrims } from './windowtrim.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -82,7 +83,7 @@ function exterior(B, group, w, base, z1, z2) {
 
   for (const o of ops) {
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
-    const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = o.plain || along === 'x' && ['picture', 'entry', 'garage'].includes(o.kind);
+    const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
     const lite = (p, q, r, u, back = 0) => {
       put('frame', p, p + f, back - inner, back + 0.02, r, u); put('frame', q - f, q, back - inner, back + 0.02, r, u);
       put('frame', p + f, q - f, back - inner, back + 0.02, u - f, u); put('frame', p + f, q - f, back - inner, back + 0.02, r, r + f);
@@ -93,18 +94,12 @@ function exterior(B, group, w, base, z1, z2) {
       for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, y, y + 0.03, r, u);
       for (const k of hs) put('frame', p, q, y, y + 0.03, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03);
     };
-    // Head and sill trim over the skin. Front openings are simply cased, as on the elevation.
-    const tr = skin === 'brick' ? 0.05 : 0.06;
-    if (plain) {
-      if (o.kind !== 'entry') {
-        const c = 0.2, mat = o.kind === 'garage' ? 'trim' : 'frame';
-        const k = isWin ? 0.03 : 0, y = isWin ? 0 : t - 0.02; // window casings also line the opening
-        put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);
-        if (isWin) put(mat, a - c, b + c, y, t + tr, s - c, s + k);
-      }
-    } else if (skin === 'brick') {
-      put('stone', a - 0.3, b + 0.3, t - 0.02, t + tr, h - 0.02, h + 0.62);
-      if (isWin) put('stone', a - 0.22, b + 0.22, 0, t + 0.12, s - 0.26, s + 0.02);
+    // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others.
+    if (plain && o.kind !== 'entry') {
+      const tr = skin === 'brick' ? 0.05 : 0.06, c = 0.2, mat = o.kind === 'garage' ? 'trim' : 'frame';
+      const k = isWin ? 0.03 : 0, y = isWin ? 0 : t - 0.02; // window casings also line the opening
+      put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);
+      if (isWin) put(mat, a - c, b + c, y, t + tr, s - c, s + k);
     }
     if (o.kind !== 'garage') {
       const posts = o.kind === 'picture' ? PICTURE.slice(1, 3) : isWin ? Array.from({ length: o.units - 1 }, (_, i) => (i + 1) / o.units) : [];
@@ -410,7 +405,7 @@ export function createHouse(materials) {
     B.start();
     B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
-    baseboards(B, P); const swinging = doors(B, P, o, arc);
+    windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o, arc);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);

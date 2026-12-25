@@ -22,6 +22,7 @@ const brick = (tones, mortar) => canvas(512, 512, (g, w, h) => {
     g.fillRect(x + 2, r * rh + 1.6, cw - 4, rh - 3.2); if (x + cw > w) g.fillRect(x - w + 2, r * rh + 1.6, cw - 4, rh - 3.2);
   }
 });
+const brickTones = (tones) => canvas(64, 64, (g) => { for (let i = 0; i < 64; i++) { g.fillStyle = shade(tones[Math.floor(rnd() * tones.length)], 0.86 + rnd() * 0.28); g.fillRect((i % 8) * 8, (i >> 3) * 8, 8, 8); } }); // 64 plain squares, one per foot
 const ashlar = (col) => canvas(768, 256, (g, w, h) => {
   g.fillStyle = shade(col, 0.42); g.fillRect(0, 0, w, h);
   const rows = 6, rh = h / rows;
@@ -248,7 +249,7 @@ export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
     brick: std({ roughness: 0.95 }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
-    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
+    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
     lamp: std({ color: 0xffe3ad, emissive: 0xffc566, emissiveIntensity: 0.9 }),
@@ -350,7 +351,10 @@ export function createMaterials(aniso) {
     } else if (part === 'cabinets') cabinets(c);
     else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
     else if (part === 'columns') { paintable(['column'], 'columnShade', 0.55, c); if (c.roof) for (const [k, d] of [['column', 1], ['columnShade', 0.55]]) M[k].color.copy(M.trim.color).multiplyScalar(d); }
-    else if (part === 'walls') flat('plaster', c.hex);
+    else if (part === 'windowTrim') { // `house` is the brick on the walls, and `bricks` is true when the color is for the bricks
+      const own = c.bricks && !c.tones ? [0.93, 1, 1.07].map((k) => shade(c.hex, k)) : c.house.tones; setMap('lintelBrick', brickTones(own), [8, 8]); flat('lintelMortar', c.house.mortar);
+      if (!c.hex) return; paintable(['lintelUp', 'lintel'], 'lintelShade', 0.42, c); if (c.roof) for (const [k, d] of [['lintelUp', 1], ['lintel', 1], ['lintelShade', 0.42]]) M[k].color.copy(M.trim.color).multiplyScalar(d);
+    } else if (part === 'walls') flat('plaster', c.hex);
     else flat(part, c.hex);
   };
   M.tone = (part, c) => { c.roof ? M[part].color.copy(M.trim.color) : flat(part, c.hex); M[part + 'Shade']?.color.copy(M[part].color).multiplyScalar(0.4); };

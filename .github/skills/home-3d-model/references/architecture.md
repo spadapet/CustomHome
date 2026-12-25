@@ -161,6 +161,12 @@ These have their own coordinates. Check them after moving a wall:
   drawing at its end.
 - `columns.js`: each drawing returns how far its front face is from the middle at
   z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors.
+- `windowtrim.js`: one drawing per style, in sections 'window trim 1' and 'window trim 2'
+  so a new style redraws nothing else. Stay within `SIDE`, `HEAD` and `FOOT` of the
+  opening: the patio door, porch roof and garage roof leave no more. Each brick is its
+  own block with one of 64 tones. The stair window is drawn once per floor and cut
+  where they meet. `SUITS` holds the "Suits the style" colors, and painting the
+  house brick repaints the trim too.
 - `dormers.js`: `STYLES` entries have group, name, `art`, `colors`, `relief`, `out`
   and `trim`; `DRESSING` has the trim choices. Entries may add
   `rough`, `metal` and `shine` (sky reflection; more than about 0.05 turns light

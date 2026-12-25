@@ -52,6 +52,10 @@ anything under "Removed or rejected".
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color
   choice changes only painted or wood parts.
+- **Outside window trim:** 34 styles in six groups, for windows and doors on the sides
+  and back. Default is plain limestone; "Plain brick wall, no trim" has none. Front
+  windows keep the dark casing on the architect's elevation. Brick follows the house
+  unless a color is chosen, and with stone parts the color changes only the stone.
 - **Lights:** on the two middle columns and beside the garage doors. None
   between the garage doors.
 - **Site:** the walkway turns to the driveway. A curved walk runs from the

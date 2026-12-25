@@ -10,6 +10,12 @@ const LIGHT = '#c9c4b8', GRAY = '#a09d97', DARK = '#6a6764';
 const floor = (...rows) => rows.map(([name, hex, vary]) => ({ name, hex, vary }));
 
 export const COLORS = {
+  windowTrim: [{ name: 'Suits the style', suits: true }, { name: 'Same as roof trim', roof: true, hex: '#f0ede3' }, ...stained(['Natural cedar', 'Golden oak', 'Cherry', 'Walnut', 'Espresso'], list(
+    ['Limestone', '#baa88c'], ['Pale limestone', '#d6cbb5'], ['Sandstone', '#bf9f74'], ['Travertine', '#c9b69b'], ['Granite gray', '#868787'], ['Bluestone', '#66737d'],
+    ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Cream', '#cebea5'], ['Almond', '#dccfb6'], ['Greige', '#b5aa9b'], ['Taupe', '#857869'], ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Charcoal', '#404346'], ['Black', '#242526'],
+    ['Natural cedar', '#a0683f'], ['Golden oak', '#ae7b41'], ['Cherry', '#74382a'], ['Walnut', '#553a28'], ['Espresso', '#2f221b'],
+    ['Dark bronze', '#352d26'], ['Copper', '#9a5a38'], ['Tan', '#a08765'], ['Brown', '#5f4636'], ['Brick red', '#8c4636'], ['Deep red', '#6f2f28'], ['Sage', '#8d9880'], ['Navy', '#29384a'],
+  ))],
   brick: brick(
     ['Sand', '#c4b8a4', '#b9a184', '#ac9375', '#c5b094'],
     ['Taupe gray', '#aaa59b', '#8b867d', '#7d7871', '#96918a', '#857b73', '#6f6b66'],

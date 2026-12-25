@@ -84,6 +84,7 @@ commit so the next session starts with the truth.
 | `doors.js` | Every hinged door, closed or open, and lifting the garage doors |
 | `garage.js` | Garage door styles |
 | `columns.js` | Porch column styles |
+| `windowtrim.js` | Trim around the windows and doors in the brick on the sides and back |
 | `dormers.js`, `siding.js` | Dormer styles, trim and complete looks; siding pictures |
 | `baseboards.js` | Baseboards, traced from the walls |
 | `kitchen.js`, `cabinets.js`, `hardware.js` | Main kitchen; Shaker fronts; pulls and knobs |
@@ -133,8 +134,8 @@ commit so the next session starts with the truth.
 - **Color:** add an entry to the list in `colors.js`. The first is the default.
   A new list also needs a row in `PAINTS` in `main.js` and handling in
   `M.paint`.
-- **Garage door or column style:** add `[id, name]` to a group in `garage.js`
-  or `columns.js`, and a drawing under that id in the same file. Look at it up
+- **Garage door, column or window trim style:** add `[id, name]` to a group in
+  `garage.js`, `columns.js` or `windowtrim.js`, and a drawing under that id in the same file. Look at it up
   close, from the street, in black paint and in a wood color.
 - **Dormer style:** add to `STYLES` in `dormers.js`, a texture in `siding.js`
   if needed, and perhaps one of the `LOOKS`. A new `relief` name needs a `RIBS`
