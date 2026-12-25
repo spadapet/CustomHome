@@ -221,11 +221,12 @@ export function pieces(B, G, base, style) {
     for (const e of [-1, 1]) { const x = u + e * (w / 2 - 0.018); s.box('steel', x - 0.018, x + 0.018, back, v - 0.03, z + h - 0.13, z + h - 0.03); }
     fill(a + 0.03, b - 0.03, back + 0.04, v - 0.04, z + 0.015);
   }
+  const rodAt = (d) => Math.max(d * 0.52, 0.75); // how far out a rod is, with room for hangers behind it
   // Closet a carpenter can build: painted panels and fixed shelves against the wall, dark rods, no doors or drawers. Each section is [clear width, kind],
   // with a panel at both ends and between sections. 'baskets' and 'combo' (clothes above baskets) must be as wide as the pull-outs.
   // With `high` off, the two shelves near the ceiling stay empty.
   function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true } = {}) {
-    const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, m = 'casing', full = h > 7; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
+    const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, rod = rodAt(d), m = 'casing', full = h > 7; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
     s.box(m, a, a + t, 0.005, d, 0, h); s.box(m, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(m, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
@@ -234,15 +235,35 @@ export function pieces(B, G, base, style) {
       const pull = () => { const [bw, bd, bh] = BASKET, n = 3, step = (SHELF - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < 11.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, BASKET, (e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); }); };
       s.box(m, q, q + t, 0.005, d, 0, h);
       if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes') { if (r() > 0.45 || kind === 'bins') bins(HIGH, 0.68); else piles(HIGH, 0.7, kind === 'linens'); } if (high && r() > 0.4) bins(HIGH + 1, 0.62); }
-      if (kind === 'long') { hang(s, p, q, v, HIGH - 0.24, 4.1, r, set); shelf(1.3); pairs(1.3); pairs(0); }
-      if (kind === 'double') { hang(s, p, q, v, HIGH - 0.24, 2.6, r, set); shelf(SHELF); hang(s, p, q, v, SHELF - 0.24, 2.4, r, set); }
-      if (kind === 'combo') { hang(s, p, q, v, HIGH - 0.24, 2.6, r, set); shelf(SHELF); pull(); }
+      if (kind === 'long') { hang(s, p, q, rod, HIGH - 0.24, 4.1, r, set); shelf(1.3); pairs(1.3); pairs(0); }
+      if (kind === 'double') { hang(s, p, q, rod, HIGH - 0.24, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); }
+      if (kind === 'combo') { hang(s, p, q, rod, HIGH - 0.24, 2.6, r, set); shelf(SHELF); pull(); }
       if (kind === 'baskets') pull();
       if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
       if (kind === 'shelves' || kind === 'linens' || kind === 'bins') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (kind === 'bins') bins(k, 0.85, ['basket', 'charcoal', 'sage']); else if (!i) bins(k, 0.8); else piles(k, 0.9, kind === 'linens'); }); }
       a = q;
     }
     return s;
+  }
+  // The open corner where two closet runs meet at (x, y): L-shaped shelves, and rods on one wall only, so nothing is shut in behind the next run.
+  // `turn` is the way the wall with the rods faces and `other` the way the other wall does. `arms` is how far the corner goes along each, up to the end panels of the runs beside it.
+  function closetCorner(x, y, turn, other, [long, side], { d, kind = 'double', h = CEIL - 0.02, seed = 5, set, end = false }) {
+    const s = spot(x, y, turn), o = spot(x, y, other), r = dice(seed * 131 + 7), t = PANEL, m = 'casing', along = (a, b) => Math.sign([0, 1].reduce((n, i) => n + (a.X(1, 0)[i] - a.X(0, 0)[i]) * (b.X(0, 1)[i] - b.X(0, 0)[i]), 0)), k = along(s, o), far = end ? long - t : long;
+    B.note('closet', { floor: G, at: s.X(k * d / 2, d / 2), corner: [long, side], sections: [[far, kind]], long, deep: d, high: h });
+    const between = (a, b) => [Math.min(k * a, k * b), Math.max(k * a, k * b)], box = (a, b, v1, v2, z1, z2) => s.box(m, ...between(a, b), v1, v2, z1, z2), shelf = (z, front = d - 0.015, thick = t * 0.8) => { box(0.005, far, 0.005, front, z - thick, z); box(0.005, front, front, side, z - thick, z); };
+    const pile = (p, v, z, w, deep) => folded(s, k * p, v, z, w, deep, 3 + Math.floor(r() * 3), r, set), rod = (z, len) => hang(s, ...between(0.02, far), rodAt(d), z, len, r, set), open = side - d, mid = d + open / 2;
+    if (end) box(far, long, 0.005, d, 0, h);
+    shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(HIGH - 0.24, kind === 'long' ? 4.1 : 2.6);
+    if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); handbag(s, k * d * 0.5, mid, SHELF, Math.min(1.05, open - 0.15), pick(r, ['leather', 'rust', 'cream', 'moss'])); }
+    for (let p = d + 0.35; p < far - 0.3; p += 0.8) shoes(s, k * p, d * 0.52, 0, pick(r, ['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim']));
+    for (let p = 0.75; p < far - 0.45; p += 1.25) pile(p, d * 0.52, HIGH, 1.05, 1); basket(s, ...between(far - 1.3, far - 0.1), 0.14, d - 0.12, HIGH + 1, 0.62); if (open > 1.2) { const e = along(o, s), v = [e * (d + 0.12), e * (side - 0.12)]; basket(o, Math.min(...v), Math.max(...v), 0.14, d - 0.12, HIGH, 0.68); }
+    return s;
+  }
+  const pick = (r, list) => list[Math.floor(r() * list.length)];
+  // Handbag standing along the wall behind it, with `u` across its thickness.
+  function handbag(s, u, v, z, w, m) {
+    s.soft(m, u - 0.2, u + 0.2, v - w / 2, v + w / 2, z, z + w * 0.68, 0.1, 0.03);
+    for (const e of [-0.1, 0.1]) s.put(m, new THREE.TorusGeometry(w * 0.24, 0.022, 8, 20, Math.PI).rotateY(Math.PI / 2), u + e, v, z + w * 0.62);
   }
 
   // ---- Baths ----
@@ -312,5 +333,5 @@ export function pieces(B, G, base, style) {
     const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (inside) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; s.works(d, open).side(-0.88, 0.1, 1, door, 100); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
-  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
+  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand, bench, windowSeat, monitor, desk, standingDesk, chair, deskChair, lounge, sofa, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
 }

@@ -59,6 +59,7 @@ const standard = (w) => inch(Math.floor((w + 0.02) / STANDARD) * STANDARD);
 
 // ---- Closets ----
 const INSIDE = { long: 'long hanging', double: 'double hanging', combo: 'hanging over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
+const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}`)).join('<br>');
 const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, combo: 1, double: 2 }[kind] ?? 0));
 
 // The lines in a room's box beyond its size, windows and doors.
@@ -155,7 +156,7 @@ ${table(['Room', 'Cabinets'], group(boxes, (c) => c.room).map((g) => [g[0].room,
 ${table(['Room', 'Cabinet', 'Count', 'Width', 'Height', 'Depth', 'Standard width'], group([...boxes].sort((a, b) => rooms.findIndex((r) => r.name === a.room) - rooms.findIndex((r) => r.name === b.room) || a.order - b.order), (c) => [c.room, c.name, inch(c.w), inch(c.h), inch(c.d)].join()).map((g) => [g[0].room, g[0].name, g.length, inch(g[0].w), inch(g[0].h), inch(g[0].d), standard(g[0].w)]))}
 <h2 id="closets">Closets</h2>
 <p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. Shelves above the high rods are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
-${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], spots.map((c, i) => [spots[i - 1]?.room === c.room ? '' : c.room.name, spots[i - 1]?.room === c.room ? '' : by(c.room.wide, c.room.long), feet(c.long), inch(c.deep), c.sections.map(([w, kind]) => `${inch(w)} ${INSIDE[kind]}`).join('<br>')]))}
+${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], spots.map((c, i) => [spots[i - 1]?.room === c.room ? '' : c.room.name, spots[i - 1]?.room === c.room ? '' : by(c.room.wide, c.room.long), feet(c.long), inch(c.deep), inside(c)]))}
 <p>The mud room also has ${cubbies.widths.length} cubbies, listed with the <a href="#mud-room">mud room</a>.</p>
 <h2 id="outside">Outside</h2>
 ${facts([

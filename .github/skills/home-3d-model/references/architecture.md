@@ -107,7 +107,8 @@ These have their own coordinates. Check them after moving a wall:
   `FACING`: FRONT, RIGHT, REAR, LEFT is the way the piece faces.
 - `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
   baths, washers, lamps, art, baskets, plants and rugs. `dice(seed)` gives
-  repeatable variety.
+  repeatable variety. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
+  runs at an inside corner; end the runs where its arms end.
 - `mudroom.js`: `cubbies(s, side, F, P)` draws the whole mud room wall. `u` is the plan's y
   and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes, wire baskets and duffels are local.
 - `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.

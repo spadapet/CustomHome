@@ -223,6 +223,10 @@ keeps choices not saved yet; a removed design can be brought back until the next
   depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
   master closet has two stacks under its window, and the guest room and bedrooms
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
+- **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
+  the owner asked. Corners are open, after his picture: L-shaped shelves with rods
+  on one wall only, and at least 11" of open front on each side of the corner.
+  Never run one wall's clothes behind the next wall's panel.
 - **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
   the wall, and a desk with a lounge chair and footstool next to it, clear of the
   door swings. The owner did not want swivel armchairs here. Bedroom 2 has a

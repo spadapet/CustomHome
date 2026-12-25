@@ -29,3 +29,15 @@ test('Every window and door belongs to a room, and counters sit 20 inches below 
     assert.match(page, new RegExp(`${name}</th><td>20(?:"|&quot;)`));
   }
 });
+
+test('Bedroom walk-in closets are 16 inches deep with corners left open', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const { rooms } = measure();
+  for (const name of ['Guest room closet', 'Master closet', 'Bedroom 2 closet', 'Bedroom 3 closet', 'Bedroom 4 closet']) {
+    const runs = rooms.find(room => room.name === name).notes.filter(note => note.kind === 'closet');
+    const corners = runs.filter(run => run.corner);
+    assert.ok(corners.length, `${name} has no open corner`);
+    for (const run of runs) assert.equal(Math.round(run.deep * 12 * 100) / 100, 16, name);
+    for (const { corner, deep } of corners) for (const arm of corner) assert.ok((arm - deep) * 12 >= 10.5, `${name} corner is too tight`);
+  }
+});
