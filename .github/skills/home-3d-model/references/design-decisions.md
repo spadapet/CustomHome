@@ -85,7 +85,7 @@ anything under "Removed or rejected".
   garage doors. Off by default. The front doors open 48 degrees because the
   foyer walls are closer together than the doors.
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
-  dishwashers, the microwave drawer, and the washers and dryers. Off by default.
+  dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
   door trim, everywhere except the garage, tiled showers and the tub. Their top
   is square and flat, with no profile. A small square-edged white strip, 1/2" by
@@ -113,6 +113,9 @@ matches the roof trim.
   refrigerator are behind oak panels, together by default.
 - Dining table 6 ft: two chairs on each long side and one at each end, half
   tucked in, set toward the back wall. Side windows centered.
+- Prep kitchen has no microwave; the owner removed it. A 24" three-drawer base
+  cabinet is in its place, right of the dishwasher. The speed oven in the main
+  kitchen is the only microwave.
 - Pantry 8 ft. Mud room 78" wide (72 to 96); its closet reaches
   into the pantry. Dining room moved 6" left (0 to 36).
 

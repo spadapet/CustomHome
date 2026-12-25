@@ -19,12 +19,10 @@ export function rooms(B, P, o) {
 function baseRun(F, s, u1, u2, d, parts, sinks = [], open = false) {
   const top = 2.87, f = s.cab(d - 0.07); s.box('oakDark', u1, u2, 0.02, d - 0.3, 0, 0.36);
   for (const [a, b, kind, n = 1] of parts) {
-    const w = (b - a) / n, sink = kind === 'sink', full = open && kind === 'dishwasher' ? 0.36 : open && kind === 'microwave' ? 1.48 : top; s.box('oak', a, b, 0.02, d - 0.07, 0.34, sink ? 1.8 : full); if (sink) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
-    if (kind === 'dishwasher' || kind === 'microwave') {
-      const low = kind === 'microwave' ? 1.5 : 0.4, w = s.works(d - 0.08), face = () => { s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05); if (kind === 'microwave') s.box('blackGlass', a + 0.2, b - 0.2, d - 0.01, d + 0.012, 1.68, 2.3); };
-      if (!open) face(); else if (kind === 'dishwasher') { w.shell('steel', [a + 0.02, b - 0.02, low, top - 0.03], 1.8); w.drop(0.08, low, () => { face(); s.box('steel', a + 0.08, b - 0.08, d - 0.12, d - 0.079, low + 0.05, top - 0.08); s.box('charcoal', a + 0.7, a + 1, d - 0.13, d - 0.119, 1.4, 1.8); }); for (const z of [0.55, 1.65]) w.dishes(a + 0.12, b - 0.12, -1.65, -0.1, z, z > 1 ? 4 : 6); }
-      else { w.shell('charcoal', [a + 0.02, b - 0.02, low, top - 0.03], 1.7, 0.02); w.pull(1.15, () => { face(); w.tray('porcelain', a + 0.12, b - 0.12, low + 0.08, top - 0.2, 1.4); s.lathe('crock', (a + b) / 2, d - 0.75, low + 0.12, [[0.001, 0], [0.2, 0], [0.36, 0.26], [0.33, 0.26], [0.18, 0.04], [0.001, 0.04]]); }); }
-      if (kind === 'microwave') { f.drawers(a, b, [0.36, 1.48]); }
+    const w = (b - a) / n, sink = kind === 'sink', full = open && kind === 'dishwasher' ? 0.36 : top; s.box('oak', a, b, 0.02, d - 0.07, 0.34, sink ? 1.8 : full); if (sink) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
+    if (kind === 'dishwasher') {
+      const low = 0.4, w = s.works(d - 0.08), face = () => { s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05); };
+      if (!open) face(); else { w.shell('steel', [a + 0.02, b - 0.02, low, top - 0.03], 1.8); w.drop(0.08, low, () => { face(); s.box('steel', a + 0.08, b - 0.08, d - 0.12, d - 0.079, low + 0.05, top - 0.08); s.box('charcoal', a + 0.7, a + 1, d - 0.13, d - 0.119, 1.4, 1.8); }); for (const z of [0.55, 1.65]) w.dishes(a + 0.12, b - 0.12, -1.65, -0.1, z, z > 1 ? 4 : 6); }
     } else for (let i = 0; i < n; i++) { const p = a + i * w; s.box('gap', p + 0.01, p + w - 0.01, d - 0.07, d - 0.066, 0.36, top); if (kind === 'drawers') f.drawers(p, p + w, [0.36, 1.25, 2.1, top]); else f.doors(p, p + w, 0.36, top, 2.42); }
   }
   F.stoneTop(s, u1, u2, 0.02, d + 0.05, top, sinks);
@@ -57,7 +55,7 @@ function first(B, F, P, o) {
 
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
     const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1; // `u` is the plan's x
-    baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'microwave'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
+    baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
     F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72);
     for (const [a, b, z] of [[L, 43.95, 4.5], [43.95, 51.04, 3.2], [51.04, R, 4.5]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     wallCabinets(s, L, 43.85, 4.5, 8.1, 2 + (m > 1)); wallCabinets(s, 51.15, R, 4.5, 8.1, 2);
