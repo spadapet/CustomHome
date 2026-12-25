@@ -9,6 +9,20 @@ const LIGHT = '#c9c4b8', GRAY = '#a09d97', DARK = '#6a6764';
 // Floors list the main color, then how much the boards vary around it.
 const floor = (...rows) => rows.map(([name, hex, vary]) => ({ name, hex, vary }));
 
+// Front and garage doors: wood stains from light to dark after the starting one, then paints.
+const DOOR_WOODS = list(
+  ['Dark walnut', '#43332a'],
+  ['Natural maple', '#c1ac8d'], ['Natural pine', '#b39872'], ['White oak', '#b39a78'], ['Natural oak', '#9f8463'], ['Golden oak', '#a17e55'], ['Honey oak', '#936f48'], ['Teak', '#896b4c'], ['Natural cedar', '#936c4f'], ['Knotty alder', '#7f5d45'],
+  ['Hickory', '#775b46'], ['Pecan', '#694c38'], ['Chestnut', '#644838'], ['Natural walnut', '#5f4c3f'], ['Walnut', '#4f3c2f'], ['Black walnut', '#322924'], ['Espresso', '#2c231e'], ['Ebony', '#211c19'],
+  ['Natural cherry', '#835746'], ['Redwood', '#72493d'], ['Cherry', '#673d33'], ['Red mahogany', '#5a3229'], ['Mahogany', '#502e26'], ['Rosewood', '#3e2623'],
+  ['Driftwood', '#8f8170'], ['Silver gray', '#a3a19b'], ['Weathered gray', '#7b7873'], ['Charred black', '#302e2d'],
+).map((c) => ({ ...c, grain: true, group: 'Wood' }));
+const DOOR_PAINTS = list(
+  ['Soft white', '#e8e4da'], ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
+  ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
+  ['Sage', '#8d9880'], ['Hunter green', '#2f4438'], ['Slate blue', '#54697a'], ['Navy', '#29384a'], ['Barn red', '#7a3029'],
+).map((c) => ({ ...c, group: 'Paint' }));
+
 export const COLORS = {
   windowTrim: [{ name: 'Suits the style', suits: true }, { name: 'Same as roof trim', roof: true, hex: '#f0ede3' }, ...stained(['Natural cedar', 'Golden oak', 'Cherry', 'Walnut', 'Espresso'], list(
     ['Limestone', '#baa88c'], ['Pale limestone', '#d6cbb5'], ['Sandstone', '#bf9f74'], ['Travertine', '#c9b69b'], ['Granite gray', '#868787'], ['Bluestone', '#66737d'],
@@ -42,12 +56,8 @@ export const COLORS = {
     ['Old Chicago blend', '#bfb5a6', '#99604c', '#c0a48c', '#7a4a3c', '#ad7b62', '#d0c0ae'],
     ['Autumn blend', '#a89d8e', '#8c5138', '#6b4030', '#a67650', '#54382d'],
   ),
-  garage: stained(['Natural cedar', 'Golden oak', 'Cherry', 'Walnut', 'Espresso'], list(
-    ['Soft white', '#e8e4da'], ['Cream', '#cebea5'], ['Bright white', '#f2f1ed'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Taupe', '#857869'], ['Brown', '#5f4636'], ['Dark brown', '#3a291f'],
-    ['Light gray', '#b8b9b8'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
-    ['Natural cedar', '#a0683f'], ['Golden oak', '#ae7b41'], ['Cherry', '#74382a'], ['Walnut', '#553a28'], ['Espresso', '#2f221b'],
-    ['Sage', '#8d9880'], ['Hunter green', '#2f4438'], ['Slate blue', '#54697a'], ['Navy', '#29384a'], ['Barn red', '#7a3029'],
-  )),
+  entry: [...DOOR_WOODS, ...DOOR_PAINTS],
+  garage: [...DOOR_PAINTS, ...DOOR_WOODS],
   frame: list(
     ['Dark bronze', '#352d26'], ['Dark brown', '#311c11'], ['Black', '#1b1b1c'], ['Bronze', '#564738'], ['Espresso', '#241a16'], ['Chestnut', '#613c26'], ['Natural wood', '#a1703f'], ['Cherry', '#6e3325'],
     ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Almond', '#dccfb6'], ['Sandstone', '#b9a78c'], ['Clay', '#8f7f6d'],

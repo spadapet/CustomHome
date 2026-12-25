@@ -181,6 +181,10 @@ These have their own coordinates. Check them after moving a wall:
 - `garage.js`: `door()` has helpers `board, line, rings, pane, cells, section,
   classic, carriage, strips, planks, glazed`, and a table from style id to
   drawing at its end.
+- `frontdoors.js`: `frontDoor(style)` gives the plan its opening, `frontDoorway` draws the
+  wall, frame and fixed glass, and `frontDoors` the moving doors, from the helpers in `parts`. `SHAPES`
+  matches the groups of `FRONT_DOORS` in order. A new style redraws the first floor
+  walls, window trim, baseboards and doors.
 - `columns.js`: each drawing returns how far its front face is from the middle at
   z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors.
 - `windowtrim.js`: one drawing per style, in sections 'window trim 1' and 'window trim 2'
@@ -203,7 +207,7 @@ These have their own coordinates. Check them after moving a wall:
 - `createMaterials` holds them all. `std`, `tinted(hex)`, `wooden`, `fabric`,
   `mapped`. `TINT` cancels the warm light; `PAINT_TINT` is for painted cabinets.
 - `M.paint(part, entry)` recolors at once without a rebuild. `paintable()` serves
-  garage doors and columns: `grain: true` entries use the oak texture, and
+  front doors, garage doors and columns: `grain: true` entries use the oak texture, and
   switching needs `needsUpdate`.
 - Dormers use `M.cover` for the wall and gable material and `M.tone` for trim and
   shutters, not `M.paint`. Shiny walls use `SHINY_TINT`, which is less blue.

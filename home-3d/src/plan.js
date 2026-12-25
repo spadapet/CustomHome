@@ -1,3 +1,6 @@
+import { frontDoor } from './frontdoors.js';
+import { HALL_WALLS } from './hall.js';
+
 // House data in feet, measured from the vector linework of the 12.18.26 plan PDFs.
 // Front openings, dormers, porch and roof follow the architect's front elevation (sheet A40, drawing 2).
 // x runs left to right on the sheet (north to south), y runs rear to front (east to west).
@@ -76,7 +79,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(4.67, 6.67, 1, 3.5)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...[10.9, 24.6, 35.4].map((a) => win(a, a + 6, 1, 6))] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [opens(win(47.95, 49.95, 1, 4))] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), { kind: 'entry', a: 13.25, b: 19.92, s: 0, spring: 7.75, crown: 8.4, h: 8.45 }, picture(22.7, 30.3)] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), frontDoor(o.frontDoor), picture(22.7, 30.3)] },
   ];
 
   const int1 = [
@@ -108,7 +111,8 @@ export function buildPlan(o) {
     ['x', 33.91, 34.34, 7.42, 13.92, [pair(8.46, 12.46, 1)]],
     ['y', 13.5, 13.92, 31.25, 34.34],
     ['x', 37.67, 38.08, 0.92, 13.58],
-    ['y', 13.17, 13.58, 37.67, 51.08, [pair(41.91, 47.25, -1, true)]],
+    ['y', 13.17, 13.58, 37.67, 51.08, [{ ...pair(41.91, 47.25, -1, true), stained: true }]],
+    ...HALL_WALLS,
   ];
 
   const w2 = (a, b, units = 1, sill = 2.5) => win(a, b, units, sill, 7.5);

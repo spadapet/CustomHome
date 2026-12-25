@@ -250,7 +250,7 @@ export function createMaterials(aniso) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
     brick: std({ roughness: 0.95 }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
-    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
+    frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), entry: std({ roughness: 0.55 }), entryAcross: std({ roughness: 0.55 }), entryShade: std({}), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
     lamp: std({ color: 0xffe3ad, emissive: 0xffc566, emissiveIntensity: 0.9 }),
@@ -295,7 +295,7 @@ export function createMaterials(aniso) {
     knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), stripe: mapped('#ffffff', '#ffffff', stripes(), [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),
     woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), basket: mapped('#ffffff', '#ffffff', rattan, [0.8, 0.8], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
     pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
-    ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
+    stain: wooden('#43332a', { roughness: 0.55 }), stainAcross: std({ map: across, color: over(new THREE.Color('#43332a'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.55 }), ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
   // Other rooms
   const fabric = (hex, p) => mapped(hex, '#d8d8d8', cloth, [2, 2], { roughness: 1, ...p });
@@ -351,6 +351,7 @@ export function createMaterials(aniso) {
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
     else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
+    else if (part === 'entry') paintable(['entry', 'entryAcross'], 'entryShade', 0.42, c);
     else if (part === 'columns') { paintable(['column'], 'columnShade', 0.55, c); if (c.roof) for (const [k, d] of [['column', 1], ['columnShade', 0.55]]) M[k].color.copy(M.trim.color).multiplyScalar(d); }
     else if (part === 'windowTrim') { // `house` is the brick on the walls, and `bricks` is true when the color is for the bricks
       const own = c.bricks && !c.tones ? [0.93, 1, 1.07].map((k) => shade(c.hex, k)) : c.house.tones; setMap('lintelBrick', brickTones(own), [8, 8]); flat('lintelMortar', c.house.mortar);

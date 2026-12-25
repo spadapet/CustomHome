@@ -13,6 +13,8 @@ import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
 import { cans, fence, gates, PAVED } from './fence.js';
 import { isCased, windowTrims } from './windowtrim.js';
+import { frontDoorway } from './frontdoors.js';
+import { hallBeams, hallOpening } from './hall.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -101,9 +103,9 @@ function exterior(B, group, w, base, z1, z2) {
       put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);
       if (isWin) put(mat, a - c, b + c, y, t + tr, s - c, s + k);
     }
-    if (o.kind !== 'garage') {
+    if (o.kind !== 'garage' && !o.spring) { // an arched opening has its own trim
       const posts = o.kind === 'picture' ? PICTURE.slice(1, 3) : isWin ? Array.from({ length: o.units - 1 }, (_, i) => (i + 1) / o.units) : [];
-      casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), o, STUD - ({ entry: 0.36, slabDoor: 0.3 }[o.kind] ?? inner), base,
+      casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), o, STUD - ({ entry: 0.5, slabDoor: 0.3 }[o.kind] ?? inner), base,
         { sill: isWin, posts: posts.map((k) => a + (b - a) * k), rails: o.kind === 'picture' ? [PICTURE_BAR + base] : [] });
     }
     for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
@@ -120,20 +122,20 @@ function exterior(B, group, w, base, z1, z2) {
         lite(a + i * uw, a + (i + 1) * uw, s, h);
         if (plain) bars(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
       }
-    } else if (o.kind === 'entry') {
-      const y = (p) => w.f + p, m = (a + b) / 2, c = 0.15, d = 6.67;
-      const outer = arc(a, b, o.spring, o.crown), inner = arc(a + c, b - c, o.spring - 0.04, o.crown - c);
-      B.prism(group, skin, [...outer, [b, h], [a, h]], y(0), y(t));
-      B.prism(group, 'casing', [...outer, [b, h], [a, h]], y(-0.36), y(-0.01));
-      B.prism(group, 'frame', [...outer, ...inner.toReversed()], y(-0.3), y(0.05));
-      B.prism(group, 'glass', [...inner, [b - c, d + 0.18], [a + c, d + 0.18]], y(-0.18), y(-0.12));
-      put('frame', a, a + c, -0.3, 0.05, s, o.spring); put('frame', b - c, b, -0.3, 0.05, s, o.spring); put('frame', a + c, b - c, -0.3, 0.02, d, d + 0.18);
-    } else if (o.kind === 'slabDoor') {
+    } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
+    else if (o.kind === 'slabDoor') {
       put('frame', a, a + 0.15, -0.3, 0.05, s, h); put('frame', b - 0.15, b, -0.3, 0.05, s, h); put('frame', a, b, -0.3, 0.05, h - 0.15, h);
     } else if (o.kind === 'garage') {
       put('trim', a, a + 0.12, -0.2, t, s, h); put('trim', b - 0.12, b, -0.2, t, s, h); put('trim', a, b, -0.2, t, h - 0.12, h);
     }
   }
+}
+
+// Plain dark wood trim, as around the library doors.
+function stainedCasing(put, { a, b, s, h }, jamb) {
+  const w = 3 / 12, t = 0.02, d = 1 / 16;
+  put(a - w, a, 0, d, s, h + w, 'stain'); put(b, b + w, 0, d, s, h + w, 'stain'); put(a, b, 0, d, h, h + w, 'stainAcross');
+  put(a, a + t, -jamb, d, s, h, 'stain'); put(b - t, b, -jamb, d, s, h, 'stain'); put(a + t, b - t, -jamb, d, h - t, h, 'stainAcross');
 }
 
 function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
@@ -142,9 +144,9 @@ function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
   const cap = 'cap' + group[1];
   axis === 'x' ? B.box(cap, 'cap', a, b, c1, c2, base + CEIL, base + CEIL + 0.03) : B.box(cap, 'cap', c1, c2, a, b, base + CEIL, base + CEIL + 0.03);
   for (const o of lifted) {
-    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) casing((p, q, r, u, z, y) => {
+    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) (o.stained && dir > 0 ? stainedCasing : casing)((p, q, r, u, z, y, mat = 'casing') => {
       const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
-      axis === 'x' ? B.box(group, 'casing', p, q, d, e, z, y) : B.box(group, 'casing', d, e, p, q, z, y);
+      axis === 'x' ? B.box(group, mat, p, q, d, e, z, y) : B.box(group, mat, d, e, p, q, z, y);
     }, o, jamb, base);
   }
 }
@@ -416,14 +418,14 @@ export function createHouse(materials) {
   house.update = (o, roofAngle, maxHeight) => {
     const P = buildPlan(o), low = 3 / 12;
     B.walking = !!o.walk; B.start();
-    B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); hallOpening(B, CEIL); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
-    windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o, arc);
+    windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
-    if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => ceilings(B, o, P));
+    if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => { ceilings(B, o, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
     B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [], () => yard(B)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('patio', [P.d, P.dz], () => patio(B, P));
 

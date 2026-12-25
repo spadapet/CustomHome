@@ -37,6 +37,11 @@ anything under "Removed or rejected".
   that never need repainting, so the "No repainting" groups use only stone, brick,
   metal, slate, tile, vinyl and composite. Their trim colors assume aluminum,
   cellular PVC, stone or copper trim. Stucco as on the plan stays the default.
+- **Front doors:** after the owner's photo: a dark walnut arched pair, six panes over a
+  panel, black lever, white arched trim. 14 styles in four groups. The opening is 5'-6" wide, not the
+  old 6'-8", because the hall is only 6 ft wide; now the doors open all the way. Each
+  door of a pair is about 2'-8", so the builder should confirm which door is the
+  required exit. Front and garage doors share 28 wood stains and 19 paints.
 - **Garage doors:** 34 styles in three groups, some without windows. Default is a carriage house door with arched
   windows. "Plain" is the original look. Wood colors show grain.
 - **Garage side:** pavers from the house to the fence, front corner to rear corner,
@@ -77,13 +82,11 @@ anything under "Removed or rejected".
 - The garage has three high fixed windows, 6 by 2 ft, sill 6 ft above the house
   floor: two beside the truck and one in the back storage.
 - The stair window is centered on the second floor level, clear of the stairs.
-- Doors are 8 ft where they fit. The front doors stay 6'-8" because of the arched
-  glass above. Office doors open into the room, the master closet door into the
+- Doors are 8 ft where they fit. The arched front doors reach 8 ft at the top of the arch. Office doors open into the room, the master closet door into the
   closet.
 - Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
-  garage doors. Off by default. The front doors open 48 degrees because the
-  foyer walls are closer together than the doors.
+  garage doors. Off by default.
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
@@ -182,8 +185,11 @@ matches the roof trim.
 - **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
   63" x 31 1/2"), each against a different wall so they face different
   directions, two monitors each; an elliptical, loveseat and rug. No plant.
-- **Entry:** round brass mirror, umbrella basket, leather bench, patterned rug
-  and one picture. No table or lamp.
+- **Entry:** after the owner's photo: three tall wall frames, two dark beams, a two-tier
+  brass and ribbed glass light, a clipped-corner opening at the back, and dark wood
+  library doors with square black pulls. The hardwood floor stays: the owner does not
+  want the photo's tiles. Leather bench and one picture; no mirror, rug, basket, table or lamp.
+  The beams and library doors keep their stain when the front door color changes.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
   to the mud room door clear. Five bikes on the floor of the back storage, two
@@ -247,7 +253,7 @@ the separate vertical wood trim checkbox.
 
 ## Not settled
 
-- Suggested to the owner, no answer: 8 ft arched front doors, a wall handrail on
+- Suggested to the owner, no answer: a wall handrail on
   the upper stairs, updating the room pages to match these appliances, evening
   out light on the shaded sides.
 - `docs/page-notes/flooring.md` says 7" boards; the model uses 7.5".

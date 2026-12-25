@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
 import { counterRow, underLight } from './counter.js';
+import { hall } from './hall.js';
 import { cubbies } from './mudroom.js';
 import { broom, broomClip, pantry } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
@@ -109,9 +110,7 @@ function first(B, F, P, o) {
   });
 
   B.section('foyer', [o.hardware], () => {
-    const s = spot(19.58, 45.3, LEFT); s.put('brass', new THREE.CylinderGeometry(1.25, 1.25, 0.08, 48).rotateX(Math.PI / 2), 0, 0.05, 5.3); s.put('mirror', new THREE.CylinderGeometry(1.19, 1.19, 0.03, 48).rotateX(Math.PI / 2), 0, 0.09, 5.3);
-    F.patternRug(15.1, 18, 40.6, 47.4); F.bench(13.6, 40, RIGHT, 2.8, 'leather', 1.2); F.art(spot(13.58, 40, RIGHT), 'arches', 1.9, 2.4, 5.2);
-    const u = spot(19.1, 42.85); u.lathe('basket', 0, 0, 0, [[0.001, 0], [0.33, 0], [0.36, 1.5], [0.31, 1.5], [0.28, 0.1], [0.001, 0.1]]); for (const [a, k] of [['rust', 0.12], ['denim', -0.1]]) { u.beam(a, [k, 0, 0.1], [k * 2, k, 2.3], 0.13); u.beam('walnut', [k * 2, k, 2.3], [k * 2.3, k * 1.2, 2.85], 0.05); }
+    hall(F, spot(19.58, 46.73, LEFT), spot(16.58, 46.55)); F.bench(13.6, 40, RIGHT, 2.8, 'leather', 1.2); F.art(spot(13.58, 40, RIGHT), 'arches', 1.9, 2.4, 5.2);
     F.toilet(2.7, 31.66, FRONT); F.vanity(5.55, 31.66, FRONT, 2.84, 1.65, [0]); F.art(spot(2.7, 31.66), 'leaves', 1.5, 1.9, 5.1); F.towel(spot(3.6, 37.67, REAR), 0, 1.4, 4.3, 'linen');
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
