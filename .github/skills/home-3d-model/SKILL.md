@@ -92,6 +92,7 @@ commit so the next session starts with the truth.
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
 | `mudroom.js` | Mud room cubbies and shelving tower |
+| `pantry.js` | Pantry shelves and food, broom, wet mop and robot vacuum |
 | `tools.js` | Garage pegboards, shelves and tools |
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
