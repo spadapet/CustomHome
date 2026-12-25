@@ -5,7 +5,7 @@ import { toolWall } from './tools.js';
 import { pieces, FACING, PANEL } from './pieces.js';
 import { dice } from './shapes.js';
 
-const { FRONT, RIGHT, REAR, LEFT } = FACING;
+const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
 
 // Furniture for every room except the family room and the kitchen, which have their own files.
 // Measurements are plan feet. A piece against a wall is placed by the middle of its back and the way it faces.
@@ -30,6 +30,11 @@ function baseRun(F, s, u1, u2, d, parts, sinks = [], open = false) {
 function wallCabinets(s, u1, u2, z1, z2, n, d = 1.12) {
   const f = s.cab(d - 0.07), w = (u2 - u1) / n; s.box('oak', u1, u2, 0.02, d - 0.07, z1, z2); s.box('gap', u1 + 0.01, u2 - 0.01, d - 0.07, d - 0.066, z1, z2); s.box('oak', u1, u2, 0.02, d + 0.04, z2, z2 + 0.14);
   for (let i = 0; i < n; i++) f.doors(u1 + i * w, u1 + (i + 1) * w, z1, z2, z1 + 0.5);
+}
+// Two rows of doors, a 36" cabinet under an 18" one, with a rail at the ceiling like the main kitchen's.
+function ceilingCabinets(s, u1, u2, z1, n, d = 1.12) {
+  const f = s.cab(d - 0.07), w = (u2 - u1) / n, mid = z1 + 3, end = HIGH - 0.1; s.box('oak', u1, u2, 0.02, d - 0.07, z1, HIGH); s.box('gap', u1 + 0.01, u2 - 0.01, d - 0.07, d - 0.066, z1, end); s.box('oak', u1, u2, d - 0.07, d + 0.005, end, HIGH);
+  for (let i = 0; i < n; i++) { const a = u1 + i * w; f.doors(a, a + w, z1, mid, z1 + 0.5); f.doors(a, a + w, mid, end, mid + 0.38); }
 }
 
 function first(B, F, P, o) {
@@ -58,7 +63,7 @@ function first(B, F, P, o) {
     baseRun(F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
     F.faucet(s, 47.5, 0.28, 3.0, 1.15, 0.72);
     for (const [a, b, z] of [[L, 43.95, 4.5], [43.95, 51.04, 3.2], [51.04, R, 4.5]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
-    wallCabinets(s, L, 43.85, 4.5, 8.1, 2 + (m > 1)); wallCabinets(s, 51.15, R, 4.5, 8.1, 2);
+    ceilingCabinets(s, L, 43.85, 4.5, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, 4.5, 2);
     for (const [u, r, h] of [[L + 0.4, 0.24, 0.72], [L + 0.93, 0.2, 0.58], [L + 1.38, 0.17, 0.46]]) { s.lathe('porcelain', u, 0.62, 3, [[0.001, 0], [r * 0.95, 0], [r, 0.05], [r, h], [0.001, h]]); s.rod('board', u, 0.62, 3 + h, 3 + h + 0.07, r * 1.02, 20); s.ball('brass', u, 0.62, 3.1 + h, 0.045); }
     { // stand mixer
       const u = 42.9, v = 0.85; s.round('sage', u - 0.38, u + 0.72, v - 0.36, v + 0.36, 3, 3.12, 0.06); s.round('sage', u - 0.36, u - 0.02, v - 0.2, v + 0.2, 3.1, 3.95, 0.1); s.round('sage', u - 0.42, u + 0.72, v - 0.21, v + 0.21, 3.85, 4.27, 0.18); s.rod('bar', u + 0.42, v, 3.6, 3.9, 0.05); s.lathe('bar', u + 0.42, v, 3.12, [[0.001, 0], [0.18, 0], [0.33, 0.26], [0.35, 0.5], [0.33, 0.5], [0.001, 0.12]]);
@@ -113,10 +118,10 @@ function first(B, F, P, o) {
   B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR)));
 }
 
-// White-backed open shelves, stocked. `s` faces the room.
+// White-backed open shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
 function pantry(F, s, u1, u2) {
-  const r = dice(53), n = 4, w = (u2 - u1) / n, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; s.box('casing', u1, u2, 0, 0.04, 0, 7.6); s.box('casing', u1, u2, 0, D - 0.08, 0, 0.16);
-  for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, 7.58); }
+  const r = dice(53), n = 4, w = (u2 - u1) / n, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1, u2, 0, D - 0.08, 0, 0.16);
+  for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
   for (const z of H) s.box('board', u1, u2, 0.03, D + 0.01, z - 0.07, z);
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {

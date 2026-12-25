@@ -115,7 +115,9 @@ matches the roof trim.
   tucked in, set toward the back wall. Side windows centered.
 - Prep kitchen has no microwave; the owner removed it. A 24" three-drawer base
   cabinet is in its place, right of the dishwasher. The speed oven in the main
-  kitchen is the only microwave.
+  kitchen is the only microwave. Upper cabinets and the pantry shelves across
+  from them both reach the ceiling: 36" doors with short doors above, like the
+  main kitchen, and a top shelf at 7.5 ft left empty because it is out of reach.
 - Pantry 8 ft. Mud room 78" wide (72 to 96); its closet reaches
   into the pantry. Dining room moved 6" left (0 to 36).
 
