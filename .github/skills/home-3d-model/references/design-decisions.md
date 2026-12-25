@@ -106,7 +106,10 @@ matches the roof trim.
   built-in soap dispenser on its left. The hot water faucet belongs in the prep
   kitchen, not here.
 - Fisher & Paykel DD24DT4DX2 dish drawers. Thermador MC30WP speed oven above a
-  PODS301B steam oven, drawn from the maker's front photos. Freezer and
+  PODS301B steam oven, drawn from the maker's front photos. The owner asked
+  for both to be raised 6" for easier opening: steam oven 16.5" to 42.3"
+  above the floor, speed oven 42.6" to 62.2". The open microwave door is
+  about 43" up; go higher only if the owner asks. Freezer and
   refrigerator are behind oak panels, together by default.
 - Dining table 6 ft: two chairs on each long side and one at each end, half
   tucked in, set toward the back wall. Side windows centered.

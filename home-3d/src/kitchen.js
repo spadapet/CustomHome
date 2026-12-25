@@ -184,10 +184,10 @@ export function kitchen(B, plan, o) {
 
   // Freezer and refrigerator behind oak panels, with the ovens between them or at the end by the cooktop wall.
   function tallBank() {
-    const at = 19.5, back = 21.84, a = k - 9, e = 0.06, f = face('-y', at), mid = 2.76, split = 7.02;
+    const at = 19.5, back = 21.84, a = k - 9, e = 0.06, f = face('-y', at), mid = 2.76, split = 7.02, steam = 42.3125, speed = 62.1875, [low, high] = [1.37, 5.22]; // tops of the two ovens in inches, and the bay around them
     box('oakDark', a, k, at + 0.25, back, 0, TOE); f.put('oakAcross', a, k, 0, 0.075, HIGH - 0.1, HIGH);
     const pair = o.fridgePair, o1 = a + e * 2 + 3 + (pair ? 3 + e : 0), o2 = o1 + mid, second = pair ? o1 - e - 3 : o2 + e, w = 0.13, works1 = works(f, at, -1);
-    const cold = open ? [a + e, second].map((x) => [x + 0.02, x + 2.98, TOE + 0.02, split - 0.02]) : [], hot = open ? [[56.1875, 240, 625], [36.3125, 240, 805]].map(([top, p, q]) => [(o1 + o2) / 2 - 1, (o1 + o2) / 2 + 1, top / 12 - (q * 29.75) / 12000, top / 12 - (p * 29.75) / 12000]) : [];
+    const cold = open ? [a + e, second].map((x) => [x + 0.02, x + 2.98, TOE + 0.02, split - 0.02]) : [], hot = open ? [[speed, 240, 625], [steam, 240, 805]].map(([top, p, q]) => [(o1 + o2) / 2 - 1, (o1 + o2) / 2 + 1, top / 12 - (q * 29.75) / 12000, top / 12 - (p * 29.75) / 12000]) : [];
     cut(f, at, -1, 'oak', [a, k, TOE, HIGH], at - back, 0, [...cold, ...hot]); cut(f, at, -1, 'gap', [a + e, k - e, TOE, HIGH - 0.1], 0, 0.004, [...cold, ...hot]);
     cold.forEach((r, i) => works1.cold(r, 2.1, !i, 5 + i * 8)); hot.forEach((r, i) => works1.oven(r, 1.6, i + 1));
     for (const x of [a, a + e + 3, pair ? o1 - e : o2, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
@@ -196,13 +196,13 @@ export function kitchen(B, plan, o) {
       if (open) works1.side(hinge > 0 ? x + GAP : x + 3 - GAP, 0.07, hinge, door); else door();
       f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4);
     }
-    f.drawers(o1, o2, [TOE, 0.87]);
-    f.put('oak', o1, o1 + w, 0, 0.065, 0.87, 4.72); f.put('oak', o2 - w, o2, 0, 0.065, 0.87, 4.72);
-    cut(f, at, -1, 'gap', [o1 + w, o2 - w, 0.87, 4.72], 0, 0.012, hot); f.put('dark', o1 + w + 0.012, o2 - w - 0.012, 0, 0.098, 36.3 / 12, 36.57 / 12);
+    f.drawers(o1, o2, [TOE, low]);
+    f.put('oak', o1, o1 + w, 0, 0.065, low, high); f.put('oak', o2 - w, o2, 0, 0.065, low, high);
+    cut(f, at, -1, 'gap', [o1 + w, o2 - w, low, high], 0, 0.012, hot); f.put('dark', o1 + w + 0.012, o2 - w - 0.012, 0, 0.098, (steam - 0.012) / 12, (steam + 0.258) / 12);
     // Thermador Professional: MC30WP speed oven above the PODS301B steam oven, 1/4 in apart.
-    oven(f, at, (o1 + o2) / 2, 56.1875 / 12, 19.625, 'speedView', [315, 555], [247, 753, 332, 508]);
-    oven(f, at, (o1 + o2) / 2, 36.3125 / 12, 25.8125, 'steamView', [314, 782], [222, 778, 347, 716]);
-    f.doors(o1, o2, 4.72, split, 5.14); f.doors(o1, o2, split, HIGH - 0.1, split + 0.4);
+    oven(f, at, (o1 + o2) / 2, speed / 12, 19.625, 'speedView', [315, 555], [247, 753, 332, 508]);
+    oven(f, at, (o1 + o2) / 2, steam / 12, 25.8125, 'steamView', [314, 782], [222, 778, 347, 716]);
+    f.doors(o1, o2, high, split, high + 0.42); f.doors(o1, o2, split, HIGH - 0.1, split + 0.4);
   }
 
   // One oven face, laid out in the pixels of the maker's front photo: 1000 across is 29 3/4 in, measured from the top left.
