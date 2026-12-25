@@ -42,6 +42,14 @@ test('Bedroom walk-in closets are 16 inches deep with corners left open', option
   }
 });
 
+test('Every bedroom closet has room to hang dresses', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const room of measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name))) {
+    const wide = room.notes.filter(({ kind }) => kind === 'closet').flatMap(({ sections }) => sections).filter(([, kind]) => kind === 'dresses').reduce((sum, [width]) => sum + width, 0);
+    assert.ok(wide * 12 >= 18, `${room.name} has only ${wide * 12} inches`);
+  }
+});
+
 test('Closet doors open out of the closet', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /closet/i.test(name))) {

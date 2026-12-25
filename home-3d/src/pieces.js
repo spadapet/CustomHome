@@ -13,6 +13,7 @@ const CLOTHES = ['cream', 'rust', 'moss', 'couch', 'denim', 'charcoal', 'linen',
 const BASKET = [24 / 12, 14 / 12, 11 / 12];
 export const PANEL = 0.125; // thickness of closet panels
 export const SHELF = 3.45, HIGH = 7; // closet shelves that line up from one section to the next: above the baskets and low rods, and above the high rods
+export const ROD = HIGH - 0.24, SHOES = 1.3; // the high rods, and the shoe shelf under long clothes
 const COVERS = ['rust', 'moss', 'cream', 'denim', 'charcoal', 'leather', 'couch', 'linen'];
 
 // Whole pieces of furniture for one floor. `base` is the floor height and `style` the cabinet hardware.
@@ -209,8 +210,14 @@ export function pieces(B, G, base, style) {
     const f = new THREE.Shape([[-0.11, 0], [0.11, 0], [0.7, -0.24], [0.64, -len], [-0.64, -len], [-0.7, -0.24]].map(([a, b]) => new THREE.Vector2(a, b))), g = new THREE.ExtrudeGeometry(f, { depth: thick, bevelEnabled: false }).translate(0, 0, -thick / 2);
     if (!across) g.rotateY(Math.PI / 2); s.put(m, g, u, v, z, false);
   }
-  function hang(s, a, b, v, z, len, r, set = CLOTHES) {
-    s.put('matteBlack', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = 0.09 + r() * 0.09; if (r() > 0.13) garment(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
+  function dress(s, m, u, v, z, len, thick) { // fitted at the waist, and fuller toward the hem
+    const pts = [[-0.3, 0.02], [-0.2, 0.02], [0, -0.3], [0.2, 0.02], [0.3, 0.02], [0.46, -0.45], [0.36, -1.25], [0.52, -2.2], [0.66, -len], [-0.66, -len], [-0.52, -2.2], [-0.36, -1.25], [-0.46, -0.45]].map(([a, b]) => new THREE.Vector2(a, b));
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: thick, bevelEnabled: false }).translate(0, 0, -thick / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = -p.getY(i); p.setZ(i, p.getZ(i) * (y < 1.3 ? 0.7 : 0.7 + (y - 1.3) / (len - 1.3))); }
+    s.put('brass', new THREE.TorusGeometry(0.07, 0.012, 6, 14), u, v, z + 0.08); s.beam('brass', [u, v - 0.3, z], [u, v + 0.3, z], 0.025); g.computeVertexNormals(); s.put(m, g.rotateY(Math.PI / 2), u, v, z, false);
+  }
+  // Clothes on a rod. With `dresses`, most of them are floor-length dresses that need all of `len`.
+  function hang(s, a, b, v, z, len, r, set = CLOTHES, dresses = false) {
+    s.put('matteBlack', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = (dresses ? 0.12 : 0.09) + r() * 0.09; if (r() > 0.13) (dresses && r() > 0.25 ? dress : garment)(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
   }
   // Chrome wire basket on side runners. `size` is the width, depth and height it is sold by, and the width is also the opening it needs. `v` is its front.
   function wireBasket(s, u, v, z, [w, d, h], fill) {
@@ -235,9 +242,9 @@ export function pieces(B, G, base, style) {
       const pull = () => { const [bw, bd, bh] = BASKET, n = 3, step = (SHELF - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < 11.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, BASKET, (e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); }); };
       s.box(m, q, q + t, 0.005, d, 0, h);
       if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes') { if (r() > 0.45 || kind === 'bins') bins(HIGH, 0.68); else piles(HIGH, 0.7, kind === 'linens'); } if (high && r() > 0.4) bins(HIGH + 1, 0.62); }
-      if (kind === 'long') { hang(s, p, q, rod, HIGH - 0.24, 4.1, r, set); shelf(1.3); pairs(1.3); pairs(0); }
-      if (kind === 'double') { hang(s, p, q, rod, HIGH - 0.24, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); }
-      if (kind === 'combo') { hang(s, p, q, rod, HIGH - 0.24, 2.6, r, set); shelf(SHELF); pull(); }
+      if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, ROD, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); shelf(SHOES); pairs(SHOES); pairs(0); }
+      if (kind === 'double') { hang(s, p, q, rod, ROD, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); }
+      if (kind === 'combo') { hang(s, p, q, rod, ROD, 2.6, r, set); shelf(SHELF); pull(); }
       if (kind === 'baskets') pull();
       if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
       if (kind === 'shelves' || kind === 'linens' || kind === 'bins') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (kind === 'bins') bins(k, 0.85, ['basket', 'charcoal', 'sage']); else if (!i) bins(k, 0.8); else piles(k, 0.9, kind === 'linens'); }); }
@@ -251,9 +258,9 @@ export function pieces(B, G, base, style) {
     const s = spot(x, y, turn), o = spot(x, y, other), r = dice(seed * 131 + 7), t = PANEL, m = 'casing', along = (a, b) => Math.sign([0, 1].reduce((n, i) => n + (a.X(1, 0)[i] - a.X(0, 0)[i]) * (b.X(0, 1)[i] - b.X(0, 0)[i]), 0)), k = along(s, o), far = end ? long - t : long;
     B.note('closet', { floor: G, at: s.X(k * d / 2, d / 2), corner: [long, side], sections: [[far, kind]], long, deep: d, high: h });
     const between = (a, b) => [Math.min(k * a, k * b), Math.max(k * a, k * b)], box = (a, b, v1, v2, z1, z2) => s.box(m, ...between(a, b), v1, v2, z1, z2), shelf = (z, front = d - 0.015, thick = t * 0.8) => { box(0.005, far, 0.005, front, z - thick, z); box(0.005, front, front, side, z - thick, z); };
-    const pile = (p, v, z, w, deep) => folded(s, k * p, v, z, w, deep, 3 + Math.floor(r() * 3), r, set), rod = (z, len) => hang(s, ...between(0.02, far), rodAt(d), z, len, r, set), open = side - d, mid = d + open / 2;
+    const pile = (p, v, z, w, deep) => folded(s, k * p, v, z, w, deep, 3 + Math.floor(r() * 3), r, set), rod = (z, len) => hang(s, ...between(0.02, far), rodAt(d), z, len, r, set, kind === 'dresses'), open = side - d, mid = d + open / 2;
     if (end) box(far, long, 0.005, d, 0, h);
-    shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(HIGH - 0.24, kind === 'long' ? 4.1 : 2.6);
+    shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(ROD, { long: 4.1, dresses: 4.85 }[kind] ?? 2.6);
     if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); handbag(s, k * d * 0.5, mid, SHELF, Math.min(1.05, open - 0.15), pick(r, ['leather', 'rust', 'cream', 'moss'])); }
     for (let p = d + 0.35; p < far - 0.3; p += 0.8) shoes(s, k * p, d * 0.52, 0, pick(r, ['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim']));
     for (let p = 0.75; p < far - 0.45; p += 1.25) pile(p, d * 0.52, HIGH, 1.05, 1); basket(s, ...between(far - 1.3, far - 0.1), 0.14, d - 0.12, HIGH + 1, 0.62); if (open > 1.2) { const e = along(o, s), v = [e * (d + 0.12), e * (side - 0.12)]; basket(o, Math.min(...v), Math.max(...v), 0.14, d - 0.12, HIGH, 0.68); }

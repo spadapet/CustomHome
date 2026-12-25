@@ -227,7 +227,9 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
   on one wall only, and at least 11" of open front on each side of the corner.
-  Never run one wall's clothes behind the next wall's panel.
+  Never run one wall's clothes behind the next wall's panel. Each has a section for
+  dresses and other long clothes, as asked: one high rod with 65 1/2" down to the shoe shelf
+  (the guest room's reaches the floor). Bedrooms 2 to 4 gave up their folded-clothes shelves for it.
 - **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
   the wall, and a desk with a lounge chair and footstool next to it, clear of the
   door swings. The owner did not want swivel armchairs here. Bedroom 2 has a

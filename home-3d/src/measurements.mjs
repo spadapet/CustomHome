@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { measure } from './measure.mjs';
 import { BRICK, CEIL, GARAGE_FLOOR, GRADE, PATIO, STUD } from './plan.js';
-import { HIGH, SHELF } from './pieces.js';
+import { HIGH, ROD, SHELF, SHOES } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, YARD } from './fence.js';
 
@@ -58,9 +58,10 @@ function cabinets(room) {
 const standard = (w) => inch(Math.floor((w + 0.02) / STANDARD) * STANDARD);
 
 // ---- Closets ----
-const INSIDE = { long: 'long hanging', double: 'double hanging', combo: 'hanging over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
-const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}`)).join('<br>');
-const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, combo: 1, double: 2 }[kind] ?? 0));
+const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
+const LONG = (kind) => kind === 'long' || kind === 'dresses';
+const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}${LONG(kind) ? `, ${inch(ROD - SHOES)} from rod to shoe shelf` : ''}`)).join('<br>');
+const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, dresses: 1, combo: 1, double: 2 }[kind] ?? 0));
 
 // The lines in a room's box beyond its size, windows and doors.
 function extras(room, all) {
@@ -101,7 +102,7 @@ function extras(room, all) {
   if (room.name === 'Garage') {
     rows.push(['Floor', `${inch(-GARAGE_FLOOR)} below the house floor`], ['Ceiling', `${feet(CEIL - GARAGE_FLOOR)} above the garage floor`], ['Tool wall', `${feet(TOOLS.wide)} long; shelves ${list(TOOLS.shelves.map(inch))} from the garage floor, ${inch(TOOLS.deep)} deep`], ['Bike shelves', `${feet(BIKE_SHELVES.wide)} long; ${list(BIKE_SHELVES.shelves.map(inch))} from the garage floor, ${inch(BIKE_SHELVES.deep)} deep`]);
   }
-  const closets = get('closet'); if (closets.length) { const hang = sum(closets, rods); rows.push(['Closet shelving', closets.map((c) => `${feet(c.long)} long, ${inch(c.deep)} deep`).join('<br>')]); if (hang) rows.push(['Hanging rod', `${feet(hang)} in all`]); }
+  const closets = get('closet'); if (closets.length) { const hang = sum(closets, rods); rows.push(['Closet shelving', closets.map((c) => `${feet(c.long)} long, ${inch(c.deep)} deep`).join('<br>')]); if (hang) rows.push(['Hanging rod', `${feet(hang)} in all`]); const long = sum(closets, (c) => sum(c.sections, ([w, kind]) => (LONG(kind) ? w : 0))); if (long) rows.push(['For long clothes', `${feet(long)} of that`]); }
   return rows;
 }
 
