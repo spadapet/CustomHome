@@ -64,7 +64,7 @@ These have their own coordinates. Check them after moving a wall:
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
 - `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, deck, dropSteps, undermount,
-  fridgePair, wrapWalk, sideEgress. Each has a level, title, default and the view its Show button uses.
+  fridgePair, wrapWalk, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Roof cap: `knee = half * pitch <= rise ? half : (rise - half * 3/12) / (pitch - 3/12)`.
 - The roof angle changes the main roof and the dormer gables. A gable's slope is
@@ -85,7 +85,7 @@ These have their own coordinates. Check them after moving a wall:
 - `basement.js`: everything below the house except its walls, stairs and doors, which are drawn with
   the other floors' in `house.js` and `doors.js`. Groups `f0`, `cap0` and `furn0`; the Basement button shows only those. Joists, ducts and
   ceilings are in `lids`, so they appear only during a walk.
-- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one). `holes` cuts them out of the lawn and the pavers; the
+- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` off removes one; `slits` in `plan.js` are the windows without wells). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`), or is split around them and `BED_WELL` (`layout` in `garden.js`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each

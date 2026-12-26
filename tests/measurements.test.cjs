@@ -64,16 +64,17 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
 
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {
   const [{ measure }, { wellsOf }, { FLOOR0, GRADE, CEIL }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
-  for (const sideEgress of [true, false]) {
-    const { P, rooms, windows: every } = measure({ sideEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
+  for (const [sideEgress, recEgress] of [[true, true], [false, true], [true, false], [false, false]]) {
+    const { P, rooms, windows: every } = measure({ sideEgress, recEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
     assert.equal(windows.length, wells.length);
+    assert.equal(rooms.find(({ name }) => name === 'Rec room').windows.filter(({ s }) => FLOOR0 + s >= GRADE + 0.1).length, recEgress ? 0 : 4, 'a row of high windows takes the place of the way out');
     assert.ok(all.length > windows.length && all.every(({ s, h }) => h > s && h <= CEIL));
     for (const { a, b, s } of windows) {
       const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
       assert.ok(well, `no well around the window at ${a}`);
       if (well.ladder) assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
     }
-    const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells[1];
+    const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells.at(-1);
     assert.ok(own && well.ladder && well.a < own.a && well.b > own.b && well.side === (sideEgress ? 'S' : 'E'), 'bedroom 5 needs its own way out');
   }
 });

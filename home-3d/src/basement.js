@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { CEIL, CEIL0, FLOOR0 } from './plan.js';
+import { CEIL, CEIL0, FLOOR0, HEARTH } from './plan.js';
 import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
+import { tub } from './rooms.js';
 import { stations } from './stations.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 44.6; // the unfinished room from y to y, and the middle of the duct that crosses it
@@ -10,7 +11,7 @@ const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40
 // The basement below the house: a rec room, bedroom 5 with its closet and bath, a closet under the stairs, and one unfinished room for storage and the furnace. The empty corner beside the stairs is kept for a kitchen later.
 export function basement(B, P, o) {
   const F = pieces(B, 'furn0', FLOOR0, o.hardware);
-  shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P); bedroom(B, F, o); storage(B, F);
+  shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P, o); bedroom(B, F, o); storage(B, F);
 }
 
 function shell(B, { d, dz }, o) {
@@ -45,11 +46,12 @@ function furnace({ spot }) {
   const q = spot(2, 50); q.rod('matteBlack', 0, 0, 0.001, 0.06, 0.8, 24); q.rod('pearl', 0.2, 0, 0.06, 8.4, 0.08);
 }
 
-function recRoom(B, F, { d, dz, int0 }) {
+function recRoom(B, F, { d, dz, int0 }, o) {
   const { spot } = F;
-  B.section('rec room', [], () => {
-    F.patternRug(4.2, 14, 6.6, 15.4); F.mediaConsole(0.92, 10.95, RIGHT, 6.1, 75); F.sofa(15.2, 10.95, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch', accents: ['denim', 'cream', 'rust'] }); F.swivel(8.2, 4.6, FLOOR0, 0.35, 'rust'); F.tree(2.3, 1.95, 6);
-    B.slim(() => { const s = spot(8.4, 10.95); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); F.stack(s, 0.1, 0.8, 1.38, dice(31), 3); F.pot(s, -0.1, -0.7, 1.38, 0.18, 'porcelain'); s.round('basket', -0.6, 0.6, -1.2, 1.2, 0.43, 0.95, 0.06); });
+  B.section('rec room', [o.recEgress], () => {
+    const tv = o.recEgress ? 10.95 : HEARTH; // in the middle of the row of high windows
+    F.patternRug(4.2, 14, tv - 4.4, tv + 4.4); F.mediaConsole(0.92, tv, RIGHT, 6.1, 75); F.sofa(15.2, tv, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch', accents: ['denim', 'cream', 'rust'] }); F.swivel(8.2, 4.6, FLOOR0, 0.35, 'rust'); F.tree(2.3, 1.95, 6);
+    B.slim(() => { const s = spot(8.4, tv); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); F.stack(s, 0.1, 0.8, 1.38, dice(31), 3); F.pot(s, -0.1, -0.7, 1.38, 0.18, 'porcelain'); s.round('basket', -0.6, 0.6, -1.2, 1.2, 0.43, 0.95, 0.06); });
     B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); });
     F.art(spot(32, 8.6, LEFT), 'sea', 2.6, 1.9, 5.3); F.art(spot(32, 11.8, LEFT), 'hills', 2.6, 1.9, 5.3);
     foosball(B, F, spot(24.6, 12.2, RIGHT)); stations(B, F);
@@ -106,7 +108,7 @@ function bedroom(B, F, o) {
     F.closetCorner(55.08, 9, REAR, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 104 }); F.closet(49.55, 9, REAR, [[2.255, 'shoes']], { d: WALK_IN, seed: 105 }); F.bench(50, 5.5, FRONT, 2.6, 'boucle', 1.3);
   });
   B.section('bath 5', [o.hardware], () => {
-    F.toilet(2.4, 31.66, FRONT); F.vanity(5.45, 31.66, FRONT, 3, 1.75, [0]); F.shower(0.92, 7.1, 37, 40.05, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [7.1, 38.5, LEFT] }); F.towel(spot(0.92, 35.3, RIGHT), 0, 1.6, 4.2); F.rug(4, 6.7, 33.9, 35.5, 'cream', 'linen');
+    F.toilet(2.4, 31.66, FRONT); F.vanity(5.45, 31.66, FRONT, 3, 1.75, [0]); tub(F, spot(0, 40.05, REAR), -7.1, -0.92, { front: 32 / 12, alcove: true }); F.towel(spot(0.92, 35.3, RIGHT), 0, 1.6, 4.2); F.rug(4, 6.7, 33.9, 35.5, 'cream', 'linen');
   });
 }
 

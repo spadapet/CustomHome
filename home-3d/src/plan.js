@@ -35,6 +35,7 @@ export const OPTIONS = [
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [34.6, 1.9, 2.7], from: [33.2, 8, 6.8] },
   { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', on: true, at: [34.25, 19.5, 3.9], from: [32.6, 6, 7.4] },
   { id: 'sideEgress', level: '0', title: 'Basement bedroom window on the side', on: true, at: [43.5, 9.5, -8], from: [36, 27, 18] },
+  { id: 'recEgress', level: '0', title: 'Egress window in the basement living area', on: true, at: [2, 10.5, -7.5], from: [21, 17, 5] },
 ];
 export const MUD = { min: 72, max: 96, start: 78 }; // mud room width in inches; the plan has 6'-0"
 export const DINE = { min: 0, max: 36, start: 6 }; // how far the dining room moves toward the fireplace, in inches
@@ -55,11 +56,13 @@ const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
 // The furnace room's wall carries straight on to the right side of the house, as marked on the plan, which makes one big storage room of everything in front of it.
-const SLIT = { ...win(34, 37, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true }; // the bath's window, between the walk outside and the ceiling
+// High basement windows on the left, around the given middles, between the walk outside and the ceiling: one in the bath, and a row in the rec room when it has no egress window.
+// The outer two of the row are below the middles of the family room's windows.
+const slits = (o) => [...(o.recEgress ? [] : [-6.7, -6.7 / 3, 6.7 / 3, 6.7].map((k) => HEARTH + k)), 35.5].map((c) => ({ ...win(c - 1.5, c + 1.5, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true }));
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
-    at('N', 0.34, 0.33, 51.66, [egress(3.3, 5.95, 1), SLIT]),
+    at('N', 0.34, 0.33, 51.66, [...(o.recEgress ? [egress(3.3, 5.95, 1)] : []), ...slits(o)]),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
     at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
     at('E', 0.33, 31.09 - d, 55.66, o.sideEgress ? [] : [egress(36.7, 40.8, 2)], { e0: -0.92 }),
@@ -95,7 +98,7 @@ export function buildPlan(o) {
   const landing = win(24.33, 28.84, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: [{ ...SLIT, s: SLIT.s + FLOOR0, h: SLIT.h + FLOOR0 }], ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits(o).map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [opens(win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), SIDES), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8 }] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.59 - d, 3)] },
@@ -227,5 +230,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { sideEgress: o.sideEgress, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { sideEgress: o.sideEgress, recEgress: o.recEgress, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

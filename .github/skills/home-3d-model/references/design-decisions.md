@@ -28,15 +28,18 @@ anything under "Removed or rejected".
 - **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms). By default its window is on the garage side (the
   `sideEgress` option), so that the garden can be larger: the room takes in the old walk-in closet, with the desk and love seat by the window and no
   bookcase, and has a walk-in closet 4'-8" deep across its front end, with one door near the right corner, where the owner drew it. Turned off, the window is at the back and
-  the old closet returns. Both closets follow the closet rules below. The wall taken out may carry the floor above, so the engineer must check it. **Bath 5** has a tub-size shower with a high window.
+  the old closet returns. Both closets follow the closet rules below. The wall taken out may carry the floor above, so the engineer must check it. **Bath 5** has a tub instead of the shower, as the owner asked, 32" deep and
+  built in like the master bath's; the hand shower on its end wall was chosen here. It has a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.
 - **Kept empty:** the corner behind the stairs, for a kitchen later. The owner had the closet there removed; put nothing in it.
 - **No posts:** the owner wants to try without them, so the engineer must size the first floor's beams for that.
 - **Windows:** the rec room and bedroom windows are ways out (sill 3'-6", well 36" clear, ladder, grate that
-  opens from inside); the bath's (`SLIT`) has no well, as the owner asked, so it is a fixed strip about 6" high
+  opens from inside); the bath's (`slits`) has no well, as the owner asked, so it is a fixed strip about 6" high
   between the walk outside and the ceiling. The bedroom's well on the side sits in the pavers behind the cans, under a flat grate, with over 6 ft beside it. A taller one needs a shallow well or lower ground. The builder should confirm all of it.
+  With `recEgress` off, the rec room's way out and its well are replaced by a row of four strips like the bath's, where the owner marked them. The middle two
+  are under the family room fireplace's brick bump-out, which then stops on a stone ledge above them instead of reaching the ground, so it must hang from the wall.
 - The finished part counts in the whole-house total; the storage and furnace room does not.
 
 ## Outside

@@ -257,10 +257,17 @@ function second(B, F, P, o) {
 
 const sideTable = (F, s) => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); });
 function linenCabinet(s) { const f = s.cab(1.0, { fill: 'linens' }); f.body(-1.05, 1.05, 0.3, 7.4); s.box('oakDark', -1.02, 1.02, 0.02, 0.8, 0, 0.32); f.gap(-1.04, 1.04, 0.32, 7.38); f.doors(-1.05, 1.05, 2.1, 7.38, 3.6); f.drawers(-1.05, 1.05, [0.32, 1.22, 2.1]); }
-// Built-in tub in a tiled alcove. `u1` is the shower end, where a tiled wall stands as tall as the shower glass.
-function tub(F, s, u1, u2) {
-  const h = 1.78, t = 0.1, front = 2.46, w = 0.35, a = u1 + w, mid = (a + u2) / 2, half = (u2 - a) / 2 - 0.3, v1 = 0.42, v2 = front - 0.24, H = 7;
-  F.note('tub', { at: s.X(mid, front + 0.3), long: u2 - a, deep: front, rim: h, tile: H }); s.box('wallTile', u1, a, 0, front, 0, H); s.box('quartz', u1 - 0.02, a + 0.02, 0, front + 0.02, H, H + 0.08);
+// Built-in tub in a tiled alcove. `u1` is the shower end, where a tiled wall stands as tall as the shower glass. In an `alcove` that end is a wall of the room, with a hand shower on it.
+export function tub(F, s, u1, u2, { front = 2.46, alcove = false } = {}) {
+  const h = 1.78, t = 0.1, w = alcove ? 0 : 0.35, a = u1 + w, mid = (a + u2) / 2, half = (u2 - a) / 2 - 0.3, v1 = 0.42, v2 = front - 0.24, H = 7;
+  F.note('tub', { at: s.X(mid, front + 0.3), long: u2 - a, deep: front, rim: h, tile: H });
+  if (!alcove) { s.box('wallTile', u1, a, 0, front, 0, H); s.box('quartz', u1 - 0.02, a + 0.02, 0, front + 0.02, H, H + 0.08); }
+  else {
+    const c = (v1 + v2) / 2, x = a + 0.13; s.box('wallTile', a, a + 0.03, 0.03, front, h, H); s.box('quartz', a, a + 0.05, 0, front, H, H + 0.05);
+    s.beam('brass', [x, c, 3.7], [x, c, 6], 0.045); for (const z of [3.8, 5.9]) s.beam('brass', [a + 0.03, c, z], [x, c, z], 0.05); s.beam('brass', [x, c, 5.45], [x + 0.2, c, 5.7], 0.07); s.beam('brass', [x + 0.17, c, 5.76], [x + 0.24, c, 5.64], 0.26);
+    const hose = [[x + 0.03, c, 5.45], [x + 0.16, c - 0.12, 4.4], [x + 0.17, c - 0.24, 3.3], [x + 0.08, c - 0.36, 2.95], [a + 0.05, c - 0.4, 3.2]]; for (let i = 1; i < hose.length; i++) s.beam('brass', hose[i - 1], hose[i], 0.035);
+    s.box('brass', a + 0.03, a + 0.06, c - 0.5, c - 0.3, 3.1, 3.3);
+  }
   s.box('wallTile', a, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H); for (const [p, q, d1, d2] of [[a, u2, 0, 0.05], [u2 - 0.05, u2, 0, front]]) s.box('quartz', p, q, d1, d2, H, H + 0.05);
   s.box('wallTile', a, u2, front - 0.1, front, 0, h);
   // Stone deck with a rounded opening, and the tub hanging in it.
