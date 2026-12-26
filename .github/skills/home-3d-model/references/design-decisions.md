@@ -20,8 +20,10 @@ anything under "Removed or rejected".
 
 - Same extent as the house without the garage and porch, 9 ft ceilings, the wall color of the other floors, white trim.
   Luxury vinyl with the look of the hardwood upstairs, so it uses the same `wood` material. Bath in tile.
-- **Rec room** with a TV corner, foosball, ping-pong, two arcade cabinets, a card table in the
+- **Rec room** with a TV corner, foosball, two arcade cabinets, a card table in the
   bump-out under the dining room and a reading corner. The furnishing was chosen here.
+  Instead of a ping-pong table the owner wants a sewing table and a haircut station (`STATIONS`), on the right wall where
+  he marked them. The middle of the room stays open.
 - **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms) and a walk-in closet that follows the
   closet rules below. **Bath 5** has a tub-size shower with a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside

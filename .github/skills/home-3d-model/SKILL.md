@@ -84,6 +84,7 @@ commit so the next session starts with the truth.
 | `garden.js` | Vegetable garden and the walkway around the back corner |
 | `airconditioners.js` | The two air conditioners behind the pantry |
 | `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |
+| `stations.js` | The rec room's sewing table and haircut station |
 | `doors.js` | Every hinged door, closed or open, and lifting the garage doors |
 | `garage.js` | Garage door styles |
 | `frontdoors.js` | Front door styles, their opening, frame and hardware |

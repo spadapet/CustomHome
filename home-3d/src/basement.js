@@ -3,6 +3,7 @@ import { CEIL, CEIL0, FLOOR0 } from './plan.js';
 import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
+import { stations } from './stations.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 44.6; // the unfinished room from y to y, and the middle of the duct that crosses it
 
@@ -52,7 +53,7 @@ function recRoom(B, F, { d, dz, int0 }) {
     B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); });
     F.bookcase(31.59, 10.2, LEFT, { w: 7, h: 2.8, rows: 2, cols: 3, seed: 81 }); F.art(spot(31.59, 8.6, LEFT), 'sea', 2.6, 1.9, 5.3); F.art(spot(31.59, 11.8, LEFT), 'hills', 2.6, 1.9, 5.3);
     arcade(B, spot(31.59, 15.8, LEFT), 'denim', 'apple'); arcade(B, spot(31.59, 18.5, LEFT), 'charcoal', 'lemon');
-    foosball(B, F, spot(24.6, 12.2, RIGHT)); pingPong(B, spot(25, 29.6));
+    foosball(B, F, spot(24.6, 12.2, RIGHT)); stations(B, F);
     F.rug(26.6, 31.4, 35.4, 39.8, 'moss', 'charcoal'); beanbag(B, spot(30.2, 38.6, -2.5), 'denim'); beanbag(B, spot(27.9, 38.2, 2.9), 'rust'); F.bookcase(24.4, 40.05, REAR, { w: 3.2, h: 4.6, rows: 3, seed: 83, kids: true }); F.art(spot(29.2, 40.05, REAR), 'arches', 2.6, 2.2, 5.4);
     F.bench(18.8, 40.05, REAR, 4, 'leather'); F.art(spot(18.8, 40.05, REAR), 'hills', 3, 2, 5.4);
   });
@@ -71,15 +72,6 @@ function recRoom(B, F, { d, dz, int0 }) {
   B.section('basement closet', [int0], () => {
     const y1 = int0.find((w) => w[0] === 'x' && w[1] === 26.41)[2], w = 31.24 - y1; F.closet(7.6, y1 + w / 2, RIGHT, [[w - 2 * PANEL, 'bins']], { d: WALK_IN, h: 6.3, seed: 91 });
   });
-}
-
-function pingPong(B, s) {
-  B.slim(() => {
-    s.round('denim', -2.5, 2.5, -4.5, 4.5, 2.41, 2.5, 0.015); const line = (u1, u2, v1, v2) => s.box('pearl', u1, u2, v1, v2, 2.5, 2.505); for (const e of [-1, 1]) { line(e * 2.45 - 0.04, e * 2.45 + 0.04, -4.5, 4.5); line(-2.5, 2.5, e * 4.45 - 0.04, e * 4.45 + 0.04); } line(-0.012, 0.012, -4.4, 4.4);
-    for (const v of [-3, -0.6, 0.6, 3]) for (const u of [-1.9, 1.9]) s.beam('metal', [u, v, 0], [u, v, 2.42], 0.12); for (const v of [-3, -0.6, 0.6, 3]) s.beam('metal', [-1.9, v, 2.33], [1.9, v, 2.33], 0.12);
-  });
-  for (const u of [-2.9, 2.9]) s.beam('matteBlack', [u, 0, 2.42], [u, 0, 3.02], 0.06); s.beam('pearl', [-2.9, 0, 2.99], [2.9, 0, 2.99], 0.05); for (let i = 0; i <= 5; i++) s.box('matteBlack', -2.9, 2.9, -0.004, 0.004, 2.54 + i * 0.08, 2.548 + i * 0.08); for (let i = 0; i <= 58; i++) s.box('matteBlack', -2.9 + i * 0.1, -2.892 + i * 0.1, -0.004, 0.004, 2.52, 2.98);
-  for (const [u, v, m, t] of [[1.1, 3.6, 'apple', 0.5], [-1.2, -3.5, 'matteBlack', 2.6]]) { s.rod(m, u, v, 2.505, 2.545, 0.26, 24); s.beam('oak', [u, v, 2.53], [u + Math.sin(t) * 0.5, v + Math.cos(t) * 0.5, 2.53], 0.1, 0.05); } s.ball('orange', 0.5, 3.2, 2.57, 0.065);
 }
 
 function foosball(B, F, s) {
