@@ -49,7 +49,7 @@ function furnace({ spot }) {
 function recRoom(B, F, { d, dz, int0 }, o) {
   const { spot } = F;
   B.section('rec room', [o.recEgress], () => {
-    const tv = o.recEgress ? 10.95 : HEARTH; // in the middle of the row of high windows
+    const tv = o.recEgress ? 10.95 : HEARTH; // in the middle between the two high windows
     F.patternRug(4.2, 14, tv - 4.4, tv + 4.4); F.mediaConsole(0.92, tv, RIGHT, 6.1, 75); F.sofa(15.2, tv, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch', accents: ['denim', 'cream', 'rust'] }); F.swivel(8.2, 4.6, FLOOR0, 0.35, 'rust'); F.tree(2.3, 1.95, 6);
     B.slim(() => { const s = spot(8.4, tv); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); F.stack(s, 0.1, 0.8, 1.38, dice(31), 3); F.pot(s, -0.1, -0.7, 1.38, 0.18, 'porcelain'); s.round('basket', -0.6, 0.6, -1.2, 1.2, 0.43, 0.95, 0.06); });
     B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); });

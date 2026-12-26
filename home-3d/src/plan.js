@@ -59,7 +59,7 @@ const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) 
 // The furnace room's wall carries straight on to the right side of the house, as marked on the plan, which makes one big storage room of everything in front of it.
 // High basement windows on the left, around the given middles, between the walk outside and the ceiling: one in the bath, and a row in the rec room when it has no egress window.
 // The outer two of the row are below the middles of the family room's windows.
-const slits = (o) => [...(o.recEgress ? [] : [-6.7, -6.7 / 3, 6.7 / 3, 6.7].map((k) => HEARTH + k)), 35.5].map((c) => ({ ...win(c - 1.5, c + 1.5, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true }));
+const slits = (o) => [...(o.recEgress ? [] : [-6.7, 6.7].map((k) => HEARTH + k)), 35.5].map((c) => ({ ...win(c - 1.5, c + 1.5, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true }));
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[

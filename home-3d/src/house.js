@@ -459,13 +459,11 @@ export function createHouse(materials) {
     B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('yard', [o.wrapWalk, o.walkSteps, o.sideEgress, o.recEgress], () => yard(B, P, o.wrapWalk, o.walkSteps)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, o.walkSteps], () => patio(B, P, o.walkSteps)); B.section('garden path', [P.d, P.dz, o.sideEgress], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);
-    B.section('fireplace bump-out', [o.recEgress], () => { // on the left wall; it stops on a ledge above the basement's row of high windows
-      const cap = (z1, z2) => B.box('f1', 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, z1, z2); cap(8.2, 8.5); if (!o.recEgress) cap(-0.9, -0.7);
-      B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, o.recEgress ? GRADE - 0.15 : -0.7, 8.2);
-    });
     B.section('porch', [], () => {
       porch(B, low);
       B.box('roofLow', 'brick', 0, 32.92, 51.66, 52, CEIL, 10.3); // front wall behind the porch roof
+      // Fireplace bump-out on the left wall.
+      B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, 8.2, 8.5);
       shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[56, 'brick']]);
     });
     B.section('mailbox', [], () => mailbox(B));
