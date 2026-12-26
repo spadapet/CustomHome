@@ -111,7 +111,7 @@ anything under "Removed or rejected".
   the posts reach 2 to 3" over it. The sidewalk (5 ft wide, 1 ft outside the line), grass, curbs and road come from the county's map and aerial photo, and the driveway
   runs out to the road. Do not write the address in the project. Setbacks have not been checked.
 - **Sizes on the elevations:** the owner wants the house's own sizes there, not the patio or pavers. `dimensions.js` gives them, on the outside of the brick:
-  below, the parts, the house and the house with its porch; above, the upstairs walls and the roof edges; at the left, the heights.
+  below, the parts, the house and the house with its porch, and on the front, as he asked, the distance to the property line on each side; above, the upstairs walls and the roof edges; at the left, the heights.
 - **Lot coverage:** the owner asked for it under House size. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
   The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.
   Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft, but count the rest of the garage roof's reach past the doors. That puts

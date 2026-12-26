@@ -333,14 +333,15 @@ function drawMarks() {
   line(P(-e - 4.5, GRADE), P(-e - 4.5, house.ridge)); write(feet(house.ridge - GRADE), 2, -e - 4.5, (GRADE + house.ridge) / 2, Math.PI / 2);
   // Rows of widths or depths. Plan feet run the other way in the rear and right views.
   const across = (q) => (q - (side ? 26 : 28)) * (side ? sgn : v.dir[2]);
-  const draw = ({ at, names }, z) => {
+  const draw = ({ at, names, half }, z) => {
     line(P(across(at[0]), z), P(across(at.at(-1)), z)); for (const q of at) line(P(across(q), z - 0.7), P(across(q), z + 0.7));
     names.forEach((text, i) => {
-      const u = (across(at[i]) + across(at[i + 1])) / 2, size = feet(at[i + 1] - at[i]);
+      const u = (across(at[i]) + across(at[i + 1])) / 2, size = feet(at[i + 1] - at[i], half);
       if (names.length > 1) { write(size, 1.9, u, z); if (text) write(text, 1.5, u, z - 1.7); } else write(`${text}  ${size}`, 2, u, z);
     });
   };
   rows.below.forEach((r, i) => draw(r, GRADE - (i ? 3.3 + i * 3.2 : 2.7)));
+  for (const q of rows.lot ?? []) line(P(across(q), GRADE - 2.7), P(across(q), GRADE));
   rows.above.forEach((r, i) => draw(r, house.ridge + 2.6 + i * 3.2));
 }
 

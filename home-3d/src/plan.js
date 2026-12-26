@@ -28,7 +28,7 @@ export const RECESS = 18.05; // near side of the garage door recess in the mud r
 export const CUBBY = 43.61; // front of the mud room cubbies, in line with the closet's side wall
 export const HEARTH = 11.21; // middle of the fireplace, centered between its two windows; the plan draws it 4" closer to the rear
 
-export const feet = (v) => { const n = Math.round(Math.abs(v) * 12); return `${Math.floor(n / 12)}'-${n % 12}"`; };
+export const feet = (v, half = false) => { const h = half ? Math.round(Math.abs(v) * 24) : Math.round(Math.abs(v) * 12) * 2, n = Math.floor(h / 2); return `${Math.floor(n / 12)}'-${n % 12}${h % 2 ? ' 1/2' : ''}"`; }; // to the inch, or to the half inch
 
 // `at` and `from` are [x, y, z] for the Show button. `level` is the floor view it opens. One with `needs` can only be chosen while that other option is on.
 export const OPTIONS = [

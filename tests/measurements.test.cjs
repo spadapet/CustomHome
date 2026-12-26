@@ -143,16 +143,16 @@ test('Everything flat outdoors is counted as paving or known not to be', options
   }
 });
 
-test('The sizes on the elevations are of the house, without the patio, and follow the dining room', options, async () => {
+test('The sizes on the elevations are of the house, without the patio, and follow the dining room, and the front has the space to the property lines', options, async () => {
   const [{ dimensions }, { feet }, THREE, { createHouse, defaults }] = await Promise.all([load('dimensions.js'), load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const sizes = (chosen) => {
     house.update({ ...defaults(), ...chosen }, 54, 34);
-    return Object.fromEntries(Object.entries(dimensions(house)).map(([view, { below }]) => [view, below.map(({ at }) => at.slice(1).map((q, i) => feet(q - at[i])).join(' '))]));
+    return Object.fromEntries(Object.entries(dimensions(house)).map(([view, { below }]) => [view, below.map(({ at, half }) => at.slice(1).map((q, i) => feet(q - at[i], half)).join(' '))]));
   };
   const plain = sizes({});
   assert.deepEqual(plain, {
-    front: ['32\'-11" 23\'-1"', '56\'-0"'],
+    front: ['9\'-10 1/2" 32\'-11" 23\'-1" 9\'-1 1/2"', '56\'-0"'],
     rear: ['15\'-2" 15\'-10" 25\'-0"', '56\'-0"'],
     left: ['5\'-0" 52\'-0" 5\'-0"', '57\'-0"', '62\'-0"'],
     right: ['5\'-0" 47\'-0" 5\'-0" 5\'-0"', '57\'-0"', '62\'-0"'],
@@ -163,5 +163,5 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   const corners = (group, name, axis, shift) => house.groups[group].children.filter((m) => m.name === name).flatMap((m) => [...m.geometry.attributes.position.array].filter((_, i) => i % 3 === axis).map((v) => v + shift));
   const [x, y, x2, y2] = [['f1', 'walls 1: brick', 0, 28], ['f1', 'walls 1: brick', 2, 26], ['f2', 'walls 2: brick', 0, 28], ['f2', 'walls 2: brick', 2, 26]].map((a) => corners(...a));
   const { front, rear, right } = dimensions(house), stands = (set, points) => { for (const q of points) assert.ok(set.some((v) => Math.abs(v - q) < 0.05), `no wall at ${q}`); };
-  stands(x, [...front.below[0].at, ...rear.below[0].at]); stands(y, right.below[0].at.slice(0, -1)); stands(x2, rear.above[0].at); stands(y2, right.above[0].at);
+  stands(x, [...front.below[0].at.slice(1, -1), ...rear.below[0].at]); stands(y, right.below[0].at.slice(0, -1)); stands(x2, rear.above[0].at); stands(y2, right.above[0].at);
 });
