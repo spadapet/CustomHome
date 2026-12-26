@@ -12,7 +12,7 @@ import { baseboards } from './baseboards.js';
 import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
-import { vegetables, gardenPath } from './garden.js';
+import { vegetables, gardenPath, OUTER } from './garden.js';
 import { airConditioners } from './airconditioners.js';
 import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
@@ -345,16 +345,16 @@ function lawn(B, P) {
 
 const NOTCH = [2.3, 54.95]; // the porch's side steps are cut this far in, and this far forward
 // Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps.
-function yard(B, P, wrap) {
+function yard(B, P, wrap, walkSteps) {
   B.box('base', 'drive', 33.4, 55.6, 47, 82, GRADE - 0.3, GRADE + 0.08);
   // Front walk: out from the porch steps, then right to the driveway.
   const w = new THREE.Shape(), e = -SIDE_WALK, y = 57, r = 5.1; w.moveTo(14.1, 59.3); w.lineTo(19.1, 59.3); w.lineTo(19.1, 60.6); w.absarc(20.6, 60.6, 1.5, Math.PI, Math.PI / 2, true); w.lineTo(33.4, 62.1); w.lineTo(33.4, 66.6);
   if (!wrap) { w.lineTo(20.1, 66.6); w.absarc(20.1, 60.6, 6, Math.PI / 2, Math.PI, false); }
   // Side pavers: from the garage side of the house to the fence behind the gate, as wide as the gate in front of it, then left to the driveway.
   const { y: at, b: far } = GATES[0], v = new THREE.Shape(); v.moveTo(56, 0); v.lineTo(PAVED, 0); v.lineTo(PAVED, at); v.lineTo(far, at); v.lineTo(far, 49.7); v.absarc(far - 3, 49.7, 3, 0, Math.PI / 2, false); v.lineTo(55.6, 52.7); v.lineTo(55.6, 47); v.lineTo(56, 47);
-  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then out to the pavers by the fence beside the basement window and the back porch steps.
-  const back = PATIO.y - 2.5, l = wrap ? w : new THREE.Shape(); if (wrap) { l.lineTo(e + 9.6, 66.6); l.absarc(e + 9.6, y, 9.6, Math.PI / 2, Math.PI, false); } else { l.moveTo(0, NOTCH[1]); l.lineTo(e + 3.6, NOTCH[1]); l.absarc(e + 3.6, NOTCH[1] - 3.6, 3.6, Math.PI / 2, Math.PI, false); }
-  const c = STRIP.inner.left, k = (e - c) / 2; l.lineTo(e, 10 + k); l.absarc(e - k, 10 + k, k, 0, -Math.PI, true); l.lineTo(c, back - 1.5); l.absarc(c + 1.5, back - 1.5, 1.5, Math.PI, Math.PI / 2, true); l.lineTo(-2.5, back); l.lineTo(-2.5, 0); l.lineTo(0, 0);
+  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then out to the pavers by the fence beside the basement window and the back porch or its steps.
+  const [foot, back] = walkSteps ? [0, PATIO.y - 0.1] : [-2.5, PATIO.y - 2.5], l = wrap ? w : new THREE.Shape(); if (wrap) { l.lineTo(e + 9.6, 66.6); l.absarc(e + 9.6, y, 9.6, Math.PI / 2, Math.PI, false); } else { l.moveTo(0, NOTCH[1]); l.lineTo(e + 3.6, NOTCH[1]); l.absarc(e + 3.6, NOTCH[1] - 3.6, 3.6, Math.PI / 2, Math.PI, false); }
+  const c = STRIP.inner.left, k = (e - c) / 2; l.lineTo(e, 10 + k); l.absarc(e - k, 10 + k, k, 0, -Math.PI, true); l.lineTo(c, back - 1.5); l.absarc(c + 1.5, back - 1.5, 1.5, Math.PI, Math.PI / 2, true); l.lineTo(foot, back); l.lineTo(foot, 0); if (foot) l.lineTo(0, 0);
   if (wrap) { l.lineTo(0, y); l.absarc(r, y, r, Math.PI, Math.PI / 2, true); l.lineTo(12.6, y + r); l.absarc(12.6, y + r - 1.5, 1.5, Math.PI / 2, 0, true); } // back along the porch, in front of the shrubs
   for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
@@ -368,12 +368,13 @@ function yard(B, P, wrap) {
   for (const y of [14, 23, 32]) shrub(B, e - k, y, 0.85 + 0.08 * Math.sin(y)); shrub(B, -6.4, 45, 1.47); // three in the grass between the walk and the pavers by the fence
 }
 
-// Back porch, with steps around all three open sides.
-function patio(B, P) {
+// Back porch, with steps around all three open sides, or with `walkSteps` only at the end of the walk behind the house and as wide as it.
+function patio(B, P, walkSteps) {
   const px = PATIO.x - P.d, py = PATIO.y, right = px + 0.34;
   B.box('site', 'paver', -0.1, px, py - 0.1, 0, GRADE - 0.3, -0.3);
   B.box('site', 'paver', px, right, py - 0.1, -5 + P.dz, GRADE - 0.3, -0.3);
   for (const [d, z] of [[1.2, -0.83], [2.4, -1.37]]) {
+    if (walkSteps) { B.box('site', 'paver', right + d - 1.2, right + d, OUTER, -5 + P.dz, GRADE - 0.3, z); continue; }
     B.box('site', 'paver', -0.1 - d, right + d, py - 0.1 - d, py - 0.1 - d + 1.2, GRADE - 0.3, z);
     B.box('site', 'paver', -0.1 - d, -0.1 - d + 1.2, py - 0.1 - d + 1.2, 0, GRADE - 0.3, z);
     B.box('site', 'paver', right + d - 1.2, right + d, py - 0.1 - d + 1.2, -5 + P.dz, GRADE - 0.3, z);
@@ -456,7 +457,7 @@ export function createHouse(materials) {
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => { ceilings(B, o, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('yard', [o.wrapWalk, o.sideEgress, o.recEgress], () => yard(B, P, o.wrapWalk)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
+    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('yard', [o.wrapWalk, o.walkSteps, o.sideEgress, o.recEgress], () => yard(B, P, o.wrapWalk, o.walkSteps)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, o.walkSteps], () => patio(B, P, o.walkSteps)); B.section('garden path', [P.d, P.dz, o.sideEgress], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);
     B.section('fireplace bump-out', [o.recEgress], () => { // on the left wall; it stops on a ledge above the basement's row of high windows

@@ -46,3 +46,23 @@ test('The stairs lead from the first floor to the basement and back', options, a
   assert.ok(Math.abs(walk(route, 0) - FLOOR0) < 0.1);
   assert.ok(Math.abs(walk([...route].reverse(), FLOOR0)) < 0.1);
 });
+
+test('With the back patio steps only at the walkway, the other two edges cannot be climbed', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { GRADE }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  // From the walkway, the lawn and the left pavers, each to the middle of the patio.
+  const starts = [[26, -8], [8, -18], [-5, -8]];
+  const climbs = walkSteps => {
+    house.update({ ...defaults(), walk: true, walkSteps }, 54, 34);
+    const solid = new Solid();
+    solid.build(house.groups);
+    return starts.map(([x, y]) => {
+      let z = GRADE;
+      for (let k = 1; k <= 200; k++) { const p = x + ((8 - x) * k) / 200, q = y + ((-8 - y) * k) / 200; if (!solid.free(p, q, z)) return false; z = solid.floor(p, q, z); }
+      return Math.abs(z + 0.3) < 0.05;
+    });
+  };
+  assert.deepEqual(climbs(false), [true, true, true]);
+  assert.deepEqual(climbs(true), [true, false, false]);
+});
