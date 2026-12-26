@@ -8,8 +8,7 @@ import { diningWall, units } from './airconditioners.js';
 
 // Behind the house: vegetables, and pavers that carry the side walk around them to the back porch steps. One deep bed runs from the air conditioners to the corner of the house.
 // With the basement bedroom's window in the rear wall, the bed at the corner is smaller, and there is another between the window's well and the dining room.
-export const OUTER = -10.5; // back edge of the walk to the porch
-const G = 'base', END = 54.6, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24;
+const G = 'base', END = 54.6, OUTER = -10.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24;
 // The bed at the corner runs from `START` to `END`, short of the downspout, and the one beside the dining room ends at `NEAR`. `FRONT` is their front edge.
 const layout = (P) => ({ START: units(P).end + 1, ...(P.sideEgress ? { FRONT: -6.5 } : { FRONT: -4.75, NEAR: BED_WELL.a - 0.35 }) });
 const place = (P) => ({ wall: diningWall(P), face: -4.67 - BRICK + P.dz, steps: PATIO.x - P.d + 0.34 + 2.4 }); // side and back of the dining room, and the foot of the porch steps

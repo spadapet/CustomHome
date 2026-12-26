@@ -119,8 +119,8 @@ anything under "Removed or rejected".
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the
   garage side door to the front driveway. The back porch has no columns and has
-  steps on all open sides. The `walkSteps` option, off by default, keeps only the ones at the end of the walkway behind the house, cut to its
-  width where the owner drew the line. The other two edges then drop about 18" to the grass and the left pavers, which run up to the porch. The garage roof reaches out 5 ft, in line with the
+  steps on all open sides. The `walkSteps` option, off by default, keeps only the ones at the end of the walkway behind the house. They run
+  to the back edge of the porch, about 15" past the walkway, as the owner asked. The other two edges then drop about 18" to the grass and the left pavers, which run up to the porch. The garage roof reaches out 5 ft, in line with the
   house front. No trees outside.
 - **Deck above the garage:** an option, off by default, solid concrete. When it
   is off, its door becomes a window matching the other side.

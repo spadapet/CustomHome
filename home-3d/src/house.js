@@ -12,7 +12,7 @@ import { baseboards } from './baseboards.js';
 import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
-import { vegetables, gardenPath, OUTER } from './garden.js';
+import { vegetables, gardenPath } from './garden.js';
 import { airConditioners } from './airconditioners.js';
 import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
@@ -367,13 +367,13 @@ function yard(B, P, wrap, walkSteps) {
   shrub(B, -6.4, 45, 1.47);
 }
 
-// Back porch, with steps around all three open sides, or with `walkSteps` only at the end of the walk behind the house and as wide as it.
+// Back porch, with steps around all three open sides, or with `walkSteps` only on the side where the walk behind the house ends.
 function patio(B, P, walkSteps) {
   const px = PATIO.x - P.d, py = PATIO.y, right = px + 0.34;
   B.box('site', 'paver', -0.1, px, py - 0.1, 0, GRADE - 0.3, -0.3);
   B.box('site', 'paver', px, right, py - 0.1, -5 + P.dz, GRADE - 0.3, -0.3);
   for (const [d, z] of [[1.2, -0.83], [2.4, -1.37]]) {
-    if (walkSteps) { B.box('site', 'paver', right + d - 1.2, right + d, OUTER, -5 + P.dz, GRADE - 0.3, z); continue; }
+    if (walkSteps) { B.box('site', 'paver', right + d - 1.2, right + d, py - 0.1, -5 + P.dz, GRADE - 0.3, z); continue; }
     B.box('site', 'paver', -0.1 - d, right + d, py - 0.1 - d, py - 0.1 - d + 1.2, GRADE - 0.3, z);
     B.box('site', 'paver', -0.1 - d, -0.1 - d + 1.2, py - 0.1 - d + 1.2, 0, GRADE - 0.3, z);
     B.box('site', 'paver', right + d - 1.2, right + d, py - 0.1 - d + 1.2, -5 + P.dz, GRADE - 0.3, z);
