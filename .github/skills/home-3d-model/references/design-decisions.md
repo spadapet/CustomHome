@@ -107,6 +107,11 @@ anything under "Removed or rejected".
   The model has the lot centered on the fence, which leaves about 43 ft from the front wall to the front line. The boards stand on the line and
   the posts reach 2 to 3" over it. The sidewalk (5 ft wide, 1 ft outside the line), grass, curbs and road come from the county's map and aerial photo, and the driveway
   runs out to the road. Do not write the address in the project. Setbacks have not been checked.
+- **Lot coverage:** the owner asked for it under House size. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
+  The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.
+  Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft, but count the rest of the garage roof's reach past the doors; without it they
+  are just under the limit. Impervious (60%, because 40% must be open) counts every roof and all paving on the lot. Front yard paving (35%) is measured from the
+  front wall; the city measures from the required setback, the average of the neighbors' or 25 ft, which can turn out lower. The city decides; this is not approval.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
   on the left and 9'-9" on the garage side.

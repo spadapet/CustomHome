@@ -168,6 +168,8 @@ ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], s
 ${facts([
     ['Lot', `${by(LOT.right - LOT.left, LOT.front - LOT.back)}, from the county map`],
     ['House to the lot line', `front ${feet(LOT.front - 52)}, back ${feet(-LOT.back)}, left ${feet(-LOT.left)}, garage side ${feet(LOT.right - 56)}`],
+    ...[['Roof coverage', 'roof', 'with eaves and porches'], ['Building coverage', 'buildings', 'without open porches and eaves'], ['Impervious coverage', 'hard', 'roofs and paving'], ['Front yard paving', 'front', 'in front of the front wall']]
+      .map(([name, k, what]) => { const { area, share, limit } = m.cover[k]; return [name, `${Math.round(area).toLocaleString('en-US')} sq ft, ${(share * 100).toFixed(1)}%${limit ? ` of the ${limit * 100}% allowed` : ''}, ${what}`]; }),
     ['Sidewalk', `${feet(STREET.walk[1] - STREET.walk[0])} wide, ${feet(STREET.walk[0] - LOT.front)} outside the lot line`],
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
     [garden(P).beds.length > 1 ? 'Vegetable beds' : 'Vegetable bed', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],

@@ -111,6 +111,7 @@ commit so the next session starts with the truth.
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |
 | `measure.mjs`, `measurements.mjs` | Rooms, windows, doors and sizes read from the model; the site's `measurements.html` made from them |
+| `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |

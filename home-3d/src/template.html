@@ -34,6 +34,7 @@ button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid 
 @supports(appearance:base-select){select,::picker(select){appearance:base-select}select{display:flex;justify-content:space-between;align-items:center}::picker(select){max-height:min(440px,60vh);margin:4px 0;padding:4px;border:1px solid #aab2b8;border-radius:6px;background:#fff;box-shadow:0 6px 20px #0003}
 option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px}option:hover,option:focus{background:#e6edf2}option:checked{font-weight:600}option::checkmark{order:1;margin-left:auto}optgroup{font-size:13px;color:var(--soft)}option{font-size:15px;color:#20262b}option>i{width:36px;height:22px;flex:none}}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
+#lot{margin-top:14px}#lot thead th:first-child{text-align:left}#lot *+*{padding-left:9px}#cover>*>*{font-weight:400}#cover .over{color:#b3261e;font-weight:600}
 .note{font-size:13px;color:var(--soft);margin:6px 0}
 #designs{padding:10px 14px 14px}#designs label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}:is(#designButtons, #designForm){display:flex;gap:6px;margin-top:8px}:is(#designButtons, #designForm)[hidden]{display:none}#designName{flex:1;min-width:0;font:inherit;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px}
 option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px #20262b40}option span i{width:13px;height:22px;border:solid #20262b40;border-width:1px 0}option span i:first-child{border-left-width:1px;border-radius:4px 0 0 4px}option span i:last-child{border-right-width:1px;border-radius:0 4px 4px 0}
@@ -66,6 +67,7 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4.5M15 8v3"/></svg><h2 id="sizeTitle">House size</h2><span class="now" id="now-size"></span></summary><div>
   <table aria-labelledby="sizeTitle"><thead><tr><td></td><th scope="col">Living area</th><th scope="col">Windows</th></tr></thead><tbody id="size"></tbody></table>
+  <table id="lot"><thead><tr><th scope="col">Lot coverage</th><th scope="col">Area</th><th scope="col">Share</th><th scope="col">Limit</th></tr></thead><tbody id="cover"></tbody></table>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path id="roofIcon" style="fill:var(--shingle)"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
   <label class="field"><span>Roof angle <output id="angleOut"></output></span><input type="range" id="roofAngle" min="20" max="60" step="1" value="54"></label>

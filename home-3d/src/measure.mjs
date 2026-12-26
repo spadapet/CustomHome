@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Builder } from './builder.js';
 import { createHouse, defaults } from './house.js';
+import { coverage } from './coverage.js';
 import { FLOOR2, STUD } from './plan.js';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
@@ -57,6 +58,6 @@ export function measure(choices) {
       for (const w of P[`int${i}`]) for (const op of w[5] ?? []) add(op, inside(w), w[0] === 'y' ? 'y' : 'x');
     }
     for (const n of notes) { if (!n.at) continue; const room = floors[{ 0: 0, 2: 2 }[n.floor.at(-1)] ?? 1].at(...n.at); if (!room) throw new Error(`No room at ${n.kind} ${n.at}`); room.notes.push(n); }
-    return { P, rooms, windows, doors, notes, ridge: house.ridge, FLOOR2 };
+    return { P, rooms, windows, doors, notes, cover: coverage(house), ridge: house.ridge, FLOOR2 };
   } finally { Builder.prototype.note = keep; }
 }

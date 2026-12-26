@@ -111,3 +111,17 @@ test('The house, porch and fence stay on the lot, and the driveway reaches the s
   assert.ok(Math.abs(box.max.z + 26 - STREET.walk[0]) < 0.01, 'the driveway ends at the sidewalk');
   assert.ok(DRIVE[1] < LOT.right);
 });
+
+test('Lot coverage counts walls, roofs and paving on the lot once, and follows the options', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const { roof, buildings, hard, front } = measure().cover, less = measure({ wrapWalk: false }).cover, wide = measure({ dining: true }).cover;
+  // The brick footprint less the open corner beside the garage doors, the dining room, and the garage roof past its eave.
+  const walls = 56 * 52 - 23.1 * 5 + 15.85 * 5, awning = 23.4 * 3;
+  assert.ok(Math.abs(buildings.area - walls - awning) < 12, `buildings ${buildings.area}`);
+  assert.ok(buildings.area < roof.area && roof.area < hard.area && hard.area < 9750);
+  assert.equal(buildings.share, buildings.area / 9750);
+  assert.ok(less.hard.area < hard.area - 100 && less.front.area < front.area && less.roof.area === roof.area);
+  assert.ok(wide.buildings.area > buildings.area + 10);
+  assert.deepEqual([roof, buildings, hard, front].map(({ limit }) => limit), [undefined, 0.3, 0.6, 0.35]);
+  for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
+});
