@@ -118,8 +118,9 @@ anything under "Removed or rejected".
   them just over the limit (30.2%), and `shortEave` brings them under it (29.5%). The driveway is below that roof, so the impervious share stays the same. Impervious (60%, because 40% must be open) counts every roof and all paving on the lot. Front yard paving (35%) is measured from the
   front wall; the city measures from the required setback, the average of the neighbors' or 25 ft, which can turn out lower. The city decides; this is not approval.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
-  from the dining room). The owner set the clear space from the brick to the fence: 9'
-  on the left and 9'-9" on the garage side.
+  from the dining room). The owner set the clear space from the brick to the fence: 9'-9"
+  on the left and 9' on the garage side, which he calls side 1. He had them the other way around first, then moved the house 9" toward the garage side.
+  The house stays put in plan feet, so it is `LOT` and the fence that move.
   A gate on each side of the house, opening toward the back: a pair behind the garage
   downspout and a single 4 ft one on the left, against the house as asked, so that the walkway
   goes through it. It hinges on the fence side and opens clear of the walk. Height and material were
@@ -143,7 +144,7 @@ anything under "Removed or rejected".
 - **Security cameras:** seven, wired, as the owner asked, in the places he drew: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it
   moves with the `shortEave` option); at the rear, under the back porch's roof at the corner of the house, and near the garage side's corner; on the left, on both sides of the floodlight under the stair
   window; and on the right, near the rear corner, looking toward the street over the garbage cans and the side door. He removed the one near that side's front corner, so nothing sees the strip beside the garage outside
-  the gate, or the right rear corner; turning the others does not help. He wants all of the outside covered. The aims came from a search, and a
+  the gate, or the right rear corner; turning the others does not help. He wants all of the outside covered. The aims came from a search, done again for three of them when the house moved, and a
   test checks that a person's chest is in view on nearly all of the lot, with 105° lenses. What is missed is mostly right under the garage one, close to the walls, and just outside the left gate,
   which the fence hides from there. Black bullet cameras were chosen here.
 - **Meters:** the owner drew the two places, on the left wall under the front window. The order was chosen here: electric nearer the gate, gas nearer the street, because the half of the window nearer the gate opens and the

@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { GRADE } from './plan.js';
 import { pieces } from './pieces.js';
 
-// Wood fence, 6 ft high, along both sides and across the back, 35 ft behind the rear wall, with 9' clear on the left side and 9'-9" on the garage side. Lines are the middle of the fence, in plan feet.
-const LEFT_X = -9.09, RIGHT_X = 65.84, BACK_Y = -35, LEFT_Y = 38.5, RIGHT_Y = 31.6, HIGH = 6, G = 'base';
+// Wood fence, 6 ft high, along both sides and across the back, 35 ft behind the rear wall, with 9'-9" clear on the left side and 9' on the garage side. Lines are the middle of the fence, in plan feet.
+const LEFT_X = -9.84, RIGHT_X = 65.09, BACK_Y = -35, LEFT_Y = 38.5, RIGHT_Y = 31.6, HIGH = 6, G = 'base';
 export const YARD = { left: LEFT_X, right: RIGHT_X, back: BACK_Y, high: HIGH };
 export const PAVED = RIGHT_X - 0.09; // the side pavers run up to the fence
 // Pavers 2 ft wide along the inside of the fence, so that a mower stays clear of it. `outer` is at the boards and `inner` at the grass.

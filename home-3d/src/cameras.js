@@ -12,11 +12,11 @@ const REACH = 0.3, LENS = 0.4; // from the wall or soffit to the swivel, and fro
 export function cameras({ over, dz }) {
   const under = (id, x, y, turn, down) => ({ id, group: 'roofLow', at: [x, y, SOFFIT], out: [0, 0, -1], turn, down }), wall = (id, x, y, out, turn, down, z = WALL) => ({ id, group: 'f1', at: [x, y, z], out: [...out, 0], turn, down });
   return [
-    under('porch', 0.35, 57.8 - IN, 42, 31),
+    under('porch', 0.35, 57.8 - IN, 30, 33),
     under('garage', 55.85, over.edge - IN, 175, 32),
-    under('rear left', 0.2, -0.4, -62, 31),
+    under('rear left', 0.2, -0.4, -54, 39),
     wall('rear right', 54.4, 0, [0, -1], -120, 33),
-    wall('left to street', 0, 31, [-1, 0], 142, 35, 6.4),
+    wall('left to street', 0, 31, [-1, 0], 138, 35, 6.4),
     wall('left to yard', 0, 24.3, [-1, 0], -140, 30, 6.4),
     wall('right to street', 56, 1.8, [1, 0], 40, 29, 7.8),
   ].map((c) => {

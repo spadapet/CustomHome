@@ -174,7 +174,7 @@ ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
     [garden(P).beds.length > 1 ? 'Vegetable beds' : 'Vegetable bed', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
-    ['Walkway on the garage side', `${feet(GATES[0].b - 55.5 - BRICK)} wide in front of the gate, ${feet(PAVED - 55.5 - BRICK)} behind it`],
+    ['Walkway on the garage side', `${feet(GATES[0].b - 56)} wide in front of the gate, ${feet(PAVED - 56)} behind it`],
     ['Walkway on the left side', `${feet(SIDE_WALK)} wide along the house`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
     ['Pavers along the fence', `${feet(STRIP.wide)} wide around the back yard`],

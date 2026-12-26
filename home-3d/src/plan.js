@@ -20,7 +20,7 @@ export const PATIO = { x: 16.16, y: -11.66 }; // back patio, from the rear-left 
 export const PAVER = GRADE + 0.07, STOOP = { x: 12.5, tread: 1.1 }; // top of the pavers on the ground; and, when the patio is that low, the left edge of the landing at its door and the depth of its steps
 // The lot is 75 by 130 ft, with the fence on its side and back lines. The street in front is as in the county's map and aerial photo: a 5 ft sidewalk 1 ft outside the lot,
 // 12 ft of grass, and a road 33 ft wide between the curbs, half a foot lower. Each pair is a near and a far edge; `dip` is how far the driveway slopes down at the road.
-export const LOT = { left: -9.125, right: 65.875, back: -35.035, front: 94.965 };
+export const LOT = { left: -9.875, right: 65.125, back: -35.035, front: 94.965 };
 export const STREET = { walk: [95.965, 100.965], curb: [112.965, 113.465], far: [146.465, 146.965], road: GRADE - 0.5, dip: 2 };
 export const DRIVE = [33.4, 55.6]; // sides of the driveway
 export const STEP = 11 / 12; // tread depth of the garage steps
