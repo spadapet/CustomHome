@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { GRADE, HEARTH } from './plan.js';
 import { diningWall } from './airconditioners.js';
 
-// Frost-free hose bibs, 19 inches above the ground. That is level with the first floor's joists, and there is basement behind each, so the pipes stay inside.
+// Frost-free hose bibs, 19 inches above the ground. That is level with the first floor's joists, with basement behind the left and garden ones, so their pipes stay inside. The right one has the garage behind it.
 const Z = GRADE + 1.6;
-// `out` is the way each faces, and `rack` is how far along the wall its hose hangs. The garden's hangs above it, because there is an air conditioner beside it. The three are: beside the garage for the front, past the chimney for the left side and the patio, and beside the dining room for the vegetables and the back.
+// `out` is the way each faces, and `rack` is how far along the wall its hose hangs. The garden's hangs above it, because there is an air conditioner beside it. The three are: between the garage's side door and the gate for the front and right side, where the fence hides it from the street and the open gate clears it; past the chimney for the left side and the patio; and beside the dining room for the vegetables and the back.
 export const hoseBibs = (P) => [
-  { id: 'front', at: [32.92, 48.95, Z], out: 1, rack: 1.35 },
+  { id: 'right', at: [56, 24.9, Z], out: 1, rack: 1.35 },
   { id: 'left', at: [0, HEARTH + 3.8, Z], out: -1, rack: 1.35 },
   { id: 'garden', at: [diningWall(P), P.dz - 4.35, Z], out: 1, rack: 0.05 },
 ];

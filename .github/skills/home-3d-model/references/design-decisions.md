@@ -145,10 +145,11 @@ anything under "Removed or rejected".
 - **Meters:** the owner drew the two places, on the left wall under the front window. The order was chosen here: electric nearer the gate, gas nearer the street, because the half of the window nearer the gate opens and the
   gas regulator's vent should be 3 ft from it and from the electric meter. The electric one is 3'-6" up, DTE's height for underground service, and the basement's panel is behind the same wall. Gas and
   electric companies have to approve the places.
-- **Hose bibs:** three, asked for by the owner; the places were chosen here: beside the garage, on the wall that faces it, for the front; on the left side just past the chimney, for that side and the
-  patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. Each is 19" up, level with the first floor's joists, with basement behind it, so the pipes stay
-  inside. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal
-  wall rack, joined to it, as the owner asked: to the side of the front and left ones, and right above the garden one, because an air conditioner is beside it.
+- **Hose bibs:** three, asked for by the owner: on the right wall between the garage's side door and the gate, for the front and that side; on the left side just past the chimney, for that side and the
+  patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. The right one was first beside the garage doors, but the owner does not want a hose seen from the
+  street, so keep it behind the gate and clear of the gate's swing. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
+  needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal wall rack, joined to it, as the owner asked: to the side of the right and
+  left ones, and right above the garden one, because an air conditioner is beside it.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the
