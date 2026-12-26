@@ -51,10 +51,9 @@ function recRoom(B, F, { d, dz, int0 }) {
     F.patternRug(4.2, 14, 6.6, 15.4); F.mediaConsole(0.92, 10.95, RIGHT, 6.1, 75); F.sofa(15.2, 10.95, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch', accents: ['denim', 'cream', 'rust'] }); F.swivel(8.2, 4.6, FLOOR0, 0.35, 'rust'); F.tree(2.3, 1.95, 6);
     B.slim(() => { const s = spot(8.4, 10.95); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); F.stack(s, 0.1, 0.8, 1.38, dice(31), 3); F.pot(s, -0.1, -0.7, 1.38, 0.18, 'porcelain'); s.round('basket', -0.6, 0.6, -1.2, 1.2, 0.43, 0.95, 0.06); });
     B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); });
-    F.bookcase(31.59, 10.2, LEFT, { w: 7, h: 2.8, rows: 2, cols: 3, seed: 81 }); F.art(spot(31.59, 8.6, LEFT), 'sea', 2.6, 1.9, 5.3); F.art(spot(31.59, 11.8, LEFT), 'hills', 2.6, 1.9, 5.3);
-    arcade(B, spot(31.59, 15.8, LEFT), 'denim', 'apple'); arcade(B, spot(31.59, 18.5, LEFT), 'charcoal', 'lemon');
+    F.art(spot(32, 8.6, LEFT), 'sea', 2.6, 1.9, 5.3); F.art(spot(32, 11.8, LEFT), 'hills', 2.6, 1.9, 5.3);
     foosball(B, F, spot(24.6, 12.2, RIGHT)); stations(B, F);
-    F.bookcase(20, 40.05, REAR, { w: 3.2, h: 4.6, rows: 3, seed: 83, kids: true }); F.bench(15.6, 40.05, REAR, 4, 'leather'); F.art(spot(15.6, 40.05, REAR), 'hills', 3, 2, 5.4);
+    F.bench(15.6, 40.05, REAR, 4, 'leather'); F.art(spot(15.6, 40.05, REAR), 'hills', 3, 2, 5.4);
   });
   B.section('game table', [dz], () => {
     const s = spot(23.1, dz - 1.7); F.rug(18.2, 28, dz - 3.9, dz + 0.8, 'charcoal', 'linen');
@@ -84,30 +83,23 @@ function foosball(B, F, s) {
   });
 }
 
-function arcade(B, s, side, trim) {
-  const solid = (pts, u1, u2, m) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([v, z]) => new THREE.Vector2(v, z))), { depth: u2 - u1, bevelEnabled: false }); g.rotateY(-Math.PI / 2); s.put(m, g, u2, 0, 0, false); };
-  const outline = [[0.05, 0.08], [2.1, 0.08], [2.1, 2.75], [2.45, 3], [2.4, 3.25], [1.7, 3.45], [1.35, 4.85], [1.8, 5.1], [1.8, 5.85], [0.05, 5.85]], inner = [[0.08, 0.02], [2.02, 0.02], [2.02, 2.8], [2.36, 3.03], [2.31, 3.17], [1.62, 3.37], [1.27, 4.82], [1.72, 5.12], [1.72, 5.8], [0.08, 5.8]];
-  solid(inner, -1.02, 1.02, 'matteBlack'); for (const e of [-1, 1]) solid(outline, e * 1.07 - 0.05, e * 1.07 + 0.05, side); s.round('glow', -1, 1, 1.72, 1.75, 5.2, 5.72, 0.01); s.round(trim, -0.75, 0.75, 1.75, 1.765, 5.34, 5.58, 0.005);
-  s.beam('screen', [0, 1.6, 3.55], [0, 1.31, 4.75], 1.7, 0.03); for (const e of [-0.55, 0.45]) { s.beam('bar', [e, 1.98, 3.28], [e, 1.98, 3.56], 0.035); s.ball('apple', e, 1.98, 3.6, 0.075); for (const [k, m] of [[0.22, trim], [0.38, 'pearl']]) s.rod(m, e + k, 1.95, 3.26, 3.32, 0.055, 14); } s.box('dark', -0.45, 0.45, 2.02, 2.04, 1.2, 2.2); for (const e of [-0.2, 0.2]) s.box('glow', e - 0.05, e + 0.05, 2.04, 2.05, 1.8, 1.95);
-}
-
 function bedroom(B, F, o) {
   const { spot } = F;
   B.section('bedroom 5', [o.sideEgress], () => {
     if (o.sideEgress) {
       F.rug(35.4, 45.2, 3.6, 10.6, 'couch', 'charcoal'); F.bed(40.3, 0.91, FRONT, { w: 5, l: 6.67, cover: 'cream', throwOver: 'denim', accents: ['denim', 'rust', 'denim'] }); for (const x of [36.85, 43.75]) F.nightstand(x, 0.91, FRONT); F.art(spot(40.3, 0.91, FRONT), 'sea', 2.9, 1.9, 6.2); F.bench(40.3, 9.25, REAR, 4);
-      F.desk(32, 9.4, RIGHT, 3.67, 1.8); F.deskChair(34.55, 9.4, LEFT, 'couch'); F.art(spot(32, 9.4, RIGHT), 'arches', 2, 2, 5.3);
+      F.desk(32.41, 9.4, RIGHT, 3.67, 1.8); F.deskChair(34.96, 9.4, LEFT, 'couch'); F.art(spot(32.41, 9.4, RIGHT), 'arches', 2, 2, 5.3);
       // The end by the window is for reading, with nothing in front of the window, as it is the way out.
-      F.sofa(49.6, 9, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle', accents: ['denim', 'rust'] }); F.bookcase(49.6, 0.91, FRONT, { w: 5, h: 4.6, rows: 3, cols: 2, seed: 87 }); F.tree(53.6, 7.95, 5.2);
+      F.sofa(49.6, 9, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle', accents: ['denim', 'rust'] }); F.art(spot(49.6, 0.91, FRONT), 'hills', 2.9, 1.9, 5.3); F.tree(53.6, 7.95, 5.2);
       for (const y of [2.9, 4.95]) F.wovenShade('y', 55.36, y + 0.07, y + 1.98, FLOOR0 + 7.5); return;
     }
     F.rug(33.6, 43.9, 12.2, 19.2, 'couch', 'charcoal'); F.bed(38.75, 21.5, REAR, { w: 5, l: 6.67, cover: 'cream', throwOver: 'denim', accents: ['denim', 'rust', 'denim'] }); for (const x of [35.3, 42.2]) F.nightstand(x, 21.5, REAR); F.art(spot(38.75, 21.5, REAR), 'sea', 2.9, 1.9, 6.2); F.bench(38.75, 14.55, REAR, 4);
-    F.desk(32, 9.4, RIGHT, 3.67, 1.8); F.deskChair(34.55, 9.4, LEFT, 'couch'); F.art(spot(32, 9.4, RIGHT), 'arches', 2, 2, 5.3); F.bookcase(32, 13.8, RIGHT, { w: 3, h: 4.6, rows: 3, seed: 87 }); F.sofa(45.5, 11.6, LEFT, { w: 4.4, d: 2.75, n: 2, m: 'boucle', accents: ['denim', 'rust'] }); F.tree(33, 20.3, 5.2);
+    F.desk(32.41, 9.4, RIGHT, 3.67, 1.8); F.deskChair(34.96, 9.4, LEFT, 'couch'); F.art(spot(32.41, 9.4, RIGHT), 'arches', 2, 2, 5.3); F.sofa(45.5, 11.6, LEFT, { w: 4.4, d: 2.75, n: 2, m: 'boucle', accents: ['denim', 'rust'] }); F.tree(33.4, 20.3, 5.2);
     for (const x of [36.7, 38.75]) F.wovenShade('x', 0.63, x + 0.07, x + 1.98, FLOOR0 + 7.5);
   });
   B.section('bedroom 5 closet', [o.sideEgress], () => {
     const run = { d: WALK_IN, reach: REACH };
-    if (o.sideEgress) { F.closet(34.975, 21.5, REAR, [[2, 'folded'], [3.95 - 3 * PANEL, 'dresses']], { ...run, seed: 101 }); F.closet(41.21, 21.5, REAR, [[3.68 - 3 * PANEL, 'double'], [2, 'shoes']], { d: WALK_IN, seed: 102 }); F.closet(44.775, 21.5, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 103 }); return; } // the last one fits below the garage steps
+    if (o.sideEgress) { F.closet(35.205, 21.5, REAR, [[2, 'folded'], [3.59 - 3 * PANEL, 'dresses']], { ...run, seed: 101 }); F.closet(41.235, 21.5, REAR, [[3.63 - 3 * PANEL, 'double'], [2, 'shoes']], { d: WALK_IN, seed: 102 }); F.closet(44.775, 21.5, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 103 }); return; } // the last one fits below the garage steps
     F.closet(48.36, 0.91, FRONT, [[2, 'folded'], [2.505, 'dresses']], { ...run, seed: 101 }); F.closetCorner(55.08, 0.91, FRONT, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 102 }); F.closet(55.08, 4.955, LEFT, [[2.64, 'dresses']], { ...run, seed: 103 });
     F.closetCorner(55.08, 9, REAR, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 104 }); F.closet(49.55, 9, REAR, [[2.255, 'shoes']], { d: WALK_IN, seed: 105 }); F.bench(50, 5.5, FRONT, 2.6, 'boucle', 1.3);
   });

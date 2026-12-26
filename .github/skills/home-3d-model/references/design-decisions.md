@@ -20,10 +20,11 @@ anything under "Removed or rejected".
 
 - Same extent as the house without the garage and porch, 9 ft ceilings, the wall color of the other floors, white trim.
   Luxury vinyl with the look of the hardwood upstairs, so it uses the same `wood` material. Bath in tile.
-- **Rec room** with a TV corner, foosball, two arcade cabinets, a card table in the
-  bump-out under the dining room, a bookcase and a bench. The furnishing was chosen here.
-  Instead of a ping-pong table the owner wants a sewing table and a haircut station (`STATIONS`). He then moved them
-  to the front right corner, one on each wall, in place of the bean bags. The middle of the room stays open.
+- **Rec room** with a TV corner, foosball, a card table in the
+  bump-out under the dining room and a bench. The furnishing was chosen here; the owner had the arcade cabinets, the low bookcase and the one on the front wall removed.
+  Instead of a ping-pong table the owner wants a sewing table and a haircut station (`STATIONS`). Both are on
+  the right wall, the sewing table in the front corner where the bean bags were. The middle of the room stays open. That wall is
+  one straight line: the bedroom's wall is flush with the outer wall in front of it.
 - **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms). By default its window is on the garage side (the
   `sideEgress` option), so that the garden can be larger: the room takes in the walk-in closet as a reading corner by the window,
   and has two shallow closets along the front wall instead, one with dresses at 68" and one with double rods. Turned off, the window is at the back and

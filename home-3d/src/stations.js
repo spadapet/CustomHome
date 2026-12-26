@@ -3,13 +3,13 @@ import { FACING } from './pieces.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, TOP = 2.46; // the height of the sewing table
 
-// Two places in the front right corner of the rec room, whose walls are at `x` and `y`: a sewing table on the right wall around `sew`, and a haircut station on the front wall around `cut`.
-export const STATIONS = { x: 32, y: 40.05, sew: 37.9, cut: 24.9, chair: 3 }; // the barber chair's middle is `chair` from the wall, which leaves room to walk around it
+// Two places on the right wall of the rec room, which is at `x`: a sewing table around `sew`, by the front corner, and a haircut station around `cut`.
+export const STATIONS = { x: 32, sew: 37.9, cut: 30, chair: 3 }; // the barber chair's middle is `chair` from the wall, which leaves room to walk around it
 
 export function stations(B, F) {
-  const { x, y, sew, cut, chair } = STATIONS;
+  const { x, sew, cut, chair } = STATIONS;
   sewing(B, F, F.spot(x, sew, LEFT)); F.deskChair(x - 2.95, sew - 0.45, RIGHT, 'boucle'); dressForm(B, F.spot(x - 0.95, sew - 3.1, LEFT));
-  haircut(F, F.spot(cut, y, REAR)); B.slim(() => barberChair(F.spot(cut, y - chair, FRONT)));
+  haircut(F, F.spot(x, cut, LEFT)); B.slim(() => barberChair(F.spot(x - chair, cut, RIGHT)));
 }
 
 // A round bar or wheel lying along `u`.
