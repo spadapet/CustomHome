@@ -107,7 +107,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   // Uses what is in front. Returns a seat or bed, if that is what it was.
   u.press = () => {
     const it = u.target; if (!it) { if (u.held) store(); return null; } redraw();
-    if (it.kind === 'sit' || it.kind === 'lie') { if (u.held) store(); return it; }
+    if (it.kind === 'sit' || it.kind === 'lie') { if (u.held) store(); if (it.use.lid) for (const o of u.items) if (o.kind === 'open' && o.use.section === it.use.section) o.on = false; return it; } // the lid shuts under someone who sits on it
     if (it.kind === 'broom') u.held = it; else if (it.kind === 'fire') u.fire = !u.fire; else { it.on = !it.on; if (it.kind === 'sink') { if (it.on) pour(it); else shut(it); } else it.back = it.on ? 0.8 : 0; }
     return null;
   };

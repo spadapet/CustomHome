@@ -6,14 +6,15 @@ import { LAST, loft } from './mudroom.js';
 const { FRONT, REAR, LEFT } = FACING;
 const SEAT_Y = -1.3, SIDE = 2.32, HEATER_Y = -2.6, HALF = SIDE + 0.98, CORNER = HALF + 0.3; // the chairs' backs are about 3 in from the wall; how far they are from the middle of the table; half the width of all three; and the table's place when they reach the corner of the house
 const BENCH = { long: 3, short: 1.9, deep: 1.35, high: 1.5, right: 12.55, y: -3.82 }; // the shoe bench: its length by the door, and against the dining room's wall; its depth and height; its end by the door; and its middle on the other wall, between the open door and the yard
-const right = (P) => (P.yardSteps ? STOOP.x - 0.1 : BENCH.right) - P.d, room = (P) => Math.min(BENCH.long, right(P) - 0.35 - HALF - CORNER), byDoor = (P) => (!P.lowPatio || P.yardSteps) && room(P) >= BENCH.short; // what the chairs leave of the wall
-// Under the family room window, just left of the shoe bench and never past the corner of the house, or farther left to keep 2 1/2 ft clear at the foot of the steps when those come down beside the door.
-const tableX = (P) => (byDoor(P) ? right(P) - room(P) - 0.35 - HALF : P.lowPatio && !P.yardSteps ? STOOP.x - 2 * STOOP.tread - 2.4 - P.d - HALF : CORNER);
+const room = (P) => Math.min(BENCH.long, BENCH.right - 0.35 - P.d - HALF - CORNER), byDoor = (P) => !P.lowPatio && room(P) >= BENCH.short; // what the chairs leave of the wall
+// Under the family room window, just left of the shoe bench and never past the corner of the house, or farther left to keep 2 1/2 ft clear at the foot of the steps when those come down beside the door. With steps toward the yard, 2 ft in front of the bench that stands against the landing's side.
+const beside = (P) => STOOP.x - P.d - 0.03 - BENCH.deep - 2 - HALF;
+const tableX = (P) => (byDoor(P) ? BENCH.right - room(P) - 0.35 - P.d - HALF : P.yardSteps ? Math.max(CORNER, beside(P)) : P.lowPatio ? STOOP.x - 2 * STOOP.tread - 2.4 - P.d - HALF : CORNER);
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio, P.yardSteps], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), SEAT_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
-  // Against the wall to the left of the door, on the patio beside the landing when its steps go toward the yard, or against the dining room's wall when steps are there or the dining room has moved so far that the chairs need the space. Both are clear of the door's swing.
-  B.section('shoe bench', [P.d, P.dz, P.lowPatio, P.yardSteps], () => { const F = pieces(B, 'furn', P.yardSteps && byDoor(P) ? PAVER : -0.3, o.hardware), w = room(P) / 2; byDoor(P) ? shoeBench(B, F.spot(right(P) - w, -0.03, REAR), w, [0, -1]) : shoeBench(B, F.spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.short / 2, [-1, 0], true); });
+  // On the patio with its back to the landing's side when the steps go toward the yard: in the corner by the house, or at the landing's yard end when the chairs are too close for that. Otherwise against the wall to the left of the door, or against the dining room's wall when steps are there or the dining room has moved so far that the chairs need the space. Both are clear of the door's swing.
+  B.section('shoe bench', [P.d, P.dz, P.lowPatio, P.yardSteps], () => { const F = pieces(B, 'furn', P.yardSteps ? PAVER : -0.3, o.hardware), w = (P.yardSteps ? BENCH.long : room(P)) / 2; P.yardSteps ? shoeBench(B, F.spot(STOOP.x - P.d - 0.03, beside(P) >= CORNER ? -0.1 - w : -4.9 + P.dz + w, LEFT), w, [-1, 0]) : byDoor(P) ? shoeBench(B, F.spot(BENCH.right - P.d - w, -0.03, REAR), w, [0, -1]) : shoeBench(B, F.spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.short / 2, [-1, 0], true); });
   B.section('patio heater', [P.d, P.lowPatio, P.yardSteps], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), HEATER_Y, FRONT))); // all of it on the porch ceiling
 }
 
