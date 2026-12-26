@@ -134,13 +134,14 @@ anything under "Removed or rejected".
   unless a color is chosen, and with stone parts the color changes only the stone.
 - **Lights:** on the two middle columns and beside the garage doors. None
   between the garage doors. At the back, one like them by the patio door, on its handle side, as asked.
-- **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: one at the rear and one on each side above the
-  egress windows. His picture of the kind he wants did not come through, so the look was chosen here. The side ones are above the family room's and pantry's
-  windows, about 11 ft up; the rear one is beside the dining room window, at the patio end, because there is no room above that window. No motion sensors drawn.
-- **Security cameras:** eight, wired, as the owner asked: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it moves with the
-  `shortEave` option); and two each on the rear, the left and the right, one for each direction. He wants all of the outside covered. A test checks that a person's chest is in view on nearly all of the
-  lot, with 105° lenses; what is missed is mostly right under the garage and back porch ones. The side pairs are by the gates, because the fence hides ground from any other place. The rear left one is under
-  the back porch's corner. Black bullet cameras were chosen here.
+- **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: at the rear, beside the dining room window, because there is no room above it; on the left side under the stair window,
+  between the two cameras; and over the garage's side door. He moved the side ones there from above the egress windows. His picture of the kind he wants did not come through, so the look was chosen
+  here. No motion sensors drawn.
+- **Security cameras:** eight, wired, as the owner asked, in the places he drew: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it
+  moves with the `shortEave` option); at the rear, under the back porch's roof at the corner of the house, and near the garage side's corner; on the left, on both sides of the floodlight under the stair
+  window; and on the right, near the front and rear corners, looking toward each other over the side door and the garbage cans. He wants all of the outside covered. The aims came from a search, and a
+  test checks that a person's chest is in view on nearly all of the lot, with 105° lenses. What is missed is mostly right under the garage one, close to the walls, and just outside the left gate,
+  which the fence hides from there. Black bullet cameras were chosen here.
 - **Hose bibs:** three, asked for by the owner; the places were chosen here: beside the garage, on the wall that faces it, for the front; on the left side just past the chimney, for that side and the
   patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. Each is 19" up, level with the first floor's joists, with basement behind it, so the pipes stay
   inside. They are meant to be frost-free, with vacuum breakers. No hoses are drawn.

@@ -7,18 +7,18 @@ const SOFFIT = CEIL - 0.04, WALL = 8.4, IN = 0.4; // heights, and how far the on
 const REACH = 0.3, LENS = 0.4; // from the wall or soffit to the swivel, and from there to the lens
 
 // Wired cameras around the house. `out` is the way each stands off what it is on, `turn` is the way it faces on the plan, in degrees from the right toward the street, and `down` is how far it tilts.
-// The aims came from a search for those that cover the most of the lot. The sides have a pair by the gate, one each way, so that the fence hides nothing from them.
+// The aims came from a search for those that cover the most of the lot. The owner chose the places. The right side's pair look toward each other, so that both see the side door and the garbage cans.
 export function cameras({ over, dz }) {
-  const under = (id, x, y, turn, down) => ({ id, group: 'roofLow', at: [x, y, SOFFIT], out: [0, 0, -1], turn, down }), wall = (id, x, y, out, turn, down) => ({ id, group: 'f1', at: [x, y, WALL], out: [...out, 0], turn, down });
+  const under = (id, x, y, turn, down) => ({ id, group: 'roofLow', at: [x, y, SOFFIT], out: [0, 0, -1], turn, down }), wall = (id, x, y, out, turn, down, z = WALL) => ({ id, group: 'f1', at: [x, y, z], out: [...out, 0], turn, down });
   return [
-    under('porch', 0.35, 57.8 - IN, 40, 31),
-    under('garage', 55.85, over.edge - IN, 165, 31),
-    under('rear left', 0.2, dz - 5.8 + IN, -15, 34), // under the back porch's corner, because the dining room hides the patio from its own wall
-    wall('rear right', 54.4, 0, [0, -1], -145, 24),
-    wall('left to street', 0, 36.6, [-1, 0], 130, 34),
-    wall('left to yard', 0, 40.2, [-1, 0], -140, 32),
-    wall('right to street', 56, 31.4, [1, 0], 40, 34),
-    wall('right to yard', 56, 34.4, [1, 0], -45, 30),
+    under('porch', 0.35, 57.8 - IN, 42, 31),
+    under('garage', 55.85, over.edge - IN, 175, 32),
+    under('rear left', 0.2, -0.4, -62, 31),
+    wall('rear right', 54.4, 0, [0, -1], -120, 33),
+    wall('left to street', 0, 31, [-1, 0], 142, 35, 6.4),
+    wall('left to yard', 0, 24.3, [-1, 0], -140, 30, 6.4),
+    wall('right to street', 56, 1.8, [1, 0], 40, 29, 7.8),
+    wall('right to yard', 56, 45.5, [1, 0], -47, 33, 7.8),
   ].map((c) => {
     const [a, b] = [c.turn, c.down].map(THREE.MathUtils.degToRad), way = [Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), -Math.sin(b)], pivot = c.at.map((v, i) => v + c.out[i] * REACH);
     return { ...c, pivot, way, lens: pivot.map((v, i) => v + way[i] * LENS) };
