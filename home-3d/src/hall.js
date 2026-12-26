@@ -1,14 +1,5 @@
-// The front hall, after the owner's photo: a clipped opening at the back, beams and a drum light overhead, and framed panels on the wall across from the library.
-const X = [13.58, 19.58], BACK = [37.67, 38.08], REACH = 0.35, HEAD = 8.55, CLIP = 0.6, MIDDLE = (X[0] + X[1]) / 2;
-
-// Short walls at the back of the hall, for the plan.
-export const HALL_WALLS = [['x', ...BACK, X[0], X[0] + REACH], ['x', ...BACK, X[1] - REACH, X[1]]];
-
-// The top of that opening, with its corners cut at 45 degrees.
-export function hallOpening(B, ceil) {
-  const a = X[0] + REACH, b = X[1] - REACH, z = HEAD - CLIP;
-  B.prism('f1', 'plaster', [[a, z], [a + CLIP, HEAD], [b - CLIP, HEAD], [b, z], [b, ceil], [a, ceil]], ...BACK); B.box('cap1', 'cap', a, b, ...BACK, ceil, ceil + 0.03);
-}
+// The front hall, after the owner's photo: beams and a drum light overhead, and framed panels on the wall across from the library.
+const X = [13.58, 19.58];
 
 export function hallBeams(B, ceil) { for (const y of [44.2, 48.9]) B.box('lids', 'beamWood', X[0], X[1], y - 0.25, y + 0.25, ceil - 0.4, ceil); }
 

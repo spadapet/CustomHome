@@ -1,5 +1,4 @@
 import { frontDoor } from './frontdoors.js';
-import { HALL_WALLS } from './hall.js';
 
 // House data in feet, measured from the vector linework of the 12.18.26 plan PDFs.
 // Front openings, dormers, porch and roof follow the architect's front elevation (sheet A40, drawing 2).
@@ -112,7 +111,6 @@ export function buildPlan(o) {
     ['y', 13.5, 13.92, 31.25, 34.34],
     ['x', 37.67, 38.08, 0.92, 13.58],
     ['y', 13.17, 13.58, 37.67, 51.08, [{ ...pair(41.91, 47.25, -1, true), pulls: true }]],
-    ...HALL_WALLS,
   ];
 
   const w2 = (a, b, units = 1, sill = 2.5) => win(a, b, units, sill, 7.5);

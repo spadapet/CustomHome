@@ -15,7 +15,7 @@ import { cans, fence, gates, PAVED, SIDE_WALK } from './fence.js';
 import { vegetables, gardenPath } from './garden.js';
 import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
-import { hallBeams, hallOpening } from './hall.js';
+import { hallBeams } from './hall.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -419,7 +419,7 @@ export function createHouse(materials) {
   house.update = (o, roofAngle, maxHeight) => {
     const P = buildPlan(o), low = 3 / 12;
     B.walking = !!o.walk; B.start();
-    B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); hallOpening(B, CEIL); });
+    B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));

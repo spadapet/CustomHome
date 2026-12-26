@@ -211,9 +211,10 @@ keeps choices not saved yet; a removed design can be brought back until the next
   63" x 31 1/2"), each against a different wall so they face different
   directions, two monitors each; an elliptical, loveseat and rug. No plant.
 - **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
-  brass and ribbed glass light, a clipped-corner opening at the back, and white
+  brass and ribbed glass light, and white
   glass library doors with square black pulls, in white trim like every other door (the owner
-  dropped the dark trim, dark door frames and dark beams). The hardwood floor stays: the owner does not
+  dropped the dark trim, dark door frames, dark beams and the opening at the back, so the
+  hall runs straight through). The hardwood floor stays: the owner does not
   want the photo's tiles. Leather bench and one picture; no mirror, rug, basket, table or lamp.
   The beams keep their own wood when the front door color changes.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
