@@ -50,11 +50,12 @@ test('Every bedroom closet has room to hang dresses', options, async () => {
   }
 });
 
-test("Rods in the kids' closets are at most 68 inches high, and their baskets have only shelves above", options, async () => {
+test("In the kids' closets dresses hang at 68 inches, the corner rods keep the usual heights, and the baskets have only shelves above", options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name))) {
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
-    assert.equal(Math.round(Math.max(...runs.flatMap(({ rods }) => rods)) * 12), 68, room.name);
+    const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2));
+    assert.deepEqual([heights('dresses'), heights('double')], [[68], [81, 38.5]], room.name);
     assert.ok(kinds.includes('folded') && !kinds.includes('combo'), room.name);
   }
 });

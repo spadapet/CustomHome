@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { measure } from './measure.mjs';
 import { BRICK, CEIL, GARAGE_FLOOR, GRADE, PATIO, STUD } from './plan.js';
-import { HIGH, REACH, SHELF, UNDER } from './pieces.js';
+import { HIGH, REACH, SHELF } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, SIDE_WALK, YARD } from './fence.js';
 import { garden } from './garden.js';
@@ -157,7 +157,7 @@ ${table(['Type', 'Floor', 'Width x height', 'Count', 'Where'], doorRows.map((g) 
 ${table(['Room', 'Cabinets'], group(boxes, (c) => c.room).map((g) => [g[0].room, g.length]), ['Total', boxes.length])}
 ${table(['Room', 'Cabinet', 'Count', 'Width', 'Height', 'Depth', 'Standard width'], group([...boxes].sort((a, b) => rooms.findIndex((r) => r.name === a.room) - rooms.findIndex((r) => r.name === b.room) || a.order - b.order), (c) => [c.room, c.name, inch(c.w), inch(c.h), inch(c.d)].join()).map((g) => [g[0].room, g[0].name, g.length, inch(g[0].w), inch(g[0].h), inch(g[0].d), standard(g[0].w)]))}
 <h2 id="closets">Closets</h2>
-<p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. In bedrooms 2, 3 and 4 they are lower, at ${inch(REACH)} and ${inch(UNDER - 0.24)}, with one more shelf at ${inch(REACH + 0.24)}. The top shelves in all of them are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
+<p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. In bedrooms 2, 3 and 4 the rods for dresses are lower, at ${inch(REACH)}, with one more shelf at ${inch(REACH + 0.24)}. The top shelves in all of them are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
 ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], spots.map((c, i) => [spots[i - 1]?.room === c.room ? '' : c.room.name, spots[i - 1]?.room === c.room ? '' : by(c.room.wide, c.room.long), feet(c.long), inch(c.deep), inside(c)]))}
 <p>The mud room also has ${cubbies.widths.length} cubbies, listed with the <a href="#mud-room">mud room</a>.</p>
 <h2 id="outside">Outside</h2>
