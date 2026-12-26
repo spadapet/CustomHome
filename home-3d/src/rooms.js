@@ -16,6 +16,7 @@ const WALK_IN = 16 / 12; // depth of the bedrooms' walk-in closet shelves
 export function rooms(B, P, o) {
   first(B, pieces(B, 'furn', 0, o.hardware), P, o);
   second(B, pieces(B, 'furn2', FLOOR2, o.hardware), P, o);
+  B.section('porch chairs', [], () => porch(B, pieces(B, 'furn', PORCH, o.hardware)));
   if (o.deck) B.section('deck furniture', [], () => deck(pieces(B, 'furn2', DECK.z, o.hardware)));
 }
 
@@ -275,6 +276,29 @@ function tub(F, s, u1, u2) {
   s.box('quartz', mid - 0.75, mid + 0.75, 0.03, 0.06, 3.6, 4.7); s.box('slatBack', mid - 0.68, mid + 0.68, 0.05, 0.065, 3.67, 4.63); for (const [u, m, k] of [[-0.45, 'amber', 0.45], [-0.2, 'porcelain', 0.38], [0.35, 'moss', 0.42]]) s.rod(m, mid + u, 0.12, 3.67, 3.67 + k, 0.07);
 }
 
+const PORCH = -0.3; // height of its floor
+// Two pairs of rocking chairs against the front wall, one on each side of the door, each with a small table between them.
+function porch(B, F) {
+  for (const x of [6.3, 26.75]) {
+    for (const e of [-1, 1]) rocker(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut', 'linen', 'rust');
+    const s = F.spot(x, 53.3); s.lathe('walnut', 0, 0, 1.5, [[0.001, 0], [0.6, 0], [0.62, 0.05], [0.6, 0.1], [0.001, 0.1]], 28); for (const a of [0, 1, 2]) { const t = (a * 2 * Math.PI) / 3; s.beam('walnut', [Math.cos(t) * 0.2, Math.sin(t) * 0.2, 1.5], [Math.cos(t) * 0.48, Math.sin(t) * 0.48, 0], 0.1); } F.pot(s, 0, 0, 1.6, 0.15);
+  }
+}
+// A porch rocker with a slatted back, on curved runners. Its back leans toward the wall.
+function rocker(B, s, m, cushion, pillow) {
+  B.slim(() => {
+    const w = 0.92, bow = (v) => 0.05 + 0.07 * (v - 1.35) ** 2, back = (z) => 0.62 - (z - 1.2) * 0.2; // half its width, the height of a runner, and how far out the back is at height z
+    for (const e of [-w, w]) {
+      for (let i = 0; i < 10; i++) { const a = 0.05 + i * 0.27, b = a + 0.275; s.beam(m, [e, a, bow(a)], [e, b, bow(b)], 0.1, 0.11); }
+      s.beam(m, [e, 2.05, bow(2.05)], [e, 2.05, 2.02], 0.13); s.beam(m, [e, 0.72, bow(0.72)], [e, back(3.6), 3.6], 0.13); // front post, and a long back post
+      s.round(m, e - 0.17, e + 0.17, 0.42, 2.3, 2.02, 2.1, 0.03); s.beam(m, [e, 0.7, 1.12], [e, 2.05, 1.26], 0.08, 0.16);
+    }
+    for (const [v, z] of [[2.05, 1.26], [0.7, 1.12], [2.05, 0.6], [0.74, 0.6]]) s.beam(m, [-w, v, z], [w, v, z], z < 1 ? 0.07 : 0.1, z < 1 ? 0.07 : 0.16);
+    for (let i = 0; i < 6; i++) { const v = 0.78 + i * 0.25; s.beam(m, [-w, v, 1.21 + (v - 0.7) * 0.1], [w, v, 1.21 + (v - 0.7) * 0.1], 0.2, 0.05); }
+    for (const z of [1.5, 3.5]) s.beam(m, [-w, back(z), z], [w, back(z), z], 0.08, z > 3 ? 0.3 : 0.14); for (let i = 0; i < 7; i++) { const u = -0.72 + i * 0.24; s.beam(m, [u, back(1.5), 1.5], [u, back(3.42), 3.42], 0.13, 0.05); }
+    s.soft(cushion, -0.78, 0.78, 0.72, 2.12, 1.28, 1.56, 0.08, 0.04, -0.09); s.toss(pillow, 0, 0.78, 1.55, 0.95, -0.28); s.sit(0, 1.25, 1.56, [1.35, 0], -0.2);
+  });
+}
 function deck(F) { // seating outside the loft door
   F.rug(38.4, 47.4, 35.6, 42.6, 'couch', 'charcoal'); F.sofa(42.9, 43.2, REAR, { w: 7, d: 2.9, n: 3, m: 'linen', accents: ['rust', 'moss', 'rust'] });
   for (const [x, turn] of [[40.2, 0.9], [45.6, 2.2]]) F.swivel(x, 37.2, DECK.z, turn, 'moss'); sideTable(F, F.spot(42.9, 37)); F.tree(48.9, 42.9, 5.5, 'crock'); F.tree(36.9, 42.9, 5, 'crock');

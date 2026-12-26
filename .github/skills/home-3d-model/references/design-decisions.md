@@ -55,9 +55,12 @@ anything under "Removed or rejected".
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
   5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.
-- **Left side walkway:** the owner drew steps set into the left end of the front porch, between
-  the house and the corner column, down to pavers that follow the left wall through the
-  gate and join the back porch's steps. The walk is 4'-9 1/2" wide, and the shrubs stand beside it.
+- **Left side walkway:** pavers follow the left wall through the gate and join the back porch's
+  steps. At the front they curve around the porch, in front of the shrubs, to the front walk, as
+  the owner drew it (the `wrapWalk` option, on by default). Turned off, they end at his earlier
+  idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide, and the shrubs stand beside it.
+- **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
+  door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
   on the left and 9'-9" on the garage side.

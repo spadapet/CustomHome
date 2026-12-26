@@ -323,19 +323,24 @@ function lawn(B, P) {
 }
 
 const NOTCH = [2.3, 54.95]; // the porch's side steps are cut this far in, and this far forward
-// Driveway, walks, front porch and planting, which never change.
-function yard(B) {
+// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps.
+function yard(B, wrap) {
   B.box('base', 'drive', 33.4, 55.6, 47, 82, GRADE - 0.3, GRADE + 0.08);
   // Front walk: out from the porch steps, then right to the driveway.
-  const w = new THREE.Shape(); w.moveTo(14.1, 59.3); w.lineTo(19.1, 59.3); w.lineTo(19.1, 60.6); w.absarc(20.6, 60.6, 1.5, Math.PI, Math.PI / 2, true); w.lineTo(33.4, 62.1); w.lineTo(33.4, 66.6); w.lineTo(20.1, 66.6); w.absarc(20.1, 60.6, 6, Math.PI / 2, Math.PI, false);
+  const w = new THREE.Shape(), e = -SIDE_WALK, y = 57, r = 5.1; w.moveTo(14.1, 59.3); w.lineTo(19.1, 59.3); w.lineTo(19.1, 60.6); w.absarc(20.6, 60.6, 1.5, Math.PI, Math.PI / 2, true); w.lineTo(33.4, 62.1); w.lineTo(33.4, 66.6);
+  if (!wrap) { w.lineTo(20.1, 66.6); w.absarc(20.1, 60.6, 6, Math.PI / 2, Math.PI, false); }
   // Side pavers: the whole strip between the garage side of the house and the fence, then left to the driveway at the front.
   const v = new THREE.Shape(); v.moveTo(56, 0); v.lineTo(PAVED, 0); v.lineTo(PAVED, 49.7); v.absarc(PAVED - 3, 49.7, 3, 0, Math.PI / 2, false); v.lineTo(55.6, 52.7); v.lineTo(55.6, 47); v.lineTo(56, 47);
-  // Left side: from the porch's side steps around the corner, along the house and through the gate, then wider beside the back porch steps.
-  const e = -SIDE_WALK, back = PATIO.y - 2.5, l = new THREE.Shape(); l.moveTo(0, NOTCH[1]); l.lineTo(e + 3.6, NOTCH[1]); l.absarc(e + 3.6, NOTCH[1] - 3.6, 3.6, Math.PI / 2, Math.PI, false); l.lineTo(e, 9); l.bezierCurveTo(e, 5.5, e - 1.4, 5.5, e - 1.4, 2); l.lineTo(e - 1.4, back + 1.5); l.absarc(e + 0.1, back + 1.5, 1.5, Math.PI, Math.PI * 1.5, false); l.lineTo(-2.5, back); l.lineTo(-2.5, 0); l.lineTo(0, 0);
-  for (const path of [w, v, l]) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
+  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then wider beside the back porch steps.
+  const back = PATIO.y - 2.5, l = wrap ? w : new THREE.Shape(); if (wrap) { l.lineTo(e + 9.6, 66.6); l.absarc(e + 9.6, y, 9.6, Math.PI / 2, Math.PI, false); } else { l.moveTo(0, NOTCH[1]); l.lineTo(e + 3.6, NOTCH[1]); l.absarc(e + 3.6, NOTCH[1] - 3.6, 3.6, Math.PI / 2, Math.PI, false); }
+  l.lineTo(e, 9); l.bezierCurveTo(e, 5.5, e - 1.4, 5.5, e - 1.4, 2); l.lineTo(e - 1.4, back + 1.5); l.absarc(e + 0.1, back + 1.5, 1.5, Math.PI, Math.PI * 1.5, false); l.lineTo(-2.5, back); l.lineTo(-2.5, 0); l.lineTo(0, 0);
+  if (wrap) { l.lineTo(0, y); l.absarc(r, y, r, Math.PI, Math.PI / 2, true); l.lineTo(12.6, y + r); l.absarc(12.6, y + r - 1.5, 1.5, Math.PI / 2, 0, true); } // back along the porch, in front of the shrubs
+  for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The drawings show no entry steps, so those are left out of the flat elevations.
-  const [cut, side] = NOTCH; B.box('site', 'ashlar', cut, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'ashlar', 0, cut, side, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', cut - 0.06, 33.03, 52, 57.12, -0.55, -0.3); B.box('site', 'walk', -0.12, cut - 0.06, side - 0.06, 57.12, -0.55, -0.3);
-  B.box('site', 'walk', cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, -0.83); B.box('site', 'walk', 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, -1.37); // side steps, set into the porch between the house and the corner column
+  if (wrap) { B.box('site', 'ashlar', 0, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', -0.12, 33.03, 52, 57.12, -0.55, -0.3); } else {
+    const [cut, side] = NOTCH; B.box('site', 'ashlar', cut, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'ashlar', 0, cut, side, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', cut - 0.06, 33.03, 52, 57.12, -0.55, -0.3); B.box('site', 'walk', -0.12, cut - 0.06, side - 0.06, 57.12, -0.55, -0.3);
+    B.box('site', 'walk', cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, -0.83); B.box('site', 'walk', 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, -1.37); // side steps, set into the porch between the house and the corner column
+  }
   B.box('base', 'walk', 12.6, 20.6, 57, 59.4, GRADE - 0.3, -1.37); B.box('base', 'walk', 12.6, 20.6, 57, 58.2, GRADE - 0.3, -0.83);
   for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.7, 1.0 + 0.12 * Math.sin(x * 3));
   for (const [x, y] of [[-7.5, 14], [-7.5, 23], [-7.5, 32], [-6.4, 45]]) shrub(B, x, y, 1.3 + 0.2 * Math.sin(y));
@@ -428,7 +433,7 @@ export function createHouse(materials) {
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => { ceilings(B, o, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [], () => yard(B)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('patio', [P.d, P.dz], () => patio(B, P)); B.section('garden path', [P.d, P.dz], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz], () => vegetables(B, P));
+    B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [o.wrapWalk], () => yard(B, o.wrapWalk)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('patio', [P.d, P.dz], () => patio(B, P)); B.section('garden path', [P.d, P.dz], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);
     B.section('porch', [], () => {
