@@ -301,9 +301,9 @@ function refresh() {
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
-  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
+  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); for (const c of OPTIONS) if (c.needs) $(`#c-${c.id}`).disabled = !state.options[c.needs];
   $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent; $('#now-inside').textContent = $(`[data-level="${L}"]`).textContent;
-  $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
+  $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id] && (!c.needs || state.options[c.needs])).length} of ${OPTIONS.length} on`;
 }
 
 const VIEWS = {

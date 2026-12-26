@@ -357,12 +357,14 @@ function yard(B, P, wrap) {
   shrub(B, -6.4, 45, 1.47);
 }
 
-// Back patio, a step below the door, with steps down to the walk behind the house. With `lowPatio` it is level with that walk, and the steps are at the door instead.
+// Back patio, a step below the door, with steps down to the walk behind the house. With `lowPatio` it is level with that walk, and the steps are at the door instead: on the left of its landing, or with `yardSteps` at its back.
 function patio(B, P) {
   const px = PATIO.x - P.d, right = px + 0.34, back = PATIO.y - 0.1, side = -5 + P.dz, low = P.lowPatio, box = (x1, x2, y1, y2, z) => B.box('site', 'paver', x1, x2, y1, y2, GRADE - 0.3, z);
   const top = low ? PAVER : -0.3; box(low ? 0 : -0.1, px, back, 0, top); box(px, right, back, side, top);
   if (!low) for (const [d, z] of [[1.2, -0.83], [2.4, -1.37]]) box(right + d - 1.2, right + d, back, side, z);
-  else for (const k of [0, 1, 2]) { const x = STOOP.x - P.d - k * STOOP.tread; box(x, k ? x + STOOP.tread : px, side, 0, -0.3 + ((PAVER + 0.3) * k) / 3); } // a landing with room for shoes, out to the dining room's back wall, then two treads down to the left, toward the table
+  else for (const k of [0, 1, 2]) { // a landing with room for shoes, out to the dining room's back wall, then two treads down to the left, toward the table, or down to the yard
+    const x = STOOP.x - P.d, t = STOOP.tread, z = -0.3 + ((PAVER + 0.3) * k) / 3; if (!k) box(x, px, side, 0, z); else if (P.yardSteps) box(x, px, side - k * t, side - (k - 1) * t, z); else box(x - k * t, x - (k - 1) * t, side, 0, z);
+  }
 }
 
 function floors(B, o, P) {
@@ -441,7 +443,7 @@ export function createHouse(materials) {
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => { ceilings(B, o, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.sideEgress, o.recEgress], () => yard(B, P, o.wrapWalk)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, o.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
+    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.sideEgress, o.recEgress], () => yard(B, P, o.wrapWalk)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio, P.yardSteps], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);
     B.section('porch', [], () => {

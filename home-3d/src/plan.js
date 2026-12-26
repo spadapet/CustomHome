@@ -17,7 +17,7 @@ export const BRICK = 0.34;
 export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 45], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 16.16, y: -11.66 }; // back patio, from the rear-left corner of the house
-export const PAVER = GRADE + 0.07, STOOP = { x: 12.5, tread: 1.1 }; // top of the pavers on the ground; and, when the patio is that low, the left edge of the landing at its door and the depth of the steps beside it
+export const PAVER = GRADE + 0.07, STOOP = { x: 12.5, tread: 1.1 }; // top of the pavers on the ground; and, when the patio is that low, the left edge of the landing at its door and the depth of its steps
 // The lot is 75 by 130 ft, with the fence on its side and back lines. The street in front is as in the county's map and aerial photo: a 5 ft sidewalk 1 ft outside the lot,
 // 12 ft of grass, and a road 33 ft wide between the curbs, half a foot lower. Each pair is a near and a far edge; `dip` is how far the driveway slopes down at the road.
 export const LOT = { left: -9.125, right: 65.875, back: -35.035, front: 94.965 };
@@ -30,12 +30,13 @@ export const HEARTH = 11.21; // middle of the fireplace, centered between its tw
 
 export const feet = (v) => { const n = Math.round(Math.abs(v) * 12); return `${Math.floor(n / 12)}'-${n % 12}"`; };
 
-// `at` and `from` are [x, y, z] for the Show button. `level` is the floor view it opens.
+// `at` and `from` are [x, y, z] for the Show button. `level` is the floor view it opens. One with `needs` can only be chosen while that other option is on.
 export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', on: true, at: [7, 26.5, 2], from: [26, 40, 26] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'lowPatio', level: 'all', title: 'Back patio at ground level, steps at the door', at: [10, -5, -0.5], from: [-1, -28, 13] },
+  { id: 'yardSteps', level: 'all', title: 'Patio door steps toward the yard', needs: 'lowPatio', at: [12.5, -4, 0], from: [3, -21, 7] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'shortEave', level: 'all', title: 'Garage roof overhang cut to 1 ft', at: [44, 47, 7], from: [52, 80, 16] },
@@ -244,5 +245,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, yardSteps: o.lowPatio && o.yardSteps, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

@@ -53,18 +53,19 @@ test('The back patio is reached from the walkway, or from every side when it is 
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // From the walkway, the lawn and the left pavers, each to the foot of the door's steps and then up to the door.
   const starts = [[26, -8], [8, -18], [-5, -8]];
-  const climbs = (lowPatio) => {
-    house.update({ ...defaults(), walk: true, lowPatio }, 54, 34);
+  const climbs = (lowPatio, yardSteps = false) => {
+    house.update({ ...defaults(), walk: true, lowPatio, yardSteps }, 54, 34);
     const solid = new Solid();
     solid.build(house.groups);
     return starts.map(([x, y]) => {
       let z = GRADE;
       const to = (u, v, high) => { for (let k = 1, a = x, b = y; k <= 200; k++) { x = a + ((u - a) * k) / 200; y = b + ((v - b) * k) / 200; if (!solid.free(x, y, z)) return false; z = solid.floor(x, y, z); } return Math.abs(z - high) < 0.05; };
-      return (lowPatio ? to(8, -8, PAVER) && to(8, -3.5, PAVER) && to(12.3, -3, -0.3) : to(13.3, -8, -0.3)) && to(13.3, -1.2, -0.3);
+      return (yardSteps ? to(8, -8.5, PAVER) && to(13.3, -8.5, PAVER) : lowPatio ? to(8, -8, PAVER) && to(8, -3.5, PAVER) && to(12.3, -3, -0.3) : to(13.3, -8, -0.3)) && to(13.3, -1.2, -0.3);
     });
   };
   assert.deepEqual(climbs(false), [true, false, false]);
   assert.deepEqual(climbs(true), [true, true, true]);
+  assert.deepEqual(climbs(true, true), [true, true, true]);
 });
 
 test('Merged materials keep their own colors, and furniture in them its smaller hit box', options, async () => {
