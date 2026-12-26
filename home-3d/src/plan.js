@@ -109,7 +109,7 @@ export function buildPlan(o) {
 
   const ext1 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: above(slits(o)), ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
-    { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [opens(win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), SIDES), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8 }] },
+    { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [opens(win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), SIDES), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8, hinge: 'b' }] }, // the open door stands along the dining room's wall
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, low: above(gameSlits(d)), ops: [win(19.58 - d, 28.59 - d, 3)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },

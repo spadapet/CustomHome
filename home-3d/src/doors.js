@@ -70,12 +70,12 @@ function outside(B, group, w, base, open) {
   const at = (u, y) => (x ? [w.f + out * y, u] : [u, w.f + out * y]), along = (e) => (x ? [0, e] : [e, 0]), away = (e) => (x ? [out * e, 0] : [0, out * e]);
   const put = (m, a, b, p, q, s, h) => { const [i, j] = [at(a, p), at(b, q)]; B.box(group, m, Math.min(i[0], j[0]), Math.max(i[0], j[0]), Math.min(i[1], j[1]), Math.max(i[1], j[1]), s, h); };
   for (const o of w.ops) {
-    const { kind, a, b, s: s0, h: h0 } = o;
+    const { kind, a, b, s: s0, h: h0 } = o, far = o.hinge === 'b';
     const s = s0 + base, h = h0 + base;
-    if (kind === 'glassDoor') B.hang(at(a, 0.02), along(1), away(1), 90, open, () => {
-      const f = 0.17; for (const [p, q] of [[a, a + f], [b - f, b]]) put('frame', p, q, -0.22, 0.02, s, h);
+    if (kind === 'glassDoor') B.hang(at(far ? b : a, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
+      const f = 0.17, k = far ? a + 0.085 : b - 0.085; for (const [p, q] of [[a, a + f], [b - f, b]]) put('frame', p, q, -0.22, 0.02, s, h);
       put('frame', a + f, b - f, -0.22, 0.02, h - f, h); put('frame', a + f, b - f, -0.22, 0.02, s, s + 0.7); put('glass', a + f, b - f, -0.13, -0.08, s + 0.7, h - f);
-      for (const [p, q] of [[0.02, 0.14], [-0.34, -0.22]]) put('metal', b - 0.12, b - 0.05, p, q, s + 3, s + 3.6);
+      for (const [p, q] of [[0.02, 0.14], [-0.34, -0.22]]) put('metal', k - 0.035, k + 0.035, p, q, s + 3, s + 3.6);
     });
     else if (kind === 'slabDoor') B.hang(at(b - 0.15, skin), along(-1), away(1), 90, open, () => {
       put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); for (const [p, q] of [[-0.08, 0.1], [-0.4, -0.22]]) put('metal', a + 0.35, a + 0.5, p, q, s + 3, s + 3.15);

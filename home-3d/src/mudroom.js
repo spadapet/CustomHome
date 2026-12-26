@@ -23,8 +23,8 @@ function boot(s, u, v, z, m, cuff, k) {
   const ring = (p) => p.map(([r, h]) => [r * k, h * k]); s.lathe(m, u, v - 0.24 * k, z + 0.2 * k, ring([[0.13, 0], [0.13, 0.35], [0.14, 0.56], [0.12, 0.56], [0.001, 0.5]]), 14, 1.3);
   s.lathe(cuff, u, v - 0.24 * k, z + 0.68 * k, ring([[0.14, 0], [0.16, 0.03], [0.16, 0.1], [0.135, 0.13], [0.115, 0.1]]), 14, 1.3); s.lathe('gap', u, v - 0.24 * k, z + 0.74 * k, ring([[0.001, 0.01], [0.12, 0]]), 14, 1.3);
 }
-const pair = (s, u, v, z, m, sole = 'ivory', k = 0.9) => { for (const e of [-0.165, 0.165]) shoe(s, u + e * k, v + e * 0.1, z, m, sole, k); };
-const boots = (s, u, v, z, m, cuff = 'boucle', k = 0.95) => { for (const e of [-0.18, 0.18]) boot(s, u + e * k, v - e * 0.1, z, m, cuff, k); };
+export const pair = (s, u, v, z, m, sole = 'ivory', k = 0.9) => { for (const e of [-0.165, 0.165]) shoe(s, u + e * k, v + e * 0.1, z, m, sole, k); };
+export const boots = (s, u, v, z, m, cuff = 'boucle', k = 0.95) => { for (const e of [-0.18, 0.18]) boot(s, u + e * k, v - e * 0.1, z, m, cuff, k); };
 
 function coat(s, u, v, z, m, long, k = 1) { // on a hook, zipped up
   const r = 0.4 * k, deep = 0.42; s.lathe(m, u, v, z - long, [[0.001, 0.02], [r * 1.08, 0], [r * 1.1, 0.08], [r * 0.98, long * 0.5], [r, long - 0.42], [r * 0.82, long - 0.22], [r * 0.4, long - 0.06], [0.001, long - 0.02]], 18, deep);

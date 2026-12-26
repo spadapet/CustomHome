@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CEIL, PATIO, PAVER, STOOP } from './plan.js';
 import { pieces, FACING } from './pieces.js';
+import { boots, pair } from './mudroom.js';
 
 const { FRONT } = FACING;
 const TABLE_Y = -3.9, HALF = 2.65; // half the width of the table with its chairs
@@ -9,7 +10,22 @@ const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
+  B.section('shoe bench', [P.d, P.dz, P.lowPatio], () => { if (P.lowPatio) shoeBench(pieces(B, 'furn', -0.3, o.hardware).spot((STOOP.x + PATIO.x) / 2 - P.d, -5 + P.dz + 0.04, FRONT)); }); // along the yard side of the landing, facing the door and past its swing
   B.section('patio heater', [P.d, P.lowPatio], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), TABLE_Y, FRONT))); // all of it on the porch ceiling
+}
+
+// Cedar bench with a high back toward the yard. Under the seat are two slatted shelves, three pairs of shoes wide, and a taller space for boots.
+const BENCH = { wide: 3.5, deep: 1.15, seat: 1.5, high: 2.75 };
+function shoeBench(s) {
+  const { wide, deep, seat, high } = BENCH, w = wide / 2, t = 0.07, m = 'cedar', bay = w - 1.02, low = 0.17, mid = 0.8;
+  for (const u of [-w, w - t]) s.round(m, u, u + t, 0, deep - 0.05, 0, seat - 0.08, 0.01); s.box(m, bay, bay + t, t, deep - 0.07, low, seat - 0.08);
+  for (let i = 0, n = 6, h = (high - 0.12) / n; i < n; i++) s.round(m, -w, w, 0.01, t, 0.12 + i * h, 0.12 + (i + 1) * h - 0.015, 0.012);
+  for (let i = 0, n = 3, d = (deep - t) / n; i < n; i++) s.round(m, -w - 0.02, w + 0.02, t + i * d + 0.01, t + (i + 1) * d, seat - 0.08, seat, 0.012);
+  const shelf = (a, b, z) => { for (let i = 0; i < 4; i++) s.box(m, a, b, 0.11 + i * 0.25, 0.3 + i * 0.25, z - 0.06, z); };
+  shelf(-w + t, bay, low); shelf(-w + t, bay, mid); shelf(bay + t, w - t, low);
+  const slot = (i) => -w + t + ((i + 0.5) * (bay + w - t)) / 3;
+  pair(s, slot(0), 0.6, low, 'denim'); pair(s, slot(1), 0.6, low, 'charcoal'); pair(s, slot(0), 0.6, mid, 'cream', 'leather'); pair(s, slot(2), 0.6, mid, 'rust'); boots(s, (bay + w) / 2, 0.62, low, 'moss', 'moss', 0.95);
+  s.sit(0, 0.55, seat);
 }
 
 // Round table, 30 inches across, and two armchairs turned a little toward the yard. Black metal frames with cedar slats.
