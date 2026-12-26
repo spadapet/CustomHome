@@ -114,7 +114,7 @@ commit so the next session starts with the truth.
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
-| `settings.js` | Saves the panel's choices between visits; reads and sets groups of them |
+| `settings.js` | Saves the panel's choices between visits and in shared links; reads and sets groups of them |
 | `designs.js` | The ready-made designs in the Design list |
 
 ## Essentials

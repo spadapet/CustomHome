@@ -48,7 +48,7 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
 <div id="walkbar" hidden><p id="hint" role="status"></p><button data-use hidden></button><div role="group" aria-label="Walk around"><button data-walk="first">First person</button><button data-walk="third">Third person</button><button data-walk="exit">Exit</button></div></div>
 <aside id="panel">
   <div id="designs"><label for="design">Design</label><select id="design"><option hidden>Custom</option></select>
-  <div id="designButtons"><button data-design="save">Save as</button><button data-design="delete" hidden>Delete</button><button data-design="undo" hidden>Undo delete</button></div>
+  <div id="designButtons"><button data-design="save">Save as</button><button data-design="share" aria-live="polite">Share link</button><button data-design="delete" hidden>Delete</button><button data-design="undo" hidden>Undo delete</button></div>
   <form id="designForm" hidden><input id="designName" aria-label="Design name" placeholder="Name" maxlength="40" autocomplete="off"><button>Save</button><button type="button" data-design="cancel">Cancel</button></form></div>
   <details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h2>View</h2><span class="now" id="now-view"></span></summary><div>
   <div class="row"><button data-view="3d">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="walk" class="wide">Walk around</button></div>

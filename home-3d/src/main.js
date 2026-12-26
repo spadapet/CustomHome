@@ -197,7 +197,21 @@ function saveDesign() {
   if (!done) { $('#designName').setCustomValidity('This browser is not letting the page save.'); $('#designName').reportValidity(); return; }
   picked = name; removed = null; nameDesign(false); showDesign();
 }
+// The link goes to the public page, also when this copy was opened from a disk or a test server.
+const SITE = 'https://spadapet.github.io/CustomHome/home-3d/';
+async function share() {
+  const b = $('[data-design=share]'), url = (location.protocol === 'https:' ? location.origin + location.pathname : SITE) + settings.link();
+  try { await navigator.clipboard.writeText(url); } catch { prompt('Copy this link:', url); return; }
+  b.textContent = 'Link copied'; clearTimeout(share.wait); share.wait = setTimeout(() => (b.textContent = 'Share link'), 2500);
+}
+// A house that came from a link joins My designs, unless it is in the list already, so it never takes the place of the choices made on this computer.
+function keepShared() {
+  const key = stateKey(state), same = [...$('#design').options].find((o) => o.key === key); if (same) { if (same.index) picked = same.design.name; return; }
+  let name = 'Shared house'; for (let i = 2; isMine(name); i++) name = `Shared house ${i}`;
+  if (saveMine((all) => [...all, { name, settings: settings.read(HOUSE) }])) picked = name;
+}
 function designButton(what) {
+  if (what === 'share') share();
   if (what === 'save' || what === 'cancel') nameDesign(what === 'save');
   if (what === 'delete') {
     const d = mine.find((e) => e.name === picked); if (!saveMine((all) => all.filter((e) => e.name !== d.name))) return;
@@ -481,7 +495,9 @@ function stopWalk() {
   if (!walk.on) return false; walk.stop(); controls.enabled = true; state.view = '3d'; if (panelWasOpen) showPanel(true); lens(38, 0.5); rebuild(); return true;
 }
 
-ui(); settings.load(); Object.values(settings.sections).forEach(showSettings);
+const shared = settings.shared(location.hash); if (shared) history.replaceState(null, '', location.pathname + location.search); // so a refresh keeps what is changed next
+addEventListener('hashchange', () => { if (settings.shared(location.hash)) location.reload(); }); // a link pasted into an open page
+ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (p !== 'windowTrim') paint(p, state.colors[p]); // brick paints the window trim too
-designPanel(); showDesign(); buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
+designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
 window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, house };

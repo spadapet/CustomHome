@@ -257,6 +257,10 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   choices that match no design show as Custom and are kept in `home3d-custom`, so trying a
   design does not lose them. `showDesign()` runs after every click and change, and finds
   the match by `stateKey`, not by what was picked last.
+- Share link copies the public page's address with what differs from the defaults after
+  `#shared`. A house opened from a link joins My designs as "Shared house", so it does not
+  replace the visitor's Custom. The public page is only as new as the last push, and a link
+  made before a default changed shows the new default.
 - `rebuild()` runs the sections, `refresh()` sets visibility and panel text,
   `rebuildSoon()` limits sliders to once per frame. `controls` must call `redraw`
   on `change`, or pinch zoom shows nothing until the next move.

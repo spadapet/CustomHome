@@ -37,3 +37,25 @@ test('Panel choices survive a refresh, and a section resets on its own', async t
   globalThis.localStorage = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
   assert.doesNotThrow(() => visit().settings.save());
 });
+
+test('A shared link shows the same house on another computer', async t => {
+  const { createSettings } = await import(pathToFileURL(path.join(src, 'settings.js')).href);
+  globalThis.localStorage = { getItem: () => JSON.stringify({ 'options.deck': true }), setItem() {} };
+  t.after(() => delete globalThis.localStorage);
+  const names = ['Tan', 'Red & white'];
+  const page = () => {
+    const state = { options: { deck: false, doors: true, door: 'arched' }, roofAngle: 54, brick: 0 };
+    const settings = createSettings(state, { all: ['options.deck', 'options.doors', 'options.door', 'roofAngle', 'brick'] },
+      { pack: (key, value) => (key === 'brick' ? names[value] : value), unpack: (key, value, start) => (key === 'brick' ? [names.indexOf(value)].find(i => i >= 0) : typeof value === typeof start ? value : undefined) });
+    return { state, settings };
+  };
+  const from = page(), changed = { options: { deck: false, doors: false, door: 'half round' }, roofAngle: 45.5, brick: 1 };
+  Object.assign(from.state, structuredClone(changed));
+  const open = hash => { const to = page(); to.settings.load(to.settings.shared(hash)); return to.state; };
+  assert.deepEqual(open(from.settings.link()), changed);
+  // An unchanged house still has a link of its own, which wins over the choices saved on that computer.
+  assert.deepEqual(open(page().settings.link()), page().state);
+  assert.deepEqual(open('#shared=&roofAngle=steep&options.doors=maybe&__proto__=1&brick=Gone').options, page().state.options);
+  assert.equal(page().settings.shared(''), null);
+  assert.equal(page().settings.shared('#roofAngle=45'), null);
+});
