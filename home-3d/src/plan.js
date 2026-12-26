@@ -37,6 +37,7 @@ export const OPTIONS = [
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'lowPatio', level: 'all', title: 'Back patio at ground level, steps at the door', at: [10, -5, -0.5], from: [-1, -28, 13] },
   { id: 'yardSteps', level: 'all', title: 'Patio door steps toward the yard', needs: 'lowPatio', at: [12.5, -4, 0], from: [3, -21, 7] },
+  { id: 'noLanding', level: 'all', title: 'No landing, steps start at the patio door', needs: 'yardSteps', at: [12.5, -2, 0], from: [3, -19, 7] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'shortEave', level: 'all', title: 'Garage roof overhang cut to 1 ft', at: [44, 47, 7], from: [52, 80, 16] },
@@ -245,5 +246,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, yardSteps: o.lowPatio && o.yardSteps, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, yardSteps: o.lowPatio && o.yardSteps, noLanding: o.lowPatio && o.yardSteps && o.noLanding, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

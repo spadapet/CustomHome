@@ -301,9 +301,9 @@ function refresh() {
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
-  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); for (const c of OPTIONS) if (c.needs) $(`#c-${c.id}`).disabled = !state.options[c.needs];
+  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); for (const c of OPTIONS) if (c.needs) $(`#c-${c.id}`).disabled = !inUse(c.needs);
   $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent; $('#now-inside').textContent = $(`[data-level="${L}"]`).textContent;
-  $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id] && (!c.needs || state.options[c.needs])).length} of ${OPTIONS.length} on`;
+  $('#now-options').textContent = `${OPTIONS.filter((c) => inUse(c.id)).length} of ${OPTIONS.length} on`;
 }
 
 const VIEWS = {
@@ -403,6 +403,7 @@ function frame() {
   const k = ortho.userData.k ?? 0.1; Object.assign(ortho, { left: -(w * k) / 2 - (pad * k) / 2, right: (w * k) / 2 - (pad * k) / 2, top: ((h - foot) * k) / 2, bottom: -((h + foot) * k) / 2 }); ortho.updateProjectionMatrix();
 }
 
+const inUse = (id) => { const { needs } = OPTIONS.find((c) => c.id === id); return state.options[id] && (!needs || inUse(needs)); }; // chosen, and so is every option it needs
 function look(c) {
   stopWalk(); framed = false;
   if (state.view !== '3d') { state.view = '3d'; useCamera(persp); controls.enableRotate = true; persp.position.copy(home().pos); }

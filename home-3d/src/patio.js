@@ -13,8 +13,11 @@ const tableX = (P) => (byDoor(P) ? BENCH.right - room(P) - 0.35 - P.d - HALF : P
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio, P.yardSteps], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), SEAT_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
-  // On the patio with its back to the landing's side when the steps go toward the yard: in the corner by the house, or at the landing's yard end when the chairs are too close for that. Otherwise against the wall to the left of the door, or against the dining room's wall when steps are there or the dining room has moved so far that the chairs need the space. Both are clear of the door's swing.
-  B.section('shoe bench', [P.d, P.dz, P.lowPatio, P.yardSteps], () => { const F = pieces(B, 'furn', P.yardSteps ? PAVER : -0.3, o.hardware), w = (P.yardSteps ? BENCH.long : room(P)) / 2; P.yardSteps ? shoeBench(B, F.spot(STOOP.x - P.d - 0.03, beside(P) >= CORNER ? -0.1 - w : -4.9 + P.dz + w, LEFT), w, [-1, 0]) : byDoor(P) ? shoeBench(B, F.spot(BENCH.right - P.d - w, -0.03, REAR), w, [0, -1]) : shoeBench(B, F.spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.short / 2, [-1, 0], true); });
+  // On the patio with its back to the steps when there is no landing, and only as long as they are, or against the house wall when the chairs are too close for that. With its back to the landing's side when the steps go toward the yard: in the corner by the house, or at the landing's yard end when the chairs are too close for that. Otherwise against the wall to the left of the door, or against the dining room's wall when steps are there or the dining room has moved so far that the chairs need the space. Both are clear of the door's swing.
+  B.section('shoe bench', [P.d, P.dz, P.lowPatio, P.yardSteps, P.noLanding], () => {
+    const F = pieces(B, 'furn', P.yardSteps ? PAVER : -0.3, o.hardware), edge = STOOP.x - P.d, clear = beside(P) >= CORNER, w = (!P.yardSteps ? room(P) : !P.noLanding ? BENCH.long : clear ? 2 * STOOP.tread - 0.1 : Math.min(BENCH.long, edge - 0.2 - HALF - CORNER)) / 2;
+    P.noLanding && !clear ? shoeBench(B, F.spot(edge - 0.1 - w, -0.03, REAR), w, [0, -1]) : P.yardSteps ? shoeBench(B, F.spot(edge - 0.03, clear ? -0.1 - w : -4.9 + P.dz + w, LEFT), w, [-1, 0]) : byDoor(P) ? shoeBench(B, F.spot(BENCH.right - P.d - w, -0.03, REAR), w, [0, -1]) : shoeBench(B, F.spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.short / 2, [-1, 0], true);
+  });
   B.section('patio heater', [P.d, P.lowPatio, P.yardSteps], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), HEATER_Y, FRONT))); // all of it on the porch ceiling
 }
 
