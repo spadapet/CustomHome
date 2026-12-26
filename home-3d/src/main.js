@@ -7,7 +7,7 @@ import { FRONT_DOORS, FRONT_DOOR_VIEW } from './frontdoors.js';
 import { COLUMNS, COLUMN_COLORS, COLUMN_VIEW } from './columns.js';
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
-import { OPTIONS, MUD, DINE, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
+import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults } from './house.js';
 import { createMaterials } from './materials.js';
@@ -234,7 +234,7 @@ const disposeGroup = (g) => { g.traverse((o) => { o.geometry?.dispose(); if (o.i
 // Room labels are made the first time they are shown, and again only when a room's size changes.
 function drawLabels() {
   const old = new Map(labels.children.map((s) => [s.userData.key, s]));
-  for (const [n, list, z] of [[1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) list.forEach(([text, x, y, size], i) => {
+  for (const [n, list, z] of [[0, house.plan.rooms0, CEIL0 + 0.6], [1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) list.forEach(([text, x, y, size], i) => {
     const key = [n, i, text, size].join('|'); let s = old.get(key); old.delete(key);
     if (!s) {
       s = textSprite(`${text}\n${size}`, 1.25); s.material.sizeAttenuation = false; labels.add(s);
@@ -248,25 +248,27 @@ function drawLabels() {
 function rebuild() {
   waiting = false; house.update({ ...state.options, walk: walk.on }, state.roofAngle, state.maxHeight);
   refresh(); drawMarks();
-  const area = house.plan.living.map(Math.round), { windows } = house.plan;
-  $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Whole house', area[0] + area[1], windows[0] + windows[1]]]
+  const { cellar } = house.plan, area = [...house.plan.living, cellar.living].map(Math.round), windows = [...house.plan.windows, cellar.windows], sum = (list) => list.reduce((n, v) => n + v, 0);
+  $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
   for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
   const over12 = Math.tan((state.roofAngle * Math.PI) / 180) * 12, pitch = `${+over12.toFixed(1)}:12`;
   $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
   $('#angleOut').textContent = `${state.roofAngle}\u00b0 (${pitch} pitch)`;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
-  $('#now-size').textContent = `${(area[0] + area[1]).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.roofAngle}\u00b0, ${state.maxHeight} ft`;
+  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.roofAngle}\u00b0, ${state.maxHeight} ft`;
   $('#roofIcon').setAttribute('d', `M4 16L12 ${(16 - Math.tan((state.roofAngle * Math.PI) / 180) * 8).toFixed(1)}L20 16z`);
 }
 
 function refresh() {
   redraw(); materials.grid.value = +state.grid;
   const g = house.groups, walking = state.view === 'walk', L = walking ? 'all' : state.level, elev = !!VIEWS[state.view];
-  g.roof.visible = L === 'all'; g.roofLow.visible = L !== '1';
-  g.f2.visible = L !== '1'; g.cap2.visible = L === '2'; g.furn2.visible = L !== '1' && state.furniture;
-  g.cap1.visible = L === '1'; g.furn.visible = state.furniture;
-  g.base.visible = !elev; g.lids.visible = walking; walk.changed();
+  const cellar = L === '0', upper = !cellar && L !== '1'; // nothing covers the basement when it is looked at alone
+  g.roof.visible = L === 'all'; g.roofLow.visible = upper;
+  g.f2.visible = upper; g.cap2.visible = L === '2'; g.furn2.visible = upper && state.furniture;
+  g.f1.visible = !cellar; g.cap1.visible = L === '1'; g.furn.visible = !cellar && state.furniture;
+  g.f0.visible = !elev; g.cap0.visible = cellar; g.furn0.visible = (cellar || walking) && state.furniture; g.ground.visible = g.site.visible = !cellar;
+  g.base.visible = !elev && !cellar; g.lids.visible = walking; walk.changed();
   labels.visible = state.labels && L !== 'all' && !elev;
   if (labels.visible) drawLabels();
   labels.children.forEach((s) => {
@@ -351,7 +353,7 @@ function setView(name, instant) {
 const home = () => {
   const z = Math.max(1, (innerWidth < 760 ? 1.45 : 1.25) / Math.max(0.45, (innerWidth - panelWidth()) / innerHeight));
   const tall = state.level === 'all' ? Math.max(0, house.ridge - 31) : 0, up = tall * 0.35; // back up for steep roofs
-  const pos = state.level === 'all' ? [43, 24 + up, 98] : state.level === '2' ? [9, 92, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 9 + up : state.level === '2' ? 8 : 0, 1);
+  const pos = state.level === 'all' ? [43, 24 + up, 98] : state.level === '2' ? [9, 92, 45] : state.level === '0' ? [9, 74, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 9 + up : state.level === '2' ? 8 : state.level === '0' ? -10 : 0, 1);
   return { pos: new THREE.Vector3(...pos).sub(t).multiplyScalar(z * (1 + tall * 0.012)).add(t), target: t };
 };
 // Keeps a taller or lower roof in the picture, unless the camera has been moved.

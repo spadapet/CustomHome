@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH } from './plan.js';
+import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, STEP, RECESS, CUBBY, HEARTH } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
@@ -16,6 +16,8 @@ import { vegetables, gardenPath } from './garden.js';
 import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
 import { hallBeams } from './hall.js';
+import { basement } from './basement.js';
+import { wells, holes } from './wells.js';
 
 // Points along a shallow arch that springs at height `zs` and peaks at `zc`.
 function arc(x1, x2, zs, zc, n = 28) {
@@ -58,7 +60,7 @@ function exterior(B, group, w, base, z1, z2) {
   const along = w.side === 'N' || w.side === 'S' ? 'y' : 'x';
   const out = w.side === 'N' || w.side === 'E' ? -1 : 1;
   const skin = w.skin ?? 'brick';
-  const t = skin === 'brick' ? BRICK : STUCCO;
+  const t = { brick: BRICK, concrete: 0.29 }[skin] ?? STUCCO; // basement walls stay just inside the foundation above them
   const span = (p, q) => [Math.min(w.f + out * p, w.f + out * q), Math.max(w.f + out * p, w.f + out * q)];
   let cut = false; // set for a window that carries on into the other floor's wall
   const put = (mat, a, b, p, q, s, h) => {
@@ -69,7 +71,7 @@ function exterior(B, group, w, base, z1, z2) {
   const under = ops.map((o) => (['window', 'picture'].includes(o.kind) ? o : { ...o, s: o.s - 0.03 })); // the floor covers the wall in a doorway
   const s0 = w.a - (w.e0 ?? t), s1 = w.b + (w.e1 ?? t);
 
-  wall(B, group, 'plaster', along, ...span(-STUD, 0), w.a, w.b, base === 0 ? Math.max(z1, -0.9) : z1, z2, under);
+  wall(B, group, 'plaster', along, ...span(base < 0 ? -STUD - 0.012 : -STUD, 0), w.a, w.b, base === 0 ? Math.max(z1, -0.9) : z1, z2, under);
   if (base === 0) {
     // Set back 0.03 from the brick, so inside corners need a little extra length to meet.
     wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, -0.9, under);
@@ -271,27 +273,40 @@ function porch(B, pitch) {
   for (const x of [1.15, 31.05]) B.box('roofLow', 'trim', x, x + 0.7, yB, 55.5, 8.5, top - 0.02);
 }
 
+// Landing, walls and handrails of the flights going down. The steps themselves are drawn with the ones going up.
+function basementStairs(B, { rise, run, x0, up, dn, land, nose }) {
+  const x1 = 11.58, low = -9 * rise, slope = rise / run, mid = ([a, b]) => (a + b) / 2, p = 'plaster';
+  B.beam('f1', p, [x1, mid(up), -0.35], [x0, mid(up), land - rise - 0.35], up[1] - up[0], 0.15); B.beam('f0', p, [x1, mid(dn), -rise - 0.35], [x0, mid(dn), low - 0.35], dn[1] - dn[0], 0.15); // undersides
+  B.box('f0', 'wood', 0.9, x0, 21.91, 31.24, low - 0.12, low); B.box('f0', p, 0.9, x0, 21.91, 31.24, low - 0.9, low - 0.12);
+  B.tread('f0', x0 - 0.3, x0 + nose, 21.91, 26.41, low + 0.004, 25); B.box('f0', 'riser', x0 - 0.05, x0 + 0.01, 21.91, 26.41, low - rise, low - 0.12);
+  B.box('f0', p, 7.2, 7.6, dn[0], 31.25, FLOOR0, -rise - (x1 - 7.6) * slope - 0.3); // low side of the closet under the stairs
+  // The middle wall comes up to the first floor between the flights, and thin plates cover the edges of that floor.
+  B.box('f1', p, x0, x1, up[1], dn[0], CEIL0, -0.03); B.box('f1', 'wood', x0 - 0.02, x1, up[1] - 0.02, dn[0] + 0.02, -0.03, 0);
+  B.box('f1', p, 0.92, x1, 21.9, 21.96, CEIL0 - 0.01, -0.005); B.box('f1', p, 0.92, x1 + 0.5, 31.2, 31.25, CEIL0 - 0.01, -0.005); B.box('f1', p, 0.9, 0.935, 21.91, 31.24, CEIL0 - 0.75, land - 0.9);
+  B.box('f1', p, x1 - 0.03, x1 + 0.005, 21.91, up[1], CEIL0 - 0.01, -0.3); B.box('f1', p, x1 - 0.03, x1 + 0.005, ...dn, CEIL0 - 0.01, -0.12);
+  const rail = (y, wall, a, b) => { B.beam('f0', 'handrail', a, b, 0.13, 0.15); for (const k of [0.08, 0.5, 0.92]) { const [x, , z] = a.map((v, i) => v + (b[i] - v) * k); B.box('f0', 'metal', x - 0.03, x + 0.03, Math.min(y, wall), Math.max(y, wall), z - 0.14, z - 0.08); } };
+  rail(31.02, 31.24, [x1 - 0.1, 31.02, 2.9 - rise * 0.2], [x0 + 0.1, 31.02, low + rise + 2.9]); rail(22.13, 21.91, [x0 + 0.1, 22.13, low + 2.85], [x1 - 0.6, 22.13, FLOOR0 + rise + 2.7]);
+}
+
 function stairs(B, o) {
   const rise = 7.25 / 12, run = 10 / 12, x0 = 4.91, w = o.stairs ? 4.5 : 4, land = 9 * rise;
   const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.04, b + 0.03], nose = 0.09; B.note('stairs', { rise, run, wide: w, risers: 17, landing: 9 }); // treads overhang the sides slightly, and the risers by an inch
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
     B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
-    B.box('f1', 'plaster', x, x + run, ...up, 0, z - 0.12); B.box('f1', 'riser', x + run, x + run + 0.01, ...up, z - rise, z - 0.12);
+    for (const y of [up[0], up[1] - 0.06]) B.box('f1', 'plaster', x, x + run, y, y + 0.06, 0, z - 0.12); B.box('f1', 'riser', x + run, x + run + 0.01, ...up, z - rise, z - 0.12);
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
     if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'riser', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
-    B.tread('base', x - nose, x + run, ...dn, -z, i + 18);
-    B.box('base', 'concrete', x, x + run, ...dn, -5, -z - 0.12);
+    B.tread('f0', x - nose, x + run + 0.02, ...dn, -z, i + 18); B.box('f0', 'riser', x, x + 0.06, ...dn, -z - rise - 0.02, -z - 0.12);
+    if (i < 7) { const z3 = -(10 + i) * rise; B.tread('f0', x2 - 0.02, x2 + run + nose, 21.91, 26.41, z3, i + 26); B.box('f0', 'riser', x2 + run - 0.05, x2 + run + 0.01, 21.91, 26.41, z3 - rise, z3 - 0.12); }
   }
+  basementStairs(B, { rise, run, x0, up, dn, land, nose });
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
   B.box('f2', 'wood', x0 + 7 * run, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
   B.box('f1', 'wood', 0.9, x0, 21.91, 31.24, land - 0.12, land);
   B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
   B.box('f1', 'plaster', 0.9, x0, 21.91, 31.24, land - 0.9, land - 0.12); B.box('f1', 'riser', x0, x0 + 0.01, ...up, land - rise, land - 0.12);
   B.box('f1', 'plaster', 0.9, x0, 21.91, 22.3, 0, land - 0.9); // wall under the landing, behind the piano
-  B.box('base', 'concrete', 0.92, 11.58, 21.91, 31.24, -5.3, -5);
-  B.box('base', 'concrete', 0.6, 0.92, 21.6, 31.5, -5.3, -1); B.box('base', 'concrete', 11.58, 11.9, 21.6, 31.5, -5.3, -1);
-  B.box('base', 'concrete', 0.6, 11.9, 21.6, 21.91, -5.3, -1); B.box('base', 'concrete', 0.6, 11.9, 31.24, 31.5, -5.3, -1);
   for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [x0 + 7 * run - 0.1, x0 + 7 * run + 0.08, dn[0] - 0.05, 31.24], [x0 + 7 * run, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
   B.box('f2', 'plaster', 0.92, x0 + 7 * run, 31.22, 31.35, CEIL, FLOOR2 + 0.02); // the wall beside the stairs carries on between the floors
   // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and the posts drop to the treads.
@@ -318,7 +333,7 @@ function shrub(B, x, y, r) {
 function lawn(B, P) {
   const s = new THREE.Shape(); s.absarc(0, 0, 190, 0, Math.PI * 2);
   const ring = [[0.3, 0.3], [16.4 - P.d, 0.3], [16.4 - P.d, -4.6 + P.dz], [31.7 - P.d, -4.6 + P.dz], [31.7 - P.d, 0.3], [55.7, 0.3], [55.7, 46.7], [32.6, 46.7], [32.6, 51.7], [0.3, 51.7]];
-  s.holes.push(new THREE.Path(ring.map(([x, y]) => new THREE.Vector2(x - CX, -(y - CY)))));
+  for (const r of [ring, ...holes(0.28)]) s.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x - CX, -(y - CY)))));
   const g = new THREE.ShapeGeometry(s, 64); g.rotateX(-Math.PI / 2); g.translate(0, GRADE, 0); B.add('ground', 'grass', g);
 }
 
@@ -331,10 +346,11 @@ function yard(B, wrap) {
   if (!wrap) { w.lineTo(20.1, 66.6); w.absarc(20.1, 60.6, 6, Math.PI / 2, Math.PI, false); }
   // Side pavers: from the garage side of the house to the fence behind the gate, as wide as the gate in front of it, then left to the driveway.
   const { y: at, b: far } = GATES[0], v = new THREE.Shape(); v.moveTo(56, 0); v.lineTo(PAVED, 0); v.lineTo(PAVED, at); v.lineTo(far, at); v.lineTo(far, 49.7); v.absarc(far - 3, 49.7, 3, 0, Math.PI / 2, false); v.lineTo(55.6, 52.7); v.lineTo(55.6, 47); v.lineTo(56, 47);
-  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then out to the pavers by the fence beside the back porch steps.
+  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then out to the pavers by the fence beside the basement window and the back porch steps.
   const back = PATIO.y - 2.5, l = wrap ? w : new THREE.Shape(); if (wrap) { l.lineTo(e + 9.6, 66.6); l.absarc(e + 9.6, y, 9.6, Math.PI / 2, Math.PI, false); } else { l.moveTo(0, NOTCH[1]); l.lineTo(e + 3.6, NOTCH[1]); l.absarc(e + 3.6, NOTCH[1] - 3.6, 3.6, Math.PI / 2, Math.PI, false); }
   const c = STRIP.inner.left, k = (e - c) / 2; l.lineTo(e, 10 + k); l.absarc(e - k, 10 + k, k, 0, -Math.PI, true); l.lineTo(c, back - 1.5); l.absarc(c + 1.5, back - 1.5, 1.5, Math.PI, Math.PI / 2, true); l.lineTo(-2.5, back); l.lineTo(-2.5, 0); l.lineTo(0, 0);
   if (wrap) { l.lineTo(0, y); l.absarc(r, y, r, Math.PI, Math.PI / 2, true); l.lineTo(12.6, y + r); l.absarc(12.6, y + r - 1.5, 1.5, Math.PI / 2, 0, true); } // back along the porch, in front of the shrubs
+  for (const r of holes(-0.02, 'N')) l.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The drawings show no entry steps, so those are left out of the flat elevations.
   if (wrap) { B.box('site', 'ashlar', 0, 32.91, 52, 57, GRADE - 0.3, -0.55); B.box('site', 'walk', -0.12, 33.03, 52, 57.12, -0.55, -0.3); } else {
@@ -361,7 +377,7 @@ function patio(B, P) {
 function floors(B, o, P) {
   const slab = (g, m, x1, y1, x2, y2, z, t) => B.box(g, m, x1, x2, y1, y2, z - t, z);
   const f1 = (x1, y1, x2, y2) => slab('f1', 'wood', x1, y1, x2, y2, 0, 0.95);
-  f1(0.4, 0.4, 17.08, 21.91); f1(17.08, 0.4, 39.67, 21.91); f1(16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4); f1(39.67, 0.4, 55.6, 9.7 + P.py); f1(11.58, 21.91, 32.3, 31.24); f1(4.91, 21.91, 11.58, 27.25); f1(0.4, 31.24, 32.5, 51.6);
+  f1(0.4, 0.4, 17.08, 21.91); f1(17.08, 0.4, 39.67, 21.91); f1(16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4); f1(39.67, 0.4, 55.6, 9.7 + P.py); f1(11.58, 21.91, 32.3, 31.24); f1(0.4, 31.24, 32.5, 51.6);
   f1(32.3, 21.91, 46.1, 22.3);
   if (o.dropSteps) {
     const x = 46.25 - P.inset, y = RECESS - 0.25; // the door wall and the wall beside the steps stand on the edges of the floor
@@ -418,18 +434,19 @@ function roof(B, P, o, roofAngle, maxHeight) {
 export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', frontDoor: 'arched', windowTrim: 'lintel', columnStyle: 'groove', fireplace: 'ledge', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } });
 
 export function createHouse(materials) {
-  const groups = Object.fromEntries(['ground', 'site', 'base', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
+  const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
   const house = { groups };
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade.
   house.update = (o, roofAngle, maxHeight) => {
     const P = buildPlan(o), low = 3 / 12;
     B.walking = !!o.walk; B.start();
     B.section('walls 1', [P.ext1, P.int1], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
     B.section('walls 2', [P.ext2, P.int2], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));
-    living(B, P, o); kitchen(B, P, o); rooms(B, P, o);
+    living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => { ceilings(B, o, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);

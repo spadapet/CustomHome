@@ -1,7 +1,7 @@
 // Walking around the house, seen through the walker's eyes or from behind. An Xbox controller, the keyboard and the mouse all work at once.
 import * as THREE from 'three';
 import { CX, CY, toWorld } from './builder.js';
-import { FLOOR2, CEIL, GRADE, PLATE2 } from './plan.js';
+import { FLOOR0, CEIL0, FLOOR2, CEIL, GRADE, PLATE2 } from './plan.js';
 import { Solid, STEP_UP } from './solid.js';
 import { openDoor } from './doors.js';
 import { createPerson } from './person.js';
@@ -10,7 +10,7 @@ import { createUse, heading } from './use.js';
 
 const EYE = 5.3, WALK = 5.2, RUN = 12, TURN = 2.5, FAR = 130; // feet, feet per second, turns in radians per second, and how far from the house the walk goes
 const FOLLOW = 7.5, FOV = 64, DROP = 3;
-const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [24, 27, FLOOR2, -1.2] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
+const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [24, 27, FLOOR2, -1.2], 0: [15, 24, FLOOR0, 0.35] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
 const KEYS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] }, TURNS = { ArrowLeft: -1, KeyQ: -1, ArrowRight: 1, KeyE: 1 };
 const HINTS = {
   keys: 'W A S D to walk, arrows or drag to turn, Shift to run, F to use, V to change view',
@@ -115,12 +115,12 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
     }
     return moving;
   }
-  const inside = () => at.z > -1.8 && (at.z > 5 || (at.x > 0.4 && at.x < 55.6 && at.y > (at.x > 16.8 - house.plan.d && at.x < 31.4 - house.plan.d ? -4.6 + house.plan.dz : 0.4) && at.y < (at.x > 32.6 ? 46.6 : 51.6))) && !(house.plan.rooms2.some(([n]) => n === 'DECK') && at.z > 9 && at.x > 32.6 && at.y > 32.9);
+  const inside = () => at.z < GRADE - 0.3 || at.z > -1.8 && (at.z > 5 || (at.x > 0.4 && at.x < 55.6 && at.y > (at.x > 16.8 - house.plan.d && at.x < 31.4 - house.plan.d ? -4.6 + house.plan.dz : 0.4) && at.y < (at.x > 32.6 ? 46.6 : 51.6))) && !(house.plan.rooms2.some(([n]) => n === 'DECK') && at.z > 9 && at.x > 32.6 && at.y > 32.9);
 
   function place(dt) {
     const down = sat ? smooth(sat.k) : 0, flat = sat ? back(sat.l) : 0, [hx, hy] = sat ? [-Math.sin(sat.along), Math.cos(sat.along)] : [0, 0], c = Math.cos(pitch), look = [Math.sin(yaw) * c, -Math.cos(yaw) * c, Math.sin(pitch)];
     if (w.third) {
-      const from = [at.x + hx * flat * 0.6, at.y + hy * flat * 0.6, Math.min(eye + mix(5.95, (sat?.height ?? 0) + mix(3, 1.6, flat), down), inside() ? (at.z < 5 ? CEIL : PLATE2) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
+      const from = [at.x + hx * flat * 0.6, at.y + hy * flat * 0.6, Math.min(eye + mix(5.95, (sat?.height ?? 0) + mix(3, 1.6, flat), down), inside() ? (at.z < FLOOR0 + 3 ? CEIL0 : at.z < 5 ? CEIL : PLATE2) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
       away = room < away ? room : away + (room - away) * ease(dt, 4); camera.position.copy(toWorld(...from.map((v, i) => v - look[i] * away)));
     } else { const a = flat * 1.3, l = Math.sin(a) * 2.4; camera.position.copy(toWorld(at.x + hx * l, at.y + hy * l, eye + mix(EYE, (sat?.height ?? 0) + 0.3 + 2.25 * Math.cos(a), down))); }
     camera.rotation.set(pitch, -yaw, 0, 'YXZ'); person.visible = w.third && away > 1.7;

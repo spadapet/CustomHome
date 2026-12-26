@@ -9,7 +9,7 @@ export function createMirrors({ renderer, scene, house, material }) {
   const usual = material.envMap, intensity = material.envMapIntensity, pictures = new Map(); let spots = null, pmrem = null, now = null;
   function find() {
     spots = [];
-    for (const g of [house.groups.furn, house.groups.furn2]) for (const m of g.children) if (m.name.endsWith(': mirror')) {
+    for (const g of [house.groups.furn0, house.groups.furn, house.groups.furn2]) for (const m of g.children) if (m.name.endsWith(': mirror')) {
       const p = m.geometry.attributes.position.array, n = m.geometry.attributes.normal.array;
       for (let i = 0; i < p.length; i += 9) {
         const at = new THREE.Vector3().fromArray(p, i).add(new THREE.Vector3().fromArray(p, i + 3)).add(new THREE.Vector3().fromArray(p, i + 6)).divideScalar(3), area = new THREE.Vector3().fromArray(p, i + 3).sub(new THREE.Vector3().fromArray(p, i)).cross(new THREE.Vector3().fromArray(p, i + 6).sub(new THREE.Vector3().fromArray(p, i))).length() / 2;

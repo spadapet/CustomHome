@@ -2,14 +2,14 @@
 // The house is cut into small upright cells. Each has a row of bits, one for every 1.5 inches of height, that are set where something is there.
 // Every mesh keeps its own list of cells, so changing an option only works out the parts that were drawn again.
 import { CX, CY } from './builder.js';
-import { GRADE } from './plan.js';
+import { FLOOR0, GRADE } from './plan.js';
 
-const K = 8, X0 = -14, Y0 = -38, Z0 = -2.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 5, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
+const K = 8, X0 = -14, Y0 = -38, Z0 = -10.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 7, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
 const RADIUS = 0.56, SLIM = 0.3, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
 export const STEP_UP = 0.75;
-const GROUND = new Set(['floors', 'stairs', 'yard', 'patio', 'garden path', 'garage roof', 'ceilings', 'walls 1', 'walls 2']); // sections with surfaces to walk on; their edges can be stepped over
+const GROUND = new Set(['floors', 'basement floors', 'walls 0', 'wells', 'stairs', 'yard', 'patio', 'garden path', 'garage roof', 'ceilings', 'walls 1', 'walls 2']); // sections with surfaces to walk on; their edges can be stepped over
 const MOVING = /^(door|garage door|lawn|broom)/, SOFT = /: (glow|flame|grass|lamplight)$/;
-const NO_CELLAR = [4.6, 11.7, 26.74, 31.24]; // the basement stairs lead nowhere yet
+const CELLAR = [[0.4, 32.5, -5.7, 51.6], [32.5, 46, 0.4, 22], [46, 55.6, 0.4, 9.5]], below = (x, y) => CELLAR.some(([x1, x2, y1, y2]) => x > x1 && x < x2 && y > y1 && y < y2); // under these there is a basement instead of earth
 
 const isGround = (m) => GROUND.has(m.name.split(':')[0]);
 const disc = (r) => { const list = []; for (let i = -Math.ceil(r * K); i <= r * K + 1; i++) for (let j = -Math.ceil(r * K); j <= r * K + 1; j++) if (Math.hypot(i, j) <= r * K) list.push([i, j]); return list; };
@@ -33,12 +33,8 @@ function trim(from, n, k, lo, hi, to) {
 export class Solid {
   all = new Uint32Array(NX * NY * WORDS); loose = new Uint32Array(NX * NY * WORDS); slim = new Uint32Array(NX * NY * WORDS); // floors, steps and walls; chairs, couches and tables; and everything else
   sheet = new Uint32Array(NX * NY * WORDS); touched = []; pieces = []; known = new WeakMap(); // the mesh being worked out, and those already done
-  constructor() {
-    const [x1, x2, y1, y2] = NO_CELLAR; for (let i = (x1 - X0) * K | 0; i < (x2 - X0) * K; i++) for (let j = (y1 - Y0) * K | 0; j < (y2 - Y0) * K; j++) this.mark(i, j, 0, (3.2 - Z0) * K);
-    this.cellar = this.take();
-  }
   build(groups) {
-    this.all.fill(0); this.loose.fill(0); this.slim.fill(0); this.tiles = Array.from({ length: TILES_X * TILES_Y }, () => null); this.put(this.all, this.cellar);
+    this.all.fill(0); this.loose.fill(0); this.slim.fill(0); this.tiles = Array.from({ length: TILES_X * TILES_Y }, () => null);
     for (const m of this.meshes(groups)) { const c = this.cells(m); this.put(isGround(m) ? this.all : this.loose, c); if (c.slim) this.put(this.slim, c.slim); }
   }
   // Works out meshes ahead of time, until `enough()`. Returns true when all are done.
@@ -103,7 +99,7 @@ export class Solid {
   }
   // Height of the highest surface here that is no more than a step above z.
   floor(x, y, z) {
-    const u = x - X0, v = y - Y0, list = this.tiles[Math.floor(v) * TILES_X + Math.floor(u)]; let best = GRADE; if (u < 0 || v < 0 || u >= TILES_X || !list) return best;
+    const u = x - X0, v = y - Y0, list = this.tiles[Math.floor(v) * TILES_X + Math.floor(u)]; const low = below(x, y) && (y > 0.4 || z < GRADE - 0.5) ? FLOOR0 : GRADE; let best = low; if (u < 0 || v < 0 || u >= TILES_X || !list) return best;
     for (const [ax, ay, az, bx, by, bz, cx, cy, cz] of list) {
       const d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy), s = ((by - cy) * (u - cx) + (cx - bx) * (v - cy)) / d, t = ((cy - ay) * (u - cx) + (ax - cx) * (v - cy)) / d;
       if (s < -1e-4 || t < -1e-4 || s + t > 1.0001) continue; const h = s * az + t * bz + (1 - s - t) * cz; if (h <= z + STEP_UP && h > best) best = h;
@@ -113,7 +109,7 @@ export class Solid {
   // How far something `r` feet wide each way can go from a point in a direction, up to `far`.
   reach([x, y, z], [dx, dy, dz], far, r = 0) {
     for (let d = 0; d < far; d += 0.1) for (const [a, b, c] of r ? [[r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]] : [[0, 0, 0]]) {
-      const i = Math.floor((x + dx * d + a - X0) * K), j = Math.floor((y + dy * d + b - Y0) * K), k = Math.floor((z + dz * d + c - Z0) * K); if (z + dz * d + c < GRADE + 0.1) return d;
+      const i = Math.floor((x + dx * d + a - X0) * K), j = Math.floor((y + dy * d + b - Y0) * K), k = Math.floor((z + dz * d + c - Z0) * K); if (z + dz * d + c < (below(x + dx * d + a, y + dy * d + b) ? FLOOR0 : GRADE) + 0.1) return d;
       if (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= WORDS * 32) continue; if (this.hit(this.all, i, j, k, k) || this.hit(this.loose, i, j, k, k) || this.hit(this.slim, i, j, k, k)) return d;
     }
     return far;

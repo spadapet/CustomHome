@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, GARAGE_FLOOR } from './plan.js';
+import { FLOOR0, FLOOR2, GARAGE_FLOOR } from './plan.js';
 import { canvas, rnd, reseed, shade } from './art.js';
 import { siding, BASE } from './siding.js';
 
@@ -308,6 +308,7 @@ export function createMaterials(aniso) {
     linen: fabric('#e4dac8'), denim: fabric('#66757f'), charcoal: fabric('#45423f'), sage: tinted('#a9b094', { roughness: 0.6 }),
     glassShelf: std({ color: 0xdfeff0, roughness: 0.1, transparent: true, opacity: 0.35, depthWrite: false }), ovenWall: std({ color: 0x4a4d52, roughness: 0.55, metalness: 0.2 }),
     ceiling: std({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.4 }),
+    unseen: new THREE.MeshBasicMaterial({ visible: false }), // stands in for something too thin to walk on
     mirror: std({ color: 0xcfd6d8, roughness: 0.06, metalness: 0.9 }), showerGlass: std({ color: 0xdcebe8, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false }),
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });
@@ -315,7 +316,7 @@ export function createMaterials(aniso) {
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };
-  const onFloor = [0, FLOOR2, GARAGE_FLOOR].map((z) => `(vGridPos.y > ${(z - 0.03).toFixed(3)} && vGridPos.y < ${(z + 0.14).toFixed(3)})`).join(' || ');
+  const onFloor = [FLOOR0, 0, FLOOR2, GARAGE_FLOOR].map((z) => `(vGridPos.y > ${(z - 0.03).toFixed(3)} && vGridPos.y < ${(z + 0.14).toFixed(3)})`).join(' || ');
   const addGrid = (s) => {
     s.uniforms.uGrid = M.grid;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGridPos;')

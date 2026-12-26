@@ -1,9 +1,10 @@
-import { FLOOR2, STUD } from './plan.js';
+import { FLOOR0, FLOOR2, STUD } from './plan.js';
 
 const TALL = 8 / 12, DEEP = 0.033, SHOE = [0.5 / 12, 0.68 / 12], CASING = 3.5 / 12; // the flat board is thinner than the door trim, so it stops cleanly against it. SHOE is the square strip along the floor, as [depth, height]
 const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landing height, and the stairs as [x1, x2, y1, y2]
 
 // Tiled showers and the tub, which have no baseboard. Match these to the showers in rooms.js.
+const CELLAR = [[0.92, 7.1, 37, 40.05], [0.92, 10.98, 40.46, 51.08], [11.4, 32, 40.46, 51.08]]; // the basement shower and unfinished rooms
 const TILED = [
   [[20, 23, 29.25, 34.42]],
   [[17.34, 23.67, 14.2, 16.66], [23.67, 27.67, 10.66, 16.66], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 18.41, 21.41]],
@@ -64,5 +65,6 @@ export function baseboards(B, P) {
     run('f1', LAND, ['x', STEPS[3], -1, 0.92, x1]);
     B.prism('f1', 'casing', [[x1, LAND], [4.91, LAND], [STEPS[1], line(STEPS[1]) - 1.05], [x2, FLOOR2], [x2, FLOOR2 + TALL], [x1, LAND + TALL]], STEPS[3] - 0.09, 31.25);
   });
+  B.section('baseboards 0', [P.ext0, P.int0], () => { for (const f of faces(P.ext0, P.int0, [STEPS.with(0, 0.92).with(1, 12.1), ...CELLAR], [yard])) run('f0', FLOOR0, f); });
   B.section('baseboards 2', [P.ext2, P.int2], () => { for (const f of faces(P.ext2, P.int2, [STEPS, ...TILED[1]], [yard])) run('f2', FLOOR2, f); });
 }

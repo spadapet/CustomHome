@@ -82,6 +82,7 @@ commit so the next session starts with the truth.
 | `gutters.js` | Gutters and downspouts |
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `garden.js` | Vegetable garden and the walkway around the back corner |
+| `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |
 | `doors.js` | Every hinged door, closed or open, and lifting the garage doors |
 | `garage.js` | Garage door styles |
 | `frontdoors.js` | Front door styles, their opening, frame and hardware |
@@ -115,7 +116,7 @@ commit so the next session starts with the truth.
 
 - **Units:** plan feet. x runs left to right seen from the front, y from the
   rear to the front, z is up from the first floor. The second floor is
-  z = 10.27 (`FLOOR2`). World coordinates are `(x - 28, z, y - 26)`.
+  z = 10.27 (`FLOOR2`) and the basement z = -10.27 (`FLOOR0`). World coordinates are `(x - 28, z, y - 26)`.
 - **Sections:** all drawing happens inside `B.section(name, inputs, draw)`. It
   is redrawn only when `inputs` changes, so list everything the drawing uses.
   A missing input shows up as a control that does nothing. Sections cannot nest.

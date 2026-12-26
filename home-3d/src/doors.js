@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, BRICK, STUCCO, GARAGE_FLOOR } from './plan.js';
+import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR } from './plan.js';
 import { CY } from './builder.js';
 import { frontDoors } from './frontdoors.js';
 
@@ -7,6 +7,7 @@ import { frontDoors } from './frontdoors.js';
 // They are kept apart from the walls, so opening them all redraws only the doors.
 export function doors(B, P, { doors: open, walk }) {
   if (walk) return moving(B, P);
+  B.section('doors 0', [P.ext0, P.int0, open], () => P.int0.forEach((w) => inside(B, 'f0', w, FLOOR0, open)));
   B.section('doors 1', [P.ext1, P.int1, open], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
   B.section('doors 2', [P.ext2, P.int2, open], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); });
 }
@@ -14,7 +15,7 @@ export function doors(B, P, { doors: open, walk }) {
 // The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move.
 function moving(B, P) {
   const list = [];
-  for (const [n, group, base, ext, int] of [[1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
+  for (const [n, group, base, ext, int] of [[0, 'f0', FLOOR0, P.ext0, P.int0], [1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
     const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { if (B.leaves.length) list.push({ name: B.door, at: [...at, base + op.s], leaves: B.leaves }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));

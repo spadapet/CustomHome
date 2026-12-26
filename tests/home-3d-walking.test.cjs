@@ -26,3 +26,23 @@ test('A walker can brush past chairs, couches and tables, but not through them',
   assert.deepEqual([20.6, 21, 21.4].map(free), Array(3).fill(false));
   assert.ok(solid.reach([18, 11, 1], [1, 0, 0], 5) < 2.2, 'furniture still blocks the view');
 });
+
+test('The stairs lead from the first floor to the basement and back', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { FLOOR0 }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update({ ...defaults(), walk: true }, 54, 34);
+  const solid = new Solid();
+  solid.build(house.groups);
+  const walk = (points, z) => {
+    for (let i = 1, [x, y] = points[0]; i < points.length; i++) {
+      const [u, v] = points[i], n = Math.ceil(Math.hypot(u - x, v - y) / 0.1);
+      for (let k = 1; k <= n; k++) { const p = x + ((u - x) * k) / n, q = y + ((v - y) * k) / n; z = solid.floor(p, q, z); assert.ok(solid.free(p, q, z), `blocked at ${p.toFixed(1)}, ${q.toFixed(1)}, ${z.toFixed(1)}`); }
+      [x, y] = [u, v];
+    }
+    return z;
+  };
+  const route = [[13.5, 29], [3.2, 29], [3.2, 24.2], [14, 24.2]];
+  assert.ok(Math.abs(walk(route, 0) - FLOOR0) < 0.1);
+  assert.ok(Math.abs(walk([...route].reverse(), FLOOR0)) < 0.1);
+});

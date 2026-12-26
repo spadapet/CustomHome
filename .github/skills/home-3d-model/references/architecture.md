@@ -82,6 +82,11 @@ These have their own coordinates. Check them after moving a wall:
   and along the fence ('garden path', a walking surface in `solid.js`), in group `base`. Both follow the dining
   room's side wall and depth. Climbers cover a trellis; other crops are
   functions of a place and a size, set out by `row`.
+- `basement.js`: everything below the house except its walls, stairs and doors, which are drawn with
+  the other floors' in `house.js` and `doors.js`. Groups `f0`, `cap0` and `furn0`; the Basement button shows only those. Joists, ducts and
+  ceilings are in `lids`, so they appear only during a walk.
+- `wells.js`: the window wells (`WELLS`). `holes` cuts them out of the lawn and the pavers; the
+  garden is split around `BED_WELL`. The grate carries an `unseen` sheet, as its bars are too thin to stand on.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
   during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and
@@ -139,7 +144,8 @@ These have their own coordinates. Check them after moving a wall:
   mesh's cells are kept, so an option only works out what was redrawn. The grid ends
   just past the fence; enlarge it (`X0`, `Y0`, `TILES_X`, `TILES_Y`) for anything farther out.
   `free(x, y, z)` is room to stand, `floor(x, y, z)` the ground within a step,
-  `reach` how far a line goes. The basement stairs are blocked on purpose.
+  `reach` how far a line goes. Under the house (`CELLAR`) the lowest ground
+  is the basement floor, elsewhere the grass.
 - Most things stop him 0.56 ft away. What is drawn inside `B.slim(draw)` stops him only
   0.3 ft inside its edge (`SLIM`). The helpers for chairs, couches, benches, desks, nightstands and
   side tables do that themselves; `F.slim(draw)` is the same for a new one. Each piece must be

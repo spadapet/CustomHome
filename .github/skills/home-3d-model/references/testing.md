@@ -11,7 +11,7 @@ top of the script. The common ones:
 
 - `at` and `from`: what to look at and where the camera is, in plan feet. Add
   10.27 to z upstairs.
-- `level`: "all", "1" or "2". Use a floor level for anything indoors.
+- `level`: "all", "0" (basement), "1" or "2". Use a floor level for anything indoors.
 - `design`: start from a design in the Design list, such as "Red barn".
 - `opt`, `colors`, `paint`, `dormer`, `look`: change the house first. They carry
   over to later shots. `opt` skips the panel's own handler, so after changing

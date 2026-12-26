@@ -3,22 +3,25 @@ import { CX, CY } from './builder.js';
 import { BRICK, GRADE, PATIO } from './plan.js';
 import { PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { dice } from './shapes.js';
+import { BED_WELL } from './wells.js';
 
-// Behind the house: a vegetable garden in the corner beside the dining room, and pavers that carry the side walk around it to the back porch steps.
-const G = 'base', END = 54.6, FRONT = -4.75, OUTER = -10.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24; // the bed stops short of the downspout at the corner of the house
+// Behind the house: two vegetable beds beside the dining room, with the window well of the basement bedroom between them, and pavers that carry the side walk around it to the back porch steps.
+const G = 'base', END = 54.6, FRONT = -4.75, OUTER = -10.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24, SPLIT = [BED_WELL.a - 0.35, BED_WELL.b + 0.35]; // the bed stops short of the downspout at the corner of the house
 const place = (P) => ({ wall: 31.67 + BRICK - P.d, face: -4.67 - BRICK + P.dz, steps: PATIO.x - P.d + 0.34 + 2.4 }); // side and back of the dining room, and the foot of the porch steps
-export const garden = (P) => ({ long: END - place(P).wall, deep: -FRONT, path: FRONT - OUTER, beside: place(P).face - OUTER });
+export const garden = (P) => ({ beds: [SPLIT[0] - place(P).wall, END - SPLIT[1]], deep: -FRONT, path: FRONT - OUTER, beside: place(P).face - OUTER });
 
 const slab = (B, mat, shape, z1, z2) => { const g = new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 16 }); g.rotateX(Math.PI / 2); g.translate(-CX, z2, -CY); B.add(G, mat, g); };
 
 export function gardenPath(B, P) {
   const { wall, face, steps } = place(P), s = new THREE.Shape(), r = -OUTER - 0.5;
   s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, -0.5); s.absarc(PAVED - r, -0.5, r, 0, -Math.PI / 2, true); s.lineTo(steps, OUTER); s.lineTo(steps, face);
-  s.lineTo(wall, face); s.lineTo(wall, FRONT); s.lineTo(END - CORNER, FRONT); s.absarc(END - CORNER, FRONT + CORNER, CORNER, -Math.PI / 2, 0, false);
+  s.lineTo(wall, face); s.lineTo(wall, FRONT); // then around the well, which stays paved all the way out
+  const { a, b, out } = BED_WELL, e = 0.03; for (const [x, y] of [[SPLIT[0], FRONT], [SPLIT[0], 0], [a - e, 0], [a - e, -out - e], [b + e, -out - e], [b + e, 0], [SPLIT[1], 0], [SPLIT[1], FRONT]]) s.lineTo(x, y);
+  s.lineTo(END - CORNER, FRONT); s.absarc(END - CORNER, FRONT + CORNER, CORNER, -Math.PI / 2, 0, false);
   slab(B, 'walk', s, GRADE - 0.3, GRADE + 0.07);
   // Along the fence, from the curve above around the back yard to the left gate. Its corners are rounded for the mower.
-  const o = STRIP.outer, i = STRIP.inner, f = new THREE.Shape(), T = 2, a = PAVED - r, q = Math.PI / 2, turn = Math.acos((i.right - T - a) / (r + T)), low = -0.5 - (r + T) * Math.sin(turn), k = (-SIDE_WALK - i.left) / 2;
-  f.moveTo(PAVED, -0.5); f.absarc(a, -0.5, r, 0, -turn, true); f.absarc(i.right - T, low, T, Math.PI - turn, 0, true); f.lineTo(i.right, i.back + T); f.absarc(i.right - T, i.back + T, T, 0, -q, true);
+  const o = STRIP.outer, i = STRIP.inner, f = new THREE.Shape(), T = 2, c = PAVED - r, q = Math.PI / 2, turn = Math.acos((i.right - T - c) / (r + T)), low = -0.5 - (r + T) * Math.sin(turn), k = (-SIDE_WALK - i.left) / 2;
+  f.moveTo(PAVED, -0.5); f.absarc(c, -0.5, r, 0, -turn, true); f.absarc(i.right - T, low, T, Math.PI - turn, 0, true); f.lineTo(i.right, i.back + T); f.absarc(i.right - T, i.back + T, T, 0, -q, true);
   f.lineTo(i.left + T, i.back); f.absarc(i.left + T, i.back + T, T, -q, -2 * q, true); f.lineTo(i.left, i.front - k); f.absarc(i.left + k, i.front - k, k, 2 * q, 0, true); f.lineTo(-SIDE_WALK, o.front);
   f.lineTo(o.left, o.front); f.lineTo(o.left, o.back); f.lineTo(o.right, o.back);
   slab(B, 'walk', f, GRADE - 0.3, GRADE + 0.07);
@@ -27,14 +30,16 @@ export function gardenPath(B, P) {
 export function vegetables(B, P) {
   const { wall } = place(P), r = dice(41), put = (mat, pts) => B.tris(G, mat, pts), mix = (a, b) => a + (b - a) * r();
   // Soil, then a curb of limestone blocks.
-  const inside = (e) => { const s = new THREE.Shape(); s.moveTo(wall, 0); s.lineTo(END - e, 0); s.lineTo(END - e, FRONT + CORNER); s.absarc(END - CORNER, FRONT + CORNER, CORNER - e, 0, -Math.PI / 2, true); s.lineTo(wall, FRONT + e); return s; };
-  slab(B, 'mulch', inside(0.04), GRADE - 0.2, SOIL);
+  const inside = (e) => { const s = new THREE.Shape(); s.moveTo(SPLIT[1] + e, 0); s.lineTo(END - e, 0); s.lineTo(END - e, FRONT + CORNER); s.absarc(END - CORNER, FRONT + CORNER, CORNER - e, 0, -Math.PI / 2, true); s.lineTo(SPLIT[1] + e, FRONT + e); return s; };
+  slab(B, 'mulch', inside(0.04), GRADE - 0.2, SOIL); B.box(G, 'mulch', wall, SPLIT[0] - 0.04, FRONT + 0.04, 0, GRADE - 0.2, SOIL);
   const block = (pts) => slab(B, 'stone', new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), GRADE - 0.2, GRADE + 0.4), gap = 0.02;
   const curb = (a, b, at) => { const n = Math.round((b - a) / 1.45), w = (b - a) / n; for (let i = 0; i < n; i++) block(at(a + i * w + gap, a + (i + 1) * w - gap)); };
-  curb(wall, END - CORNER, (a, b) => [[a, FRONT], [b, FRONT], [b, FRONT + EDGE], [a, FRONT + EDGE]]); curb(FRONT + CORNER, 0, (a, b) => [[END - EDGE, a], [END, a], [END, b], [END - EDGE, b]]);
+  for (const [p, q] of [[wall, SPLIT[0]], [SPLIT[1], END - CORNER]]) curb(p, q, (a, b) => [[a, FRONT], [b, FRONT], [b, FRONT + EDGE], [a, FRONT + EDGE]]);
+  for (const x of [SPLIT[0] - EDGE, SPLIT[1]]) curb(FRONT + EDGE, 0, (a, b) => [[x, a], [x + EDGE, a], [x + EDGE, b], [x, b]]);
+  curb(FRONT + CORNER, 0, (a, b) => [[END - EDGE, a], [END, a], [END, b], [END - EDGE, b]]);
   for (let i = 0; i < 2; i++) { const a = (k) => -Math.PI / 2 + ((i + 0.015 + k * 0.97) * Math.PI) / 4, at = (k, q) => [END - CORNER + Math.cos(a(k)) * q, FRONT + CORNER + Math.sin(a(k)) * q], t = [0, 0.25, 0.5, 0.75, 1]; block([...t.map((k) => at(k, CORNER)), ...t.reverse().map((k) => at(k, CORNER - EDGE))]); }
   const ball = (mat, x, y, z, R, h, detail = 1) => B.place(G, mat, new THREE.IcosahedronGeometry(1, detail).scale(R, h, R), x, y, z, false);
-  for (let i = 0; i < 260; i++) ball('mulch', mix(wall + 0.15, END - 0.65), mix(-4.15, -0.1), SOIL, mix(0.03, 0.09), mix(0.02, 0.05), 0);
+  for (let i = 0; i < 260; i++) { const x = mix(wall + 0.15, END - 0.65 - (SPLIT[1] - SPLIT[0] + 1.1)); ball('mulch', x < SPLIT[0] - 0.55 ? x : x + SPLIT[1] - SPLIT[0] + 1.1, mix(-4.15, -0.1), SOIL, mix(0.03, 0.09), mix(0.02, 0.05), 0); }
 
   // A flat pointed leaf from `p` along `d`, turned about its length by chance.
   const leaf = (mat, [x, y, z], [a, b, c], len, w) => { const n = Math.hypot(a, b, c), t = r() * 6.283, u = [a / n, b / n, c / n], k = Math.hypot(u[0], u[1]) || 1, p = [-u[1] / k, u[0] / k, 0], q = [-u[2] * p[1], u[2] * p[0], k], s = p.map((v, i) => (v * Math.cos(t) + q[i] * Math.sin(t)) * w * 0.5), m = [x + u[0] * len * 0.45, y + u[1] * len * 0.45, z + u[2] * len * 0.45], o = [x, y, z], e = [x + u[0] * len, y + u[1] * len, z + u[2] * len], l = m.map((v, i) => v + s[i]), g = m.map((v, i) => v - s[i]); put(mat, [o, g, e, o, e, l]); };
@@ -84,12 +89,12 @@ export function vegetables(B, P) {
     basil(x, y, k) { for (let i = 0; i < 9; i++) { const a = i * 2.4, o = Math.sqrt(i / 9) * 0.32 * k, h = (1.05 - o * 0.8) * k; B.beam(G, 'leafFresh', [x, y, SOIL], [x + Math.cos(a) * o, y + Math.sin(a) * o, SOIL + h], 0.025); for (let j = 0; j < 14; j++) { const w = j * 1.571 + a + (j >> 2) * 0.785, z = h * (0.35 + (j / 13) * 0.65); leaf(j > 9 ? 'leafFresh' : 'leafVine', [x + (Math.cos(a) * o * z) / h, y + (Math.sin(a) * o * z) / h, SOIL + z], [Math.cos(w), Math.sin(w), 0.45], mix(0.18, 0.27), 0.16); } } },
   };
   const row = (kinds, a, b, y, step) => { const n = Math.max(1, Math.round((b - a) / step)); for (let i = 0; i < n; i++) { const [kind, mat] = kinds[i % kinds.length].split(' '); crops[kind](a + ((i + 0.5) * (b - a)) / n + mix(-0.05, 0.05), y + mix(-0.05, 0.05), mix(0.93, 1.06), mat); } };
-  // Three trellises with a low crop or two in front of each, and stepping stones between them for picking. Beside the dining room's side window everything is low.
-  const from = wall + 2.3, to = END - EDGE - 0.35, GAP = 1.5, wide = (to - from - GAP * 2) / 3, beds = [0, 1, 2].map((i) => [from + i * (wide + GAP), from + i * (wide + GAP) + wide]);
+  // Beside the dining room's side window everything is low. The other bed has three trellises with low crops in front of each, and stepping stones between them for picking.
+  const near = [wall + 0.2, SPLIT[0] - EDGE - 0.1], from = SPLIT[1] + EDGE + 0.3, to = END - EDGE - 0.35, GAP = 1.3, wide = (to - from - GAP * 2) / 3, beds = [0, 1, 2].map((i) => [from + i * (wide + GAP), from + i * (wide + GAP) + wide]);
   ['beans', 'cucumbers', 'peas'].forEach((kind, i) => { trellis(...beds[i]); climbers[kind](beds[i][0] + 0.1, beds[i][1] - 0.1); });
-  row(['zucchini'], ...beds[0], -3.05, 2.5);
-  row(['pepper apple', 'pepper lemon'], ...beds[1], -2.45, 1.6); row(['basil'], ...beds[1], -3.75, 1.1);
-  row(['carrot'], ...beds[2], -2.3, 0.45); row(['lettuce leafFresh', 'lettuce leafFresh', 'lettuce burgundy'], ...beds[2], -3.6, 1.1);
-  row(['basil'], wall + 0.2, from - 0.3, -1.0, 1); row(['lettuce burgundy', 'lettuce leafFresh'], wall + 0.2, from - 0.3, -2.2, 1); row(['lettuce leafFresh', 'lettuce burgundy'], wall + 0.2, from - 0.3, -3.5, 1);
-  for (const [, x] of beds.slice(0, 2)) for (const y of [-1.75, -2.75, -3.75]) { const c = new THREE.Shape(); c.absellipse(x + GAP / 2 + mix(-0.05, 0.05), y, 0.52, 0.4, 0, Math.PI * 2); slab(B, 'stone', c, SOIL - 0.1, SOIL + 0.07); }
+  row(['basil'], ...near, -0.75, 1); row(['zucchini'], ...near, -2.2, 2.2); row(['lettuce burgundy', 'lettuce leafFresh'], ...near, -3.75, 1);
+  row(['pepper apple', 'pepper lemon'], ...beds[0], -2.45, 1.45); row(['basil'], ...beds[0], -3.75, 1);
+  row(['carrot'], ...beds[1], -2.3, 0.45); row(['lettuce leafFresh', 'lettuce leafFresh', 'lettuce burgundy'], ...beds[1], -3.6, 1);
+  row(['pepper lemon', 'pepper apple'], ...beds[2], -2.45, 1.45); row(['lettuce leafFresh', 'lettuce burgundy'], ...beds[2], -3.7, 1);
+  for (const [, x] of beds.slice(0, 2)) for (const y of [-1.75, -2.75, -3.75]) { const c = new THREE.Shape(); c.absellipse(x + GAP / 2 + mix(-0.05, 0.05), y, 0.48, 0.4, 0, Math.PI * 2); slab(B, 'stone', c, SOIL - 0.1, SOIL + 0.07); }
 }

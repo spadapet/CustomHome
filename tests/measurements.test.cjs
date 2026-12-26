@@ -33,7 +33,7 @@ test('Every window and door belongs to a room, and counters sit 20 inches below 
 test('Bedroom walk-in closets are 16 inches deep with corners left open', options, async () => {
   const { measure } = await load('measure.mjs');
   const { rooms } = measure();
-  for (const name of ['Guest room closet', 'Master closet', 'Bedroom 2 closet', 'Bedroom 3 closet', 'Bedroom 4 closet']) {
+  for (const name of ['Guest room closet', 'Master closet', 'Bedroom 2 closet', 'Bedroom 3 closet', 'Bedroom 4 closet', 'Bedroom 5 closet']) {
     const runs = rooms.find(room => room.name === name).notes.filter(note => note.kind === 'closet');
     const corners = runs.filter(run => run.corner);
     assert.ok(corners.length, `${name} has no open corner`);
@@ -54,10 +54,22 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name))) {
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
-    const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2));
+    const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2)).filter((z, i, all) => all.indexOf(z) === i);
     assert.deepEqual([heights('dresses'), heights('double')], [[68], [81, 38.5]], room.name);
     assert.ok(kinds.includes('folded') && !kinds.includes('combo'), room.name);
   }
+});
+
+test('Each basement window has a well, deep enough to climb out where there is a ladder', options, async () => {
+  const [{ measure }, { WELLS }] = await Promise.all([load('measure.mjs'), load('wells.js')]);
+  const windows = measure().windows.filter(({ floor }) => floor === 0);
+  assert.equal(windows.length, WELLS.length);
+  for (const { a, b, s } of windows) {
+    const well = WELLS.find((w) => w.sill === s && w.a < a && w.b > b);
+    assert.ok(well, `no well around the window at ${a}`);
+    if (well.ladder) assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
+  }
+  assert.ok(measure().rooms.some(({ name, windows: list }) => name === 'Bedroom 5' && list.some((w) => WELLS.some((k) => k.ladder && k.sill === w.s))));
 });
 
 test('Closet doors open out of the closet', options, async () => {

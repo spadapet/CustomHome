@@ -3,7 +3,7 @@
 //   node pictures.cjs OUT.png SHOTS.json [--html PAGE] [--gpu]
 // SHOTS is an array, or - to read it from standard input. Every field except `at` and `from` is optional,
 // and options, colors and dormer choices carry over to the shots after them:
-//   { "at": [x,y,z], "from": [x,y,z], "fov": 45, "near": 0.2, "level": "all" | "1" | "2",
+//   { "at": [x,y,z], "from": [x,y,z], "fov": 45, "near": 0.2, "level": "all" | "0" | "1" | "2",
 //     "opt": { "deck": true }, "set": { "roofAngle": 60 }, "look": "tudor", "dormer": { "walls": "ledge" },
 //     "colors": { "walls": "Sage" }, "paint": { "brick": 3, "walls": "Sea Salt" }, "design": "Red barn", "name": "caption" }
 // A shot taken while walking has `walk` instead of `at` and `from`:

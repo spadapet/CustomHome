@@ -8,6 +8,8 @@ import { frontDoor } from './frontdoors.js';
 export const FLOOR2 = (17 * 7.25) / 12;
 export const CEIL = 9;
 export const PLATE2 = FLOOR2 + CEIL;
+export const FLOOR0 = -FLOOR2; // the basement stairs have as many steps as the ones going up
+export const CEIL0 = FLOOR0 + CEIL;
 export const GRADE = -1.9;
 export const GARAGE_FLOOR = -1.75;
 export const STUD = 0.58; // interior face of brick to interior face of wall, used where walls meet
@@ -50,6 +52,30 @@ const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 
 const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
+
+// The furnace room's wall carries straight on to the right side of the house, as marked on the plan, which leaves one big storage room in front of it.
+function basement(o, d, dz) {
+  const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
+  return [[
+    at('N', 0.34, 0.33, 51.66, [egress(3.3, 5.95, 1), opens(win(34, 36.6, 1, 5.5, 8))]),
+    at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
+    at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
+    at('E', 0.33, 31.09 - d, 55.66, [egress(36.7, 40.8, 2)], { e0: -0.92 }),
+    at('S', 55.66, 0.33, 9.58), at('W', 9.58, 45.5, 55.66, [], inner), at('S', 46.08, 9, 22.08, [], inner), at('W', 22.08, 32, 46.08, [], inner), at('S', 32.58, 21.5, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
+  ], [
+    ['y', 31.59, 32, 0.91, 21.5, [door(2.5, 5.17, 'a', 1)]],
+    ['y', 45.5, 45.92, 0.91, 9, [door(3.8, 6.47, 'b', -1)]],
+    ['x', 21.5, 21.91, 0.92, 11.58],
+    ['x', 17.76, 18.17, 0.92, 11.58, [pair(3.7, 8.7, -1)]],
+    ['y', 11.17, 11.58, 18.17, 21.5],
+    ['x', 26.41, o.stairs ? 26.74 : 27.24, 4.91, 12.5],
+    ['y', 12.1, 12.5, o.stairs ? 26.74 : 27.24, 31.25, [door(27.8, 30.47, 'b', 1)]],
+    ['x', 31.25, 31.66, 0.92, 12.5],
+    ['y', 7.1, 7.5, 31.66, 40.05, [door(34.2, 36.87, 'a', 1)]],
+    ['x', 40.05, 40.46, 0.92, 32, [door(7.85, 10.85, 'b', 1), door(13.2, 16.2, 'a', 1)]],
+    ['y', 10.98, 11.4, 40.46, 51.08],
+  ]];
+}
 
 export function buildPlan(o) {
   const dz = o.dining ? -1 : 0;
@@ -169,7 +195,14 @@ export function buildPlan(o) {
     ['x', 45.12, 45.54, 13.5, 19.09],
   ];
 
+  // Basement, from the architect's marked-up plan. Its outer walls are concrete and follow the first floor, without the garage.
+  const [ext0, int0] = basement(o, d, dz);
+
   // Sizes are width x depth as printed on the plans. Where the plans print none, they are measured from the linework.
+  const rooms0 = [
+    ['REC ROOM', 23, 13, `30'-8" x 39'-2"`], ['GAME AREA', 24 - d, 0.6 + dz, `14'-0" wide`], ['BEDROOM 5', 38.7, 11, `13'-6" x 20'-7"`], ['WIC', 50.5, 5, `9'-2" x 8'-1"`], ['BATH 5', 4, 35.8, `6'-2" x 8'-5"`],
+    ['CLOSET', 9.8, 29, `4'-6" x 4'-6"`], ['GAME CLOSET', 6, 19.8, `10'-3" x 3'-4"`], ['FURNACE', 6, 46, `10'-1" x 10'-7"`], ['STORAGE', 21.7, 46, `20'-7" x 10'-7"`],
+  ];
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 1 / 12 + stretch)} x 20'-11"`],
     ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-0"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x ${feet(21.84 - closet.y[1] - 0.42)}`], ['CLOSET', (closet.x[0] + closet.x[1]) / 2, 8.96, `${feet(closet.x[1] - closet.x[0])} x ${feet(closet.y[1] - closet.y[0])}`],
@@ -191,5 +224,8 @@ export function buildPlan(o) {
   const living = [1994 - dz * (31.09 - 17.08) + py * (55.08 - 46.25) - (o.dropSteps ? inset * (21.84 - RECESS + 0.5) : 0), 2005 + (o.squareCorners ? bays - 24.33 : 0)]; // the angled bays total 24.33 ft wide
   const windows = [ext1, ext2].map((walls) => walls.flatMap((w) => w.ops).reduce((n, q) => n + (q.continued ? 0 : q.units ?? 0), 0)); // side-by-side windows count separately
 
-  return { ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
+  const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
+
+  return { ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

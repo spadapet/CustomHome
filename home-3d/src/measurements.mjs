@@ -7,6 +7,7 @@ import { HIGH, REACH, SHELF } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, PAVED, SIDE_WALK, STRIP, YARD } from './fence.js';
 import { garden } from './garden.js';
+import { WELLS } from './wells.js';
 
 const FRACTION = ['', ' 1/4', ' 1/2', ' 3/4'];
 const parts = (v, step) => { const n = Math.round(v * 12 * step) / step, whole = Math.floor(n + 1e-9); return [whole, FRACTION[Math.round((n - whole) * 4)]]; };
@@ -59,7 +60,7 @@ function cabinets(room) {
 const standard = (w) => inch(Math.floor((w + 0.02) / STANDARD) * STANDARD);
 
 // ---- Closets ----
-const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
+const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves', games: 'shelves for games' };
 const LONG = (kind) => kind === 'long' || kind === 'dresses';
 const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}${LONG(kind) ? `, ${inch(c.rods[0] - c.below)} from rod to ${c.below ? 'shoe shelf' : 'floor'}` : ''}`)).join('<br>');
 const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, dresses: 1, combo: 1, double: 2 }[kind] ?? 0));
@@ -118,23 +119,24 @@ function roomBox(room, all) {
 }
 
 export function page() {
-  const m = measure(), { P, rooms, notes } = m, glass = m.windows.flatMap(sashes), boxes = rooms.flatMap(cabinets), floors = [1, 2], real = m.doors.filter((d) => d.kind !== 'cased'), area = P.living.map(Math.round);
+  const m = measure(), { P, rooms, notes } = m, glass = m.windows.flatMap(sashes), boxes = rooms.flatMap(cabinets), floors = [1, 2, 0], floorName = { 0: 'Basement', 1: 'First', 2: 'Second' }, real = m.doors.filter((d) => d.kind !== 'cased'), area = [...P.living, P.cellar.living].map(Math.round), under = P.cellar;
   const stairs = notes.find((n) => n.kind === 'stairs'), spots = rooms.flatMap((r) => r.notes.filter((n) => n.kind === 'closet').map((c) => ({ ...c, room: r }))), cubbies = notes.find((n) => n.kind === 'cubbies');
   const span = (key, near, far) => { const all = P.ext1.filter((w) => w.side === key).map((w) => w.f); return key === near ? Math.min(...all) : Math.max(...all); };
   const wide = span('S') - span('N', 'N') + 2 * BRICK, deep = span('W') - 0.33 + 2 * BRICK;
   const jump = [['rooms', 'Rooms'], ['windows', 'Windows'], ['doors', 'Doors'], ['cabinets', 'Cabinets'], ['closets', 'Closets'], ['outside', 'Outside']];
-  const doorRows = group([...m.doors].sort((a, b) => a.floor - b.floor), (d) => `${d.floor}${doorName(d)}${doorSize(d)}`);
+  const doorRows = group([...m.doors].sort((a, b) => (a.floor || 3) - (b.floor || 3)), (d) => `${d.floor}${doorName(d)}${doorSize(d)}`);
   const body = `<h1 id="measurements">Measurements</h1>
 <p>Every size here is read from the <span><a href="home-3d/index.html">3D model</a></span>, with the choices it opens with. They are finished sizes for planning and quotes. Window and door makers and the builder set the rough openings, so confirm each size before ordering or building.</p>
 <p class="measure-jump">${jump.map(([a, name]) => `<a href="#${a}">${name}</a>`).join(' ')}</p>
 <h2 id="house">The house</h2>
 ${facts([
-    ['Living area', `${(area[0] + area[1]).toLocaleString('en-US')} sq ft: ${area[0].toLocaleString('en-US')} first floor, ${area[1].toLocaleString('en-US')} second floor`],
+    ['Living area', `${sum(area, (v) => v).toLocaleString('en-US')} sq ft: ${area[0].toLocaleString('en-US')} first floor, ${area[1].toLocaleString('en-US')} second floor, ${area[2].toLocaleString('en-US')} finished basement`],
+    ['Unfinished basement', `${Math.round(under.unfinished)} sq ft, the furnace and storage rooms`],
     ['House, outside of brick', `${by(wide, deep)}, plus the dining room and dormers`],
     ['Windows', `${glass.length}: ${list(TYPES.map(([t, name]) => `${glass.filter((s) => s.type === t).length} ${name.toLowerCase()}`))}`],
     ['Doors', `${real.length}, all ${feet(8)} high, and ${count(m.doors.length - real.length, 'open doorway')}`],
     ['Cabinets', `${boxes.length}, not counting closets, cubbies or window seats`],
-    ['Ceilings', `${feet(CEIL)} on both floors, ${feet(CEIL - GARAGE_FLOOR)} in the garage`],
+    ['Ceilings', `${feet(CEIL)} on all three floors, ${feet(CEIL - GARAGE_FLOOR)} in the garage`],
     ['Floor to floor', feet(m.FLOOR2, 4)],
     ['Stairs', `${stairs.risers} steps, ${inch(stairs.rise)} rise, ${inch(stairs.run)} run, ${feet(stairs.wide)} wide`],
     ['First floor above the ground', inch(-GRADE)],
@@ -144,32 +146,33 @@ ${facts([
   ])}
 <h2 id="rooms">Rooms</h2>
 <p>Sizes are wall to wall, side to side and then front to back. Ceilings are ${feet(CEIL)} except in the garage and over the stairs.</p>
-${floors.map((f) => `<h3>${f === 1 ? 'First floor' : 'Second floor'}</h3>\n<div class="measure-rooms">\n${rooms.filter((r) => r.floor === f).map((r) => roomBox(r, notes)).join('\n')}\n</div>`).join('\n')}
+${floors.map((f) => `<h3>${f ? `${floorName[f]} floor` : 'Basement'}</h3>\n<div class="measure-rooms">\n${rooms.filter((r) => r.floor === f).map((r) => roomBox(r, notes)).join('\n')}\n</div>`).join('\n')}
 <h2 id="windows">Windows</h2>
 <p>Windows that stand side by side are counted one by one. Sill and top are measured from that floor.</p>
-${table(['Type', 'What it is', 'First floor', 'Second floor', 'Total'], TYPES.map(([t, name, what]) => [name, what, ...floors.map((f) => glass.filter((s) => s.type === t && s.floor === f).length), glass.filter((s) => s.type === t).length]), ['Total', '', ...floors.map((f) => glass.filter((s) => s.floor === f).length), glass.length])}
+${table(['Type', 'What it is', 'First floor', 'Second floor', 'Basement', 'Total'], TYPES.map(([t, name, what]) => [name, what, ...floors.map((f) => glass.filter((s) => s.type === t && s.floor === f).length), glass.filter((s) => s.type === t).length]), ['Total', '', ...floors.map((f) => glass.filter((s) => s.floor === f).length), glass.length])}
 ${table(['Room', 'Type', 'Count', 'Each, width x height', 'Sill', 'Top'], group(rooms.flatMap((r) => r.windows).flatMap(sashes), (s) => s.room + s.type + sashSize(s) + s.sill).map((g) => [g[0].room, typeName(g[0].type), g.length, sashSize(g[0]), feet(g[0].sill), feet(g[0].head)]))}
 <h2 id="doors">Doors</h2>
 <p>Widths are the whole opening, so each side of a double door is half.</p>
-${table(['Type', 'Floor', 'Width x height', 'Count', 'Where'], doorRows.map((g) => [doorName(g[0]), g[0].floor === 1 ? 'First' : 'Second', doorSize(g[0]), g.length, [...new Set(g.map((d) => `${d.rooms[0].name} to ${beyond(d, d.rooms[0]).toLowerCase()}`))].join('<br>')]), ['Total', '', '', m.doors.length, ''])}
+${table(['Type', 'Floor', 'Width x height', 'Count', 'Where'], doorRows.map((g) => [doorName(g[0]), floorName[g[0].floor], doorSize(g[0]), g.length, [...new Set(g.map((d) => `${d.rooms[0].name} to ${beyond(d, d.rooms[0]).toLowerCase()}`))].join('<br>')]), ['Total', '', '', m.doors.length, ''])}
 <h2 id="cabinets">Cabinets</h2>
 <p>Heights of base cabinets include the toe kick, and depths include the doors. The last column is the widest standard cabinet that fits each space; fillers take up the rest.</p>
 ${table(['Room', 'Cabinets'], group(boxes, (c) => c.room).map((g) => [g[0].room, g.length]), ['Total', boxes.length])}
 ${table(['Room', 'Cabinet', 'Count', 'Width', 'Height', 'Depth', 'Standard width'], group([...boxes].sort((a, b) => rooms.findIndex((r) => r.name === a.room) - rooms.findIndex((r) => r.name === b.room) || a.order - b.order), (c) => [c.room, c.name, inch(c.w), inch(c.h), inch(c.d)].join()).map((g) => [g[0].room, g[0].name, g.length, inch(g[0].w), inch(g[0].h), inch(g[0].d), standard(g[0].w)]))}
 <h2 id="closets">Closets</h2>
-<p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. In bedrooms 2, 3 and 4 the rods for dresses are lower, at ${inch(REACH)}, with one more shelf at ${inch(REACH + 0.24)}. The top shelves in all of them are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
+<p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. In bedrooms 2, 3, 4 and 5 the rods for dresses are lower, at ${inch(REACH)}, with one more shelf at ${inch(REACH + 0.24)}. The top shelves in all of them are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
 ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], spots.map((c, i) => [spots[i - 1]?.room === c.room ? '' : c.room.name, spots[i - 1]?.room === c.room ? '' : by(c.room.wide, c.room.long), feet(c.long), inch(c.deep), inside(c)]))}
 <p>The mud room also has ${cubbies.widths.length} cubbies, listed with the <a href="#mud-room">mud room</a>.</p>
 <h2 id="outside">Outside</h2>
 ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
-    ['Vegetable garden', by(garden(P).long, garden(P).deep)],
+    ['Vegetable beds', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
     ['Walkway on the garage side', `${feet(GATES[0].b - 55.5 - BRICK)} wide in front of the gate, ${feet(PAVED - 55.5 - BRICK)} behind it`],
     ['Walkway on the left side', `${feet(SIDE_WALK)} wide along the house`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
     ['Pavers along the fence', `${feet(STRIP.wide)} wide around the back yard`],
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
+    ['Basement window wells', WELLS.map((w) => `${by(w.b - w.a - 0.7, w.out - 0.35)} inside${w.ladder ? ', with a ladder' : ''}`).join('<br>')],
     ['Garage doors', `${m.doors.filter((d) => d.kind === 'garage').length}, ${doorSize(m.doors.find((d) => d.kind === 'garage'))} each`],
   ])}`;
   // The head, menus and footer are the doors page's.

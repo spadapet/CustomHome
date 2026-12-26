@@ -11,9 +11,26 @@ anything under "Removed or rejected".
   extracted. The walls in `plan.js` were measured from the lines in the PDFs, read
   with pdf.js and scaled by the printed sizes. Room sizes are as printed, or
   measured where none is printed.
-- There was no basement sheet, so there is no basement.
+- The basement comes from a later scan of the architect's blueprint, marked up by the owner and
+  measured from the picture, so its sizes are good to an inch or two. See Basement.
 - The plan's north arrow makes the front west, but the architect named the front
   drawing "East Elevation". The model keeps front = west.
+
+## Basement
+
+- Same extent as the house without the garage and porch, 9 ft ceilings, the wall color of the other floors, white trim.
+  Luxury vinyl with the look of the hardwood upstairs, so it uses the same `wood` material. Bath in tile.
+- **Rec room** with a TV corner, foosball, ping-pong, two arcade cabinets, a card table in the
+  bump-out under the dining room and a reading corner. The furnishing was chosen here.
+- **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms) and a walk-in closet that follows the
+  closet rules below. **Bath 5** has a tub-size shower with a high window.
+- **Unfinished:** the owner extended the furnace room's wall all the way across, for one large storage room
+  beside it. Concrete floor and outer walls, open joists, shelves on the long wall.
+- **Read from the marks or assumed:** the space under the stairs and the one behind them are closets; the storage room's door, as none
+  was drawn; the places of the two posts, which the builder must confirm.
+- **Windows:** the rec room and bedroom windows are ways out (sill 3'-6", well 36" clear, ladder, grate that
+  opens from inside); the bath's is high with a shallow well. The builder should confirm all of it.
+- The finished part counts in the whole-house total; the storage and furnace rooms do not.
 
 ## Outside
 
@@ -51,7 +68,8 @@ anything under "Removed or rejected".
   4'-9" deep, dark soil, a low limestone curb. Those three climb cedar trellises that stop below
   the sink and pantry windows, with stepping stones between them for picking. The low crops in front
   (zucchini, peppers, basil, carrots, lettuce) were chosen here, and only low ones go by the
-  dining room's side window.
+  dining room's side window. The basement bedroom's window well sits between two beds, with
+  pavers in front of it, so that the way out is never planted over.
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
   5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.
@@ -275,7 +293,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - Asked for: first person first, third person as a choice, with an average size
   person; Xbox controller and keyboard; upstairs, downstairs and outside.
 - Chosen here: doors and garage doors open for the walker and close behind, no
-  jumping, no going down the basement stairs, and one line of controls that fades
+  jumping, and one line of controls that fades
   after 9 seconds.
 - Chairs, couches and tables have a small hit box, as asked, so he doesn't get stuck on
   them. In third person he can overlap their edges a little. Beds, cabinets, the
