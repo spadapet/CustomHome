@@ -35,21 +35,21 @@ export function openDoor({ leaves }, t) {
 function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
   for (const o of ops) {
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
-    const leafMat = o.stained ? 'stain' : 'leaf', railMat = o.stained ? 'stainAcross' : 'leaf', face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
+    const face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
     // One door, `len` wide, hung at `at` and reaching toward `e`. `u` is measured from the hinge, and `d` from the wall face on the side it opens to.
     const leaf = (at, e, len) => {
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.hang(point(0, 0), along.map((v) => v * e), away, 90, open, () => {
         const w = o.glass ? 0.25 : Math.min(0.38, len * 0.17), rails = o.glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [h - 0.42, h]];
-        for (const [p, q] of [[0, w], [len - w, len]]) put(leafMat, p, q, -0.12, 0, z, h);
-        for (const [s, t] of rails) put(railMat, w, len - w, -0.12, 0, s, t);
+        for (const [p, q] of [[0, w], [len - w, len]]) put('leaf', p, q, -0.12, 0, z, h);
+        for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);
         for (let i = 1; i < rails.length; i++) {
           const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (o.glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
           put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
         }
         const k = len - w * 0.5, y = base + 3.12;
-        if (o.stained) { // square black pulls
+        if (o.pulls) { // square black pulls
           for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('matteBlack', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
           return;
         }

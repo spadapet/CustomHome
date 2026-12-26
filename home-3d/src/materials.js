@@ -300,7 +300,7 @@ export function createMaterials(aniso) {
     knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), stripe: mapped('#ffffff', '#ffffff', stripes(), [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),
     woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), basket: mapped('#ffffff', '#ffffff', rattan, [0.8, 0.8], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
     pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
-    stain: wooden('#43332a', { roughness: 0.55 }), stainAcross: std({ map: across, color: over(new THREE.Color('#43332a'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.55 }), beamWood: std({ map: across, color: over(new THREE.Color('#b8946a'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.6 }), ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
+    beamWood: std({ map: across, color: over(new THREE.Color('#b8946a'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.6 }), ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
   // Other rooms
   const fabric = (hex, p) => mapped(hex, '#d8d8d8', cloth, [2, 2], { roughness: 1, ...p });
