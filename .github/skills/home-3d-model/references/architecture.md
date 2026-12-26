@@ -87,6 +87,8 @@ These have their own coordinates. Check them after moving a wall:
   ceilings are in `lids`, so they appear only during a walk.
 - `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` off removes one; `slits` in `plan.js` are the windows without wells). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`), or is split around them and `BED_WELL` (`layout` in `garden.js`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
+- `patio.js`: the picnic table, grill, fire pit and its chairs (`furn`), and the heater in the porch ceiling (`roofLow`). `PIT` is the
+  fire pit's place and its pavers, which `gardenPath` draws as part of the walkway.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
   during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and

@@ -81,6 +81,7 @@ commit so the next session starts with the truth.
 | `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
 | `gutters.js` | Gutters and downspouts |
 | `fence.js` | Fence, its gates, and the garbage cans |
+| `patio.js` | Picnic table, grill, heater and fire pit |
 | `garden.js` | Vegetable garden and the walkway around the back corner |
 | `airconditioners.js` | The two air conditioners behind the kitchen |
 | `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |

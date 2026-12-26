@@ -312,6 +312,7 @@ export function createMaterials(aniso) {
     mirror: std({ color: 0xcfd6d8, roughness: 0.06, metalness: 0.9 }), showerGlass: std({ color: 0xdcebe8, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false }),
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });
+  M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off
   for (const [k, draw] of Object.entries(PRINTS)) M[k] = mapped('#ffffff', '#ffffff', canvas(512, k === 'chalk' ? 427 : 512, draw), [1, 1], { roughness: 0.9 });
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.

@@ -97,6 +97,13 @@ anything under "Removed or rejected".
   idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide.
 - **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
   door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
+- **Back patio furniture:** a 6 ft cedar picnic table centered on the family room window, and a gas grill at the back left,
+  out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
+  61" long, set into the porch ceiling over the table; it is part of the roof, not furniture.
+- **Fire pit:** portable, 30" round, steel, with four steel chairs. Birmingham's fire code wants 15 ft from it to buildings and
+  anything that burns, so it cannot be on the patio. It is on the lawn behind the kitchen, the part of the yard that is 15 ft from both
+  the roof edges and the fence (`pitClear` in `patio.js`, with a test). The square of pavers under it, joined to the
+  walkway, was chosen here.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
   on the left and 9'-9" on the garage side.

@@ -3,6 +3,7 @@ import { CX, CY } from './builder.js';
 import { BRICK, GRADE, PATIO } from './plan.js';
 import { PAVED, STRIP } from './fence.js';
 import { dice } from './shapes.js';
+import { PIT } from './patio.js';
 import { BED_WELL } from './wells.js';
 import { diningWall, units } from './airconditioners.js';
 
@@ -18,7 +19,9 @@ const slab = (B, mat, shape, z1, z2) => { const g = new THREE.ExtrudeGeometry(sh
 
 export function gardenPath(B, P) {
   const { START, NEAR, FRONT } = layout(P), { wall, face, steps } = place(P), s = new THREE.Shape();
-  s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, OUTER); s.lineTo(steps, OUTER); s.lineTo(steps, face);
+  s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, OUTER);
+  const { left, right, back } = PIT.pad; for (const [x, y] of [[right, OUTER], [right, back], [left, back], [left, OUTER]]) s.lineTo(x, y); // under the fire pit
+  s.lineTo(steps, OUTER); s.lineTo(steps, face);
   s.lineTo(wall, face); // then to the wall below the air conditioners, and around the well
   const { a, b, out } = BED_WELL, e = 0.03; for (const [x, y] of NEAR ? [[wall, FRONT], [NEAR, FRONT], [NEAR, 0], [a - e, 0], [a - e, -out - e], [b + e, -out - e], [b + e, 0], [START, 0], [START, FRONT]] : [[wall, 0], [START, 0], [START, FRONT + CORNER]]) s.lineTo(x, y);
   if (!NEAR) s.absarc(START + CORNER, FRONT + CORNER, CORNER, Math.PI, Math.PI * 1.5, false);

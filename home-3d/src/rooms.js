@@ -7,6 +7,7 @@ import { broom, broomClip, pantry } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { dice } from './shapes.js';
+import { patioFurniture } from './patio.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
 const WALK_IN = 16 / 12; // depth of the bedrooms' walk-in closet shelves
@@ -17,6 +18,7 @@ export function rooms(B, P, o) {
   first(B, pieces(B, 'furn', 0, o.hardware), P, o);
   second(B, pieces(B, 'furn2', FLOOR2, o.hardware), P, o);
   B.section('porch chairs', [], () => porch(B, pieces(B, 'furn', PORCH, o.hardware)));
+  patioFurniture(B, P, o);
   if (o.deck) B.section('deck furniture', [], () => deck(pieces(B, 'furn2', DECK.z, o.hardware)));
 }
 
