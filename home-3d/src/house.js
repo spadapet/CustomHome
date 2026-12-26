@@ -334,12 +334,12 @@ function shrub(B, x, y, r) {
 }
 
 const NOTCH = [2.3, 54.95]; // the porch's side steps are cut this far in, and this far forward
-const ENTRY = { a: 12.6, b: 20.6, y: 55.06 }; // the front steps' ends, and how far back `inset` cuts them into the porch, which leaves 3 ft in front of the door
-// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. With `inset`, the front steps are cut into the porch, and the front walk is as wide as they are.
+const ENTRY = { a: 13.835, b: 19.335, y: 55.06 }; // the front steps' ends, as wide as the front door, and how far back `inset` cuts them into the porch, which leaves 3 ft in front of the door
+// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. With `inset`, the front steps are cut into the porch.
 function yard(B, P, wrap, inset) {
   B.box('base', 'drive', ...DRIVE, 47, STREET.walk[0], GRADE - 0.3, GRADE + 0.08);
-  // Front walk: out from the porch steps, then right to the driveway.
-  const w = new THREE.Shape(), e = -SIDE_WALK, near = 62.1, far = 66.6, [from, a, b] = inset ? [57, ENTRY.a, ENTRY.b] : [59.3, 14.1, 19.1]; w.moveTo(a, from); w.lineTo(b, from); w.lineTo(b, near); w.lineTo(33.4, near); w.lineTo(33.4, far); if (!wrap) w.lineTo(a, far);
+  // Front walk: out from the porch steps and as wide as they are, then right to the driveway, 3 ft from the porch.
+  const w = new THREE.Shape(), e = -SIDE_WALK, near = 60, far = 64, { a, b } = ENTRY, from = inset ? 57 : 59.3; w.moveTo(a, from); w.lineTo(b, from); w.lineTo(b, near); w.lineTo(33.4, near); w.lineTo(33.4, far); if (!wrap) w.lineTo(a, far);
   // Side pavers: from the garage side of the house to the fence behind the gate, as wide as the gate in front of it, then left to the driveway.
   const { y: at, b: edge } = GATES[0], v = new THREE.Shape(); v.moveTo(56, 0); v.lineTo(PAVED, 0); v.lineTo(PAVED, at); v.lineTo(edge, at); v.lineTo(edge, 52.7); v.lineTo(55.6, 52.7); v.lineTo(55.6, 47); v.lineTo(56, 47);
   // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then as wide as the yard, out to the pavers by the fence, down to the back patio.
@@ -356,7 +356,7 @@ function yard(B, P, wrap, inset) {
     B.box('site', 'walk', cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, -0.83); B.box('site', 'walk', 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, -1.37); // side steps, set into the porch between the house and the corner column
   }
   if (inset) { step(ENTRY.y - 0.06, 56.06, -0.83); step(56.06, 57.12, -1.37); } else { step(57, 59.4, -1.37); step(57, 58.2, -0.83); }
-  for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.7, 1.0 + 0.12 * Math.sin(x * 3));
+  for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
   shrub(B, -6.4, 45, 1.47);
 }
 

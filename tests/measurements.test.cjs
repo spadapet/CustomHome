@@ -120,7 +120,7 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   assert.ok(Math.abs(buildings.area - walls - awning) < 12, `buildings ${buildings.area}`);
   assert.ok(buildings.area < roof.area && roof.area < hard.area && hard.area < 9750);
   assert.equal(buildings.share, buildings.area / 9750);
-  assert.ok(less.hard.area < hard.area - 100 && less.front.area < front.area && less.roof.area === roof.area);
+  assert.ok(less.hard.area < hard.area - 80 && less.front.area < front.area && less.roof.area === roof.area);
   assert.ok(wide.buildings.area > buildings.area + 10);
   // A garage roof that ends within an eave of the doors adds nothing to the buildings, and the driveway is under what it loses.
   assert.ok(Math.abs(short.buildings.area - walls) < 12 && !short.buildings.over, `buildings ${short.buildings.area}`);

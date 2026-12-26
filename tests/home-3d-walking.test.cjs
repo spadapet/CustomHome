@@ -77,7 +77,7 @@ test('The front steps lead to the door, on the porch\'s edge or set into it, wit
     house.update({ ...defaults(), walk: true, ...chosen }, 54, 34);
     const solid = new Solid();
     solid.build(house.groups);
-    for (const x of [13.4, 16.6, 19.8]) {
+    for (const x of [14.6, 16.6, 18.6]) {
       let z = GRADE, risers = 0;
       for (let y = 64; y > 53; y -= 0.05) { assert.ok(solid.free(x, y, z), `blocked at ${x}, ${y}`); const to = solid.floor(x, y, z); if (to > z + 0.2) risers++; z = to; if (y < 55) assert.ok(Math.abs(z + 0.3) < 0.01, `not on the porch at ${x}, ${y}`); }
       assert.equal(risers, 3);

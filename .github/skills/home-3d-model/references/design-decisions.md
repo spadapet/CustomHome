@@ -95,10 +95,10 @@ anything under "Removed or rejected".
 - **Left side walkway:** pavers follow the left wall through the gate and join the back porch's
   steps. At the front they turn around the porch, in front of the shrubs, to the front walk, as
   the owner drew it (the `wrapWalk` option, on by default). Turned off, they end at his earlier
-  idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide.
-- **Front steps:** 8 ft wide, out from the porch's edge. The `insetSteps` option, off by default, asked for by the owner, sets them into the porch instead, between the middle columns, with the
+  idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide along the house and 4 ft wide in front of the porch.
+  The beds between it and the porch are 3 ft deep. The owner drew both of those smaller than before (4 1/2 ft and 5 ft).
+- **Front steps:** as wide as the front door, 5 1/2 ft, and so is the walk to them; the owner drew them narrower than the first 8 ft. They come out from the porch's edge. The `insetSteps` option, off by default, asked for by the owner, sets them into the porch instead, between the middle columns, with the
   bottom tread flush with the porch's front. The porch is only 5 ft deep, so the two treads are 12" instead of 14", to leave just under 37" of porch in front of the door; the IRC wants 36".
-  The front walk's last 5 ft are then as wide as the steps, so that nobody steps off them onto grass.
 - **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
   door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
 - **Back patio furniture:** a 30" round table between two armchairs, close against the wall under the family room window as the owner asked, just left of the shoe bench. He wants the chairs' backs to the wall, facing the yard, not the table. They are there instead of the picnic table he had first, and a gas grill at the back left,
