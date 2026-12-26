@@ -3,7 +3,7 @@ import { CEIL, CUBBY, RECESS } from './plan.js';
 import { dice } from './shapes.js';
 
 // Skin over a row of arches, each [v, half width, bottom, height]. A smaller `square` gives squarer shoulders.
-function loft(rows, square = 0.75, n = 8) {
+export function loft(rows, square = 0.75, n = 8) {
   const at = [], uv = [], index = [], g = new THREE.BufferGeometry(), end = ([v, , z]) => [v, 0, z, 0]; rows = [end(rows[0]), ...rows, end(rows.at(-1))]; // closed at both ends
   for (const [v, w, z, h] of rows) for (let i = 0; i <= n; i++) { const a = (Math.PI * i) / n, c = Math.cos(a), t = Math.max(0, Math.sin(a)); at.push(-w * Math.sign(c) * Math.abs(c) ** square, z + h * t ** square, v); uv.push(i / n, v); }
   for (let r = 0; r < rows.length - 1; r++) for (let i = 0; i < n; i++) { const a = r * (n + 1) + i, c = a + n + 1; index.push(a, c, a + 1, a + 1, c, c + 1); }
@@ -12,7 +12,7 @@ function loft(rows, square = 0.75, n = 8) {
 const egg = (a, b, c) => new THREE.SphereGeometry(1, 10, 7).scale(a, b, c);
 
 // ---- Things kept in the mud room. `k` scales a piece, 1 for an adult. ----
-const LAST = [[-0.46, 0.06, 0.2], [-0.44, 0.105, 0.28], [-0.34, 0.13, 0.32], [-0.16, 0.13, 0.32], [0, 0.135, 0.26], [0.16, 0.155, 0.19], [0.3, 0.155, 0.16], [0.41, 0.12, 0.12], [0.46, 0.05, 0.06]]; // heel to toe
+export const LAST = [[-0.46, 0.06, 0.2], [-0.44, 0.105, 0.28], [-0.34, 0.13, 0.32], [-0.16, 0.13, 0.32], [0, 0.135, 0.26], [0.16, 0.155, 0.19], [0.3, 0.155, 0.16], [0.41, 0.12, 0.12], [0.46, 0.05, 0.06]]; // heel to toe
 function shoe(s, u, v, z, m, sole, k) {
   s.put(m, loft(LAST.map(([d, w, h]) => [d * k, w * k, 0.05 * k, h * k])), u, v, z); s.put(sole, loft(LAST.map(([d, w]) => [d * 1.03 * k, (w + 0.012) * k, 0, 0.09 * k]), 0.3), u, v, z);
   s.put('gap', egg(0.085 * k, 0.02 * k, 0.12 * k), u, v - 0.25 * k, z + 0.366 * k);

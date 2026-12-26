@@ -1,15 +1,32 @@
 import * as THREE from 'three';
 import { CEIL, PATIO, PAVER, STOOP } from './plan.js';
 import { pieces, FACING } from './pieces.js';
+import { LAST, loft } from './mudroom.js';
 
-const { FRONT } = FACING;
+const { FRONT, REAR } = FACING;
 const TABLE_Y = -3.9, HALF = 2.65; // half the width of the table with its chairs
 // Centered on the family room window, or farther left to keep 3 ft clear at the foot of the steps when those are at the door.
 const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.ops.some((q) => q.kind === 'glassDoor')).ops[0]; return Math.min((a + b) / 2, P.lowPatio ? STOOP.x - P.d - 2 * STOOP.tread - 3 - HALF : Infinity); };
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
+  // Against the wall to the left of the door, or along the yard side of the landing. Both are clear of the door's swing.
+  B.section('sandals', [P.d, P.dz, P.lowPatio], () => { const F = pieces(B, 'furn', -0.3, o.hardware); sandals(P.lowPatio ? F.spot((STOOP.x + PATIO.x) / 2 - P.d, -3.85 + P.dz, REAR) : F.spot(10.85 - P.d, -0.1, REAR)); });
   B.section('patio heater', [P.d, P.lowPatio], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), TABLE_Y, FRONT))); // all of it on the porch ceiling
+}
+
+// Five pairs in a row, 3 1/2 ft long, toes away from the house: [size, footbed, straps, kind, how far they are turned and out of line]. All are low enough to step over.
+const SANDALS = [[1, 'boucle', 'charcoal', 'two', 0.05, 0], [0.88, 'boucle', 'leather', 'two', -0.07, 0.05], [0.92, 'sage', 'matteBlack', 'thong', 0.03, -0.02], [0.74, 'cream', 'rust', 'slide', 0.12, 0.06], [0.64, 'leather', 'denim', 'ankle', -0.1, 0.02]];
+const BANDS = { two: [[-0.05, 0.07, 0.22], [0.15, 0.27, 0.18]], slide: [[-0.02, 0.24, 0.2]], ankle: [[-0.2, -0.13, 0.33], [0.1, 0.24, 0.19]], thong: [] }; // straps over the foot, as [from, to, height]
+function sandals(s) {
+  const wide = (k) => 0.71 * k, gap = (3.5 - SANDALS.reduce((n, [k]) => n + wide(k), 0)) / (SANDALS.length - 1); let u = -1.75;
+  for (const [k, bed, strap, kind, turn, off] of SANDALS) { for (const e of [-1, 1]) sandal(s, u + wide(k) / 2 + e * 0.187 * k, 0.52 + off + e * 0.03, k, bed, strap, kind, turn + e * 0.05); u += wide(k) + gap; }
+}
+function sandal(s, u, v, k, bed, strap, kind, turn) {
+  const put = (m, g, smooth) => s.put(m, g.scale(k, k, k).rotateY(turn), u, v, 0, smooth), sole = (grow, z, h) => loft(LAST.map(([d, w]) => [d * 1.02, w + grow, z, h]), 0.3);
+  put('tire', sole(0.012, 0, 0.055)); put(bed, sole(0, 0.05, 0.03));
+  for (const [a, b, h] of BANDS[kind]) { const g = new THREE.Shape(), w = 0.168; g.absellipse(0, 0.04, w, h, 0, Math.PI, false); g.absellipse(0, 0.04, w - 0.016, h - 0.016, Math.PI, 0, true); put(strap, new THREE.ExtrudeGeometry(g, { depth: b - a, bevelEnabled: false, curveSegments: 14 }).translate(0, 0, a), false); }
+  if (kind === 'thong') for (const e of [-1, 1]) put(strap, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0.07, 0.27], [e * 0.02, 0.15, 0.22], [e * 0.1, 0.2, 0.06], [e * 0.138, 0.07, -0.08]].map((p) => new THREE.Vector3(...p))), 12, 0.017, 6));
 }
 
 // Round table, 30 inches across, and two armchairs turned a little toward the yard. Black metal frames with cedar slats.
