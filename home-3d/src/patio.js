@@ -3,27 +3,41 @@ import { CEIL, PATIO, PAVER, STOOP } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 import { LAST, loft } from './mudroom.js';
 
-const { FRONT, REAR } = FACING;
-const SEAT_Y = -1.3, SIDE = 2.32, HEATER_Y = -2.6, HALF = SIDE + 0.98, CRATE = { w: 1, d: 0.95, h: 0.75 }, SHOES = 11.55; // the chairs' backs are about 3 in from the wall; how far they are from the middle of the table; half the width of all three; the shoe crate, as half its width, its depth and its height; and its middle by the door
-// Under the family room window, just left of the shoe crate and never past the corner of the house, or farther left to keep 2 1/2 ft clear at the foot of the steps when those are at the door.
-const beside = (P) => SHOES - CRATE.w - 0.35 - P.d - HALF, CORNER = HALF + 0.3, tableX = (P) => (P.lowPatio ? STOOP.x - 2 * STOOP.tread - 2.4 - P.d - HALF : Math.max(CORNER, beside(P)));
+const { FRONT, REAR, LEFT } = FACING;
+const SEAT_Y = -1.3, SIDE = 2.32, HEATER_Y = -2.6, HALF = SIDE + 0.98, CORNER = HALF + 0.3; // the chairs' backs are about 3 in from the wall; how far they are from the middle of the table; half the width of all three; and the table's place when they reach the corner of the house
+const BENCH = { long: 3, short: 1.9, deep: 1.35, high: 1.5, right: 12.55, y: -3.82 }; // the shoe bench: its length by the door, and against the dining room's wall; its depth and height; its end by the door; and its middle on the other wall, between the open door and the yard
+const room = (P) => Math.min(BENCH.long, BENCH.right - 0.35 - P.d - HALF - CORNER), byDoor = (P) => !P.lowPatio && room(P) >= BENCH.short; // what the chairs leave of the wall
+// Under the family room window, just left of the shoe bench and never past the corner of the house, or farther left to keep 2 1/2 ft clear at the foot of the steps when those are at the door.
+const tableX = (P) => (P.lowPatio ? STOOP.x - 2 * STOOP.tread - 2.4 - P.d - HALF : byDoor(P) ? BENCH.right - room(P) - 0.35 - P.d - HALF : CORNER);
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), SEAT_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
   // Against the wall to the left of the door, or against the dining room's wall when steps are there or the dining room has moved so far that the chairs need the space. Both are clear of the door's swing.
-  B.section('shoe crate', [P.d, P.dz, P.lowPatio], () => { const F = pieces(B, 'furn', -0.3, o.hardware); shoeCrate(P.lowPatio || beside(P) < CORNER ? F.spot(PATIO.x - P.d - CRATE.w - 0.08, -3.9 + P.dz, REAR) : F.spot(SHOES - P.d, -0.08, REAR)); });
+  B.section('shoe bench', [P.d, P.dz, P.lowPatio], () => { const F = pieces(B, 'furn', -0.3, o.hardware), w = room(P) / 2; byDoor(P) ? shoeBench(B, F.spot(BENCH.right - P.d - w, -0.03, REAR), w, [0, -1]) : shoeBench(B, F.spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.short / 2, [-1, 0], true); });
   B.section('patio heater', [P.d, P.lowPatio], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), HEATER_Y, FRONT))); // all of it on the porch ceiling
 }
 
-// Five pairs in an open crate, standing on their heels in two rows: [size, footbed, straps, kind, how far they are turned, across, out].
-const SANDALS = [[1, 'boucle', 'charcoal', 'two', 0.04, -0.53, 0.24], [0.92, 'sage', 'matteBlack', 'thong', -0.03, 0.17, 0.24], [0.64, 'leather', 'denim', 'ankle', 0.05, 0.71, 0.26], [0.88, 'boucle', 'leather', 'two', -0.05, -0.42, 0.64], [0.74, 'cream', 'rust', 'slide', 0.06, 0.4, 0.62]];
+// Five pairs in the bench, standing on their heels in two rows: [size, footbed, straps, kind, how far they are turned, across, out].
+const SANDALS = [[1, 'boucle', 'charcoal', 'two', 0.02, -0.505, 0.24], [0.88, 'sage', 'matteBlack', 'thong', -0.03, 0.15, 0.24], [0.58, 'leather', 'denim', 'ankle', 0.03, 0.655, 0.26], [0.88, 'boucle', 'leather', 'two', -0.05, -0.42, 0.64], [0.74, 'cream', 'rust', 'slide', 0.06, 0.4, 0.62]];
 const BANDS = { two: [[-0.05, 0.07, 0.22], [0.15, 0.27, 0.18]], slide: [[-0.02, 0.24, 0.2]], ankle: [[-0.2, -0.13, 0.33], [0.1, 0.24, 0.19]], thong: [] }; // straps over the foot, as [from, to, height]
-function shoeCrate(s) {
-  const { w, d, h } = CRATE, t = 0.05, slats = 3, high = (h - 0.1) / slats;
-  for (const u of [-w + t, w - t - 0.08]) for (const v of [t, d - t - 0.08]) s.box('matteBlack', u, u + 0.08, v, v + 0.08, 0, h - 0.03);
-  for (let i = 0; i < slats; i++) { const a = 0.1 + i * high, b = a + high - 0.035; for (const v of [0, d - t]) s.box('cedar', -w, w, v, v + t, a, b); for (const u of [-w, w - t]) s.box('cedar', u, u + t, t, d - t, a, b); }
-  s.box('cedar', -w + t, w - t, t, d - t, 0.08, 0.12);
-  for (const [k, bed, strap, kind, turn, u, v] of SANDALS) for (const e of [-1, 1]) sandal(s, u + e * 0.178 * k, v + e * 0.015, k, bed, strap, kind, turn + e * 0.03);
+// Cedar box, `w` to each side, with a seat that lifts up. Someone walking around can open it, and only then are there shoes in it. `arm` adds an armrest at the end by the yard, where the landing drops off.
+function shoeBench(B, s, w, out, arm) {
+  const { deep: d, high: h } = BENCH, t = 0.06, post = 0.16, strip = 0.17, rows = 3, low = 0.14, tall = (h - 0.09 - low) / rows, end = Math.sign(s.X(0, 0)[1] - s.X(1, 0)[1]) || 1;
+  for (const u of [-w, w - post]) for (const v of [0, d - post]) { const up = arm && (u > 0) === (end > 0) ? 2.15 : h - 0.09; s.box('cedar', u, u + post, v, v + post, 0.04, up); s.box('matteBlack', u + 0.02, u + post - 0.02, v + 0.02, v + post - 0.02, 0, 0.04); }
+  for (let i = 0; i < rows; i++) {
+    const a = low + i * tall, b = a + tall - 0.03; for (const v of [0.02, d - t - 0.02]) s.box('cedar', -w + post, w - post, v, v + t, a, b);
+    for (const u of [-w + 0.02, w - t - 0.02]) s.box('cedar', u, u + t, post, d - post, a, b);
+  }
+  for (const v of [0.08, d - 0.1]) s.box('cedarShade', -w + 0.1, w - 0.1, v, v + 0.02, low, h - 0.1); for (const u of [-w + 0.08, w - 0.1]) s.box('cedarShade', u, u + 0.02, 0.1, d - 0.1, low, h - 0.1); s.box('cedar', -w + 0.1, w - 0.1, 0.1, d - 0.1, 0.1, 0.14);
+  const [a, b] = [-w - (arm && end < 0 ? -post - 0.01 : 0.03), w + (arm && end > 0 ? -post - 0.01 : 0.03)];
+  s.box('cedar', a, b, 0, strip - 0.015, h - 0.08, h);
+  B.leaf({ pin: [...s.X(0, strip), s.up(h)], from: [0, 0, -1], to: out, degrees: 90 }, false, () => {
+    const n = 4, each = (d + 0.05 - strip) / n; for (let i = 0; i < n; i++) s.round('cedar', a, b, strip + i * each, strip + (i + 1) * each - 0.015, h - 0.08, h, 0.012);
+    for (const u of [-w * 0.6, w * 0.6]) s.box('cedarDark', u - 0.07, u + 0.07, strip + 0.05, d - 0.14, h - 0.13, h - 0.08);
+  });
+  if (arm) { const u = end * (w - post / 2); s.box('cedar', u - 0.07, u + 0.07, post, d - post, h - 0.12, h - 0.002); s.round('cedar', u - 0.13, u + 0.13, 0, d + 0.02, 2.15, 2.22, 0.02); s.box('cedar', u - 0.03, u + 0.03, post, d - post, 1.72, 1.98); }
+  if (B.walk) for (const [k, bed, strap, kind, turn, u, v] of SANDALS) for (const e of [-1, 1]) sandal(s, u + e * 0.178 * k, v + 0.12 + e * 0.015, k, bed, strap, kind, turn + e * 0.03);
+  s.sit(arm ? -end * 0.08 : 0, 0.72, h, [1.35, 0], 0, true);
 }
 function sandal(s, u, v, k, bed, strap, kind, turn) {
   const put = (m, g, smooth) => s.put(m, g.scale(k, k, k).rotateY(Math.PI + turn).rotateX(1.36), u, v, 0.12 + 0.54 * k, smooth), sole = (grow, z, h) => loft(LAST.map(([d, w]) => [d * 1.02, w + grow, z, h]), 0.3);

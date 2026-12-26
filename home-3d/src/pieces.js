@@ -62,7 +62,7 @@ export function pieces(B, G, base, style) {
       mount: (m, geo, u, d, z, smooth) => put(m, geo, u, at + d, z, smooth), round, fine: false, at: (u, d) => X(u, at + d), deep, fill,
     });
     // A place to sit, with the hips at (u, v) on a seat `z` high. `feet` is how far in front of the hips the feet are, and their height.
-    const sit = (u, v, z, feet = [1.45, 0], lean = -0.12) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean });
+    const sit = (u, v, z, feet = [1.45, 0], lean = -0.12, lid = false) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean, lid }); // a seat that is also a `lid` opens instead when someone looks down at it
     return { sit, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, toss, pic, cab, works };
   };
 

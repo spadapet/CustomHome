@@ -67,7 +67,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     for (const it of u.items) {
       let x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held) continue; const [a, b] = it.z, mid = (a + b) / 2 - at.z; if (mid < -0.5 || mid > 9.5) continue;
       if (it.kind === 'lie') { const near = way(it, at); if (!near) continue; it.way = near; it.at = near.at; x = it.at[0] - at.x; y = it.at[1] - at.y; }
-      let score, l;
+      let score, l; if (it.use.lid && slope < -0.7) continue; // look down to lift the lid, or level to sit
       if (it.kind === 'sit' || it.kind === 'lie') { l = Math.hypot(x, y); if (l > 3.6 || x * dir[0] + y * dir[1] < 0.5 * l) continue; score = 0.45 + Math.abs(x * dir[1] - y * dir[0]) + 0.3 * l; }
       else {
         const far = -(x * it.out[0] + y * it.out[1]), toward = -(dir[0] * it.out[0] + dir[1] * it.out[1]); if (far < -0.4 || far > (it.kind === 'fire' ? 7 : it.on && it.reach ? REACH + it.reach : REACH) || toward < 0.35) continue;
