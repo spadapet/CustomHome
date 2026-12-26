@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { GRADE } from './plan.js';
+import { BRICK, GRADE } from './plan.js';
 import { BED_WELL } from './wells.js';
 
-// Two central air conditioners behind the pantry: beside the basement bedroom's window well, or near the corner of the house when that window is on the side. Each blows its hot air straight up, so nothing goes above them.
-const G = 'base', PAD = 0.3, SIZE = 2.75, HIGH = 3, BACK = -1.25, APART = 2, HALF = SIZE / 2, CORNER = 54.3; // at the corner they end here, clear of the downspout
-export const units = (P) => { const first = P.sideEgress ? CORNER - 2 * SIZE - APART : BED_WELL.b + 1, at = [first, first + SIZE + APART]; return { size: SIZE, wall: -BACK, apart: APART, at, end: at[1] + SIZE }; }; // `at` is the left edge of each
+// Two central air conditioners behind the kitchen: beside the basement bedroom's window well, or beside the dining room when that window is on the side. Each blows its hot air straight up, so nothing goes above them.
+const G = 'base', PAD = 0.3, SIZE = 2.75, HIGH = 3, BACK = -1.25, APART = 2, HALF = SIZE / 2;
+export const diningWall = (P) => 31.67 + BRICK - P.d; // the outside of the dining room's side wall
+export const units = (P) => { const first = P.sideEgress ? diningWall(P) - BACK : BED_WELL.b + 1, at = [first, first + SIZE + APART]; return { size: SIZE, wall: -BACK, apart: APART, at, end: at[1] + SIZE }; }; // `at` is the left edge of each
 
 export function airConditioners(B, P) {
   for (const x of units(P).at) {

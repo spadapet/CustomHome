@@ -4,23 +4,24 @@ import { BRICK, GRADE, PATIO } from './plan.js';
 import { PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { dice } from './shapes.js';
 import { BED_WELL } from './wells.js';
-import { units } from './airconditioners.js';
+import { diningWall, units } from './airconditioners.js';
 
-// Behind the house: vegetables, and pavers that carry the side walk around them to the back porch steps. One bed runs from the dining room to the air conditioners at the corner.
-// With the basement bedroom's window in the rear wall, its well and the air conditioners part the garden into a bed beside the dining room and one at the corner.
-const G = 'base', CORNER_BED = 54.6, FRONT = -4.75, OUTER = -10.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24;
-// Where the garden ends, short of the air conditioners or of the downspout at the corner of the house, and where the first of two beds ends and the second begins.
-const layout = (P) => (P.sideEgress ? { END: units(P).at[0] - 1 } : { END: CORNER_BED, SPLIT: [BED_WELL.a - 0.35, units(P).end + 1] });
-const place = (P) => ({ wall: 31.67 + BRICK - P.d, face: -4.67 - BRICK + P.dz, steps: PATIO.x - P.d + 0.34 + 2.4 }); // side and back of the dining room, and the foot of the porch steps
-export const garden = (P) => ({ beds: (({ END, SPLIT }) => (SPLIT ? [SPLIT[0] - place(P).wall, END - SPLIT[1]] : [END - place(P).wall]))(layout(P)), deep: -FRONT, path: FRONT - OUTER, beside: place(P).face - OUTER });
+// Behind the house: vegetables, and pavers that carry the side walk around them to the back porch steps. One deep bed runs from the air conditioners to the corner of the house.
+// With the basement bedroom's window in the rear wall, the bed at the corner is smaller, and there is another between the window's well and the dining room.
+const G = 'base', END = 54.6, OUTER = -10.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24;
+// The bed at the corner runs from `START` to `END`, short of the downspout, and the one beside the dining room ends at `NEAR`. `FRONT` is their front edge.
+const layout = (P) => ({ START: units(P).end + 1, ...(P.sideEgress ? { FRONT: -6.5 } : { FRONT: -4.75, NEAR: BED_WELL.a - 0.35 }) });
+const place = (P) => ({ wall: diningWall(P), face: -4.67 - BRICK + P.dz, steps: PATIO.x - P.d + 0.34 + 2.4 }); // side and back of the dining room, and the foot of the porch steps
+export const garden = (P) => { const { START, NEAR, FRONT } = layout(P), { wall, face } = place(P); return { beds: [...(NEAR ? [NEAR - wall] : []), END - START], deep: -FRONT, path: FRONT - OUTER, beside: face - OUTER }; };
 
 const slab = (B, mat, shape, z1, z2) => { const g = new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 16 }); g.rotateX(Math.PI / 2); g.translate(-CX, z2, -CY); B.add(G, mat, g); };
 
 export function gardenPath(B, P) {
-  const { END, SPLIT } = layout(P), { wall, face, steps } = place(P), s = new THREE.Shape(), r = -OUTER - 0.5;
+  const { START, NEAR, FRONT } = layout(P), { wall, face, steps } = place(P), s = new THREE.Shape(), r = -OUTER - 0.5;
   s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, -0.5); s.absarc(PAVED - r, -0.5, r, 0, -Math.PI / 2, true); s.lineTo(steps, OUTER); s.lineTo(steps, face);
-  s.lineTo(wall, face); s.lineTo(wall, FRONT); // then around the well, which stays paved all the way out
-  const { a, b, out } = BED_WELL, e = 0.03; if (SPLIT) for (const [x, y] of [[SPLIT[0], FRONT], [SPLIT[0], 0], [a - e, 0], [a - e, -out - e], [b + e, -out - e], [b + e, 0], [SPLIT[1], 0], [SPLIT[1], FRONT]]) s.lineTo(x, y);
+  s.lineTo(wall, face); // then to the wall below the air conditioners, and around the well
+  const { a, b, out } = BED_WELL, e = 0.03; for (const [x, y] of NEAR ? [[wall, FRONT], [NEAR, FRONT], [NEAR, 0], [a - e, 0], [a - e, -out - e], [b + e, -out - e], [b + e, 0], [START, 0], [START, FRONT]] : [[wall, 0], [START, 0], [START, FRONT + CORNER]]) s.lineTo(x, y);
+  if (!NEAR) s.absarc(START + CORNER, FRONT + CORNER, CORNER, Math.PI, Math.PI * 1.5, false);
   s.lineTo(END - CORNER, FRONT); s.absarc(END - CORNER, FRONT + CORNER, CORNER, -Math.PI / 2, 0, false);
   slab(B, 'walk', s, GRADE - 0.3, GRADE + 0.07);
   // Along the fence, from the curve above around the back yard to the left gate. Its corners are rounded for the mower.
@@ -32,18 +33,18 @@ export function gardenPath(B, P) {
 }
 
 export function vegetables(B, P) {
-  const { END, SPLIT } = layout(P), { wall } = place(P), r = dice(41), put = (mat, pts) => B.tris(G, mat, pts), mix = (a, b) => a + (b - a) * r();
+  const { START, NEAR, FRONT } = layout(P), { wall } = place(P), r = dice(41), put = (mat, pts) => B.tris(G, mat, pts), mix = (a, b) => a + (b - a) * r();
   // Soil, then a curb of limestone blocks.
-  const start = SPLIT ? SPLIT[1] : wall - 0.04, inside = (e) => { const s = new THREE.Shape(); s.moveTo(start + e, 0); s.lineTo(END - e, 0); s.lineTo(END - e, FRONT + CORNER); s.absarc(END - CORNER, FRONT + CORNER, CORNER - e, 0, -Math.PI / 2, true); s.lineTo(start + e, FRONT + e); return s; };
-  slab(B, 'mulch', inside(0.04), GRADE - 0.2, SOIL); if (SPLIT) B.box(G, 'mulch', wall, SPLIT[0] - 0.04, FRONT + 0.04, 0, GRADE - 0.2, SOIL);
+  const inside = (e) => { const s = new THREE.Shape(); s.moveTo(START + e, 0); s.lineTo(END - e, 0); s.lineTo(END - e, FRONT + CORNER); s.absarc(END - CORNER, FRONT + CORNER, CORNER - e, 0, -Math.PI / 2, true); if (NEAR) s.lineTo(START + e, FRONT + e); else s.absarc(START + CORNER, FRONT + CORNER, CORNER - e, -Math.PI / 2, -Math.PI, true); return s; };
+  slab(B, 'mulch', inside(0.04), GRADE - 0.2, SOIL); if (NEAR) B.box(G, 'mulch', wall, NEAR - 0.04, FRONT + 0.04, 0, GRADE - 0.2, SOIL);
   const block = (pts) => slab(B, 'stone', new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), GRADE - 0.2, GRADE + 0.4), gap = 0.02;
   const curb = (a, b, at) => { const n = Math.round((b - a) / 1.45), w = (b - a) / n; for (let i = 0; i < n; i++) block(at(a + i * w + gap, a + (i + 1) * w - gap)); };
-  for (const [p, q] of SPLIT ? [[wall, SPLIT[0]], [SPLIT[1], END - CORNER]] : [[wall, END - CORNER]]) curb(p, q, (a, b) => [[a, FRONT], [b, FRONT], [b, FRONT + EDGE], [a, FRONT + EDGE]]);
-  for (const x of SPLIT ? [SPLIT[0] - EDGE, SPLIT[1]] : []) curb(FRONT + EDGE, 0, (a, b) => [[x, a], [x + EDGE, a], [x + EDGE, b], [x, b]]);
+  for (const [p, q] of NEAR ? [[wall, NEAR], [START, END - CORNER]] : [[START + CORNER, END - CORNER]]) curb(p, q, (a, b) => [[a, FRONT], [b, FRONT], [b, FRONT + EDGE], [a, FRONT + EDGE]]);
+  for (const x of NEAR ? [NEAR - EDGE, START] : [START]) curb(FRONT + (NEAR ? EDGE : CORNER), 0, (a, b) => [[x, a], [x + EDGE, a], [x + EDGE, b], [x, b]]);
   curb(FRONT + CORNER, 0, (a, b) => [[END - EDGE, a], [END, a], [END, b], [END - EDGE, b]]);
-  for (let i = 0; i < 2; i++) { const a = (k) => -Math.PI / 2 + ((i + 0.015 + k * 0.97) * Math.PI) / 4, at = (k, q) => [END - CORNER + Math.cos(a(k)) * q, FRONT + CORNER + Math.sin(a(k)) * q], t = [0, 0.25, 0.5, 0.75, 1]; block([...t.map((k) => at(k, CORNER)), ...t.reverse().map((k) => at(k, CORNER - EDGE))]); }
+  for (const [x, turn] of NEAR ? [[END - CORNER, 0]] : [[END - CORNER, 0], [START + CORNER, -Math.PI / 2]]) for (let i = 0; i < 2; i++) { const a = (k) => turn - Math.PI / 2 + ((i + 0.015 + k * 0.97) * Math.PI) / 4, at = (k, q) => [x + Math.cos(a(k)) * q, FRONT + CORNER + Math.sin(a(k)) * q], t = [0, 0.25, 0.5, 0.75, 1]; block([...t.map((k) => at(k, CORNER)), ...t.reverse().map((k) => at(k, CORNER - EDGE))]); }
   const ball = (mat, x, y, z, R, h, detail = 1) => B.place(G, mat, new THREE.IcosahedronGeometry(1, detail).scale(R, h, R), x, y, z, false);
-  const skip = SPLIT ? SPLIT[1] - SPLIT[0] + 1.1 : 0; for (let i = 0; i < (SPLIT ? 130 : 220); i++) { const x = mix(wall + 0.15, END - 0.65 - skip); ball('mulch', !SPLIT || x < SPLIT[0] - 0.55 ? x : x + skip, mix(-4.15, -0.1), SOIL, mix(0.03, 0.09), mix(0.02, 0.05), 0); }
+  const skip = NEAR ? START - NEAR + 1.1 : 0; for (let i = 0; i < (NEAR ? 130 : 260); i++) { const x = mix(NEAR ? wall + 0.15 : START + 0.6, END - 0.65 - skip); ball('mulch', !NEAR || x < NEAR - 0.55 ? x : x + skip, mix(FRONT + 0.6, -0.1), SOIL, mix(0.03, 0.09), mix(0.02, 0.05), 0); }
 
   // A flat pointed leaf from `p` along `d`, turned about its length by chance.
   const leaf = (mat, [x, y, z], [a, b, c], len, w) => { const n = Math.hypot(a, b, c), t = r() * 6.283, u = [a / n, b / n, c / n], k = Math.hypot(u[0], u[1]) || 1, p = [-u[1] / k, u[0] / k, 0], q = [-u[2] * p[1], u[2] * p[0], k], s = p.map((v, i) => (v * Math.cos(t) + q[i] * Math.sin(t)) * w * 0.5), m = [x + u[0] * len * 0.45, y + u[1] * len * 0.45, z + u[2] * len * 0.45], o = [x, y, z], e = [x + u[0] * len, y + u[1] * len, z + u[2] * len], l = m.map((v, i) => v + s[i]), g = m.map((v, i) => v - s[i]); put(mat, [o, g, e, o, e, l]); };
@@ -93,14 +94,18 @@ export function vegetables(B, P) {
     basil(x, y, k) { for (let i = 0; i < 9; i++) { const a = i * 2.4, o = Math.sqrt(i / 9) * 0.32 * k, h = (1.05 - o * 0.8) * k; B.beam(G, 'leafFresh', [x, y, SOIL], [x + Math.cos(a) * o, y + Math.sin(a) * o, SOIL + h], 0.025); for (let j = 0; j < 14; j++) { const w = j * 1.571 + a + (j >> 2) * 0.785, z = h * (0.35 + (j / 13) * 0.65); leaf(j > 9 ? 'leafFresh' : 'leafVine', [x + (Math.cos(a) * o * z) / h, y + (Math.sin(a) * o * z) / h, SOIL + z], [Math.cos(w), Math.sin(w), 0.45], mix(0.18, 0.27), 0.16); } } },
   };
   const row = (kinds, a, b, y, step) => { const n = Math.max(1, Math.round((b - a) / step)); for (let i = 0; i < n; i++) { const [kind, mat] = kinds[i % kinds.length].split(' '); crops[kind](a + ((i + 0.5) * (b - a)) / n + mix(-0.05, 0.05), y + mix(-0.05, 0.05), mix(0.93, 1.06), mat); } };
-  if (!SPLIT) {
-    // Three trellises along the wall, then two rows of low crops, all in reach of the pavers.
-    const a = wall + 0.3, b = END - EDGE - 0.2, w = (b - a - 0.7) / 3; ['cucumbers', 'beans', 'peas'].forEach((kind, i) => { const p = a + i * (w + 0.35); trellis(p, p + w); climbers[kind](p + 0.1, p + w - 0.1); });
-    const mid = a + (b - a) * 0.62; row(['pepper apple', 'zucchini', 'pepper lemon', 'zucchini'], a, mid, -2.45, 1.45); for (const y of [-2.05, -2.6]) row(['carrot'], mid + 0.2, b, y, 0.42);
-    row(['lettuce burgundy', 'lettuce leafFresh', 'basil', 'lettuce leafFresh'], a, b - 0.5, -3.75, 1); return;
+  if (!NEAR) {
+    // Three trellises along the wall, picked from stepping stones with lettuce and basil between them, then low crops in reach of the pavers.
+    const a = START + EDGE + 0.2, b = END - EDGE - 0.2, w = (b - a - 0.7) / 3; ['cucumbers', 'beans', 'peas'].forEach((kind, i) => { const p = a + i * (w + 0.35); trellis(p, p + w); climbers[kind](p + 0.1, p + w - 0.1); });
+    const n = 6, apart = (b - a) / n; for (let i = 0; i < n; i++) {
+      const x = a + (i + 0.5) * apart, y = -2.4 + mix(-0.08, 0.08), t0 = r() * 6; slab(B, 'stone', new THREE.Shape(Array.from({ length: 9 }, (_, j) => { const t = t0 + (j * Math.PI * 2) / 9, q = mix(0.56, 0.68); return new THREE.Vector2(x + Math.cos(t) * q, y + Math.sin(t) * q); })), SOIL - 0.1, SOIL + 0.07);
+      if (i) crops[i % 2 ? 'lettuce' : 'basil'](x - apart / 2, y, 0.85, i % 4 === 1 ? 'leafFresh' : 'burgundy');
+    }
+    const mid = a + (b - a) * 0.62; row(['pepper apple', 'zucchini', 'pepper lemon', 'zucchini'], a, mid, -4.15, 1.45); for (const y of [-3.55, -4.1, -4.65]) row(['carrot'], mid + 0.2, b, y, 0.42);
+    row(['lettuce burgundy', 'lettuce leafFresh', 'basil', 'lettuce leafFresh'], a + 0.5, b - 0.5, -5.5, 1); return;
   }
   // Climbers on a trellis along the wall in each bed, with low crops in front that can be picked from the pavers around them.
-  const near = [wall + 0.3, SPLIT[0] - EDGE - 0.15], far = [SPLIT[1] + EDGE + 0.15, END - EDGE - 0.2], mid = (near[0] + near[1]) / 2;
+  const near = [wall + 0.3, NEAR - EDGE - 0.15], far = [START + EDGE + 0.15, END - EDGE - 0.2], mid = (near[0] + near[1]) / 2;
   trellis(...near); climbers.cucumbers(near[0] + 0.1, mid - 0.1); climbers.beans(mid + 0.1, near[1] - 0.1); trellis(...far); climbers.peas(far[0] + 0.1, far[1] - 0.1);
   row(['pepper apple', 'zucchini', 'pepper lemon'], ...near, -2.45, 1.35); row(['lettuce burgundy', 'lettuce leafFresh', 'basil', 'lettuce leafFresh'], ...near, -3.75, 1);
   row(['carrot'], ...far, -2.05, 0.42); row(['carrot'], ...far, -2.6, 0.42); row(['basil', 'lettuce leafFresh', 'lettuce burgundy'], ...far, -3.7, 0.95);

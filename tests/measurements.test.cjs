@@ -79,15 +79,15 @@ test('Each basement window has a well deep enough to climb out, or is above the 
 });
 
 test('The air conditioners have room to breathe and stay clear of the way out of the basement', options, async () => {
-  const [{ units }, { BED_WELL }, { garden }, { measure }] = await Promise.all(['airconditioners.js', 'wells.js', 'garden.js', 'measure.mjs'].map(load));
-  const [side, rear] = [true, false].map((sideEgress) => { const { P } = measure({ sideEgress }); return { ac: units(P), beds: garden(P).beds, P }; });
+  const [{ units, diningWall }, { BED_WELL }, { garden }, { measure }] = await Promise.all(['airconditioners.js', 'wells.js', 'garden.js', 'measure.mjs'].map(load));
+  const [side, rear] = [true, false].map((sideEgress) => { const { P } = measure({ sideEgress }); return { ac: units(P), ...garden(P), wall: diningWall(P) }; });
   for (const { ac } of [side, rear]) assert.ok(ac.wall >= 1 && ac.apart >= 2);
   assert.ok(rear.ac.at[0] - BED_WELL.b >= 1);
   assert.ok(rear.beds.length === 2 && rear.beds.every((wide) => wide > 3));
   assert.ok(54.6 - rear.beds[1] - rear.ac.end >= 1 - 1e-6);
-  assert.ok(side.ac.end <= 54.6, 'the downspout is at the corner');
-  assert.ok(side.beds.length === 1 && side.beds[0] > rear.beds[0] + rear.beds[1]);
-  assert.ok(side.ac.at[0] - (31.67 - side.P.d + side.beds[0]) >= 0.9);
+  assert.ok(side.ac.at[0] - side.wall >= 1 && 54.6 - side.beds[0] - side.ac.end >= 1 - 1e-6);
+  assert.ok(side.beds.length === 1 && side.beds[0] > rear.beds[0] + rear.beds[1] && side.deep > rear.deep + 1);
+  assert.ok(side.path >= 3.5, 'the walkway passes in front of the deeper bed');
 });
 
 test('Closet doors open out of the closet', options, async () => {

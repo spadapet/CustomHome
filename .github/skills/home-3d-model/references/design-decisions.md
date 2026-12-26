@@ -71,18 +71,18 @@ anything under "Removed or rejected".
 - **Garage side:** pavers from the house to the fence behind the gate, with no grass or shrubs.
   In front of the gate the owner wanted about half of that, so the walk there is as wide as the gate opening.
 - **Garden:** vegetables, not flowers: the owner grows cucumbers, green beans, snap peas and the
-  like. It fills the back corner between the downspout and the dining room, where he drew it:
-  4'-9" deep, dark soil, a low limestone curb. Those three climb cedar trellises that stop below
-  the sink and pantry windows, and can be picked from the pavers. The low crops in front
+  like. It is in the back corner beside the downspout: dark soil, a low limestone curb.
+  Those three climb cedar trellises that stop below the sink and pantry windows. The low crops in front
   (zucchini, peppers, basil, carrots, lettuce) were chosen here. It is
-  one bed from the dining room to the air conditioners. With `sideEgress` off it is two small beds, cucumbers and beans by the dining
+  one bed from the air conditioners to the corner, 6'-6" deep because the owner asked for a deeper one there. Stepping stones
+  in it reach the trellises. With `sideEgress` off it is two small beds 4'-9" deep, cucumbers and beans by the dining
   room and peas at the corner, because the basement bedroom's window well and the air conditioners sit between them.
-- **Air conditioners:** two, near the corner of the house as the owner asked, to leave the most room for the garden. With `sideEgress` off they are
-  right beside the window well, on the garage side of it. Either way they are by the pantry
-  window, away from the dining room and the kitchen sink. 15" from the brick, 2 ft apart, about 1 ft from the well and the bed,
+- **Air conditioners:** two, beside the dining room, where the owner swapped them with the garden; they stand below the kitchen sink window.
+  With `sideEgress` off they are right beside the window well, on the garage side of it, by the pantry
+  window. 15" from the brick and the dining room, 2 ft apart, about 1 ft from the well and the bed,
   nothing above. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
-  5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
+  4 ft wide (5'-9" with `sideEgress` off) and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.
 - **Pavers along the fence:** 2 ft wide around the whole back yard, both sides and the back, so that
   the owner can mow without hitting the fence. Inner corners are rounded for the mower. On the left
