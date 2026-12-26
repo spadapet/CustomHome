@@ -4,8 +4,8 @@ import { YARD } from './fence.js';
 import { pieces, FACING } from './pieces.js';
 
 const { FRONT, REAR } = FACING, FLOOR = -0.3; // height of the patio
-// Portable fire pit on the lawn behind the kitchen, on pavers that join the walkway. The fire code wants 15 ft to buildings and to anything that burns, so it cannot go on the patio.
-export const PIT = { x: 45.5, y: -18, r: 1.25, pad: { left: 39.5, right: 51.5, back: -24 } };
+// Portable fire pit on the lawn behind the kitchen. The fire code wants 15 ft to buildings and to anything that burns, so it cannot go on the patio.
+export const PIT = { x: 45.5, y: -18, r: 1.25 };
 // Feet from the edge of the fire pit to the closest part of the house, which is a roof edge, and to the fence.
 export function pitClear(P) {
   const gap = (x, y) => Math.hypot(PIT.x - x, PIT.y - y) - PIT.r;
@@ -16,10 +16,7 @@ const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d], () => { const F = pieces(B, 'furn', FLOOR, o.hardware); picnicTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
   B.section('patio heater', [P.d], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(tableX(P), TABLE_Y, FRONT)));
-  B.section('fire pit', [], () => {
-    const F = pieces(B, 'furn', GRADE + 0.07, o.hardware); firePit(F.spot(PIT.x, PIT.y));
-    for (const a of [-1.75, -0.62, 0.62, 1.75]) metalChair(B, F.spot(PIT.x - Math.sin(a) * 5, PIT.y - Math.cos(a) * 5, a)); // open on the side toward the house
-  });
+  B.section('fire pit', [], () => firePit(pieces(B, 'furn', GRADE, o.hardware).spot(PIT.x, PIT.y)));
 }
 
 // Cedar table, 6 ft long, with a bench along each side.
@@ -71,15 +68,4 @@ function firePit(s) {
   for (const e of [-1, 1]) { const u = e * (R + 0.14); s.beam('metal', [u, -0.24, 1.18], [u, 0.24, 1.18], 0.05); for (const v of [-0.22, 0.22]) s.beam('metal', [e * (R - 0.04), v, 1.2], [u, v, 1.18], 0.05); }
   const log = (a, r1, z1, r2, z2, off = 0) => { const c = Math.cos(a), n = Math.sin(a), p = [c * r1 - n * off, n * r1 + c * off, z1], q = [c * r2 - n * off, n * r2 + c * off, z2], g = new THREE.CylinderGeometry(0.1, 0.115, Math.hypot(r1 - r2, z1 - z2), 9); g.rotateZ(Math.atan2(r1 - r2, z2 - z1)); g.rotateY(-a); s.put('driftwood', g, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (z1 + z2) / 2, false); };
   for (const off of [-0.3, 0.3]) log(0.3, -0.68, 1.03, 0.68, 1.03, off); for (const off of [-0.28, 0.28]) log(0.3 + Math.PI / 2, -0.62, 1.22, 0.62, 1.22, off); log(1, -0.5, 1.42, 0.5, 1.42);
-}
-
-// Low steel chair with a slatted back and wide arms. No cushions, as it stands by a fire.
-function metalChair(B, s) {
-  const m = 'matteBlack', w = 0.88, back = (z) => 0.62 - (z - 1.05) * 0.32;
-  B.slim(() => {
-    for (const e of [-w, w]) { s.beam(m, [e, 2.2, 0], [e, 2.2, 1.85], 0.1); s.beam(m, [e, 0.35, 0], [e, back(1.85), 1.85], 0.1); s.round(m, e - 0.2, e + 0.2, 0.25, 2.4, 1.85, 1.91, 0.02); s.beam(m, [e, back(0.95), 0.95], [e, 2.2, 1.2], 0.08); }
-    for (let i = 0; i < 6; i++) { const v = 0.72 + i * 0.28; s.beam(m, [-w, v, 0.99 + (v - 0.6) * 0.15], [w, v, 0.99 + (v - 0.6) * 0.15], 0.24, 0.04); }
-    for (let i = 0; i < 6; i++) { const u = -0.7 + i * 0.28, top = 3 + 0.22 * (1 - (u / 0.9) ** 2); s.beam(m, [u, back(1), 1], [u, back(top), top], 0.23, 0.04); } for (const z of [1.3, 2.7]) s.beam(m, [-w, back(z) - 0.05, z], [w, back(z) - 0.05, z], 0.05, 0.12);
-    s.sit(0, 1.3, 1.12, [1.4, 0], -0.25);
-  });
 }
