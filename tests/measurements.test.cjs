@@ -32,9 +32,10 @@ test('Every window and door belongs to a room, and counters sit 20 inches below 
 
 test('Bedroom walk-in closets are 16 inches deep with corners left open', options, async () => {
   const { measure } = await load('measure.mjs');
-  const { rooms } = measure({ sideEgress: false }); // with it on, bedroom 5 has no walk-in closet
-  for (const name of ['Guest room closet', 'Master closet', 'Bedroom 2 closet', 'Bedroom 3 closet', 'Bedroom 4 closet', 'Bedroom 5 closet']) {
-    const runs = rooms.find(room => room.name === name).notes.filter(note => note.kind === 'closet');
+  const [side, rear] = [true, false].map((sideEgress) => measure({ sideEgress }).rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name)));
+  assert.deepEqual([side.length, rear.length], [6, 6]);
+  for (const { name, notes } of [...side, ...rear]) {
+    const runs = notes.filter(note => note.kind === 'closet');
     const corners = runs.filter(run => run.corner);
     assert.ok(corners.length, `${name} has no open corner`);
     for (const run of runs) assert.equal(Math.round(run.deep * 12 * 100) / 100, 16, name);
@@ -52,7 +53,7 @@ test('Every bedroom closet has room to hang dresses', options, async () => {
 
 test("In the kids' closets dresses hang at 68 inches, the corner rods keep the usual heights, and the baskets have only shelves above", options, async () => {
   const { measure } = await load('measure.mjs');
-  const closets = [true, false].flatMap((sideEgress) => { const { rooms } = measure({ sideEgress }), second = rooms.find(({ name }) => name === 'Bedroom 5 second closet'); return rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name)).map(({ name, notes }) => ({ name, notes: name.includes('5') && second ? [...notes, ...second.notes] : notes })); });
+  const closets = [true, false].flatMap((sideEgress) => measure({ sideEgress }).rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name)));
   for (const room of closets) {
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
     const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2)).filter((z, i, all) => all.indexOf(z) === i);

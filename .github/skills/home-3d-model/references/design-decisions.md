@@ -26,9 +26,9 @@ anything under "Removed or rejected".
   the right wall, the sewing table in the front corner where the bean bags were. The middle of the room stays open. That wall is
   one straight line: the bedroom's wall is flush with the outer wall in front of it.
 - **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms). By default its window is on the garage side (the
-  `sideEgress` option), so that the garden can be larger: the room takes in the walk-in closet as a reading corner by the window,
-  and has two shallow closets along the front wall instead, one with dresses at 68" and one with double rods. Turned off, the window is at the back and
-  the walk-in closet, which follows the closet rules below, returns. The wall taken out may carry the floor above, so the engineer must check it. **Bath 5** has a tub-size shower with a high window.
+  `sideEgress` option), so that the garden can be larger: the room takes in the old walk-in closet, with the desk and love seat by the window and no
+  bookcase, and has a walk-in closet 4'-8" deep across its front end, with one door near the right corner, where the owner drew it. Turned off, the window is at the back and
+  the old closet returns. Both closets follow the closet rules below. The wall taken out may carry the floor above, so the engineer must check it. **Bath 5** has a tub-size shower with a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.

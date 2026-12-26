@@ -6,7 +6,7 @@ import { FLOOR2, STUD } from './plan.js';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
 const NAMES = [
-  ['Rec room', 'Game area', 'Bedroom 5', 'Bedroom 5 closet', 'Bedroom 5 second closet', 'Bath 5', 'Closet under the stairs', 'Storage and furnace room'],
+  ['Rec room', 'Game area', 'Bedroom 5', 'Bedroom 5 closet', 'Bath 5', 'Closet under the stairs', 'Storage and furnace room'],
   ['Family room', 'Dining area', 'Kitchen', 'Prep kitchen and pantry', 'Mud room', 'Mud room closet', 'Kids study', 'Guest bath', 'Guest room', 'Guest room closet', 'Guest washer and dryer', 'Library', 'Foyer and hall', 'Powder room', 'Coat closet', 'Garage'],
   ['Master bedroom', 'Master bath', 'Master closet', 'Storage closet', 'Loft', 'Bedroom 2', 'Bath 2', 'Bedroom 2 closet', 'Laundry', 'Mechanical room', 'Bedroom 3', 'Bedroom 4', 'Bath 3', 'Bath 4', 'Linen closet', 'Bedroom 4 closet', 'Bedroom 3 closet'],
 ];
@@ -23,8 +23,7 @@ const inside = ([axis, c1, c2, a, b], j = 0) => (axis === 'y' ? [c1, c2, a - j, 
 
 // Fills each room from its label. Doorways count as wall, so that a room ends at its doors.
 function fill(P, n) {
-  const NAMED = P.sideEgress ? NAMES : NAMES.with(0, NAMES[0].filter((name) => name !== 'Bedroom 5 second closet'));
-  const walls = [...P[`ext${n}`].map((w) => outside(w, JOIN)), ...P[`int${n}`].map((w) => inside(w, JOIN))], parts = PARTS[n], names = [...NAMED[n], ...MORE[n].map(([name]) => name)], labels = [...P[`rooms${n}`], ...MORE[n].map((r) => r.slice(0, 3))]; if (NAMED[n].length !== P[`rooms${n}`].length) throw new Error('The plan has new labels');
+  const walls = [...P[`ext${n}`].map((w) => outside(w, JOIN)), ...P[`int${n}`].map((w) => inside(w, JOIN))], parts = PARTS[n], names = [...NAMES[n], ...MORE[n].map(([name]) => name)], labels = [...P[`rooms${n}`], ...MORE[n].map((r) => r.slice(0, 3))]; if (NAMES[n].length !== P[`rooms${n}`].length) throw new Error('The plan has new labels');
   const cuts = (i) => [...new Set([-20, 80, ...walls.flatMap((w) => [w[i], w[i + 1]]), ...parts.flatMap((w) => [w[i], w[i + 1]])].map((v) => +v.toFixed(3)))].sort((a, b) => a - b), xs = cuts(0), ys = cuts(2);
   const mid = (list, i) => (list[i] + list[i + 1]) / 2, find = (list, v) => list.findIndex((c, i) => v >= c && v < list[i + 1]);
   const solid = (x, y) => walls.some(([x1, x2, y1, y2]) => x > x1 - EPS && x < x2 + EPS && y > y1 - EPS && y < y2 + EPS);
