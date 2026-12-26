@@ -137,17 +137,19 @@ anything under "Removed or rejected".
 - **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: at the rear, beside the dining room window, because there is no room above it; on the left side under the stair window,
   between the two cameras; and over the garage's side door. He moved the side ones there from above the egress windows. His picture of the kind he wants did not come through, so the look was chosen
   here. No motion sensors drawn.
-- **Security cameras:** eight, wired, as the owner asked, in the places he drew: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it
+- **Security cameras:** seven, wired, as the owner asked, in the places he drew: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it
   moves with the `shortEave` option); at the rear, under the back porch's roof at the corner of the house, and near the garage side's corner; on the left, on both sides of the floodlight under the stair
-  window; and on the right, near the front and rear corners, looking toward each other over the side door and the garbage cans. He wants all of the outside covered. The aims came from a search, and a
+  window; and on the right, near the rear corner, looking toward the street over the garbage cans and the side door. He removed the one near that side's front corner, so nothing sees the strip beside the garage outside
+  the gate, or the right rear corner; turning the others does not help. He wants all of the outside covered. The aims came from a search, and a
   test checks that a person's chest is in view on nearly all of the lot, with 105° lenses. What is missed is mostly right under the garage one, close to the walls, and just outside the left gate,
   which the fence hides from there. Black bullet cameras were chosen here.
 - **Meters:** the owner drew the two places, on the left wall under the front window. The order was chosen here: electric nearer the gate, gas nearer the street, because the half of the window nearer the gate opens and the
   gas regulator's vent should be 3 ft from it and from the electric meter. The electric one is 3'-6" up, DTE's height for underground service, and the basement's panel is behind the same wall. Gas and
   electric companies have to approve the places.
-- **Hose bibs:** three, asked for by the owner: on the right wall between the garage's side door and the gate, for the front and that side; on the left side just past the chimney, for that side and the
-  patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. The right one was first beside the garage doors, but the owner does not want a hose seen from the
-  street, so keep it behind the gate and clear of the gate's swing. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
+- **Hose bibs:** three, asked for by the owner: on the right wall just outside the gate, so the cars can be washed; on the left wall between the gate and the electric meter; and on
+  the dining room's side wall, next to the walkway, for the vegetable garden, the patio and the back. The owner asked for the first two places. The right one was first beside the garage doors, but he did not want a
+  hose seen from the street, and then behind the gate, which was too far from the cars. Keep it on the side wall near the gate, away from the front corner. The left one leaves 15" clear on each side of the
+  electric meter's middle, for working on it. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
   needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal wall rack, joined to it, as the owner asked: to the side of the right and
   left ones, and right above the garden one, because an air conditioner is beside it.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with

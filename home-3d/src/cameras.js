@@ -8,7 +8,7 @@ const SOFFIT = CEIL - 0.04, WALL = 8.4, IN = 0.4; // heights, and how far the on
 const REACH = 0.3, LENS = 0.4; // from the wall or soffit to the swivel, and from there to the lens
 
 // Wired cameras around the house. `out` is the way each stands off what it is on, `turn` is the way it faces on the plan, in degrees from the right toward the street, and `down` is how far it tilts.
-// The aims came from a search for those that cover the most of the lot. The owner chose the places. The right side's pair look toward each other, so that both see the side door and the garbage cans.
+// The aims came from a search for those that cover the most of the lot. The owner chose the places. The right side's one looks over the garbage cans and the side door.
 export function cameras({ over, dz }) {
   const under = (id, x, y, turn, down) => ({ id, group: 'roofLow', at: [x, y, SOFFIT], out: [0, 0, -1], turn, down }), wall = (id, x, y, out, turn, down, z = WALL) => ({ id, group: 'f1', at: [x, y, z], out: [...out, 0], turn, down });
   return [
@@ -19,7 +19,6 @@ export function cameras({ over, dz }) {
     wall('left to street', 0, 31, [-1, 0], 142, 35, 6.4),
     wall('left to yard', 0, 24.3, [-1, 0], -140, 30, 6.4),
     wall('right to street', 56, 1.8, [1, 0], 40, 29, 7.8),
-    wall('right to yard', 56, 45.5, [1, 0], -47, 33, 7.8),
   ].map((c) => {
     const [a, b] = [c.turn, c.down].map(THREE.MathUtils.degToRad), way = [Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), -Math.sin(b)], pivot = c.at.map((v, i) => v + c.out[i] * REACH);
     return { ...c, pivot, way, lens: pivot.map((v, i) => v + way[i] * LENS) };

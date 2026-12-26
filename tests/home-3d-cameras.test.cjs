@@ -9,7 +9,7 @@ const src = path.resolve(__dirname, '..', 'home-3d', 'src');
 // The model needs its own packages: npm install in home-3d/src.
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
-test('The security cameras see a person almost anywhere on the lot, whatever the garage roof and patio are', options, async () => {
+test('The security cameras see a person almost anywhere on the lot, except beside the garage and at the right rear corner, whatever the garage roof and patio are', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GRADE, LOT }, { VIEW }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js'), load('cameras.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
@@ -27,11 +27,13 @@ test('The security cameras see a person almost anywhere on the lot, whatever the
       if (ahead <= 0 || Math.abs(dot(right, to)) > ahead * half(VIEW.wide) || Math.abs(dot(up, to)) > ahead * half(VIEW.high)) return false;
       return solid.reach(lens, to.map(v => v / far), far) > far - 0.3;
     };
+    // The owner had the camera removed that saw these.
+    const given = (x, y) => x > 56 && ((y > 33 && y < 50) || (y > -19 && y < 5));
     let spots = 0;
     const hidden = [];
     for (let x = LOT.left + 1; x < LOT.right; x += 2) for (let y = LOT.back + 1; y < LOT.front; y += 2) {
       const z = solid.floor(x, y, GRADE + 1.2);
-      if (indoors(x, y) || !solid.free(x, y, z)) continue;
+      if (indoors(x, y) || given(x, y) || !solid.free(x, y, z)) continue;
       spots++;
       if (!house.cameras.some(camera => sees(camera, [x, y, z + 4]))) hidden.push([Math.round(x), Math.round(y)]);
     }
