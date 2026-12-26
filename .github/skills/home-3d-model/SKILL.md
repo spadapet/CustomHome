@@ -89,6 +89,7 @@ commit so the next session starts with the truth.
 | `plan.js` | `OPTIONS`; walls, openings, rooms and measurements for the chosen options (`buildPlan`) |
 | `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
 | `gutters.js` | Gutters and downspouts |
+| `lights.js` | Outside lanterns and floodlights |
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `firewood.js` | Firewood rack behind the garage side's gate |
 | `lot.js` | Lawn, lot line, sidewalk and street |

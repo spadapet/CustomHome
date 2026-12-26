@@ -11,6 +11,7 @@ import { doors } from './doors.js';
 import { baseboards } from './baseboards.js';
 import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
+import { lantern, rearLights } from './lights.js';
 import { firewood } from './firewood.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { lawn, lotLine, street } from './lot.js';
@@ -240,15 +241,6 @@ function deck(B, y2) {
   run('x', yr, x1 + 0.15, xr, 4); run('y', xr, y1 + 0.15, yr, 2);
 }
 
-// Wall lantern on a front-facing surface at depth y.
-function lantern(B, group, x, y, z) {
-  const bx = (m, w, p, q, z1, z2) => B.box(group, m, x - w, x + w, y + p, y + q, z + z1, z + z2);
-  bx('metal', 0.14, 0, 0.05, -0.3, 0.5); bx('metal', 0.04, 0.05, 0.32, 0.58, 0.64); bx('metal', 0.04, 0.0, 0.08, 0.4, 0.62);
-  bx('lamp', 0.15, 0.12, 0.42, -0.42, 0.34);
-  bx('metal', 0.21, 0.06, 0.48, -0.5, -0.42); bx('metal', 0.22, 0.05, 0.49, 0.34, 0.42); bx('metal', 0.13, 0.14, 0.4, 0.42, 0.52); bx('metal', 0.05, 0.22, 0.32, 0.52, 0.6);
-  for (const s of [-1, 1]) for (const p of [0.09, 0.41]) B.box(group, 'metal', x + s * 0.17 - 0.025, x + s * 0.17 + 0.025, y + p, y + p + 0.05, z - 0.42, z + 0.34);
-}
-
 // Black metal mailbox on the brick to the right of the front door, 15" wide, with a sloped lid at chest height.
 function mailbox(B) {
   const x = 21.2, y = 52, z = 3.35, w = 0.625, side = (mat, x1, x2, pts) => { // an outline of [out from the wall, up], carried from x1 to x2
@@ -467,7 +459,7 @@ export function createHouse(materials) {
       shed(B, [-0.35, 32.35 - P.d], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.d, 'brick'], [32.01 - P.d, 'brick']]); // dining room and back porch
       B.box('roofLow', 'trim', -0.33, 16.16 - P.d, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
     });
-    gutters(B, P, o);
+    gutters(B, P, o); rearLights(B, P);
     // Frieze boards under the garage and wing eaves.
     B.section('frieze', [], () => {
       B.box('f1', 'trim', 32.9, 56.05, 46.9, 47.06, 8.45, CEIL - 0.015);

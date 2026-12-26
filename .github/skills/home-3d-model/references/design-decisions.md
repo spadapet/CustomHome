@@ -133,7 +133,10 @@ anything under "Removed or rejected".
   windows keep the dark casing on the architect's elevation. Brick follows the house
   unless a color is chosen, and with stone parts the color changes only the stone.
 - **Lights:** on the two middle columns and beside the garage doors. None
-  between the garage doors.
+  between the garage doors. At the back, one like them by the patio door, on its handle side, as asked.
+- **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: one at the rear and one on each side above the
+  egress windows. His picture of the kind he wants did not come through, so the look was chosen here. The side ones are above the family room's and pantry's
+  windows, about 11 ft up; the rear one is beside the dining room window, at the patio end, because there is no room above that window. No motion sensors drawn.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the
