@@ -43,10 +43,16 @@ function fill(P, n) {
   return { rooms: order, at: (x, y) => rooms[owner.get(key(find(xs, x), find(ys, y)))] };
 }
 
+// Building the house takes about a second, so the same choices are measured once.
+const done = new Map();
 export function measure(choices) {
+  const all = { ...defaults(), ...choices }, key = JSON.stringify(all); if (!done.has(key)) done.set(key, survey(all)); return done.get(key);
+}
+
+function survey(choices) {
   const notes = [], keep = Builder.prototype.note; Builder.prototype.note = (kind, data) => { notes.push({ kind, ...data }); };
   try {
-    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), ...choices }, 54, 34);
+    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(choices, 54, 34);
     const P = house.plan, floors = [0, 1, 2].map((n) => fill(P, n)), rooms = [1, 2, 0].flatMap((n) => floors[n].rooms), windows = [], doors = [];
     for (const [i, { at }] of floors.entries()) {
       const near = (x1, x2, y1, y2, along) => { const x = (x1 + x2) / 2, y = (y1 + y2) / 2; return along === 'x' ? [at(x, y1 - 0.2), at(x, y2 + 0.2)] : [at(x1 - 0.2, y), at(x2 + 0.2, y)]; };

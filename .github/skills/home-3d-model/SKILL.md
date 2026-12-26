@@ -61,14 +61,23 @@ Read what the task needs:
    the control changes the state, only the expected sections redraw, and
    changing it back restores the old look. It is still there after a refresh, and
    only its own section's Reset button sets it back.
-6. Run the tests that cover the page:
+6. Run the tests once, when the work is almost done, right before the commit. The
+   owner wants fast updates, so do not run them after each edit; the build and a
+   picture are enough until then. When more requests are waiting, commit each and
+   run the tests once after the last. Earlier, run only the one suite that covers a
+   risky change, such as `home-3d-walking` for steps or doors. After a failure,
+   rerun just the suite that failed. Pages the change does not touch need no tests.
 
    ```powershell
-   node .github\skills\home-model-editing\scripts\check-model.cjs measurements page-notes site-assets preview-server
+   node .github\skills\home-model-editing\scripts\check-model.cjs measurements home-3d-walking home-3d-designs home-3d-settings home-3d-colors
    git diff --check
    ```
 
-7. Stage paths by name and commit. Delete temporary pictures.
+   Add `agent-customization` when these documents change, and `page-notes site-assets
+   preview-server` when links, files or other pages do.
+7. After a change to paving or roofs, give the new impervious coverage in the reply.
+   The panel measures it from the model; new paving has to match `PAVING` in `coverage.js`.
+8. Stage paths by name and commit. Delete temporary pictures.
 
 When a decision, helper or trap changes, update the reference files in the same
 commit so the next session starts with the truth.
