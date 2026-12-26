@@ -7,10 +7,11 @@ import { FRONT_DOORS, FRONT_DOOR_VIEW } from './frontdoors.js';
 import { COLUMNS, COLUMN_COLORS, COLUMN_VIEW } from './columns.js';
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
-import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, PATIO, LOT, STREET, feet } from './plan.js';
+import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults } from './house.js';
 import { coverage } from './coverage.js';
+import { dimensions } from './dimensions.js';
 import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
@@ -231,11 +232,11 @@ const house = createHouse(materials), labels = new THREE.Group(), marks = new TH
 scene.add(...Object.values(house.groups), labels, marks);
 
 // `text` may have a second line, drawn smaller.
-function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b', align = 0.5 } = {}) {
+function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b', align = 0.5, round = 14 } = {}) {
   const c = document.createElement('canvas'), g = c.getContext('2d'), [top, sub] = text.split('\n'), fonts = [600, 400].map((w, i) => `${w} ${i ? 40 : 44}px "Segoe UI", system-ui, sans-serif`);
   const width = (s, i) => { g.font = fonts[i]; return g.measureText(s).width; }, w0 = width(top, 0), w1 = sub ? width(sub, 1) : 0;
   c.width = Math.ceil(Math.max(w0, w1)) + 36; c.height = sub ? 116 : 68;
-  if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 14); g.fill(); }
+  if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, c.width, c.height, round); g.fill(); }
   g.fillStyle = fg; g.textBaseline = 'middle'; g.font = fonts[0]; g.fillText(top, (c.width - w0) / 2, 36);
   if (sub) { g.font = fonts[1]; g.fillText(sub, (c.width - w1) / 2, 84); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
@@ -306,14 +307,14 @@ function refresh() {
 }
 
 const VIEWS = {
-  front: { dir: [0, 0, 1], name: 'Front elevation (west)', w: [0, 56], label: "56'-0\"" }, rear: { dir: [0, 0, -1], name: 'Rear elevation (east)', w: [0, 56], label: "56'-0\"" },
-  left: { dir: [-1, 0, 0], name: 'Left elevation (north)', w: [-5, 57] }, right: { dir: [1, 0, 0], name: 'Right elevation (south)', w: [-5, 57] },
+  front: { dir: [0, 0, 1], name: 'Front elevation (west)' }, rear: { dir: [0, 0, -1], name: 'Rear elevation (east)' },
+  left: { dir: [-1, 0, 0], name: 'Left elevation (north)' }, right: { dir: [1, 0, 0], name: 'Right elevation (south)' },
 };
 
 function drawMarks() {
-  const key = [state.view, state.level, house.ridge].join(); if (drawMarks.key === key) return;
+  const v = VIEWS[state.view], rows = v && dimensions(house)[state.view], key = JSON.stringify([state.view, state.level, house.ridge, rows]); if (drawMarks.key === key) return;
   drawMarks.key = key; disposeGroup(marks);
-  const v = VIEWS[state.view]; $('#title').textContent = v ? v.name : ''; $('#title').hidden = !v;
+  $('#title').textContent = v ? v.name : ''; $('#title').hidden = !v;
   if (!v || state.level !== 'all') return;
   const mat = drawMarks.mat ??= new THREE.LineBasicMaterial({ color: 0x3f4a54, fog: false, depthTest: false });
   const side = v.dir[0] !== 0, sgn = side ? -v.dir[0] : v.dir[2], off = 100;
@@ -324,10 +325,23 @@ function drawMarks() {
     line(P(e - 2.5, z), P(e + 1.5, z)); line(P(-e + 2.5, z), P(-e - 1.5, z));
     const s = textSprite(`${name}  ${z < 0 ? '-' : z > 0 ? '+' : ''}${feet(z)}`, 1.7, { bg: null, align: 0 }); s.position.copy(P(e + 2, z)); marks.add(s);
   }
-  line(P(-46, GRADE), P(e + 1.5, GRADE));
-  const depth0 = PATIO.y, ends = side ? [depth0 - 26, 57 - 26] : [-28, 28], z = GRADE - 3.2, label = side ? feet(57 - depth0) : "56'-0\"";
-  line(P(ends[0], z), P(ends[1], z)); for (const u of ends) line(P(u, z - 0.8), P(u, z + 0.8));
-  const s = textSprite(label, 1.7, { bg: '#f5f4f0' }); s.position.copy(P((ends[0] + ends[1]) / 2, z)); marks.add(s);
+  line(P(-e - 5.3, GRADE), P(e + 1.5, GRADE)); line(P(-e - 1.5, house.ridge), P(-e - 5.3, house.ridge));
+  const write = (text, size, u, z, turn = 0) => { const s = textSprite(text, size, { bg: '#f5f4f0', round: 0 }); s.material.rotation = turn; s.position.copy(P(u, z)); marks.add(s); };
+  // Heights at the left: from level to level, and the whole house from the ground.
+  const levels = [GRADE, 0, FLOOR2, PLATE2, house.ridge];
+  line(P(-e, GRADE), P(-e, house.ridge)); levels.slice(1).forEach((z, i) => write(feet(z - levels[i]), 1.8, -e, (z + levels[i]) / 2));
+  line(P(-e - 4.5, GRADE), P(-e - 4.5, house.ridge)); write(feet(house.ridge - GRADE), 2, -e - 4.5, (GRADE + house.ridge) / 2, Math.PI / 2);
+  // Rows of widths or depths. Plan feet run the other way in the rear and right views.
+  const across = (q) => (q - (side ? 26 : 28)) * (side ? sgn : v.dir[2]);
+  const draw = ({ at, names }, z) => {
+    line(P(across(at[0]), z), P(across(at.at(-1)), z)); for (const q of at) line(P(across(q), z - 0.7), P(across(q), z + 0.7));
+    names.forEach((text, i) => {
+      const u = (across(at[i]) + across(at[i + 1])) / 2, size = feet(at[i + 1] - at[i]);
+      if (names.length > 1) { write(size, 1.9, u, z); if (text) write(text, 1.5, u, z - 1.7); } else write(`${text}  ${size}`, 2, u, z);
+    });
+  };
+  rows.below.forEach((r, i) => draw(r, GRADE - (i ? 3.3 + i * 3.2 : 2.7)));
+  rows.above.forEach((r, i) => draw(r, house.ridge + 2.6 + i * 3.2));
 }
 
 // Starts building the graphics programs, so they are ready by the time the house is drawn.
@@ -356,7 +370,7 @@ function setView(name, instant) {
   const v = VIEWS[name], w = innerWidth, h = innerHeight - panelHeight(), pad = panelWidth();
   if (v || name === 'top') {
     flight = null; useCamera(ortho);
-    const site = !v && state.level === 'all', deep = STREET.curb[1] - LOT.back + 8, halfW = v ? 53 : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : site ? deep : 88) / h, // from the top, the whole lot and the sidewalk
+    const site = !v && state.level === 'all', deep = STREET.curb[1] - LOT.back + 8, halfW = v ? (v.dir[0] ? 56 : 53) : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : site ? deep : 88) / h, // from the top, the whole lot and the sidewalk
       k = Math.max(need, needH);
     ortho.zoom = 1; ortho.userData.k = k; frame();
     const t = new THREE.Vector3(0, v ? 23 : 0, site ? (STREET.curb[1] + LOT.back) / 2 - 26 : 0);
