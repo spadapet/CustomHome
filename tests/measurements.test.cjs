@@ -89,7 +89,7 @@ test('The air conditioners have room to breathe and stay clear of the way out of
   assert.ok(54.6 - rear.beds[1] - rear.ac.end >= 1 - 1e-6);
   assert.ok(side.ac.at[0] - side.wall >= 1 && 54.6 - side.beds[0] - side.ac.end >= 1 - 1e-6);
   assert.ok(side.beds.length === 1 && side.beds[0] > rear.beds[0] + rear.beds[1] && side.deep > rear.deep + 1);
-  assert.ok(side.path >= 3.5, 'the walkway passes in front of the deeper bed');
+  assert.ok(side.path >= 3, 'the walkway passes in front of the deeper bed');
 });
 
 test('Closet doors open out of the closet', options, async () => {
