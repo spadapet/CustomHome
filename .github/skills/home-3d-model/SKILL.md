@@ -81,6 +81,7 @@ commit so the next session starts with the truth.
 | `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
 | `gutters.js` | Gutters and downspouts |
 | `fence.js` | Fence, its gates, and the garbage cans |
+| `garden.js` | Flower bed and the walkway around the back corner |
 | `doors.js` | Every hinged door, closed or open, and lifting the garage doors |
 | `garage.js` | Garage door styles |
 | `frontdoors.js` | Front door styles, their opening, frame and hardware |

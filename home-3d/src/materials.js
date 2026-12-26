@@ -281,9 +281,13 @@ export function createMaterials(aniso) {
     glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool()), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
   });
   M.shingle.side = THREE.DoubleSide;
+  // Garden. Leaves and petals are flat, so they show from both sides.
+  for (const [name, hex] of [['leafDeep', '#34502c'], ['leafFresh', '#6f8f43'], ['leafSage', '#8a9a78'], ['violet', '#70619a'], ['bloomBlue', '#8b9abd'], ['bloomWhite', '#efece2'], ['bloomPink', '#c9607f'], ['plume', '#cdb98f'], ['bark', '#5b4230']]) M[name] = tinted(hex, { roughness: 1, side: THREE.DoubleSide });
+  M.shrub.side = THREE.DoubleSide;
   // Living room
   const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);
   const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45), rattan = weave('#a07a4e', 12, 12, 1.25);
+  M.mulch = mapped('#4b3526', '#d8d8d8', rough, [2, 2], { roughness: 1 });
   for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
   Object.assign(M, {
     mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),

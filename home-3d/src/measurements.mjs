@@ -6,6 +6,7 @@ import { BRICK, CEIL, GARAGE_FLOOR, GRADE, PATIO, STUD } from './plan.js';
 import { HIGH, ROD, SHELF, SHOES } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, YARD } from './fence.js';
+import { garden } from './garden.js';
 
 const FRACTION = ['', ' 1/4', ' 1/2', ' 3/4'];
 const parts = (v, step) => { const n = Math.round(v * 12 * step) / step, whole = Math.floor(n + 1e-9); return [whole, FRACTION[Math.round((n - whole) * 4)]]; };
@@ -162,6 +163,8 @@ ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], s
 <h2 id="outside">Outside</h2>
 ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
+    ['Garden', by(garden(P).long, garden(P).deep)],
+    ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
     ['Garage doors', `${m.doors.filter((d) => d.kind === 'garage').length}, ${doorSize(m.doors.find((d) => d.kind === 'garage'))} each`],

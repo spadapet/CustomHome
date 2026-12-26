@@ -46,6 +46,13 @@ anything under "Removed or rejected".
   windows. "Plain" is the original look. Wood colors show grain.
 - **Garage side:** pavers from the house to the fence, front corner to rear corner,
   with no grass or shrubs.
+- **Garden:** a flower bed in the back corner between the downspout and the dining room,
+  where the owner drew it: 4'-9" deep, dark mulch, a low limestone curb. Hydrangeas,
+  roses and tall grass at the wall, coneflowers and lavender, then daisies and hostas;
+  low enough to clear the sink and pantry windows. The plants were chosen here.
+- **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
+  5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
+  walkway color.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
   on the left and 9'-9" on the garage side.
