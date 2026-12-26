@@ -98,7 +98,7 @@ anything under "Removed or rejected".
   idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide.
 - **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
   door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
-- **Back patio furniture:** a 30" round table with two armchairs, close against the wall under the family room window as the owner asked, just left of the sandals, instead of the picnic table he had first, and a gas grill at the back left,
+- **Back patio furniture:** a 30" round table between two armchairs, close against the wall under the family room window as the owner asked, just left of the shoe crate. He wants the chairs' backs to the wall, facing the yard, not the table. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling over the table; it is part of the roof, not furniture.
 - **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
@@ -149,7 +149,7 @@ anything under "Removed or rejected".
   to the back edge of the porch, about 27" past the walkway, as the owner asked. The other two edges then drop about 18" to the grass and the left pavers, which run up to the porch.
   The `lowPatio` option, off by default, puts the patio at the height of the walkway instead. The steps are then at the patio door. The owner had them moved to the side, toward the table,
   so that the landing is larger, for shoes: about 3'-8" by 5', with the door swinging out over it. It ends flush with the dining room's back wall; he does not want it past the house. Two treads and three 6" risers go down along its whole left side;
-  its yard side drops about 18". The owner had a shoe bench there removed, then asked for five pairs of sandals outside the door in both layouts: here along the landing's yard side, and on the raised porch against the wall to the left of the door. The table and the heater move left there, to keep 3 ft clear at the foot of the steps. The garage roof reaches out 5 ft, in line with the
+  its yard side drops about 18". The owner had a shoe bench there removed, then asked for five pairs of sandals outside the door in both layouts, and later for a little container for them against the wall, not a seat. It is an open cedar crate, 24" by 11" and 9" high: here in the landing's yard corner, against the dining room's wall and clear of the door, and on the raised porch against the wall to the left of the door. The crate also goes against the dining room's wall on the raised porch when that room has moved over 3 ft, so the chairs keep their wall. The table and the heater move left with the steps, to keep about 2 1/2 ft clear at their foot. The garage roof reaches out 5 ft, in line with the
   house front. No trees outside.
 - **Short garage roof overhang:** the `shortEave` option, off by default, asked for by the owner to get under the building coverage limit. He asked for the minimum;
   1 ft, like the low roof at the back, was chosen here. The top of the roof stays, so it gets a little steeper, and the downspouts move back with its edge.
