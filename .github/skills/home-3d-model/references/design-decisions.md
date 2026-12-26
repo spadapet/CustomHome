@@ -44,8 +44,8 @@ anything under "Removed or rejected".
   required exit. Colors are the shared lists; see Colors.
 - **Garage doors:** 34 styles in three groups, some without windows. Default is a carriage house door with arched
   windows. "Plain" is the original look. Wood colors show grain.
-- **Garage side:** pavers from the house to the fence, front corner to rear corner,
-  with no grass or shrubs.
+- **Garage side:** pavers from the house to the fence behind the gate, with no grass or shrubs.
+  In front of the gate the owner wanted about half of that, so the walk there is as wide as the gate opening.
 - **Garden:** vegetables, not flowers: the owner grows cucumbers, green beans, snap peas and the
   like. It fills the back corner between the downspout and the dining room, where he drew it:
   4'-9" deep, dark soil, a low limestone curb. Those three climb cedar trellises that stop below
@@ -55,10 +55,13 @@ anything under "Removed or rejected".
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
   5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.
+- **Pavers along the fence:** 2 ft wide around the whole back yard, both sides and the back, so that
+  the owner can mow without hitting the fence. Inner corners are rounded for the mower. On the left
+  a strip of grass with three small shrubs stays between them and the walkway.
 - **Left side walkway:** pavers follow the left wall through the gate and join the back porch's
   steps. At the front they curve around the porch, in front of the shrubs, to the front walk, as
   the owner drew it (the `wrapWalk` option, on by default). Turned off, they end at his earlier
-  idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide, and the shrubs stand beside it.
+  idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide.
 - **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
   door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft

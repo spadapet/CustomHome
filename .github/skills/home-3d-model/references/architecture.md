@@ -79,12 +79,12 @@ These have their own coordinates. Check them after moving a wall:
   `down` ends in a drain in the ground, or with `drain` false in a foot on a lower roof.
 
 - `garden.js`: the vegetable garden ('garden') and the pavers from the side to the back porch
-  ('garden path', a walking surface in `solid.js`), in group `base`. Both follow the dining
+  and along the fence ('garden path', a walking surface in `solid.js`), in group `base`. Both follow the dining
   room's side wall and depth. Climbers cover a trellis; other crops are
   functions of a place and a size, set out by `row`.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
-  during a walk. `PAVED` is where the side pavers end, and
+  during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and
   `SIDE_WALK` the width of the left walkway. `NOTCH` in `house.js` is the cut in the porch for its side steps.
 
 ## Doors and appliances

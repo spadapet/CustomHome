@@ -5,7 +5,7 @@ import { measure } from './measure.mjs';
 import { BRICK, CEIL, GARAGE_FLOOR, GRADE, PATIO, STUD } from './plan.js';
 import { HIGH, REACH, SHELF } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
-import { GATES, SIDE_WALK, YARD } from './fence.js';
+import { GATES, PAVED, SIDE_WALK, STRIP, YARD } from './fence.js';
 import { garden } from './garden.js';
 
 const FRACTION = ['', ' 1/4', ' 1/2', ' 3/4'];
@@ -165,8 +165,10 @@ ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
     ['Vegetable garden', by(garden(P).long, garden(P).deep)],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
+    ['Walkway on the garage side', `${feet(GATES[0].b - 55.5 - BRICK)} wide in front of the gate, ${feet(PAVED - 55.5 - BRICK)} behind it`],
     ['Walkway on the left side', `${feet(SIDE_WALK)} wide along the house`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
+    ['Pavers along the fence', `${feet(STRIP.wide)} wide around the back yard`],
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
     ['Garage doors', `${m.doors.filter((d) => d.kind === 'garage').length}, ${doorSize(m.doors.find((d) => d.kind === 'garage'))} each`],
   ])}`;
