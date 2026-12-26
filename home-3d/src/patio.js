@@ -1,13 +1,15 @@
 import * as THREE from 'three';
-import { CEIL, PATIO, PAVER } from './plan.js';
+import { CEIL, PATIO, PAVER, STOOP } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 
 const { FRONT } = FACING;
-const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.ops.some((q) => q.kind === 'glassDoor')).ops[0]; return (a + b) / 2; }, TABLE_Y = -3.9; // centered on the family room window
+const TABLE_Y = -3.9, HALF = 2.65; // half the width of the table with its chairs
+// Centered on the family room window, or farther left to keep 3 ft clear at the foot of the steps when those are at the door.
+const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.ops.some((q) => q.kind === 'glassDoor')).ops[0]; return Math.min((a + b) / 2, P.lowPatio ? STOOP.x - P.d - 2 * STOOP.tread - 3 - HALF : Infinity); };
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
-  B.section('patio heater', [P.d], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(tableX(P), TABLE_Y, FRONT)));
+  B.section('patio heater', [P.d, P.lowPatio], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), TABLE_Y, FRONT))); // all of it on the porch ceiling
 }
 
 // Round table, 30 inches across, and two armchairs turned a little toward the yard. Black metal frames with cedar slats.

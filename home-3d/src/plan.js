@@ -17,7 +17,7 @@ export const BRICK = 0.34;
 export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 45], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 16.16, y: -11.66 }; // back patio, from the rear-left corner of the house
-export const PAVER = GRADE + 0.07, STOOP = 3.6; // top of the pavers on the ground, and the depth of the landing outside the patio door when the patio is that low
+export const PAVER = GRADE + 0.07, STOOP = { x: 12.5, y: -5.8, tread: 1.1 }; // top of the pavers on the ground; and, when the patio is that low, the outer left corner of the landing at its door and the depth of the steps beside it
 // The lot is 75 by 130 ft, with the fence on its side and back lines. The street in front is as in the county's map and aerial photo: a 5 ft sidewalk 1 ft outside the lot,
 // 12 ft of grass, and a road 33 ft wide between the curbs, half a foot lower. Each pair is a near and a far edge; `dip` is how far the driveway slopes down at the road.
 export const LOT = { left: -9.125, right: 65.875, back: -35.035, front: 94.965 };
