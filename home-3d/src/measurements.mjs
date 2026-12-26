@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { measure } from './measure.mjs';
-import { BRICK, CEIL, GARAGE_FLOOR, GRADE, PATIO, STUD } from './plan.js';
+import { BRICK, CEIL, GARAGE_FLOOR, GRADE, LOT, PATIO, STREET, STUD } from './plan.js';
 import { HIGH, REACH, SHELF } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, PAVED, SIDE_WALK, STRIP, YARD } from './fence.js';
@@ -165,6 +165,9 @@ ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], s
 <p>The mud room also has ${cubbies.widths.length} cubbies, listed with the <a href="#mud-room">mud room</a>.</p>
 <h2 id="outside">Outside</h2>
 ${facts([
+    ['Lot', `${by(LOT.right - LOT.left, LOT.front - LOT.back)}, from the county map`],
+    ['House to the lot line', `front ${feet(LOT.front - 52)}, back ${feet(-LOT.back)}, left ${feet(-LOT.left)}, garage side ${feet(LOT.right - 56)}`],
+    ['Sidewalk', `${feet(STREET.walk[1] - STREET.walk[0])} wide, ${feet(STREET.walk[0] - LOT.front)} outside the lot line`],
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
     [garden(P).beds.length > 1 ? 'Vegetable beds' : 'Vegetable bed', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],

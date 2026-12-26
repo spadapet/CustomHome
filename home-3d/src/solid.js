@@ -2,7 +2,7 @@
 // The house is cut into small upright cells. Each has a row of bits, one for every 1.5 inches of height, that are set where something is there.
 // Every mesh keeps its own list of cells, so changing an option only works out the parts that were drawn again.
 import { CX, CY } from './builder.js';
-import { FLOOR0, GRADE } from './plan.js';
+import { FLOOR0, GRADE, STREET } from './plan.js';
 
 const K = 8, X0 = -14, Y0 = -38, Z0 = -10.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 7, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
 const RADIUS = 0.56, SLIM = 0.3, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
@@ -99,7 +99,7 @@ export class Solid {
   }
   // Height of the highest surface here that is no more than a step above z.
   floor(x, y, z) {
-    const u = x - X0, v = y - Y0, list = this.tiles[Math.floor(v) * TILES_X + Math.floor(u)]; const low = below(x, y) && (y > 0.4 || z < GRADE - 0.5) ? FLOOR0 : GRADE; let best = low; if (u < 0 || v < 0 || u >= TILES_X || !list) return best;
+    const u = x - X0, v = y - Y0, list = this.tiles[Math.floor(v) * TILES_X + Math.floor(u)]; const low = below(x, y) && (y > 0.4 || z < GRADE - 0.5) ? FLOOR0 : y > STREET.curb[1] && y < STREET.far[0] ? STREET.road : GRADE; let best = low; if (u < 0 || v < 0 || u >= TILES_X || !list) return best;
     for (const [ax, ay, az, bx, by, bz, cx, cy, cz] of list) {
       const d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy), s = ((by - cy) * (u - cx) + (cx - bx) * (v - cy)) / d, t = ((cy - ay) * (u - cx) + (ax - cx) * (v - cy)) / d;
       if (s < -1e-4 || t < -1e-4 || s + t > 1.0001) continue; const h = s * az + t * bz + (1 - s - t) * cz; if (h <= z + STEP_UP && h > best) best = h;

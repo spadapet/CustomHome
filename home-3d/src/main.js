@@ -7,7 +7,7 @@ import { FRONT_DOORS, FRONT_DOOR_VIEW } from './frontdoors.js';
 import { COLUMNS, COLUMN_COLORS, COLUMN_VIEW } from './columns.js';
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
-import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, PATIO, feet } from './plan.js';
+import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, PATIO, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults } from './house.js';
 import { createMaterials } from './materials.js';
@@ -338,9 +338,10 @@ function setView(name, instant) {
   const v = VIEWS[name], w = innerWidth, h = innerHeight - panelHeight(), pad = panelWidth();
   if (v || name === 'top') {
     flight = null; useCamera(ortho);
-    const halfW = v ? 53 : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : 88) / h, k = Math.max(need, needH);
+    const site = !v && state.level === 'all', deep = STREET.curb[1] - LOT.back + 8, halfW = v ? 53 : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : site ? deep : 88) / h, // from the top, the whole lot and the sidewalk
+      k = Math.max(need, needH);
     ortho.zoom = 1; ortho.userData.k = k; frame();
-    const t = new THREE.Vector3(v ? 0 : 0, v ? 23 : 0, 0);
+    const t = new THREE.Vector3(0, v ? 23 : 0, site ? (STREET.curb[1] + LOT.back) / 2 - 26 : 0);
     if (v) { const r = new THREE.Vector3(-v.dir[2] * -1, 0, v.dir[0] * -1); t.addScaledVector(r, 6); }
     controls.target.copy(t); ortho.position.copy(t).addScaledVector(v ? new THREE.Vector3(...v.dir) : new THREE.Vector3(0, 1, 0.0001), 200);
     ortho.up.set(0, 1, 0); controls.enableRotate = false; controls.maxPolarAngle = Math.PI / 2;
@@ -353,7 +354,7 @@ function setView(name, instant) {
 const home = () => {
   const z = Math.max(1, (innerWidth < 760 ? 1.45 : 1.25) / Math.max(0.45, (innerWidth - panelWidth()) / innerHeight));
   const tall = state.level === 'all' ? Math.max(0, house.ridge - 31) : 0, up = tall * 0.35; // back up for steep roofs
-  const pos = state.level === 'all' ? [43, 24 + up, 98] : state.level === '2' ? [9, 92, 45] : state.level === '0' ? [9, 74, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 9 + up : state.level === '2' ? 8 : state.level === '0' ? -10 : 0, 1);
+  const pos = state.level === 'all' ? [54, 33 + up, 112] : state.level === '2' ? [9, 92, 45] : state.level === '0' ? [9, 74, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 5 + up : state.level === '2' ? 8 : state.level === '0' ? -10 : 0, state.level === 'all' ? 9 : 1);
   return { pos: new THREE.Vector3(...pos).sub(t).multiplyScalar(z * (1 + tall * 0.012)).add(t), target: t };
 };
 // Keeps a taller or lower roof in the picture, unless the camera has been moved.
@@ -361,7 +362,7 @@ function reframe() { if (framed && state.view === '3d' && state.level === 'all')
 const panelHeight = () => (!document.body.classList.contains('closed') && innerWidth < 760 ? innerHeight * 0.46 : 0);
 const panelWidth = () => (document.body.classList.contains('closed') || innerWidth < 760 ? 0 : 340);
 
-function setLevel(l) { const walked = stopWalk(); state.level = l; framed = true; if (walked) return setView('3d', true); if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else refresh(); }
+function setLevel(l) { const walked = stopWalk(), still = framed; state.level = l; framed = true; if (walked) return setView('3d', true); if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else if (still) setView('top'); else refresh(); }
 
 // The panel covers the left edge (the bottom on narrow screens), so the picture is centered in the space left over.
 function frame() {

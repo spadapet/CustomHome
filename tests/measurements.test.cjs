@@ -99,3 +99,15 @@ test('Closet doors open out of the closet', options, async () => {
     for (const door of room.doors) assert.notEqual(door.rooms[door.swing > 0 ? 1 : 0].name, room.name, `${room.name} door opens inward`);
   }
 });
+
+test('The house, porch and fence stay on the lot, and the driveway reaches the sidewalk', options, async () => {
+  const [{ LOT, STREET, DRIVE }, { STRIP }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('fence.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
+  assert.deepEqual([LOT.right - LOT.left, LOT.front - LOT.back], [75, 130]);
+  assert.ok(STRIP.outer.left > LOT.left && STRIP.outer.right < LOT.right && STRIP.outer.back > LOT.back);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update({ ...defaults() }, 54, 34);
+  const box = new THREE.Box3(), named = (part) => house.groups.base.children.filter((m) => m.name.startsWith(part));
+  for (const m of named('yard')) box.expandByObject(m);
+  assert.ok(Math.abs(box.max.z + 26 - STREET.walk[0]) < 0.01, 'the driveway ends at the sidewalk');
+  assert.ok(DRIVE[1] < LOT.right);
+});

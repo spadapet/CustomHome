@@ -92,6 +92,8 @@ These have their own coordinates. Check them after moving a wall:
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
   during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and
   `SIDE_WALK` the width of the left walkway. `NOTCH` in `house.js` is the cut in the porch for its side steps.
+- `lot.js`: the lawn (group `ground`), and the lot line, sidewalk, curbs and road (`base`). `LOT`, `STREET` and `DRIVE` in `plan.js`
+  hold their places. The Top view fits the whole lot and the sidewalk.
 
 ## Doors and appliances
 
@@ -144,6 +146,7 @@ These have their own coordinates. Check them after moving a wall:
 - `solid.js` cuts the house into 1/8 ft cells with a row of bits for height. Each
   mesh's cells are kept, so an option only works out what was redrawn. The grid ends
   just past the fence; enlarge it (`X0`, `Y0`, `TILES_X`, `TILES_Y`) for anything farther out.
+  Beyond it nothing stops him; the ground is flat, half a foot lower between the curbs.
   `free(x, y, z)` is room to stand, `floor(x, y, z)` the ground within a step,
   `reach` how far a line goes. Under the house (`CELLAR`) the lowest ground
   is the basement floor, elsewhere the grass.
