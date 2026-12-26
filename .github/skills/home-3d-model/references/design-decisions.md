@@ -103,7 +103,7 @@ anything under "Removed or rejected".
   61" long, set into the porch ceiling over the table; it is part of the roof, not furniture.
 - **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
   anything that burns, so it cannot be on the patio.
-- **Lot:** 75 by 130 ft, as the owner said and the county's parcel map shows. He asked for the lot line around it, drawn in red, and the sidewalk in front.
+- **Lot:** 75 by 130 ft, as the owner said and the county's parcel map shows. He asked for the lot line around it and the sidewalk in front. The line is a strip of darker grass, as he asked, instead of red, and stops at the driveway.
   The model has the lot centered on the fence, which leaves about 43 ft from the front wall to the front line. The boards stand on the line and
   the posts reach 2 to 3" over it. The sidewalk (5 ft wide, 1 ft outside the line), grass, curbs and road come from the county's map and aerial photo, and the driveway
   runs out to the road. Do not write the address in the project. Setbacks have not been checked.

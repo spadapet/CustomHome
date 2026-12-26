@@ -28,9 +28,9 @@ export function street(B) {
   B.box(G, 'road', a + 22, b - 22, c2, f1, road - 0.2, road);
 }
 
-// The lot line, a flat line on the ground just outside the lot, where the fence does not hide it.
+// The lot line, a strip of darker grass just outside the lot, where the fence does not hide it. It stops at the driveway.
 export function lotLine(B) {
-  const { left, right, back, front } = LOT, w = 0.6, z = [GRADE, GRADE + 0.16];
-  B.box(G, 'lotLine', left - w, right + w, front, front + w, ...z); B.box(G, 'lotLine', left - w, right + w, back - w, back, ...z);
+  const { left, right, back, front } = LOT, w = 0.6, z = [GRADE, GRADE + 0.05];
+  B.box(G, 'lotLine', left - w, DRIVE[0], front, front + w, ...z); B.box(G, 'lotLine', DRIVE[1], right + w, front, front + w, ...z); B.box(G, 'lotLine', left - w, right + w, back - w, back, ...z);
   B.box(G, 'lotLine', left - w, left, back, front, ...z); B.box(G, 'lotLine', right, right + w, back, front, ...z);
 }
