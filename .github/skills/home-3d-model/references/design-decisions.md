@@ -142,7 +142,7 @@ anything under "Removed or rejected".
   to the back edge of the porch, about 27" past the walkway, as the owner asked. The other two edges then drop about 18" to the grass and the left pavers, which run up to the porch.
   The `lowPatio` option, off by default, puts the patio at the height of the walkway instead. The steps are then at the patio door. The owner had them moved to the side, toward the table,
   so that the landing is larger, for shoes: about 3'-8" by 5', with the door swinging out over it. It ends flush with the dining room's back wall; he does not want it past the house. Two treads and three 6" risers go down along its whole left side;
-  its yard side drops about 18". A cedar bench 3'-6" wide along that side holds the shoes: two shelves and a taller space for boots, five pairs shown and room for seven, with a high back that also closes off the drop. It starts about a foot past the door's swing, under the roof. The table and the heater move left there, to keep 3 ft clear at the foot of the steps. The garage roof reaches out 5 ft, in line with the
+  its yard side drops about 18". The landing is empty: the owner had a shoe bench there and removed it. The table and the heater move left there, to keep 3 ft clear at the foot of the steps. The garage roof reaches out 5 ft, in line with the
   house front. No trees outside.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
   furniture removed. When it is off, its door becomes a window matching the other side.

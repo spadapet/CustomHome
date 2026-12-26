@@ -60,7 +60,7 @@ test('The back patio is reached from the walkway, or from every side when it is 
     return starts.map(([x, y]) => {
       let z = GRADE;
       const to = (u, v, high) => { for (let k = 1, a = x, b = y; k <= 200; k++) { x = a + ((u - a) * k) / 200; y = b + ((v - b) * k) / 200; if (!solid.free(x, y, z)) return false; z = solid.floor(x, y, z); } return Math.abs(z - high) < 0.05; };
-      return (lowPatio ? to(8, -8, PAVER) && to(8, -3.5, PAVER) && to(13.3, -2.8, -0.3) : to(13.3, -8, -0.3)) && to(13.3, -1.2, -0.3);
+      return (lowPatio ? to(8, -8, PAVER) && to(8, -3.5, PAVER) && to(13.3, -4.5, -0.3) : to(13.3, -8, -0.3)) && to(13.3, -1.2, -0.3);
     });
   };
   assert.deepEqual(climbs(false), [true, false, false]);
