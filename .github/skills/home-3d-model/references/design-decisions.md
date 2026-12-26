@@ -24,13 +24,15 @@ anything under "Removed or rejected".
   bump-out under the dining room and a reading corner. The furnishing was chosen here.
 - **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms) and a walk-in closet that follows the
   closet rules below. **Bath 5** has a tub-size shower with a high window.
-- **Unfinished:** the owner extended the furnace room's wall all the way across, for one large storage room
-  beside it. Concrete floor and outer walls, open joists, shelves on the long wall.
-- **Read from the marks or assumed:** the space under the stairs and the one behind them are closets; the storage room's door, as none
-  was drawn; the places of the two posts, which the builder must confirm.
+- **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
+  the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
+- **Read from the marks or assumed:** the space under the stairs is a closet.
+- **Kept empty:** the corner behind the stairs, for a kitchen later. The owner had the closet there removed; put nothing in it.
+- **No posts:** the owner wants to try without them, so the engineer must size the first floor's beams for that.
 - **Windows:** the rec room and bedroom windows are ways out (sill 3'-6", well 36" clear, ladder, grate that
-  opens from inside); the bath's is high with a shallow well. The builder should confirm all of it.
-- The finished part counts in the whole-house total; the storage and furnace rooms do not.
+  opens from inside); the bath's (`SLIT`) has no well, as the owner asked, so it is a fixed strip about 6" high
+  between the walk outside and the ceiling. A taller one needs a shallow well or lower ground. The builder should confirm all of it.
+- The finished part counts in the whole-house total; the storage and furnace room does not.
 
 ## Outside
 

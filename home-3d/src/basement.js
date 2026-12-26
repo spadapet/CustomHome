@@ -4,9 +4,9 @@ import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
 
-const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 44.6; // the unfinished rooms from y to y, and the middle of the duct that crosses them
+const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 44.6; // the unfinished room from y to y, and the middle of the duct that crosses it
 
-// The basement below the house: a rec room, bedroom 5 with its closet and bath, two closets, and the unfinished furnace and storage rooms.
+// The basement below the house: a rec room, bedroom 5 with its closet and bath, a closet under the stairs, and one unfinished room for storage and the furnace. The empty corner beside the stairs is kept for a kitchen later.
 export function basement(B, P, o) {
   const F = pieces(B, 'furn0', FLOOR0, o.hardware);
   shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P); bedroom(B, F, o); storage(B, F);
@@ -18,19 +18,16 @@ function shell(B, { d, dz }, o) {
     const slab = (m, x1, y1, x2, y2, thick = 0.05) => B.box('f0', m, x1, x2, y1, y2, FLOOR0 - thick, FLOOR0), vinyl = (...a) => { slab('wood', ...a); const [x1, y1, x2, y2] = a; B.box('f0', 'concrete', x1, x2, y1, y2, FLOOR0 - 0.38, FLOOR0 - 0.05); };
     vinyl(0.4, 0.4, 32.3, 40.25); vinyl(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); vinyl(32.3, 0.4, 45.9, 21.9); vinyl(45.9, 0.4, 55.5, 9.4); slab('concreteLight', 0.4, 40.25, 32.4, 51.5, 0.38);
     B.box('f0', 'tile', 0.92, 7.1, 31.66, 40.05, FLOOR0, FLOOR0 + 0.02);
-    // Bare concrete on the outer walls of the unfinished rooms.
-    for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 10.98, y2 - 0.02, y2], [11.4, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);
-    for (const y of [1.25, 18]) { // posts under the first floor's beams; a third is inside the wall of the storage room
-      const box = (r, z1, z2) => B.box('f0', 'casing', 19.8 - r, 19.8 + r, y - r, y + r, z1, z2); box(0.25, FLOOR0, CEIL0); box(0.31, FLOOR0, FLOOR0 + 0.6); box(0.31, CEIL0 - 0.3, CEIL0);
-    }
+    // Bare concrete on the outer walls of the unfinished room.
+    for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);
   });
   if (o.walk) B.section('basement ceilings', [d, dz, o.dropSteps], () => {
     const lay = (x1, y1, x2, y2) => B.box('lids', 'ceiling', x1, x2, y1, y2, CEIL0, CEIL0 + 0.03);
     lay(0.4, 0.4, 32.3, 21.7); lay(11.58, 21.7, 32.3, 31.45); lay(0.4, 31.45, 32.3, 40.25); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 9.4);
     if (o.dropSteps) B.box('lids', 'ceiling', 44.1, 45.52, 17.4, 21.52, -1.95, CEIL0 + 0.02); // under the mud room's garage steps
-    // Open joists over the unfinished rooms.
-    B.box('lids', 'board', 0.9, 32, y1 - 0.05, y2, -0.99, -0.95); for (let x = 1.6; x < 31.9; x += 4 / 3) if (Math.abs(x - 11.19) > 0.3) B.box('lids', 'oak', x - 0.06, x + 0.06, y1, y2, -1.75, -0.98);
-    B.box('lids', 'bar', 8.3, 10.98, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 11.4, 31, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 8.35, 10.05, BEAM, 50.35, -2.55, -1.8); // main duct
+    // Open joists over the unfinished room.
+    B.box('lids', 'board', 0.9, 32, y1 - 0.05, y2, -0.99, -0.95); for (let x = 1.6; x < 31.9; x += 4 / 3) B.box('lids', 'oak', x - 0.06, x + 0.06, y1, y2, -1.75, -0.98);
+    B.box('lids', 'bar', 8.3, 31, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 8.35, 10.05, BEAM, 50.35, -2.55, -1.8); // main duct
     for (const x of [14, 17.5, 21, 24.5, 28]) B.box('lids', 'steel', x - 0.02, x + 0.02, BEAM - 0.72, BEAM + 0.72, -2.57, -1.78);
     for (const [m, y] of [['amber', 41.35], ['denim', 41.6], ['pearl', 42]]) B.beam('lids', m, [1.4, y, -1.84], [31.4, y, -1.84], m === 'pearl' ? 0.2 : 0.07, m === 'pearl' ? 0.2 : 0.07); // copper, water and drain pipes
     for (const [x, y] of [[5.5, 47.6], [16.4, 48], [26.4, 48]]) { B.cyl('lids', 'porcelain', x, y, -1.88, -1.75, 0.2, 0.2, 16); B.place('lids', 'glow', new THREE.SphereGeometry(0.13, 12, 8), x, y, -1.98); }
@@ -71,10 +68,8 @@ function recRoom(B, F, { d, dz, int0 }) {
     s.rod('brass', 0, 0, CEIL - 0.06, CEIL, 0.28); s.rod('brass', 0, 0, 6.2, CEIL, 0.022, 8); s.lathe('shade', 0, 0, 5.65, [[0.85, 0], [0.6, 0.55], [0.595, 0.55], [0.84, 0]], 32);
     F.bookcase(16.08, dz - 1.6, RIGHT, { w: 3.6, h: 6.5, rows: 5, cols: 1, seed: 85 }); F.art(spot(23.1, dz - 4.09), 'sea', 3.4, 2.3, 5.2);
   }, 1 - d);
-  B.section('basement closets', [int0], () => {
+  B.section('basement closet', [int0], () => {
     const y1 = int0.find((w) => w[0] === 'x' && w[1] === 26.41)[2], w = 31.24 - y1; F.closet(7.6, y1 + w / 2, RIGHT, [[w - 2 * PANEL, 'bins']], { d: WALK_IN, h: 6.3, seed: 91 });
-    const s = F.closet(6.045, 21.5, REAR, [[2.7, 'bins'], [4.1, 'games'], [2.7, 'bins']], { d: WALK_IN, seed: 92 }), r = dice(93), set = ['apple', 'denim', 'lemon', 'moss', 'rust', 'charcoal', 'sage', 'pearl'];
-    for (const z of [0, 1.3, 2.6, 3.9, 5.4]) { if (z) s.box('casing', -2.05, 2.05, 0.005, WALK_IN - 0.015, z - 0.1, z); for (let i = 0; i < 4; i++) { const u = -1.53 + i * 1.02; let up = z; for (let k = 0, n = 2 + Math.floor(r() * 3); k < n; k++) { const h = 0.17 + r() * 0.12, m = set[Math.floor(r() * set.length)]; s.round(m, u - 0.42, u + 0.42, 0.25, 1.15, up, up + h - 0.01, 0.01); s.box('pearl', u - 0.25, u + 0.25, 1.15, 1.153, up + 0.05, up + h - 0.06); up += h; } } }
   });
 }
 

@@ -61,7 +61,7 @@ function cabinets(room) {
 const standard = (w) => inch(Math.floor((w + 0.02) / STANDARD) * STANDARD);
 
 // ---- Closets ----
-const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves', games: 'shelves for games' };
+const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
 const LONG = (kind) => kind === 'long' || kind === 'dresses';
 const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}${LONG(kind) ? `, ${inch(c.rods[0] - c.below)} from rod to ${c.below ? 'shoe shelf' : 'floor'}` : ''}`)).join('<br>');
 const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, dresses: 1, combo: 1, double: 2 }[kind] ?? 0));
@@ -132,7 +132,7 @@ export function page() {
 <h2 id="house">The house</h2>
 ${facts([
     ['Living area', `${sum(area, (v) => v).toLocaleString('en-US')} sq ft: ${area[0].toLocaleString('en-US')} first floor, ${area[1].toLocaleString('en-US')} second floor, ${area[2].toLocaleString('en-US')} finished basement`],
-    ['Unfinished basement', `${Math.round(under.unfinished)} sq ft, the furnace and storage rooms`],
+    ['Unfinished basement', `${Math.round(under.unfinished)} sq ft, the storage and furnace room`],
     ['House, outside of brick', `${by(wide, deep)}, plus the dining room and dormers`],
     ['Windows', `${glass.length}: ${list(TYPES.map(([t, name]) => `${glass.filter((s) => s.type === t).length} ${name.toLowerCase()}`))}`],
     ['Doors', `${real.length}, all ${feet(8)} high, and ${count(m.doors.length - real.length, 'open doorway')}`],

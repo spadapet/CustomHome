@@ -2,14 +2,13 @@ import * as THREE from 'three';
 import { FLOOR0, GRADE } from './plan.js';
 import { dice } from './shapes.js';
 
-// Window wells of the basement, along the wall from `a` to `b`. The deep ones are ways out: 36" clear in front of the window, a ladder, and a grate that lifts off from below.
+// Window wells of the basement, along the wall from `a` to `b`. They are ways out: 36" clear in front of the window, a ladder, and a grate that lifts off from below.
 const RIM = 0.35, TOP = GRADE + 0.1;
 export const WELLS = [
   { side: 'N', a: 2, b: 7.25, out: 3.4, sill: 3.5, ladder: true },
-  { side: 'N', a: 33.4, b: 37.2, out: 1.7, sill: 5.5 },
   { side: 'E', a: 36, b: 41.5, out: 3.4, sill: 3.5, ladder: true },
 ];
-export const BED_WELL = WELLS[2]; // in the vegetable garden
+export const BED_WELL = WELLS[1]; // in the vegetable garden
 
 // Outlines to cut from the ground, up to `edge` at the house.
 export const holes = (edge, side) => WELLS.filter((w) => !side || w.side === side).map(({ side, a, b, out }) => [[a, edge], [b, edge], [b, 0.03 - out], [a, 0.03 - out]].map(([u, v]) => (side === 'N' ? [v, u] : [u, v])));

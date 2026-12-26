@@ -75,7 +75,7 @@ function exterior(B, group, w, base, z1, z2) {
   wall(B, group, 'plaster', along, ...span(base < 0 ? -STUD - 0.012 : -STUD, 0), w.a, w.b, base === 0 ? Math.max(z1, -0.9) : z1, z2, under);
   if (base === 0) {
     // Set back 0.03 from the brick, so inside corners need a little extra length to meet.
-    wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, -0.9, under);
+    wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, -0.9, [...under, ...(w.low ?? [])]);
     wall(B, group, skin, along, ...span(0, t), s0, s1, -0.9, z2, ops);
   } else if (skin === 'clad' && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
   else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
@@ -88,6 +88,11 @@ function exterior(B, group, w, base, z1, z2) {
   };
 
   for (const o of ops) {
+    if (o.slit) { // too low for the usual frame and casing
+      const { a, b, s, h } = o, k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
+      ring('frame', k, 0.06, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
+      put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s); continue;
+    }
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
     const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
     const lite = (p, q, r, u, back = 0) => {

@@ -60,10 +60,11 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
   }
 });
 
-test('Each basement window has a well, deep enough to climb out where there is a ladder', options, async () => {
-  const [{ measure }, { WELLS }] = await Promise.all([load('measure.mjs'), load('wells.js')]);
-  const windows = measure().windows.filter(({ floor }) => floor === 0);
+test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {
+  const [{ measure }, { WELLS }, { FLOOR0, GRADE, CEIL }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
+  const all = measure().windows.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
   assert.equal(windows.length, WELLS.length);
+  assert.ok(all.length > windows.length && all.every(({ s, h }) => h > s && h <= CEIL));
   for (const { a, b, s } of windows) {
     const well = WELLS.find((w) => w.sill === s && w.a < a && w.b > b);
     assert.ok(well, `no well around the window at ${a}`);

@@ -6,7 +6,7 @@ import { FLOOR2, STUD } from './plan.js';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
 const NAMES = [
-  ['Rec room', 'Game area', 'Bedroom 5', 'Bedroom 5 closet', 'Bath 5', 'Closet under the stairs', 'Game closet', 'Furnace room', 'Storage room'],
+  ['Rec room', 'Game area', 'Bedroom 5', 'Bedroom 5 closet', 'Bath 5', 'Closet under the stairs', 'Storage and furnace room'],
   ['Family room', 'Dining area', 'Kitchen', 'Prep kitchen and pantry', 'Mud room', 'Mud room closet', 'Kids study', 'Guest bath', 'Guest room', 'Guest room closet', 'Guest washer and dryer', 'Library', 'Foyer and hall', 'Powder room', 'Coat closet', 'Garage'],
   ['Master bedroom', 'Master bath', 'Master closet', 'Storage closet', 'Loft', 'Bedroom 2', 'Bath 2', 'Bedroom 2 closet', 'Laundry', 'Mechanical room', 'Bedroom 3', 'Bedroom 4', 'Bath 3', 'Bath 4', 'Linen closet', 'Bedroom 4 closet', 'Bedroom 3 closet'],
 ];

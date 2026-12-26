@@ -53,11 +53,12 @@ const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
-// The furnace room's wall carries straight on to the right side of the house, as marked on the plan, which leaves one big storage room in front of it.
+// The furnace room's wall carries straight on to the right side of the house, as marked on the plan, which makes one big storage room of everything in front of it.
+const SLIT = { ...win(34, 37, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true }; // the bath's window, between the walk outside and the ceiling
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
-    at('N', 0.34, 0.33, 51.66, [egress(3.3, 5.95, 1), opens(win(34, 36.6, 1, 5.5, 8))]),
+    at('N', 0.34, 0.33, 51.66, [egress(3.3, 5.95, 1), SLIT]),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
     at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
     at('E', 0.33, 31.09 - d, 55.66, [egress(36.7, 40.8, 2)], { e0: -0.92 }),
@@ -66,14 +67,11 @@ function basement(o, d, dz) {
     ['y', 31.59, 32, 0.91, 21.5, [door(2.5, 5.17, 'a', 1)]],
     ['y', 45.5, 45.92, 0.91, 9, [door(3.8, 6.47, 'b', -1)]],
     ['x', 21.5, 21.91, 0.92, 11.58],
-    ['x', 17.76, 18.17, 0.92, 11.58, [pair(3.7, 8.7, -1)]],
-    ['y', 11.17, 11.58, 18.17, 21.5],
     ['x', 26.41, o.stairs ? 26.74 : 27.24, 4.91, 12.5],
     ['y', 12.1, 12.5, o.stairs ? 26.74 : 27.24, 31.25, [door(27.8, 30.47, 'b', 1)]],
     ['x', 31.25, 31.66, 0.92, 12.5],
     ['y', 7.1, 7.5, 31.66, 40.05, [door(34.2, 36.87, 'a', 1)]],
-    ['x', 40.05, 40.46, 0.92, 32, [door(7.85, 10.85, 'b', 1), door(13.2, 16.2, 'a', 1)]],
-    ['y', 10.98, 11.4, 40.46, 51.08],
+    ['x', 40.05, 40.46, 0.92, 32, [door(7.85, 10.85, 'b', 1)]],
   ]];
 }
 
@@ -95,7 +93,7 @@ export function buildPlan(o) {
   const landing = win(24.33, 28.84, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: [{ ...SLIT, s: SLIT.s + FLOOR0, h: SLIT.h + FLOOR0 }], ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [opens(win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), SIDES), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8 }] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.59 - d, 3)] },
@@ -201,7 +199,7 @@ export function buildPlan(o) {
   // Sizes are width x depth as printed on the plans. Where the plans print none, they are measured from the linework.
   const rooms0 = [
     ['REC ROOM', 23, 13, `30'-8" x 39'-2"`], ['GAME AREA', 24 - d, 0.6 + dz, `14'-0" wide`], ['BEDROOM 5', 38.7, 11, `13'-6" x 20'-7"`], ['WIC', 50.5, 5, `9'-2" x 8'-1"`], ['BATH 5', 4, 35.8, `6'-2" x 8'-5"`],
-    ['CLOSET', 9.8, 29, `4'-6" x 4'-6"`], ['GAME CLOSET', 6, 19.8, `10'-3" x 3'-4"`], ['FURNACE', 6, 46, `10'-1" x 10'-7"`], ['STORAGE', 21.7, 46, `20'-7" x 10'-7"`],
+    ['CLOSET', 9.8, 29, `4'-6" x 4'-6"`], ['STORAGE / FURNACE', 18, 46, `31'-1" x 10'-7"`],
   ];
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 1 / 12 + stretch)} x 20'-11"`],
