@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { roundedBox } from './builder.js';
+import { roundedBox, lathed } from './builder.js';
 import { GRADE } from './plan.js';
 
 // On the left wall under the front window. The electric one is nearer the gate, below the half of the window that opens, with the basement's panel behind the wall. That keeps the gas one's vent 3 ft from both.
 const ELECTRIC = 44.1, GAS = 47.95, EYE = 3.5; // the electric company wants the middle of its meter 3'-6" above the ground
-const turned = (points, n = 32) => new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), n).rotateX(Math.PI / 2); // around the way out from the wall
+const turned = (points, n = 32) => lathed(points, n).rotateX(Math.PI / 2); // around the way out from the wall
 
 export function meters(B) {
   B.section('meters', [], () => {
@@ -23,7 +23,7 @@ export function meters(B) {
     const g = at(GAS), O = 0.55, U = 0.75, P = 0.26, TOP = 2.8, pipe = (...pts) => { for (let i = 1; i < pts.length; i++) rod(g.put, 'rackGray', pts[i - 1], pts[i], 0.052); for (const p of pts.slice(1, -1)) g.put('rackGray', new THREE.SphereGeometry(0.075, 16, 12).translate(...p)); };
     pipe([U, 0.02, O], [U, TOP, O], [P, TOP, O], [P, 2.2, O]); pipe([-P, 2.2, O], [-P, 2.5, O], [-P, 2.5, 0.12], [-P, 1.6, 0.12], [-P, 1.6, 0]);
     g.box('crock', 0.84, 0.94, 0.56, 0, 1.7, O, 0.09); g.box('crock', 0.92, 0.05, 0.64, 0, 1.78, O); for (const x of [-P, P]) { rod(g.put, 'crock', [x, 2.12, O], [x, 2.24, O], 0.09); rod(g.put, 'steel', [x, 2.22, O], [x, 2.32, O], 0.095, 6); }
-    g.box('pearl', 0.44, 0.24, 0.05, 0, 1.97, O + 0.28); for (let i = 0; i < 4; i++) g.put('dark', new THREE.TorusGeometry(0.033, 0.007, 6, 18).translate(-0.15 + i * 0.1, 1.99, O + 0.307)); g.box('dark', 0.26, 0.018, 0.01, 0, 1.91, O + 0.305, 0.003);
+    g.box('pearl', 0.44, 0.24, 0.05, 0, 1.97, O + 0.28); for (let i = 0; i < 4; i++) g.put('dark', new THREE.TorusGeometry(0.033, 0.007, 4, 14).translate(-0.15 + i * 0.1, 1.99, O + 0.307)); g.box('dark', 0.26, 0.018, 0.01, 0, 1.91, O + 0.305, 0.003);
     rod(g.put, 'steel', [U, 0.72, O], [U, 0.94, O], 0.085, 6); g.box('steel', 0.05, 0.17, 0.05, U, 0.83, O + 0.1, 0.01); // the shut-off, open
     const cap = (m, pts) => g.put(m, turned(pts).translate(U, 2.2, O)); cap('crock', [[0.001, -0.14], [0.14, -0.12], [0.24, -0.02], [0.27, -0.02], [0.27, 0.03], [0.24, 0.03], [0.13, 0.13], [0.1, 0.14], [0.1, 0.27], [0.001, 0.28]]);
     for (let i = 0; i < 8; i++) { const a = ((i + 0.5) * Math.PI) / 4; g.put('steel', new THREE.CylinderGeometry(0.018, 0.018, 0.08, 6).rotateX(Math.PI / 2).translate(U + Math.cos(a) * 0.25, 2.2 + Math.sin(a) * 0.25, O + 0.005)); }

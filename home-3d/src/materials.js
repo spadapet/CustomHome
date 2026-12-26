@@ -247,7 +247,7 @@ const PRINTS = {
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55), SHINY_TINT = new THREE.Color().setRGB(1.48, 1.59, 1.78); // the full tint turns pale paint blue in the kitchen, and metal and glaze blue outside
-export function createMaterials(aniso) {
+export function createMaterials(aniso, env) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
     brick: std({ roughness: 0.95 }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
@@ -382,5 +382,23 @@ export function createMaterials(aniso) {
     for (const [k, t] of drawn) if (t.own && t !== M.clad.map && t !== M.gable.map) { t.dispose(); drawn.delete(k); } // stone and brick are drawn per color
   };
   M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;
+  // Smooth things reflect the sky a little.
+  for (const k of ['clad', 'gable', 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
+  // Materials that differ only in color and shine. `Builder.section` draws each kind as one mesh, much quicker than one for every color, and keeps the
+  // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
+  // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
+  const APART = /^(brick|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap)/; M.blend = {};
+  for (const [kind, map] of [['plain'], ['shiny'], ['cloth', cloth], ['grain', grain]]) {
+    const shiny = kind === 'shiny', all = Object.entries(M).filter(([k, m]) => m.isMeshStandardMaterial && !APART.test(k) && (map ? m.map?.image === map && m.map.rotation === 0 : !m.map) && (shiny ? m.envMap || m.metalness : !m.envMap && !m.metalness) && !m.transparent && m.side === THREE.FrontSide && !m.emissive.getHex() && !Object.hasOwn(m, 'onBeforeCompile'));
+    const top = Math.max(...all.flatMap(([, { color: { r, g, b } }]) => [r, g, b])), mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(top, top, top), map: all[0][1].map, envMap: shiny ? env : null, vertexColors: true });
+    mat.onBeforeCompile = (s) => {
+      s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vColor.a;');
+      if (!shiny) return;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 finish;\nvarying vec2 vFinish;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFinish = finish;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vFinish;').replace('#include <envmap_common_pars_fragment>', '#include <envmap_common_pars_fragment>\n#define envMapIntensity vFinish.y').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFinish.x;');
+    };
+    mat.customProgramCacheKey = () => 'blend ' + kind; const whole = (list) => list.map((v) => Math.round(v * 65535));
+    for (const [k, m] of all) M.blend[k] = { kind, mat, tone: whole([m.color.r / top, m.color.g / top, m.color.b / top, m.roughness]), finish: shiny ? whole([m.metalness, m.envMap ? m.envMapIntensity : 0]) : null };
+  }
   return M;
 }

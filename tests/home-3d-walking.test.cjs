@@ -66,3 +66,30 @@ test('The back patio is reached from the walkway, or from every side when it is 
   assert.deepEqual(climbs(false), [true, false, false]);
   assert.deepEqual(climbs(true), [true, true, true]);
 });
+
+test('Merged materials keep their own colors, and furniture in them its smaller hit box', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Builder }, { Solid }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('builder.js'), load('solid.js')]);
+  const mat = new THREE.MeshBasicMaterial(), groups = { furn: new THREE.Group() }, blend = { red: { kind: 'plain', mat, tone: [65535, 0, 0, 0] }, blue: { kind: 'plain', mat, tone: [0, 0, 65535, 0] } };
+  const builder = new Builder({ red: new THREE.MeshBasicMaterial(), blue: new THREE.MeshBasicMaterial(), blend }, groups);
+  const block = (color, x) => builder.box('furn', color, x, x + 2, 10, 12, 0, 2.5);
+  builder.section('room', [], () => { block('red', 10); builder.slim(() => block('blue', 20)); });
+
+  assert.deepEqual(groups.furn.children.map(m => m.name), ['room: plain']);
+  const { position, color } = groups.furn.children[0].geometry.attributes, middle = 16 - 28;
+  for (let i = 0; i < position.count; i++) assert.deepEqual([color.getX(i), color.getZ(i)], position.getX(i) < middle ? [1, 0] : [0, 1]);
+  const solid = new Solid();
+  solid.build(groups);
+  assert.deepEqual([9.7, 19.7, 21].map(x => solid.free(x, 11, 0)), [false, true, false]);
+});
+
+test('A walk leaves out only furniture that nobody can see', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const { unseen } = await load('sight.js'), groups = Object.fromEntries(['furn0', 'furn', 'furn2'].map(name => [name, { name, visible: true }]));
+  const left = (x, y, z) => unseen({ groups }, { position: { x: x - 28, y: z, z: y - 26 } }).map(g => g.name);
+
+  assert.deepEqual(left(33, 14, 5.3), ['furn0'], 'kitchen');
+  assert.deepEqual(left(45, 70, 3.4), ['furn0'], 'driveway');
+  assert.deepEqual(left(30, 40, -5), ['furn', 'furn2'], 'basement');
+  for (const [name, ...at] of [['top of the stairs', 13, 27, 5.3], ['on the stairs', 6, 27, -3], ['far end of the backyard', 30, -34, 3.4], ['left side yard', -5, 20, 3.4], ['right side yard', 60, 20, 3.4], ['low camera in the backyard', 30, -20, -1.8]]) assert.deepEqual(left(...at), [], name);
+});

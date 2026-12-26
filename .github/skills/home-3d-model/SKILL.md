@@ -121,6 +121,7 @@ commit so the next session starts with the truth.
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
 | `use.js` | The use button: opens cabinets and appliances, sits, lies down, takes the broom, runs water, lights the fire |
 | `solid.js` | What a walker stands on and bumps into |
+| `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |
 | `measure.mjs`, `measurements.mjs` | Rooms, windows, doors and sizes read from the model; the site's `measurements.html` made from them |
@@ -216,12 +217,15 @@ commit so the next session starts with the truth.
 - Two materials in the same plane flicker. Offset one by 0.01 to 0.02 ft.
 - There are no shadows. Grooves and panels need a darker edge to be seen.
 - The light is warm. Pale colors without `TINT` look tan.
-- A new shiny material reflects nothing until it is in the `envMap` list in
-  `main.js`. Glossy dark ones reflect blue sky; give them a low value there.
+- A new shiny material reflects nothing until it is in the `envMap` list near the end of
+  `createMaterials`. Glossy dark ones reflect blue sky; give them a low value there.
 - `rnd()` in `art.js` is one shared, seeded sequence. A new texture drawn once in
   `createMaterials` goes at the end, or every later one changes. `M.paint` and
   `M.cover` start the sequence over, so those are safe.
 - Do not change the shared index of `roundedBox`.
+- A material that is repainted after the house is drawn, or found by its name, must be in
+  `APART` in `materials.js`; else it keeps its old color. See "Keeping it fast" in
+  [architecture](references/architecture.md).
 - Some code finds windows by their position in `P.ext1`. Add new walls and
   openings after existing ones, or check the uses listed in
   [architecture](references/architecture.md).

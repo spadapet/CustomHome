@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { roundedBox } from './builder.js';
+import { roundedBox, sides, sphere, lathed } from './builder.js';
 
 // Styles by group. The default is in main.js.
 export const HARDWARE = {
@@ -18,15 +18,15 @@ const FRAME = 0.065, PANEL = 0.03; // how far the frame and the panel of a door 
 const STILE = 0.085; // from the edge of a door to the middle of its frame
 
 let detail = 1; // below 1 outside the kitchen, where nobody looks as closely
-const sides = (n) => Math.max(8, Math.round((n * detail) / 2) * 2);
 
 // Pieces are drawn lying along x, standing out along z, with y up, then turned to suit the cabinet.
 const slab = (w, h, d, z, x = 0, r = 0.006) => roundedBox(w, h, d, 3, r).translate(x, 0, z + d / 2);
-const post = (r, z1, z2, x = 0) => new THREE.CylinderGeometry(r, r, z2 - z1, sides(20)).rotateX(Math.PI / 2).translate(x, 0, (z1 + z2) / 2);
-const turned = (pts) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), sides(32)).rotateX(Math.PI / 2);
+const upTo = (n) => (detail < 1 ? Math.min(n, 9) : n);
+const post = (r, z1, z2, x = 0) => new THREE.CylinderGeometry(r, r, z2 - z1, sides(r, upTo(20))).rotateX(Math.PI / 2).translate(x, 0, (z1 + z2) / 2);
+const turned = (pts) => lathed(pts, upTo(24)).rotateX(Math.PI / 2);
 
-const rodX = (r, x1, x2, z, seg = sides(24)) => new THREE.CylinderGeometry(r, r, x2 - x1, seg).rotateZ(Math.PI / 2).translate((x1 + x2) / 2, 0, z);
-const ball = (r, x, y, z) => new THREE.SphereGeometry(r, sides(18), sides(12)).translate(x, y, z);
+const rodX = (r, x1, x2, z, seg = sides(r, upTo(20))) => new THREE.CylinderGeometry(r, r, x2 - x1, seg).rotateZ(Math.PI / 2).translate((x1 + x2) / 2, 0, z);
+const ball = (r, x, y, z) => sphere(r, upTo(16)).translate(x, y, z);
 // Turned foot that carries a bar of radius `r` whose middle is `out` from the door.
 const foot = (r, out, x) => turned([[0.001, 0], [r * 2.3, 0], [r * 2.3, 0.008], [r * 1.7, 0.016], [r * 0.95, 0.03], [r * 0.8, out * 0.6], [r * 1.1, out], [0.001, out]]).translate(x, 0, 0);
 // A curved sheet. `f(u, v)` gives a point for u and v from 0 to 1, and `back` faces it the other way.
@@ -63,7 +63,7 @@ const PULLS = {
   arch(len, big) {
     const r = big ? 0.032 : 0.02, h = big ? 0.2 : 0.15, e = len / 2 - r * 1.5, v = (x, z) => new THREE.Vector3(x, 0, z);
     const bow = new THREE.CubicBezierCurve3(v(-e, 0), v(-e * 0.8, h), v(e * 0.8, h), v(e, 0));
-    return [new THREE.TubeGeometry(bow, 40, r, 14), post(r * 1.5, 0, 0.012, -e), post(r * 1.5, 0, 0.012, e)];
+    return [new THREE.TubeGeometry(bow, 24, r, sides(r, 14)), post(r * 1.5, 0, 0.012, -e), post(r * 1.5, 0, 0.012, e)];
   },
   square(len, big) {
     const t = big ? 0.055 : 0.036, out = big ? 0.17 : 0.115;
@@ -71,7 +71,7 @@ const PULLS = {
   },
   bar(len, big) {
     const r = big ? 0.036 : 0.021, out = big ? 0.17 : 0.115, x = len / 2 - (big ? 0.25 : 0.1);
-    return [new THREE.CylinderGeometry(r, r, len, 20).rotateZ(Math.PI / 2).translate(0, 0, out - r), post(r * 0.75, 0, out - r, -x), post(r * 0.75, 0, out - r, x)];
+    return [new THREE.CylinderGeometry(r, r, len, sides(r, 20)).rotateZ(Math.PI / 2).translate(0, 0, out - r), post(r * 0.75, 0, out - r, -x), post(r * 0.75, 0, out - r, x)];
   },
   // A quarter of a hollow ball, open at the bottom for fingers.
   cup() {
@@ -132,14 +132,14 @@ const PULLS = {
   bail() {
     const hang = new THREE.CatmullRomCurve3([[-0.13, 0, 0.052], [-0.142, -0.035, 0.056], [-0.115, -0.078, 0.062], [-0.05, -0.083, 0.066], [0, -0.092, 0.068], [0.05, -0.083, 0.066], [0.115, -0.078, 0.062], [0.142, -0.035, 0.056], [0.13, 0, 0.052]].map((p) => new THREE.Vector3(...p)));
     return [plaque([[0, 0.092], [0.03, 0.088, 0.045, 0.062], [0.085, 0.088, 0.125, 0.07], [0.15, 0.06, 0.158, 0.034], [0.19, 0.04, 0.208, 0], [0.19, -0.04, 0.158, -0.034], [0.15, -0.06, 0.125, -0.066], [0.085, -0.07, 0.045, -0.052], [0.03, -0.08, 0, -0.1]]),
-      new THREE.TubeGeometry(hang, 56, 0.011, 12), ball(0.017, 0, -0.092, 0.068), ...[-0.13, 0.13].flatMap((x) => [turned([[0.001, 0.01], [0.03, 0.01], [0.027, 0.02], [0.012, 0.026], [0.012, 0.045], [0.001, 0.045]]).translate(x, 0, 0), ball(0.019, x, 0, 0.052)])];
+      new THREE.TubeGeometry(hang, 32, 0.011, 8), ball(0.017, 0, -0.092, 0.068), ...[-0.13, 0.13].flatMap((x) => [turned([[0.001, 0.01], [0.03, 0.01], [0.027, 0.02], [0.012, 0.026], [0.012, 0.045], [0.001, 0.045]]).translate(x, 0, 0), ball(0.019, x, 0, 0.052)])];
   },
   // The small hanging drop that goes with the antique handles, for doors.
   drop() {
-    const tear = new THREE.LatheGeometry([[0.001, -0.125], [0.012, -0.121], [0.024, -0.106], [0.027, -0.09], [0.02, -0.068], [0.01, -0.045], [0.007, -0.015], [0.001, -0.005]].map((p) => new THREE.Vector2(...p)), 24).translate(0, 0, 0.05);
+    const tear = lathed([[0.001, -0.125], [0.012, -0.121], [0.024, -0.106], [0.027, -0.09], [0.02, -0.068], [0.01, -0.045], [0.007, -0.015], [0.001, -0.005]]).translate(0, 0, 0.05);
     return [plaque([[0, 0.085], [0.012, 0.06, 0.034, 0.052], [0.05, 0.03, 0.036, 0], [0.034, -0.05, 0.016, -0.07], [0.012, -0.09, 0, -0.105]]), tear, turned([[0.001, 0.01], [0.022, 0.01], [0.019, 0.02], [0.01, 0.026], [0.01, 0.045], [0.001, 0.045]]), ball(0.017, 0, 0, 0.05)];
   },
-  ring: () => [turned([[0.001, 0], [0.066, 0], [0.066, 0.008], [0.058, 0.015], [0.05, 0.012], [0.042, 0.02], [0.022, 0.026], [0.013, 0.034], [0.013, 0.046], [0.001, 0.046]]), ball(0.019, 0, 0, 0.05), new THREE.TorusGeometry(0.064, 0.0095, 14, 44).rotateX(-0.1).translate(0, -0.062, 0.053)],
+  ring: () => [turned([[0.001, 0], [0.066, 0], [0.066, 0.008], [0.058, 0.015], [0.05, 0.012], [0.042, 0.02], [0.022, 0.026], [0.013, 0.034], [0.013, 0.046], [0.001, 0.046]]), ball(0.019, 0, 0, 0.05), new THREE.TorusGeometry(0.064, 0.0095, 8, 24).rotateX(-0.1).translate(0, -0.062, 0.053)],
   // A cup pull shaped like a scallop, with ribs that fan out from the bottom.
   shell() {
     const fan = (s, depth, back) => sheet(10, 72, (p, v) => { const a = v * Math.PI, rib = Math.abs(Math.sin(a * 9)), q = p * s * (1 + 0.07 * rib); return [0.155 * q * Math.cos(a), 0.145 * q * Math.sin(a) - 0.065, depth * Math.sqrt(1 - p * p) + 0.011 * rib * Math.sin(Math.PI * p)]; }, back);
@@ -151,7 +151,7 @@ const PULLS = {
   },
   glass(len, big) {
     const { r, out, e } = sizes(len, big), g = e - r * 1.4;
-    return [{ mat: 'crystal', flat: true, geo: rodX(r * 1.25, -g, g, out, 8) }, ...[-1, 1].flatMap((s) => [foot(r, out, s * e), rodX(r * 1.5, s * e - r * 1.5, s * e + r * 1.5, out), new THREE.TorusGeometry(r * 1.4, r * 0.3, 10, 24).rotateY(Math.PI / 2).translate(s * (e - r * 1.5), 0, out)])];
+    return [{ mat: 'crystal', flat: true, geo: rodX(r * 1.25, -g, g, out, 8) }, ...[-1, 1].flatMap((s) => [foot(r, out, s * e), rodX(r * 1.5, s * e - r * 1.5, s * e + r * 1.5, out), new THREE.TorusGeometry(r * 1.4, r * 0.3, 6, 14).rotateY(Math.PI / 2).translate(s * (e - r * 1.5), 0, out)])];
   },
   crystal: () => [turned([[0.001, 0], [0.036, 0], [0.036, 0.008], [0.02, 0.018], [0.018, 0.034], [0.036, 0.044], [0.036, 0.05], [0.001, 0.05]]),
     { mat: 'crystal', flat: true, geo: new THREE.LatheGeometry([[0.001, 0.05], [0.034, 0.05], [0.061, 0.075], [0.061, 0.083], [0.036, 0.11], [0.001, 0.11]].map((p) => new THREE.Vector2(...p)), 10).rotateX(Math.PI / 2) }],

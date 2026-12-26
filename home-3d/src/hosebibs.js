@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { lathed } from './builder.js';
 import { GRADE, HEARTH } from './plan.js';
 import { diningWall } from './airconditioners.js';
 
@@ -23,12 +24,12 @@ function hose(put, x) {
   const coil = Array.from({ length: TURNS * 20 + 11 }, (_, i) => loop(i / 20)), [bx, by, bz] = coil[0], near = Math.abs(x) < 0.5;
   const lead = near ? [[0, -0.33, 0.35], [-s * 0.02, -0.46, 0.4], [-s * 0.2, -0.56, 0.5], [-s * 0.4, -0.36, 0.58], [-s * 0.42, 0.1, 0.6], [bx - s * 0.3, by - 0.12, bz + 0.02]] : [[0, -0.33, 0.35], [s * 0.03, -0.6, 0.4], [s * 0.25, -0.88, 0.47], [s * 0.6, -0.68, 0.55], [bx - s * 0.36, by - 0.32, bz + 0.02]];
   const [ex, ey, ez] = coil.at(-1), end = [ex - s * 0.4, ey - 0.34, ez + 0.02], tip = [ex - s * 0.44, ey - 0.75, ez + 0.03];
-  put('canGreen', new THREE.TubeGeometry(curve([...lead, ...coil, [ex - s * 0.2, ey - 0.07, ez], end, tip]), TURNS * 26 + 60, HOSE, 8));
-  const along = (g, [px, py, pz]) => g.translate(px, py, pz), turned = (points) => new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), 18);
+  put('canGreen', new THREE.TubeGeometry(curve([...lead, ...coil, [ex - s * 0.2, ey - 0.07, ez], end, tip]), TURNS * 17 + 40, HOSE, 6));
+  const along = (g, [px, py, pz]) => g.translate(px, py, pz), turned = (points) => lathed(points, 14);
   put('brass', along(turned([[0.001, 0], [0.04, 0], [0.056, 0.02], [0.056, 0.11], [0.001, 0.11]]).rotateX(-0.35), [0, -0.335, 0.352])); // where it screws on
   put('brass', along(turned([[0.001, -0.1], [0.052, -0.1], [0.052, 0], [0.04, 0.03], [0.001, 0.03]]), tip)); put('matteBlack', along(turned([[0.001, -0.42], [0.036, -0.42], [0.04, -0.36], [0.034, -0.3], [0.05, -0.26], [0.05, -0.12], [0.044, -0.1], [0.001, -0.1]]), tip)); // nozzle
   // The rack: a curved shelf with a lip in front, on a plate on the wall.
-  const arch = (r, t, half, deep, z) => { const c = new THREE.Shape(); c.absarc(0, 0, r, Math.PI / 2 - half, Math.PI / 2 + half, false); c.absarc(0, 0, r - t, Math.PI / 2 + half, Math.PI / 2 - half, true); put('metal', new THREE.ExtrudeGeometry(c, { depth: deep, bevelEnabled: false, curveSegments: 20 }).translate(x, RACK - R, z), false); }, R = 0.4, OUT = FROM + LANES * HOSE * 2.1 + 0.1;
+  const arch = (r, t, half, deep, z) => { const c = new THREE.Shape(); c.absarc(0, 0, r, Math.PI / 2 - half, Math.PI / 2 + half, false); c.absarc(0, 0, r - t, Math.PI / 2 + half, Math.PI / 2 - half, true); put('metal', new THREE.ExtrudeGeometry(c, { depth: deep, bevelEnabled: false, curveSegments: 12 }).translate(x, RACK - R, z), false); }, R = 0.4, OUT = FROM + LANES * HOSE * 2.1 + 0.1;
   arch(R, 0.02, 0.85, OUT, 0); arch(R + 0.1, 0.12, 0.85, 0.02, OUT); arch(R + 0.12, 0.26, 0.85, 0.025, 0);
   for (const e of [-1, 1]) put('steel', new THREE.CylinderGeometry(0.022, 0.022, 0.02, 10).rotateX(Math.PI / 2).translate(x + e * 0.2, RACK + 0.06, 0.03));
 }
@@ -36,14 +37,14 @@ function hose(put, x) {
 export function drawHoseBibs(B, P) {
   B.section('hose bibs', [P.d, P.dz], () => {
     for (const { at, out, rack } of hoseBibs(P)) {
-      const put = (m, g, smooth = true) => B.place('f1', m, g.rotateY((out * Math.PI) / 2), ...at, smooth), turned = (points, n = 20) => new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), n); // drawn facing +z
-      put('brass', new THREE.CylinderGeometry(0.115, 0.115, 0.02, 24).rotateX(Math.PI / 2).translate(0, 0, 0.01));
+      const put = (m, g, smooth = true) => B.place('f1', m, g.rotateY((out * Math.PI) / 2), ...at, smooth), turned = (points, n = 14) => lathed(points, n); // drawn facing +z
+      put('brass', new THREE.CylinderGeometry(0.115, 0.115, 0.02, 18).rotateX(Math.PI / 2).translate(0, 0, 0.01));
       put('brass', turned([[0.045, 0], [0.045, 0.2], [0.062, 0.21], [0.062, 0.29], [0.035, 0.31], [0.001, 0.31]]).rotateX(Math.PI / 2));
       // Spout, bent down and out, with the vacuum breaker and the hose thread at its end.
       put('brass', turned([[0.001, 0], [0.047, 0], [0.047, 0.055], [0.06, 0.06], [0.06, 0.125], [0.042, 0.13], [0.042, 0.23], [0.001, 0.23]]).rotateX(-0.35).translate(0, -0.22, 0.31));
       hose(put, -out * rack);
       // Round handle on its stem.
-      put('metal', new THREE.CylinderGeometry(0.016, 0.016, 0.08, 10).rotateX(Math.PI / 2).translate(0, 0, 0.34)); put('rust', new THREE.TorusGeometry(0.095, 0.018, 8, 28).translate(0, 0, 0.385));
+      put('metal', new THREE.CylinderGeometry(0.016, 0.016, 0.08, 10).rotateX(Math.PI / 2).translate(0, 0, 0.34)); put('rust', new THREE.TorusGeometry(0.095, 0.018, 5, 18).translate(0, 0, 0.385));
       for (let i = 0; i < 2; i++) put('rust', new THREE.BoxGeometry(0.19, 0.03, 0.016).rotateZ((i * Math.PI) / 2).translate(0, 0, 0.385)); put('rust', new THREE.CylinderGeometry(0.03, 0.03, 0.036, 14).rotateX(Math.PI / 2).translate(0, 0, 0.389));
     }
   });

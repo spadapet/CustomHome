@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { sphere, lathed } from './builder.js';
 import { BRICK } from './plan.js';
 
 // Wall lantern on a surface at depth y, facing the front, or the rear with `out` -1.
@@ -12,14 +13,14 @@ export function lantern(B, group, x, y, z, out = 1) {
 
 // Floodlight wired to a round box on the wall, with two heads on swivels. `turn` faces it away from the wall, and the heads point `aside` to each side and `down`, in degrees.
 const FACE = { E: Math.PI, N: -Math.PI / 2, S: Math.PI / 2 }, rad = THREE.MathUtils.degToRad;
-const turned = (points, n = 28) => new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), n).rotateX(Math.PI / 2); // around the way it points
+const turned = (points, n = 18) => lathed(points, n).rotateX(Math.PI / 2); // around the way it points
 const HEAD = [[0.001, -0.06], [0.07, -0.06], [0.085, -0.03], [0.1, 0.05], [0.17, 0.2], [0.2, 0.26]];
 function floodlight(B, group, [x, y, z], side, aside, down) {
   const put = (m, g, smooth = true) => B.place(group, m, g.rotateY(FACE[side]), x, y, z, smooth);
   put('metal', turned([[0.21, 0], [0.21, 0.06], [0.18, 0.09], [0.001, 0.095]]));
   for (const e of [-1, 1]) {
     const pivot = new THREE.Vector3(e * 0.2, -0.05, 0.25), head = (m, g, smooth) => put(m, g.rotateX(rad(down)).rotateY(e * rad(aside)).translate(...pivot), smooth);
-    put('metal', new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[e * 0.06, 0, 0.07], [e * 0.1, 0, 0.17], [e * 0.15, -0.02, 0.22]].map((p) => new THREE.Vector3(...p)).concat(pivot)), 10, 0.035, 10)); put('metal', new THREE.SphereGeometry(0.07, 14, 10).translate(...pivot));
+    put('metal', new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[e * 0.06, 0, 0.07], [e * 0.1, 0, 0.17], [e * 0.15, -0.02, 0.22]].map((p) => new THREE.Vector3(...p)).concat(pivot)), 6, 0.035, 7)); put('metal', sphere(0.07, 12).translate(...pivot));
     head('metal', turned(HEAD)); for (const k of [0.09, 0.13, 0.17]) head('metal', turned([[k + 0.02, k], [k + 0.055, k], [k + 0.055, k + 0.018], [k + 0.02, k + 0.018]]), false); // cooling fins
     head('metal', turned([[0.19, 0.26], [0.215, 0.26], [0.215, 0.32], [0.19, 0.32], [0.19, 0.26]]), false); head('lamp', turned([[0.192, 0.295], [0.1, 0.305], [0.001, 0.308]]));
   }

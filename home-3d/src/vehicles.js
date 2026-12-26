@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GARAGE_FLOOR } from './plan.js';
-import { roundedBox, toWorld } from './builder.js';
+import { roundedBox, toWorld, lathed } from './builder.js';
 
 const G = 'furn', TAIL = 45.32; // where the back bumpers stop, 1 ft from the inside of the garage doors
 
@@ -105,7 +105,7 @@ function body(B, x0, y0, spec) {
 function wheel(B, x0, y0, { x, y, r, rim, wide, spokes, lip = 'steel', brake }) {
   for (const s of [1, -1]) {
     const put = (mat, geo, d = 0, smooth = true) => { const p = toWorld(x0 + s * (x - d), y0 + y, GARAGE_FLOOR + r); B.add(G, mat, geo.translate(p.x, p.y, p.z), smooth); };
-    const turned = (mat, pts, n = 48) => { const g = new THREE.LatheGeometry(pts.map(([a, d]) => new THREE.Vector2(a, d)), n); put(mat, g.rotateZ(s > 0 ? -Math.PI / 2 : Math.PI / 2)); };
+    const turned = (mat, pts, n = 36) => { put(mat, lathed(pts, n).rotateZ(s > 0 ? -Math.PI / 2 : Math.PI / 2)); };
     turned('tire', [[rim, -wide], [r - 0.06, -wide], [r, -wide + 0.07], [r, -0.09], [r - 0.05, -0.02], [rim + 0.05, 0.005], [rim, -0.02]]);
     turned(lip, [[rim - 0.055, -0.1], [rim - 0.045, -0.02], [rim, -0.005], [rim + 0.012, -0.02]]); turned('dark', [[0.001, -0.42], [rim - 0.05, -0.42], [rim - 0.05, -0.02]]);
     turned('steel', [[0.001, -0.33], [rim * 0.72, -0.33], [rim * 0.72, -0.37]], 32);
@@ -199,8 +199,8 @@ function charger(B, x, y) {
   const z = GARAGE_FLOOR + 4.3, p = toWorld(x, y, z), put = (mat, geo, a, b, c, smooth = true) => B.add(G, mat, geo.translate(p.x + a, p.y + c, p.z - b), smooth);
   put('casing', roundedBox(0.62, 1.05, 0.32, 2, 0.08), 0, 0.16, 0.1); put('blackGlass', roundedBox(0.46, 0.5, 0.02, 1, 0.01), 0, 0.325, 0.28); put('led', new THREE.BoxGeometry(0.3, 0.025, 0.012), 0, 0.34, 0.12, false);
   put('metal', new THREE.BoxGeometry(0.1, 0.1, 0.4), 0, 0.2, -0.62, false); put('metal', new THREE.BoxGeometry(0.1, 0.26, 0.05), 0, 0.42, -0.55, false);
-  for (let i = 0; i < 4; i++) put('dark', new THREE.TorusGeometry(0.42 - i * 0.012, 0.032, 8, 40).scale(0.9, 1.35, 1), 0, 0.12 + i * 0.075, -1.12);
-  const lead = new THREE.CatmullRomCurve3([[0.12, 0.16, -0.42], [0.14, 0.2, -0.6], [0.3, 0.24, -0.85], [0.37, 0.26, -1.1]].map(([a, b, c]) => new THREE.Vector3(a, c, -b))); put('dark', new THREE.TubeGeometry(lead, 20, 0.032, 8), 0, 0, 0);
+  for (let i = 0; i < 4; i++) put('dark', new THREE.TorusGeometry(0.42 - i * 0.012, 0.032, 5, 26).scale(0.9, 1.35, 1), 0, 0.12 + i * 0.075, -1.12);
+  const lead = new THREE.CatmullRomCurve3([[0.12, 0.16, -0.42], [0.14, 0.2, -0.6], [0.3, 0.24, -0.85], [0.37, 0.26, -1.1]].map(([a, b, c]) => new THREE.Vector3(a, c, -b))); put('dark', new THREE.TubeGeometry(lead, 12, 0.032, 6), 0, 0, 0);
   put('dark', roundedBox(0.17, 0.5, 0.2, 1, 0.05).rotateX(0.25), -0.42, 0.2, 0.0); put('steel', new THREE.CylinderGeometry(0.075, 0.075, 0.12, 16), -0.42, 0.2, -0.28);
 }
 

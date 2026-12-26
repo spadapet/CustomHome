@@ -40,7 +40,8 @@ These have their own coordinates. Check them after moving a wall:
 - `section(name, inputs, draw, right = 0)` redraws when the rounded JSON of
   `inputs` changes. `right` slides a finished section sideways without redrawing
   (kitchen, sofa, dining room). `start()` and `end()` drop unused sections.
-- Meshes are named `section: material`; the same name can exist in two groups.
+- Meshes are named `section: material`, or `section: plain`, `shiny`, `cloth` or `grain` when
+  several materials were merged; the same name can exist in two groups.
 - `box(group, mat, x1, x2, y1, y2, z1, z2)`, `cyl`, `beam(group, mat, p, q, w, h)`,
   `poly`, `tris`, `place(group, mat, geo, x, y, z, smooth)`, `add`,
   `panel(group, mat, [x1, x2, z1, z2], holes, y1, y2)` and
@@ -55,6 +56,28 @@ These have their own coordinates. Check them after moving a wall:
   redraw when a walk starts or ends.
 - Texture positions are in feet, from each face's own plane. `wood` runs front
   to back on level faces.
+
+### Keeping it fast
+
+There are no shadows, so triangles and draw calls are what cost time. A walk has about
+0.9 million triangles in about 600 draw calls.
+
+- Round shapes take their number of sides from their size: `sides(r)` for tubes and
+  cylinders, `lathed(points)` for turned ones, `sphere(r)` for balls. `roundedBox` picks its
+  own. `B.wire(group, mat, p, q, w)` is a thin bar with three sides. Use these for anything
+  that is repeated, and draw nothing that can't be seen, such as the inside of an A/C unit.
+- Small repeated parts weigh the most: cabinet pulls, cushions and rounded boxes, more than
+  the garden. Count triangles per section before slimming anything.
+- `section` merges a group's materials of one kind into one mesh. The colors and roughness go
+  into its points; `M.blend` in `materials.js` says which kind each material is. Doors,
+  `slim` and `use` work on merged meshes too. Garage doors are not merged.
+- `APART` lists what stays separate: whatever an option repaints without redrawing the
+  section, and what `coverage.js` finds by name. Floors, glass, glowing and two-sided
+  materials stay separate by themselves.
+- `unseen` in `sight.js` leaves out furniture during a walk: the basement's, except near the
+  stairs and from outside behind or beside the house, where its windows show it from any
+  distance; and in the basement, everything upstairs. It is hidden only while drawing,
+  since `solid.js` skips hidden groups.
 
 ## House (`house.js`)
 

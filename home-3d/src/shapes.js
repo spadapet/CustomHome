@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { roundedBox } from './builder.js';
+import { roundedBox, sphere, lathed } from './builder.js';
 
 // Small repeatable random numbers, so nothing moves when the model rebuilds.
 export const dice = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -7,14 +7,14 @@ export const dice = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147
 // Furniture shapes shared by the rooms. Everything goes in group `G`.
 export function shapes(B, G) {
   const box = (m, x1, x2, y1, y2, z1, z2) => B.box(G, m, x1, x2, y1, y2, z1, z2);
-  const round = (m, x1, x2, y1, y2, z1, z2, r = 0.03) => B.place(G, m, roundedBox(x2 - x1, z2 - z1, y2 - y1, r > 0.01 ? 3 : 1, r), (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
-  const lathe = (m, x, y, z, pts) => B.place(G, m, new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 28), x, y, z);
+  const round = (m, x1, x2, y1, y2, z1, z2, r = 0.03) => B.place(G, m, roundedBox(x2 - x1, z2 - z1, y2 - y1, 3, r), (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+  const lathe = (m, x, y, z, pts) => B.place(G, m, lathed(pts), x, y, z);
   const rod = (m, x, y, z1, z2, r) => lathe(m, x, y, z1, [[0.001, 0], [r, 0], [r, z2 - z1], [0.001, z2 - z1]]);
-  const ball = (m, x, y, z, r) => B.place(G, m, new THREE.SphereGeometry(r, 20, 14), x, y, z);
+  const ball = (m, x, y, z, r) => B.place(G, m, sphere(r, 20), x, y, z);
   const plant = (x, y, z, r, pot) => {
     lathe(pot, x, y, z, [[0.001, 0], [r * 0.72, 0], [r, r * 1.7], [r * 0.86, r * 1.7], [r * 0.8, r * 1.4], [0.001, r * 1.4]]);
     for (let i = 0; i < 9; i++) {
-      const a = i * 2.4, q = r * (0.25 + 0.09 * i), h = r * (3.6 - 0.2 * i), leaf = new THREE.SphereGeometry(r * 0.36, 8, 6); leaf.scale(1, 1.5, 0.5); leaf.rotateY(a);
+      const a = i * 2.4, q = r * (0.25 + 0.09 * i), h = r * (3.6 - 0.2 * i), leaf = new THREE.SphereGeometry(r * 0.36, 6, 5); leaf.scale(1, 1.5, 0.5); leaf.rotateY(a);
       B.beam(G, 'herb', [x, y, z + r * 1.4], [x + Math.cos(a) * q, y + Math.sin(a) * q * 0.7, z + h], 0.012); B.place(G, 'herb', leaf, x + Math.cos(a) * q, y + Math.sin(a) * q * 0.7, z + h);
     }
   };
@@ -32,7 +32,7 @@ export function shapes(B, G) {
     for (let i = 0; i < n; i++) {
       const a = (i / n) * 6.28 + 0.4, q = tall * (0.12 + r() * 0.2), top = [x + Math.cos(a) * q * 0.8, y + Math.sin(a) * q, z + k * 0.85 + tall * (0.6 + r() * 0.4)], low = [x, y, z + k * 0.7];
       B.beam(G, 'walnut', low, top, 0.012);
-      for (let j = 3; j < 11; j++) { const t = j / 10, s = j % 2 ? 1 : -1, leaf = new THREE.SphereGeometry(0.075, 6, 5); leaf.scale(0.35, 1, 0.2); leaf.rotateZ(s * 0.9); leaf.rotateY(a + j); B.place(G, 'olive', leaf, ...low.map((v, d) => v + (top[d] - v) * t + (d < 2 ? s * 0.035 : 0.03))); }
+      for (let j = 3; j < 11; j++) { const t = j / 10, s = j % 2 ? 1 : -1, leaf = new THREE.SphereGeometry(0.075, 4, 3); leaf.scale(0.35, 1, 0.2); leaf.rotateZ(s * 0.9); leaf.rotateY(a + j); B.place(G, 'olive', leaf, ...low.map((v, d) => v + (top[d] - v) * t + (d < 2 ? s * 0.035 : 0.03))); }
     }
   };
   // Round swivel chair. `turn` is the way it faces, clockwise from the right.
@@ -41,7 +41,7 @@ export function shapes(B, G) {
     const place = (m, g, z) => { g.rotateY(-turn); B.place(G, m, g, x, y, z0 + z); };
     const r = 1.32, t = 0.34, a = 0.95, s = new THREE.Shape(), e = 0.09; // the open side faces `turn`
     s.absarc(0, 0, r - e, a, 2 * Math.PI - a, false); s.absarc(0, 0, r - t + e, 2 * Math.PI - a, a, true);
-    const shell = new THREE.ExtrudeGeometry(s, { depth: 1.72, bevelEnabled: true, bevelSize: e, bevelThickness: e, bevelSegments: 4, curveSegments: 36 }); shell.rotateX(-Math.PI / 2);
+    const shell = new THREE.ExtrudeGeometry(s, { depth: 1.72, bevelEnabled: true, bevelSize: e, bevelThickness: e, bevelSegments: 2, curveSegments: 22 }); shell.rotateX(-Math.PI / 2);
     const p = shell.attributes.position; // higher at the back than at the arms
     for (let i = 0; i < p.count; i++) if (p.getY(i) > 1) p.setY(i, p.getY(i) - 0.3 * (1 + p.getX(i) / r) + 0.12);
     place('boucle', shell, 0.42);
@@ -60,7 +60,7 @@ export function shapes(B, G) {
 }
 
 // Block with rounded edges and a stuffed look. `crown` is how far the middle of each large face bulges, w x h x d along x, z and y.
-export function cushion(w, h, d, r = 0.1, crown = 0.05, n = 12) {
+export function cushion(w, h, d, r = 0.1, crown = 0.05, n = 8) {
   const g = new THREE.BoxGeometry(2, 2, 2, n, n / 2, n), p = g.attributes.position, half = [w / 2, h / 2, d / 2], v = new THREE.Vector3(), q = new THREE.Vector3();
   r = Math.min(r, ...half);
   for (let i = 0; i < p.count; i++) {
@@ -74,8 +74,8 @@ export function cushion(w, h, d, r = 0.1, crown = 0.05, n = 12) {
 }
 
 // Throw pillow: full in the middle and pinched at the seams, standing upright and facing x.
-export function pillow(size, thick, n = 24) {
-  const g = new THREE.SphereGeometry(1, n, Math.round(n * 0.67)), p = g.attributes.position;
+export function pillow(size, thick, n = 16) { // points land on the corners when `n` is a multiple of 4
+  const g = new THREE.SphereGeometry(1, n, Math.round(n / 6) * 4), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)], k = Math.hypot(y, z) < 1e-6 ? 0 : Math.hypot(y, z) / Math.max(Math.abs(y), Math.abs(z)), e = Math.hypot(y, z) ** 6;
     const s = 1 + (k - 1) * 0.86 * e || 1; // round in the middle, square at the edge

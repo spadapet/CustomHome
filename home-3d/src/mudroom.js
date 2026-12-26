@@ -9,7 +9,7 @@ export function loft(rows, square = 0.75, n = 8) {
   for (let r = 0; r < rows.length - 1; r++) for (let i = 0; i < n; i++) { const a = r * (n + 1) + i, c = a + n + 1; index.push(a, c, a + 1, a + 1, c, c + 1); }
   g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index); g.computeVertexNormals(); return g;
 }
-const egg = (a, b, c) => new THREE.SphereGeometry(1, 10, 7).scale(a, b, c);
+const egg = (a, b, c) => new THREE.SphereGeometry(1, 8, 6).scale(a, b, c);
 
 // ---- Things kept in the mud room. `k` scales a piece, 1 for an adult. ----
 export const LAST = [[-0.46, 0.06, 0.2], [-0.44, 0.105, 0.28], [-0.34, 0.13, 0.32], [-0.16, 0.13, 0.32], [0, 0.135, 0.26], [0.16, 0.155, 0.19], [0.3, 0.155, 0.16], [0.41, 0.12, 0.12], [0.46, 0.05, 0.06]]; // heel to toe
@@ -40,7 +40,7 @@ function tote(s, u, v, z, m) { s.round(m, u - 0.42, u + 0.42, v, v + 0.34, z - 1
 function beanie(s, u, v, z, m, cuff, pom) { s.lathe(m, u, v, z, [[0.26, 0.1], [0.255, 0.2], [0.2, 0.33], [0.1, 0.4], [0.001, 0.415]], 16); s.lathe(cuff, u, v, z, [[0.25, 0], [0.285, 0.02], [0.285, 0.12], [0.25, 0.145]], 16); if (pom) s.put('boucle', egg(0.09, 0.085, 0.09), u, v, z + 0.45); }
 function cap(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.27, 0], [0.27, 0.1], [0.23, 0.21], [0.12, 0.29], [0.001, 0.31]], 16); s.put(m, egg(0.2, 0.022, 0.25), u, v + 0.26, z + 0.035); }
 function helmet(s, u, v, z, m) { s.put(m, loft([[-0.42, 0.06, 0.12, 0.1], [-0.38, 0.2, 0.05, 0.3], [-0.22, 0.3, 0.02, 0.45], [0, 0.32, 0.02, 0.5], [0.22, 0.29, 0.05, 0.42], [0.38, 0.19, 0.1, 0.24], [0.43, 0.05, 0.14, 0.08]], 0.85, 12), u, v, z); for (const e of [-0.13, 0, 0.13]) { const y = 0.5 - Math.abs(e) * 0.35; s.beam('matteBlack', [u + e, v + 0.05, z + y + 0.015], [u + e * 0.9, v + 0.3, z + y - 0.13], 0.06, 0.03); } }
-function ball(s, u, v, z, r, m, seam) { s.ball(m, u, v, z + r, r); for (const [x, y] of [[0, 0], [0, Math.PI / 2], [Math.PI / 2, 0]]) s.put(seam, new THREE.TorusGeometry(r, 0.012, 4, 28).rotateY(y + 0.5).rotateX(x), u, v, z + r); }
+function ball(s, u, v, z, r, m, seam) { s.ball(m, u, v, z + r, r); for (const [x, y] of [[0, 0], [0, Math.PI / 2], [Math.PI / 2, 0]]) s.put(seam, new THREE.TorusGeometry(r, 0.012, 3, 20).rotateY(y + 0.5).rotateX(x), u, v, z + r); }
 function shoeBox(s, u, v, z, m, lid, h = 0.4) { s.box(m, u - 0.52, u + 0.52, v - 0.38, v + 0.3, z, z + h); s.box(lid, u - 0.54, u + 0.54, v - 0.4, v + 0.32, z + h - 0.12, z + h + 0.01); }
 function duffel(s, u, v, z, m, trim) { s.round(m, u - 0.56, u + 0.56, v - 0.36, v + 0.36, z, z + 0.68, 0.26); for (const e of [-0.26, 0.26]) s.round(trim, u + e - 0.035, u + e + 0.035, v - 0.375, v + 0.375, z + 0.02, z + 0.7, 0.26); s.beam(trim, [u - 0.26, v + 0.34, z + 0.6], [u - 0.12, v + 0.42, z + 0.42], 0.05); s.beam(trim, [u - 0.13, v + 0.42, z + 0.42], [u + 0.13, v + 0.42, z + 0.42], 0.05); s.beam(trim, [u + 0.12, v + 0.42, z + 0.42], [u + 0.26, v + 0.34, z + 0.6], 0.05); }
 

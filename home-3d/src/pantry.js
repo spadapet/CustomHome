@@ -37,7 +37,7 @@ function produce(s, a, b, z) { // open crates of potatoes and apples
     for (const u of [p + t, q - t - 0.07]) for (const v of [v1 + t, v2 - t - 0.07]) s.box('slat', u, u + 0.07, v, v + 0.07, z + t, z + h - 0.02);
     for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) for (const y of [0.3, 0.5]) {
       const u = p + 0.17 + i * 0.22 + (r() - 0.5) * 0.05, v = v1 + 0.16 + j * 0.2 + (r() - 0.5) * 0.04, up = z + y + (y > 0.4 ? r() * 0.1 : 0);
-      if (k) s.ball(r() > 0.3 ? 'apple' : 'pear', u, v, up, 0.115); else s.put('potato', new THREE.SphereGeometry(0.115, 12, 9).scale(1.35, 0.9, 0.95).rotateY(r() * 3), u, v, up);
+      if (k) s.ball(r() > 0.3 ? 'apple' : 'pear', u, v, up, 0.115); else s.put('potato', new THREE.SphereGeometry(0.115, 8, 6).scale(1.35, 0.9, 0.95).rotateY(r() * 3), u, v, up);
     }
   });
 }
@@ -48,11 +48,11 @@ function bottles(s, a, b, z) { // water, juice and oil, two deep
   const shape = (r, h) => [[0.001, 0], [r * 0.92, 0], [r, 0.03], [r, h * 0.66], [r * 0.4, h * 0.88], [r * 0.4, h * 0.92], [0.001, h * 0.92]];
   for (const v of [0.4, 0.82]) spread(a, b, 6).forEach((u, i) => { const [m, h, cap] = i < 2 ? ['crystal', 1.12, 'denim'] : i < 4 ? ['orange', 1.0, 'casing'] : ['oil', 1.08, 'apple']; s.lathe(m, u, v, z, shape(0.17, h)); s.rod(cap, u, v, z + h * 0.9, z + h, 0.08, 14); if (i < 4) s.rod('casing', u, v, z + h * 0.25, z + h * 0.5, 0.173, 20); });
 }
-function carton(s, m, name, u, half, z, h) { s.box(m, u - half, u + half, 0.62, 0.96, z, z + h); label(s, name, u, half * 0.88, 0.963, z + h * 0.62); s.put('casing', new THREE.CylinderGeometry(half * 0.62, half * 0.62, 0.01, 24).rotateX(Math.PI / 2), u, 0.962, z + h * 0.32); }
+function carton(s, m, name, u, half, z, h) { s.box(m, u - half, u + half, 0.62, 0.96, z, z + h); label(s, name, u, half * 0.88, 0.963, z + h * 0.62); s.put('casing', new THREE.CylinderGeometry(half * 0.62, half * 0.62, 0.01, 18).rotateX(Math.PI / 2), u, 0.962, z + h * 0.32); }
 function cereal(s, a, b, z) { spread(a, b, 4).forEach((u, i) => carton(s, ['orange', 'apple', 'lemon', 'pear'][i], 'Cereal', u, 0.29, z, 0.84)); }
 function pasta(s, a, b, z) { spread(a, b, 5).forEach((u, i) => carton(s, i % 2 ? 'denim' : 'apple', 'Pasta', u, 0.22, z, 0.76)); }
 function bag(w, h, d) { // puffed in the middle and flat where it is sealed at the top and bottom
-  const g = new THREE.BoxGeometry(w, h, 1, 10, 14, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = (p.getX(i) / w) * 2, y = (p.getY(i) / h) * 2, puff = Math.sqrt(Math.max(0, 1 - Math.abs(y / 0.86) ** 3)) * Math.sqrt(Math.max(0, 1 - Math.abs(x) ** 3)); p.setX(i, p.getX(i) * (1 - 0.07 * (1 - y * y))); p.setZ(i, Math.sign(p.getZ(i)) * (0.008 + (puff * d) / 2)); }
+  const g = new THREE.BoxGeometry(w, h, 1, 6, 10, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = (p.getX(i) / w) * 2, y = (p.getY(i) / h) * 2, puff = Math.sqrt(Math.max(0, 1 - Math.abs(y / 0.86) ** 3)) * Math.sqrt(Math.max(0, 1 - Math.abs(x) ** 3)); p.setX(i, p.getX(i) * (1 - 0.07 * (1 - y * y))); p.setZ(i, Math.sign(p.getZ(i)) * (0.008 + (puff * d) / 2)); }
   g.computeVertexNormals(); return g;
 }
 function chips(s, a, b, z) { spread(a, b, 4).forEach((u, i) => { for (const [v, k] of [[0.36, 1], [0.76, 0]]) s.put(['orange', 'apple', 'pear', 'lemon'][(i + k) % 4], bag(0.56, 0.8, 0.3), u, v, z + 0.4); label(s, 'Chips', u, 0.17, 0.924, z + 0.34); }); }
@@ -71,14 +71,14 @@ function wetMop(s, u) {
 }
 // Shark Navigator Lift-Away, a corded upright vacuum: 11.4" wide, 15" deep and 45.5" tall.
 function upright(s, u) {
-  const v = 0.42, tube = (m, pts, r, closed = false) => s.put(m, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), 48, r, 10, closed), u, 0, 0); // points are across, up and out from the wall
+  const v = 0.42, tube = (m, pts, r, closed = false) => s.put(m, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), 28, r, 7, closed), u, 0, 0); // points are across, up and out from the wall
   s.round('canBlue', u - 0.475, u + 0.475, 0.72, 1.29, 0.04, 0.3, 0.09); s.round('charcoal', u - 0.47, u + 0.47, 1.1, 1.307, 0.03, 0.14, 0.03); s.round('smoke', u - 0.3, u + 0.3, 0.86, 1.16, 0.26, 0.315, 0.03); for (const k of [-1, 1]) s.box('lamp', u + k * 0.3 - 0.07, u + k * 0.3 + 0.07, 1.27, 1.294, 0.17, 0.2);
   s.round('charcoal', u - 0.17, u + 0.17, 0.3, 0.85, 0.1, 0.32, 0.08); s.round('charcoal', u - 0.12, u + 0.12, 0.2, 0.5, 0.2, 0.5, 0.05); for (const k of [-1, 1]) { s.put('charcoal', new THREE.CylinderGeometry(0.17, 0.17, 0.08, 28).rotateZ(Math.PI / 2), u + k * 0.3, 0.32, 0.17); s.put('bar', new THREE.CylinderGeometry(0.08, 0.08, 0.09, 20).rotateZ(Math.PI / 2), u + k * 0.3, 0.32, 0.17); } s.beam('charcoal', [u - 0.3, 0.32, 0.17], [u + 0.3, 0.32, 0.17], 0.06);
   s.round('canBlue', u - 0.27, u + 0.27, v - 0.24, v + 0.25, 0.42, 1.0, 0.12); for (let i = 0; i < 5; i++) s.box('charcoal', u - 0.13, u + 0.13, v + 0.24, v + 0.254, 0.58 + i * 0.055, 0.605 + i * 0.055);
   s.rod('bar', u, v, 1.0, 1.72, 0.11, 24); s.rod('smoke', u, v, 0.99, 1.74, 0.23, 32); s.rod('charcoal', u, v, 1.72, 1.84, 0.24, 32); s.round('canBlue', u - 0.22, u + 0.22, v - 0.22, v + 0.2, 1.82, 2.08, 0.1);
   tube('charcoal', [[0, 1.98, v + 0.16], [0, 2.06, v + 0.3], [0, 1.9, v + 0.36], [0, 1.74, v + 0.24]], 0.032); // carry handle
   s.round('charcoal', u - 0.1, u + 0.1, 0.07, 0.22, 0.45, 2.25, 0.04); s.rod('steel', u, 0.18, 2.2, 3.25, 0.052, 18); s.round('canBlue', u - 0.075, u + 0.075, 0.1, 0.26, 3.1, 3.32, 0.04);
-  s.put('charcoal', new THREE.TorusGeometry(0.16, 0.038, 12, 36).rotateY(Math.PI / 2).scale(1, 1.25, 1), u, 0.262, 3.543);
+  s.put('charcoal', new THREE.TorusGeometry(0.16, 0.038, 7, 22).rotateY(Math.PI / 2).scale(1, 1.25, 1), u, 0.262, 3.543);
   tube('dark', [[0.03, 3.14, 0.2], [0.18, 3.02, 0.22], [0.3, 2.6, 0.26], [0.33, 1.9, 0.3], [0.33, 1.2, 0.32], [0.3, 0.82, 0.36], [0.22, 0.7, 0.38]], 0.05); // hose
   for (let i = 0; i < 4; i++) tube('dark', [[-0.05 - i * 0.012, 2.92 + i * 0.015, 0.12], [-0.14 - i * 0.012, 2.8, 0.13 + i * 0.012], [-0.15 - i * 0.012, 2.5, 0.13 + i * 0.012], [-0.06 - i * 0.012, 2.36 - i * 0.015, 0.12], [-0.03, 2.64, 0.11]], 0.012, true); // cord on its two hooks
   for (const y of [2.42, 2.88]) s.round('charcoal', u - 0.12, u + 0.04, 0.09, 0.2, y - 0.025, y + 0.025, 0.02);

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { roundedBox } from './builder.js';
+import { roundedBox, sphere, lathed } from './builder.js';
 import { fronts } from './cabinets.js';
 import { CEIL } from './plan.js';
 import { shapes, cushion, pillow, dice } from './shapes.js';
@@ -25,16 +25,16 @@ export function soapPump(s, u, v, z) {
 }
 // Delta Essa 9113T-DST pull-down touch faucet: 15 3/4" tall with a 9 1/4" reach. Sizes are in inches.
 export function essa(s, u, v, z) {
-  const tilt = 0.318, R = 4.15, high = 11.05, N = 72, out = [-Math.cos(tilt), Math.sin(tilt)], seam = [high + R * Math.sin(tilt) + 0.8 * out[0], R + R * Math.cos(tilt) + 0.8 * out[1]];
-  const put = (m, g) => s.put(m, g.scale(1 / 12, 1 / 12, 1 / 12), u, v, z), turned = (pts, n = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n), at = (a) => new THREE.Vector3(0, high + R * Math.sin(a), R - R * Math.cos(a));
+  const tilt = 0.318, R = 4.15, high = 11.05, N = 36, out = [-Math.cos(tilt), Math.sin(tilt)], seam = [high + R * Math.sin(tilt) + 0.8 * out[0], R + R * Math.cos(tilt) + 0.8 * out[1]];
+  const put = (m, g) => s.put(m, g.scale(1 / 12, 1 / 12, 1 / 12), u, v, z), turned = (pts, n = 24) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n), at = (a) => new THREE.Vector3(0, high + R * Math.sin(a), R - R * Math.cos(a));
   put('dark', turned([[0.001, 0], [1.17, 0], [1.17, 0.06], [1.06, 0.3], [1.02, 0.5], [0.001, 0.5]]));
   put('brass', turned([[0.001, 0.5], [0.98, 0.5], [0.97, 1.5], [0.95, 2.6], [0.91, 3.6], [0.83, 4.7], [0.72, 6], [0.62, 7.3], [0.565, 8.28], [0.53, 8.3]])); put('dark', turned([[0.545, 8.29], [0.545, 8.35]]));
   // The spout goes straight up, over, and down at a slant.
-  const path = new THREE.CurvePath(); path.add(new THREE.LineCurve3(new THREE.Vector3(0, 8.34, 0), at(0))); path.add(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => at(((Math.PI - tilt) * i) / 24)))); path.add(new THREE.LineCurve3(at(Math.PI - tilt), new THREE.Vector3(0, ...seam))); put('brass', new THREE.TubeGeometry(path, N, 0.56, 24));
+  const path = new THREE.CurvePath(); path.add(new THREE.LineCurve3(new THREE.Vector3(0, 8.34, 0), at(0))); path.add(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => at(((Math.PI - tilt) * i) / 24)))); path.add(new THREE.LineCurve3(at(Math.PI - tilt), new THREE.Vector3(0, ...seam))); put('brass', new THREE.TubeGeometry(path, N, 0.56, 16));
   const head = (m, g) => put(m, g.rotateX(-tilt).translate(0, ...seam)); head('dark', turned([[0.001, -0.05], [0.545, -0.05], [0.545, 0.01], [0.001, 0.01]]));
   head('brass', turned([[0.78, -2.98], [0.86, -2.99], [0.885, -2.94], [0.86, -2.5], [0.78, -1.7], [0.67, -0.8], [0.59, -0.2], [0.57, -0.04], [0.001, -0.04]])); head('dark', turned([[0.001, -2.94], [0.8, -2.94], [0.8, -2.85], [0.001, -2.85]])); head('dark', roundedBox(0.42, 1.25, 0.34, 2, 0.08).rotateX(0.1).translate(0, -1.3, -0.77));
-  const hub = (m, r, a, b) => put(m, new THREE.CylinderGeometry(r, r, b - a, 36).rotateZ(Math.PI / 2).translate((a + b) / 2, 3, 0)); hub('brass', 0.76, 0.5, 1.9); hub('dark', 0.73, 1.9, 1.98); hub('brass', 0.8, 1.98, 2.98); hub('brass', 0.75, 2.98, 3.02);
-  const lever = turned([[0.001, 3.6], [0.17, 3.6], [0.175, 4.6], [0.21, 5.6], [0.27, 6.6], [0.001, 6.6]], 24), p = lever.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 6.5) p.setY(i, 6.6 - p.getX(i) * 0.55); put('brass', lever.translate(2.72, 0, 0)); // its top is cut at a slant
+  const hub = (m, r, a, b) => put(m, new THREE.CylinderGeometry(r, r, b - a, 20).rotateZ(Math.PI / 2).translate((a + b) / 2, 3, 0)); hub('brass', 0.76, 0.5, 1.9); hub('dark', 0.73, 1.9, 1.98); hub('brass', 0.8, 1.98, 2.98); hub('brass', 0.75, 2.98, 3.02);
+  const lever = turned([[0.001, 3.6], [0.17, 3.6], [0.175, 4.6], [0.21, 5.6], [0.27, 6.6], [0.001, 6.6]], 12), p = lever.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 6.5) p.setY(i, 6.6 - p.getX(i) * 0.55); put('brass', lever.translate(2.72, 0, 0)); // its top is cut at a slant
 }
 export function pieces(B, G, base, style) {
   const S = shapes(B, G);
@@ -46,12 +46,13 @@ export function pieces(B, G, base, style) {
     const mid = (a, b) => (a + b) / 2;
     const box = (m, u1, u2, v1, v2, z1, z2) => { if (u2 - u1 > 1e-4 && v2 - v1 > 1e-4 && z2 - z1 > 1e-4) put(m, new THREE.BoxGeometry(u2 - u1, z2 - z1, v2 - v1), mid(u1, u2), mid(v1, v2), mid(z1, z2), false); };
     const round = (m, u1, u2, v1, v2, z1, z2, r = 0.03) => put(m, roundedBox(u2 - u1, z2 - z1, v2 - v1, r > 0.07 ? 2 : 1, Math.min(r, (u2 - u1) / 2, (v2 - v1) / 2, (z2 - z1) / 2)), mid(u1, u2), mid(v1, v2), mid(z1, z2));
-    const lathe = (m, u, v, z, pts, n = 20, long = 1) => put(m, new THREE.LatheGeometry(pts.map(([r, t]) => new THREE.Vector2(r, t)), n).scale(1, 1, long), u, v, z);
+    const lathe = (m, u, v, z, pts, n = 20, long = 1) => put(m, lathed(pts, n).scale(1, 1, long), u, v, z);
     const rod = (m, u, v, z1, z2, r, n = 12) => lathe(m, u, v, z1, [[0.001, 0], [r, 0], [r, z2 - z1], [0.001, z2 - z1]], n);
-    const ball = (m, u, v, z, r) => put(m, new THREE.SphereGeometry(r, 14, 10), u, v, z);
+    const ball = (m, u, v, z, r) => put(m, sphere(r), u, v, z);
     const beam = (m, p, q, w, t) => B.beam(G, m, [...X(p[0], p[1]), h + p[2]], [...X(q[0], q[1]), h + q[2]], w, t);
-    const soft = (m, u1, u2, v1, v2, z1, z2, r = 0.1, crown = 0.04, tilt = 0) => { const g = cushion(u2 - u1, z2 - z1, v2 - v1, r, crown, 8); if (tilt) g.rotateX(tilt); put(m, g, mid(u1, u2), mid(v1, v2), mid(z1, z2)); };
-    const toss = (m, u, v, z, size, lean = -0.3, spin = 0) => { const g = pillow(size, 0.45, 16); g.rotateY(-Math.PI / 2 + spin); g.rotateX(lean); put(m, g, u, v, z + size * 0.46); };
+    const wire = (m, p, q, w) => B.wire(G, m, [...X(p[0], p[1]), h + p[2]], [...X(q[0], q[1]), h + q[2]], w);
+    const soft = (m, u1, u2, v1, v2, z1, z2, r = 0.1, crown = 0.04, tilt = 0) => { const g = cushion(u2 - u1, z2 - z1, v2 - v1, r, crown, 6); if (tilt) g.rotateX(tilt); put(m, g, mid(u1, u2), mid(v1, v2), mid(z1, z2)); };
+    const toss = (m, u, v, z, size, lean = -0.3, spin = 0) => { const g = pillow(size, 0.45, 12); g.rotateY(-Math.PI / 2 + spin); g.rotateX(lean); put(m, g, u, v, z + size * 0.46); };
     // A picture that fills its frame.
     const pic = (m, u1, u2, v, z1, z2) => B.decal(G, m, [[u1, z1, 0, 0], [u2, z1, 1, 0], [u2, z2, 1, 1], [u1, z2, 0, 1]].map(([u, z, a, b]) => ({ p: [...X(u, v), h + z], uv: [a, b] })));
     const works = (v, open) => appliance(B, (a, d) => X(a, v + d), h, { put: Object.assign((m, u1, u2, d1, d2, z1, z2) => box(m, u1, u2, v + d1, v + d2, z1, z2), { group: G }), turn: (m, u, d, z, pts) => lathe(m, u, v + d, z, pts) }, open);
@@ -62,7 +63,7 @@ export function pieces(B, G, base, style) {
     });
     // A place to sit, with the hips at (u, v) on a seat `z` high. `feet` is how far in front of the hips the feet are, and their height.
     const sit = (u, v, z, feet = [1.45, 0], lean = -0.12) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean });
-    return { sit, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, soft, toss, pic, cab, works };
+    return { sit, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, toss, pic, cab, works };
   };
 
   const legs = (s, m, w, v1, v2, z, r = 0.09) => { for (const u of [-w / 2, w / 2]) for (const v of [v1, v2]) s.beam(m, [u, v, z], [u, v, 0], r); };
@@ -78,7 +79,7 @@ export function pieces(B, G, base, style) {
   function stack(s, u, v, z, r, n = 3, k = 1) { for (let i = 0; i < n; i++) { const g = new THREE.BoxGeometry(0.72 * k, 0.09, 0.52 * k).rotateY((r() - 0.5) * 0.4); s.put(COVERS[Math.floor(r() * COVERS.length)], g, u, v, z + 0.045 + i * 0.092, false); } }
   function basket(s, u1, u2, v1, v2, z, h, m = 'basket') { s.round(m, u1, u2, v1, v2, z, z + h, 0.07); s.round('slatBack', (u1 + u2) / 2 - 0.16, (u1 + u2) / 2 + 0.16, v2 - 0.01, v2 + 0.012, z + h * 0.68, z + h * 0.82, 0.01); }
   function folded(s, u, v, z, w, d, n, r, set = CLOTHES) { for (let i = 0; i < n; i++) s.round(set[Math.floor(r() * set.length)], u - w / 2, u + w / 2, v - d / 2, v + d / 2, z + i * 0.13, z + i * 0.13 + 0.125, 0.045); }
-  function shoes(s, u, v, z, m) { for (const d of [-0.17, 0.17]) { s.round(m, u + d - 0.14, u + d + 0.14, v - 0.42, v + 0.42, z, z + 0.16, 0.07); s.round(m, u + d - 0.13, u + d + 0.13, v - 0.42, v - 0.02, z + 0.1, z + 0.34, 0.07); } }
+  function shoes(s, u, v, z, m) { for (const d of [-0.17, 0.17]) { s.round(m, u + d - 0.14, u + d + 0.14, v - 0.42, v + 0.42, z, z + 0.16, 0.05); s.round(m, u + d - 0.13, u + d + 0.13, v - 0.42, v - 0.02, z + 0.1, z + 0.34, 0.05); } }
   function vase(s, u, v, z, k = 0.5, tall = 0.9, n = 4) { S.vase(...s.X(u, v), s.up(z), k, tall, n); }
   function pot(s, u, v, z, r = 0.16, m = 'clay') { S.plant(...s.X(u, v), s.up(z), r, m); }
   function art(s, m, w, h, z, u = 0, frame = 'mantel') { // hung on the wall, with a cream mat
@@ -101,7 +102,7 @@ export function pieces(B, G, base, style) {
     s.beam('walnut', [0, 0, 0.9], [0.05, 0.04, tall * 0.62], 0.09);
     for (let i = 0; i < 9; i++) {
       const a = i * 2.4, q = 0.4 + r() * 0.5, z = tall * (0.6 + 0.05 * i), end = [Math.cos(a) * q, Math.sin(a) * q, Math.min(tall, z + 0.3)]; s.beam('walnut', [0.04, 0.03, tall * (0.42 + i * 0.022)], end, 0.03);
-      for (let j = 0; j < 9; j++) { const g = new THREE.SphereGeometry(0.17, 6, 4).scale(0.42, 1, 0.16).rotateZ((r() - 0.5) * 2.6).rotateY(r() * 6), t = 0.45 + r() * 0.62; s.put('olive', g, end[0] * t + (r() - 0.5) * 0.4, end[1] * t + (r() - 0.5) * 0.4, tall * 0.55 + (end[2] - tall * 0.55) * t + (r() - 0.3) * 0.4); }
+      for (let j = 0; j < 9; j++) { const g = new THREE.SphereGeometry(0.17, 4, 3).scale(0.45, 1, 0.16).rotateZ((r() - 0.5) * 2.6).rotateY(r() * 6), t = 0.45 + r() * 0.62; s.put('olive', g, end[0] * t + (r() - 0.5) * 0.4, end[1] * t + (r() - 0.5) * 0.4, tall * 0.55 + (end[2] - tall * 0.55) * t + (r() - 0.3) * 0.4); }
     }
   }
 
@@ -203,15 +204,15 @@ export function pieces(B, G, base, style) {
   function dress(s, m, u, v, z, len, thick) { // fitted at the waist, and fuller toward the hem
     const pts = [[-0.3, 0.02], [-0.2, 0.02], [0, -0.3], [0.2, 0.02], [0.3, 0.02], [0.46, -0.45], [0.36, -1.25], [0.52, -2.2], [0.66, -len], [-0.66, -len], [-0.52, -2.2], [-0.36, -1.25], [-0.46, -0.45]].map(([a, b]) => new THREE.Vector2(a, b));
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: thick, bevelEnabled: false }).translate(0, 0, -thick / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = -p.getY(i); p.setZ(i, p.getZ(i) * (y < 1.3 ? 0.7 : 0.7 + (y - 1.3) / (len - 1.3))); }
-    s.put('brass', new THREE.TorusGeometry(0.07, 0.012, 6, 14), u, v, z + 0.08); s.beam('brass', [u, v - 0.3, z], [u, v + 0.3, z], 0.025); g.computeVertexNormals(); s.put(m, g.rotateY(Math.PI / 2), u, v, z, false);
+    s.put('brass', new THREE.TorusGeometry(0.07, 0.012, 4, 10), u, v, z + 0.08); s.beam('brass', [u, v - 0.3, z], [u, v + 0.3, z], 0.025); g.computeVertexNormals(); s.put(m, g.rotateY(Math.PI / 2), u, v, z, false);
   }
   // Clothes on a rod. With `dresses`, most of them are floor-length dresses that need all of `len`.
   function hang(s, a, b, v, z, len, r, set = CLOTHES, dresses = false) {
-    s.put('matteBlack', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = (dresses ? 0.12 : 0.09) + r() * 0.09; if (r() > 0.13) (dresses && r() > 0.25 ? dress : garment)(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
+    s.put('matteBlack', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12, 1, true).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = (dresses ? 0.12 : 0.09) + r() * 0.09; if (r() > 0.13) (dresses && r() > 0.25 ? dress : garment)(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
   }
   // Chrome wire basket on side runners. `size` is the width, depth and height it is sold by, and the width is also the opening it needs. `v` is its front.
   function wireBasket(s, u, v, z, [w, d, h], fill) {
-    const a = u - w / 2 + 0.045, b = u + w / 2 - 0.045, back = v - d, wire = (p, q, t = 0.014) => s.beam('bar', p, q, t);
+    const a = u - w / 2 + 0.045, b = u + w / 2 - 0.045, back = v - d, wire = (p, q, t = 0.014) => s.wire('bar', p, q, t);
     const across = Math.round(w * 9.3), along = Math.round(d * 7.8); for (let i = 0; i <= across; i++) { const x = a + ((b - a) * i) / across; wire([x, v, z + h], [x, v, z]); wire([x, v, z], [x, back, z]); wire([x, back, z], [x, back, z + h]); }
     for (let i = 1; i < along; i++) { const y = back + (d * i) / along; for (const x of [a, b]) wire([x, y, z], [x, y, z + h]); if (i % 3 === 0) wire([a, y, z - 0.012], [b, y, z - 0.012]); }
     for (const [y, t] of [[z + h, 0.032], [z + h * 0.5, 0.018], [z, 0.024]]) { for (const x of [a, b]) wire([x, back, y], [x, v, y], t); for (const e of [back, v]) wire([a - t / 2, e, y], [b + t / 2, e, y], t); }
@@ -263,7 +264,7 @@ export function pieces(B, G, base, style) {
   // Handbag standing along the wall behind it, with `u` across its thickness.
   function handbag(s, u, v, z, w, m) {
     s.soft(m, u - 0.2, u + 0.2, v - w / 2, v + w / 2, z, z + w * 0.68, 0.1, 0.03);
-    for (const e of [-0.1, 0.1]) s.put(m, new THREE.TorusGeometry(w * 0.24, 0.022, 8, 20, Math.PI).rotateY(Math.PI / 2), u + e, v, z + w * 0.62);
+    for (const e of [-0.1, 0.1]) s.put(m, new THREE.TorusGeometry(w * 0.24, 0.022, 6, 12, Math.PI).rotateY(Math.PI / 2), u + e, v, z + w * 0.62);
   }
 
   // ---- Baths ----

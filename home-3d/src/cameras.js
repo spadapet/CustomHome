@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { sphere, lathed } from './builder.js';
 import { CEIL } from './plan.js';
 
 // What a camera sees, in degrees: a common 4 MP one with a 2.8 mm lens.
@@ -25,7 +26,7 @@ export function cameras({ over, dz }) {
   });
 }
 
-const turned = (points, n = 24) => new THREE.LatheGeometry(points.map(([r, z]) => new THREE.Vector2(r, z)), n).rotateX(Math.PI / 2); // around the way it points
+const turned = (points, n = 16) => lathed(points, n).rotateX(Math.PI / 2); // around the way it points
 const world = ([x, y, z]) => new THREE.Vector3(x, z, y), UP = new THREE.Vector3(0, 1, 0);
 // Turns a shape that points along +z to point along `way`, with its top up.
 const facing = (way) => { const z = world(way), x = (Math.abs(z.y) > 0.99 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3().crossVectors(UP, z)).normalize(); return new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(z, x), z); };
@@ -34,11 +35,11 @@ export function securityCameras(B, list) {
   B.section('cameras', [list], () => {
     for (const { group, at, out, pivot, way } of list) {
       const base = facing(out), body = facing(way), put = (m, g, frame, p, smooth = true) => B.place(group, m, g.applyMatrix4(frame), ...p, smooth);
-      put('metal', turned([[0.17, 0], [0.17, 0.05], [0.14, 0.08], [0.05, 0.09], [0.04, REACH]]), base, at); put('metal', new THREE.SphereGeometry(0.075, 16, 12), body, pivot);
+      put('metal', turned([[0.17, 0], [0.17, 0.05], [0.14, 0.08], [0.05, 0.09], [0.04, REACH]]), base, at); put('metal', sphere(0.075, 12), body, pivot);
       put('metal', turned([[0.001, -0.2], [0.09, -0.2], [0.12, -0.16], [0.12, 0.36], [0.1, 0.36], [0.1, 0.33]]), body, pivot);
       put('dark', turned([[0.1, 0.33], [0.001, 0.33]]), body, pivot); put('steel', turned([[0.062, 0.33], [0.062, 0.35], [0.045, 0.35], [0.045, 0.33]]), body, pivot, false); put('dark', turned([[0.045, 0.335], [0.025, 0.352], [0.001, 0.358]]), body, pivot);
       // Shade over the top, a little past the lens.
-      put('metal', new THREE.CylinderGeometry(0.145, 0.145, 0.62, 20, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 0, 0.13), body, pivot); put('metal', new THREE.CylinderGeometry(0.135, 0.135, 0.62, 20, 1, true, Math.PI / 2, Math.PI).scale(-1, 1, 1).rotateX(Math.PI / 2).translate(0, 0, 0.13), body, pivot);
+      put('metal', new THREE.CylinderGeometry(0.145, 0.145, 0.62, 10, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 0, 0.13), body, pivot); put('metal', new THREE.CylinderGeometry(0.135, 0.135, 0.62, 10, 1, true, Math.PI / 2, Math.PI).scale(-1, 1, 1).rotateX(Math.PI / 2).translate(0, 0, 0.13), body, pivot);
     }
   });
 }

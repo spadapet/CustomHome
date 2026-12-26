@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR } from './plan.js';
-import { CY } from './builder.js';
+import { CY, sides, sphere } from './builder.js';
 import { frontDoors } from './frontdoors.js';
 
 // Every hinged door in the house, closed or open. Each is drawn closed, then turned around its hinges.
@@ -55,8 +55,8 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
           return;
         }
         for (const s of [1, -1]) {
-          const from = s > 0 ? 0 : -0.12, stem = (r, d1, d2) => { const g = new THREE.CylinderGeometry(r, r, d2 - d1, 14); axis === 'x' ? g.rotateX(Math.PI / 2) : g.rotateZ(Math.PI / 2); B.place(group, 'metal', g, ...point(k, from + (s * (d1 + d2)) / 2), y); };
-          stem(0.095, 0, 0.02); stem(0.035, 0, 0.13); B.place(group, 'metal', new THREE.SphereGeometry(0.09, 14, 10), ...point(k, from + s * 0.17), y);
+          const from = s > 0 ? 0 : -0.12, stem = (r, d1, d2) => { const g = new THREE.CylinderGeometry(r, r, d2 - d1, sides(r, 14)); axis === 'x' ? g.rotateX(Math.PI / 2) : g.rotateZ(Math.PI / 2); B.place(group, 'metal', g, ...point(k, from + (s * (d1 + d2)) / 2), y); };
+          stem(0.095, 0, 0.02); stem(0.035, 0, 0.13); B.place(group, 'metal', sphere(0.09, 12), ...point(k, from + s * 0.17), y);
         }
       });
     };

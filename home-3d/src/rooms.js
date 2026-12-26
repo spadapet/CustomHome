@@ -152,8 +152,8 @@ function bike(s, k, c) {
   const at = ([l, a, h]) => [l * k, a * k, h * k], beam = (m, p, q, t) => s.beam(m, at(p), at(q), t);
   const R = 1.12, a = [0, -1.75, R], b = [0, 1.75, R], seat = [0, -0.65, 2.55], head = [0, 1.25, 2.6], crank = [0, -0.2, 0.95];
   for (const w of [a, b]) {
-    const [u, v, z] = at(w), ring = (m, r, t, n) => s.put(m, new THREE.TorusGeometry(r, t, n, 36).rotateY(Math.PI / 2), u, v, z); ring('dark', R * k - 0.07, 0.07, 8); ring('bar', R * k - 0.17, 0.03, 6);
-    for (let i = 0; i < 8; i++) { const t = (i * Math.PI) / 8, e = R * k - 0.16; s.beam('bar', [u, v - Math.cos(t) * e, z - Math.sin(t) * e], [u, v + Math.cos(t) * e, z + Math.sin(t) * e], 0.014); }
+    const [u, v, z] = at(w), ring = (m, r, t, n) => s.put(m, new THREE.TorusGeometry(r, t, n, 28).rotateY(Math.PI / 2), u, v, z); ring('dark', R * k - 0.07, 0.07, 6); ring('bar', R * k - 0.17, 0.03, 4);
+    for (let i = 0; i < 8; i++) { const t = (i * Math.PI) / 8, e = R * k - 0.16; s.wire('bar', [u, v - Math.cos(t) * e, z - Math.sin(t) * e], [u, v + Math.cos(t) * e, z + Math.sin(t) * e], 0.014); }
   }
   for (const [p, q] of [[seat, head], [seat, crank], [crank, head], [crank, a], [seat, a], [head, b]]) beam(c, p, q, 0.1 * k);
   beam('bar', head, [0, 1.12, 3.05], 0.07); beam('bar', [-0.75, 1.05, 3.1], [0.75, 1.05, 3.1], 0.07); for (const e of [-0.68, 0.68]) beam('leather', [e - 0.14, 1.03, 3.1], [e + 0.14, 1.03, 3.1], 0.11);

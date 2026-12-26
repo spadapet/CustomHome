@@ -6,7 +6,7 @@ const shape = (pts) => new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, 
 const plate = (pts, t = 0.03) => new THREE.ExtrudeGeometry(shape(pts), { depth: t, bevelEnabled: false });
 const disc = (r, t, n = 24) => new THREE.CylinderGeometry(r, r, t, n).rotateX(Math.PI / 2); // facing the room
 const across = (r, t, n = 14) => new THREE.CylinderGeometry(r, r, t, n).rotateZ(Math.PI / 2); // lying along the wall
-const ring = (r, t, arc = Math.PI * 2, from = 0) => new THREE.TorusGeometry(r, t, 6, 20, arc).rotateZ(from);
+const ring = (r, t, arc = Math.PI * 2, from = 0) => new THREE.TorusGeometry(r, t, 4, 16, arc).rotateZ(from);
 
 // ---- Hanging tools ----
 function wrench(s, u, v, z, len) {
@@ -19,7 +19,7 @@ function handSaw(s, u, v, z) { s.put('bar', plate([[-0.75, -0.14], [0.85, -0.02]
 function clamp(s, u, v, z, len) { s.beam('metal', [u, v, z], [u, v, z - len], 0.05, 0.08); s.beam('metal', [u, v, z - 0.05], [u, v + 0.36, z - 0.05], 0.08); s.beam('metal', [u, v, z - len * 0.6], [u, v + 0.36, z - len * 0.6], 0.08); s.rod('bar', u, v + 0.31, z - len * 0.6 - 0.35, z - len * 0.6 + 0.2, 0.02, 8); s.rod('orange', u, v + 0.31, z - len * 0.6 - 0.62, z - len * 0.6 - 0.28, 0.05, 10); }
 function coil(s, u, v, z, r, m, n = 5) { s.beam('bar', [u, v - 0.06, z], [u, v + 0.3, z + 0.03], 0.04); for (let i = 0; i < n; i++) s.put(m, ring(r + (i % 2) * 0.035, 0.03).scale(0.88, 1.12, 1), u + ((i * 7) % 3 - 1) * 0.025, v + 0.04 + i * 0.045, z - r * 1.08); }
 function square(s, u, v, z) { s.put('bar', plate([[0, 0], [0.09, 0], [0.09, -1.21], [0.8, -1.21], [0.8, -1.33], [0, -1.33]], 0.015), u, v, z, false); }
-function earmuffs(s, u, v, z) { s.put('matteBlack', ring(0.27, 0.03, Math.PI), u, v + 0.12, z - 0.27); for (const e of [-1, 1]) s.put('apple', new THREE.SphereGeometry(1, 12, 8).scale(0.09, 0.17, 0.13), u + e * 0.27, v + 0.12, z - 0.36); }
+function earmuffs(s, u, v, z) { s.put('matteBlack', ring(0.27, 0.03, Math.PI), u, v + 0.12, z - 0.27); for (const e of [-1, 1]) s.put('apple', new THREE.SphereGeometry(1, 10, 6).scale(0.09, 0.17, 0.13), u + e * 0.27, v + 0.12, z - 0.36); }
 
 // ---- Power tools, standing ----
 const battery = (s, u, v, z) => { s.round('matteBlack', u - 0.19, u + 0.19, v - 0.13, v + 0.13, z, z + 0.17, 0.03); s.box('lemon', u - 0.12, u + 0.12, v + 0.128, v + 0.134, z + 0.05, z + 0.12); };
@@ -76,11 +76,11 @@ export function toolWall(s) {
 
 // ---- Above the bikes ----
 function helmet(s, u, v, z, m) { // faces the room
-  s.put(m, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.29, 0.42, 0.4), u, v, z + 0.09); s.put('matteBlack', new THREE.CylinderGeometry(1, 0.94, 0.09, 20).scale(0.285, 1, 0.395), u, v, z + 0.045);
-  for (const e of [-0.14, 0, 0.14]) s.put('matteBlack', new THREE.TorusGeometry(1, 0.055, 5, 14, Math.PI * 0.64).rotateZ(Math.PI * 0.18).rotateY(Math.PI / 2).scale(0.4, 0.42 * Math.sqrt(1 - (e / 0.29) ** 2), 0.4 * Math.sqrt(1 - (e / 0.29) ** 2)), u + e, v, z + 0.085);
+  s.put(m, new THREE.SphereGeometry(1, 16, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.29, 0.42, 0.4), u, v, z + 0.09); s.put('matteBlack', new THREE.CylinderGeometry(1, 0.94, 0.09, 20).scale(0.285, 1, 0.395), u, v, z + 0.045);
+  for (const e of [-0.14, 0, 0.14]) s.put('matteBlack', new THREE.TorusGeometry(1, 0.055, 4, 9, Math.PI * 0.64).rotateZ(Math.PI * 0.18).rotateY(Math.PI / 2).scale(0.4, 0.42 * Math.sqrt(1 - (e / 0.29) ** 2), 0.4 * Math.sqrt(1 - (e / 0.29) ** 2)), u + e, v, z + 0.085);
 }
-function basketball(s, u, v, z) { const r = 0.39; s.ball('orange', u, v, z + r, r); for (const turn of [0, Math.PI / 2]) s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 5, 32).rotateY(turn + 0.5), u, v, z + r); s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 5, 32).rotateX(Math.PI / 2 + 0.2), u, v, z + r); }
-function soccerBall(s, u, v, z) { const r = 0.36, p = new THREE.IcosahedronGeometry(1, 0).rotateX(0.3).rotateY(0.4).attributes.position, seen = new Set(); s.ball('porcelain', u, v, z + r, r); for (let i = 0; i < p.count; i++) { const d = new THREE.Vector3().fromBufferAttribute(p, i), key = d.toArray().map((n) => n.toFixed(2)).join(); if (seen.has(key)) continue; seen.add(key); d.multiplyScalar(0.175); s.put('matteBlack', new THREE.SphereGeometry(0.2, 10, 8), u + d.x, v + d.z, z + r + d.y); } }
+function basketball(s, u, v, z) { const r = 0.39; s.ball('orange', u, v, z + r, r); for (const turn of [0, Math.PI / 2]) s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 3, 24).rotateY(turn + 0.5), u, v, z + r); s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 3, 24).rotateX(Math.PI / 2 + 0.2), u, v, z + r); }
+function soccerBall(s, u, v, z) { const r = 0.36, p = new THREE.IcosahedronGeometry(1, 0).rotateX(0.3).rotateY(0.4).attributes.position, seen = new Set(); s.ball('porcelain', u, v, z + r, r); for (let i = 0; i < p.count; i++) { const d = new THREE.Vector3().fromBufferAttribute(p, i), key = d.toArray().map((n) => n.toFixed(2)).join(); if (seen.has(key)) continue; seen.add(key); d.multiplyScalar(0.175); s.put('matteBlack', new THREE.SphereGeometry(0.2, 8, 5), u + d.x, v + d.z, z + r + d.y); } }
 export function cooler(s, u, v, z, m) { s.round(m, u - 0.85, u + 0.85, v - 0.5, v + 0.5, z, z + 0.82, 0.07); s.round('pearl', u - 0.89, u + 0.89, v - 0.54, v + 0.54, z + 0.8, z + 1.02, 0.06); for (const e of [-1, 1]) { s.beam('pearl', [u + e * 0.87, v - 0.22, z + 0.62], [u + e * 0.87, v + 0.22, z + 0.62], 0.08); s.box('matteBlack', u + e * 0.4 - 0.07, u + e * 0.4 + 0.07, v + 0.49, v + 0.555, z + 0.68, z + 0.86); } }
 export function roll(s, u, v, z, r, long, m, strap) { s.put(m, across(r, long, 24), u, v, z + r); for (const e of [-0.27, 0.27]) s.put(strap, across(r + 0.012, 0.07, 24), u + e * long, v, z + r); s.beam(strap, [u - 0.16, v + r + 0.04, z + r], [u + 0.16, v + r + 0.04, z + r], 0.05); for (const e of [-1, 1]) for (const k of [0.35, 0.7]) s.put(strap, ring(r * k, 0.012).rotateY(Math.PI / 2), u + (e * long) / 2, v, z + r); }
 function lantern(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.001, 0], [0.24, 0], [0.24, 0.16], [0.17, 0.24], [0.001, 0.24]], 18); s.rod('amber', u, v, z + 0.24, z + 0.6, 0.15, 16); s.lathe(m, u, v, z + 0.6, [[0.2, 0], [0.2, 0.05], [0.1, 0.17], [0.001, 0.17]], 18); for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2 + 0.6; s.rod('bar', u + Math.cos(a) * 0.17, v + Math.sin(a) * 0.17, z + 0.2, z + 0.62, 0.012, 6); } s.put('bar', ring(0.19, 0.013, Math.PI), u, v, z + 0.64); }

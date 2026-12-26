@@ -72,7 +72,10 @@ walls, furniture or `solid.js`, flood fill from the driveway with `H.walk.step` 
 
 - Headless time is simulated: durations read as 0 and animations barely run. To
   measure speed, serve the page to headless Edge without `--virtual-time-budget`, send
-  the times back with `fetch`, and end with `gl.readPixels`.
+  the times back with `fetch`, and end with `gl.readPixels`. `H.renderer.info.render` gives
+  triangles and draw calls, which vary less than times do.
+- After changing `sight.js`, draw a few thousand random views with and without what it hides
+  and compare the pixels. Include the far end of the backyard.
 - `look()` animates the camera, so do not take a picture right after it.
 - Faint light lines at joints come from software drawing. Try `--gpu` before
   fixing them.

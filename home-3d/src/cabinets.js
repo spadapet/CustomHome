@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { lathed } from './builder.js';
 import { hardware } from './hardware.js';
 import { dice } from './shapes.js';
 
@@ -24,7 +25,7 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
     put('gap', u1 + T, u2 - T, -0.004, 0.004, z1, z1 + T); put('gap', u1 + T, u2 - T, -0.004, 0.004, z2 - T, z2);
   };
   // Dishes or folded towels on one shelf.
-  const lathe = (m, u, d, z, pts) => mount(m, new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 18), u, d, z, true);
+  const lathe = (m, u, d, z, pts) => mount(m, lathed(pts, 18), u, d, z, true);
   const dishes = (a, b, z, tall, r) => {
     const d = -Math.min(deep / 2, 0.62);
     if (fill === 'linens') { for (let u = a + 0.08; u + 0.8 < b; u += 0.92) for (let i = 0, n = 2 + Math.floor(r() * 4), m = ['cream', 'linen', 'couch', 'moss', 'denim'][Math.floor(r() * 5)]; i < n && i * 0.13 < tall - 0.3; i++) put(m, u, u + 0.8, d - 0.4, d + 0.36, z + i * 0.13, z + i * 0.13 + 0.125, round, 0.045); return; }

@@ -16,6 +16,7 @@ import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 import { createWalk } from './walk.js';
+import { unseen } from './sight.js';
 import { createSettings, stored, store } from './settings.js';
 import { DESIGNS } from './designs.js';
 
@@ -51,8 +52,7 @@ let camera = persp;
 const controls = new OrbitControls(persp, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
 
-const materials = createMaterials(renderer.capabilities.getMaxAnisotropy());
-for (const k of ['clad', 'gable', 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { materials[k].envMap = scene.userData.env; materials[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
+const materials = createMaterials(renderer.capabilities.getMaxAnisotropy(), scene.userData.env);
 
 // The picture is drawn only when something in it changes. Sliders can move many times per frame, so the house waits for the next one.
 let drawn = false, waiting = false, afterRebuild = null;
@@ -347,7 +347,7 @@ function drawMarks() {
 // Starts building the graphics programs, so they are ready by the time the house is drawn.
 function buildPrograms() {
   const g = new THREE.BufferGeometry(), all = new THREE.Scene(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(9), n));
-  for (const m of Object.values(materials)) if (m.isMaterial) all.add(new THREE.Mesh(g, m));
+  for (const m of [...Object.values(materials), ...Object.values(materials.blend).map((b) => b.mat)]) if (m.isMaterial) all.add(new THREE.Mesh(g, m));
   renderer.compile(all, persp, scene);
 }
 
@@ -497,7 +497,7 @@ renderer.setAnimationLoop((now) => {
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
   if (!walk.on) controls.update();
-  if (!drawn) { drawn = true; declutter(); renderer.render(scene, camera); }
+  if (!drawn) { drawn = true; declutter(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; renderer.render(scene, camera); for (const g of hidden) g.visible = true; }
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.

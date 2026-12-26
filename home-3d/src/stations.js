@@ -16,7 +16,7 @@ export function stations(B, F) {
 const lying = (r, long, n = 20) => new THREE.CylinderGeometry(r, r, long, n).rotateZ(Math.PI / 2);
 
 function scissors(s, u, z, m = 'apple') { // hung on the wall, points down
-  for (const k of [-1, 1]) { s.beam('metal', [u - k * 0.03, 0.12, z - 0.12], [u + k * 0.05, 0.12, z - 0.52], 0.045, 0.02); s.put(m, new THREE.TorusGeometry(0.075, 0.02, 6, 16), u + k * 0.08, 0.12, z); }
+  for (const k of [-1, 1]) { s.beam('metal', [u - k * 0.03, 0.12, z - 0.12], [u + k * 0.05, 0.12, z - 0.52], 0.045, 0.02); s.put(m, new THREE.TorusGeometry(0.075, 0.02, 4, 12), u + k * 0.08, 0.12, z); }
 }
 
 function sewing(B, F, s) {
@@ -30,7 +30,7 @@ function sewing(B, F, s) {
 
   // Work on the table: fabric under the needle, with more folded beside it.
   s.round('denim', -1.35, -0.42, 0.55, 1.6, TOP, TOP + 0.015, 0.005); s.round('sage', 1.2, 1.9, 0.95, 1.55, TOP, TOP + 0.09, 0.04); s.round('rust', 1.22, 1.88, 0.97, 1.53, TOP + 0.09, TOP + 0.18, 0.04); s.round('cream', 1.21, 1.86, 0.98, 1.54, TOP + 0.18, TOP + 0.27, 0.04);
-  s.put('apple', new THREE.SphereGeometry(0.13, 16, 10).scale(1, 0.75, 1), 0.72, 1.55, TOP + 0.08); for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.03 + (i % 3) * 0.03; s.beam('steel', [0.72 + Math.cos(a) * r, 1.55 + Math.sin(a) * r, TOP + 0.14], [0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.25], 0.008); s.ball(['pearl', 'lemon', 'denim'][i % 3], 0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.255, 0.014); }
+  s.put('apple', new THREE.SphereGeometry(0.13, 12, 8).scale(1, 0.75, 1), 0.72, 1.55, TOP + 0.08); for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.03 + (i % 3) * 0.03; s.beam('steel', [0.72 + Math.cos(a) * r, 1.55 + Math.sin(a) * r, TOP + 0.14], [0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.25], 0.008); s.ball(['pearl', 'lemon', 'denim'][i % 3], 0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.255, 0.014); }
   s.beam('lemon', [-1.3, 1.78, TOP + 0.006], [0.1, 1.86, TOP + 0.006], 0.055, 0.008); F.lamp(s, -1.72, 0.42, TOP, 'brass', 0.85);
 
   // Fabric rolls in a basket under the left end.
@@ -44,7 +44,7 @@ function sewing(B, F, s) {
     for (let i = 0; i < 10; i++) { const u = -1.73 + i * 0.218; s.rod('oak', u, 0.17, z - 0.02, z + 0.25, 0.05, 10); s.rod(threads[(i + row * 3) % 10], u, 0.17, z + 0.015, z + 0.21, 0.077, 14); }
   }
   scissors(s, 0.68, 5.35); scissors(s, 1.02, 5.35, 'matteBlack'); s.round('lemon', 1.32, 1.5, 0.08, 0.1, 3.85, 5.5, 0.005); for (let i = 0; i < 12; i++) s.box('dark', 1.32, i % 2 ? 1.37 : 1.4, 0.1, 0.103, 3.95 + i * 0.13, 3.955 + i * 0.13);
-  for (const [u, z, r, m] of [[0.85, 4.25, 0.3, 'cream'], [1.74, 5.2, 0.17, 'sage'], [1.74, 4.55, 0.17, 'rust']]) { s.put('oak', new THREE.TorusGeometry(r, 0.022, 6, 28), u, 0.11, z); s.put(m, new THREE.CylinderGeometry(r, r, 0.015, 28).rotateX(Math.PI / 2), u, 0.1, z); }
+  for (const [u, z, r, m] of [[0.85, 4.25, 0.3, 'cream'], [1.74, 5.2, 0.17, 'sage'], [1.74, 4.55, 0.17, 'rust']]) { s.put('oak', new THREE.TorusGeometry(r, 0.022, 4, 20), u, 0.11, z); s.put(m, new THREE.CylinderGeometry(r, r, 0.015, 28).rotateX(Math.PI / 2), u, 0.1, z); }
   for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5; s.ball('rust', 0.85 + Math.cos(a) * 0.085, 0.11, 4.25 + Math.sin(a) * 0.085, 0.05); } s.ball('lemon', 0.85, 0.125, 4.25, 0.045);
   s.round('oak', -w, w, 0.01, 1, 6.05, 6.15, 0.01); for (const u of [-1.7, 0, 1.7]) { s.beam('matteBlack', [u, 0.03, 5.8], [u, 0.03, 6.05], 0.06, 0.03); s.beam('matteBlack', [u, 0.03, 5.8], [u, 0.75, 6.04], 0.05, 0.03); }
   [['denim', 'cream', 'sage'], ['rust', 'linen', 'clay', 'cream'], ['moss', 'sage'], ['charcoal', 'denim', 'cream']].forEach((list, k) => list.forEach((m, i) => s.round(m, -1.92 + k * 0.72, -1.27 + k * 0.72, 0.15, 0.88, 6.15 + i * 0.16, 6.305 + i * 0.16, 0.06))); F.basket(s, 1.08, 1.92, 0.12, 0.9, 6.15, 0.6);

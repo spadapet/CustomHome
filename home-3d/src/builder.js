@@ -3,16 +3,36 @@ import * as THREE from 'three';
 export const CX = 28, CY = 26;
 export const toWorld = (x, y, z) => new THREE.Vector3(x - CX, z, y - CY);
 
+// Round shapes get only as many sides as anyone can see: enough to stay within half a millimeter of a true curve, up to `most`.
+export const sides = (r, most = 28) => Math.min(most, Math.max(6, Math.ceil(Math.PI / Math.acos(1 - Math.min(1, 0.0015 / r)))));
+// Shape turned around its middle, from [radius, height] points. A radius of 0.001 closes it to a point.
+export const lathed = (points, most) => new THREE.LatheGeometry(points.map(([r, h]) => new THREE.Vector2(r <= 0.001 ? 0 : r, h)), sides(Math.max(...points.map(([r]) => r)), most));
+export const sphere = (r, most = 14) => { const n = sides(r, most); return new THREE.SphereGeometry(r, n, Math.ceil(n * 0.68)); };
+
 const rows = [0, 0, 0];
-const TEMPLATES = {};
+// Eight corners of three points each, one on every face they touch, joined by a single sloped strip along each edge.
+const BEVELED = (() => {
+  const sign = [], normal = [], index = [], point = (s, a) => ((s[0] > 0) * 4 + (s[1] > 0) * 2 + (s[2] > 0)) * 3 + a, both = [-1, 1];
+  for (const x of both) for (const y of both) for (const z of both) for (let a = 0; a < 3; a++) { sign.push(x, y, z); normal.push(...[x, y, z].map((v, k) => (k === a ? v : 0))); }
+  const face = (...p) => { const [a, b, c] = p.map((i) => new THREE.Vector3(...[0, 1, 2].map((k) => sign[i * 3 + k] + normal[i * 3 + k]))), out = b.clone().sub(a).cross(c.clone().sub(a)).dot(a.add(b).add(c)) > 0; for (let i = 2; i < p.length; i++) index.push(p[0], ...(out ? [p[i - 1], p[i]] : [p[i], p[i - 1]])); };
+  for (let a = 0; a < 3; a++) {
+    const b = (a + 1) % 3, c = (a + 2) % 3, at = (sa, sb, sc) => { const s = []; s[a] = sa; s[b] = sb; s[c] = sc; return s; };
+    for (const s of both) { face(...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([p, q]) => point(at(s, p, q), a))); for (const e of both) face(point(at(s, e, -1), a), point(at(s, e, 1), a), point(at(s, e, 1), b), point(at(s, e, -1), b)); }
+  }
+  for (const x of both) for (const y of both) for (const z of both) face(...[0, 1, 2].map((a) => point([x, y, z], a)));
+  return { sign, normal, index: new THREE.BufferAttribute(Uint16Array.from(index), 1) };
+})();
+const TEMPLATES = [BEVELED];
 // Box with rounded edges, like three's RoundedBoxGeometry but only points and faces. The builder works out the rest.
+// `segments` is the most it may use for the rounding. Small edges use fewer, and the smallest are a slope that is shaded to look round.
 export function roundedBox(w, h, d, segments, r) {
+  const small = Math.min(w, h, d); segments = Math.min(segments, r <= 0.05 ? 0 : r <= 0.07 ? 1 : r <= 0.16 ? 2 : 3); if (!segments) r = Math.min(r, small * 0.293);
   const n = segments * 2 + 1, t = TEMPLATES[segments] ??= (() => {
     const g = new THREE.BoxGeometry(1, 1, 1, n, n, n), p = g.attributes.position.array, normal = new Float64Array(p.length), v = new THREE.Vector3(), step = 0.5 / n;
     for (let i = 0; i < p.length; i += 3) { v.fromArray(p, i); v.set(...v.toArray(rows).map((c) => c - Math.sign(c) * step)).normalize().toArray(normal, i); }
     return { sign: Int8Array.from(p, Math.sign), normal, index: g.index };
   })();
-  r = Math.min(w / 2, h / 2, d / 2, r);
+  r = Math.min(small / 2, r);
   const p = new Float32Array(t.sign.length), half = [w / 2 - r, h / 2 - r, d / 2 - r];
   for (let i = 0; i < p.length; i++) p[i] = half[i % 3] * t.sign[i] + t.normal[i] * r;
   return new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(p, 3)).setIndex(t.index);
@@ -36,6 +56,15 @@ class Part {
     for (const [k, w] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new THREE.BufferAttribute(this[k].slice(0, this.n * w), w));
     return g;
   }
+}
+
+// One shape from several parts, with the color and roughness of each at its points.
+function blended(list) {
+  const n = list.reduce((sum, { part }) => sum + part.n, 0), g = new THREE.BufferGeometry(), color = new Uint16Array(n * 4), finish = list[0].blend.finish && new Uint16Array(n * 2);
+  for (const [k, w] of [['position', 3], ['normal', 3], ['uv', 2]]) { const a = new Float32Array(n * w); for (const { part, from } of list) a.set(part[k].subarray(0, part.n * w), from * w); g.setAttribute(k, new THREE.BufferAttribute(a, w)); }
+  for (const { part, from, blend } of list) for (let i = from; i < from + part.n; i++) { color.set(blend.tone, i * 4); finish?.set(blend.finish, i * 2); }
+  if (finish) g.setAttribute('finish', new THREE.BufferAttribute(finish, 2, true));
+  return g.setAttribute('color', new THREE.BufferAttribute(color, 4, true));
 }
 
 // Joins points that are within a thousandth of a foot, so light rolls smoothly over a curve. Fills `ids` with the joined
@@ -62,10 +91,14 @@ function weld(p, index, count) {
 }
 
 // Writes one piece. Texture positions are in feet and come from each face's own plane, so textures line up across pieces.
-// `turned` runs the texture front to back on level faces.
+// `turned` runs the texture front to back on level faces. Triangles that close up to nothing, as at the tip of a turned shape, are left out.
 function write(part, p, index, smooth, turned) {
-  const count = index ? index.length : p.length / 3;
-  if (smooth) sums.fill(0, 0, weld(p, index, count) * 3);
+  let count = index ? index.length : p.length / 3;
+  if (smooth) {
+    sums.fill(0, 0, weld(p, index, count) * 3); let kept = 0;
+    for (let i = 0; i < count; i += 3) { const a = ids[i], b = ids[i + 1], c = ids[i + 2]; if (a !== b && b !== c && a !== c) { ids[kept++] = a; ids[kept++] = b; ids[kept++] = c; } }
+    count = kept;
+  }
   let o = part.piece(count) * 3, t = part.start * 2;
   const { position, normal, uv } = part;
   for (let i = 0; i < count; i += 3, o += 9, t += 6) {
@@ -117,13 +150,20 @@ export class Builder {
       return;
     }
     this.parts = new Map(); this.found = []; this.slims = []; this.asked = false; draw(); if (old) this.remove(old);
-    const meshes = [...this.parts].map(([k, part]) => {
-      const [group, mat] = k.split('|'), m = new THREE.Mesh(part.geometry(), this.materials[mat]);
-      m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${mat}`; this.groups[group].add(m); return m;
-    });
-    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found }, names = [...this.parts.keys()]; this.sections.set(name, done); this.parts = null;
-    for (const { part, from, to } of this.slims) (meshes[names.indexOf(part)].userData.slim ??= []).push([from, to]);
-    for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { s.mesh = meshes[names.indexOf(s.part)]; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
+    // Parts of one kind in a group share a mesh, and `at` tells which one and where in it. Garage doors reshape their meshes as they roll, so theirs stay apart.
+    const kinds = new Map(), at = new Map(), meshes = [];
+    for (const [k, part] of this.parts) {
+      const [group, mat] = k.split('|'), blend = name.startsWith('garage door') ? null : this.materials.blend?.[mat], kind = blend?.tone ? `${group}|${blend.kind}` : k, list = kinds.get(kind) ?? []; kinds.set(kind, list);
+      list.push({ k, part, group, mat, blend, from: list.reduce((n, e) => n + e.part.n, 0) });
+    }
+    for (const list of kinds.values()) {
+      const [{ part, group, mat, blend }] = list, one = list.length === 1, m = new THREE.Mesh(one ? part.geometry() : blended(list), one ? this.materials[mat] : blend.mat);
+      m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; this.groups[group].add(m); meshes.push(m); for (const e of list) at.set(e.k, [m, e.from]);
+    }
+    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found }; this.sections.set(name, done); this.parts = null;
+    for (const { part, from, to } of this.slims) { const [m, n] = at.get(part); (m.userData.slim ??= []).push([from + n, to + n]); }
+    for (const m of meshes) m.userData.slim?.sort((a, b) => a[0] - b[0]);
+    for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { const [m, n] = at.get(s.part); s.mesh = m; s.from += n; s.to += n; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
   }
   // Clears away sections that this version of the house doesn't have.
   end() { for (const [name, s] of this.sections) if (!s.used) { this.remove(s); this.sections.delete(name); } }
@@ -214,6 +254,11 @@ export class Builder {
     g.lookAt(d.clone().normalize());
     g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
     this.add(group, mat, g);
+  }
+  // A thin wire or stem, `w` wide. It has three sides and no ends, half the triangles of a beam.
+  wire(group, mat, p, q, w) {
+    const a = toWorld(...p), b = toWorld(...q), d = b.clone().sub(a);
+    this.add(group, mat, new THREE.CylinderGeometry(w * 0.6, w * 0.6, d.length(), 3, 1, true).rotateX(Math.PI / 2).lookAt(d.normalize()).translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2));
   }
   // A front-facing wall, [x1, x2, z1, z2], with openings cut out, given depth from y1 to y2.
   panel(group, mat, [x1, x2, z1, z2], holes, y1, y2) {

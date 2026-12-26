@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { roundedBox } from './builder.js';
+import { roundedBox, sphere, toWorld, lathed } from './builder.js';
 import { CEIL, HEARTH } from './plan.js';
 import { shapes, cushion, pillow, dice } from './shapes.js';
 
@@ -158,9 +158,9 @@ export function living(B, P, o) {
 
     // Pillows leaning on the back cushions, and a knit throw over the end of the side section.
     const lean = (mat, x, y, size, turn, tilt = 0.3) => { 
-      const g = pillow(size, 0.52), p = g.attributes.position, uv = [...g.index.array].flatMap((i) => [p.getZ(i), p.getY(i)]); // keeps the pattern straight on the curved cloth
-      g.rotateZ(-tilt); g.rotateY(turn); put(mat, g, x, y, top + size * 0.48);
-      B.last(G, mat).uv.set(uv);
+      const g = pillow(size, 0.52).rotateZ(-tilt).rotateY(turn), high = top + size * 0.48; put(mat, g, x, y, high);
+      const { uv, position } = B.last(G, mat), at = toWorld(x, y, high), v = new THREE.Vector3(), e = new THREE.Euler(0, -turn, tilt, 'ZYX'); // keeps the pattern straight on the curved cloth
+      for (let i = 0; i < position.length; i += 3) { v.fromArray(position, i).sub(at).applyEuler(e); uv[(i / 3) * 2] = v.z; uv[(i / 3) * 2 + 1] = v.y; }
     };
     const px = cx - 0.62, py = cy + 0.62;
     lean('rust', px, y1 - arm - 0.72, 1.55, 0.12); lean('stripe', px - 0.28, y1 - arm - 1.5, 1.35, -0.1, 0.36); lean('stripe', px - 0.22, y0 + D + 0.3, 1.45, 0.08); lean('moss', px - 0.1, py + 0.35, 1.5, -0.7);
@@ -211,22 +211,22 @@ export function living(B, P, o) {
       const sheet = (p1, p2, v) => B.decal(G, 'pine', [[p1, -1, 0, 0], [p1, 1, 1, 0], [p2, 1, 1, 1], [p2, -1, 0, 1]].map(([p, k, u, w]) => ({ p: p.map((c, d) => c + v[d] * k), uv: [u, w] })));
       sheet(base, tip, side); sheet(base, tip, up); sheet(at(a, q * 0.72 - 0.03, z + s * 1.1), at(a, q * 0.97, z - s * 0.9), side);
     }
-    for (let i = 0; i < 190; i++) { const z = foot + 0.05 + (top - foot - 0.35) * (1 - Math.sqrt(1 - i / 190)) , p = at(i * 0.36, reach(z) * 0.97 + 0.03, z); put('lamp', new THREE.IcosahedronGeometry(0.026, 1), ...p); }
+    for (let i = 0; i < 190; i++) { const z = foot + 0.05 + (top - foot - 0.35) * (1 - Math.sqrt(1 - i / 190)) , p = at(i * 0.36, reach(z) * 0.97 + 0.03, z); put('lamp', new THREE.IcosahedronGeometry(0.026, 0), ...p); }
     for (let i = 0; i < 72; i++) {
       const z = foot + 0.1 + (top - foot - 0.75) * (1 - Math.sqrt(1 - i / 72)), k = 0.075 + r() * 0.045 - (z / top) * 0.02, [bx, by, bz] = at(i * turn + 0.5, reach(z) * 0.98 + 0.02, z - 0.06);
-      put(['brass', 'bauble', 'pearl', 'brass', 'bauble', 'copper'][i % 6], new THREE.SphereGeometry(k, 14, 10), bx, by, bz); rod('brass', bx, by, bz + k - 0.01, bz + k + 0.03, 0.016);
+      put(['brass', 'bauble', 'pearl', 'brass', 'bauble', 'copper'][i % 6], sphere(k, 12), bx, by, bz); rod('brass', bx, by, bz + k - 0.01, bz + k + 0.03, 0.016);
     }
     angel(x, y, top - 0.22);
   }
   // Drawn facing +z, then turned to face the room.
   function angel(x, y, z) {
     const add = (m, g, dx, dy, dz) => { g.translate(dx, dy, dz); g.rotateY(Math.PI / 4); put(m, g, x, y, z); };
-    const turned = (pts) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 24);
-    const limb = (m, p, q, r) => { const a = new THREE.Vector3(...p), b = new THREE.Vector3(...q), d = b.clone().sub(a), g = new THREE.CapsuleGeometry(r, d.length(), 4, 10); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); add(m, g, ...a.add(b).multiplyScalar(0.5).toArray()); };
+    const turned = (pts) => lathed(pts, 24);
+    const limb = (m, p, q, r) => { const a = new THREE.Vector3(...p), b = new THREE.Vector3(...q), d = b.clone().sub(a), g = new THREE.CapsuleGeometry(r, d.length(), 3, 8); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); add(m, g, ...a.add(b).multiplyScalar(0.5).toArray()); };
     add('pearl', turned([[0.001, 0], [0.27, 0], [0.265, 0.05], [0.2, 0.26], [0.13, 0.46], [0.115, 0.56], [0.06, 0.63], [0.001, 0.64]]), 0, 0, 0);
     add('brass', turned([[0.26, 0], [0.285, 0], [0.28, 0.045], [0.26, 0.045]]), 0, 0, 0); add('brass', turned([[0.12, 0], [0.138, 0], [0.132, 0.035], [0.115, 0.035]]), 0, 0.44, 0);
-    add('skin', new THREE.SphereGeometry(0.088, 18, 14), 0, 0.73, 0.01); const hair = new THREE.SphereGeometry(0.1, 18, 14); hair.scale(1.04, 1.12, 0.86); add('hair', hair, 0, 0.735, -0.032);
-    const halo = new THREE.TorusGeometry(0.105, 0.011, 8, 28); halo.rotateX(Math.PI / 2 + 0.25); add('lamp', halo, 0, 0.89, -0.02);
+    add('skin', sphere(0.088), 0, 0.73, 0.01); const hair = sphere(0.1); hair.scale(1.04, 1.12, 0.86); add('hair', hair, 0, 0.735, -0.032);
+    const halo = new THREE.TorusGeometry(0.105, 0.011, 5, 20); halo.rotateX(Math.PI / 2 + 0.25); add('lamp', halo, 0, 0.89, -0.02);
     for (const s of [-1, 1]) {
       limb('pearl', [s * 0.11, 0.55, 0.02], [s * 0.15, 0.42, 0.1], 0.042); limb('pearl', [s * 0.15, 0.42, 0.1], [s * 0.03, 0.44, 0.2], 0.034); limb('skin', [s * 0.018, 0.45, 0.215], [s * 0.012, 0.49, 0.225], 0.018);
       for (const [m, k, dz] of [['brass', 1, -0.135], ['pearl', 0.9, -0.118]]) { // feathered wing with a gold edge
