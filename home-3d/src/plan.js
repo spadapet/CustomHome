@@ -224,12 +224,15 @@ export function buildPlan(o) {
     ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`], ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
   ];
+  // The low roof in front of the garage, or of the deck above it. Its top stays below the windows, or meets the deck's curb, wherever its edge is.
+  // The deck's front moves back with that edge, which keeps the slope.
+  const cut = o.shortEave ? 4 : 0, over = { back: o.deck ? DECK.y[1] - cut : DECK.y[0], edge: 52 - cut }; over.pitch = (o.deck ? 1.5 : 2.62) / (over.edge - over.back);
   const rooms2 = [
     ['MASTER BEDROOM', 9, 9.2, `16'-0" x 20'-7"`], ['MASTER BATH', 22, 9.5, `10'-4" x 15'-9"`], ['MASTER WIC', 32.6, 7, `9'-0" x 13'-4"`], ['STORAGE', 32.6, 15.6, `9'-0" x 2'-0"`],
     ['LOFT', 26, 25, `19'-9" x 15'-2"`], ['BEDROOM 2', 43.5, 18.5, `12'-2" x 12'-9"`], ['BATH 2', 52.6, 16.5, `5'-0" x 9'-4"`], ['WIC', 52.6, 24.3, `5'-0" x 5'-0"`],
     ['LAUNDRY', 43.5, 29.7, `12'-2" x 7'-0"`], ['MECH', 52.6, 29.8, `5'-0" x 5'-0"`], ['BEDROOM 3', 26, 46, `12'-6" x 14'-0"`], ['BEDROOM 4', 6.6, 46, `12'-2" x 15'-0"`],
     ['BATH 3', 27.5, 35.4, `9'-6" x 5'-0"`], ['BATH 4', 5, 34.8, `9'-6" x 5'-0"`], ['CLOSET', 11.6, 32.6, `2'-0" x 5'-0"`], ['WIC', 16.3, 42.8, `5'-7" x 4'-8"`], ['WIC', 16.3, 48.4, `5'-7" x 5'-6"`],
-    ...(o.deck ? [['DECK', 44.3, 39.5, `22'-7" x 11'-7"`]] : []),
+    ...(o.deck ? [['DECK', 44.3, (DECK.y[0] + over.back) / 2 + 0.4, `22'-7" x ${feet(over.back - DECK.y[0] - 0.25)}`]] : []),
   ];
 
   // Living area starts from the totals printed on the plans, which match the space inside the outer walls with the stairs
@@ -241,7 +244,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  // The low roof in front of the garage, or of the deck above it. Its top stays below the windows, or meets the deck's curb, wherever its edge is.
-  const over = { back: DECK.y[o.deck ? 1 : 0], edge: o.shortEave ? 48 : 52 }; over.pitch = (o.deck ? 1.5 : 2.62) / (over.edge - over.back);
   return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

@@ -224,9 +224,9 @@ function shed(B, [x1, x2], back, wall, eave, pitch, ends = []) {
   box(wall - d * 0.1, eave, CEIL - 0.04, CEIL - 0.015); box(eave - d * 0.1, eave + d * 0.02, CEIL - 0.04, z);
 }
 
-// Deck over the garage. A low curb hides the top of the skirt roof and carries the railing.
-function deck(B) {
-  const g = 'roofLow', { x: [x1, x2], y: [y1, y2], z, curb, rail } = DECK, top = z + rail, c = curb + 0.1;
+// Deck over the garage, out to `y2`. A low curb hides the top of the skirt roof and carries the railing.
+function deck(B, y2) {
+  const g = 'roofLow', { x: [x1, x2], y: [y1], z, curb, rail } = DECK, top = z + rail, c = curb + 0.1;
   B.box(g, 'concreteLight', x1 - 0.02, x2, y1 - 0.4, y2 - 0.1, z - 0.22, z);
   B.box(g, 'brick', x2, x2 + BRICK, y1, y2, CEIL, curb); B.box(g, 'trim', x1, x2, y2 - 0.15, y2, CEIL, curb);
   B.box(g, 'trim', x1, x2 + BRICK + 0.05, y2 - 0.27, y2 + 0.08, curb, c); B.box(g, 'trim', x2 - 0.05, x2 + BRICK + 0.05, y1, y2 - 0.27, curb, c);
@@ -460,7 +460,7 @@ export function createHouse(materials) {
     columns(B, o.columnStyle, (x, y, z) => lantern(B, 'site', x, y, z));
     B.section('garage roof', [o.deck, o.shortEave, P.garage.doors], () => {
       // The garage roof reaches the front of the house, 5 ft past the garage doors, or stops 1 ft past them like the other low roofs.
-      shed(B, [32.9, 56.35], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B);
+      shed(B, [32.9, 56.35], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B, P.over.back);
       const [[a1], [, b2]] = P.garage.doors; for (const x of [(32.92 + a1 - 0.2) / 2, (b2 + 0.2 + 56) / 2]) lantern(B, 'f1', x, 47, GARAGE_FLOOR + 6.3);
     });
     B.section('dining roof', [P.d, P.dz], () => {

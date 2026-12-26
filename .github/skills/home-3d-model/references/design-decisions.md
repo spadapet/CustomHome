@@ -147,7 +147,7 @@ anything under "Removed or rejected".
 - **Short garage roof overhang:** the `shortEave` option, off by default, asked for by the owner to get under the building coverage limit. He asked for the minimum;
   1 ft, like the low roof at the back, was chosen here. The top of the roof stays, so it gets a little steeper, and the downspouts move back with its edge.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
-  furniture removed. When it is off, its door becomes a window matching the other side.
+  furniture removed. With `shortEave` its front moves back 4 ft too, as he asked, which keeps the slope of the roof before it. When it is off, its door becomes a window matching the other side.
 
 ## Windows and doors
 
