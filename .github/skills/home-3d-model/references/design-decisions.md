@@ -147,7 +147,8 @@ anything under "Removed or rejected".
   electric companies have to approve the places.
 - **Hose bibs:** three, asked for by the owner; the places were chosen here: beside the garage, on the wall that faces it, for the front; on the left side just past the chimney, for that side and the
   patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. Each is 19" up, level with the first floor's joists, with basement behind it, so the pipes stay
-  inside. They are meant to be frost-free, with vacuum breakers. No hoses are drawn.
+  inside. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal
+  wall rack, joined to it, as the owner asked: to the side of the front and left ones, and right above the garden one, because an air conditioner is beside it.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the
