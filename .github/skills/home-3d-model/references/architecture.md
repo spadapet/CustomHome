@@ -88,6 +88,7 @@ These have their own coordinates. Check them after moving a wall:
 - `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` off removes one; `slits` in `plan.js` are the windows without wells). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`), or is split around them and `BED_WELL` (`layout` in `garden.js`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
 - `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio at either height, and the heater in the porch ceiling (`roofLow`).
+- `firewood.js`: the firewood rack and its split logs, also in group `base`. Each log takes the space nearest its middle, so none overlap.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
   during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and

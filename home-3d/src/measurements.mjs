@@ -6,6 +6,7 @@ import { BRICK, CEIL, GARAGE_FLOOR, GRADE, LOT, PATIO, STREET, STUD } from './pl
 import { HIGH, REACH, SHELF } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, PAVED, SIDE_WALK, STRIP, YARD } from './fence.js';
+import { RACK } from './firewood.js';
 import { garden } from './garden.js';
 import { wellsOf } from './wells.js';
 import { units } from './airconditioners.js';
@@ -176,6 +177,7 @@ ${facts([
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
     ['Pavers along the fence', `${feet(STRIP.wide)} wide around the back yard`],
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
+    ['Firewood rack', `${inch(RACK.wide)} wide, ${inch(RACK.deep)} deep, ${inch(RACK.high)} high`],
     ['Two air conditioners', (({ size, wall, apart }) => `${by(size, size)} each, ${inch(wall)} from the brick and ${inch(apart)} apart`)(units(P))],
     ['Basement window wells', wellsOf(P).map((w) => `${by(w.b - w.a - 0.7, w.out - 0.35)} inside${w.ladder ? ', with a ladder' : ''}`).join('<br>')],
     ['Garage doors', `${m.doors.filter((d) => d.kind === 'garage').length}, ${doorSize(m.doors.find((d) => d.kind === 'garage'))} each`],

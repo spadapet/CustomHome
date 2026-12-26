@@ -115,6 +115,8 @@ anything under "Removed or rejected".
   goes through it. It hinges on the fence side and opens clear of the walk. Height and material were
   chosen here; no survey or local rule has been checked. Garbage, recycling and
   yard waste cans stand along the wall behind the garage's side door, on the back yard side, as asked.
+- **Firewood rack:** the owner's pick, the Anleolife 8 ft rack with a hardtop roof (Amazon B0HCZ7XY1Y), against the garage side fence just behind the gate, where he circled it.
+  98" wide, 18" deep and 51" high from the listing; the eave and shelf heights are read from its photo. No city rule on storing firewood has been checked.
 - **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color
