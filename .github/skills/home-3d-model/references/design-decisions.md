@@ -66,10 +66,13 @@ anything under "Removed or rejected".
 - **Garden:** vegetables, not flowers: the owner grows cucumbers, green beans, snap peas and the
   like. It fills the back corner between the downspout and the dining room, where he drew it:
   4'-9" deep, dark soil, a low limestone curb. Those three climb cedar trellises that stop below
-  the sink and pantry windows, with stepping stones between them for picking. The low crops in front
-  (zucchini, peppers, basil, carrots, lettuce) were chosen here, and only low ones go by the
-  dining room's side window. The basement bedroom's window well sits between two beds, with
-  pavers in front of it, so that the way out is never planted over.
+  the sink and pantry windows, and can be picked from the pavers. The low crops in front
+  (zucchini, peppers, basil, carrots, lettuce) were chosen here. It is
+  now two smaller beds, cucumbers and beans by the dining room and peas at the corner, because the
+  basement bedroom's window well and the air conditioners sit between them.
+- **Air conditioners:** two, right beside that window well as the owner asked, on the garage side of it: under the pantry
+  window, away from the dining room and the kitchen sink. 15" from the brick, 2 ft apart, 1 ft from the well and the bed,
+  nothing above. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
   5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.

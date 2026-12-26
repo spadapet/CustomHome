@@ -72,6 +72,13 @@ test('Each basement window has a well, deep enough to climb out where there is a
   assert.ok(measure().rooms.some(({ name, windows: list }) => name === 'Bedroom 5' && list.some((w) => WELLS.some((k) => k.ladder && k.sill === w.s))));
 });
 
+test('The air conditioners have room to breathe and stay clear of the way out of the basement', options, async () => {
+  const [{ UNITS, AC_END }, { BED_WELL }, { garden }, { measure }] = await Promise.all(['airconditioners.js', 'wells.js', 'garden.js', 'measure.mjs'].map(load));
+  assert.ok(UNITS.wall >= 1 && UNITS.apart >= 2 && UNITS.at[0] - BED_WELL.b >= 1);
+  assert.ok(garden(measure().P).beds.every((wide) => wide > 3));
+  assert.ok(54.6 - garden(measure().P).beds[1] - AC_END >= 1 - 1e-6);
+});
+
 test('Closet doors open out of the closet', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /closet/i.test(name))) {

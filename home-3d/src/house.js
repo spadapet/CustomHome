@@ -13,6 +13,7 @@ import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { vegetables, gardenPath } from './garden.js';
+import { airConditioners } from './airconditioners.js';
 import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
 import { hallBeams } from './hall.js';
@@ -450,7 +451,7 @@ export function createHouse(materials) {
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [o.stairs, P.d, P.dz, P.py, P.bay3, P.bay4, P.bay5], () => { ceilings(B, o, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [o.wrapWalk], () => yard(B, o.wrapWalk)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('patio', [P.d, P.dz], () => patio(B, P)); B.section('garden path', [P.d, P.dz], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz], () => vegetables(B, P));
+    B.section('lawn', [P.d, P.dz], () => lawn(B, P)); B.section('yard', [o.wrapWalk], () => yard(B, o.wrapWalk)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('air conditioners', [], () => airConditioners(B)); B.section('patio', [P.d, P.dz], () => patio(B, P)); B.section('garden path', [P.d, P.dz], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);
     B.section('porch', [], () => {
