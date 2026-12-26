@@ -54,8 +54,7 @@ function recRoom(B, F, { d, dz, int0 }) {
     F.bookcase(31.59, 10.2, LEFT, { w: 7, h: 2.8, rows: 2, cols: 3, seed: 81 }); F.art(spot(31.59, 8.6, LEFT), 'sea', 2.6, 1.9, 5.3); F.art(spot(31.59, 11.8, LEFT), 'hills', 2.6, 1.9, 5.3);
     arcade(B, spot(31.59, 15.8, LEFT), 'denim', 'apple'); arcade(B, spot(31.59, 18.5, LEFT), 'charcoal', 'lemon');
     foosball(B, F, spot(24.6, 12.2, RIGHT)); stations(B, F);
-    F.rug(26.6, 31.4, 35.4, 39.8, 'moss', 'charcoal'); beanbag(B, spot(30.2, 38.6, -2.5), 'denim'); beanbag(B, spot(27.9, 38.2, 2.9), 'rust'); F.bookcase(24.4, 40.05, REAR, { w: 3.2, h: 4.6, rows: 3, seed: 83, kids: true }); F.art(spot(29.2, 40.05, REAR), 'arches', 2.6, 2.2, 5.4);
-    F.bench(18.8, 40.05, REAR, 4, 'leather'); F.art(spot(18.8, 40.05, REAR), 'hills', 3, 2, 5.4);
+    F.bookcase(20, 40.05, REAR, { w: 3.2, h: 4.6, rows: 3, seed: 83, kids: true }); F.bench(15.6, 40.05, REAR, 4, 'leather'); F.art(spot(15.6, 40.05, REAR), 'hills', 3, 2, 5.4);
   });
   B.section('game table', [dz], () => {
     const s = spot(23.1, dz - 1.7); F.rug(18.2, 28, dz - 3.9, dz + 0.8, 'charcoal', 'linen');
@@ -91,8 +90,6 @@ function arcade(B, s, side, trim) {
   solid(inner, -1.02, 1.02, 'matteBlack'); for (const e of [-1, 1]) solid(outline, e * 1.07 - 0.05, e * 1.07 + 0.05, side); s.round('glow', -1, 1, 1.72, 1.75, 5.2, 5.72, 0.01); s.round(trim, -0.75, 0.75, 1.75, 1.765, 5.34, 5.58, 0.005);
   s.beam('screen', [0, 1.6, 3.55], [0, 1.31, 4.75], 1.7, 0.03); for (const e of [-0.55, 0.45]) { s.beam('bar', [e, 1.98, 3.28], [e, 1.98, 3.56], 0.035); s.ball('apple', e, 1.98, 3.6, 0.075); for (const [k, m] of [[0.22, trim], [0.38, 'pearl']]) s.rod(m, e + k, 1.95, 3.26, 3.32, 0.055, 14); } s.box('dark', -0.45, 0.45, 2.02, 2.04, 1.2, 2.2); for (const e of [-0.2, 0.2]) s.box('glow', e - 0.05, e + 0.05, 2.04, 2.05, 1.8, 1.95);
 }
-
-function beanbag(B, s, m) { B.slim(() => { s.lathe(m, 0, 0, 0, [[0.001, 0], [1.1, 0], [1.32, 0.12], [1.45, 0.4], [1.42, 0.72], [1.25, 1], [0.9, 1.18], [0.4, 1.22], [0.001, 1.2]], 32); s.put(m, new THREE.SphereGeometry(1, 28, 18).scale(1.12, 1.05, 0.62).rotateX(-0.28), 0, -0.72, 1.35); s.sit(0, 0.25, 1.35, [1.7, 0], -0.35); }); }
 
 function bedroom(B, F, o) {
   const { spot } = F;
