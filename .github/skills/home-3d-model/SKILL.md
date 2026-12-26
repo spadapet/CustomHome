@@ -92,6 +92,7 @@ commit so the next session starts with the truth.
 | `lights.js` | Outside lanterns and floodlights |
 | `cameras.js` | Security cameras: their places, aims and shape |
 | `hosebibs.js` | The three hose bibs |
+| `meters.js` | Gas and electric meters |
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `firewood.js` | Firewood rack behind the garage side's gate |
 | `lot.js` | Lawn, lot line, sidewalk and street |

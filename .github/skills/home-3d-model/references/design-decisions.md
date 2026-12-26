@@ -142,6 +142,9 @@ anything under "Removed or rejected".
   window; and on the right, near the front and rear corners, looking toward each other over the side door and the garbage cans. He wants all of the outside covered. The aims came from a search, and a
   test checks that a person's chest is in view on nearly all of the lot, with 105° lenses. What is missed is mostly right under the garage one, close to the walls, and just outside the left gate,
   which the fence hides from there. Black bullet cameras were chosen here.
+- **Meters:** the owner drew the two places, on the left wall under the front window. The order was chosen here: electric nearer the gate, gas nearer the street, because the half of the window nearer the gate opens and the
+  gas regulator's vent should be 3 ft from it and from the electric meter. The electric one is 3'-6" up, DTE's height for underground service, and the basement's panel is behind the same wall. Gas and
+  electric companies have to approve the places.
 - **Hose bibs:** three, asked for by the owner; the places were chosen here: beside the garage, on the wall that faces it, for the front; on the left side just past the chimney, for that side and the
   patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. Each is 19" up, level with the first floor's joists, with basement behind it, so the pipes stay
   inside. They are meant to be frost-free, with vacuum breakers. No hoses are drawn.
