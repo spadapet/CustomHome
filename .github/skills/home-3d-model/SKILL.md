@@ -69,7 +69,7 @@ Read what the task needs:
    rerun just the suite that failed. Pages the change does not touch need no tests.
 
    ```powershell
-   node .github\skills\home-model-editing\scripts\check-model.cjs measurements home-3d-walking home-3d-designs home-3d-settings home-3d-colors
+   node .github\skills\home-model-editing\scripts\check-model.cjs measurements home-3d-walking home-3d-designs home-3d-settings home-3d-colors home-3d-cameras
    git diff --check
    ```
 
@@ -90,6 +90,7 @@ commit so the next session starts with the truth.
 | `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
 | `gutters.js` | Gutters and downspouts |
 | `lights.js` | Outside lanterns and floodlights |
+| `cameras.js` | Security cameras: their places, aims and shape |
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `firewood.js` | Firewood rack behind the garage side's gate |
 | `lot.js` | Lawn, lot line, sidewalk and street |

@@ -137,6 +137,10 @@ anything under "Removed or rejected".
 - **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: one at the rear and one on each side above the
   egress windows. His picture of the kind he wants did not come through, so the look was chosen here. The side ones are above the family room's and pantry's
   windows, about 11 ft up; the rear one is beside the dining room window, at the patio end, because there is no room above that window. No motion sensors drawn.
+- **Security cameras:** eight, wired, as the owner asked: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it moves with the
+  `shortEave` option); and two each on the rear, the left and the right, one for each direction. He wants all of the outside covered. A test checks that a person's chest is in view on nearly all of the
+  lot, with 105° lenses; what is missed is mostly right under the garage and back porch ones. The side pairs are by the gates, because the fence hides ground from any other place. The rear left one is under
+  the back porch's corner. Black bullet cameras were chosen here.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the
