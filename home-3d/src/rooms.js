@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, DECK } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies } from './mudroom.js';
@@ -19,7 +19,6 @@ export function rooms(B, P, o) {
   second(B, pieces(B, 'furn2', FLOOR2, o.hardware), P, o);
   B.section('porch chairs', [], () => porch(B, pieces(B, 'furn', PORCH, o.hardware)));
   patioFurniture(B, P, o);
-  if (o.deck) B.section('deck furniture', [], () => deck(pieces(B, 'furn2', DECK.z, o.hardware)));
 }
 
 // Row of base cabinets under a stone top. Each part is [from, to, kind, count].
@@ -307,8 +306,4 @@ function rocker(B, s, m, cushion, pillow) {
     for (const z of [1.5, 3.5]) s.beam(m, [-w, back(z), z], [w, back(z), z], 0.08, z > 3 ? 0.3 : 0.14); for (let i = 0; i < 7; i++) { const u = -0.72 + i * 0.24; s.beam(m, [u, back(1.5), 1.5], [u, back(3.42), 3.42], 0.13, 0.05); }
     s.soft(cushion, -0.78, 0.78, 0.72, 2.12, 1.28, 1.56, 0.08, 0.04, -0.09); s.toss(pillow, 0, 0.78, 1.55, 0.95, -0.28); s.sit(0, 1.25, 1.56, [1.35, 0], -0.2);
   });
-}
-function deck(F) { // seating outside the loft door
-  F.rug(38.4, 47.4, 35.6, 42.6, 'couch', 'charcoal'); F.sofa(42.9, 43.2, REAR, { w: 7, d: 2.9, n: 3, m: 'linen', accents: ['rust', 'moss', 'rust'] });
-  for (const [x, turn] of [[40.2, 0.9], [45.6, 2.2]]) F.swivel(x, 37.2, DECK.z, turn, 'moss'); sideTable(F, F.spot(42.9, 37)); F.tree(48.9, 42.9, 5.5, 'crock'); F.tree(36.9, 42.9, 5, 'crock');
 }

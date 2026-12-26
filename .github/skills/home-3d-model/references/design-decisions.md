@@ -135,8 +135,8 @@ anything under "Removed or rejected".
   so that the landing is larger, for shoes: about 3'-8" by 5'-10", with the door swinging out over it. Two treads and three 6" risers go down along its whole left side;
   its yard side drops about 18". The table and the heater move left there, to keep 3 ft clear at the foot of the steps. The garage roof reaches out 5 ft, in line with the
   house front. No trees outside.
-- **Deck above the garage:** an option, off by default, solid concrete. When it
-  is off, its door becomes a window matching the other side.
+- **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
+  furniture removed. When it is off, its door becomes a window matching the other side.
 
 ## Windows and doors
 
