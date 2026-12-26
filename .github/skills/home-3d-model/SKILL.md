@@ -82,7 +82,7 @@ commit so the next session starts with the truth.
 | `gutters.js` | Gutters and downspouts |
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `lot.js` | Lawn, lot line, sidewalk and street |
-| `patio.js` | Picnic table, grill and heater |
+| `patio.js` | Small table with two chairs, grill and heater |
 | `garden.js` | Vegetable garden and the walkway around the back corner |
 | `airconditioners.js` | The two air conditioners behind the kitchen |
 | `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |

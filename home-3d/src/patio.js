@@ -1,27 +1,39 @@
 import * as THREE from 'three';
-import { CEIL, PATIO } from './plan.js';
+import { CEIL, PATIO, PAVER } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 
-const { FRONT, REAR } = FACING, FLOOR = -0.3; // height of the patio
+const { FRONT } = FACING;
 const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.ops.some((q) => q.kind === 'glassDoor')).ops[0]; return (a + b) / 2; }, TABLE_Y = -3.9; // centered on the family room window
 
 export function patioFurniture(B, P, o) {
-  B.section('patio furniture', [P.d], () => { const F = pieces(B, 'furn', FLOOR, o.hardware); picnicTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
+  B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
   B.section('patio heater', [P.d], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(tableX(P), TABLE_Y, FRONT)));
 }
 
-// Cedar table, 6 ft long, with a bench along each side.
-function picnicTable(B, F, x, y) {
-  const s = F.spot(x, y), L = 3, m = 'cedar', d = 'cedarDark';
+// Round table, 30 inches across, and two armchairs turned a little toward the yard. Black metal frames with cedar slats.
+function smallTable(B, F, x, y) {
+  const s = F.spot(x, y), R = 1.25, m = 'matteBlack', n = 7, w = (2 * R) / n;
   B.slim(() => {
-    for (let i = -2; i <= 2; i++) s.beam(m, [-L, i * 0.5, 2.4], [L, i * 0.5, 2.4], 0.48, 0.12);
-    for (const e of [-1, 1]) {
-      for (const v of [1.73, 2.19]) s.beam(m, [-L, e * v, 1.41], [L, e * v, 1.41], 0.44, 0.12);
-      const u = e * 2.1; s.beam(d, [u, -1.15, 2.27], [u, 1.15, 2.27], 0.13, 0.14); s.beam(d, [u, -2.38, 1.24], [u, 2.38, 1.24], 0.13, 0.22);
-      for (const k of [-1, 1]) s.beam(d, [u - e * 0.13, k * 0.55, 2.3], [u - e * 0.13, k * 1.75, 0.02], 0.13, 0.3); s.beam(d, [u - e * 0.2, 0, 1.24], [e * 0.6, 0, 2.3], 0.13, 0.2);
-      const b = F.spot(x, y + e * 1.96, e > 0 ? REAR : FRONT); for (const k of [-2, 0, 2]) b.sit(k, 0, 1.47, [1.25, 0], 0.05);
+    for (let i = 0; i < n; i++) { // slats cut to the circle
+      const a = -R + i * w + 0.012, b = a + w - 0.024, g = new THREE.Shape(), arc = Array.from({ length: 7 }, (_, k) => { const u = a + ((b - a) * k) / 6; return [u, Math.sqrt(R * R - u * u)]; });
+      for (const [k, [u, v]] of [...arc, ...arc.map(([u, v]) => [u, -v]).reverse()].entries()) k ? g.lineTo(u, v) : g.moveTo(u, v);
+      s.put('cedar', new THREE.ExtrudeGeometry(g, { depth: 0.08, bevelEnabled: false }).rotateX(-Math.PI / 2), 0, 0, 2.34, false);
     }
+    s.lathe(m, 0, 0, 2.3, [[R - 0.06, 0], [R + 0.03, 0], [R + 0.03, 0.125], [R, 0.125]], 48); s.rod(m, 0, 0, 0.12, 2.32, 0.075, 16);
+    for (const t of [0, 1, 2, 3].map((k) => (k * Math.PI) / 2 + Math.PI / 4)) { const c = Math.cos(t), e = Math.sin(t); s.beam(m, [0, 0, 0.2], [c * 0.85, e * 0.85, 0.04], 0.09, 0.07); s.beam(m, [0, 0, 2.27], [c * 1.1, e * 1.1, 2.31], 0.06, 0.05); }
+    for (const [u, v] of [[-1.68, 0.5], [1.68, 0.5]]) armchair(F.spot(x + u, y + v, Math.atan2(-u, -v)));
   });
+}
+function armchair(s) {
+  const m = 'matteBlack', w = 0.86, back = (z) => -0.72 - (z - 1.3) * 0.17;
+  for (const e of [-w, w]) {
+    s.beam(m, [e, 0.72, 0], [e, 0.72, 2.12], 0.09); s.beam(m, [e, -0.8, 0], [e, -0.72, 1.3], 0.09); s.beam(m, [e, -0.72, 1.28], [e, back(2.95), 2.95], 0.09);
+    s.beam(m, [e, -0.72, 1.25], [e, 0.72, 1.25], 0.07, 0.1); s.beam(m, [e, back(2.09), 2.09], [e, 0.76, 2.09], 0.08, 0.06); s.round('cedar', e - 0.12, e + 0.12, -0.78, 0.84, 2.12, 2.19, 0.02);
+  }
+  for (const v of [-0.72, 0.72]) s.beam(m, [-w, v, 1.25], [w, v, 1.25], 0.07, 0.1); s.beam(m, [-w, back(2.92), 2.92], [w, back(2.92), 2.92], 0.07, 0.07);
+  for (let i = 0; i < 6; i++) s.beam('cedar', [-w + 0.03, -0.6 + i * 0.24, 1.31], [w - 0.03, -0.6 + i * 0.24, 1.31], 0.2, 0.05);
+  for (let i = 0; i < 5; i++) { const z = 1.72 + i * 0.27; s.beam('cedar', [-w + 0.03, back(z) + 0.01, z], [w - 0.03, back(z) + 0.01, z], 0.05, 0.2); }
+  s.soft('linen', -0.76, 0.76, -0.66, 0.74, 1.34, 1.58, 0.08, 0.04); s.sit(0, -0.3, 1.58, [1.5, 0], -0.1);
 }
 
 // Gas grill on a cart, with a shelf on each side.
