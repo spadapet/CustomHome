@@ -10,7 +10,7 @@ export function hallOpening(B, ceil) {
   B.prism('f1', 'plaster', [[a, z], [a + CLIP, HEAD], [b - CLIP, HEAD], [b, z], [b, ceil], [a, ceil]], ...BACK); B.box('cap1', 'cap', a, b, ...BACK, ceil, ceil + 0.03);
 }
 
-export function hallBeams(B, ceil) { for (const y of [44.2, 48.9]) B.box('lids', 'stainAcross', X[0], X[1], y - 0.25, y + 0.25, ceil - 0.4, ceil); }
+export function hallBeams(B, ceil) { for (const y of [44.2, 48.9]) B.box('lids', 'beamWood', X[0], X[1], y - 0.25, y + 0.25, ceil - 0.4, ceil); }
 
 // `wall` is a spot on the wall across from the library, with u measured along it and v out from it.
 export function hall(F, wall, light) {

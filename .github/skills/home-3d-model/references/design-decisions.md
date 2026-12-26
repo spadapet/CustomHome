@@ -210,11 +210,12 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
   63" x 31 1/2"), each against a different wall so they face different
   directions, two monitors each; an elliptical, loveseat and rug. No plant.
-- **Entry:** after the owner's photo: three tall wall frames, two dark beams, a two-tier
+- **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
   brass and ribbed glass light, a clipped-corner opening at the back, and dark wood
-  library doors with square black pulls. The hardwood floor stays: the owner does not
+  library doors with square black pulls, in white trim like every other door (the owner
+  dropped the dark trim and dark beams). The hardwood floor stays: the owner does not
   want the photo's tiles. Leather bench and one picture; no mirror, rug, basket, table or lamp.
-  The beams and library doors keep their stain when the front door color changes.
+  The beams and library doors keep their own wood when the front door color changes.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
   to the mud room door clear. Five bikes on the floor of the back storage, two

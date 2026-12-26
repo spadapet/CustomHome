@@ -132,20 +132,13 @@ function exterior(B, group, w, base, z1, z2) {
   }
 }
 
-// Plain dark wood trim, as around the library doors.
-function stainedCasing(put, { a, b, s, h }, jamb) {
-  const w = 3 / 12, t = 0.02, d = 1 / 16;
-  put(a - w, a, 0, d, s, h + w, 'stain'); put(b, b + w, 0, d, s, h + w, 'stain'); put(a, b, 0, d, h, h + w, 'stainAcross');
-  put(a, a + t, -jamb, d, s, h, 'stain'); put(b - t, b, -jamb, d, s, h, 'stain'); put(a + t, b - t, -jamb, d, h - t, h, 'stainAcross');
-}
-
 function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
   const lifted = ops.map((o) => ({ ...o, s: o.s + base, h: o.h + base }));
   wall(B, group, 'plaster', axis, c1, c2, a, b, base, base + CEIL, lifted);
   const cap = 'cap' + group[1];
   axis === 'x' ? B.box(cap, 'cap', a, b, c1, c2, base + CEIL, base + CEIL + 0.03) : B.box(cap, 'cap', c1, c2, a, b, base + CEIL, base + CEIL + 0.03);
   for (const o of lifted) {
-    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) (o.stained && dir > 0 ? stainedCasing : casing)((p, q, r, u, z, y, mat = 'casing') => {
+    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) casing((p, q, r, u, z, y, mat = 'casing') => {
       const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
       axis === 'x' ? B.box(group, mat, p, q, d, e, z, y) : B.box(group, mat, d, e, p, q, z, y);
     }, o, jamb, base);
