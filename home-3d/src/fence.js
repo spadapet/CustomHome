@@ -8,7 +8,7 @@ export const YARD = { left: LEFT_X, right: RIGHT_X, back: BACK_Y, high: HIGH };
 export const PAVED = RIGHT_X - 0.09; // the side pavers run up to the fence
 // Pavers 2 ft wide along the inside of the fence, so that a mower stays clear of it. `outer` is at the boards and `inner` at the grass.
 export const STRIP = { wide: 2, outer: { left: LEFT_X + 0.09, right: PAVED, back: BACK_Y + 0.09, front: LEFT_Y - 0.09 } };
-STRIP.inner = { left: STRIP.outer.left + STRIP.wide, right: PAVED - STRIP.wide, back: STRIP.outer.back + STRIP.wide, front: STRIP.outer.front - STRIP.wide };
+STRIP.inner = { left: STRIP.outer.left + STRIP.wide, right: PAVED - STRIP.wide, back: STRIP.outer.back + STRIP.wide };
 // The right gate is two leaves beside the garage, just behind the downspout. The left one is beside the house, across the side walk.
 export const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66, pair: true }, { y: LEFT_Y, a: -4.55, b: -0.55 }];
 export const SIDE_WALK = 4.8; // width of the walk along the left side of the house

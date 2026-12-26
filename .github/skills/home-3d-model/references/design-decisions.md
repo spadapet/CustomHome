@@ -84,14 +84,15 @@ anything under "Removed or rejected".
   With `sideEgress` off they are right beside the window well, on the garage side of it, by the pantry
   window. 15" from the brick and the dining room, 2 ft apart, about 1 ft from the well and the bed,
   nothing above. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
-- **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
+- **Walkway to the back porch:** the side pavers turn the corner, pass the garden
   4 ft wide (5'-9" with `sideEgress` off) and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.
 - **Pavers along the fence:** 2 ft wide around the whole back yard, both sides and the back, so that
-  the owner can mow without hitting the fence. Inner corners are rounded for the mower. On the left
-  a strip of grass with three small shrubs stays between them and the walkway.
+  the owner can mow without hitting the fence. On the left
+  they join the walkway, so that side is all pavers behind the gate; the owner crossed out the strip of grass and shrubs there.
+- **Paver corners:** all square, front and back. The owner did not want curved ones. Only the garden bed's curb is still rounded.
 - **Left side walkway:** pavers follow the left wall through the gate and join the back porch's
-  steps. At the front they curve around the porch, in front of the shrubs, to the front walk, as
+  steps. At the front they turn around the porch, in front of the shrubs, to the front walk, as
   the owner drew it (the `wrapWalk` option, on by default). Turned off, they end at his earlier
   idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide.
 - **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
@@ -116,7 +117,7 @@ anything under "Removed or rejected".
   between the garage doors.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
   its bottom 44" above the porch. Kind, size and side were chosen here.
-- **Site:** the walkway turns to the driveway. A curved walk runs from the
+- **Site:** the walkway turns to the driveway. A walk runs from the
   garage side door to the front driveway. The back porch has no columns and has
   steps on all open sides. The `walkSteps` option, off by default, keeps only the ones at the end of the walkway behind the house, cut to its
   width where the owner drew the line. The other two edges then drop about 18" to the grass and the left pavers, which run up to the porch. The garage roof reaches out 5 ft, in line with the

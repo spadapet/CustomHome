@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { CX, CY } from './builder.js';
 import { BRICK, GRADE, PATIO } from './plan.js';
-import { PAVED, SIDE_WALK, STRIP } from './fence.js';
+import { PAVED, STRIP } from './fence.js';
 import { dice } from './shapes.js';
 import { BED_WELL } from './wells.js';
 import { diningWall, units } from './airconditioners.js';
@@ -18,18 +18,15 @@ export const garden = (P) => { const { START, NEAR, FRONT } = layout(P), { wall,
 const slab = (B, mat, shape, z1, z2) => { const g = new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 16 }); g.rotateX(Math.PI / 2); g.translate(-CX, z2, -CY); B.add(G, mat, g); };
 
 export function gardenPath(B, P) {
-  const { START, NEAR, FRONT } = layout(P), { wall, face, steps } = place(P), s = new THREE.Shape(), r = -OUTER - 0.5;
-  s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, -0.5); s.absarc(PAVED - r, -0.5, r, 0, -Math.PI / 2, true); s.lineTo(steps, OUTER); s.lineTo(steps, face);
+  const { START, NEAR, FRONT } = layout(P), { wall, face, steps } = place(P), s = new THREE.Shape();
+  s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, OUTER); s.lineTo(steps, OUTER); s.lineTo(steps, face);
   s.lineTo(wall, face); // then to the wall below the air conditioners, and around the well
   const { a, b, out } = BED_WELL, e = 0.03; for (const [x, y] of NEAR ? [[wall, FRONT], [NEAR, FRONT], [NEAR, 0], [a - e, 0], [a - e, -out - e], [b + e, -out - e], [b + e, 0], [START, 0], [START, FRONT]] : [[wall, 0], [START, 0], [START, FRONT + CORNER]]) s.lineTo(x, y);
   if (!NEAR) s.absarc(START + CORNER, FRONT + CORNER, CORNER, Math.PI, Math.PI * 1.5, false);
   s.lineTo(END - CORNER, FRONT); s.absarc(END - CORNER, FRONT + CORNER, CORNER, -Math.PI / 2, 0, false);
   slab(B, 'walk', s, GRADE - 0.3, GRADE + 0.07);
-  // Along the fence, from the curve above around the back yard to the left gate. Its corners are rounded for the mower.
-  const o = STRIP.outer, i = STRIP.inner, f = new THREE.Shape(), T = 2, c = PAVED - r, q = Math.PI / 2, turn = Math.acos((i.right - T - c) / (r + T)), low = -0.5 - (r + T) * Math.sin(turn), k = (-SIDE_WALK - i.left) / 2;
-  f.moveTo(PAVED, -0.5); f.absarc(c, -0.5, r, 0, -turn, true); f.absarc(i.right - T, low, T, Math.PI - turn, 0, true); f.lineTo(i.right, i.back + T); f.absarc(i.right - T, i.back + T, T, 0, -q, true);
-  f.lineTo(i.left + T, i.back); f.absarc(i.left + T, i.back + T, T, -q, -2 * q, true); f.lineTo(i.left, i.front - k); f.absarc(i.left + k, i.front - k, k, 2 * q, 0, true); f.lineTo(-SIDE_WALK, o.front);
-  f.lineTo(o.left, o.front); f.lineTo(o.left, o.back); f.lineTo(o.right, o.back);
+  // Along the fence, from the corner above around the back yard to the left gate.
+  const o = STRIP.outer, i = STRIP.inner, f = new THREE.Shape([[PAVED, OUTER], [i.right, OUTER], [i.right, i.back], [i.left, i.back], [i.left, o.front], [o.left, o.front], [o.left, o.back], [o.right, o.back]].map(([x, y]) => new THREE.Vector2(x, y)));
   slab(B, 'walk', f, GRADE - 0.3, GRADE + 0.07);
 }
 
