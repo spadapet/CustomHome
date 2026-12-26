@@ -59,13 +59,16 @@ const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) 
 // The furnace room's wall carries straight on to the right side of the house, as marked on the plan, which makes one big storage room of everything in front of it.
 // High basement windows on the left, around the given middles, between the walk outside and the ceiling: one in the bath, and a row in the rec room when it has no egress window.
 // The outer two of the row are below the middles of the family room's windows.
-const slits = (o) => [...(o.recEgress ? [] : [-6.7, 6.7].map((k) => HEARTH + k)), 35.5].map((c) => ({ ...win(c - 1.5, c + 1.5, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true }));
+const slit = (c) => ({ ...win(c - 1.5, c + 1.5, 1, GRADE + 0.13 - FLOOR0, CEIL), slit: true });
+const slits = (o) => [...(o.recEgress ? [] : [-6.7, 6.7].map((k) => HEARTH + k)), 35.5].map(slit);
+const gameSlits = (d) => [-3, 3].map((k) => slit(24.085 - d + k)); // two in the game area's rear wall, below the outer units of the dining room's window
+const above = (list) => list.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })); // as holes in the first floor's wall, which covers the foundation
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
     at('N', 0.34, 0.33, 51.66, [...(o.recEgress ? [egress(3.3, 5.95, 1)] : []), ...slits(o)]),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
-    at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
+    at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d, gameSlits(d)), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
     at('E', 0.33, 31.09 - d, 55.66, o.sideEgress ? [] : [egress(36.7, 40.8, 2)], { e0: -0.92 }),
     at('S', 55.66, 0.33, 9.58, o.sideEgress ? [egress(2.9, 7, 2)] : []), at('W', 9.58, 45.5, 55.66, [], inner), at('S', 46.08, 9, 22.08, [], inner), at('W', 22.08, 32, 46.08, [], inner), at('S', 32.58, 21.5, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
   ], [
@@ -99,10 +102,10 @@ export function buildPlan(o) {
   const landing = win(24.33, 28.84, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits(o).map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: above(slits(o)), ops: [win(HEARTH - 8.45, HEARTH - 4.95), win(HEARTH + 4.95, HEARTH + 8.45), landing, opens(win(33.42, 35.42, 1, 4)), opens(win(41.25, 47.74, 2))] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [opens(win(2.85 - rear, Math.min(11.85 - rear, 12.35 - d), 3), SIDES), { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8 }] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
-    { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.59 - d, 3)] },
+    { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, low: above(gameSlits(d)), ops: [win(19.58 - d, 28.59 - d, 3)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.5)), opens(win(44.33, 50.66, 2, 3.5))] },
     // The garage has high fixed windows, 6 ft by 2 ft, with their tops in line with the other windows on this floor.

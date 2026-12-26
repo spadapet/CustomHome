@@ -38,6 +38,7 @@ anything under "Removed or rejected".
 - **Windows:** the rec room and bedroom windows are ways out (sill 3'-6", well 36" clear, ladder, grate that
   opens from inside); the bath's (`slits`) has no well, as the owner asked, so it is a fixed strip about 6" high
   between the walk outside and the ceiling. The bedroom's well on the side sits in the pavers behind the cans, under a flat grate, with over 6 ft beside it. A taller one needs a shallow well or lower ground. The builder should confirm all of it.
+  The game area's rear wall has two strips like it, below the outer units of the dining room window, where the owner marked them.
   With `recEgress` off, the rec room's way out and its well are replaced by two strips like the bath's, one on each side of the family room fireplace's
   brick bump-out. The owner had two more under the bump-out removed so that it reaches the ground.
 - The finished part counts in the whole-house total; the storage and furnace room does not.

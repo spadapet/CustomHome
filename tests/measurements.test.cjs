@@ -68,6 +68,7 @@ test('Each basement window has a well deep enough to climb out, or is above the 
     const { P, rooms, windows: every } = measure({ sideEgress, recEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
     assert.equal(windows.length, wells.length);
     assert.equal(rooms.find(({ name }) => name === 'Rec room').windows.filter(({ s }) => FLOOR0 + s >= GRADE + 0.1).length, recEgress ? 0 : 2, 'two high windows take the place of the way out');
+    assert.equal(rooms.find(({ name }) => name === 'Game area').windows.length, 2);
     assert.ok(all.length > windows.length && all.every(({ s, h }) => h > s && h <= CEIL));
     for (const { a, b, s } of windows) {
       const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
