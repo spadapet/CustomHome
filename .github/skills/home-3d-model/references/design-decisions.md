@@ -141,6 +141,9 @@ anything under "Removed or rejected".
   `shortEave` option); and two each on the rear, the left and the right, one for each direction. He wants all of the outside covered. A test checks that a person's chest is in view on nearly all of the
   lot, with 105° lenses; what is missed is mostly right under the garage and back porch ones. The side pairs are by the gates, because the fence hides ground from any other place. The rear left one is under
   the back porch's corner. Black bullet cameras were chosen here.
+- **Hose bibs:** three, asked for by the owner; the places were chosen here: beside the garage, on the wall that faces it, for the front; on the left side just past the chimney, for that side and the
+  patio; and on the dining room's side wall, next to the walkway, for the vegetable garden and the back. Each is 19" up, level with the first floor's joists, with basement behind it, so the pipes stay
+  inside. They are meant to be frost-free, with vacuum breakers. No hoses are drawn.
 - **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the

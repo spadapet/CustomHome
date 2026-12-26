@@ -13,6 +13,7 @@ import { vehicles } from './vehicles.js';
 import { gutters } from './gutters.js';
 import { lantern, rearLights } from './lights.js';
 import { cameras, securityCameras } from './cameras.js';
+import { drawHoseBibs } from './hosebibs.js';
 import { firewood } from './firewood.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { lawn, lotLine, street } from './lot.js';
@@ -460,7 +461,7 @@ export function createHouse(materials) {
       shed(B, [-0.35, 32.35 - P.d], 0.2, -5 + P.dz, -5.8 + P.dz, low, [[-0.33, 'trim'], [16.16 - P.d, 'brick'], [32.01 - P.d, 'brick']]); // dining room and back porch
       B.box('roofLow', 'trim', -0.33, 16.16 - P.d, -4.9 + P.dz, 0, CEIL - 0.04, CEIL - 0.015); // porch ceiling
     });
-    gutters(B, P, o); rearLights(B, P); house.cameras = cameras(P); securityCameras(B, house.cameras);
+    gutters(B, P, o); rearLights(B, P); house.cameras = cameras(P); securityCameras(B, house.cameras); drawHoseBibs(B, P);
     // Frieze boards under the garage and wing eaves.
     B.section('frieze', [], () => {
       B.box('f1', 'trim', 32.9, 56.05, 46.9, 47.06, 8.45, CEIL - 0.015);
