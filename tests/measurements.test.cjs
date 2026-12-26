@@ -126,6 +126,20 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
 });
 
+test('Everything flat outdoors is counted as paving or known not to be', options, async () => {
+  const [{ PAVING }, THREE, { createHouse, defaults }] = await Promise.all([load('coverage.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  // Off the lot, or standing on ground that is counted by itself, or planted. Add new paving to PAVING in coverage.js, and anything else here.
+  const other = /^((street|lot line|fence|gates|cans|firewood|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
+  const flat = ({ geometry }) => { const p = geometry.attributes.position.array; let sum = 0; for (let i = 0; i < p.length; i += 9) sum += Math.max(0, (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2])) / 2; return sum; };
+  for (const chosen of [{}, { lowPatio: true, sideEgress: false, recEgress: false, dropSteps: false }]) {
+    house.update({ ...defaults(), ...chosen }, 54, 34);
+    const names = [...house.groups.base.children, ...house.groups.site.children].filter((m) => m.geometry && flat(m) > 2).map((m) => m.name);
+    assert.ok(names.filter((name) => PAVING.test(name)).length >= 6);
+    assert.deepEqual(names.filter((name) => !PAVING.test(name) && !other.test(name)), [], 'not in the impervious coverage');
+  }
+});
+
 test('The sizes on the elevations are of the house, without the patio, and follow the dining room', options, async () => {
   const [{ dimensions }, { feet }, THREE, { createHouse, defaults }] = await Promise.all([load('dimensions.js'), load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
