@@ -282,7 +282,7 @@ export function createMaterials(aniso) {
   });
   M.shingle.side = THREE.DoubleSide;
   // Garden. Leaves and petals are flat, so they show from both sides.
-  for (const [name, hex] of [['leafDeep', '#34502c'], ['leafFresh', '#6f8f43'], ['leafSage', '#8a9a78'], ['violet', '#70619a'], ['bloomBlue', '#8b9abd'], ['bloomWhite', '#efece2'], ['bloomPink', '#c9607f'], ['plume', '#cdb98f'], ['bark', '#5b4230']]) M[name] = tinted(hex, { roughness: 1, side: THREE.DoubleSide });
+  for (const [name, hex] of [['leafVine', '#4c7034'], ['leafFresh', '#6f8f43'], ['leafPea', '#7d9a66'], ['pod', '#7da345'], ['cucumber', '#2f5427'], ['burgundy', '#5e3a3a'], ['bloomWhite', '#efece2']]) M[name] = tinted(hex, { roughness: 1, side: THREE.DoubleSide });
   M.shrub.side = THREE.DoubleSide;
   // Living room
   const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);

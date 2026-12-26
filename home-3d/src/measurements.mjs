@@ -163,7 +163,7 @@ ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], s
 <h2 id="outside">Outside</h2>
 ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
-    ['Garden', by(garden(P).long, garden(P).deep)],
+    ['Vegetable garden', by(garden(P).long, garden(P).deep)],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
