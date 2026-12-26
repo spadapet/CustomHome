@@ -84,7 +84,8 @@ These have their own coordinates. Check them after moving a wall:
   functions of a place and a size, set out by `row`.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
-  during a walk. `PAVED` is where the side pavers end.
+  during a walk. `PAVED` is where the side pavers end, and
+  `SIDE_WALK` the width of the left walkway. `NOTCH` in `house.js` is the cut in the porch for its side steps.
 
 ## Doors and appliances
 

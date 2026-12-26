@@ -6,8 +6,9 @@ import { pieces } from './pieces.js';
 const LEFT_X = -9.09, RIGHT_X = 65.84, BACK_Y = -35, LEFT_Y = 38.5, RIGHT_Y = 31.6, HIGH = 6, G = 'base';
 export const YARD = { left: LEFT_X, right: RIGHT_X, back: BACK_Y, high: HIGH };
 export const PAVED = RIGHT_X - 0.09; // the side pavers run up to the fence
-// The right gate is two leaves beside the garage, just behind the downspout. The left one hangs at the corner, clear of the shrubs.
-export const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66, pair: true }, { y: LEFT_Y, a: LEFT_X + 0.4, b: LEFT_X + 4.4 }];
+// The right gate is two leaves beside the garage, just behind the downspout. The left one is beside the house, across the side walk.
+export const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66, pair: true }, { y: LEFT_Y, a: -4.55, b: -0.55 }];
+export const SIDE_WALK = 4.8; // width of the walk along the left side of the house
 
 const upright = (B, x, y, top) => { const r = 0.17; B.box(G, 'cedarDark', x - r, x + r, y - r, y + r, GRADE - 0.3, GRADE + top); };
 // Boards from `a` to `b`, with a rail along the top and bottom on both sides. `put` takes a material, a span along the fence, a span through it, and heights above the ground.
@@ -26,9 +27,8 @@ function stretch(B, axis, c, a, b) {
 export function fence(B) {
   const [right, left] = GATES;
   stretch(B, 'y', RIGHT_X, BACK_Y, RIGHT_Y); stretch(B, 'x', BACK_Y, LEFT_X, RIGHT_X); stretch(B, 'y', LEFT_X, BACK_Y, LEFT_Y);
-  stretch(B, 'x', RIGHT_Y, right.b + 0.17, RIGHT_X); stretch(B, 'x', LEFT_Y, left.b + 0.17, -0.18);
-  B.box(G, 'cedarDark', LEFT_X + 0.17, left.a - 0.02, LEFT_Y - 0.1, LEFT_Y + 0.1, GRADE + 0.08, GRADE + HIGH); // holds the open leaf clear of the fence
-  for (const [x, y] of [[right.a - 0.17, RIGHT_Y], [right.b + 0.17, RIGHT_Y], [RIGHT_X, RIGHT_Y], [LEFT_X, LEFT_Y], [left.b + 0.17, LEFT_Y]]) { upright(B, x, y, HIGH + 0.25); B.box(G, 'cedarDark', x - 0.23, x + 0.23, y - 0.23, y + 0.23, GRADE + HIGH + 0.25, GRADE + HIGH + 0.34); }
+  stretch(B, 'x', RIGHT_Y, right.b + 0.17, RIGHT_X); stretch(B, 'x', LEFT_Y, LEFT_X, left.a - 0.17);
+  for (const [x, y] of [[right.a - 0.17, RIGHT_Y], [right.b + 0.17, RIGHT_Y], [RIGHT_X, RIGHT_Y], [LEFT_X, LEFT_Y], [left.a - 0.17, LEFT_Y], [left.b + 0.17, LEFT_Y]]) { upright(B, x, y, HIGH + 0.25); B.box(G, 'cedarDark', x - 0.23, x + 0.23, y - 0.23, y + 0.23, GRADE + HIGH + 0.25, GRADE + HIGH + 0.34); }
 }
 
 // One gate: a leaf with a brace on the back and black hardware. Both gates open into the back yard.

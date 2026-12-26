@@ -55,11 +55,15 @@ anything under "Removed or rejected".
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
   5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
   walkway color.
+- **Left side walkway:** the owner drew steps set into the left end of the front porch, between
+  the house and the corner column, down to pavers that follow the left wall through the
+  gate and join the back porch's steps. The walk is 4'-9 1/2" wide, and the shrubs stand beside it.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
   on the left and 9'-9" on the garage side.
   A gate on each side of the house, opening toward the back: a pair behind the garage
-  downspout and a single 4 ft one on the left. Height and material were
+  downspout and a single 4 ft one on the left, against the house as asked, so that the walkway
+  goes through it. It hinges on the fence side and opens clear of the walk. Height and material were
   chosen here; no survey or local rule has been checked. Garbage, recycling and
   yard waste cans stand along the wall behind the garage's side door, on the back yard side, as asked.
 - **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
