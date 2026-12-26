@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { measure } from './measure.mjs';
 import { BRICK, CEIL, GARAGE_FLOOR, GRADE, PATIO, STUD } from './plan.js';
-import { HIGH, ROD, SHELF, SHOES } from './pieces.js';
+import { HIGH, REACH, SHELF, UNDER } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, YARD } from './fence.js';
 import { garden } from './garden.js';
@@ -59,9 +59,9 @@ function cabinets(room) {
 const standard = (w) => inch(Math.floor((w + 0.02) / STANDARD) * STANDARD);
 
 // ---- Closets ----
-const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
+const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
 const LONG = (kind) => kind === 'long' || kind === 'dresses';
-const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}${LONG(kind) ? `, ${inch(ROD - SHOES)} from rod to shoe shelf` : ''}`)).join('<br>');
+const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}${LONG(kind) ? `, ${inch(c.rods[0] - c.below)} from rod to ${c.below ? 'shoe shelf' : 'floor'}` : ''}`)).join('<br>');
 const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, dresses: 1, combo: 1, double: 2 }[kind] ?? 0));
 
 // The lines in a room's box beyond its size, windows and doors.
@@ -103,7 +103,7 @@ function extras(room, all) {
   if (room.name === 'Garage') {
     rows.push(['Floor', `${inch(-GARAGE_FLOOR)} below the house floor`], ['Ceiling', `${feet(CEIL - GARAGE_FLOOR)} above the garage floor`], ['Tool wall', `${feet(TOOLS.wide)} long; shelves ${list(TOOLS.shelves.map(inch))} from the garage floor, ${inch(TOOLS.deep)} deep`], ['Bike shelves', `${feet(BIKE_SHELVES.wide)} long; ${list(BIKE_SHELVES.shelves.map(inch))} from the garage floor, ${inch(BIKE_SHELVES.deep)} deep`]);
   }
-  const closets = get('closet'); if (closets.length) { const hang = sum(closets, rods); rows.push(['Closet shelving', closets.map((c) => `${feet(c.long)} long, ${inch(c.deep)} deep`).join('<br>')]); if (hang) rows.push(['Hanging rod', `${feet(hang)} in all`]); const long = sum(closets, (c) => sum(c.sections, ([w, kind]) => (LONG(kind) ? w : 0))); if (long) rows.push(['For long clothes', `${feet(long)} of that`]); }
+  const closets = get('closet'); if (closets.length) { const hang = sum(closets, rods); rows.push(['Closet shelving', closets.map((c) => `${feet(c.long)} long, ${inch(c.deep)} deep`).join('<br>')]); if (hang) rows.push(['Hanging rod', `${feet(hang)} in all`], ['Hanging rod height', `${list([...new Set(closets.flatMap((c) => c.rods).map(inch))])} from the floor`]); const long = sum(closets, (c) => sum(c.sections, ([w, kind]) => (LONG(kind) ? w : 0))); if (long) rows.push(['For long clothes', `${feet(long)} of that`]); }
   return rows;
 }
 
@@ -157,7 +157,7 @@ ${table(['Type', 'Floor', 'Width x height', 'Count', 'Where'], doorRows.map((g) 
 ${table(['Room', 'Cabinets'], group(boxes, (c) => c.room).map((g) => [g[0].room, g.length]), ['Total', boxes.length])}
 ${table(['Room', 'Cabinet', 'Count', 'Width', 'Height', 'Depth', 'Standard width'], group([...boxes].sort((a, b) => rooms.findIndex((r) => r.name === a.room) - rooms.findIndex((r) => r.name === b.room) || a.order - b.order), (c) => [c.room, c.name, inch(c.w), inch(c.h), inch(c.d)].join()).map((g) => [g[0].room, g[0].name, g.length, inch(g[0].w), inch(g[0].h), inch(g[0].d), standard(g[0].w)]))}
 <h2 id="closets">Closets</h2>
-<p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. Shelves above the high rods are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
+<p>High rods are ${inch(HIGH - 0.24)} from the floor and low rods ${inch(SHELF - 0.24)}. In bedrooms 2, 3 and 4 they are lower, at ${inch(REACH)} and ${inch(UNDER - 0.24)}, with one more shelf at ${inch(REACH + 0.24)}. The top shelves in all of them are at ${inch(HIGH)} and ${inch(HIGH + 1)}.</p>
 ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], spots.map((c, i) => [spots[i - 1]?.room === c.room ? '' : c.room.name, spots[i - 1]?.room === c.room ? '' : by(c.room.wide, c.room.long), feet(c.long), inch(c.deep), inside(c)]))}
 <p>The mud room also has ${cubbies.widths.length} cubbies, listed with the <a href="#mud-room">mud room</a>.</p>
 <h2 id="outside">Outside</h2>

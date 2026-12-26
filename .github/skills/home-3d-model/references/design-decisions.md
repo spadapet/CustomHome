@@ -236,7 +236,11 @@ keeps choices not saved yet; a removed design can be brought back until the next
   on one wall only, and at least 11" of open front on each side of the corner.
   Never run one wall's clothes behind the next wall's panel. Each has a section for
   dresses and other long clothes, as asked: one high rod with 65 1/2" down to the shoe shelf
-  (the guest room's reaches the floor). Bedrooms 2 to 4 gave up their folded-clothes shelves for it.
+  (the guest room's reaches the floor).
+- **Kids' closets** (bedrooms 2 to 4): the owner wants every rod within reach, so `REACH` puts
+  the high ones at 68", with a shelf at 71" over them and the lower rod at 33". Dresses there
+  hang clear to the floor, with no shoe shelf. The baskets have four shelves above them and
+  no hanging clothes, as he drew.
 - **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
   the wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
