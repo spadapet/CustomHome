@@ -87,7 +87,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
 - `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, deck, shortEave, dropSteps, undermount,
-  fridgePair, wrapWalk, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
+  fridgePair, wrapWalk, insetSteps, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Roof cap: `knee = half * pitch <= rise ? half : (rise - half * 3/12) / (pitch - 3/12)`.

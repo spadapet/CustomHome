@@ -35,6 +35,7 @@ export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairs', level: '1', title: 'Close the stair gap, 4\'-6" treads', on: true, at: [7, 26.5, 2], from: [26, 40, 26] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
+  { id: 'insetSteps', level: 'all', title: 'Front steps set into the porch', at: [16.6, 55.5, -0.5], from: [9, 74, 8] },
   { id: 'lowPatio', level: 'all', title: 'Back patio at ground level, steps at the door', at: [10, -5, -0.5], from: [-1, -28, 13] },
   { id: 'yardSteps', level: 'all', title: 'Patio door steps toward the yard', needs: 'lowPatio', at: [12.5, -4, 0], from: [3, -21, 7] },
   { id: 'noLanding', level: 'all', title: 'No landing, steps start at the patio door', needs: 'yardSteps', at: [12.5, -2, 0], from: [3, -19, 7] },
