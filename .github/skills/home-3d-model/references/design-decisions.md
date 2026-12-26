@@ -101,10 +101,8 @@ anything under "Removed or rejected".
 - **Back patio furniture:** a 6 ft cedar picnic table centered on the family room window, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling over the table; it is part of the roof, not furniture.
-- **Fire pit:** portable, 30" round, steel. Birmingham's fire code wants 15 ft from it to buildings and
-  anything that burns, so it cannot be on the patio. It is on the lawn behind the kitchen, the part of the yard that is 15 ft from both
-  the roof edges and the fence (`pitClear` in `patio.js`, with a test). It stands on the grass with
-  nothing around it: the owner had the chairs and the pavers under it removed.
+- **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
+  anything that burns, so it cannot be on the patio.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
   on the left and 9'-9" on the garage side.

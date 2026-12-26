@@ -1,22 +1,13 @@
 import * as THREE from 'three';
-import { CEIL, GRADE, PATIO } from './plan.js';
-import { YARD } from './fence.js';
+import { CEIL, PATIO } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 
 const { FRONT, REAR } = FACING, FLOOR = -0.3; // height of the patio
-// Portable fire pit on the lawn behind the kitchen. The fire code wants 15 ft to buildings and to anything that burns, so it cannot go on the patio.
-export const PIT = { x: 45.5, y: -18, r: 1.25 };
-// Feet from the edge of the fire pit to the closest part of the house, which is a roof edge, and to the fence.
-export function pitClear(P) {
-  const gap = (x, y) => Math.hypot(PIT.x - x, PIT.y - y) - PIT.r;
-  return { house: Math.min(gap(Math.min(PIT.x, 32.35 - P.d), -5.8 + P.dz), gap(PIT.x, -1.2)), fence: Math.min(gap(YARD.right, PIT.y), gap(PIT.x, YARD.back), gap(YARD.left, PIT.y)) };
-}
 const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.ops.some((q) => q.kind === 'glassDoor')).ops[0]; return (a + b) / 2; }, TABLE_Y = -3.9; // centered on the family room window
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d], () => { const F = pieces(B, 'furn', FLOOR, o.hardware); picnicTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
   B.section('patio heater', [P.d], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(tableX(P), TABLE_Y, FRONT)));
-  B.section('fire pit', [], () => firePit(pieces(B, 'furn', GRADE, o.hardware).spot(PIT.x, PIT.y)));
 }
 
 // Cedar table, 6 ft long, with a bench along each side.
@@ -58,14 +49,4 @@ function heater(s) {
   for (const e of [-1, 1]) { s.box('stainless', -w, w, Math.min(e * d, e * (d - t)), Math.max(e * d, e * (d - t)), -0.07, 0); s.box('stainless', Math.min(e * w, e * (w - t)), Math.max(e * w, e * (w - t)), -d + t, d - t, -0.07, 0); }
   s.box('zone', -w + t, w - t, -d + t, d - t, -0.015, 0); for (const v of [-0.11, 0.11]) s.beam('heat', [-w + 0.2, v, -0.042], [w - 0.2, v, -0.042], 0.07, 0.04);
   for (let i = -5; i <= 5; i++) s.beam('stainless', [i * 0.41, -d + t, -0.066], [i * 0.41, d - t, -0.066], 0.014);
-}
-
-// Round steel bowl on legs, 30 inches across, with logs ready to light.
-function firePit(s) {
-  const R = PIT.r;
-  s.lathe('firebox', 0, 0, 0.55, [[0.001, 0], [0.45, 0.04], [0.85, 0.24], [R - 0.12, 0.62], [R, 0.64], [R, 0.69], [R - 0.17, 0.68], [0.8, 0.31], [0.42, 0.11], [0.001, 0.08]], 40); s.lathe('char', 0, 0, 0.85, [[0.72, 0], [0.4, 0.05], [0.001, 0.07]], 24);
-  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + (i * Math.PI) / 2, c = Math.cos(a), n = Math.sin(a); s.beam('metal', [c * 0.98, n * 0.98, 0], [c * 0.84, n * 0.84, 0.82], 0.09); }
-  for (const e of [-1, 1]) { const u = e * (R + 0.14); s.beam('metal', [u, -0.24, 1.18], [u, 0.24, 1.18], 0.05); for (const v of [-0.22, 0.22]) s.beam('metal', [e * (R - 0.04), v, 1.2], [u, v, 1.18], 0.05); }
-  const log = (a, r1, z1, r2, z2, off = 0) => { const c = Math.cos(a), n = Math.sin(a), p = [c * r1 - n * off, n * r1 + c * off, z1], q = [c * r2 - n * off, n * r2 + c * off, z2], g = new THREE.CylinderGeometry(0.1, 0.115, Math.hypot(r1 - r2, z1 - z2), 9); g.rotateZ(Math.atan2(r1 - r2, z2 - z1)); g.rotateY(-a); s.put('driftwood', g, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (z1 + z2) / 2, false); };
-  for (const off of [-0.3, 0.3]) log(0.3, -0.68, 1.03, 0.68, 1.03, off); for (const off of [-0.28, 0.28]) log(0.3 + Math.PI / 2, -0.62, 1.22, 0.62, 1.22, off); log(1, -0.5, 1.42, 0.5, 1.42);
 }

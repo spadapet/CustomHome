@@ -92,15 +92,6 @@ test('The air conditioners have room to breathe and stay clear of the way out of
   assert.ok(side.path >= 3.5, 'the walkway passes in front of the deeper bed');
 });
 
-test('The fire pit is at least 15 feet from the house and the fence', options, async () => {
-  const { pitClear } = await load('patio.js');
-  const { buildPlan } = await load('plan.js');
-  for (const mud of [72, 96]) for (const dine of [0, 36]) for (const dining of [false, true]) {
-    const { house, fence } = pitClear(buildPlan({ mud, dine, dining }));
-    assert.ok(house >= 15 && fence >= 15, `mud ${mud}, dine ${dine}, dining ${dining}: ${house} ft from the house, ${fence} ft from the fence`);
-  }
-});
-
 test('Closet doors open out of the closet', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of [true, false].flatMap((sideEgress) => measure({ sideEgress }).rooms).filter(({ name }) => /closet/i.test(name))) {

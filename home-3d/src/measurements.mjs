@@ -9,7 +9,6 @@ import { GATES, PAVED, SIDE_WALK, STRIP, YARD } from './fence.js';
 import { garden } from './garden.js';
 import { wellsOf } from './wells.js';
 import { units } from './airconditioners.js';
-import { PIT, pitClear } from './patio.js';
 
 const FRACTION = ['', ' 1/4', ' 1/2', ' 3/4'];
 const parts = (v, step) => { const n = Math.round(v * 12 * step) / step, whole = Math.floor(n + 1e-9); return [whole, FRACTION[Math.round((n - whole) * 4)]]; };
@@ -169,7 +168,6 @@ ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
     [garden(P).beds.length > 1 ? 'Vegetable beds' : 'Vegetable bed', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
-    ['Fire pit', `${inch(PIT.r * 2)} across, ${feet(pitClear(P).house)} from the closest roof edge and ${feet(pitClear(P).fence)} from the fence`],
     ['Walkway on the garage side', `${feet(GATES[0].b - 55.5 - BRICK)} wide in front of the gate, ${feet(PAVED - 55.5 - BRICK)} behind it`],
     ['Walkway on the left side', `${feet(SIDE_WALK)} wide along the house`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
