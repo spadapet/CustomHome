@@ -98,7 +98,7 @@ anything under "Removed or rejected".
   idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide.
 - **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
   door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
-- **Back patio furniture:** a 30" round table with two armchairs, centered on the family room window, instead of the picnic table the owner had first, and a gas grill at the back left,
+- **Back patio furniture:** a 30" round table with two armchairs, close against the wall under the family room window as the owner asked, just left of the sandals, instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling over the table; it is part of the roof, not furniture.
 - **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and

@@ -4,15 +4,15 @@ import { pieces, FACING } from './pieces.js';
 import { LAST, loft } from './mudroom.js';
 
 const { FRONT, REAR } = FACING;
-const TABLE_Y = -3.9, HALF = 2.65; // half the width of the table with its chairs
-// Centered on the family room window, or farther left to keep 3 ft clear at the foot of the steps when those are at the door.
-const tableX = (P) => { const { a, b } = P.ext1.find((w) => w.side === 'E' && w.ops.some((q) => q.kind === 'glassDoor')).ops[0]; return Math.min((a + b) / 2, P.lowPatio ? STOOP.x - P.d - 2 * STOOP.tread - 3 - HALF : Infinity); };
+const TABLE_Y = -1.75, HEATER_Y = -2.6, HALF = 2.65, SHOES = 10.85; // the chairs' backs are about 4 in from the wall; half the width of the table with its chairs; and the middle of the sandals by the door
+// Under the family room window, just left of the sandals, or farther left to keep 3 ft clear at the foot of the steps when those are at the door.
+const tableX = (P) => (P.lowPatio ? STOOP.x - 2 * STOOP.tread - 3 : SHOES - 1.75 - 0.35) - P.d - HALF;
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : -0.3, o.hardware); smallTable(B, F, tableX(P), TABLE_Y); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
   // Against the wall to the left of the door, or along the yard side of the landing. Both are clear of the door's swing.
-  B.section('sandals', [P.d, P.dz, P.lowPatio], () => { const F = pieces(B, 'furn', -0.3, o.hardware); sandals(P.lowPatio ? F.spot((STOOP.x + PATIO.x) / 2 - P.d, -3.85 + P.dz, REAR) : F.spot(10.85 - P.d, -0.1, REAR)); });
-  B.section('patio heater', [P.d, P.lowPatio], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), TABLE_Y, FRONT))); // all of it on the porch ceiling
+  B.section('sandals', [P.d, P.dz, P.lowPatio], () => { const F = pieces(B, 'furn', -0.3, o.hardware); sandals(P.lowPatio ? F.spot((STOOP.x + PATIO.x) / 2 - P.d, -3.85 + P.dz, REAR) : F.spot(SHOES - P.d, -0.1, REAR)); });
+  B.section('patio heater', [P.d, P.lowPatio], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(Math.max(2.4, tableX(P)), HEATER_Y, FRONT))); // all of it on the porch ceiling
 }
 
 // Five pairs in a row, 3 1/2 ft long, toes away from the house: [size, footbed, straps, kind, how far they are turned and out of line]. All are low enough to step over.
@@ -40,7 +40,7 @@ function smallTable(B, F, x, y) {
     }
     s.lathe(m, 0, 0, 2.3, [[R - 0.06, 0], [R + 0.03, 0], [R + 0.03, 0.125], [R, 0.125]], 48); s.rod(m, 0, 0, 0.12, 2.32, 0.075, 16);
     for (const t of [0, 1, 2, 3].map((k) => (k * Math.PI) / 2 + Math.PI / 4)) { const c = Math.cos(t), e = Math.sin(t); s.beam(m, [0, 0, 0.2], [c * 0.85, e * 0.85, 0.04], 0.09, 0.07); s.beam(m, [0, 0, 2.27], [c * 1.1, e * 1.1, 2.31], 0.06, 0.05); }
-    for (const [u, v] of [[-1.68, 0.5], [1.68, 0.5]]) armchair(F.spot(x + u, y + v, Math.atan2(-u, -v)));
+    for (const [u, v] of [[-1.68, 0.3], [1.68, 0.3]]) armchair(F.spot(x + u, y + v, Math.atan2(-u, -v)));
   });
 }
 function armchair(s) {
