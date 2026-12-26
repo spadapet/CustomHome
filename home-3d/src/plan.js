@@ -34,6 +34,7 @@ export const OPTIONS = [
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [34.6, 1.9, 2.7], from: [33.2, 8, 6.8] },
   { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', on: true, at: [34.25, 19.5, 3.9], from: [32.6, 6, 7.4] },
+  { id: 'sideEgress', level: '0', title: 'Basement bedroom window on the side', on: true, at: [43.5, 9.5, -8], from: [36, 27, 18] },
 ];
 export const MUD = { min: 72, max: 96, start: 78 }; // mud room width in inches; the plan has 6'-0"
 export const DINE = { min: 0, max: 36, start: 6 }; // how far the dining room moves toward the fireplace, in inches
@@ -61,11 +62,12 @@ function basement(o, d, dz) {
     at('N', 0.34, 0.33, 51.66, [egress(3.3, 5.95, 1), SLIT]),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
     at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
-    at('E', 0.33, 31.09 - d, 55.66, [egress(36.7, 40.8, 2)], { e0: -0.92 }),
-    at('S', 55.66, 0.33, 9.58), at('W', 9.58, 45.5, 55.66, [], inner), at('S', 46.08, 9, 22.08, [], inner), at('W', 22.08, 32, 46.08, [], inner), at('S', 32.58, 21.5, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
+    at('E', 0.33, 31.09 - d, 55.66, o.sideEgress ? [] : [egress(36.7, 40.8, 2)], { e0: -0.92 }),
+    at('S', 55.66, 0.33, 9.58, o.sideEgress ? [egress(2.9, 7, 2)] : []), at('W', 9.58, 45.5, 55.66, [], inner), at('S', 46.08, 9, 22.08, [], inner), at('W', 22.08, 32, 46.08, [], inner), at('S', 32.58, 21.5, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
   ], [
     ['y', 31.59, 32, 0.91, 21.5, [door(2.5, 5.17, 'a', 1)]],
-    ['y', 45.5, 45.92, 0.91, 9, [door(3.8, 6.47, 'b', -1)]],
+    // With its window on the side, bedroom 5 takes in the walk-in closet and gets two closets along the front wall instead. Their doors stay clear of the low ceiling under the mud room's garage steps.
+    ...(o.sideEgress ? [['x', 18.58, 19, 32, 45.5, [pair(32.6, 37.6, -1), pair(38.7, 43.7, -1)]], ['y', 37.95, 38.37, 19, 21.5]] : [['y', 45.5, 45.92, 0.91, 9, [door(3.8, 6.47, 'b', -1)]]]),
     ['x', 21.5, 21.91, 0.92, 11.58],
     ['x', 26.41, o.stairs ? 26.74 : 27.24, 4.91, 12.5],
     ['y', 12.1, 12.5, o.stairs ? 26.74 : 27.24, 31.25, [door(27.8, 30.47, 'b', 1)]],
@@ -198,7 +200,7 @@ export function buildPlan(o) {
 
   // Sizes are width x depth as printed on the plans. Where the plans print none, they are measured from the linework.
   const rooms0 = [
-    ['REC ROOM', 23, 13, `30'-8" x 39'-2"`], ['GAME AREA', 24 - d, 0.6 + dz, `14'-0" wide`], ['BEDROOM 5', 38.7, 11, `13'-6" x 20'-7"`], ['WIC', 50.5, 5, `9'-2" x 8'-1"`], ['BATH 5', 4, 35.8, `6'-2" x 8'-5"`],
+    ['REC ROOM', 23, 13, `30'-8" x 39'-2"`], ['GAME AREA', 24 - d, 0.6 + dz, `14'-0" wide`], ...(o.sideEgress ? [['BEDROOM 5', 38.7, 11, `13'-6" x 17'-8"`], ['CLOSET', 34.97, 20.25, `5'-11" x 2'-6"`], ['CLOSET', 41.93, 20.25, `7'-2" x 2'-6"`]] : [['BEDROOM 5', 38.7, 11, `13'-6" x 20'-7"`], ['WIC', 50.5, 5, `9'-2" x 8'-1"`]]), ['BATH 5', 4, 35.8, `6'-2" x 8'-5"`],
     ['CLOSET', 9.8, 29, `4'-6" x 4'-6"`], ['STORAGE / FURNACE', 18, 46, `31'-1" x 10'-7"`],
   ];
   const rooms1 = [
@@ -225,5 +227,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { sideEgress: o.sideEgress, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

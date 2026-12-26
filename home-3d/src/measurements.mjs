@@ -7,8 +7,8 @@ import { HIGH, REACH, SHELF } from './pieces.js';
 import { BIKE_SHELVES, TOOLS } from './tools.js';
 import { GATES, PAVED, SIDE_WALK, STRIP, YARD } from './fence.js';
 import { garden } from './garden.js';
-import { WELLS } from './wells.js';
-import { UNITS } from './airconditioners.js';
+import { wellsOf } from './wells.js';
+import { units } from './airconditioners.js';
 
 const FRACTION = ['', ' 1/4', ' 1/2', ' 3/4'];
 const parts = (v, step) => { const n = Math.round(v * 12 * step) / step, whole = Math.floor(n + 1e-9); return [whole, FRACTION[Math.round((n - whole) * 4)]]; };
@@ -166,15 +166,15 @@ ${table(['Closet', 'Room size', 'Shelving', 'Depth', 'Sections, clear width'], s
 <h2 id="outside">Outside</h2>
 ${facts([
     ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
-    ['Vegetable beds', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
+    [garden(P).beds.length > 1 ? 'Vegetable beds' : 'Vegetable bed', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
     ['Walkway on the garage side', `${feet(GATES[0].b - 55.5 - BRICK)} wide in front of the gate, ${feet(PAVED - 55.5 - BRICK)} behind it`],
     ['Walkway on the left side', `${feet(SIDE_WALK)} wide along the house`],
     ['Fence', `${feet(YARD.high)} high, ${feet(YARD.right - YARD.left)} side to side, ${feet(-YARD.back)} behind the house`],
     ['Pavers along the fence', `${feet(STRIP.wide)} wide around the back yard`],
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
-    ['Two air conditioners', `${by(UNITS.size, UNITS.size)} each, ${inch(UNITS.wall)} from the brick and ${inch(UNITS.apart)} apart`],
-    ['Basement window wells', WELLS.map((w) => `${by(w.b - w.a - 0.7, w.out - 0.35)} inside${w.ladder ? ', with a ladder' : ''}`).join('<br>')],
+    ['Two air conditioners', (({ size, wall, apart }) => `${by(size, size)} each, ${inch(wall)} from the brick and ${inch(apart)} apart`)(units(P))],
+    ['Basement window wells', wellsOf(P).map((w) => `${by(w.b - w.a - 0.7, w.out - 0.35)} inside${w.ladder ? ', with a ladder' : ''}`).join('<br>')],
     ['Garage doors', `${m.doors.filter((d) => d.kind === 'garage').length}, ${doorSize(m.doors.find((d) => d.kind === 'garage'))} each`],
   ])}`;
   // The head, menus and footer are the doors page's.

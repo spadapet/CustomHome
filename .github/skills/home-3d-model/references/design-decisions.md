@@ -24,8 +24,10 @@ anything under "Removed or rejected".
   bump-out under the dining room, a bookcase and a bench. The furnishing was chosen here.
   Instead of a ping-pong table the owner wants a sewing table and a haircut station (`STATIONS`). He then moved them
   to the front right corner, one on each wall, in place of the bean bags. The middle of the room stays open.
-- **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms) and a walk-in closet that follows the
-  closet rules below. **Bath 5** has a tub-size shower with a high window.
+- **Bedroom 5** has a queen bed, desk, love seat (as in the kids' rooms). By default its window is on the garage side (the
+  `sideEgress` option), so that the garden can be larger: the room takes in the walk-in closet as a reading corner by the window,
+  and has two shallow closets along the front wall instead, one with dresses at 68" and one with double rods. Turned off, the window is at the back and
+  the walk-in closet, which follows the closet rules below, returns. The wall taken out may carry the floor above, so the engineer must check it. **Bath 5** has a tub-size shower with a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.
@@ -33,7 +35,7 @@ anything under "Removed or rejected".
 - **No posts:** the owner wants to try without them, so the engineer must size the first floor's beams for that.
 - **Windows:** the rec room and bedroom windows are ways out (sill 3'-6", well 36" clear, ladder, grate that
   opens from inside); the bath's (`SLIT`) has no well, as the owner asked, so it is a fixed strip about 6" high
-  between the walk outside and the ceiling. A taller one needs a shallow well or lower ground. The builder should confirm all of it.
+  between the walk outside and the ceiling. The bedroom's well on the side sits in the pavers behind the cans, under a flat grate, with over 6 ft beside it. A taller one needs a shallow well or lower ground. The builder should confirm all of it.
 - The finished part counts in the whole-house total; the storage and furnace room does not.
 
 ## Outside
@@ -72,10 +74,11 @@ anything under "Removed or rejected".
   4'-9" deep, dark soil, a low limestone curb. Those three climb cedar trellises that stop below
   the sink and pantry windows, and can be picked from the pavers. The low crops in front
   (zucchini, peppers, basil, carrots, lettuce) were chosen here. It is
-  now two smaller beds, cucumbers and beans by the dining room and peas at the corner, because the
-  basement bedroom's window well and the air conditioners sit between them.
-- **Air conditioners:** two, right beside that window well as the owner asked, on the garage side of it: under the pantry
-  window, away from the dining room and the kitchen sink. 15" from the brick, 2 ft apart, 1 ft from the well and the bed,
+  one bed from the dining room to the air conditioners. With `sideEgress` off it is two small beds, cucumbers and beans by the dining
+  room and peas at the corner, because the basement bedroom's window well and the air conditioners sit between them.
+- **Air conditioners:** two, near the corner of the house as the owner asked, to leave the most room for the garden. With `sideEgress` off they are
+  right beside the window well, on the garage side of it. Either way they are by the pantry
+  window, away from the dining room and the kitchen sink. 15" from the brick, 2 ft apart, about 1 ft from the well and the bed,
   nothing above. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
 - **Walkway to the back porch:** the side pavers curve around the corner, pass the garden
   5'-9" wide and end at the side steps of the porch, as the owner drew it. They take the
