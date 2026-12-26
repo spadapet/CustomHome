@@ -366,7 +366,7 @@ function patio(B, P) {
   const px = PATIO.x - P.d, right = px + 0.34, back = PATIO.y - 0.1, side = -5 + P.dz, low = P.lowPatio, box = (x1, x2, y1, y2, z) => B.box('site', 'paver', x1, x2, y1, y2, GRADE - 0.3, z);
   const top = low ? PAVER : -0.3; box(low ? 0 : -0.1, px, back, 0, top); box(px, right, back, side, top);
   if (!low) for (const [d, z] of [[1.2, -0.83], [2.4, -1.37]]) box(right + d - 1.2, right + d, back, side, z);
-  else for (const k of [0, 1, 2]) { const x = STOOP.x - P.d - k * STOOP.tread; box(x, k ? x + STOOP.tread : px, STOOP.y, 0, -0.3 + ((PAVER + 0.3) * k) / 3); } // a landing with room for shoes, then two treads down to the left, toward the table
+  else for (const k of [0, 1, 2]) { const x = STOOP.x - P.d - k * STOOP.tread; box(x, k ? x + STOOP.tread : px, side, 0, -0.3 + ((PAVER + 0.3) * k) / 3); } // a landing with room for shoes, out to the dining room's back wall, then two treads down to the left, toward the table
 }
 
 function floors(B, o, P) {

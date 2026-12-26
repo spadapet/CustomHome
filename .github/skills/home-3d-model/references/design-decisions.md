@@ -132,7 +132,7 @@ anything under "Removed or rejected".
   steps only at the end of the walkway behind the house, as the owner decided. They run
   to the back edge of the porch, about 15" past the walkway, as the owner asked. The other two edges then drop about 18" to the grass and the left pavers, which run up to the porch.
   The `lowPatio` option, off by default, puts the patio at the height of the walkway instead. The steps are then at the patio door. The owner had them moved to the side, toward the table,
-  so that the landing is larger, for shoes: about 3'-8" by 5'-10", with the door swinging out over it. Two treads and three 6" risers go down along its whole left side;
+  so that the landing is larger, for shoes: about 3'-8" by 5', with the door swinging out over it. It ends flush with the dining room's back wall; he does not want it past the house. Two treads and three 6" risers go down along its whole left side;
   its yard side drops about 18". The table and the heater move left there, to keep 3 ft clear at the foot of the steps. The garage roof reaches out 5 ft, in line with the
   house front. No trees outside.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
