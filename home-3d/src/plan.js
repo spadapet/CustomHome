@@ -38,6 +38,7 @@ export const OPTIONS = [
   { id: 'lowPatio', level: 'all', title: 'Back patio at ground level, steps at the door', at: [10, -5, -0.5], from: [-1, -28, 13] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
+  { id: 'shortEave', level: 'all', title: 'Garage roof overhang cut to 1 ft', at: [44, 47, 7], from: [52, 80, 16] },
   { id: 'dropSteps', level: '1', title: 'Garage steps inside the mud room', on: true, at: [43.5, 17, 1], from: [57, 30, 25] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [34.6, 1.9, 2.7], from: [33.2, 8, 6.8] },
   { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', on: true, at: [34.25, 19.5, 3.9], from: [32.6, 6, 7.4] },
@@ -240,5 +241,7 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  // The low roof in front of the garage, or of the deck above it. Its top stays below the windows, or meets the deck's curb, wherever its edge is.
+  const over = { back: DECK.y[o.deck ? 1 : 0], edge: o.shortEave ? 48 : 52 }; over.pitch = (o.deck ? 1.5 : 2.62) / (over.edge - over.back);
+  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

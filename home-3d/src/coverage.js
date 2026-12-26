@@ -32,7 +32,7 @@ function covered(meshes, { x1 = LOT.left, x2 = LOT.right, y1 = LOT.back, y2 = LO
 export function coverage(house) {
   const lot = (LOT.right - LOT.left) * (LOT.front - LOT.back), { roof, roofLow, base, site, f1 } = house.groups, named = (test, ...groups) => groups.flatMap((g) => g.children).filter((m) => test.test(m.name));
   const over = named(/: shingle$|^garage roof/, roof, roofLow), hard = [...over, ...named(PAVING, base, site)];
-  // The garage roof reaches 5 ft past the doors, so what is more than an eave counts as building.
+  // The garage roof reaches 5 ft past the doors unless `shortEave` is on, so what is more than an eave counts as building.
   const awning = covered(over.filter((m) => m.name.startsWith('garage roof')), { x1: 33, x2: 56, y1: GARAGE + EAVE, y2: FRONT });
   const line = (area, whole, limit) => ({ area, share: area / whole, limit, over: limit !== undefined && area / whole > limit });
   return {

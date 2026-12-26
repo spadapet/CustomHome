@@ -44,8 +44,8 @@ function spout(B, g, at, out, far, z, z2, drain) {
 }
 
 export function gutters(B, P, o) {
-  const { bay3, bay4, bay5, d, dz } = P;
-  B.section('gutters', [bay3, bay4, bay5, d, dz, o.deck], () => {
+  const { bay3, bay4, bay5, d, dz, over } = P;
+  B.section('gutters', [bay3, bay4, bay5, d, dz, o.deck, o.shortEave], () => {
     // Gutters hang on the fascia a little below the shingles, whose edge laps over them.
     // Main roof. They stop at the dormers, whose gables reach 1.25 ft past their walls.
     const ov = 1.25, L = -1.35, R = 57.01, F = 52.7, [w, h] = BIG, edge = PLATE2 + HEEL, z = edge - 0.06, bottom = z - h, mid = w * 0.32, far = 1.35 + mid;
@@ -56,10 +56,9 @@ export function gutters(B, P, o) {
     for (const y of [0.8, 51.2]) spout(B, 'roof', [0, y], [-1, 0], far, bottom, GRADE);
     spout(B, 'roof', [56, 32.4], [1, 0], 1.01 + mid, bottom, GRADE);
     // These end on the lower roofs.
-    const garage = o.deck ? 1.5 / 7 : 1.67 / 12;
     spout(B, 'roof', [38.01, 1], [1, 0], 1.01 + mid, bottom, CEIL + HEEL + 0.5, false);
     spout(B, 'roof', [54.9, 11.15], [0, -1], 1.01 + mid, bottom, CEIL + HEEL + 2.95, false);
-    spout(B, 'roof', [32.92, 50.6], [1, 0], far, bottom, CEIL + HEEL + 1.4 * garage, false);
+    spout(B, 'roof', [32.92, over.edge - 1.4], [1, 0], far, bottom, CEIL + HEEL + 1.4 * over.pitch, false);
     // Between the dormers it goes straight back to the brick beside the window. With square corners the window is in the way, so it moves over a little.
     const x1 = bay4[1] + ov + 0.2, x2 = Math.min(x1, 14.85), y1 = F + mid, y2 = 52 + OFF, turn = unit([y1 - y2, x2 - x1, 0]);
     pipe(B, 'roof', [[x1, y1, bottom + 0.03], [x1, y1, bottom - 0.15], [x2, y2, bottom - 0.5], [x2, y2, bottom - 0.65]], turn); down(B, [x2, 52], [0, 1], bottom - 0.65, CEIL + HEEL + 1.38, false);
@@ -71,11 +70,11 @@ export function gutters(B, P, o) {
       sweep(B, 'roofLow', path.map((p) => [...p, top]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingle');
       B.box('roofLow', MAT, Math.min(from, to), Math.max(from, to), Math.min(y, y - s * 0.08), Math.max(y, y - s * 0.08), 8.8, CEIL);
     };
-    run(56.35, 33.22, 52.02); run(37.67, 56.35, -1.02); run(-0.35, 32.35 - d, dz - 5.82);
+    run(56.35, 33.22, over.edge + 0.02); run(37.67, 56.35, -1.02); run(-0.35, 32.35 - d, dz - 5.82);
     spout(B, 'roofLow', [55.3, -0.01], [0, -1], 1.01 + m, under, GRADE); spout(B, 'roofLow', [31.5 - d, dz - 5.01], [0, -1], 0.81 + m, under, GRADE);
-    // The garage gutter ends at the corner of the house, so its pipe goes back and then over to the wall there.
-    const gx = 33.45, gy = 51.7, wall = 32.92 + OFF;
-    pipe(B, 'roofLow', [[gx, 52.02 + m, under + 0.03], [gx, 52.02 + m, under - 0.12], [gx, gy, 8.5], [gx, gy, 8.35]], [1, 0, 0], [PIPE[1], PIPE[0]]);
+    // The garage gutter ends at the wall of the house, so its pipe goes back and then over to that wall, at its front corner, or between its window and the garage.
+    const gx = 33.45, gy = o.shortEave ? 47.36 : 51.7, wall = 32.92 + OFF, y = over.edge + 0.02 + m;
+    pipe(B, 'roofLow', [[gx, y, under + 0.03], [gx, y, under - 0.12], [gx, gy, 8.5], [gx, gy, 8.35]], [1, 0, 0], [PIPE[1], PIPE[0]]);
     pipe(B, 'roofLow', [[gx, gy, 8.45], [gx, gy, 8.3], [wall, gy, 8.1], [wall, gy, 7.95]], [0, 1, 0]); down(B, [32.92, gy], [1, 0], 7.95, GRADE);
   });
 }

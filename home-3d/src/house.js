@@ -458,10 +458,9 @@ export function createHouse(materials) {
     });
     B.section('mailbox', [], () => mailbox(B));
     columns(B, o.columnStyle, (x, y, z) => lantern(B, 'site', x, y, z));
-    B.section('garage roof', [o.deck, P.garage.doors], () => {
-      // The garage roof reaches the front of the house, 5 ft past the garage doors.
-      if (o.deck) { shed(B, [32.9, 56.35], DECK.y[1], 47, 52, 1.5 / 7, [[56, 'brick']]); deck(B); } // the top meets the deck curb
-      else shed(B, [32.9, 56.35], DECK.y[0], 47, 52, 1.67 / 12, [[56, 'brick']]); // as steep as the window sills above allow
+    B.section('garage roof', [o.deck, o.shortEave, P.garage.doors], () => {
+      // The garage roof reaches the front of the house, 5 ft past the garage doors, or stops 1 ft past them like the other low roofs.
+      shed(B, [32.9, 56.35], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B);
       const [[a1], [, b2]] = P.garage.doors; for (const x of [(32.92 + a1 - 0.2) / 2, (b2 + 0.2 + 56) / 2]) lantern(B, 'f1', x, 47, GARAGE_FLOOR + 6.3);
     });
     B.section('dining roof', [P.d, P.dz], () => {

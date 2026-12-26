@@ -114,7 +114,7 @@ test('The house, porch and fence stay on the lot, and the driveway reaches the s
 
 test('Lot coverage counts walls, roofs and paving on the lot once, and follows the options', options, async () => {
   const { measure } = await load('measure.mjs');
-  const { roof, buildings, hard, front } = measure().cover, less = measure({ wrapWalk: false }).cover, wide = measure({ dining: true }).cover;
+  const { roof, buildings, hard, front } = measure().cover, less = measure({ wrapWalk: false }).cover, wide = measure({ dining: true }).cover, short = measure({ shortEave: true }).cover;
   // The brick footprint less the open corner beside the garage doors, the dining room, and the garage roof past its eave.
   const walls = 56 * 52 - 23.1 * 5 + 15.85 * 5, awning = 23.4 * 3;
   assert.ok(Math.abs(buildings.area - walls - awning) < 12, `buildings ${buildings.area}`);
@@ -122,6 +122,9 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   assert.equal(buildings.share, buildings.area / 9750);
   assert.ok(less.hard.area < hard.area - 100 && less.front.area < front.area && less.roof.area === roof.area);
   assert.ok(wide.buildings.area > buildings.area + 10);
+  // A garage roof that ends within an eave of the doors adds nothing to the buildings, and the driveway is under what it loses.
+  assert.ok(Math.abs(short.buildings.area - walls) < 12 && !short.buildings.over, `buildings ${short.buildings.area}`);
+  assert.ok(Math.abs(roof.area - short.roof.area - 23.4 * 4) < 8 && Math.abs(hard.area - short.hard.area) < 6);
   assert.deepEqual([roof, buildings, hard, front].map(({ limit }) => limit), [undefined, 0.3, 0.6, 0.35]);
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
 });

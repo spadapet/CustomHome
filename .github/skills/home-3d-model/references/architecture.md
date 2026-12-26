@@ -63,7 +63,7 @@ These have their own coordinates. Check them after moving a wall:
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, deck, dropSteps, undermount,
+- `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, deck, shortEave, dropSteps, undermount,
   fridgePair, wrapWalk, lowPatio, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Roof cap: `knee = half * pitch <= rise ? half : (rise - half * 3/12) / (pitch - 3/12)`.

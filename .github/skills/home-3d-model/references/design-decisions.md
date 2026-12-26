@@ -54,7 +54,7 @@ anything under "Removed or rejected".
   5" on the low ones, with 3 by 4" downspouts. They stop at the dormers, and the
   front porch has none. They hang just below the shingles, which lap over
   them. Downspouts stay tight to a wall: the garage's runs down the house corner
-  beside the driveway. At the ground
+  beside the driveway, or with `shortEave` between the side window and the garage. At the ground
   each goes into a buried drain pipe, never out over the grass. Some main downspouts
   end on the lower roofs, and only those have a turned-out foot.
 - **Walls:** brick, including above the garage; no brick on dormer fronts by
@@ -111,8 +111,8 @@ anything under "Removed or rejected".
   below, the parts, the house and the house with its porch; above, the upstairs walls and the roof edges; at the left, the heights.
 - **Lot coverage:** the owner asked for it under House size. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
   The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.
-  Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft, but count the rest of the garage roof's reach past the doors; without it they
-  are just under the limit. Impervious (60%, because 40% must be open) counts every roof and all paving on the lot. Front yard paving (35%) is measured from the
+  Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft, but count the rest of the garage roof's reach past the doors. That puts
+  them just over the limit (30.2%), and `shortEave` brings them under it (29.5%). The driveway is below that roof, so the impervious share stays the same. Impervious (60%, because 40% must be open) counts every roof and all paving on the lot. Front yard paving (35%) is measured from the
   front wall; the city measures from the required setback, the average of the neighbors' or 25 ft, which can turn out lower. The city decides; this is not approval.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'
@@ -144,6 +144,8 @@ anything under "Removed or rejected".
   so that the landing is larger, for shoes: about 3'-8" by 5', with the door swinging out over it. It ends flush with the dining room's back wall; he does not want it past the house. Two treads and three 6" risers go down along its whole left side;
   its yard side drops about 18". The owner had a shoe bench there removed, then asked for five pairs of sandals outside the door in both layouts: here along the landing's yard side, and on the raised porch against the wall to the left of the door. The table and the heater move left there, to keep 3 ft clear at the foot of the steps. The garage roof reaches out 5 ft, in line with the
   house front. No trees outside.
+- **Short garage roof overhang:** the `shortEave` option, off by default, asked for by the owner to get under the building coverage limit. He asked for the minimum;
+  1 ft, like the low roof at the back, was chosen here. The top of the roof stays, so it gets a little steeper, and the downspouts move back with its edge.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
   furniture removed. When it is off, its door becomes a window matching the other side.
 
@@ -361,7 +363,7 @@ the separate vertical wood trim checkbox.
   out light on the shaded sides.
 - `docs/page-notes/flooring.md` says 7" boards; the model uses 7.5".
 - For the architect or builder: with the deck off the garage roof is about
-  1.7:12, below the usual 2:12 minimum for shingles. The 5 ft overhang probably
+  1.7:12, below the usual 2:12 minimum for shingles (2.1:12 with `shortEave`). The 5 ft overhang probably
   needs brackets or framing. A concrete deck needs structural design,
   waterproofing and drainage. The plan draws the fireplace 4" off center.
 - Faint horizontal lines beside the laundry's front window were never explained.
