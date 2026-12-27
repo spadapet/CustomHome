@@ -65,6 +65,10 @@ anything under "Removed or rejected".
   that never need repainting, so the "No repainting" groups use only stone, brick,
   metal, slate, tile, vinyl and composite. Their trim colors assume aluminum,
   cellular PVC, stone or copper trim. Stucco as on the plan stays the default.
+  "Left dormer" and "Middle dormer" can differ from the one above the garage.
+- **"Modern Tudor" design:** after the owner's photo of a house: light greige brick, thick
+  black roof edges and gutters, and three different gables: brick with a tall vent, white stucco,
+  and greige board and batten.
 - **Front doors:** after the owner's photo: a dark walnut arched pair, six panes over a
   panel, black lever, white arched trim. 14 styles in four groups. The opening is 5'-6" wide, not the
   old 6'-8", because the hall is only 6 ft wide; now the doors open all the way. Each
@@ -204,11 +208,11 @@ anything under "Removed or rejected".
 
 Defaults: brick Sand, dormers Linen, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
-Accessible Beige SW 7036, walkway Warm gray, cabinets Natural oak. Dormer trim
-matches the roof trim.
+Accessible Beige SW 7036, walkway Warm gray, cabinets Natural oak. Roof trim
+and gutters are warm white, and dormer trim matches them.
 
 The owner wants every color dropdown to have the full selection of colors and wood grains.
-All of them share the same 46 paints and 29 woods, after any colors made for that material,
+All of them share the same 47 paints and 29 woods, after any colors made for that material,
 such as real brick blends or Sherwin-Williams wall paints. Brick, stone, slate, shingles and the
 porch and walkway take a wood's color without grain ("Wood colors"), and so does stucco.
 

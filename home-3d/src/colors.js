@@ -15,7 +15,7 @@ const floor = (...rows) => rows.map(([name, hex, vary]) => ({ name, hex, vary })
 const PAINTS = list(
   ['Bright white', '#f2f1ed'], ['Soft white', '#e8e4da'], ['Linen', '#d9cdb8'], ['Ivory', '#e6dcc4'], ['Cream', '#cebea5'], ['Almond', '#dccfb6'],
   ['Sand', '#cdb995'], ['Sandstone', '#b9a78c'], ['Tan', '#a08765'], ['Khaki', '#a2946f'], ['Ochre', '#b98b45'],
-  ['Greige', '#b5aa9b'], ['Mushroom', '#a3958a'], ['Taupe', '#857869'], ['Clay', '#8f7f6d'], ['Mocha', '#76604f'], ['Brown', '#5f4636'], ['Chocolate', '#4a372c'], ['Dark brown', '#3a291f'], ['Bronze', '#564738'], ['Dark bronze', '#352d26'],
+  ['Light greige', '#c0bbae'], ['Greige', '#b5aa9b'], ['Mushroom', '#a3958a'], ['Taupe', '#857869'], ['Clay', '#8f7f6d'], ['Mocha', '#76604f'], ['Brown', '#5f4636'], ['Chocolate', '#4a372c'], ['Dark brown', '#3a291f'], ['Bronze', '#564738'], ['Dark bronze', '#352d26'],
   ['Pale gray', '#d3d3d0'], ['Light gray', '#b8b9b8'], ['Silver', '#b4b7b9'], ['Medium gray', '#8d8f90'], ['Slate gray', '#5f6468'], ['Charcoal', '#404346'], ['Black', '#242526'],
   ['Pale sage', '#b9bfa9'], ['Sage', '#8d9880'], ['Olive', '#69694b'], ['Forest green', '#36483b'], ['Hunter green', '#2f4438'],
   ['Pale blue', '#b7c5cc'], ['Dusty blue', '#7f95a3'], ['Slate blue', '#54697a'], ['Teal', '#33656a'], ['Navy', '#29384a'],
@@ -61,6 +61,7 @@ export const COLORS = {
     ['Charcoal', '#7f7d7a', '#4c4b4b', '#414142', '#585655'],
     ['Black', '#5a5958', '#2d2c2c', '#262626', '#363534'],
     ['Greige', '#bdb6aa', '#a39889', '#968b7c', '#b0a698'],
+    ['Light greige', '#c6c2b6', '#b3aea1', '#a6a194', '#bfbaad'],
     ['Mushroom', '#b3aa9e', '#8f8072', '#827365', '#9b8d80'],
     ['Light brown', '#bdb09f', '#957356', '#87664a', '#a18064'],
     ['Chestnut', GRAY, '#73503b', '#664533', '#805b45'],
@@ -122,6 +123,7 @@ const TRIM = {
 };
 const ROOF_TRIM = { name: 'Same as the roof trim', roof: true, hex: '#f6f3ea' };
 
+COLORS.roofTrim = full({ paint: TRIM.paint, grain: false, special: [{ name: 'Warm white', start: true, hex: ROOF_TRIM.hex }] });
 COLORS.columns = full({ ...TRIM, special: [{ name: 'Suits the style', suits: true }, ROOF_TRIM] });
 
 // Dormer colors, by kind of material. Stone lists its mortar, then the tones that are mixed at random.

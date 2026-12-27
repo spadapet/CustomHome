@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, PLATE2, STUCCO } from './plan.js';
+import { FLOOR2, PLATE2, STUCCO, ownWalls } from './plan.js';
 
 // Wall materials. `art` is the drawing in siding.js, `colors` the list in DORMER_COLORS, `relief` the raised pieces and how far
 // they stand out, and `trim` the trim color that suits the style until one is picked.
@@ -47,14 +47,14 @@ export const STYLES = {
 
 // The other choices, in the order the panel shows them.
 export const DRESSING = {
-  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', round: 'Round window', star: 'Star' }],
+  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', slot: 'Tall vent, left dormer only', round: 'Round window', star: 'Star' }],
   eaves: ['Under the gable eaves', { none: 'Plain', brackets: 'Timber brackets', dentils: 'Dentil blocks', scallops: 'Scalloped edge' }],
   band: ['Band below the gable', { third: 'Dormer above the garage only', all: 'All dormers', none: 'None' }],
   corners: ['Corners', { none: 'Plain', boards: 'Corner boards', quoins: 'Corner blocks' }],
   window: ['Window trim', { plain: 'Plain', craftsman: 'Craftsman', keystone: 'Keystone', pediment: 'Pediment' }],
   shutters: ['Shutters', { none: 'None', louvered: 'Louvered', paneled: 'Paneled', planks: 'Board and batten' }],
 };
-const PLAIN = { gable: 'same', decor: 'none', eaves: 'none', band: 'none', corners: 'none', window: 'plain', shutters: 'none', boxes: false };
+const PLAIN = { gable: 'same', left: 'same', middle: 'same', decor: 'none', eaves: 'none', band: 'none', corners: 'none', window: 'plain', shutters: 'none', boxes: false };
 
 // Ready-made looks by group: a name, the choices, and a color for each part that is used. Null is the color that suits the walls.
 // The "No repainting" groups use only materials and trim colors that come without paint or in a factory finish.
@@ -121,15 +121,18 @@ const Z1 = 9.68, Z2 = PLATE2 - 0.03, S = FLOOR2 + 1.5, H = FLOOR2 + 8.2, C = 2.9
 
 // Draws the raised pieces of the dormers. `bays` lists each dormer's sides, front, and gable slope.
 export function dormers(B, bays, d, { ov, deck }) {
-  const walls = STYLES[d.walls], gable = STYLES[d.gable] ?? walls, sites = bays.map(({ bay: [x1, x2], front, slope }) => ({ m: (x1 + x2) / 2, W: (x2 - x1) / 2 + STUCCO, y: front + STUCCO, slope }));
-  B.section('dormer walls', [sites.map(({ m, W, y }) => [m, W, y]), d.walls, d.band, d.corners, d.window, d.shutters, d.boxes && [1, deck], d.gable !== 'same' && d.gable !== d.walls], () => {
-    sites.forEach((D, i) => { const p = pen(B, 'f2', D); wallRelief(p, D, walls, d); dress(p, D, walls.out ?? 0, d, i === 2, deck); });
+  const sites = bays.map(({ bay: [x1, x2], front, slope }) => ({ m: (x1 + x2) / 2, W: (x2 - x1) / 2 + STUCCO, y: front + STUCCO, slope }));
+  // The choices for each dormer, with the materials of its walls and gable.
+  const own = sites.map((_, i) => { const clad = ownWalls(d, i); return clad ? { ...d, walls: d[['left', 'middle'][i]], gable: 'same', clad, face: clad } : { ...d, clad: 'clad', face: 'gable' }; });
+  B.section('dormer walls', [sites.map(({ m, W, y }) => [m, W, y]), d.walls, d.band, d.corners, d.window, d.shutters, d.boxes && [1, deck], d.gable !== 'same' && d.gable !== d.walls, d.left, d.middle], () => {
+    sites.forEach((D, i) => { const p = pen(B, 'f2', D), c = own[i], walls = STYLES[c.walls]; wallRelief(p, D, walls, c); dress(p, D, walls.out ?? 0, c, i === 2, deck); });
   });
-  B.section('dormer gables', [sites, d.gable === 'same' ? d.walls : d.gable, d.decor, d.eaves, d.window === 'pediment'], () => {
-    for (const D of sites) {
+  B.section('dormer gables', [sites, d.gable === 'same' ? d.walls : d.gable, d.decor, d.eaves, d.window === 'pediment', d.left, d.middle, d.decor === 'slot' && d.walls], () => {
+    sites.forEach((D, i) => {
+      const c = own[i], gable = STYLES[c.gable] ?? STYLES[c.walls];
       const G = { ...D, apex: PLATE2 + 0.33 + (D.W - STUCCO + ov) * D.slope - 0.374 * Math.hypot(1, D.slope) + 0.03 }; G.tall = G.apex - Z2;
-      const p = pen(B, 'roof', G); gableRelief(p, G, gable); decorate(p, G, gable.out ?? 0, d); if (d.window === 'pediment') pediment(p);
-    }
+      const p = pen(B, 'roof', G); gableRelief(p, G, gable, c.face); decorate(p, G, gable.out ?? 0, d, i); if (d.window === 'pediment') pediment(p);
+    });
   });
 }
 
@@ -163,8 +166,8 @@ const EDGE = { none: 0, boards: 0.45, quoins: 1.05 };
 function wallRelief(p, { W }, { relief, out }, d) {
   const ribs = RIBS[relief], edge = EDGE[d.corners];
   if (ribs) {
-    const { r, step, mat = 'clad' } = ribs, put = (m, x, e, o) => { if (Math.abs(x) - r < C) { p.box(m, x - e, x + e, -0.02, o, Z1, S); p.box(m, x - e, x + e, -0.02, o, H - 0.02, Z2); } else p.box(m, x - e, x + e, -0.02, o, Z1, Z2); };
-    for (const x of spread(W, r, step)) if (Math.abs(x) + r < W - edge + (edge ? 0 : 1)) { put('cladShade', x, r + 0.022, 0.012); put(mat, x, r, out); }
+    const { r, step, mat = d.clad } = ribs, put = (m, x, e, o) => { if (Math.abs(x) - r < C) { p.box(m, x - e, x + e, -0.02, o, Z1, S); p.box(m, x - e, x + e, -0.02, o, H - 0.02, Z2); } else p.box(m, x - e, x + e, -0.02, o, Z1, Z2); };
+    for (const x of spread(W, r, step)) if (Math.abs(x) + r < W - edge + (edge ? 0 : 1)) { put(d.clad + 'Shade', x, r + 0.022, 0.012); put(mat, x, r, out); }
     if (!edge) p.both((s) => { const x = s * W; p.box(mat, Math.min(x - s * 0.02, x + s * out), Math.max(x - s * 0.02, x + s * out), -0.2, out, Z1, Z2); });
   } else if (relief === 'timbers') {
     const w = 0.36, mid = (S + H) / 2, o = out;
@@ -176,7 +179,7 @@ function wallRelief(p, { W }, { relief, out }, d) {
       p.bar(TRIM, [s * a, S + 0.12], [s * b, mid - w / 2 - 0.12], w * 0.8, -0.02, o - 0.012); p.bar(TRIM, [s * b, mid + w / 2 + 0.12], [s * a, H - 0.12], w * 0.8, -0.02, o - 0.012);
     });
   } else if (relief) {
-    const strip = relief === 'strips', mat = strip ? TRIM : 'cladShade', r = strip ? 0.09 : 0.022, mid = (S + H) / 2, off = strip ? r : 0;
+    const strip = relief === 'strips', mat = strip ? TRIM : d.clad + 'Shade', r = strip ? 0.09 : 0.022, mid = (S + H) / 2, off = strip ? r : 0;
     for (const z of [S - off, H + off]) p.wrap(mat, out, z - r, z + r);
     p.pair(mat, C - r + off, W + out, -0.7, out - 0.002, mid - r, mid + r);
     p.pair(mat, C + off - r, C + off + r, -0.02, out, Z1, Z2); p.box(mat, -r, r, -0.02, out, Z1, S); p.box(mat, -r, r, -0.02, out, H, Z2);
@@ -185,11 +188,11 @@ function wallRelief(p, { W }, { relief, out }, d) {
 }
 
 // Gable pieces run up behind the edge boards.
-function gableRelief(p, { W, slope, apex, tall }, { relief, out }) {
+function gableRelief(p, { W, slope, apex, tall }, { relief, out }, face) {
   const top = (x) => apex - Math.abs(x) * slope, reach = (z) => (apex - z) / slope, ribs = RIBS[relief];
   const rib = (mat, x, r, o, z1 = Z2) => p.shape(mat, [[x - r, z1], [x + r, z1], [x + r, top(x + r)], ...(Math.abs(x) < r ? [[0, apex]] : []), [x - r, top(x - r)]], -0.02, o);
   const level = (mat, z, r, o) => p.shape(mat, [[-Math.min(W, reach(z - r)), z - r], [Math.min(W, reach(z - r)), z - r], [Math.min(W, reach(z + r)), z + r], [-Math.min(W, reach(z + r)), z + r]], -0.02, o);
-  if (ribs) for (const x of spread(W, ribs.r, ribs.step)) { rib('gableShade', x, ribs.r + (Math.abs(x) + ribs.r + 0.03 < W ? 0.022 : 0), 0.012); rib(ribs.mat ?? 'gable', x, ribs.r, out); }
+  if (ribs) for (const x of spread(W, ribs.r, ribs.step)) { rib(face + 'Shade', x, ribs.r + (Math.abs(x) + ribs.r + 0.03 < W ? 0.022 : 0), 0.012); rib(ribs.mat ?? face, x, ribs.r, out); }
   else if (relief === 'timbers') {
     const w = Math.min(0.36, tall * 0.09), z = Z2 + tall * 0.46, r = w / 2, foot = Z2 + 0.3;
     p.box(TRIM, -W, W, -0.02, out, Z2, foot); level(TRIM, z, r, out);
@@ -197,7 +200,7 @@ function gableRelief(p, { W, slope, apex, tall }, { relief, out }) {
     for (const x of spread(W, r, 1.5)) if (Math.abs(x) < reach(foot) - 0.6) { const end = Math.min(z - r, top(x)); if (end > foot + 0.3) p.box(TRIM, x - r, x + r, -0.02, out - 0.012, foot, end); }
     p.box(TRIM, -r, r, -0.02, out - 0.012, z + r, apex - w); p.both((s) => p.bar(TRIM, [s * r, z + r], [s * reach(z) * 0.52, top(reach(z) * 0.52)], w * 0.9, -0.02, out - 0.018));
   } else if (relief) {
-    const r = relief === 'strips' ? 0.09 : 0.022, mat = relief === 'strips' ? TRIM : 'gableShade', rows = Math.max(1, Math.round((apex - H) / 3.3)), off = relief === 'strips' ? r : 0;
+    const r = relief === 'strips' ? 0.09 : 0.022, mat = relief === 'strips' ? TRIM : face + 'Shade', rows = Math.max(1, Math.round((apex - H) / 3.3)), off = relief === 'strips' ? r : 0;
     for (let i = 1; i < rows; i++) { const z = H + (i * (apex - H)) / rows; if (reach(z) > 0.8) level(mat, z, r, out); }
     for (const x of [-C - off, 0, C + off]) rib(mat, x, r, out - 0.002);
   }
@@ -210,7 +213,7 @@ function dress(p, { W }, out, d, third, deck) {
     p.wrap(TRIM, lip + 0.07, H, 18.72, all ? -0.7 : -0.11); p.wrap(TRIM, lip + 0.11, 18.72, 19, all ? -0.7 : -0.11);
     if (all) p.wrap(TRIM, lip + 0.18, 19, PLATE2 + 0.05);
   }
-  else if (d.gable !== 'same' && d.gable !== d.walls) p.wrap('cladShade', out + 0.03, Z2 - 0.05, Z2 + 0.03); // flashing where the materials meet
+  else if (d.gable !== 'same' && d.gable !== d.walls) p.wrap(d.clad + 'Shade', out + 0.03, Z2 - 0.05, Z2 + 0.03); // flashing where the materials meet
   if (d.corners === 'boards') p.pair(TRIM, W - 0.45, W + t - 0.02, -0.4, t - 0.02, Z1, Z2);
   if (d.corners === 'quoins') for (let i = 0, k = 0.8, n = Math.floor((Z2 - Z1) / k); i < n; i++) { const long = i % 2; p.pair(TRIM, W - (long ? 1.05 : 0.68), W + t, long ? -0.42 : -0.66, t, Z2 - (i + 1) * k + 0.05, Z2 - i * k); }
   const side = { plain: 0, craftsman: 0.36, keystone: 0.3, pediment: 0.3 }[d.window], a = C + side;
@@ -262,7 +265,7 @@ function pediment(p) {
 }
 
 // Gable ornament. Sizes follow the gable, which gets shorter with the roof angle.
-function decorate(p, { W, slope, apex, tall }, out, d) {
+function decorate(p, { W, slope, apex, tall }, out, d, i) {
   const reach = (z) => (apex - z) / slope, k = Math.min(1, tall / 9.7), z0 = Z2 + tall * 0.38, face = out + 0.02, F = 0.5; // F: just behind the front edge boards
   if (d.decor === 'truss' || d.decor === 'arch') {
     const w = 0.14 + 0.24 * k, r = w / 2, z = apex - tall * (d.decor === 'truss' ? 0.5 : 0.42), B1 = F - 0.3;
@@ -285,6 +288,10 @@ function decorate(p, { W, slope, apex, tall }, out, d) {
     const w = 0.35 + 0.6 * k, h = 0.5 + 1.5 * k, z = Z2 + 0.45 + tall * 0.12, e = 0.1 + 0.1 * k, outline = (g) => [[w + g, -g], ...circle(w + g, 0, Math.PI, 20).map(([x, y]) => [x, y + h]), [-w - g, -g]];
     p.slab('dark', 0, z, outline(0), null, -0.02, face); p.slab(TRIM, 0, z, outline(e), outline(0), -0.02, face + 0.14); p.box(TRIM, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z - e + 0.02);
     for (let i = 0, n = Math.floor((h + w) / 0.2); i < n; i++) { const y = (i + 0.5) * 0.2, half = y > h ? Math.sqrt(Math.max(0, w * w - (y - h) ** 2)) : w; if (half > 0.1) p.place(TRIM, new THREE.BoxGeometry(2 * half, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + y, false); }
+  } else if (d.decor === 'slot' && i === 0) { // painted like the main dormer walls when those are plain
+    const mat = ['stucco', 'smooth'].includes(STYLES[d.walls].art) ? 'clad' : TRIM, w = 0.25 + 0.3 * k, h = Math.min(4.8, tall * 0.42), z = Z2 + tall * 0.18, e = 0.12;
+    p.box('dark', -w, w, -0.02, face, z, z + h); p.pair(mat, w - 0.01, w + e, -0.02, face + 0.12, z - e, z + h + e); p.box(mat, -w, w, -0.02, face + 0.12, z + h, z + h + e); p.box(mat, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z);
+    for (let j = 0, n = Math.round(h / 0.2); j < n; j++) p.place(mat, new THREE.BoxGeometry(2 * w, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + ((j + 0.5) * h) / n, false);
   } else if (d.decor === 'round') {
     const r = 0.35 + 0.75 * k, e = 0.1 + 0.12 * k;
     p.slab('dark', 0, z0, circle(r), null, -0.02, face); p.slab('glass', 0, z0, circle(r), null, face, face + 0.02); p.slab(TRIM, 0, z0, circle(r + e), circle(r - 0.02), -0.02, face + 0.14);

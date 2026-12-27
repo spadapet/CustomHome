@@ -94,6 +94,9 @@ function basement(o, d, dz) {
   ]];
 }
 
+// The left and middle dormers can have walls of their own. Gives the material they are drawn with, or null when they match the others.
+export const ownWalls = (d, i) => (i < 2 && (d?.[['left', 'middle'][i]] ?? 'same') !== 'same' ? ['cladLeft', 'cladMiddle'][i] : null);
+
 export function buildPlan(o) {
   const dz = o.dining ? -1 : 0;
   const py = -4 / 12; // pantry 8'-0" deep instead of the 8'-4" drawn
@@ -175,10 +178,10 @@ export function buildPlan(o) {
       { side: 'W', f: 51.66, a: 31.8, b: 32.58, e0: -0.58, ops: [] },
     ]),
     { side: 'W', f: 51.66, a: bay4[1] - STUD, b: bay3[0] + STUD, e0: -STUD, e1: -STUD, ops: [sash(15.2, 18, 1)] },
-    ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83]].map(([b, f]) => [b, f, opens(sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2))]).flatMap(([[a, b], f, w]) => [
-      { side: 'W', f, a, b, bottom: 9.7, skin: 'clad', ops: [w] },
-      { side: 'N', f: a, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'clad', ops: [] },
-      { side: 'S', f: b, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin: 'clad', ops: [] },
+    ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83]].map(([b, f], i) => [b, f, opens(sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2)), ownWalls(o.dormer, i) ?? 'clad']).flatMap(([[a, b], f, w, skin]) => [
+      { side: 'W', f, a, b, bottom: 9.7, skin, ops: [w] },
+      { side: 'N', f: a, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin, ops: [] },
+      { side: 'S', f: b, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin, ops: [] },
     ]),
   ];
 

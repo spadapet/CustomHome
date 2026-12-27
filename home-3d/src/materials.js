@@ -250,7 +250,7 @@ const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Co
 export function createMaterials(aniso, env) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
-    brick: std({ roughness: 0.95 }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
+    brick: std({ roughness: 0.95 }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
     frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), entry: std({ roughness: 0.55 }), entryAcross: std({ roughness: 0.55 }), entryShade: std({}), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
@@ -347,7 +347,7 @@ export function createMaterials(aniso, env) {
     parts.forEach((k, i) => { const m = M[k], map = stained ? grains[i] : null; if (!map !== !m.map) m.needsUpdate = true; m.map = map; m.color.copy(stained ? over(c, new THREE.Color(OAK)) : c).multiply(TINT); });
     M[shadow]?.color.copy(c).multiply(TINT).multiplyScalar(depth);
   };
-  let paneling;
+  let paneling; const plainTrim = M.trim.color.clone();
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
     reseed();
@@ -361,6 +361,7 @@ export function createMaterials(aniso, env) {
     } else if (part === 'cabinets') cabinets(c);
     else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
     else if (part === 'entry') paintable(['entry', 'entryAcross'], 'entryShade', 0.42, c);
+    else if (part === 'roofTrim') { paintable(['trim'], 'trimShade', 0.45, c); if (c.start) { M.trim.color.copy(plainTrim); M.trimShade.color.copy(plainTrim).multiplyScalar(0.45); } }
     else if (part === 'columns') { paintable(['column'], 'columnShade', 0.55, c); if (c.roof) for (const [k, d] of [['column', 1], ['columnShade', 0.55]]) M[k].color.copy(M.trim.color).multiplyScalar(d); }
     else if (part === 'windowTrim') { // `house` is the brick on the walls, and `bricks` is true when the color is for the bricks
       const own = c.bricks && !c.tones ? [0.93, 1, 1.07].map((k) => shade(c.hex, k)) : c.house.tones; setMap('lintelBrick', brickTones(own), [8, 8]); flat('lintelMortar', c.house.mortar);
@@ -371,19 +372,19 @@ export function createMaterials(aniso, env) {
     } else paintable([part], '', 0, c);
   };
   M.tone = (part, c) => { paintable([part], part + 'Shade', 0.4, c); if (c.roof) M[part].color.copy(M.trim.color); };
-  // Covers the dormer walls ('clad') or gables ('gable') with a drawn material, in an entry from its color list.
-  const drawn = new Map();
+  // Covers the dormer walls ('clad', 'cladLeft', 'cladMiddle') or gables ('gable') with a drawn material, in an entry from its color list.
+  const drawn = new Map(), COVERED = ['clad', 'cladLeft', 'cladMiddle', 'gable'];
   M.cover = (part, { art, rough = 0.9, metal = 0, shine = metal ? 0.02 : 0 }, c) => {
     const m = M[part], tones = c.tones && { mortar: c.mortar, tones: c.tones }; if (!tones && ['rust', 'veined'].includes(art)) art = 'smooth'; const key = art + JSON.stringify(tones ?? !!c.grain); let map = drawn.get(key);
     if (!map) { reseed(); const [picture, ft] = art === 'brick' ? [brick(c.tones, c.mortar), [5.33, 5.33]] : siding(art, tones, tones ? null : c.grain ? 'wood' : 'paint'); drawn.set(key, (map = Object.assign(tex(picture, ft, aniso), { own: !!tones }))); }
     if (!m.map) m.needsUpdate = true;
     m.map = map; m.roughness = rough; m.metalness = metal; m.envMapIntensity = shine; const tint = shine ? SHINY_TINT : TINT; m.color.copy(tones ? tint : over(new THREE.Color(c.hex), new THREE.Color(BASE)).multiply(tint));
     M[part + 'Shade'].color.copy(tones ? new THREE.Color(tones.tones[0]).multiply(tint) : m.color).multiplyScalar(tones ? 0.25 : 0.42);
-    for (const [k, t] of drawn) if (t.own && t !== M.clad.map && t !== M.gable.map) { t.dispose(); drawn.delete(k); } // stone and brick are drawn per color
+    for (const [k, t] of drawn) if (t.own && !COVERED.some((p) => t === M[p].map)) { t.dispose(); drawn.delete(k); } // stone and brick are drawn per color
   };
   M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;
   // Smooth things reflect the sky a little.
-  for (const k of ['clad', 'gable', 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
+  for (const k of [...COVERED, 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
   // Materials that differ only in color and shine. `Builder.section` draws each kind as one mesh, much quicker than one for every color, and keeps the
   // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.

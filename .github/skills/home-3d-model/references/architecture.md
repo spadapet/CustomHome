@@ -266,8 +266,12 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   along each piece. Inside walls in a wood color use the upright boards picture.
 - `siding.js` draws grain over panels, siding and tiles for a wood color, and hides most of
   the drawn grain for a painted board.
+- `M.paint('roofTrim')` recolors gutters, fascia, soffits, porch ceilings and garage casings.
+  `paint()` in `main.js` then repaints what is set to match the roof trim (`roof: true`).
 - Dormers use `M.cover` for the wall and gable material and `M.tone` for trim and
-  shutters, not `M.paint`. Shiny walls use `SHINY_TINT`, which is less blue.
+  shutters, not `M.paint`. The left and middle dormers can have their own material (`left` and
+  `middle` in the choices), drawn as `cladLeft` and `cladMiddle` from wall to peak; `ownWalls`
+  in `plan.js` picks it. Shiny walls use `SHINY_TINT`, which is less blue.
 
 ## Page (`main.js`, `template.html`)
 

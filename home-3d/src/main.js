@@ -21,7 +21,7 @@ import { createSettings, stored, store } from './settings.js';
 import { DESIGNS } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true, grid: false };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true, grid: false };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -59,7 +59,7 @@ let drawn = false, waiting = false, afterRebuild = null;
 const redraw = () => { drawn = false; };
 const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 
-const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', walk: 'Front porch, steps and walkway', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
+const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Front porch, steps and walkway', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (c) => c.hex ?? average(c.tones);
@@ -68,28 +68,32 @@ const colorOptions = (all, value = (c) => all.indexOf(c)) => {
   return Object.entries(Object.groupBy(all, (c) => c.group ?? '')).map(([group, list]) => { const html = list.map(option).join(''); return group ? `<optgroup label="${group}">${html}</optgroup>` : html; }).join('');
 };
 const tint = (name, c) => $('#panel').style.setProperty(`--${name}`, swatch(c)); // colors in the section headings
+const roofed = (c, s = state) => (c.roof && s.colors.roofTrim ? { ...c, hex: COLORS.roofTrim[s.colors.roofTrim].hex } : c); // what follows the roof trim
 function paint(part, i) {
   redraw(); state.colors[part] = i; let c = COLORS[part][i]; const house = COLORS.brick[state.colors.brick], bricks = allBrick(state.options.windowTrim), trim = part === 'windowTrim';
   if (c.suits) { const name = trim ? trimColor(state.options.windowTrim) : COLUMN_COLORS[state.options.columnStyle]; c = trim && bricks ? house : COLORS[part].find((e) => e.name === name) ?? COLORS[part].find((e) => e.roof); }
-  materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : c);
+  c = roofed(c); materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : c);
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
   if (part === 'brick') { paintDormers(); paint('windowTrim', state.colors.windowTrim ?? 0); }
+  if (part === 'roofTrim') { paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
 }
 
 // Dormer colors are kept by name for each kind of material, so a color comes back when its material does.
-const DORMER_PARTS = { walls: 'Wall color', gable: 'Gable color', trim: 'Trim color', shutters: 'Shutter color' };
+const DORMER_PARTS = { walls: 'Wall color', gable: 'Gable color', left: 'Left dormer color', middle: 'Middle dormer color', trim: 'Trim color', shutters: 'Shutter color' };
 const dormerList = (part, s = state) => DORMER_COLORS[STYLES[s.options.dormer[part]]?.colors ?? part];
-const hasDormer = (part, { gable, shutters } = state.options.dormer) => (part === 'gable' ? !!STYLES[gable] : part !== 'shutters' || shutters !== 'none');
+const BY_KIND = ['walls', 'gable', 'left', 'middle'];
+const hasDormer = (part, d = state.options.dormer) => (BY_KIND.includes(part) ? !!STYLES[d[part]] : part !== 'shutters' || d.shutters !== 'none');
 function dormerColor(part, s = state) {
   const list = dormerList(part, s), d = s.options.dormer, kept = s.dormerColors[part], suits = STYLES[d.walls].trim ?? STYLES[d.gable]?.trim;
   const name = list === DORMER_COLORS[part] ? kept ?? (part === 'trim' ? suits : null) : kept[STYLES[d[part]].colors];
   return list?.find((c) => c.name === name) ?? list?.[0];
 }
-const real = (c, s = state) => (c.house ? COLORS.brick[s.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls', s), s)), grain: real(dormerColor('walls', s), s).grain } : c);
-function setDormerColor(part, name) { if (part === 'walls' || part === 'gable') state.dormerColors[part][STYLES[state.options.dormer[part]].colors] = name; else state.dormerColors[part] = name; }
+const real = (c, s = state) => (c.house ? COLORS.brick[s.colors.brick] : c.walls ? { hex: swatch(real(dormerColor('walls', s), s)), grain: real(dormerColor('walls', s), s).grain } : roofed(c, s));
+function setDormerColor(part, name) { if (BY_KIND.includes(part)) state.dormerColors[part][STYLES[state.options.dormer[part]].colors] = name; else state.dormerColors[part] = name; }
 function paintDormers() {
   redraw(); const d = state.options.dormer, walls = STYLES[d.walls], gable = STYLES[d.gable];
   materials.cover('clad', walls, real(dormerColor('walls'))); materials.cover('gable', gable ?? walls, real(dormerColor(gable ? 'gable' : 'walls')));
+  for (const [part, mat] of [['left', 'cladLeft'], ['middle', 'cladMiddle']]) if (hasDormer(part)) materials.cover(mat, STYLES[d[part]], real(dormerColor(part)));
   materials.tone('dormerTrim', real(dormerColor('trim'))); materials.tone('shutter', dormerColor('shutters'));
   for (const part of Object.keys(DORMER_PARTS)) {
     const row = $(`#dormer-${part}-color`), select = row.querySelector('select'); row.hidden = !hasDormer(part); if (row.hidden) continue;
@@ -97,7 +101,7 @@ function paintDormers() {
     if (select.list !== list) { select.list = list; select.innerHTML = colorOptions(list, (e) => e.name); }
     select.value = c.name; row.querySelector('i').style.background = swatch(real(c));
   }
-  for (const k of ['walls', 'gable', ...Object.keys(DRESSING)]) $(`#dormer-${k}`).value = d[k];
+  for (const k of [...BY_KIND, ...Object.keys(DRESSING)]) $(`#dormer-${k}`).value = d[k];
   $('#dormer-boxes').checked = d.boxes;
   const look = Object.keys(LOOKS).find((id) => { const { choices, colors } = LOOKS[id]; return Object.keys(choices).every((k) => choices[k] === d[k]) && Object.keys(colors).every((k) => dormerColor(k).name === (colors[k] ?? dormerList(k)[0].name)); });
   tint('dormer', real(dormerColor('walls'))); tint('gable', real(dormerColor(gable ? 'gable' : 'walls'))); $('#now-dormers').textContent = look ? LOOKS[look].name : 'Custom';
@@ -119,6 +123,7 @@ function dormerPanel() {
   const color = (k) => `<label class="paint" id="dormer-${k}-color"><span>${DORMER_PARTS[k]}</span><i></i><select data-dormer-color="${k}"></select></label>`;
   $('#dormers').innerHTML = `<div class="field"><span><label for="dormer-look">Look</label><button data-look="dormers" aria-label="Show: Dormers">Show</button></span><select id="dormer-look"><option value="">Custom</option>${grouped(LOOKS)}</select></div>`
     + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
+    + [['left', 'Left dormer'], ['middle', 'Middle dormer']].map(([k, label]) => field(k, label, `<option value="same">Same as the others</option>${groups}`) + color(k)).join('')
     + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
     + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim') + '<button data-reset="dormers" aria-label="Reset dormers">Reset</button>';
 }
@@ -127,7 +132,7 @@ function dormerPanel() {
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const settings = createSettings(state, {
   view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
-  dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => [`dormerColors.walls.${list}`, `dormerColors.gable.${list}`]), 'dormerColors.trim', 'dormerColors.shutters'],
+  dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle'].map((k) => `options.${k}`)],
   options: ['mud', 'dine', 'fireplace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, PAVER, STOOP, STEP, RECESS, CUBBY, HEARTH, DRIVE, STREET } from './plan.js';
+import { buildPlan, ownWalls, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, DECK, PATIO, PAVER, STOOP, STEP, RECESS, CUBBY, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
@@ -83,7 +83,7 @@ function exterior(B, group, w, base, z1, z2) {
     // Set back 0.03 from the brick, so inside corners need a little extra length to meet.
     wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, -0.9, [...under, ...(w.low ?? [])]);
     wall(B, group, skin, along, ...span(0, t), s0, s1, -0.9, z2, ops);
-  } else if (skin === 'clad' && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
+  } else if (skin.startsWith('clad') && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
   else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
@@ -194,7 +194,7 @@ function planeRoof(B, group, mat, r, sides, top, height, knee, ov, front = ov) {
 }
 
 // Gable over a front bay, with short eave returns at its feet.
-function frontGable(B, group, [x1, x2], yFront, yBack, top, pitch, ov) {
+function frontGable(B, group, [x1, x2], yFront, yBack, top, pitch, ov, face) {
   const m = (x1 + x2) / 2, half = (x2 - x1) / 2 + ov, H = half * pitch, z = top + HEEL, t = 0.374 * Math.hypot(1, pitch), s = t - 0.06, yf = yFront + 0.6;
   const a = [m - half, z], r = [m, z + H], b = [m + half, z];
   B.poly(group, 'shingle', [[a[0], yBack, a[1]], [a[0], yf, a[1]], [r[0], yf, r[1]], [r[0], yBack, r[1]]]);
@@ -204,7 +204,7 @@ function frontGable(B, group, [x1, x2], yFront, yBack, top, pitch, ov) {
   B.poly(group, 'dormerTrim', [[a[0], yf, a[1] - t], [r[0], yf, r[1] - t], [r[0], yf, r[1]], [a[0], yf, a[1]]]);
   B.poly(group, 'dormerTrim', [[r[0], yf, r[1] - t], [b[0], yf, b[1] - t], [b[0], yf, b[1]], [r[0], yf, r[1]]]);
   const w = yFront + STUCCO, e = 0.2;
-  B.tris(group, 'gable', [[a[0] + e, w, z - 0.3], [b[0] - e, w, z - 0.3], [m, w, z + H - e * pitch - 0.3]]);
+  B.tris(group, face, [[a[0] + e, w, z - 0.3], [b[0] - e, w, z - 0.3], [m, w, z + H - e * pitch - 0.3]]);
   const back = yFront - 0.7;
   for (const [p, q] of [[a[0], x1 - STUCCO], [x2 + STUCCO, b[0]]]) B.box(group, 'dormerTrim', p, q, back, yf + 0.03, top - 0.4, z + 0.01);
 }
@@ -419,9 +419,10 @@ function roof(B, P, o, roofAngle, maxHeight) {
   const height = (d) => Math.min(d, knee) * pitch + Math.max(0, d - knee) * cap;
   // Gables ease off when their ridge would not run into the main roof within 11 ft.
   const bays = [[P.bay4, 52.66, 40], [P.bay3, 52.66, 40], [P.bay5, 33.83, 22]].map(([bay, front, back]) => ({ bay, front, back, slope: Math.min(pitch, height(11) / ((bay[1] - bay[0]) / 2 + ov)) }));
-  B.section('roof', [roofAngle, maxHeight, P.bay3, P.bay4, P.bay5], () => {
+  const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
+  B.section('roof', [roofAngle, maxHeight, P.bay3, P.bay4, P.bay5, faces], () => {
     main.forEach((r, i) => planeRoof(B, 'roof', 'shingle', r, i < 2 ? 'NSEW' : 'SEW', PLATE2, height, knee, ov, front));
-    for (const { bay, front: yf, back, slope } of bays) frontGable(B, 'roof', bay, yf, back, PLATE2, slope, ov);
+    bays.forEach(({ bay, front: yf, back, slope }, i) => frontGable(B, 'roof', bay, yf, back, PLATE2, slope, ov, faces[i]));
   });
   dormers(B, bays, o.dormer, { ov, deck: o.deck });
   return PLATE2 + HEEL + height(half);
