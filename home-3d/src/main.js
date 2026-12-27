@@ -217,7 +217,7 @@ function designButton(what) {
   if (what === 'save' || what === 'cancel') nameDesign(what === 'save');
   if (what === 'delete') {
     const d = mine.find((e) => e.name === picked); if (!saveMine((all) => all.filter((e) => e.name !== d.name))) return;
-    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : DESIGNS[0].designs[0]); $('[data-design=undo]').focus();
+    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : { name: 'As planned', settings: {} }); $('[data-design=undo]').focus();
   }
   if (what === 'undo') { const d = removed; if (saveMine((all) => [...all.filter((e) => e.name !== d.name), d])) { removed = null; pickDesign(d); $('[data-design=delete]').focus(); } }
 }

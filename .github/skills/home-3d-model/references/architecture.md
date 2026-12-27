@@ -277,7 +277,9 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   name. The camera angle, open sections and a walk are not saved. A new default does not
   show for an owner who picked something else there, until the section is reset.
 - The Design list covers Roof, Dormers, Colors and Options (`HOUSE` in `main.js`), not View
-  or Look inside. The owner's own designs are full copies in `home3d-designs`. The last
+  or Look inside. The owner's own designs are full copies in `home3d-designs`, listed under
+  My designs in that browser only. Those he asked to keep for everyone are full copies in
+  `SAVED` in `designs.js`, listed first, under Saved designs. The last
   choices that match no design show as Custom and are kept in `home3d-custom`, so trying a
   design does not lose them. `showDesign()` runs after every click and change, and finds
   the match by `stateKey`, not by what was picked last.
