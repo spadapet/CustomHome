@@ -12,11 +12,11 @@ export function doors(B, P, { doors: open, walk }) {
   B.section('doors 2', [P.ext2, P.int2, open], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); });
 }
 
-// The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move.
+// The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move. The leaf that "Doors open" leaves closed is listed by itself, with its own middle as `shut`.
 function moving(B, P) {
   const list = [];
   for (const [n, group, base, ext, int] of [[0, 'f0', FLOOR0, P.ext0, P.int0], [1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
-    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { if (B.leaves.length) list.push({ name: B.door, at: [...at, base + op.s], leaves: B.leaves }); B.leaves = null; } };
+    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { const spot = [...at, base + op.s], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
   }
@@ -38,10 +38,12 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
     const face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
     // One door, `len` wide, hung at `at` and reaching toward `e`. `u` is measured from the hinge, and `d` from the wall face on the side it opens to.
+    // In a pair with `only`, "Doors open" opens just the leaf at the 'a' end, back against the wall. Its pin stands out from the wall, so that it clears the trim and its pull clears the wall.
     const leaf = (at, e, len) => {
+      const flat = o.only && e > 0;
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
-      B.hang(point(0, 0), along.map((v) => v * e), away, 90, open, () => {
+      B.hang(point(0, flat ? 0.07 : 0), along.map((v) => v * e), away, flat ? 175 : 90, open && (flat || !o.only), () => {
         const w = o.glass ? 0.25 : Math.min(0.38, len * 0.17), rails = o.glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [h - 0.42, h]];
         for (const [p, q] of [[0, w], [len - w, len]]) put('leaf', p, q, -0.12, 0, z, h);
         for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);

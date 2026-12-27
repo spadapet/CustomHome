@@ -109,8 +109,8 @@ function first(B, F, P, o) {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [0]); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towel(spot(27.7, 34.42, REAR), 0, 1.4, 4.3); F.rug(24.3, 27.7, 31.5, 33.2, 'cream', 'linen');
   });
 
-  B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the left one touches the window trim
-    F.standingDesk(8.2, 38.09, FRONT); F.deskChair(8.2, 41.3, REAR); F.art(spot(8.2, 38.08), 'hills', 3, 1.9, 5.7);
+  B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the left one touches the window trim, and the back one is 2" clear of the glass door that opens all the way
+    F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR); F.art(spot(7.95, 38.08), 'hills', 3, 1.9, 5.7);
     F.standingDesk(0.99, 48.29, RIGHT); F.deskChair(4.2, 48.29, LEFT); F.sofa(0.99, 43.08, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); // front wall, desk, couch, with no gaps
     elliptical(spot(10.3, 49.95, LEFT)); F.patternRug(5.7, 10.3, 42.9, 47.2);
   });

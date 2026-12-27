@@ -114,3 +114,21 @@ test('A walk leaves out only furniture that nobody can see', options, async () =
   assert.deepEqual(left(30, 40, -5), ['furn', 'furn2'], 'basement');
   for (const [name, ...at] of [['top of the stairs', 13, 27, 5.3], ['on the stairs', 6, 27, -3], ['far end of the backyard', 30, -34, 3.4], ['left side yard', -5, 20, 3.4], ['right side yard', 60, 20, 3.4], ['low camera in the backyard', 30, -20, -1.8]]) assert.deepEqual(left(...at), [], name);
 });
+
+test('"Doors open" opens one office door flat against the wall, clear of the desk, and leaves the one by the elliptical closed', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  // Corners of the door leaves in the office, in plan feet. The wall's face is at x = 13.17, and the opening is y = 41.91 to 47.25.
+  const corners = doors => {
+    house.update({ ...defaults(), doors }, 54, 34); const found = [];
+    for (const m of house.groups.f1.children) if (m.name.startsWith('doors 1')) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; if (x > 9 && x < 13.6 && y > 38.1 && y < 51) found.push([x, y]); } }
+    return found;
+  };
+  const shut = corners(false), open = corners(true), far = c => c.filter(([, y]) => y > 44.6), near = open.filter(([, y]) => y < 44.5);
+  assert.ok(shut.length && shut.every(([x, y]) => x > 12.9 && y > 41.9));
+  assert.ok(near.every(([x]) => x > 12.4 && x < 13.17), 'the door by the desk stands out into the room, or is in the wall');
+  assert.ok(near.some(([, y]) => y < 39.5), 'the door by the desk is not open all the way');
+  assert.equal(far(open).length, far(shut).length); assert.ok(far(open).length > 0, 'the door by the elliptical moved');
+  assert.ok(!near.some(([, y]) => y > 42.3), 'the way in is not clear');
+});

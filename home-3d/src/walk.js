@@ -108,8 +108,8 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
   function swing(dt, all) {
     let moving = false; const go = Math.hypot(...speed), [hx, hy] = go > 0.5 ? speed.map((v) => v / go) : [Math.sin(yaw), -Math.cos(yaw)];
     for (const d of house.moving) {
-      const x = d.at[0] - at.x, y = d.at[1] - at.y, l = Math.hypot(x, y), was = opened.get(d.name) ?? { t: 0, want: false }, near = Math.abs(d.at[2] - at.z) < 3, size = d.garage ? 2 : 1;
-      if (all) was.want = true; else if (!near || l > (was.want ? 7.5 : 5 + go * 0.25) * size) was.want = false;
+      const alone = all && d.shut, [dx, dy] = alone || d.at, x = dx - at.x, y = dy - at.y, l = Math.hypot(x, y), was = opened.get(d.name) ?? { t: 0, want: false }, near = Math.abs(d.at[2] - at.z) < 3, size = d.garage ? 2 : 1;
+      if (alone) was.want = near && l < 2.2; else if (all) was.want = true; else if (!near || l > (was.want ? 7.5 : 5 + go * 0.25) * size) was.want = false;
       else if (l < 1.6 * size) was.want = true; else { const toward = (x * hx + y * hy) / l > (l < 3.5 * size ? 0.5 : 0.75); was.want = was.want ? toward || l < 4 * size : toward && solid.reach([at.x, at.y, at.z + 4], [x / l, y / l, 0], l) > l - 0.9; }
       const t = clamp(was.t + (was.want ? dt : -dt) * (d.garage ? 0.45 : 1.7), 0, 1); if (t !== was.t || was.leaves !== d.leaves) { openDoor(d, t * t * (3 - 2 * t)); moving = true; } was.t = t; was.leaves = d.leaves; opened.set(d.name, was);
     }
@@ -139,7 +139,7 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
     const [x, y] = sat.to ? sat.at.map((n, i) => mix(n, sat.to[i], turned)) : sat.at; at.x = mix(from.x, x, e); at.y = mix(from.y, y, e); at.z = mix(from.z, seat.use.floor, e); eye = at.z; facing = wrap(sat.facing + wrap(sat.heading - sat.facing) * e + side * turned); if (!k && sat.leaving) { Object.assign(at, from); sat = null; }
   }
 
-  // Moves everything on by `dt` seconds. `all` keeps every door open.
+  // Moves everything on by `dt` seconds. `all` keeps every door open, except one with `shut`, which then opens only for someone right at it.
   w.tick = (dt, all) => {
     const { move, look, run } = read(); if (!w.on) return; if (stale) { settle(); eye = at.z; redraw(); }
     if (look[0] || look[1]) turnBy(look[0] * TURN * dt, look[1] * TURN * 0.6 * dt);

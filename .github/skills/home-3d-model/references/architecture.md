@@ -132,6 +132,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `doors.js` draws each leaf closed inside `B.swing`. Sections 'doors 1' and
   'doors 2' depend on the walls and the checkbox, so walls are not redrawn.
   `o.hinge` is the 'a' or 'b' end; `o.swing` is the side it opens to.
+  A pair with `only` opens just its 'a' leaf, flat against the wall. In a walk its other leaf has `shut`.
   `raise()` lays the garage doors flat under the ceiling.
 - `appliances.js`: `appliance(B, at, z0, { put, turn })` works on one front, with
   `u` along it, `d` out from it and negative `d` inside. `kitchen.js` makes one

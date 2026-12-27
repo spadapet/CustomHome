@@ -208,7 +208,8 @@ anything under "Removed or rejected".
 - Bath 2 has a 2 by 3.5 ft crank window in its rear wall, sill at 4 ft, like Bath 4.
 - Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
-  garage doors. Off by default.
+  garage doors. Off by default. In the office it opens only the glass door near the back desk, all
+  the way against the wall. The one near the elliptical stays closed, as the owner asked.
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
