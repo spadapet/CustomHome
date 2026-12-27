@@ -1,14 +1,15 @@
-import { FLOOR2, CEIL, STEAM } from './plan.js';
+import { FLOOR2, STEAM } from './plan.js';
 import { FACING } from './pieces.js';
 
 const { RIGHT, LEFT } = FACING, [X1, X2] = STEAM.x, [Y1, Y2] = STEAM.y, [D1, D2] = STEAM.door, POST = 0.1;
-const TALL = STEAM.high, CURB = 0.2, OVER = STEAM.doorTop; // a taller curb stops someone walking in
+const CURB = 0.2, OVER = STEAM.doorTop; // a taller curb stops someone walking in
 
-// The master bath's shower, closed on every side so that it holds steam: tile on two walls and the wall beside the tub, and glass up to a sloped ceiling.
+// The master bath's shower, closed on every side so that it holds steam: tile on two walls and the wall beside the tub, and glass, all of it up to the room's ceiling, which is tiled and sloped here.
 // The seat is at the front end, and the steam comes out at the other end, near the floor and away from the seat and the door.
 export function steamShower(B, F) {
+  const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - STEAM.drop; // the ceilings of a walk hang a little lower, clear of the roof
   const { spot } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a);
-  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { over: TALL - OVER, grab: GRAB, ceiling: [STEAM.low, TALL], bar: SEATED } });
+  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { over: TALL - OVER, grab: GRAB, ceiling: [LOW, TALL], bar: SEATED } });
   F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.box('wallTile', X2 - 0.03, X2, Y1, Y2, z, z + TALL); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The seat's top drains toward the floor, 1/4" per foot.
   F.box('quartz', X1, X2, STEAM.seat + 0.04, Y2, z + 0.05, z + 1.44); B.beam(G, 'quartz', [(X1 + X2) / 2, STEAM.seat, z + 1.46], [(X1 + X2) / 2, Y2 - 0.03, z + 1.487], X2 - X1, 0.08);
@@ -18,7 +19,7 @@ export function steamShower(B, F) {
   bar(X1, X1 + 0.07, Y1, STEAM.tub, z + TALL - 0.08, z + TALL); bar(X1 + 0.07, X2, Y1, Y1 + 0.07, z + TALL - 0.08, z + TALL);
   for (const [a, b] of [[Y1, Y1 + 0.06], [D1 - 0.06, D1], [D2, D2 + POST]]) bar(X1, X1 + 0.07, a, b, z + CURB, z + TALL - 0.08); bar(X2 - 0.06, X2, Y1, Y1 + 0.07, z + CURB, z + TALL - 0.08);
 
-  bar(X1, X1 + 0.07, D1, D2, z + OVER, z + OVER + 0.08); if (B.walk) steamVent(B, false);
+  bar(X1, X1 + 0.07, D1, D2, z + OVER, z + OVER + 0.08); if (B.walk) steamVent(B, false, TALL);
 
   const s = spot(X2, 14.2, LEFT), v = 0.12;
   s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, 0, 3.9);
@@ -32,12 +33,11 @@ export function steamShower(B, F) {
   const o = spot(X2, STEAM.outlet, LEFT); o.round('bronze', -0.17, 0.17, 0.03, 0.1, 0.62, 0.88, 0.02); o.box('dark', -0.12, 0.12, 0.09, 0.103, 0.645, 0.67);
   const c = spot(X2, 15.4, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
 
-  // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid, and so is the wall over the glass.
-  if (!B.walk) { B.poly(G, 'wallTile', [[X1, Y1, z + TALL], [X2, Y1, z + STEAM.low], [X2, Y2, z + STEAM.low], [X1, Y2, z + TALL]]); return; }
-  const lid = (m, x1, x2, y1, y2, z1, z2) => B.box('lids', m, x1, x2, y1, y2, z + z1, z + z2), mid = (Y1 + Y2) / 2, high = CEIL - 0.35;
-  B.beam('lids', 'wallTile', [X1, mid, z + TALL + 0.05], [X2, mid, z + STEAM.low + 0.05], Y2 - Y1, 0.1);
-  lid('plaster', X1, X1 + 0.3, Y1, STEAM.tub, TALL, high); lid('plaster', X1 + 0.3, X2, Y1, Y1 + 0.3, TALL, high);
-  B.cyl('lids', 'bronze', (X1 + X2) / 2, 14.2, z + (TALL + STEAM.low) / 2 - 0.05, z + (TALL + STEAM.low) / 2, 0.3); B.cyl('lids', 'ceiling', (X1 + X2) / 2, 14.2, z + (TALL + STEAM.low) / 2 - 0.06, z + (TALL + STEAM.low) / 2 - 0.045, 0.24);
+  // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid.
+  if (!B.walk) { B.poly(G, 'wallTile', [[X1, Y1, z + TALL], [X2, Y1, z + LOW], [X2, Y2, z + LOW], [X1, Y2, z + TALL]]); return; }
+  const mid = (Y1 + Y2) / 2, light = z + (TALL + LOW) / 2;
+  B.beam('lids', 'wallTile', [X1, mid, z + TALL + 0.05], [X2, mid, z + LOW + 0.05], Y2 - Y1, 0.1);
+  B.cyl('lids', 'bronze', (X1 + X2) / 2, 14.2, light - 0.05, light, 0.3); B.cyl('lids', 'ceiling', (X1 + X2) / 2, 14.2, light - 0.06, light - 0.045, 0.24);
 }
 const SEATED = [2.9, 5.9]; // bottom and top of the seat shower's bar
 const GRAB = 35 / 12; // height of the grab bar beside the seat
@@ -51,14 +51,14 @@ export function steamDoor(B, open) {
   B.hang([x, D2], [0, -1], [-1, 0], 90, open, () => {
     box('showerGlass', 0, 0.035, D1 + 0.02, D2 - 0.02, low, top);
     for (const [a, b, s, t] of [[D1, D1 + 0.03, z + CURB, z + OVER], [D2 - 0.03, D2, z + CURB, z + OVER], [D1 + 0.03, D2 - 0.03, z + CURB, low + 0.01], [D1 + 0.03, D2 - 0.03, top - 0.01, z + OVER]]) box('dark', -0.006, 0.041, a, b, s, t);
-    for (const h of [z + 1.1, z + 5.9]) { box('bronze', -0.025, 0.06, D2 - 0.22, D2 - 0.01, h - 0.15, h + 0.15); B.cyl(G, 'bronze', x, D2 - 0.005, h - 0.15, h + 0.15, 0.025, 0.025, 10); }
+    for (const h of [z + 1.1, z + 4.3, z + 6.9]) { box('bronze', -0.025, 0.06, D2 - 0.22, D2 - 0.01, h - 0.15, h + 0.15); B.cyl(G, 'bronze', x, D2 - 0.005, h - 0.15, h + 0.15, 0.025, 0.025, 10); }
     const y = D1 + 0.22; for (const [n, k] of [[0, -1], [0.035, 1]]) { const span = (p, q) => [n + k * p, n + k * q].sort((i, j) => i - j); box('bronze', ...span(0.14, 0.19), y - 0.03, y + 0.03, z + 2.9, z + 3.9); for (const h of [z + 3, z + 3.8]) box('bronze', ...span(0, 0.14), y - 0.025, y + 0.025, h - 0.025, h + 0.025); }
   });
 }
 
-// The glass panel over the door. Its bottom swings into the shower to let the steam out afterward, so drips stay inside. Closed, it is sealed like the door.
-export function steamVent(B, open) {
-  const z = FLOOR2, low = z + OVER + 0.08, top = z + TALL - 0.08, box = (m, a, b, y1, y2, z1, z2) => B.box('f2', m, X1 + a, X1 + b, y1, y2, z1, z2);
+// The glass panel between the door and the ceiling. Its bottom swings into the shower to let the steam out afterward, so drips stay inside. Closed, it is sealed like the door.
+export function steamVent(B, open, tall = STEAM.high) {
+  const z = FLOOR2, low = z + OVER + 0.08, top = z + tall - 0.08, box = (m, a, b, y1, y2, z1, z2) => B.box('f2', m, X1 + a, X1 + b, y1, y2, z1, z2);
   B.swing([X1 + 0.03, D1, top], [0, 0, -1], [1, 0, 0], open ? 30 : 0, () => {
     box('showerGlass', 0.012, 0.047, D1 + 0.02, D2 - 0.02, low + 0.02, top - 0.02);
     for (const [a, b, s, t] of [[D1, D1 + 0.03, low, top], [D2 - 0.03, D2, low, top], [D1 + 0.03, D2 - 0.03, low, low + 0.03], [D1 + 0.03, D2 - 0.03, top - 0.03, top]]) box('dark', 0.006, 0.053, a, b, s, t);
