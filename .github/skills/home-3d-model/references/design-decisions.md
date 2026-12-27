@@ -256,7 +256,7 @@ removes only his own. Chosen here: 52 in 8 groups, the first one, As planned, be
 defaults; View and Look inside are left alone and room sizes go back to their start; Custom
 keeps choices not saved yet; a removed design can be brought back until the next change.
 - **Hardware:** the owner wants every handle, hinge, faucet and other fitting in bronze, never black. It is the material
-  `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel bars, hooks, closet rods,
+  `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel rings and hooks, closet rods,
   window cranks, and the hardware on the garage doors and gates. Lights, mirror frames and decor stay brass, the mailbox,
   house number and stair rails black, and the handles on stainless appliances steel.
   Doors have levers instead of knobs: the Kwikset Halifax (https://www.amazon.com/dp/B0CPQYTL6V), `lever` in `doors.js`. The page could not be
@@ -354,6 +354,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
   The others are made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls.
   In the basement bath the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
+- **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
   monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical, loveseat and rug. No plant. The owner wants the couch next to a desk: it is on the left wall,

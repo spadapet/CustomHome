@@ -143,7 +143,6 @@ const DETAILS = {
   art: ([k, w, h, z]) => ['Picture', `${k}, ${by(w, h)}, middle ${feet(z)} up`],
   mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
   sconce: ([, z]) => ['Wall lamp', `${feet(z)} up`],
-  towel: ([, w, z]) => ['Towel bar', `${feet(w)} wide, ${feet(z)} up`],
   towelRing: ([, z]) => ['Towel ring', `${feet(z)} up`],
   towelHook: ([, z]) => ['Towel hook', `${feet(z)} up`],
 };

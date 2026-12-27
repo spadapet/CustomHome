@@ -962,7 +962,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
 guest bath and Bath 5 have vanities made of standard cabinets. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tub 32" deep in a stone deck along its front wall.
-The powder room and guest bath have towel rings.
+The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
 **Laundry** (upstairs): sink counter along the front wall, then a raised folding counter over the two front loaders under the window, wall cabinets
 beside it. The machines keep their fronts clear. The furnace is in the mechanical room next to it.
@@ -1235,7 +1235,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 52.88 to 55.06 | 15.74 to 17.26 | 0 to 2.56 | left |  |
 | Shower | 50.08 to 55.08 | 17.95 to 20.95 | 0 to 8.4 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.45 |
 | Rug | 51.1 to 53.1 | 12.4 to 14.9 | 0.02 to 0.05 |  | cream and linen |
-| Towel bar | 50.08 to 50.35 | 15.63 to 17.17 | 2.8 to 4.33 | right | 1'-6" wide, 4'-3 1/2" up |
+| Towel hook | 50.08 to 50.3 | 16.05 to 16.75 | 2.54 to 5.08 | right | 5'-0" up |
 
 **Bedroom 2 closet**
 
@@ -1292,7 +1292,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Shower | 22.5 to 25.5 | 32.66 to 37.66 | 0 to 8.4 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
-| Towel bar | 26.28 to 27.92 | 37.39 to 37.66 | 2.8 to 4.33 | rear | 1'-7" wide, 4'-3 1/2" up |
+| Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
 | Rug | 28.9 to 31.6 | 34.8 to 36.5 | 0.02 to 0.05 |  | cream and linen |
 
 **Bath 4**
@@ -1302,7 +1302,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Shower | 7.42 to 10.42 | 31.66 to 36.66 | 0 to 8.4 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
-| Towel bar | 4.78 to 6.42 | 36.39 to 36.66 | 2.8 to 4.33 | rear | 1'-7" wide, 4'-3 1/2" up |
+| Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
 | Rug | 1.4 to 4 | 33.8 to 35.5 | 0.02 to 0.05 |  | cream and linen |
 
 **Linen closet**
@@ -1399,7 +1399,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 1.64 to 3.16 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
 | Tub in a stone deck | 0.92 to 7.1 | 37.35 to 40.05 | 0 to 7.05 | rear |  |
-| Towel bar | 0.92 to 1.19 | 34.48 to 36.12 | 2.7 to 4.23 | right | 1'-7" wide, 4'-2 1/2" up |
+| Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
 | Rug | 4 to 6.7 | 33.9 to 35.5 | 0.02 to 0.05 |  | cream and linen |
 
 **Closet under the stairs**
@@ -1912,7 +1912,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker baskets in the closets, mud room or pantry, and no new ones anywhere; cushions on the cubby bench; library shelves and plant; entry table,
+Do not bring these back: fabric drapes; wicker baskets in the closets, mud room or pantry, and no new ones anywhere; towel bars; cushions on the cubby bench; library shelves and plant; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
@@ -1926,7 +1926,7 @@ For the owner:
 - Glass doors for the other walk-in showers.
 - A standard 60" tub in the basement bath.
 - The patio door has a 3 1/2" drop to the back porch.
-- Towel rings, like the powder room's, in the upstairs and basement baths.
+- Towel rings by the sinks, like the powder room's, in the upstairs and basement baths.
 - Whether lights and mirrors should turn from brass to bronze.
 - A wall handrail on the upper stairs.
 - The laundry's place on the outside wall.

@@ -90,10 +90,6 @@ export function pieces(B, G, base, style) {
   }
   function mirror(s, u, w, z1, z2, frame = 'brass') { s.round(frame, u - w / 2, u + w / 2, 0.01, 0.09, z1, z2, 0.04); s.box('mirror', u - w / 2 + 0.06, u + w / 2 - 0.06, 0.08, 0.1, z1 + 0.06, z2 - 0.06); }
   function sconce(s, u, z) { s.round('brass', u - 0.08, u + 0.08, 0.01, 0.05, z - 0.3, z + 0.3, 0.02); s.beam('brass', [u, 0.03, z - 0.12], [u, 0.3, z - 0.12], 0.035); s.lathe('shade', u, 0.3, z - 0.14, [[0.17, 0], [0.12, 0.42], [0.115, 0.42], [0.165, 0]]); }
-  function towel(s, u, w, z, m = 'cream') { // on a brass bar
-    for (const k of [-1, 1]) s.beam('bronze', [u + k * w / 2, 0, z], [u + k * w / 2, 0.24, z], 0.04); s.beam('bronze', [u - w / 2, 0.22, z], [u + w / 2, 0.22, z], 0.04);
-    s.round(m, u - w * 0.34, u + w * 0.34, 0.18, 0.27, z - 1.5, z + 0.035, 0.04); s.round(m, u - w * 0.34, u + w * 0.34, 0.12, 0.2, z - 1.1, z + 0.03, 0.04);
-  }
   // A hand towel pulled through a closed ring, so that it cannot slide off. `z` is the top of the ring.
   function towelRing(s, u, z, m = 'cream') {
     const r = 0.25, v = 0.17, low = z - 2 * r; s.put('bronze', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.015, z); s.beam('bronze', [u, 0.02, z], [u, v + 0.02, z], 0.045); s.put('bronze', new THREE.TorusGeometry(r, 0.018, 10, 40), u, v, z - r);
@@ -389,5 +385,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, towelRing, hook, towelHook, handShower, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towelRing, hook, towelHook, handShower, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
 }
