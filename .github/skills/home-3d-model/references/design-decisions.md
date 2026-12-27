@@ -151,6 +151,7 @@ anything under "Removed or rejected".
   98" wide, 18" deep and 51" high from the listing; the eave and shelf heights are read from its photo. No city rule on storing firewood has been checked.
 - **Porch columns:** 25 styles, square stone ones by default, as drawn. "Porch column size", which the owner asked for to have bigger, grander columns, makes any
   of them 25% (Large) or 50% (Grand) wider, with a taller foot and cap, more moldings and a wider porch beam; Regular is the default.
+  The owner found flat, square stonework wrong: the stones are raised, rounded and of mixed sizes, mostly long and flat, under a slim cap, as drawn. The porch base matches.
   They stand where the architect draws them: the middle two 4 ft from the middle of the front door. They frame the door and stay clear of the front windows, and the porch roof's arch spans between them. "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color

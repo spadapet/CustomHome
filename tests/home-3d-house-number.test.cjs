@@ -14,7 +14,7 @@ test('The house number is drawn once at every place offered, and only digits are
   const [{ NUMBER_PLACES, digitsOnly, houseNumber, columnNumber }, { buildPlan }, { defaults }] = await Promise.all(['housenumber.js', 'plan.js', 'house.js'].map(load));
   const draw = (numberPlace, number) => {
     const plates = [], digits = [];
-    const B = { section: (name, inputs, body) => body(), box: (group, mat, ...at) => { if (mat === 'matteBlack') plates.push(at); }, prism: (group, mat, points) => digits.push(...points) };
+    const B = { section: (name, inputs, body) => body(), box: (group, mat, ...at) => { if (mat === 'matteBlack') plates.push(at); }, prism: (group, mat, points) => digits.push(...points), write() {}, last: () => ({ count: 0 }) };
     const o = { ...defaults(), numberPlace, houseNumber: number };
     houseNumber(B, buildPlan(o), o);
     if (numberPlace === 'column') columnNumber(B, number, 20.785, 55.8, 0.4, 1.5);

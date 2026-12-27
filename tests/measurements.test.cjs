@@ -198,7 +198,7 @@ test('Everything flat outdoors is counted as paving or known not to be', options
   const [{ PAVING }, THREE, { createHouse, defaults }] = await Promise.all([load('coverage.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // Off the lot, or standing on ground that is counted by itself, or planted. Add new paving to PAVING in coverage.js, and anything else here.
-  const other = /^((street|lot line|fence|gates|cans|firewood|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
+  const other = /^((street|lot line|fence|gates|cans|firewood|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|yard: ashlar(Joint|Stone)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
   const flat = ({ geometry }) => { const p = geometry.attributes.position.array; let sum = 0; for (let i = 0; i < p.length; i += 9) sum += Math.max(0, (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2])) / 2; return sum; };
   for (const chosen of [{}, { lowPatio: true, sideEgress: true, recEgress: true, dining: true }]) {
     house.update({ ...defaults(), ...chosen }, 30, 38);

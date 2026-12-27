@@ -717,7 +717,9 @@ gables. Downspouts are 3" by 4" and stay tight to a wall.
   `walk` color. Joints about 3/8" wide are cut across it every 5.5 ft, one in the middle of the front door (x 16.585). The
   steps and walks are pavers and the base is stone, in the same color, unless `pebblePorch` is on.
 - Steps as wide as the front door (x 13.835 to 19.335), two treads out to y 59.4 and three equal risers. The architect draws no steps.
-- Four stone columns at x 1, 12.58, 20.58 and 31.92, y 55.9. The middle two frame the door.
+- Four stone columns at x 1, 12.58, 20.58 and 31.92, y 55.9. The middle two frame the door. Their rounded stones are of mixed sizes, on a plain foot and
+  under a slim cap, and the porch's base has the same stone.
+- Under the front door is brick with a thin stone sill, 2" high, no board.
 - Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall.
 - Lanterns on the two middle columns and beside the garage doors, none between the garage doors.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door.

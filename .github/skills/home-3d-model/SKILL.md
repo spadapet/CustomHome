@@ -112,6 +112,7 @@ commit so the next session starts with the truth.
 | `frontdoors.js` | Front door styles, their opening, frame and hardware |
 | `hall.js` | Front hall: back opening, beams, wall frames and light |
 | `columns.js` | Porch column styles |
+| `stonework.js` | Raised stones on the stone columns, porch base and number post |
 | `windowtrim.js` | Trim around the windows and doors in the brick on the sides and back |
 | `dormers.js`, `siding.js` | Dormer styles, trim and complete looks; siding pictures |
 | `baseboards.js` | Baseboards, traced from the walls |

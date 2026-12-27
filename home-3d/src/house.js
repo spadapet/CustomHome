@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
 import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, HIGH, colonial, PATIO, PAVER, STOOP, STEP, RECESS, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
+import { stonework } from './stonework.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
 import { LOOKS } from './dormers.js';
@@ -262,14 +263,14 @@ function yard(B, P, wrap, inset, size, whole) {
   for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The drawings show no entry steps, so those are left out of the flat elevations, unless they are cut into the porch, where they would leave a hole.
-  const base = (x1, x2, y2 = 57, y1 = 52) => (whole ? poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, under, CUTS) : B.box('site', 'ashlar', x1, x2, y1, y2, GRADE - 0.3, under)), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
+  const base = (x1, x2, y2 = 57, y1 = 52) => (whole ? poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, under, CUTS) : stonework(B, 'site', x1, x2, y1, y2, GRADE - 0.1, under, true)), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
   const paving = whole ? 'concretePebble' : 'walk', step = (y1, y2, z) => B.box(inset ? 'site' : 'base', paving, ENTRY.a, ENTRY.b, y1, y2, GRADE - 0.3, z);
   const front = (x, edge) => { if (!inset) { base(x, 32.91); slab(edge, 33.03); return; } const { a, b, y } = ENTRY; base(x, a); base(a, b, y - 0.06); base(b, 32.91); slab(edge, a + 0.06); slab(a + 0.06, b - 0.06, y); slab(b - 0.06, 33.03); };
   if (wrap) front(0, -0.12); else {
     front(cut, cut - 0.06); base(0, cut, 57, side); slab(-0.12, cut - 0.06, 57.12, side - 0.06);
     B.box('site', paving, cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, upper); B.box('site', paving, 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, lower); // side steps, set into the porch between the house and the corner column
   }
-  B.box('f1', 'bronze', a, b, 51.6, 52.12, P.porch - 0.01, 0.006); // threshold, from the porch up to the front door's sill
+  B.box('f1', 'brick', a, b, 51.6, 52, P.porch - 0.01, -0.08); B.box('f1', 'stone', a - 0.06, b + 0.06, 51.6, 52.1, -0.08, 0.006); // brick under the front door, and its sill
   if (inset) { step(ENTRY.y - 0.06, 56.06, upper); step(56.06, 57.12, lower); } else { step(57, 59.4, lower); step(57, 58.2, upper); }
   for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
   shrub(B, -6.4, 45, 1.47);

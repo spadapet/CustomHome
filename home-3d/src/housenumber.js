@@ -1,6 +1,7 @@
 import { GRADE, GARAGE_FLOOR } from './plan.js';
 import { frontDoor } from './frontdoors.js';
 import { PLACES } from './columns.js';
+import { stonework } from './stonework.js';
 
 // Where the house number can go.
 export const NUMBER_PLACES = { none: 'None', door: 'Above the front door', beside: 'Beside the front door', arch: 'On the porch arch', column: 'On a porch column', garage: 'Above the garage doors', between: 'Between the garage doors', light: 'Under the garage light', post: 'Stone post by the walk' };
@@ -56,7 +57,7 @@ export function houseNumber(B, P, { numberPlace: place, houseNumber: text, front
       light: () => plate(B, 'f1', text, (c + 56.2) / 2, 47, GARAGE_FLOOR + 5.25, 4 * INCH),
       post: () => {
         const x = 31.9, y = 65.3, w = 0.72 + 0.16 * Math.max(0, text.length - 3), t = 0.6, top = GRADE + 3;
-        B.box('site', 'ashlar', x - w, x + w, y - t, y + t, GRADE - 0.3, top); B.box('site', 'stone', x - w - 0.1, x + w + 0.1, y - t - 0.1, y + t + 0.1, top, top + 0.2);
+        stonework(B, 'site', x - w, x + w, y - t, y + t, GRADE - 0.1, top); B.box('site', 'stone', x - w - 0.1, x + w + 0.1, y - t - 0.1, y + t + 0.1, top, top + 0.2);
         plate(B, 'site', text, x, y + t, top - 0.65, 5 * INCH);
       },
     })[place]();

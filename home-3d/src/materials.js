@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FLOOR0, FLOOR2, GARAGE_FLOOR } from './plan.js';
 import { canvas, rnd, reseed, shade } from './art.js';
 import { siding, BASE } from './siding.js';
+import { mosaic } from './stonework.js';
 
 const over = (a, b) => new THREE.Color().setRGB(a.r / b.r, a.g / b.g, a.b / b.b);
 
@@ -23,12 +24,22 @@ const brick = (tones, mortar) => canvas(512, 512, (g, w, h) => {
   }
 });
 const brickTones = (tones) => canvas(64, 64, (g) => { for (let i = 0; i < 64; i++) { g.fillStyle = shade(tones[Math.floor(rnd() * tones.length)], 0.86 + rnd() * 0.28); g.fillRect((i % 8) * 8, (i >> 3) * 8, 8, 8); } }); // 64 plain squares, one per foot
-const ashlar = (col) => canvas(768, 256, (g, w, h) => {
-  g.fillStyle = shade(col, 0.42); g.fillRect(0, 0, w, h);
-  const rows = 6, rh = h / rows;
-  for (let r = 0; r < rows; r++) for (let x = 0; x < w;) {
-    let k = 70 + rnd() * 110; if (w - x - k < 70) k = w - x;
-    g.fillStyle = shade(col, 0.74 + rnd() * 0.34); g.fillRect(x + 2, r * rh + 2, k - 4, rh - 4); x += k;
+// Stone walls that are drawn flat, in the same pattern as `stonework.js` builds. Covers 8 x 4 ft.
+const ashlar = (col) => canvas(1024, 512, (g, w, h) => {
+  const cols = 36, rows = 30, cw = w / cols, rh = h / rows; g.fillStyle = shade(col, 0.5); g.fillRect(0, 0, w, h);
+  for (const [c, r, a, b] of mosaic(cols, rows, rnd, true)) {
+    const x = c * cw + 3, y = h - (r + b) * rh + 3, l = a * cw - 6, t = b * rh - 6, tone = shade(col, 0.76 + rnd() * 0.32), round = [0, 1, 2, 3].map(() => Math.min(11, t * 0.4) * (0.5 + rnd() * 0.5));
+    for (const o of c + a > cols ? [0, -w] : [0]) { const f = g.createLinearGradient(0, y, 0, y + t); f.addColorStop(0, 'rgba(255,255,255,.12)'); f.addColorStop(0.15, 'rgba(255,255,255,0)'); f.addColorStop(0.85, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.18)'); g.beginPath(); g.roundRect(x + o, y, l, t, round); g.fillStyle = tone; g.fill(); g.fillStyle = f; g.fill(); }
+  }
+});
+// The 16 tones of the raised stones, one to a square, with soft mottling and grit.
+const stoneTones = (col) => canvas(1024, 1024, (g, w) => {
+  const k = w / 4;
+  for (let i = 0; i < 16; i++) {
+    g.save(); g.beginPath(); g.rect((i % 4) * k, (i >> 2) * k, k, k); g.clip(); g.translate((i % 4) * k, (i >> 2) * k); g.fillStyle = shade(col, 0.78 + ((i * 7) % 16) * 0.021); g.fillRect(0, 0, k, k);
+    for (let n = 0; n < 40; n++) { const x = rnd() * k, y = rnd() * k, r = 14 + rnd() * 44, f = g.createRadialGradient(x, y, 0, x, y, r), c = rnd() < 0.5 ? '255,240,214' : '60,48,34'; f.addColorStop(0, `rgba(${c},.09)`); f.addColorStop(1, `rgba(${c},0)`); g.fillStyle = f; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let n = 0; n < 900; n++) { g.fillStyle = rnd() < 0.5 ? `rgba(255,255,255,${rnd() * 0.1})` : `rgba(0,0,0,${rnd() * 0.12})`; g.fillRect(rnd() * k, rnd() * k, 1 + rnd() * 5, 1 + rnd() * 2); }
+    g.restore();
   }
 });
 const shingle = (col) => canvas(512, 512, (g, w, h) => {
@@ -264,7 +275,7 @@ const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Co
 export function createMaterials(aniso, env) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
-    brick: std({ roughness: 0.95 }), pier: std({ roughness: 0.95 }), shingleLow: std({ roughness: 1, side: THREE.DoubleSide }), seam: std({ side: THREE.DoubleSide }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
+    brick: std({ roughness: 0.95 }), pier: std({ roughness: 0.95 }), shingleLow: std({ roughness: 1, side: THREE.DoubleSide }), seam: std({ side: THREE.DoubleSide }), ashlar: std({}), ashlarStone: std({ roughness: 0.95 }), ashlarJoint: std({ roughness: 1 }), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
     frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), entry: std({ roughness: 0.55 }), entryAcross: std({ roughness: 0.55 }), entryShade: std({}), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
@@ -374,7 +385,7 @@ export function createMaterials(aniso, env) {
       for (const [k, metal] of [['shingle', c.metal === 'metal'], ['shingleLow', c.metal !== 'shingles']]) { if (metal) setMap(k, sheets(c.hex), [4, 4]); else setMap(k, shingle(c.hex), [6.5, 6.5]); M[k].roughness = metal ? 0.55 : 1; }
       M.seam.color.set(c.hex).multiply(TINT); M.seam.roughness = 0.55;
     }
-    else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); flat('concretePebble', c.hex, PEBBLE); M.concreteCut.color.copy(M.concretePebble.color).multiplyScalar(0.22); }
+    else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); const stone = c.base ?? c.hex; setMap('ashlar', ashlar(stone), [8, 4]); setMap('ashlarStone', stoneTones(stone), [1, 1]); flat('ashlarJoint', shade(stone, 0.5)); flat('concretePebble', c.hex, PEBBLE); M.concreteCut.color.copy(M.concretePebble.color).multiplyScalar(0.22); }
     else if (part === 'floor') {
       const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows, c.grain), ft = [20, (rows * c.width) / 12];
       setMap('wood', art, ft); setMap('tread', treads(c.hex, c.grain), [10, 7.2]);
