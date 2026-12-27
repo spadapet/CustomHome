@@ -289,7 +289,8 @@ export function tub(F, s, u1, u2, { front = 3, alcove = false } = {}) {
   else { // the ledge
     const [x, y] = s.X(u2, 0), e = F.spot(x, y - front / 2, RIGHT), z = h + t; F.faucet(e, 0, 0.42, z, 0.75, 1); linens(u2 - 0.45, 0.45, z, 0.6, 0.7, 4);
   }
-  // Shelf set into the back wall.
+  // Shelf set into the back wall, which the owner does not want in the master bath.
+  if (!alcove) return;
   s.box('quartz', mid - 0.75, mid + 0.75, 0.03, 0.06, 3.6, 4.7); s.box('slatBack', mid - 0.68, mid + 0.68, 0.05, 0.065, 3.67, 4.63); for (const [u, m, k] of [[-0.45, 'amber', 0.45], [-0.2, 'porcelain', 0.38], [0.35, 'moss', 0.42]]) s.rod(m, mid + u, 0.12, 3.67, 3.67 + k, 0.07);
 }
 
