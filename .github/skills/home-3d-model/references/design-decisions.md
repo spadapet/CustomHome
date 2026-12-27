@@ -7,7 +7,7 @@ anything under "Removed or rejected".
 
 - **The architect's set dated 12.27.26 decides everything:** five sheets with the basement, first and second floor plans and four
   elevations. The owner asked for the plan, the house design and the roof to match it exactly, and for a design option
-  that is exactly the blueprint: that is "Blueprint", the first design, and it equals the defaults. The set replaces the 12.18.26 "Plan B" PDFs,
+  that is exactly the blueprint: that is "Blueprint", the first design, and it equals the defaults. One thing drawn is left out: the owner had the wide window on the left side of the library (his office) removed. The set replaces the 12.18.26 "Plan B" PDFs,
   the old front elevation and the basement scan. It is not in this repository, and its file name has the address in it, so never copy it here.
 - It was measured from the vector lines with pdf.js. Walls and most openings are where the plans draw them. Heights, and the widths of
   the windows seen from the street and the sides, are the elevations'.
@@ -172,12 +172,12 @@ anything under "Removed or rejected".
   the gate, or the right rear corner; turning the others does not help. He wants all of the outside covered. The aims came from a search, done again for three of them when the house moved, and a
   test checks that a person's chest is in view on nearly all of the lot, with 105° lenses. What is missed is mostly right under the garage one, close to the walls, and just outside the left gate,
   which the fence hides from there. Black bullet cameras were chosen here.
-- **Meters:** the owner drew them on the left wall under the front window. The new drawings have a wide library window there, so electric is now between it and the front corner, and gas below it, 3 ft or more from
+- **Meters:** the owner drew them on the left wall under the front window. Electric is now near the front corner, and gas toward the gate, 3 ft or more from
   the electric meter. The electric one is 3'-6" up, DTE's height for underground service, and the basement's panel is behind the same wall. Gas and
   electric companies have to approve the places.
 - **Hose bibs:** three, asked for by the owner: on the right wall just outside the gate, so the cars can be washed; on the left wall between the gate and the electric meter; and on
   the dining room's side wall, next to the walkway, for the vegetable garden, the patio and the back. The owner asked for the first two places. The right one was first beside the garage doors, but he did not want a
-  hose seen from the street, and then behind the gate, which was too far from the cars. Keep it on the side wall near the gate, away from the front corner. The left one is between the gate and the library window. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
+  hose seen from the street, and then behind the gate, which was too far from the cars. Keep it on the side wall near the gate, away from the front corner. The left one is between the gate and the gas meter. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
   needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal wall rack, joined to it, as the owner asked: to the side of the right and
   left ones, and right above the garden one, because an air conditioner is beside it.
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
@@ -439,7 +439,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, the hipped roof of the earlier plan, mud room bench cushion, office library shelves and plant, entry table and lamp, loft game table,
+Fabric drapes, wicker baskets, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

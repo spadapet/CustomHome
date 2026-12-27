@@ -84,7 +84,8 @@ floors have 9 ft ceilings.
 ## 3. The house in short
 
 The model follows the architect's drawings of 12.27.26: three floor plans and four elevations. With every option at its
-default, and in the design named "Blueprint", it is the house as drawn.
+default, and in the design named "Blueprint", it is the house as drawn, except that the
+owner had the wide window on the left side of the library removed.
 
 A two-story brick house with a finished basement, an attached two-car garage on the right with rooms above it, a
 7:12 roof whose ridges run from side to side with a gable at each end, three brick front gables with a louver vent, a
@@ -106,7 +107,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Second floor living area | 1983 sq ft |
 | Finished basement | 1543 sq ft |
 | Unfinished basement | 343 sq ft |
-| Windows on the first floor, second floor and in the basement | 26, 23, 4 |
+| Windows on the first floor, second floor and in the basement | 23, 23, 4 |
 | Hardwood | 3168 sq ft |
 | Bathroom tile | 419 sq ft |
 | Other tile | 187 sq ft |
@@ -472,7 +473,6 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N1 | window | y 3.55 to 6.55 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 15.88 to 18.88 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 3.6 | 8 | 1 unit; cranks open: 1 |
-| 1N1 | front picture window | y 40.44 to 48.11 | 7'-8" | 0.25 | 8 | 3 panes, fixed |
 | 1E2 | sliding glass doors, outside | x 2.42 to 14.75 | 12'-4" | 0 | 8 |  |
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1E4 | window | x 19.58 to 28.58 | 9'-0" | 1.67 | 8 | 3 side by side; fixed |
@@ -1890,7 +1890,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker baskets anywhere; towel bars; pocket doors; cushions on the cubby bench; library shelves and plant; entry table,
+Do not bring these back: fabric drapes; wicker baskets anywhere; towel bars; pocket doors; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
