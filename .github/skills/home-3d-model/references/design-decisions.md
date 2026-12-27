@@ -156,8 +156,8 @@ anything under "Removed or rejected".
   between the garage doors. At the back, one like them by the patio door, on its handle side, as asked.
   The owner found the first ones, 14" tall, too small, and asked for "bigger lights or something else". The default is now a tapered lantern about 25" tall, with other styles and the
   small one in "Outside lights". The patio one is 16" tall, because only about a foot of wall is there. They grew upward, since a house number can be right below.
-- **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: at the rear, beside the dining room window, because there is no room above it; on the left side under the stair window,
-  between the two cameras; and over the garage's side door. He moved the side ones there from above the egress windows. His picture of the kind he wants did not come through, so the look was chosen
+- **Floodlights:** four, wired, each with two heads that swivel, as the owner asked: at the rear, beside the dining room window, because there is no room above it; on the left side under the stair window,
+  between the two cameras; over the garage's side door; and at the rear between the kitchen and prep kitchen windows, at the height he circled. He moved the side ones there from above the egress windows. His picture of the kind he wants did not come through, so the look was chosen
   here. No motion sensors drawn.
 - **Security cameras:** seven, wired, as the owner asked, in the places he drew: under the porch roof's left corner, facing across the driveway; under the garage roof's right corner, facing the porch (it
   moves with the `shortEave` option); at the rear, under the back porch's roof at the corner of the house, and near the garage side's corner; on the left, on both sides of the floodlight under the stair
