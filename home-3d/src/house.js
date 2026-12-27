@@ -6,7 +6,7 @@ import { living } from './living.js';
 import { rooms } from './rooms.js';
 import { dormers, LOOKS } from './dormers.js';
 import { garageDoors } from './garage.js';
-import { columns, COLUMN_SIZES } from './columns.js';
+import { columns, COLUMN_SIZES, PLACES } from './columns.js';
 import { doors } from './doors.js';
 import { baseboards } from './baseboards.js';
 import { vehicles } from './vehicles.js';
@@ -267,9 +267,9 @@ function deck(B, y2) {
   run('x', yr, x1 + 0.15, xr, 4); run('y', xr, y1 + 0.15, yr, 2);
 }
 
-// Black metal mailbox on the brick to the right of the front door, 15" wide, with a sloped lid at chest height.
+// Black metal mailbox on the brick between the front door and the column to its right, 15" wide, with a sloped lid at chest height.
 function mailbox(B) {
-  const x = 21.2, y = 52, z = PORCH + 3.65, w = 0.625, side = (mat, x1, x2, pts) => { // an outline of [out from the wall, up], carried from x1 to x2
+  const x = 20.4, y = 52, z = PORCH + 3.65, w = 0.625, side = (mat, x1, x2, pts) => { // an outline of [out from the wall, up], carried from x1 to x2
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([p, u]) => new THREE.Vector2(CY - y - p, z + u))), { depth: x2 - x1, bevelEnabled: false }); B.add('f1', mat, g.rotateY(Math.PI / 2).translate(x1 - CX, 0, 0));
   };
   side('metal', x - w, x + w, [[-0.02, 0], [0.4, 0], [0.4, 0.76], [-0.02, 0.98]]);
@@ -282,7 +282,7 @@ function mailbox(B) {
 
 // Porch roof: a shed with an eyebrow arch over the entry. Its beams are as wide as the columns need, `size` times the usual.
 function porch(B, pitch, size) {
-  const top = CEIL, z = top + HEEL, yE = 57.8, yB = 52, [L, R] = [-0.15, 33.2], [a, b] = [11.95, 21.15], y1 = 55.8 - 0.4 * size, y2 = 55.8 + 0.4 * size;
+  const top = CEIL, z = top + HEEL, yE = 57.8, yB = 52, [L, R] = [-0.15, 33.2], [a, b] = [PLACES[1] + 0.75, PLACES[2] - 0.75], y1 = 55.8 - 0.4 * size, y2 = 55.8 + 0.4 * size;
   shed(B, [L, a], yB, yB, yE, pitch); shed(B, [b, R], yB, yB, yE, pitch);
   const outer = arc(a, b, z, 10.42), mid = arc(a, b, top, 9.93), under = arc(a, b, 8.5, 9.46), zAt = (y) => z + (yE - y) * pitch, meet = (h) => yE - (h - z) / pitch;
   // The arch keeps the shed's shingle courses. Faces this steep sideways would otherwise turn the shingles on end.

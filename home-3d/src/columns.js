@@ -16,7 +16,9 @@ export const COLUMN_VIEW = { id: 'columnStyle', level: 'all', at: [10, 55.8, 3.9
 // The color that "Suits the style" picks. Other styles use the roof trim color.
 export const COLUMN_COLORS = Object.fromEntries([['Timber', 'Cedar'], ['Modern', 'Black']].flatMap(([group, color]) => COLUMNS[group].map(([id]) => [id, color])));
 
-const G = 'site', PLACES = [1.5, 11.05, 22.05, 31.4], Y = 55.8, FLOOR = -0.3, LOW = FLOOR - 0.02, TOP = 8.5; // from just into the porch floor to the beam. `rise` puts FLOOR at the real porch's height
+// The corners, and the two that frame the front door, the same distance from its middle. Closer in, the Grand piers would reach the steps.
+export const PLACES = [1.5, 16.585 - 4.2, 16.585 + 4.2, 31.4];
+const G = 'site', Y = 55.8, FLOOR = -0.3, LOW = FLOOR - 0.02, TOP = 8.5; // from just into the porch floor to the beam. `rise` puts FLOOR at the real porch's height
 const LIGHT = 5.9, OUT = 0.02; // height of the lights, and how far their plates sink into the column
 
 // Draws the four porch columns, then a light on each of the middle two. `lantern(x, y, z)` hangs a light on a face at depth y.

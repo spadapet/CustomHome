@@ -143,7 +143,8 @@ anything under "Removed or rejected".
 - **Firewood rack:** the owner's pick, the Anleolife 8 ft rack with a hardtop roof (Amazon B0HCZ7XY1Y), against the garage side fence just behind the gate, where he circled it.
   98" wide, 18" deep and 51" high from the listing; the eave and shelf heights are read from its photo. No city rule on storing firewood has been checked.
 - **Porch columns:** 25 styles, thin by default ("Recessed center"). "Porch column size", which the owner asked for to have bigger, grander columns, makes any
-  of them 25% (Large) or 50% (Grand) wider, with a taller foot and cap, more moldings and a wider porch beam; Regular is the default. "Suits the
+  of them 25% (Large) or 50% (Grand) wider, with a taller foot and cap, more moldings and a wider porch beam; Regular is the default.
+  The middle two stand 4'-2 1/2" from the middle of the front door, as the owner found the first 5 1/2 ft too far apart; they frame the door and stay clear of the front windows, and the porch roof's arch spans between them. "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color
   choice changes only painted or wood parts.
@@ -171,7 +172,7 @@ anything under "Removed or rejected".
   electric meter's middle, for working on it. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
   needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal wall rack, joined to it, as the owner asked: to the side of the right and
   left ones, and right above the garden one, because an air conditioner is beside it.
-- **Mailbox:** black metal, 15" wide, on the brick to the right of the front door with
+- **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **Site:** the walkway turns to the driveway. A walk runs from the
   garage side door to the front driveway. The patio door is hinged on the dining room side, so that it opens against that wall and not over the steps, as the owner asked; it clears the dining window's stone sill by about 1". The back porch has no columns, and

@@ -249,6 +249,7 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 - `columns.js`: each drawing returns how far its front face is from the middle at
   z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors. Styles are drawn at regular size, and `rise` and
   `COLUMN_SIZES` widen them, stretch the foot and cap, and stand them on `PORCH`. Grand piers may be no wider, or they reach the porch's edge.
+  `PLACES` holds where they stand, which the porch roof's arch follows.
 - `windowtrim.js`: one drawing per style, in sections 'window trim 1' and 'window trim 2'
   so a new style redraws nothing else. Stay within `SIDE`, `HEAD` and `FOOT` of the
   opening: the patio door, porch roof and garage roof leave no more. Each brick is its
