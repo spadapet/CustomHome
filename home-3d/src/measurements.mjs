@@ -132,10 +132,11 @@ export function page() {
 ${facts([
     ['Living area', `${sum(area, (v) => v).toLocaleString('en-US')} sq ft: ${area[0].toLocaleString('en-US')} first floor, ${area[1].toLocaleString('en-US')} second floor, ${area[2].toLocaleString('en-US')} finished basement`],
     ['Unfinished basement', `${Math.round(under.unfinished)} sq ft, the storage and furnace room`],
+    ['Flooring', Object.entries({ hardwood: 'hardwood', bath: 'bathroom tile', tile: 'other tile (mud room, laundry and mechanical room)', vinyl: 'luxury vinyl in the basement' }).map(([k, name]) => `${Math.round(m.flooring[k]).toLocaleString('en-US')} sq ft ${name}`).join(', ') + '. Floor only, with what is under cabinets and tubs, without stairs or cutting waste.'],
     ['House, outside of brick', `${by(wide, deep)}, plus the dining room and dormers`],
     ['Windows', `${glass.length}: ${list(TYPES.map(([t, name]) => `${glass.filter((s) => s.type === t).length} ${name.toLowerCase()}`))}`],
     ['Doors', `${real.length}, all ${feet(8)} high, and ${count(m.doors.length - real.length, 'open doorway')}`],
-    ['Cabinets', `${boxes.length}, not counting closets, cubbies or window seats`],
+    ['Cabinets', `${boxes.length}, not counting closets or cubbies`],
     ['Ceilings', `${feet(CEIL)} on all three floors, ${feet(CEIL - GARAGE_FLOOR)} in the garage`],
     ['Floor to floor', feet(m.FLOOR2, 4)],
     ['Stairs', `${stairs.risers} steps, ${inch(stairs.rise)} rise, ${inch(stairs.run)} run, ${feet(stairs.wide)} wide`],

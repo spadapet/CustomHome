@@ -14,6 +14,7 @@ import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
 import { bricks } from './bricks.js';
+import { flooring } from './flooring.js';
 import { dimensions } from './dimensions.js';
 import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
@@ -279,6 +280,7 @@ function rebuild() {
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['First + second', area[0] + area[1], windows[0] + windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
   const wall = bricks(house, state.options); $('#bricks').innerHTML = `<tr><th scope="row">Estimate</th><td>${Math.round(wall.area).toLocaleString('en-US')} sq ft</td><td>${wall.count.toLocaleString('en-US')}</td></tr>`;
+  const laid = flooring(house); $('#floors').innerHTML = [['Hardwood', laid.hardwood], ['Bathroom tile', laid.bath], ['Other tile', laid.tile], ['Basement vinyl', laid.vinyl]].map(([name, a]) => `<tr><th scope="row">${name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td></tr>`).join('');
   const { roof, buildings, hard, front } = coverage(house);
   $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');

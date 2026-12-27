@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { Builder } from './builder.js';
 import { createHouse, defaults } from './house.js';
 import { coverage } from './coverage.js';
-import { FLOOR2, STUD } from './plan.js';
+import { flooring, inside, outside } from './flooring.js';
+import { FLOOR2 } from './plan.js';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
 const NAMES = [
@@ -18,9 +19,6 @@ const FROM = { 'Guest room': [30.5, 45], 'Dining area': [23, -2] };
 // Lines that part rooms with no wall between them, as [x1, x2, y1, y2].
 const PARTS = [[[11.58, 11.58, 21.91, 26.41], [16.08, 30.1, 0.91, 0.91]], [[16.08, 16.08, 0.9, 21.84], [16.08, 19.6, 19.34, 19.34], [0.9, 16.08, 21.84, 21.84], [26.17, 26.17, 0.91, 19.4], [26.17, 30.1, 0.91, 0.91]], [[17.2, 17.2, 17.3, 37.1]]];
 const EPS = 1e-6, JOIN = 0.03; // walls that meet can stop a hair apart
-
-const outside = ({ side, f, a, b }, j = 0) => ({ N: [f, f + STUD, a - j, b + j], S: [f - STUD, f, a - j, b + j], E: [a - j, b + j, f, f + STUD], W: [a - j, b + j, f - STUD, f] })[side];
-const inside = ([axis, c1, c2, a, b], j = 0) => (axis === 'y' ? [c1, c2, a - j, b + j] : [a - j, b + j, c1, c2]);
 
 // Fills each room from its label. Doorways count as wall, so that a room ends at its doors.
 function fill(P, n) {
@@ -64,6 +62,6 @@ function survey(choices) {
       for (const w of P[`int${i}`]) for (const op of w[5] ?? []) add(op, inside(w), w[0] === 'y' ? 'y' : 'x');
     }
     for (const n of notes) { if (!n.at) continue; const room = floors[{ 0: 0, 2: 2 }[n.floor.at(-1)] ?? 1].at(...n.at); if (!room) throw new Error(`No room at ${n.kind} ${n.at}`); room.notes.push(n); }
-    return { P, rooms, windows, doors, notes, cover: coverage(house), ridge: house.ridge, FLOOR2 };
+    return { P, rooms, windows, doors, notes, cover: coverage(house), flooring: flooring(house), ridge: house.ridge, FLOOR2 };
   } finally { Builder.prototype.note = keep; }
 }
