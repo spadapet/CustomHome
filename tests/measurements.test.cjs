@@ -129,6 +129,21 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
 });
 
+test('The roof stays under its height limit without a bend, or with a flat top when chosen', options, async () => {
+  const [{ GRADE }, { coverage }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('coverage.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  const build = (roofTop, angle, limit) => {
+    house.update({ ...defaults(), roofTop }, angle, limit);
+    return { top: house.ridge - GRADE, main: house.roofAngle, gables: house.gableAngle, area: coverage(house).roof.area, flat: house.groups.roof.children.some((m) => m.name === 'roof: membrane') };
+  };
+  const peak = build('peak', 54, 34), low = build('peak', 30, 34), tall = build('peak', 54, 38), flat = build('flat', 54, 34);
+  assert.ok(Math.abs(peak.top - 34) < 0.01 && peak.main < 36 && peak.gables > peak.main + 10 && !peak.flat);
+  assert.ok(low.top < 34 && Math.abs(low.main - 30) < 0.01 && !low.flat);
+  assert.ok(tall.main > peak.main + 5 && Math.abs(tall.gables - 54) < 0.01);
+  assert.ok(Math.abs(flat.top - 34) < 0.01 && Math.abs(flat.main - 54) < 0.01 && flat.flat);
+  for (const { area } of [low, tall, flat]) assert.ok(Math.abs(area - peak.area) < 1, `roof covers ${area}`);
+});
+
 test('Everything flat outdoors is counted as paving or known not to be', options, async () => {
   const [{ PAVING }, THREE, { createHouse, defaults }] = await Promise.all([load('coverage.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

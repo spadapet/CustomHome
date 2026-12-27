@@ -90,10 +90,13 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   fridgePair, wrapWalk, insetSteps, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
-- Roof cap: `knee = half * pitch <= rise ? half : (rise - half * 3/12) / (pitch - 3/12)`.
+- Roof top (`options.roofTop`): 'peak' lowers the main slope to `rise / half` when the
+  chosen angle would pass the height limit, with no bend. 'flat' keeps the angle up to
+  `knee`, then a `membrane` at 1/48. `house.roofAngle` and `house.gableAngle` are the angles built.
 - The roof angle changes the main roof and the dormer gables. A gable's slope is
-  the smaller of the roof slope and what lets its ridge meet the main roof within
-  11 ft, so wide dormers stay flatter on steep roofs. An angle or height change
+  the smaller of the chosen slope and what lets its ridge meet the main roof within
+  11 ft, so wide dormers stay flatter on steep roofs. Its ridge ends in a small hip,
+  because near a corner it stands above the main roof's side. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
   not redraw. The porch, garage, dining room and other low roofs keep their own

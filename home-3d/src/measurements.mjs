@@ -142,7 +142,7 @@ ${facts([
     ['Floor to floor', feet(m.FLOOR2, 4)],
     ['Stairs', `${stairs.risers} steps, ${inch(stairs.rise)} rise, ${inch(stairs.run)} run, ${feet(stairs.wide)} wide`],
     ['First floor above the ground', inch(-GRADE)],
-    ['Roof', `54&deg; slope, top ${feet(m.ridge - GRADE)} above the ground`],
+    ['Roof', `${Math.round(m.roofAngle)}&deg; slope, front gables ${Math.round(m.gableAngle)}&deg;, top ${feet(m.ridge - GRADE)} above the ground`],
     ['Walls', `${inch(STUD + BRICK)} thick outside with brick, ${inch(0.42)} inside`],
     ['Trim', '8" baseboards, 3 1/2" around doors'],
   ])}

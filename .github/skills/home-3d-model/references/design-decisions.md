@@ -46,8 +46,13 @@ anything under "Removed or rejected".
 ## Outside
 
 - **Roof:** 54 degrees by default, at most 34 ft high. Sliders: 20 to 60
-  degrees and 30 to 38 ft. All shingles, no metal. Where the height limit cuts
-  off the ridge, a low 3:12 shingled cap replaces a flat top. Rear low roofs
+  degrees and 30 to 38 ft. All shingles, no metal. "Top of the roof" has Full
+  peak, the start, where the height limit makes the main roof gentler than its
+  front gables, and Flat top, with steep sides and a membrane. The owner disliked
+  a flat spot and then a 3:12 shingled cap, whose bend real roofs do not have:
+  never bring the bend back. Birmingham (section 9.02) measures hips and gables
+  to their midpoint and a mansard to its deck line, so a flat top may count at its
+  full height. The lot's zone and limit are not confirmed. Rear low roofs
   have one slope. The dining room and back porch share one roof, which goes no
   farther out than the dining room's.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
