@@ -5,6 +5,7 @@ import { createHouse, defaults } from './house.js';
 import { coverage } from './coverage.js';
 import { flooring, inside, outside, strips } from './flooring.js';
 import { FLOOR2, turned } from './plan.js';
+import { record } from './record.mjs';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
 const NAMES = [
@@ -48,7 +49,7 @@ export function measure(choices) {
 }
 
 function survey(choices) {
-  const notes = [], keep = Builder.prototype.note; Builder.prototype.note = (kind, data) => { notes.push({ kind, ...data }); };
+  const notes = [], keep = Builder.prototype.note; Builder.prototype.note = (kind, data) => { notes.push({ kind, ...data }); }; const made = record();
   try {
     const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(choices, 54, 34);
     const P = house.plan, floors = [0, 1, 2].map((n) => fill(P, n)), rooms = [1, 2, 0].flatMap((n) => floors[n].rooms), windows = [], doors = [];
@@ -63,6 +64,7 @@ function survey(choices) {
       if (i === 2) for (const op of P.angled.wall[5]) add(op, inside(P.angled.wall), 'x', P.angled);
     }
     for (const n of notes) { if (!n.at) continue; const room = floors[{ 0: 0, 2: 2 }[n.floor.at(-1)] ?? 1].at(...n.at); if (!room) throw new Error(`No room at ${n.kind} ${n.at}`); room.notes.push(n); }
-    return { P, rooms, windows, doors, notes, cover: coverage(house), flooring: flooring(house), ridge: house.ridge, FLOOR2 };
-  } finally { Builder.prototype.note = keep; }
+    const furniture = made.list().map((p) => ({ ...p, level: +(p.group.match(/\d/) ?? 1), room: floors[+(p.group.match(/\d/) ?? 1)].at((p.min[0] + p.max[0]) / 2, (p.min[1] + p.max[1]) / 2)?.name }));
+    return { P, rooms, windows, doors, notes, furniture, appliances: house.appliances, cover: coverage(house), flooring: flooring(house), ridge: house.ridge, FLOOR2 };
+  } finally { Builder.prototype.note = keep; made.stop(); }
 }

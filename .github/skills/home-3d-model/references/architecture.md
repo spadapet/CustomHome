@@ -232,6 +232,15 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   walking or running curves, then fits each leg to the ground under its foot,
   which is what makes stairs work. The curves set the stride, so feet do not slide.
 
+## Design file
+
+`house-design.md` has everything needed to build the house again. `spec.mjs` fills each
+table between `<!-- data:NAME -->` and `<!-- /data -->` when `build.mjs` runs, and stops when a
+table has no place or a place has no table. `record.mjs` collects the furniture: helpers
+in `pieces.js` report what they draw through the builder's `made` hook. A new helper or a
+piece drawn by hand needs a name there, or the test finds "Other piece". The kitchen's cabinets and the
+family room's furniture are described by hand in the file.
+
 ## Measurements page
 
 `measurements.html` is generated: change the model or `measurements.mjs`, never the page.

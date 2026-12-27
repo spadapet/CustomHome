@@ -1,0 +1,241 @@
+// Fills the tables of house-design.md from the model's own data. `build.mjs` runs this too.
+// The words between the tables are written by hand. Each table stands between `<!-- data:name -->` and `<!-- /data -->`.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { measure } from './measure.mjs';
+import * as plan from './plan.js';
+import { inside, outside } from './flooring.js';
+import { defaults, HOUSE_WALLS, ROOFINGS } from './house.js';
+import { FIREPLACES } from './living.js';
+import { FRONT_DOORS } from './frontdoors.js';
+import { GARAGE_DOORS } from './garage.js';
+import { COLUMN_SIZES, COLUMNS, PLACES } from './columns.js';
+import { WINDOW_TRIMS } from './windowtrim.js';
+import { HARDWARE } from './hardware.js';
+import { LIGHT_STYLES } from './lights.js';
+import { NUMBER_PLACES } from './housenumber.js';
+import { DRESSING, LOOKS, STYLES } from './dormers.js';
+import { DESIGNS } from './designs.js';
+import { COLORS, DORMER_COLORS } from './colors.js';
+import { PRODUCTS } from './products.js';
+import { wellsOf } from './wells.js';
+import { units } from './airconditioners.js';
+import { hoseBibs } from './hosebibs.js';
+import { cameras } from './cameras.js';
+import { GATES, SIDE_WALK, STRIP, YARD } from './fence.js';
+import { garden } from './garden.js';
+import { RACK } from './firewood.js';
+
+const FILE = new URL('../house-design.md', import.meta.url), FLOORS = ['Basement', 'First floor', 'Second floor'], Z = [plan.FLOOR0, 0, plan.FLOOR2];
+const num = (v) => String(+(+v).toFixed(2)).replace('-0.00', '0'); // decimal feet
+const inch = (v) => { const n = Math.round(v * 48) / 4; return `${Math.floor(n)}${['', ' 1/4', ' 1/2', ' 3/4'][Math.round((n % 1) * 4)]}"`; };
+const feet = (v) => { const n = Math.round(Math.abs(v) * 24) / 2; return `${v < 0 ? '-' : ''}${Math.floor(n / 12)}'-${Math.floor(n % 12)}${n % 1 ? ' 1/2' : ''}"`; };
+const by = (...v) => v.map(feet).join(' x ');
+const span = (a, b) => `${num(a)} to ${num(b)}`;
+const table = (heads, rows) => [heads, heads.map(() => '---'), ...rows].map((r) => `| ${r.map((c) => String(c ?? '').replaceAll('|', '/').trim()).join(' | ')} |`).join('\n');
+const small = (all) => all.map(([k, v]) => `\`${k}\` ${v}`).join(', ');
+const byGroup = (groups) => table(['Group', 'Choices (`id` name)'], Object.entries(groups).map(([g, all]) => [g, small(Array.isArray(all) ? all : Object.entries(all))]));
+const titled = (o) => Object.entries(o).map(([k, v]) => [k, v]);
+
+// ---- Which way a piece faces ----
+const WAYS = ['front', 'front right', 'right', 'rear right', 'rear', 'rear left', 'left', 'front left'];
+const faces = (turn) => { const d = ((Math.round((turn * 180) / Math.PI) % 360) + 360) % 360, k = Math.round(d / 45) % 8; return Math.abs(d - k * 45) < 2 || d > 358 ? WAYS[k] : `${WAYS[k]} (${d}°)`; };
+
+// ---- Walls and openings ----
+const rect = (w) => (Array.isArray(w) ? inside(w) : outside(w));
+const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', pocket: 'pocket door', cased: 'open doorway' };
+const axisOf = (w) => ((Array.isArray(w) ? w[0] === 'y' : w.side === 'N' || w.side === 'S') ? 'y' : 'x');
+const opsOf = (w) => (Array.isArray(w) ? w[5] : w.ops) ?? [];
+const TOWARD = { x: { 1: 'front', '-1': 'rear' }, y: { 1: 'right', '-1': 'left' } }, ALONG = { x: ['left', 'right'], y: ['rear', 'front'] };
+function opening(w, o) {
+  const axis = axisOf(w), notes = [];
+  if (o.kind === 'window') notes.push(`${o.units} side by side`.replace(/^1 side by side/, '1 unit'), o.opens ? `cranks open: ${o.opens.map((i) => `${i + 1}`).join(' and ')}` : 'fixed');
+  if (o.kind === 'picture') notes.push('3 panes, fixed');
+  if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
+  if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}`);
+  if (o.slide) notes.push(`slides toward the ${ALONG[axis][o.slide > 0 ? 1 : 0]}`);
+  if (o.glass) notes.push('glass'); if (o.slit) notes.push('strip at the ceiling, no well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
+  if (o.style) notes.push(`style ${o.style}`);
+  return [KINDS[o.kind], `${axis} ${span(o.a, o.b)}`, feet(o.b - o.a), num(o.s ?? 0), num(o.h), notes.join('; ')];
+}
+const wallsOf = (P, n) => [...P[`ext${n}`].map((w, i) => [`${n}${w.side}${i + 1}`, w]), ...P[`int${n}`].map((w, i) => [`${n}i${i + 1}`, w])];
+const wallRow = (id, w) => {
+  const [x1, x2, y1, y2] = rect(w), notes = [];
+  if (!Array.isArray(w)) {
+    notes.push(`outer, faces ${{ N: 'left', S: 'right', E: 'the rear', W: 'the front' }[w.side]}`);
+    if (w.skin) notes.push({ concrete: 'concrete, no brick', clad: 'dormer cladding, no brick' }[w.skin] ?? 'its own dormer cladding'); else notes.push('brick or siding');
+    if (w.e0 !== undefined) notes.push(`e0 ${num(w.e0)}`); if (w.e1 !== undefined) notes.push(`e1 ${num(w.e1)}`);
+    if (w.top) notes.push(`skin up to z ${num(w.top)}`); if (w.bottom) notes.push(`from z ${num(w.bottom)}`);
+  }
+  return [id, span(x1, x2), span(y1, y2), notes.join('; ')];
+};
+const openings = (P, n) => wallsOf(P, n).flatMap(([id, w]) => opsOf(w).map((o) => [id, ...opening(w, o)]));
+
+function optionChanges(base) {
+  const lines = (P) => [0, 1, 2].flatMap((n) => wallsOf(P, n).flatMap(([, w]) => {
+    const [x1, x2, y1, y2] = rect(w), place = `${FLOORS[n]}, ${Array.isArray(w) ? 'inner' : 'outer'} wall x ${span(x1, x2)}, y ${span(y1, y2)}`;
+    return [place, ...opsOf(w).map((o) => { const [kind, at, , s, h, notes] = opening(w, o); return `${FLOORS[n]}, ${kind} at ${at} in the wall at ${axisOf(w) === 'x' ? `y ${span(y1, y2)}` : `x ${span(x1, x2)}`}, z ${s} to ${h}${notes ? ` (${notes})` : ''}`; })];
+  }));
+  const start = lines(base), out = [];
+  for (const o of plan.OPTIONS) {
+    const now = lines(plan.buildPlan({ ...defaults(), ...(o.needs ? { [o.needs]: true } : {}), [o.id]: !o.on })), gone = start.filter((l) => !now.includes(l)), come = now.filter((l) => !start.includes(l));
+    if (gone.length || come.length) out.push(`**\`${o.id}\` turned ${o.on ? 'off' : 'on'}**`, '', ...gone.map((l) => `- Out: ${l}`), ...come.map((l) => `- In: ${l}`), '');
+  }
+  return out.join('\n').trim();
+}
+
+// ---- Furniture ----
+// What the pieces drawn by hand are, in the order they are drawn. Null leaves out small things that stand on another piece.
+const SPOTS = {
+  'dining room': ['Dining table, 6 ft x 3\'-4", with a vase and a slim brass light over it'],
+  'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
+  pantry: ['Pantry shelves in four bays'],
+  'mud room': ['Cubbies, bench and shelving tower', ...Array(8).fill(null)],
+  'kids study': ['Blackboard', 'Round rug with a floor cushion', null],
+  library: ['Elliptical trainer'],
+  foyer: ['Three wall frames', 'Two-tier drum light'],
+  garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager'],
+  'tool wall': ['Five pegboards with two shelves over them'],
+  'bike shelves': ['Three high shelves over the bikes'],
+  'master bedroom': [null, null, 'Steam generator, with two shelves over it'],
+  loft: ['Coffee table'],
+  'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle shelf', 'Hand shower on a slide bar, beside the seat', 'Grab bar', 'Steam outlet', 'Steam control', 'Tub in its stone deck, with the wall beside it', 'Tub faucet and hand shower'],
+  laundry: ['Sink counter, folding counter over the machines, wall cabinets', 'Three laundry baskets', 'Furnace, with a duct to the ceiling'],
+  'porch chairs': ['Adirondack chair', 'Adirondack chair', 'Small slatted table', 'Adirondack chair', 'Adirondack chair', 'Small slatted table'],
+  'patio furniture': ['Round table, 30"', 'Armchair', 'Armchair', 'Gas grill'],
+  'shoe bench': ['Cedar shoe bench'],
+  'patio heater': ['Electric heater, set into the porch ceiling'],
+  furnace: ['Furnace', 'Water heater', 'Electric panel', 'Floor drain', 'Sump pit'],
+  'rec room': ['Coffee table', 'Side table with a lamp', 'Foosball table', 'Sewing table with a pegboard', 'Dress form', 'Haircut shelf', 'Barber chair'],
+  'game table': ['Round card table with a light over it'],
+  'bath 5': ['Tub in a stone deck'],
+  'storage room': ['Storage shelves, 18 ft', 'Chest freezer', 'Folding tables'],
+  cans: ['Garbage can', 'Recycling can', 'Yard waste can'],
+  firewood: ['Firewood rack with a roof'],
+};
+const OTHER = 'Other piece';
+const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
+const FABRIC = { boucle: 'cream boucle', couch: 'mushroom', board: 'white', casing: 'white', mantel: 'light oak', matteBlack: 'black' }, tint = (m) => FABRIC[m] ?? m;
+const SIDES = { N: 'left', S: 'right', E: 'rear', W: 'front' };
+const DETAILS = {
+  bed: ([, , , o]) => ['Bed', `mattress ${by(o.w, o.l ?? 6.25)}; cover ${tint(o.cover)}, throw ${tint(o.throwOver)}, pillows ${o.accents.map(tint).join(', ')}`],
+  nightstand: () => ['Nightstand', ''],
+  bench: ([, , , w, m]) => ['Bench', `${feet(w)} wide${m ? `, ${tint(m)}` : ''}`],
+  desk: ([, , , w, d, o]) => ['Desk', `${by(w, d)}${`, drawers on the ${(o?.drawers ?? 1) > 0 ? 'right' : 'left'} as you face it`}`],
+  standingDesk: ([, , , n = 2]) => ['Sit/stand desk', n === 3 ? '72" x 30", three monitors' : '63" x 31 1/2", two monitors'],
+  chair: ([, , , o]) => ['Chair', o?.m ? tint(o.m) : ''],
+  deskChair: ([, , , m]) => ['Desk chair', m ? tint(m) : ''],
+  sofa: ([, , , o]) => [o.n === 2 ? 'Love seat' : 'Sofa', `${by(o.w, o.d)}, ${o.n} seats${o.m ? `, ${tint(o.m)}` : ''}${o.accents ? `; pillows ${o.accents.map(tint).join(', ')}` : ''}`],
+  mediaConsole: ([, , , w, tv]) => ['Media console with a TV', `${feet(w)} wide, ${tv}" TV on the wall`],
+  bookcase: ([, , , o]) => ['Bookcase', `${feet(o.w)} wide${o.h ? `, ${feet(o.h)} high` : ''}, ${o.rows} rows`],
+  closet: ([, , , all, o]) => ['Closet shelving', `in order from the left as you face it: ${all.map(([w, k]) => `${inch(w)} ${HANGS[k]}`).join(', ')}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}`],
+  closetCorner: ([, , , , [a, b], o]) => ['Closet corner, open L shape', `shelves ${inch(a)} along its own wall and ${inch(b)} along the next; ${HANGS[o.kind ?? 'double']}; ${inch(o.d)} deep`],
+  vanity: ([, , , w, d, all]) => ['Vanity', `${by(w, d)}; in order from the left as you face it: ${all.map(([k, n]) => `${n}" ${k}`).join(', ')}`],
+  gavino: () => ['Vanity, Altair Gavino 36"', '36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right'],
+  toilet: () => ['Toilet', ''],
+  shower: ([x1, x2, y1, y2, o]) => { const side = (s) => (Array.isArray(s) ? `${SIDES[s[0]]} (${span(s[1], s[2])})` : SIDES[s]); return ['Shower', `${by(x2 - x1, y2 - y1)}; glass: ${o.glass.map(side).join(', ')}; tile: ${o.tiled.map(side).join(', ')}; head at ${num(o.head[0])}, ${num(o.head[1])}`]; },
+  washer: ([, , , o]) => [o.name.startsWith('dryer') ? 'Dryer' : 'Washer', o.z0 ? 'on top of the washer' : ''],
+  rug: ([, , , , a, b]) => ['Rug', `${tint(a)} and ${tint(b)}`],
+  patternRug: () => ['Patterned rug', ''],
+  tree: ([, , h]) => ['Indoor tree in a pot', `${feet(h)} high`],
+  swivel: ([, , , , m]) => ['Round swivel chair', tint(m)],
+  art: ([k, w, h, z]) => ['Picture', `${k}, ${by(w, h)}, middle ${feet(z)} up`],
+  mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
+  sconce: ([, z]) => ['Wall lamp', `${feet(z)} up`],
+  towel: ([, w, z]) => ['Towel bar', `${feet(w)} wide, ${feet(z)} up`],
+  towelRing: ([, z]) => ['Towel ring', `${feet(z)} up`],
+  towelHook: ([, z]) => ['Towel hook', `${feet(z)} up`],
+};
+const NO_FACE = ['rug', 'patternRug', 'tree', 'shower'], CLOSETS = ['closet', 'closetCorner'];
+function named(furniture) {
+  const seen = {}, out = [];
+  for (const p of furniture) {
+    if (p.kind === 'wovenShade') continue; // on most windows, described in the text
+    let name, note = '';
+    if (p.kind === 'spot') { const i = (seen[p.section] = (seen[p.section] ?? -1) + 1); name = p.section ? SPOTS[p.section]?.[i] : 'Broom, on a clip on the outside of the mud room closet'; if (name === null) continue; name ??= OTHER; }
+    else [name, note] = DETAILS[p.kind](p.args);
+    const turn = p.turn ?? (p.kind === 'swivel' ? Math.PI / 2 - p.args[3] : NO_FACE.includes(p.kind) ? null : p.args[2]);
+    out.push({ ...p, name, note, face: turn === null || turn === undefined || p.kind === 'tree' ? '' : faces(turn) });
+  }
+  return out;
+}
+const pieceRow = (p) => [p.name, span(p.min[0], p.max[0]), span(p.min[1], p.max[1]), span(p.min[2] - Z[p.level], p.max[2] - Z[p.level]), p.face, p.note];
+const HEADS = ['Piece', 'x', 'y', 'Height above the floor', 'Faces', 'Details'];
+function rooms(m, only) {
+  const all = named(m.furniture), out = [];
+  for (const n of [1, 2, 0]) {
+    if (!only) out.push(`### ${FLOORS[n]}`, '');
+    for (const r of m.rooms.filter((q) => q.floor === n && (!only || only.includes(q.name)))) { const list = all.filter((p) => p.level === n && p.room === r.name); if (list.length) out.push(`**${r.name}**`, '', table(HEADS, list.map(pieceRow)), ''); }
+  }
+  const out2 = all.filter((p) => !p.room); if (!only && out2.length) out.push('### Outside', '', 'Heights here are above the first floor.', '', table(HEADS, out2.map(pieceRow)), '');
+  return out.join('\n').trim();
+}
+
+// ---- Colors ----
+const shade = (c) => (c.hex ? `${c.name} ${c.hex}` : c.tones?.length ? `${c.name} (${c.mortar ? `joints ${c.mortar}, ` : ''}pieces ${c.tones.join(' ')})` : c.name); // "Same as" colors have none of their own
+const shared = COLORS.entry, isShared = (c) => shared.some((s) => s.name === c.name && s.hex === c.hex);
+const own = (lists) => table(['List', 'First color, the default', 'Colors of its own, besides the shared ones'], Object.entries(lists).map(([k, all]) => [k, all[0].name, all.filter((c) => !isShared(c)).map(shade).join('; ') || 'none']));
+
+const setting = ([k, v]) => `${k} = ${v}`;
+const RANGES = [['mud', [72, 78, 84, 96]], ['dine', [0, 6, 18, 36]]];
+
+// Every table by its name in house-design.md.
+function tables() {
+  const m = measure(), { P } = m, choices = defaults();
+  const box = ({ min, max }) => [span(min.x + 28, max.x + 28), span(min.z + 26, max.z + 26), span(min.y, max.y)];
+  const share = (c) => [num(c.share * 100), num(c.limit * 100)];
+  return {
+    levels: table(['Name in the source', 'z in feet', 'What it is'], [
+      ['FLOOR0', num(plan.FLOOR0), 'basement floor'], ['CEIL0', num(plan.CEIL0), 'basement ceiling'], ['GRADE', num(plan.GRADE), 'grass around the house'], ['PAVER', num(plan.PAVER), 'top of the pavers'], ['GARAGE_FLOOR', num(plan.GARAGE_FLOOR), 'garage floor'], ['PORCH', num(plan.PORCH), 'front porch'],
+      ['', '0', 'first floor'], ['CEIL', num(plan.CEIL), 'first floor ceiling'], ['FLOOR2', num(plan.FLOOR2), 'second floor'], ['PLATE2', num(plan.PLATE2), 'second floor ceiling, where the roof starts'], ['', num(m.ridge), 'highest ridge with the default roof, 34 ft above the grass'],
+    ]),
+    options: table(['`id`', 'Name in the panel', 'Default', 'Only with'], plan.OPTIONS.map((o) => [`\`${o.id}\``, o.title, o.on ? 'on' : 'off', o.needs ? `\`${o.needs}\`` : ''])),
+    choices: table(['Setting', 'Default'], Object.entries(choices).filter(([, v]) => typeof v !== 'object' && typeof v !== 'boolean').map(([k, v]) => [`\`${k}\``, String(v)])),
+    ranges: RANGES.map(([k, all]) => { const plans = all.map((v) => plan.buildPlan({ ...choices, [k]: v })), names = plans[0].rooms1.map((r) => r[0]), rows = names.map((name, i) => [name, ...plans.map((q) => q.rooms1[i][3])]).filter((r) => new Set(r.slice(1)).size > 1); return table([`\`${k}\` in inches`, ...all.map(String)], rows); }).join('\n\n'),
+    totals: table(['What', 'Amount'], [
+      ['First floor living area', `${Math.round(P.living[0])} sq ft`], ['Second floor living area', `${Math.round(P.living[1])} sq ft`], ['Finished basement', `${Math.round(P.cellar.living)} sq ft`], ['Unfinished basement', `${Math.round(P.cellar.unfinished)} sq ft`],
+      ['Windows on the first floor, second floor and in the basement', [...P.windows, P.cellar.windows].join(', ')], ['Hardwood', `${Math.round(m.flooring.hardwood)} sq ft`], ['Bathroom tile', `${Math.round(m.flooring.bath)} sq ft`], ['Other tile', `${Math.round(m.flooring.tile)} sq ft`], ['Luxury vinyl in the basement', `${Math.round(m.flooring.vinyl)} sq ft`],
+    ]),
+    coverage: table(['Share of the lot', 'Now, %', 'Limit, %'], [['Buildings', ...share(m.cover.buildings)], ['Roofs and paving (impervious)', ...share(m.cover.hard)], ['Paving in the front yard', ...share(m.cover.front)]]),
+    rooms: [1, 2, 0].map((n) => `### ${FLOORS[n]}\n\n${table(['Room', 'Name on the plan', 'A point in it (x, y)', 'Clear width (x)', 'Clear depth (y)', 'Area', 'Printed size'], m.rooms.filter((r) => r.floor === n).map((r) => { const same = (q) => q.floor === n && q.label === r.label && q.plan === r.plan, l = P[`rooms${n}`].filter((q) => q[0] === r.label && q[3] === r.plan)[m.rooms.filter(same).indexOf(r)]; return [r.name, r.label, l ? `${num(l[1])}, ${num(l[2])}` : '', feet(r.wide), feet(r.long), `${Math.round(r.area)} sq ft`, r.plan && l ? r.plan : 'none']; }))}`).join('\n\n'),
+    walls: [0, 1, 2].map((n) => `### ${FLOORS[n]}\n\n${table(['Wall', 'x', 'y', 'Notes'], wallsOf(P, n).map(([id, w]) => wallRow(id, w)))}`).join('\n\n'),
+    openings: [0, 1, 2].map((n) => `### ${FLOORS[n]}\n\n${table(['Wall', 'Kind', 'From and to', 'Width', 'Sill', 'Head', 'Notes'], openings(P, n))}`).join('\n\n'),
+    angled: table(['What', 'Value'], [['Point it is turned about', P.angled.pin.map(num).join(', ')], ['Turned by', `${num(P.angled.degrees)}°`], ['Before turning: x', span(P.angled.wall[3], P.angled.wall[4])], ['Before turning: y', span(P.angled.wall[1], P.angled.wall[2])], ...P.angled.wall[5].map((o) => ['Its door before turning', opening(P.angled.wall, o).filter(Boolean).join(', ')]), ['Its ends after turning', [3, 4].map((i) => plan.turned(P.angled, [P.angled.wall[i], (P.angled.wall[1] + P.angled.wall[2]) / 2]).map(num).join(', ')).join(' and ')]]),
+    changes: optionChanges(P),
+    furniture: rooms(m),
+    other: `With \`sideEgress\` off:\n\n${rooms(measure({ sideEgress: false }), ['Bedroom 5', 'Bedroom 5 closet'])}`,
+    appliances: table(['`id`', 'Model', 'Page', 'x', 'y', 'z'], m.appliances.map((a) => { const p = PRODUCTS[a.id]; return [`\`${a.id}\``, p ? `${p[0]} ${p[1]}` : 'none chosen', p?.[2] ?? '', ...box(a.box)]; })),
+    site: table(['What', 'Value'], [
+      ['Lot', `x ${span(plan.LOT.left, plan.LOT.right)}, y ${span(plan.LOT.back, plan.LOT.front)}`], ['Sidewalk', `y ${span(...plan.STREET.walk)}`], ['Near curb', `y ${span(...plan.STREET.curb)}`], ['Far curb', `y ${span(...plan.STREET.far)}`], ['Road surface', `z ${num(plan.STREET.road)}`], ['Driveway', `x ${span(...plan.DRIVE)}, from y 47 to the road`],
+      ['Fence', `x ${num(YARD.left)} and ${num(YARD.right)}, y ${num(YARD.back)}, ${feet(YARD.high)} high`], ['Paver strip inside the fence', `${feet(STRIP.wide)} wide`], ['Left walk', `${feet(SIDE_WALK)} wide`], ...GATES.map((g) => ['Gate', `x ${span(g.a, g.b)}, y ${num(g.y)}${g.pair ? ', a pair' : ', single'}`]),
+      ['Air conditioners', (({ size, at }) => `x ${at.map((v) => span(v, v + size)).join(' and ')}, ${feet(size)} square`)(units(P))], ...wellsOf(P).map((w) => ['Window well', `${SIDES[w.side]} wall, ${w.side === 'N' || w.side === 'S' ? 'y' : 'x'} ${span(w.a, w.b)}, ${feet(w.out)} out${w.ladder ? ', ladder' : ''}`]),
+      ['Garden', `${garden(P).beds.map((b) => by(b, garden(P).deep)).join(' and ')}, with a path ${feet(garden(P).path)} wide in front`], ['Firewood rack', `${by(RACK.wide, RACK.deep)}, ${feet(RACK.high)} high`], ['Porch columns, middles', `x ${PLACES.map(num).join(', ')}`],
+      ...hoseBibs(P).map((h) => [`Hose bib, ${h.id}`, h.at.map(num).join(', ')]),
+    ]),
+    cameras: table(['Camera', 'x, y, z', 'Turned from the right toward the street', 'Tilted down'], cameras(P).map((c) => [c.id, c.at.map(num).join(', '), `${num(c.turn)}°`, `${num(c.down)}°`])),
+    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': titled(FIREPLACES), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
+    frontDoors: byGroup(FRONT_DOORS), garageDoors: byGroup(GARAGE_DOORS), columns: byGroup(COLUMNS), windowTrims: byGroup(WINDOW_TRIMS), hardware: byGroup(HARDWARE),
+    dormerWalls: table(['Group', '`id` name'], [...new Set(Object.values(STYLES).map((s) => s.group))].map((g) => [g, small(Object.entries(STYLES).filter(([, s]) => s.group === g).map(([k, s]) => [k, s.name]))])),
+    dressing: table(['Part', 'Name', 'Choices'], Object.entries(DRESSING).map(([k, [title, all]]) => [`\`${k}\``, title, small(Object.entries(all))])),
+    looks: table(['Group', 'Look', 'Choices', 'Colors'], Object.entries(LOOKS).map(([k, l]) => [l.group, `\`${k}\` ${l.name}`, Object.entries(l.choices).map(setting).join(', '), Object.entries(l.colors).map(([a, v]) => `${a} = ${v && typeof v === 'object' ? JSON.stringify(v).replaceAll('"', '') : v ?? 'suits the walls'}`).join(', ')])),
+    designs: designs(),
+    paints: ['Paint', 'Wood'].map((g) => `**${g}** (${shared.filter((c) => c.group === g).length}): ${shared.filter((c) => c.group === g).map(shade).join('; ')}`).join('\n\n'),
+    colors: own(COLORS), dormerColors: own(DORMER_COLORS),
+  };
+}
+
+function designs() {
+  const plain = DESIGNS.flatMap((g) => g.designs).find((d) => d.name === 'As planned').settings;
+  return DESIGNS.map((g) => `**${g.group}**\n\n${table(['Design', 'Settings that differ from the defaults'], g.designs.map((d) => [d.name, Object.entries(d.settings).filter(([k, v]) => plain[k] !== v).map(setting).join('; ') || 'none']))}`).join('\n\n');
+}
+
+// The file as it should be: the same words, with the tables made again.
+export function page() {
+  const all = tables(), used = new Set(), text = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n').replace(/(<!-- data:(\w+) -->)[^]*?(<!-- \/data -->)/g, (_, open, name, close) => {
+    if (!(name in all)) throw new Error(`house-design.md asks for a table that is not made: ${name}`); used.add(name); return `${open}\n\n${all[name]}\n\n${close}`;
+  });
+  const left = Object.keys(all).filter((k) => !used.has(k)); if (left.length) throw new Error(`house-design.md leaves out: ${left}`);
+  return text;
+}
+export function write() { writeFileSync(FILE, page()); console.log('Wrote house-design.md'); }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) write();

@@ -19,6 +19,10 @@ Read what the task needs:
   for, chose and rejected. Read it before changing how anything looks.
 - [architecture.md](references/architecture.md): how the code works, helper by
   helper.
+- [house-design.md](../../../home-3d/house-design.md): the whole house in words and
+  tables, enough to build it again without the code. Walls, openings, furniture
+  positions, options, styles and colors are written by the build. The text around
+  the tables is by hand, so update it when a request changes what it says.
 - [testing.md](references/testing.md): pictures, page scripts, good camera
   positions and traps.
 
@@ -44,7 +48,7 @@ Read what the task needs:
    ```powershell
    cd home-3d\src
    npm install      # only when node_modules is missing
-   node build.mjs   # writes home-3d\index.html and measurements.html, both committed
+   node build.mjs   # writes home-3d\index.html, home-3d\house-design.md and measurements.html, all committed
    ```
 
    To see it yourself, open `home-3d\index.html` straight from disk.

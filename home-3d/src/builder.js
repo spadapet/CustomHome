@@ -199,6 +199,8 @@ export class Builder {
   }
   // Reports a size to `measure.mjs`, which replaces this. The page itself ignores it.
   note() {}
+  // Hands `record.mjs` the drawing helpers of a floor, to list the furniture. The page itself uses them as they are.
+  made(tools) { return tools; }
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
   // Notes where an appliance from `products.js` stands, between two plan points and two heights.

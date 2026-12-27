@@ -18,6 +18,13 @@ test('The measurements page is up to date with the 3D model', options, async () 
   assert.doesNotMatch(saved, /NaN|undefined|Infinity/);
 });
 
+test('The design file is up to date with the 3D model and names every piece of furniture', options, async () => {
+  const { page } = await load('spec.mjs');
+  const saved = fs.readFileSync(path.join(root, 'home-3d', 'house-design.md'), 'utf8');
+  assert.equal(lines(saved), lines(page()), 'run node build.mjs in home-3d/src');
+  assert.doesNotMatch(saved, /\bNaN\b|undefined|\bInfinity\b|\[object|Other piece/);
+});
+
 test('Every window and door belongs to a room, and counters sit 20 inches below the cabinets', options, async () => {
   const { measure } = await load('measure.mjs');
   const { rooms, windows, doors } = measure();
