@@ -318,7 +318,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
   63" x 31 1/2"), each against a different wall so they face different
   directions, two monitors each; an elliptical, loveseat and rug. No plant. The owner wants the couch next to a desk: it is on the left wall,
-  end to end with the left desk and 4" from it, in the corner between both desks. The elliptical is along the front window, clear of the glass doors.
+  right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
 - **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
   brass and ribbed glass light, and white
   glass library doors with square black pulls, in white trim like every other door (the owner

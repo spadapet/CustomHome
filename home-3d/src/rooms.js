@@ -111,8 +111,8 @@ function first(B, F, P, o) {
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the left one touches the window trim
     F.standingDesk(8.2, 38.09, FRONT); F.deskChair(8.2, 41.3, REAR); F.art(spot(8.2, 38.08), 'hills', 3, 1.9, 5.7);
-    F.standingDesk(0.99, 46.35, RIGHT); F.deskChair(4.2, 46.35, LEFT); F.sofa(0.99, 40.85, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); // end to end with the left desk
-    elliptical(spot(8.6, 49.95, LEFT)); F.patternRug(5.7, 10.3, 42.9, 47.2);
+    F.standingDesk(0.99, 48.29, RIGHT); F.deskChair(4.2, 48.29, LEFT); F.sofa(0.99, 43.08, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); // front wall, desk, couch, with no gaps
+    elliptical(spot(10.3, 49.95, LEFT)); F.patternRug(5.7, 10.3, 42.9, 47.2);
   });
 
   B.section('foyer', [o.hardware], () => {
