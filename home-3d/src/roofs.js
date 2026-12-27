@@ -1,5 +1,5 @@
 import { CX, CY } from './builder.js';
-import { ownWalls, CEIL, DECK, BRICK, GRADE, HEEL, PLATE2, BAY } from './plan.js';
+import { ownWalls, CEIL, DECK, BRICK, GRADE, HEEL, PLATE2, BAYS } from './plan.js';
 import { dormers } from './dormers.js';
 import { PLACES, Y as COLUMNS } from './columns.js';
 
@@ -84,16 +84,19 @@ function frontGable(B, group, [x1, x2], wall, edge, yBack, pitch, face) {
   roofing(B, group, [[a[0], yBack - half, a[1]], [a[0], yf, a[1]], [r[0], yf, r[1]], [r[0], yBack, r[1]]]);
   roofing(B, group, [[r[0], yBack, r[1]], [r[0], yf, r[1]], [b[0], yf, b[1]], [b[0], yBack - half, b[1]]]);
   roofing(B, group, [[b[0], yBack - half, b[1]], [a[0], yBack - half, a[1]], [r[0], yBack, r[1]]]);
-  B.poly(group, 'dormerTrim', [[r[0], yBack, r[1] - s], [r[0], yf, r[1] - s], [a[0], yf, a[1] - s], [a[0], yBack, a[1] - s]]);
-  B.poly(group, 'dormerTrim', [[b[0], yBack, b[1] - s], [b[0], yf, b[1] - s], [r[0], yf, r[1] - s], [r[0], yBack, r[1] - s]]);
-  B.poly(group, 'dormerTrim', [[a[0], yf, a[1] - t], [r[0], yf, r[1] - t], [r[0], yf, r[1]], [a[0], yf, a[1]]]);
-  B.poly(group, 'dormerTrim', [[r[0], yf, r[1] - t], [b[0], yf, b[1] - t], [b[0], yf, b[1]], [r[0], yf, r[1]]]);
+  // The undersides and the edge boards stop level with the bottom of the returns, which a steep roof would pass.
+  for (const [e, d] of [[a[0], 1], [b[0], -1]]) {
+    const base = PLATE2 - 0.02, foot = (deep) => { const cut = Math.max(0, (base + deep - z) / pitch); return [e + d * cut, z + cut * pitch - deep]; }, [ux, uz] = foot(s), [bx, bz] = foot(t);
+    facing(B, group, 'dormerTrim', [[r[0], yBack, r[1] - s], [r[0], yf, r[1] - s], [ux, yf, uz], [ux, yBack, uz]], DOWN);
+    facing(B, group, 'dormerTrim', [[e, yf, bz], [bx, yf, bz], [r[0], yf, r[1] - t], [r[0], yf, r[1]], [e, yf, z]], [0, 1, 0]);
+  }
   const low = PLATE2 - 0.03, top = z + H - 0.2 * pitch - 0.3, wide = (x2 - x1) / 2, foot = top - wide * pitch; // the wall goes up behind the edge boards
   B.poly(group, face, [[x1, wall, low], [x2, wall, low], [x2, wall, foot], [m, wall, top], [x1, wall, foot]]);
   for (const [p, q, e, out] of [[a[0], x1, a[0], -1], [x2, b[0], b[0], 1]]) {
     B.box(group, 'dormerTrim', p, q, wall - 0.7, yf - 0.002, PLATE2 - 0.02, PLATE2 + 0.06); B.box(group, 'dormerTrim', p, q, yf - 0.1, yf - 0.002, PLATE2 - 0.02, z - 0.02);
     facing(B, group, 'dormerTrim', [[e, wall - 0.7, PLATE2 - 0.02], [e, yf - 0.002, PLATE2 - 0.02], [e, yf - 0.002, z], [e, wall - 0.7, z]], [out, 0, 0]);
     const n = out < 0 ? x1 : x2; facing(B, group, 'dormerTrim', [[n, wall, PLATE2], [n, yf, PLATE2], [n, yf, z + OVER * pitch - s], [n, wall, z + OVER * pitch - s]], [-out, 0, 0]);
+    facing(B, group, 'dormerTrim', [[e, yf - 0.05, PLATE2], [n, yf - 0.05, PLATE2], [n, yf - 0.05, z + OVER * pitch - s], [e, yf - 0.05, Math.max(PLATE2, z - s)]], [0, 1, 0]); // the front of the closed end, up behind the edge board
   }
 }
 
@@ -103,8 +106,8 @@ export function roof(B, P, o, roofAngle, maxHeight) {
   const cap = gentle / steep, knee = run * steep <= rise ? Infinity : (rise - run * gentle) / (1 - cap), height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap;
   const inward = (h) => (h <= knee ? h / steep : (knee + (h - knee) / cap) / steep); // how far in from the eaves the roof is that high
   // The front gables are steeper, unless their ridges would not run into the roof behind them.
-  const bays = [[P.bay4, 52 + BAY, MAIN], [P.bay3, 52 + BAY, MAIN], [P.bay5, 33.17 + BAY / 2, WING]].map(([bay, wall, { y }], i) => {
-    const half = (bay[1] - bay[0]) / 2 + OVER, slope = Math.min(Math.max(1, steep), height(i < 2 ? 16 : (y[1] - y[0]) / 2) / half); return { bay, front: wall, edge: y[1], slope, back: y[1] - inward(half * slope) };
+  const bays = [[P.bay4, MAIN], [P.bay3, MAIN], [P.bay5, WING]].map(([bay, { y, walls }], i) => {
+    const half = (bay[1] - bay[0]) / 2 + OVER, slope = Math.min(Math.max(1, steep), height(i < 2 ? 16 : (y[1] - y[0]) / 2) / half); return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: y[1] - inward(half * slope) };
   });
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
   B.section('roof', [roofAngle, maxHeight, o.roofing, faces], () => { gabled(B, { height, bend: knee / steep, steep, bays }); bays.forEach(({ bay, front, edge, back, slope }, i) => frontGable(B, 'roof', bay, front, edge + 0.004, back, slope, faces[i])); });

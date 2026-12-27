@@ -301,7 +301,8 @@ loft, halls) they can reach into the next one. The printed size is the one on th
   **Second floor** walls run from 10.27 to 19.27. **Basement** walls are concrete from -10.27 to -1.27, under the
   outer walls of the first floor, without the garage.
 - **Inner walls** are 5" thick finished, or as the table gives.
-- **Front gable walls** start at z 9.7. Those of Bedrooms 4 and 3 stand 2" in front of the brick below, the laundry's 1".
+- **Front gable walls** start at z 9.7. Those of Bedrooms 4 and 3 stand 6" in front of the brick below, the laundry's 5": the
+  2" and 1" that the plans draw, and the 4" of brick that they leave out.
   Each has a front and two short side walls.
 - Below the first floor the brick goes down to the grass.
 - Garage walls go down to the garage floor at z -1.9.
@@ -677,9 +678,9 @@ each end. The sizes are those of the roof's edges:
 
 | Gable | x | Front face |
 | --- | --- | --- |
-| Left, Bedroom 4 | 2 to 11.91 | y 52.17 |
-| Middle, Bedroom 3 | 21.25 to 31.17 | y 52.17 |
-| Garage, laundry | 38.65 to 50.27 | y 33.255 |
+| Left, Bedroom 4 | 2 to 11.91 | y 52.51 |
+| Middle, Bedroom 3 | 21.25 to 31.17 | y 52.51 |
+| Garage, laundry | 38.65 to 50.27 | y 33.595 |
 
 They rise 12:12, or with the main roof if that is steeper, but never higher than the roof behind can take. Eaves reach out 1 ft.
 Each has two windows side by side, centered. By default the walls are the house's brick, with a louver vent near the

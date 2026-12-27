@@ -31,7 +31,7 @@ export const STEP = 13 / 12; // tread depth of the garage steps
 export const RECESS = 18.17; // near side of the garage door recess in the mud room
 export const CUBBY = 43.64; // front of the mud room cubbies, in line with the wall of the garage door
 export const HEARTH = 10.87; // middle of the fireplace
-export const BAY = 0.17; // how far the front gables' walls stand out from the brick beside them
+export const BAYS = [0.17, 0.17, 0.085].map((d) => d + BRICK); // how far the front gables' walls stand out from the brick beside them: as the plans draw them, which leave out their brick, and that brick
 
 // A plan point [x, y] on a wall that is drawn along x and then turned, or a direction when there is no `pin`.
 export const turned = ({ pin: [p, q] = [0, 0], degrees }, [x, y]) => { const a = (degrees * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [p + (x - p) * c + (y - q) * s, q - (x - p) * s + (y - q) * c]; };
@@ -175,7 +175,7 @@ export function buildPlan(o) {
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
     { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [sash(15.1, 18.06, 1)] },
     { side: 'W', f: 51.66, a: bay3[1], b: 32.58, e0: 0, ops: [] },
-    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, thick: BRICK + (i < 2 ? BAY : BAY / 2), skin: ownWalls(o.dormer, i) ?? 'clad', ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]))] })),
+    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad', ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]))] })),
   ];
 
   // Doors are 2'-8" wide unless the plan says otherwise. The laundry and mechanical rooms have 3 ft doors.

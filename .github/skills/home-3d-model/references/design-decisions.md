@@ -59,7 +59,7 @@ anything under "Removed or rejected".
 - **Walls:** brick to start; lap siding and board and batten, each also on a stone base, are choices. The elevations leave some upper walls
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, brick with a louver vent near the top, as drawn. The owner asked for this look by name. Their walls stand out
-  2" from the brick (1" at the laundry), read from the plans. Windows are centered in them.
+  6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own brick, which the owner found missing there. Windows are centered in them.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
   that never need repainting, so the "No repainting" groups use only stone, brick,
