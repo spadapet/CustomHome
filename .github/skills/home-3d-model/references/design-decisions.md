@@ -174,6 +174,11 @@ anything under "Removed or rejected".
   left ones, and right above the garden one, because an air conditioner is beside it.
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
   its bottom 44" above the porch. Kind, size and side were chosen here.
+- **House number:** the owner asked for an option for where to put it: eight places, or None, above the front
+  door to start with. The number is typed in the panel. The "123" in the source is a stand-in; never replace it
+  with the real one. Light digits on a black plate stand out on every wall. They are 4" to 8" tall, and Michigan's code
+  (R319.1) asks for at least 4", strokes 1/2" wide, contrast, and a place seen from the street. Beside the door
+  and on a column, the porch can hide it from some angles.
 - **Site:** the walkway turns to the driveway. A walk runs from the
   garage side door to the front driveway. The patio door is hinged on the dining room side, so that it opens against that wall and not over the steps, as the owner asked; it clears the dining window's stone sill by about 1". The back porch has no columns, and
   steps only at the end of the walkway behind the house, as the owner decided. They run

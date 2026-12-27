@@ -36,7 +36,7 @@ option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 0;text-align:right;font-weight:400}th[scope=row]{text-align:left}thead th{font-size:13px;color:var(--soft)}tbody tr{border-top:1px solid var(--line)}tbody tr:last-child>*{font-weight:600}
 #lot{margin-top:14px}#lot thead th:first-child{text-align:left}#lot *+*{padding-left:9px}#cover>*>*{font-weight:400}#cover .over{color:#b3261e;font-weight:600}
 .note{font-size:13px;color:var(--soft);margin:6px 0}
-#designs{padding:10px 14px 14px}#designs label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}:is(#designButtons, #designForm){display:flex;gap:6px;margin-top:8px}:is(#designButtons, #designForm)[hidden]{display:none}#designName{flex:1;min-width:0;font:inherit;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px}
+#designs{padding:10px 14px 14px}#designs label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}:is(#designButtons, #designForm){display:flex;gap:6px;margin-top:8px}:is(#designButtons, #designForm)[hidden]{display:none}#designName{flex:1;min-width:0}#houseNumber{width:100%;box-sizing:border-box}:is(#designName, #houseNumber){font:inherit;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px}
 option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px #20262b40}option span i{width:13px;height:22px;border:solid #20262b40;border-width:1px 0}option span i:first-child{border-left-width:1px;border-radius:4px 0 0 4px}option span i:last-child{border-right-width:1px;border-radius:0 4px 4px 0}
 #title{position:fixed;right:24px;top:16px;font-size:20px;font-weight:600}
 @media(max-width:759px){#panel{width:auto;right:0;top:auto;height:46vh;padding-top:8px;border-right:0;border-top:1px solid var(--line)}body:not(.closed) #walkbar{left:0;bottom:calc(46vh + 10px)}#title{font-size:16px;top:56px}}
@@ -83,6 +83,8 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   <label class="field"><span>Mud room width <output id="mudOut"></output></span><input type="range" id="mud" step="1"></label>
   <label class="field"><span>Move dining room left <output id="dineOut"></output></span><input type="range" id="dine" step="1"></label>
   <div class="field"><span><label for="fireplace">Living room fireplace</label><button data-look="fireplace" aria-label="Show: Living room fireplace">Show</button></span><select id="fireplace"></select></div>
+  <div class="field"><span><label for="numberPlace">House number place</label><button data-look="numberPlace" aria-label="Show: House number">Show</button></span><select id="numberPlace"></select></div>
+  <label class="field"><span>House number</span><input id="houseNumber" inputmode="numeric" maxlength="5" autocomplete="off"></label>
   <div id="options"></div>
   <button data-reset="options" aria-label="Reset options">Reset</button>
   </div></details>

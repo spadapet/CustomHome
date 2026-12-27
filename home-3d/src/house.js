@@ -22,6 +22,7 @@ import { vegetables, gardenPath } from './garden.js';
 import { airConditioners } from './airconditioners.js';
 import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
+import { columnNumber, houseNumber } from './housenumber.js';
 import { hallBeams } from './hall.js';
 import { basement } from './basement.js';
 import { wells, holes } from './wells.js';
@@ -463,7 +464,7 @@ function roof(B, P, o, roofAngle, maxHeight) {
 }
 
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', frontDoor: 'arched', windowTrim: 'lintel', columnStyle: 'groove', columnSize: 'regular', fireplace: 'ledge', roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', frontDoor: 'arched', windowTrim: 'lintel', columnStyle: 'groove', columnSize: 'regular', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -492,8 +493,8 @@ export function createHouse(materials) {
       B.box('f1', 'brick', -0.5, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.62, 0.1, HEARTH - 3.12, HEARTH + 3.12, 8.2, 8.5); if (B.skirt) B.box('f1', 'ashlar', -0.6, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT);
       shed(B, [37.67, 56.35], 11.49, 0, -1, low, [[56, 'brick']]);
     });
-    B.section('mailbox', [], () => mailbox(B));
-    columns(B, o.columnStyle, size, (x, y, z) => lantern(B, 'site', x, y, z));
+    B.section('mailbox', [], () => mailbox(B)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';
+    columns(B, o.columnStyle, size, (x, y, z) => lantern(B, 'site', x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size));
     B.section('garage roof', [o.roofing, o.deck, o.shortEave, P.garage.doors], () => {
       // The garage roof reaches the front of the house, 5 ft past the garage doors, or stops 1 ft past them like the other low roofs.
       shed(B, [32.9, 56.35], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B, P.over.back);

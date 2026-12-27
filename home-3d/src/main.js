@@ -7,6 +7,7 @@ import { FRONT_DOORS, FRONT_DOOR_VIEW } from './frontdoors.js';
 import { COLUMNS, COLUMN_COLORS, COLUMN_SIZES, COLUMN_VIEW } from './columns.js';
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
+import { NUMBER_PLACES, numberView, digitsOnly } from './housenumber.js';
 import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
@@ -131,11 +132,12 @@ function dormerPanel() {
 
 // Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
+const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
   view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize'].map((k) => `options.${k}`)],
-  options: ['mud', 'dine', 'fireplace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  options: ['mud', 'dine', 'fireplace', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -144,6 +146,7 @@ const settings = createSettings(state, {
     if (path.startsWith('dormerColors.')) return typeof v === 'string' ? v : undefined;
     if (typeof v !== typeof start) return undefined;
     if (path === 'view' || path === 'level') return [...document.querySelectorAll(`[data-${path}]`)].some((b) => b.dataset[path] === v) ? v : undefined;
+    if (path === NUMBER) return digitsOnly(v);
     const c = control(path); return c.type === 'checkbox' || (c.type === 'range' ? v >= c.min && v <= c.max : [...c.options].some((o) => o.value === String(v))) ? v : undefined;
   },
 });
@@ -165,8 +168,8 @@ function reset(section) {
 }
 
 // The Design list holds the ready-made designs, the owner's own, and Custom: the last choices that are in no design, so trying a design never loses them.
-// A design covers the house itself, and not how it is being looked at.
-const HOUSE = ['roof', 'dormers', 'colors', 'options'].flatMap((k) => settings.sections[k]), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
+// A design covers the house itself, and not how it is being looked at. The house number stays the same in every design.
+const HOUSE = ['roof', 'dormers', 'colors', 'options'].flatMap((k) => settings.sections[k]).filter((path) => path !== NUMBER), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
 const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.settings === 'object';
 const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
 let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
@@ -432,6 +435,8 @@ function ui() {
     <div class="field"><span><label for="columnSize">Porch column size</label></span><select id="columnSize">${Object.entries(COLUMN_SIZES).map(([id, [name]]) => `<option value="${id}">${name}</option>`).join('')}</select></div>`);
   for (const [row, id, name, all] of [['brick', 'siding', 'House walls', HOUSE_WALLS], ['shingle', 'roofing', 'Roofing', ROOFINGS]]) $(`#${row}-row`).insertAdjacentHTML('beforebegin', `<label class="field"><span>${name}</span><select id="${id}" data-skin="${row}">${Object.entries(all).map(([v, label]) => `<option value="${v}">${label}</option>`).join('')}</select></label>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
+  $('#numberPlace').innerHTML = Object.entries(NUMBER_PLACES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
+  $('#houseNumber').addEventListener('input', ({ target: t }) => { const v = digitsOnly(t.value); if (t.value !== v) t.value = v; state.options.houseNumber = v; rebuildSoon(); settings.save(); });
   $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i style="background:var(--${p})"></i>`).join('');
   // Opening a section brings as much of it into view as fits, and closing one keeps its heading in view.
   $('#panel').addEventListener('click', (e) => {
@@ -443,7 +448,7 @@ function ui() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW].find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, DORMER_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
     else if (b.dataset.reset) reset(b.dataset.reset); else if (b.dataset.design) designButton(b.dataset.design);
     else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
     settings.save(); showDesign();
@@ -458,7 +463,7 @@ function ui() {
     if (t.id === 'dormer-look' && t.value) setLook(t.value);
     if (t.id === 'dormer-boxes') setDormer('boxes', t.checked);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
-    if (['hardware', 'fireplace', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
+    if (['hardware', 'fireplace', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize', 'numberPlace'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }

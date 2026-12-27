@@ -90,6 +90,7 @@ commit so the next session starts with the truth.
 | `house.js` | `createHouse`, walls, trim, roof, stairs, porch, garage roof, site |
 | `gutters.js` | Gutters and downspouts |
 | `lights.js` | Outside lanterns and floodlights |
+| `housenumber.js` | House number, its digits and the places it can go |
 | `cameras.js` | Security cameras: their places, aims and shape |
 | `hosebibs.js` | The three hose bibs, with their hoses and racks |
 | `meters.js` | Gas and electric meters |
