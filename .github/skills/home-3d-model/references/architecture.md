@@ -105,7 +105,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   not redraw. The porch, garage, dining room and other low roofs keep their own
   slopes. `house.ridge` then moves the height marks and the camera.
 - Outside materials: `options.siding` draws the `brick` material as siding, with corner boards in
-  `dormerTrim`, and 'lapStone' adds an `ashlar` base up to `SKIRT`. Brick columns use `pier`, which stays brick.
+  `dormerTrim`, and 'lapStone' and 'battenStone' add an `ashlar` base up to `SKIRT`. Brick columns use `pier`, which stays brick.
   `options.roofing` draws `shingle` (main roof) and `shingleLow` (low roofs) as shingles or metal; `roofing()`
   adds the raised `seam`s. All follow the brick and shingle colors.
 - `gutters.js`: `sweep` runs an outline along a path with mitred corners. A gutter

@@ -64,7 +64,7 @@ anything under "Removed or rejected".
   beside the driveway, or with `shortEave` between the side window and the garage. At the ground
   each goes into a buried drain pipe, never out over the grass. Some main downspouts
   end on the lower roofs, and only those have a turned-out foot.
-- **Walls:** brick to start, including above the garage; lap siding, lap siding on a stone base, and board and batten are choices for the designs after the owner's photos; no brick on dormer fronts by
+- **Walls:** brick to start, including above the garage; lap siding and board and batten, each also on a stone base, are choices; no brick on dormer fronts by
   default. The garage dormer is as wide as the left front one (12 ft; the middle
   one is 4" wider) and dormer windows are centered.
 - **Dormers:** 39 wall styles in groups, decorative trim, shutters, flower

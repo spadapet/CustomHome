@@ -440,7 +440,7 @@ function ceilings(B, o, P) {
 // the strip of the back that is wider than the front carries that slope on and shares the wing's ridge, with no extra faces. A
 // flat top is steep on every side up to `knee`, with a membrane that drains at 1/4" per foot. Returns the ridge height, and the
 // angles of the front, the ends and the steepest gable.
-export const ROOF_TOPS = { peak: 'Full peak', flat: 'Flat top' }, ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten' };
+export const ROOF_TOPS = { peak: 'Full peak', flat: 'Flat top' }, ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
 function roof(B, P, o, roofAngle, maxHeight) {
   const steep = Math.tan((roofAngle * Math.PI) / 180), ov = 1.25, front = 0.6, blocks = [[0, 32.92, 0, 52], [0, 37.67, 0, 32.83], [16, 55.66, 11.49, 32.83]];
   const rise = maxHeight + GRADE - PLATE2 - HEEL, flat = o.roofTop === 'flat', all = (k) => ({ N: k, S: k, E: k, W: k }), [run, deep, wing] = [32.92 / 2 + ov, (52 + ov + front) / 2, (32.83 - 11.49 + ov + front) / 2]; // eave to middle
@@ -479,7 +479,7 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade.
   house.update = (o, roofAngle, maxHeight) => {
     const P = buildPlan(o), low = 3 / 12;
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.skirt = o.siding === 'lapStone'; B.start();
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.skirt = o.siding.endsWith('Stone'); B.start();
     B.section('walls 1', [P.ext1, P.int1, o.siding], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
     B.section('walls 2', [P.ext2, P.int2, B.sided], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });

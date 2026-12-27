@@ -72,7 +72,7 @@ const roofed = (c, s = state) => (c.roof && s.colors.roofTrim ? { ...c, hex: COL
 function paint(part, i) {
   redraw(); state.colors[part] = i; let c = COLORS[part][i]; const house = COLORS.brick[state.colors.brick], bricks = allBrick(state.options.windowTrim), trim = part === 'windowTrim';
   if (c.suits) { const name = trim ? trimColor(state.options.windowTrim) : COLUMN_COLORS[state.options.columnStyle]; c = trim && bricks ? house : COLORS[part].find((e) => e.name === name) ?? COLORS[part].find((e) => e.roof); }
-  c = roofed(c); materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : part === 'brick' && state.options.siding !== 'brick' ? { ...c, siding: state.options.siding === 'batten' ? 'batten' : 'lap', hex: swatch(c) } : part === 'shingle' ? { ...c, metal: state.options.roofing } : c);
+  c = roofed(c); materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : part === 'brick' && state.options.siding !== 'brick' ? { ...c, siding: state.options.siding.replace('Stone', ''), hex: swatch(c) } : part === 'shingle' ? { ...c, metal: state.options.roofing } : c);
   if (part === 'brick') $('#brick-row span').textContent = state.options.siding === 'brick' ? 'Brick' : 'Siding'; if (part === 'shingle') $('#shingle-row span').textContent = state.options.roofing === 'shingles' ? 'Roof shingles' : 'Roof color';
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
   if (part === 'brick') { paintDormers(); paint('windowTrim', state.colors.windowTrim ?? 0); }
