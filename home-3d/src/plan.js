@@ -195,8 +195,8 @@ export function buildPlan(o) {
     { side: 'W', f: 51.66, a: bay4[1] - STUD, b: bay3[0] + STUD, e0: -STUD, e1: -STUD, ops: [sash(15.2, 18, 1)] },
     ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83, 3.6]].map(([b, f, sill], i) => [b, f, opens(sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2, sill)), ownWalls(o.dormer, i) ?? 'clad']).flatMap(([[a, b], f, w, skin]) => [
       { side: 'W', f, a, b, bottom: 9.7, skin, ops: [w] },
-      { side: 'N', f: a, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin, ops: [] },
-      { side: 'S', f: b, a: f - 1.59, b: f, e0: 0, bottom: 9.7, skin, ops: [] },
+      { side: 'N', f: a, a: f - 1.58, b: f, e0: -0.02, bottom: 9.7, skin, ops: [] }, // the outside stops short of the room behind, or it shows as a thin strip on its wall
+      { side: 'S', f: b, a: f - 1.58, b: f, e0: -0.02, bottom: 9.7, skin, ops: [] },
     ]),
   ];
 

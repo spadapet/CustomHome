@@ -84,9 +84,9 @@ function upright(s, u) {
   for (const y of [2.42, 2.88]) s.round('charcoal', u - 0.12, u + 0.04, 0.09, 0.2, y - 0.025, y + 0.025, 0.02);
 }
 // Roborock Saros 20, a robot vacuum and mop: 14" across and 3.1" tall, parked in a dock 15" wide, 18.7" deep and 19.2" tall.
-function dock(s, u) {
+export function dock(s, u, name = 'robot') {
   const h = 0.625, v1 = 0.05, v2 = v1 + 1.558, face = 1.12, up = 0.5, top = 1.601, r = 0.579, v = v2 - r - 0.03;
-  s.name('robot', u - h, u + h, v1, v2, 0, top); s.round('dark', u - h + 0.01, u + h - 0.01, v1, v2, 0, 0.035, 0.012); for (const k of [-1, 1]) for (let i = 0; i < 9; i++) s.box('bar', u + k * 0.49 - 0.09, u + k * 0.49 + 0.09, v2 - 0.36 + i * 0.036, v2 - 0.352 + i * 0.036, 0.034, 0.038);
+  s.name(name, u - h, u + h, v1, v2, 0, top); s.round('dark', u - h + 0.01, u + h - 0.01, v1, v2, 0, 0.035, 0.012); for (const k of [-1, 1]) for (let i = 0; i < 9; i++) s.box('bar', u + k * 0.49 - 0.09, u + k * 0.49 + 0.09, v2 - 0.36 + i * 0.036, v2 - 0.352 + i * 0.036, 0.034, 0.038);
   s.box('dark', u - h + 0.04, u + h - 0.04, v1, v1 + 0.3, 0.02, up + 0.05); for (const k of [-1, 1]) s.box('dark', u + k * (h - 0.05) - 0.03, u + k * (h - 0.05) + 0.03, v1 + 0.05, face - 0.1, 0.02, up + 0.05);
   s.round('dark', u - h + 0.02, u + h - 0.02, v1, face - 0.03, up, top - 0.012, 0.07);
   const p = new THREE.Shape(), c = 0.09, [a, b] = [top - up, h]; p.moveTo(-b + c, 0); p.lineTo(b - c, 0); p.quadraticCurveTo(b, 0, b, c); p.lineTo(b, a - c); p.quadraticCurveTo(b, a, b - c, a); p.lineTo(-b + c, a); p.quadraticCurveTo(-b, a, -b, a - c); p.lineTo(-b, c); p.quadraticCurveTo(-b, 0, -b + c, 0);

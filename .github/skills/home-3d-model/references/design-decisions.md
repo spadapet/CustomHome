@@ -431,7 +431,9 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Loft:** sofa facing the TV with an end table on each side, two swivel chairs facing each other, and the coffee table he drew.
 - **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it
-  stops short of the machine fronts so the controls show. From the owner's picture.
+  stops short of the machine fronts so the controls show. From the owner's picture. He had the floor baskets and the basket and clothes on
+  the folding counter removed, and a second Roborock, the same as the pantry's, put in the right rear corner. The wall cabinets stay: he
+  asked for shelves, then changed his mind.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
 - **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass lights, bronze hardware;

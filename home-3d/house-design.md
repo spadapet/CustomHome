@@ -397,14 +397,14 @@ above it, and each floor's wall has its part of the hole.
 | 2W10 | 31.8 to 32.58 | 51.08 to 51.66 | outer, faces the front; brick or siding; e0 -0.58 |
 | 2W11 | 13.09 to 19.88 | 51.08 to 51.66 | outer, faces the front; brick or siding; e0 -0.58; e1 -0.58 |
 | 2W12 | 1.13 to 13.67 | 52.08 to 52.66 | outer, faces the front; dormer cladding, no brick; from z 9.7 |
-| 2N13 | 1.13 to 1.71 | 51.07 to 52.66 | outer, faces left; dormer cladding, no brick; e0 0; from z 9.7 |
-| 2S14 | 13.09 to 13.67 | 51.07 to 52.66 | outer, faces right; dormer cladding, no brick; e0 0; from z 9.7 |
+| 2N13 | 1.13 to 1.71 | 51.08 to 52.66 | outer, faces left; dormer cladding, no brick; e0 -0.02; from z 9.7 |
+| 2S14 | 13.09 to 13.67 | 51.08 to 52.66 | outer, faces right; dormer cladding, no brick; e0 -0.02; from z 9.7 |
 | 2W15 | 19.3 to 32.38 | 52.08 to 52.66 | outer, faces the front; dormer cladding, no brick; from z 9.7 |
-| 2N16 | 19.3 to 19.88 | 51.07 to 52.66 | outer, faces left; dormer cladding, no brick; e0 0; from z 9.7 |
-| 2S17 | 31.8 to 32.38 | 51.07 to 52.66 | outer, faces right; dormer cladding, no brick; e0 0; from z 9.7 |
+| 2N16 | 19.3 to 19.88 | 51.08 to 52.66 | outer, faces left; dormer cladding, no brick; e0 -0.02; from z 9.7 |
+| 2S17 | 31.8 to 32.38 | 51.08 to 52.66 | outer, faces right; dormer cladding, no brick; e0 -0.02; from z 9.7 |
 | 2W18 | 38.25 to 50.24 | 33.25 to 33.83 | outer, faces the front; dormer cladding, no brick; from z 9.7 |
-| 2N19 | 38.25 to 38.83 | 32.24 to 33.83 | outer, faces left; dormer cladding, no brick; e0 0; from z 9.7 |
-| 2S20 | 49.66 to 50.24 | 32.24 to 33.83 | outer, faces right; dormer cladding, no brick; e0 0; from z 9.7 |
+| 2N19 | 38.25 to 38.83 | 32.25 to 33.83 | outer, faces left; dormer cladding, no brick; e0 -0.02; from z 9.7 |
+| 2S20 | 49.66 to 50.24 | 32.25 to 33.83 | outer, faces right; dormer cladding, no brick; e0 -0.02; from z 9.7 |
 | 2i1 | 16.92 to 17.34 | 0.91 to 18.65 |  |
 | 2i2 | 0.92 to 14.74 | 21.5 to 21.91 |  |
 | 2i3 | 17.34 to 19.6 | 3.55 to 3.9 |  |
@@ -630,19 +630,19 @@ together with the option it needs.
 - Out: Second floor, outer wall x 13.09 to 19.88, y 51.08 to 51.66
 - Out: Second floor, outer wall x 1.13 to 13.67, y 52.08 to 52.66
 - Out: Second floor, window at x 4.68 to 10.12 in the wall at y 52.08 to 52.66, z 1.7 to 8 (2 side by side; cranks open: 1; front window)
-- Out: Second floor, outer wall x 1.13 to 1.71, y 51.07 to 52.66
+- Out: Second floor, outer wall x 1.13 to 1.71, y 51.08 to 52.66
 - Out: Second floor, outer wall x 19.3 to 32.38, y 52.08 to 52.66
 - Out: Second floor, window at x 23.12 to 28.56 in the wall at y 52.08 to 52.66, z 1.7 to 8 (2 side by side; cranks open: 1; front window)
-- Out: Second floor, outer wall x 19.3 to 19.88, y 51.07 to 52.66
-- Out: Second floor, outer wall x 31.8 to 32.38, y 51.07 to 52.66
+- Out: Second floor, outer wall x 19.3 to 19.88, y 51.08 to 52.66
+- Out: Second floor, outer wall x 31.8 to 32.38, y 51.08 to 52.66
 - In: Second floor, outer wall x 13.09 to 19.5, y 51.08 to 51.66
 - In: Second floor, outer wall x 0.34 to 13.67, y 52.08 to 52.66
 - In: Second floor, window at x 4.29 to 9.72 in the wall at y 52.08 to 52.66, z 1.7 to 8 (2 side by side; cranks open: 1; front window)
-- In: Second floor, outer wall x 0.34 to 0.92, y 51.07 to 52.66
+- In: Second floor, outer wall x 0.34 to 0.92, y 51.08 to 52.66
 - In: Second floor, outer wall x 18.92 to 32.58, y 52.08 to 52.66
 - In: Second floor, window at x 23.03 to 28.47 in the wall at y 52.08 to 52.66, z 1.7 to 8 (2 side by side; cranks open: 1; front window)
-- In: Second floor, outer wall x 18.92 to 19.5, y 51.07 to 52.66
-- In: Second floor, outer wall x 32 to 32.58, y 51.07 to 52.66
+- In: Second floor, outer wall x 18.92 to 19.5, y 51.08 to 52.66
+- In: Second floor, outer wall x 32 to 32.58, y 51.08 to 52.66
 
 **`wideLaundry` turned on**
 
@@ -650,14 +650,14 @@ together with the option it needs.
 - Out: Second floor, outer wall x 49.66 to 55.66, y 32.25 to 32.83
 - Out: Second floor, window at x 51.33 to 53.83 in the wall at y 32.25 to 32.83, z 3.4 to 8 (1 unit; fixed; front window)
 - Out: Second floor, outer wall x 38.25 to 50.24, y 33.25 to 33.83
-- Out: Second floor, outer wall x 38.25 to 38.83, y 32.24 to 33.83
-- Out: Second floor, outer wall x 49.66 to 50.24, y 32.24 to 33.83
+- Out: Second floor, outer wall x 38.25 to 38.83, y 32.25 to 33.83
+- Out: Second floor, outer wall x 49.66 to 50.24, y 32.25 to 33.83
 - In: Second floor, outer wall x 32 to 37.5, y 32.25 to 32.83
 - In: Second floor, outer wall x 50.99 to 55.66, y 32.25 to 32.83
 - In: Second floor, window at x 52.19 to 54.69 in the wall at y 32.25 to 32.83, z 3.4 to 8 (1 unit; fixed; front window)
 - In: Second floor, outer wall x 36.92 to 51.57, y 33.25 to 33.83
-- In: Second floor, outer wall x 36.92 to 37.5, y 32.24 to 33.83
-- In: Second floor, outer wall x 50.99 to 51.57, y 32.24 to 33.83
+- In: Second floor, outer wall x 36.92 to 37.5, y 32.25 to 33.83
+- In: Second floor, outer wall x 50.99 to 51.57, y 32.25 to 33.83
 - In: Second floor, inner wall x 49.66 to 50.99, y 32.25 to 33.25
 
 **`deck` turned on**
@@ -985,7 +985,8 @@ upstairs are 3 by 5 ft with one glass side; the basement bath has a tub 32" deep
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
 **Laundry** (upstairs): sink counter along the front wall, then a raised folding counter over the two front loaders under the window, wall cabinets
-beside it. The machines keep their fronts clear. The furnace is in the mechanical room next to it.
+beside it. The machines keep their fronts clear and nothing stands on the folding counter. A robot vacuum and mop, the
+same as the pantry's, is docked on the floor in the right rear corner. The furnace is in the mechanical room next to it.
 A stacked washer and dryer is also in the guest wing on the first floor.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.
@@ -1272,7 +1273,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Sink counter, folding counter over the machines, wall cabinets | 38.83 to 49.66 | 30.63 to 33.25 | 0 to 8.04 | rear |  |
 | Washer | 44.85 to 47.18 | 30.29 to 33.03 | 0.05 to 3.31 | rear |  |
 | Dryer | 47.23 to 49.56 | 30.29 to 33.03 | 0.05 to 3.31 | rear |  |
-| Three laundry baskets | 43.12 to 47.68 | 25.4 to 26.61 | 0 to 1.83 | front |  |
+| Robot vacuum and mop in its dock | 48.25 to 49.5 | 25.3 to 26.86 | 0 to 1.6 | front |  |
 | Rug | 40.6 to 47.8 | 28 to 30.2 | 0.02 to 0.05 |  | mushroom and charcoal |
 
 **Mechanical room**
@@ -1528,6 +1529,7 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 19.96 to 22.67 | 35.43 to 37.79 | 3.21 to 6.48 |
 | `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.8 to 47.24 | 30.21 to 33.14 | 10.26 to 13.64 |
 | `dryer2` | GE GFD65ESSVWW Dryer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW | 47.16 to 49.61 | 30.21 to 33.14 | 10.26 to 13.64 |
+| `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 48.2 to 49.56 | 25.24 to 26.92 | 10.21 to 11.93 |
 
 <!-- /data -->
 

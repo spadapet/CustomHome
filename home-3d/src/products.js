@@ -1,5 +1,6 @@
 // The appliances the owner chose, and the maker's page for each.
 const GE = 'https://www.geappliances.com/appliance/', SUBZERO = 'https://www.subzero-wolf.com/products/', THERMADOR = 'https://www.thermador.com/us/en/mkt-product/ovens/', BOSCH = 'https://www.bosch-home.com/us/en/product/';
+const ROBOT = ['Roborock Saros 20', 'Robot vacuum and mop', 'https://us.roborock.com/products/roborock-saros-20'];
 export const PRODUCTS = {
   freezer: ['Sub-Zero DEC3650FI', 'Freezer', `${SUBZERO}36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a`],
   fridge: ['Sub-Zero DEC3650R', 'Refrigerator', `${SUBZERO}36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5`],
@@ -12,7 +13,7 @@ export const PRODUCTS = {
   blender: ['Breville Super Q', 'Blender', 'https://www.breville.com/en-us/product/bbl920'],
   airFryer: ['Ninja AF101', 'Air fryer', 'https://www.sharkninja.ca/ninja-air-fryer/AF101C.html'], // the maker's US page for it is gone
   riceCooker: ['Zojirushi NS-ZCC10', 'Rice cooker', 'https://store.zojirushi.com/products/nszcc'],
-  robot: ['Roborock Saros 20', 'Robot vacuum and mop', 'https://us.roborock.com/products/roborock-saros-20'],
+  robot: ROBOT, robot2: ROBOT, // pantry and laundry
   vacuum: ['Shark Navigator Lift-Away', 'Vacuum', 'https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html'],
   wetMop: ['Bissell CrossWave', 'Wet mop vacuum', 'https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html'],
   washer: ['Bosch WGB24600UC', 'Washer', `${BOSCH}WGB24600UC`],

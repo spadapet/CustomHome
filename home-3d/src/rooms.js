@@ -3,7 +3,7 @@ import { FLOOR2, CEIL, PORCH, GARAGE_FLOOR, CUBBY, STEAM } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies } from './mudroom.js';
-import { broom, broomClip, pantry } from './pantry.js';
+import { broom, broomClip, dock, pantry } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { dice } from './shapes.js';
@@ -236,8 +236,8 @@ function second(B, F, P, o) {
     for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, 33.25 - 0.17, REAR, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
     s.box('quartz', u(c + 0.11), u(c), 0.03, 2.56, 0.02, 3.44); s.box('quartz', u(x2 - 0.01), u(x2 - 0.05), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, u(x2 - 0.01), u(c - 0.04), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
     for (const [p, q] of [[x1 + 0.02, x1 + (wide ? 3.52 : 2.02)], [x2 - 2.02, x2 - 0.02]]) wallCabinets(s, u(q), u(p), 4.75, 7.9, 2); s.box('wallTile', u(cased), u(x1), 0, 0.03, 3, 4.75); s.box('wallTile', u(c), u(cased), 0, 0.03, 3, 3.3); s.box('wallTile', u(x2), u(x2 - 2.35), 0, 0.03, 3.57, 4.75);
-    F.folded(s, u(c + 3.6), 1.5, 3.57, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); F.folded(s, u(c + 2.2), 1.55, 3.57, 0.95, 0.85, 3, dice(9), ['denim', 'moss', 'rust']); F.basket(s, u(c + 1.5), u(c + 0.2), 0.7, 1.9, 3.57, 0.7); s.rod('porcelain', u(c - 0.6), 0.6, 3, 3.6, 0.2); s.rod('board', u(c - 0.6), 0.6, 3.6, 3.67, 0.2); s.rod('amber', u(a + 2.7), 0.45, 3, 3.5, 0.11);
-    const b = spot(45.4, 25.25); for (const e of [-1.6, 0, 1.6]) { F.basket(b, e - 0.68, e + 0.68, 0.15, 1.35, 0, 1.6); b.soft('linen', e - 0.6, e + 0.6, 0.22, 1.28, 1.3, 1.75, 0.15, 0.08); } F.rug(40.6, 47.8, 28, 30.2, 'couch', 'charcoal');
+    s.rod('porcelain', u(c - 0.6), 0.6, 3, 3.6, 0.2); s.rod('board', u(c - 0.6), 0.6, 3.6, 3.67, 0.2); s.rod('amber', u(a + 2.7), 0.45, 3, 3.5, 0.11);
+    dock(spot(48.88, 25.25), 0, 'robot2'); F.rug(40.6, 47.8, 28, 30.2, 'couch', 'charcoal');
     const f = spot(55.06, 31.1, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });
 
