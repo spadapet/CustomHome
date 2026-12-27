@@ -11,7 +11,7 @@ export function steamShower(B, F) {
   const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - STEAM.drop; // the ceilings of a walk hang a little lower, clear of the roof
   const { spot } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a);
   const end = D1 - 0.06, wx = X1 + HALF, wy = Y1 + HALF, cap = z + CAP;
-  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [STEAM.seat - wy, 1.5], over: TALL - OVER, grab: GRAB, ceiling: [LOW, TALL], bar: SEATED } });
+  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [STEAM.seat - wy, 1.5], over: TALL - OVER, ceiling: [LOW, TALL], bar: SEATED } });
   F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.box('wallTile', X2 - 0.03, X2, Y1, Y2, z, z + TALL); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
   F.box('wallTile', X1, X2, Y1, wy, z, cap - 0.08); F.box('wallTile', X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
@@ -37,7 +37,6 @@ export function steamShower(B, F) {
   const a = spot(X2, 12.45, LEFT), [low, top] = SEATED, at = 4.45;
   a.beam('bronze', [0, v, low], [0, v, top], 0.045); for (const k of [low + 0.1, top - 0.1]) a.beam('bronze', [0, 0.03, k], [0, v, k], 0.06); a.round('bronze', -0.05, 0.05, v - 0.04, v + 0.09, at - 0.06, at + 0.06, 0.02); valve(a, 0.6, 3.85);
   F.handShower(a, 0, v + 0.1, at, [[0, v + 0.12, at - 0.35], [0.08, v + 0.1, 3.3], [0.1, v + 0.06, 2.4], [0, 0.12, 2.15], [-0.2, 0.05, 2.4]]); a.round('bronze', -0.27, -0.13, 0.03, 0.06, 2.33, 2.47, 0.02);
-  const g = spot(X2, 13.55, LEFT); g.beam('bronze', [-0.75, 0.16, GRAB], [0.75, 0.16, GRAB], 0.11); for (const u of [-0.7, 0.7]) { g.beam('bronze', [u, 0, GRAB], [u, 0.16, GRAB], 0.09); g.round('bronze', u - 0.12, u + 0.12, 0, 0.025, GRAB - 0.12, GRAB + 0.12, 0.02); }
   // The steam outlet, and its control beside the seat.
   const o = spot(STEAM.outlet, Y2, REAR); o.round('bronze', -0.17, 0.17, 0.03, 0.1, 0.62, 0.88, 0.02); o.box('dark', -0.12, 0.12, 0.09, 0.103, 0.645, 0.67);
   const c = spot(X2, 13.05, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
@@ -49,7 +48,6 @@ export function steamShower(B, F) {
   B.cyl('lids', 'bronze', (X1 + X2) / 2, mid, light - 0.05, light, 0.3); B.cyl('lids', 'ceiling', (X1 + X2) / 2, mid, light - 0.06, light - 0.045, 0.24);
 }
 const SEATED = [2.9, 5.9]; // bottom and top of the seat shower's bar
-const GRAB = 35 / 12; // height of the grab bar beside the seat
 
 function valve(s, u, z) { s.round('bronze', u - 0.2, u + 0.2, 0.03, 0.06, z - 0.2, z + 0.2, 0.02); s.beam('bronze', [u, 0.05, z], [u, 0.2, z], 0.09); s.beam('bronze', [u, 0.18, z], [u + 0.2, 0.18, z], 0.04); }
 

@@ -947,7 +947,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
     toward the tub. The door hangs on a bronze post from floor to ceiling at y 15.25 to 15.35.
   - The rear side is glass on a tiled half wall with a stone cap, 42" high and 4 1/2" thick.
   - Seat across the whole rear end, up to y 13.05: 15 1/4" deep, 18" high, sloping 1/4" per foot.
-  - On the right wall beside the seat: hand shower on a slide bar (2.9 to 5.9 ft), its handle, steam control at 4.5 to 4.95 ft, and a 1.5 ft grab bar at 35".
+  - On the right wall beside the seat: hand shower on a slide bar (2.9 to 5.9 ft), its handle, and steam control at 4.5 to 4.95 ft. No grab bar.
   - The main shower head is in the middle of the front wall, at (25.67, 18.35), 6.6 ft up and 1 ft out. Its handle (y 15.6, 3.9 ft up) and a bottle
     shelf are on the right wall, the handle across from the door.
   - Steam outlet near the floor in the front left corner.
@@ -955,7 +955,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
     sealed glass panel over it that tilts open. Seals on all four sides of the door.
   - The steam generator (17" x 18" x 8") is in the storage closet behind the front wall, with 12" free at both ends and above.
 - The door to the closet is centered on the 48 3/4" of wall between toilet room and shower. A full length mirror hangs on the toilet
-  room's outside wall. A towel bar is on the outside of the shower's half wall.
+  room's outside wall. No towel bar or hook by the shower.
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
 guest bath and Bath 5 have vanities made of standard cabinets. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
@@ -1163,12 +1163,10 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Main shower head, on the end wall | 25.31 to 26.03 | 16.99 to 18.32 | 6.57 to 6.87 | rear |  |
 | Shower handle and bottle shelf | 27.47 to 27.65 | 15.4 to 18 | 3.7 to 5 | left |  |
 | Hand shower on a slide bar, beside the seat | 27.23 to 27.64 | 12.18 to 13.25 | 2.14 to 5.9 | left |  |
-| Grab bar | 27.45 to 27.67 | 12.73 to 14.37 | 2.8 to 3.04 | left |  |
 | Steam outlet | 24.13 to 24.47 | 18.25 to 18.32 | 0.62 to 0.88 | rear |  |
 | Steam control | 27.61 to 27.64 | 12.92 to 13.18 | 4.5 to 4.95 | left |  |
 | Tub in its stone deck | 17.34 to 23.62 | 15.32 to 18.35 | 0 to 7.05 | rear |  |
 | Tub faucet and hand shower | 17.35 to 18.76 | 15.74 to 17.32 | 1.53 to 4.56 | right |  |
-| Towel bar | 24.13 to 25.77 | 11.13 to 11.4 | 1.6 to 3.13 | rear | 1'-7" wide, 3'-1" up |
 
 **Master toilet room**
 
