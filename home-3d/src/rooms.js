@@ -263,24 +263,24 @@ function second(B, F, P, o) {
 const sideTable = (F, s) => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); });
 const coffeeTable = (s) => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); };
 // Built-in tub in a tiled alcove. `u1` is the shower end. In an `alcove` that end is a wall of the room with a hand shower on it, and the tub is as long as the space.
-// Otherwise a tiled wall as tall as the room stands there, and the tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet and towels.
+// Otherwise the steam shower's half wall stands there, and the tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet and towels.
 export function tub(F, s, u1, u2, { front = 3, alcove = false } = {}) {
-  const t = 0.1, h = alcove ? 1.78 : 19 / 12 - t - 0.05, a = u1 + (alcove ? 0 : 0.35), half = alcove ? (u2 - a) / 2 - 0.3 : 2.43, mid = alcove ? (a + u2) / 2 : a + 2.6, [v1, v2] = alcove ? [0.42, front - 0.24] : [front / 2 - 1.263, front / 2 + 1.263], H = 7, rim = alcove ? 0.07 : 0.22;
+  const t = 0.1, h = alcove ? 1.78 : 19 / 12 - t - 0.05, a = u1 + (alcove ? 0 : STEAM.thick), half = alcove ? (u2 - a) / 2 - 0.3 : 2.43, mid = alcove ? (a + u2) / 2 : a + 2.6, [v1, v2] = alcove ? [0.42, front - 0.24] : [front / 2 - 1.263, front / 2 + 1.263], H = 7, rim = alcove ? 0.07 : 0.22;
   F.note('tub', { at: s.X(mid, front + 0.3), ...(alcove ? { long: u2 - a, deep: front, rim: h } : { long: 5, deep: 32 / 12, rim: 19 / 12, product: 'Kohler Archer K-1123' }), tile: H });
-  if (!alcove) { s.box('wallTile', u1, a, 0, front, 0, CEIL); s.box('cap', u1, a, 0, front, CEIL, CEIL + 0.03); }
-  else {
+  if (alcove) {
     const c = (v1 + v2) / 2, x = a + 0.13; s.box('wallTile', a, a + 0.03, 0.03, front, h, H); s.box('quartz', a, a + 0.05, 0, front, H, H + 0.05);
     s.beam('bronze', [x, c, 3.7], [x, c, 6], 0.045); for (const z of [3.8, 5.9]) s.beam('bronze', [a + 0.03, c, z], [x, c, z], 0.05); s.beam('bronze', [x, c, 5.45], [x + 0.2, c, 5.7], 0.07); s.beam('bronze', [x + 0.17, c, 5.76], [x + 0.24, c, 5.64], 0.26);
     const hose = [[x + 0.03, c, 5.45], [x + 0.16, c - 0.12, 4.4], [x + 0.17, c - 0.24, 3.3], [x + 0.08, c - 0.36, 2.95], [a + 0.05, c - 0.4, 3.2]]; for (let i = 1; i < hose.length; i++) s.beam('bronze', hose[i - 1], hose[i], 0.035);
     s.box('bronze', a + 0.03, a + 0.06, c - 0.5, c - 0.3, 3.1, 3.3);
   }
-  s.box('wallTile', a, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H); for (const [p, q, d1, d2] of [[a, u2, 0, 0.05], [u2 - 0.05, u2, 0, front]]) s.box('quartz', p, q, d1, d2, H, H + 0.05);
+  const edge = alcove ? a : u1 + 0.05; // over the half wall the tile goes on to the glass
+  s.box('wallTile', edge, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H); for (const [p, q, d1, d2] of [[edge, u2, 0, 0.05], [u2 - 0.05, u2, 0, front]]) s.box('quartz', p, q, d1, d2, H, H + 0.05);
   s.box('wallTile', a, u2, front - 0.1, front, 0, h);
   // Stone deck with a rounded opening, and the tub hanging in it.
   const oval = (T, g, r) => { const [x, y] = [half - g, (v2 - v1) / 2 - g], p = new T(); p.moveTo(-x + r, -y); p.lineTo(x - r, -y); p.absarc(x - r, -y + r, r, -Math.PI / 2, 0); p.lineTo(x, y - r); p.absarc(x - r, y - r, r, 0, Math.PI / 2); p.lineTo(-x + r, y); p.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); p.lineTo(-x, -y + r); p.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return p; };
   const ring = (m, shape, hole, z1, z2) => { shape.holes.push(hole); s.put(m, new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, z1, false); };
-  const y1 = (v1 + v2) / 2 - front - 0.03, y2 = (v1 + v2) / 2, e = (u2 - a) / 2; // the shape's y points to the wall
-  ring('quartz', new THREE.Shape([[-e, y1], [e, y1], [e, y2], [-e, y2]].map(([x, y]) => new THREE.Vector2(x, y))), oval(THREE.Path, 0, 0.45), h, h + t);
+  const y1 = (v1 + v2) / 2 - front - 0.03, y2 = (v1 + v2) / 2, [e1, e2] = [a - mid, u2 - mid]; // the shape's y points to the wall
+  ring('quartz', new THREE.Shape([[e1, y1], [e2, y1], [e2, y2], [e1, y2]].map(([x, y]) => new THREE.Vector2(x, y))), oval(THREE.Path, 0, 0.45), h, h + t);
   ring('porcelain', oval(THREE.Shape, -0.07, alcove ? 0.5 : 0.12), oval(THREE.Path, rim, 0.4), h + t, h + t + 0.05); ring('porcelain', oval(THREE.Shape, 0.01, 0.44), oval(THREE.Path, rim, 0.4), 0.3, h + t);
   s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('bronze', alcove ? a + 0.95 : mid + 1.6, (v1 + v2) / 2, 0.36, 0.38, 0.1);
   s.round('walnut', mid + 0.35, mid + 0.95, v1 - 0.2, v2 + 0.2, h + t + 0.05, h + t + 0.12, 0.02); s.rod('candle', mid + 0.65, v1 + 0.3, h + t + 0.12, h + t + 0.4, 0.1); const linens = (u, v, z, w, d, n) => F.folded(s, u, v, z, w, d, n, dice(3), ['cream', 'linen']);

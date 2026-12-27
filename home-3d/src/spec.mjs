@@ -99,7 +99,7 @@ const SPOTS = {
   'bike shelves': ['Three high shelves over the bikes'],
   'master bedroom': [null, null, 'Steam generator, with two shelves over it'],
   loft: ['Coffee table'],
-  'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle shelf', 'Hand shower on a slide bar, beside the seat', 'Grab bar', 'Steam outlet', 'Steam control', 'Tub in its stone deck, with the wall beside it', 'Tub faucet and hand shower'],
+  'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle shelf', 'Hand shower on a slide bar, beside the seat', 'Grab bar', 'Steam outlet', 'Steam control', 'Tub in its stone deck', 'Tub faucet and hand shower'],
   laundry: ['Sink counter, folding counter over the machines, wall cabinets', 'Three laundry baskets', 'Furnace, with a duct to the ceiling'],
   'porch chairs': ['Adirondack chair', 'Adirondack chair', 'Small slatted table', 'Adirondack chair', 'Adirondack chair', 'Small slatted table'],
   'patio furniture': ['Round table, 30"', 'Armchair', 'Armchair', 'Gas grill'],

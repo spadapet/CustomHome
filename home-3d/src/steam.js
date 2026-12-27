@@ -4,8 +4,8 @@ import { FACING } from './pieces.js';
 const { REAR, LEFT } = FACING, [X1, X2] = STEAM.x, [Y1, Y2] = STEAM.y, [D1, D2] = STEAM.door, [HALF, CAP] = STEAM.half, POST = 0.1;
 const CURB = 0.2, OVER = STEAM.doorTop; // a taller curb stops someone walking in
 
-// The master bath's shower, closed on every side so that it holds steam: tile on two walls and the wall beside the tub, and glass, all of it up to the room's ceiling, which is tiled and sloped here.
-// The seat is at the glass end, against a tiled half wall with the glass on top of it, and beside the door. The main shower is at the other end, behind the wall beside the tub, so that it sprays neither the seat nor the door.
+// The master bath's shower, closed on every side so that it holds steam: tile on two walls, and glass on half walls and a door on the other two sides, all of it up to the room's ceiling, which is tiled and sloped here.
+// The seat is at the glass end, against a tiled half wall with the glass on top of it, and beside the door. The main shower is at the other end, behind the glass beside the tub, so that it sprays neither the seat nor the door.
 // The steam comes out in the corner there, near the floor and as far from the seat as it gets.
 export function steamShower(B, F) {
   const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - STEAM.drop; // the ceilings of a walk hang a little lower, clear of the roof
@@ -15,13 +15,17 @@ export function steamShower(B, F) {
   F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.box('wallTile', X2 - 0.03, X2, Y1, Y2, z, z + TALL); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
   F.box('wallTile', X1, X2, Y1, wy, z, cap - 0.08); F.box('wallTile', X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
+  // The one beside the tub. Its glass is flush with the shower's side, so that no water stands on the cap, and leaves a ledge toward the tub.
+  const tx = X1 - STEAM.thick, gx = X1 - 0.07; F.box('wallTile', tx, X1, STEAM.tub, Y2, z, cap - 0.08); F.box('quartz', tx - 0.02, X1 + 0.02, STEAM.tub - 0.02, Y2, cap - 0.08, cap);
+  F.box('showerGlass', X1 - 0.055, X1 - 0.01, D2 + POST, Y2 - 0.06, cap, z + TALL - 0.08); bar(gx, X1, D2 + POST, Y2, z + TALL - 0.08, z + TALL); bar(gx, X1, D2 + POST, Y2 - 0.07, cap, cap + 0.05); bar(gx, X1, Y2 - 0.07, Y2, cap, z + TALL - 0.08);
   // The seat's top drains toward the floor, 1/4" per foot.
   const sx = (wx + X2) / 2; F.box('quartz', wx, X2, wy, STEAM.seat - 0.04, z + 0.05, z + 1.44); B.beam(G, 'quartz', [sx, STEAM.seat, z + 1.46], [sx, wy, z + 1.487], X2 - wx, 0.08);
 
   F.box('quartz', X1, X1 + 0.24, end, STEAM.tub, z + 0.02, z + CURB);
   F.box('showerGlass', X1, X1 + 0.045, Y1, D1 - 0.03, cap, z + TALL); F.box('showerGlass', X1 + 0.045, X2, Y1, Y1 + 0.045, cap, z + TALL);
-  bar(X1, X1 + 0.07, Y1, STEAM.tub, z + TALL - 0.08, z + TALL); bar(X1 + 0.07, X2, Y1, Y1 + 0.07, z + TALL - 0.08, z + TALL);
-  for (const [a, b, low] of [[Y1, Y1 + 0.06, cap], [end, D1, z + CURB], [D2, D2 + POST, z + CURB]]) bar(X1, X1 + 0.07, a, b, low, z + TALL - 0.08); bar(X2 - 0.06, X2, Y1, Y1 + 0.07, cap, z + TALL - 0.08);
+  bar(X1, X1 + 0.07, Y1, D2, z + TALL - 0.08, z + TALL); bar(gx, X1 + 0.07, D2, D2 + POST, z + 0.02, z + TALL); // the door hangs on this post, from the floor to the ceiling
+  bar(X1 + 0.07, X2, Y1, Y1 + 0.07, z + TALL - 0.08, z + TALL);
+  for (const [a, b, low] of [[Y1, Y1 + 0.06, cap], [end, D1, z + CURB]]) bar(X1, X1 + 0.07, a, b, low, z + TALL - 0.08); bar(X2 - 0.06, X2, Y1, Y1 + 0.07, cap, z + TALL - 0.08);
 
   bar(X1, X1 + 0.07, D1, D2, z + OVER, z + OVER + 0.08); if (B.walk) steamVent(B, false, TALL);
 
@@ -49,7 +53,7 @@ const GRAB = 35 / 12; // height of the grab bar beside the seat
 
 function valve(s, u, z) { s.round('bronze', u - 0.2, u + 0.2, 0.03, 0.06, z - 0.2, z + 0.2, 0.02); s.beam('bronze', [u, 0.05, z], [u, 0.2, z], 0.09); s.beam('bronze', [u, 0.18, z], [u + 0.2, 0.18, z], 0.04); }
 
-// Its glass door, hung on the tiled wall beside the tub. It opens out into the bath. Dark seals close the gaps around the glass on all four sides.
+// Its glass door, hung on the post at the end of the half wall beside the tub. It opens out into the bath. Dark seals close the gaps around the glass on all four sides.
 export const STEAM_DOOR = { a: D1, b: D2, s: 0 }, STEAM_AT = [X1, (D1 + D2) / 2];
 export function steamDoor(B, open) {
   const G = 'f2', z = FLOOR2, low = z + CURB + 0.03, top = z + OVER - 0.03, x = X1 + 0.012, box = (m, a, b, y1, y2, z1, z2) => B.box(G, m, x + a, x + b, y1, y2, z1, z2);

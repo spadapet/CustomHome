@@ -155,7 +155,7 @@ test('The steam shower is closed all around, and its door opens out far enough t
     for (let z = STEAM.doorTop + 0.05; z < top - 0.05; z += 0.05) { ray.set(new THREE.Vector3(x1 + 1 - 28, FLOOR2 + z, middle - 26), new THREE.Vector3(-1, 0, 0)); assert.ok(ray.intersectObject(house.groups.f2).concat(ray.intersectObject(house.groups.furn2)).some(h => h.distance < 1.05), `steam gets out over the door at ${z.toFixed(2)}`); }
     for (const x of [x1 + 0.1, STEAM.x[1] - 0.1]) for (const y of [y1 + 0.1, STEAM.y[1] - 0.1]) assert.equal(hit(x, y, 7.2, 1)[0], 'wallTile', `no tile overhead at ${x}, ${y}`);
     // Tile and glass go all the way up to it, with no bare wall.
-    for (let z = 7; z < top - 0.1; z += 0.1) for (const [m, y, dx, dy] of [['wallTile', 14, 1, 0], ['wallTile', 17, 0, 1], ['wallTile', 17, -1, 0], ['showerGlass', 12, -1, 0], ['showerGlass', 12, 0, -1]]) {
+    for (let z = 7; z < top - 0.1; z += 0.1) for (const [m, y, dx, dy] of [['wallTile', 14, 1, 0], ['wallTile', 17, 0, 1], ['showerGlass', 17, -1, 0], ['showerGlass', 12, -1, 0], ['showerGlass', 12, 0, -1]]) {
       ray.set(new THREE.Vector3(x1 + 0.4 - 28, FLOOR2 + z, y - 26), new THREE.Vector3(dx, 0, dy)); const [h] = ray.intersectObjects([house.groups.furn2, house.groups.f2, house.groups.lids]);
       assert.equal(h.object.name.split(': ')[1], m, `bare wall at ${z.toFixed(1)} ft, toward ${dx}, ${dy}`);
     }
@@ -169,6 +169,12 @@ test('The steam shower is closed all around, and its door opens out far enough t
   for (let z = 1.62; z < 7; z += 0.05) for (const [dx, dy] of [[-1, 0], [0, -1]]) {
     ray.set(new THREE.Vector3(x1 + 1 - 28, FLOOR2 + z, y1 + 0.9 - 26), new THREE.Vector3(dx, 0, dy)); const [h] = ray.intersectObject(house.groups.furn2), m = h.object.name.split(': ')[1];
     assert.ok(h.distance < 1.05 && (z < cap - 0.1 ? m === 'wallTile' : z > cap + 0.02 ? m === 'showerGlass' : true), `a gap behind the seat at ${z.toFixed(2)} ft, toward ${dx}, ${dy}`);
+  }
+
+  // The same beside the tub, from the door's post to the end wall.
+  for (let z = 0.3; z < 8.6; z += 0.05) for (const y of [15.4, 16.5, 18.25]) {
+    ray.set(new THREE.Vector3(x1 + 0.4 - 28, FLOOR2 + z, y - 26), new THREE.Vector3(-1, 0, 0)); const [h] = ray.intersectObject(house.groups.furn2), m = h?.object.name.split(': ')[1];
+    assert.ok(h?.distance < 0.5 && (z < cap - 0.1 ? m === 'wallTile' : z > cap + 0.06 ? m === 'showerGlass' : true), `a gap beside the tub at ${z.toFixed(2)} ft, y ${y}`);
   }
 
   // Something closes the shower off above eye level, all along both glass sides.
