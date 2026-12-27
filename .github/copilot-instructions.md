@@ -42,6 +42,9 @@ or amend; the owner reviews first.
   Keep the combi/steam oven and microwave low enough for the owner to reach;
   do not raise them without approval. Show the prep dishwasher with an exposed
   appliance front, not a cabinet panel concealing it.
+- Never add wicker baskets, in any room; the owner does not use them. This
+  includes rattan and woven ones. The chrome wire pull-out baskets in closets
+  and the mud room are his choice and stay.
 - Preserve the owner's default door poses after temporary swing checks.
   Keep the dining patio door closed by default; verify its sweep separately.
 - All doors are 8 feet tall (96 inches) throughout the home. This owner

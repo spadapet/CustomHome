@@ -398,6 +398,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
     glass, waterproof behind all the tile with a vapor barrier, and keep the bath's exhaust fan outside the shower.
   - **Mirror:** full length, on the toilet room's outside wall beside the closet door. The door to the closet is centered on the wall between the toilet room and the shower, as the owner asked. That moved it 5 1/2" toward the shower. The closet's hanging on that
     side lost 5 1/2" and the corner by the window gained it; the shelves between door and corner grew to 33 1/2". The towel hook no longer fit beside the door. A towel bar on the outside of the shower's half wall took its place, and the owner had it removed.
+  - **No rug, and no plant on the vanity:** the owner had both removed.
   - **Window:** 3 by 5 ft with its sill at 2.5 ft, like the bedroom's, as the owner asked; it was 3 by 3.5 ft. The lower half is frosted (`frosted` on the opening). The toilet room's window keeps its 4 ft sill, above the tank.
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
   thick, fixed shelves to the ceiling, bronze rods and a low shoe shelf, with the
@@ -407,6 +408,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
   depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
   master closet has two stacks under its window, and the guest room and bedrooms
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
+- **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Storage closets have plain fabric bins.
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
   on one wall only, and at least 11" of open front on each side of the corner.

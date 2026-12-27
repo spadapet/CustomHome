@@ -97,7 +97,7 @@ const SPOTS = {
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager'],
   'tool wall': ['Five pegboards with two shelves over them'],
   'bike shelves': ['Three high shelves over the bikes'],
-  'master bedroom': [null, null, 'Steam generator, with two shelves over it'],
+  'master bedroom': [null, 'Steam generator, with two shelves over it'],
   loft: ['Coffee table'],
   'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle shelf', 'Hand shower on a slide bar, beside the seat', 'Steam outlet', 'Steam control', 'Tub in its stone deck', 'Tub faucet'],
   laundry: ['Sink counter, folding counter over the machines, wall cabinets', 'Three laundry baskets', 'Furnace, with a duct to the ceiling'],

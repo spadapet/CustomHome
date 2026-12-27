@@ -938,7 +938,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 
 **Master bath** (x 17.34 to 27.67, y 3.9 to 18.35)
 
-- Vanity on the left wall with two sinks, mirror above. Toilet room and linen closet at the rear.
+- Vanity on the left wall with two sinks, mirror above. No plant on it, and no rug. Toilet room and linen closet at the rear.
 - **Window** in the rear wall between those two: 3 by 5 ft, 2.5 to 7.5 ft up like the bedroom's. Its lower half is frosted glass, up to 5 ft.
 - **Tub:** 60" x 32" x 19", dropped into a stone deck along the front wall, starting at the left wall. Behind its far end the stone goes on 10" as a
   ledge. The faucet and folded towels are on the ledge. No hand shower, nothing across the tub, and no
@@ -972,6 +972,7 @@ A stacked washer and dryer is also in the guest wing on the first floor.
 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
+- No wicker baskets, benches or plants in any closet.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels.
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner.
 
@@ -1158,7 +1159,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Vanity | 17.35 to 19.29 | 3.89 to 11.11 | 0 to 7 | right | 7'-2 1/2" x 1'-10"; in order from the left as you face it: 12" drawers, 24" sink, 12" drawers, 24" sink, 12" drawers |
-| Rug | 19.8 to 21.9 | 4.1 to 10.9 | 0.02 to 0.05 |  | cream and linen |
 | Mirror | 24.86 to 27.06 | 7.34 to 7.43 | 0.45 to 6.95 | front | 2'-2 1/2" wide, from 0'-5 1/2" to 6'-11 1/2" up |
 | Main shower head, on the end wall | 25.31 to 26.03 | 16.99 to 18.32 | 6.57 to 6.87 | rear |  |
 | Shower handle and bottle shelf | 27.47 to 27.65 | 15.4 to 18 | 3.7 to 5 | left |  |
@@ -1189,10 +1189,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Closet corner, open L shape | 34.77 to 37.07 | 0.92 to 4.12 | 0 to 8.98 | left | shelves 38 1/2" along its own wall and 27 3/4" along the next; double hanging; 16" deep |
 | Closet corner, open L shape | 33.98 to 37.07 | 12.4 to 15.3 | 0 to 8.98 | rear | shelves 37 1/4" along its own wall and 34 3/4" along the next; double hanging; 16" deep |
 | Closet corner, open L shape | 28.09 to 31.09 | 12.73 to 15.3 | 0 to 8.98 | right | shelves 30 3/4" along its own wall and 36" along the next; double hanging; 16" deep |
-| Closet shelving | 35.67 to 37.07 | 4.11 to 12.4 | 0 to 8.98 | left | in order from the left as you face it: 31 1/4" shelves, 31 1/4" long hanging for dresses, 31 1/4" shoe shelves; 16" deep |
+| Closet shelving | 35.63 to 37.07 | 4.11 to 12.4 | 0 to 8.98 | left | in order from the left as you face it: 31 1/4" shelves, 31 1/4" long hanging for dresses, 31 1/4" shoe shelves; 16" deep |
 | Closet shelving | 31.09 to 33.98 | 13.85 to 15.3 | 0 to 8.98 | rear | in order from the left as you face it: 31 3/4" long hanging; 16" deep |
 | Closet shelving | 28.09 to 29.42 | 4.69 to 7.75 | 0 to 8.98 | right | in order from the left as you face it: 33 1/2" shelves; 16" deep |
-| Bench | 31.18 to 33.99 | 6.2 to 8 | 0 to 1.6 | front | 2'-9 1/2" wide, cream boucle |
 | Closet shelving | 28.09 to 29.54 | 10.98 to 12.73 | 0 to 8.98 | right | in order from the left as you face it: 18" double hanging; 16" deep |
 
 **Storage closet**
@@ -1478,7 +1477,6 @@ With `sideEgress` off:
 | Closet shelving | 53.63 to 55.08 | 3.51 to 6.4 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" long hanging for dresses; 16" deep, rod at 68" |
 | Closet corner, open L shape | 50.77 to 55.08 | 6.4 to 9 | 0 to 8.98 | rear | shelves 51 1/4" along its own wall and 31 1/4" along the next; double hanging; 16" deep |
 | Closet shelving | 48.3 to 50.8 | 7.67 to 9 | 0 to 8.98 | rear | in order from the left as you face it: 27" shoe shelves; 16" deep |
-| Bench | 48.7 to 51.3 | 5.5 to 6.8 | 0 to 1.6 | front | 2'-7" wide, cream boucle |
 
 <!-- /data -->
 
@@ -1914,7 +1912,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker in the mud room or pantry; cushions on the cubby bench; library shelves and plant; entry table,
+Do not bring these back: fabric drapes; wicker baskets in the closets, mud room or pantry, and no new ones anywhere; cushions on the cubby bench; library shelves and plant; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;

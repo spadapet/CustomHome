@@ -105,7 +105,7 @@ function bedroom(B, F, o) {
       F.closet(40.37, 21.5, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { ...run, seed: 103 }); F.closet(44.775, 21.5, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); return; // the last one fits below the garage steps
     }
     F.closet(48.36, 0.91, FRONT, [[2, 'folded'], [2.505, 'dresses']], { ...run, seed: 101 }); F.closetCorner(55.08, 0.91, FRONT, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 102 }); F.closet(55.08, 4.955, LEFT, [[2.64, 'dresses']], { ...run, seed: 103 });
-    F.closetCorner(55.08, 9, REAR, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 104 }); F.closet(49.55, 9, REAR, [[2.255, 'shoes']], { d: WALK_IN, seed: 105 }); F.bench(50, 5.5, FRONT, 2.6, 'boucle', 1.3);
+    F.closetCorner(55.08, 9, REAR, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 104 }); F.closet(49.55, 9, REAR, [[2.255, 'shoes']], { d: WALK_IN, seed: 105 });
   });
   B.section('bath 5', [o.hardware], () => {
     F.toilet(2.4, 31.66, FRONT); F.vanity(5.52, 31.66, FRONT, 3.14, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); tub(F, spot(0, 40.05, REAR), -7.1, -0.92, { front: 32 / 12, alcove: true }); F.towel(spot(0.92, 35.3, RIGHT), 0, 1.6, 4.2); F.rug(4, 6.7, 33.9, 35.5, 'cream', 'linen');

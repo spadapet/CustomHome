@@ -254,10 +254,10 @@ export function pieces(B, G, base, style) {
     for (const [w, kind] of sections) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(m, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
       const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
-      const bins = (z, tall, mats = ['basket']) => { for (const [e, g] of split(1.35)) basket(s, e, g, 0.14, d - 0.12, z, tall, pick(mats)); }, pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
+      const bins = (z, tall) => { for (const [e, g] of split(1.35)) basket(s, e, g, 0.14, d - 0.12, z, tall, pick(['charcoal', 'sage'])); }, pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
       const pull = () => { const [bw, bd, bh] = BASKET, n = 3, step = (SHELF - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < 11.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, BASKET, (e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); }); };
       s.box(m, q, q + t, 0.005, d, 0, h);
-      if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes') { if (r() > 0.45 || kind === 'bins') bins(HIGH, 0.68); else piles(HIGH, 0.7, kind === 'linens'); } if (high && r() > 0.4) bins(HIGH + 1, 0.62); }
+      if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind === 'bins') { bins(HIGH, 0.68); bins(HIGH + 1, 0.62); } else if (high && kind !== 'shoes' && r() < 0.45) piles(HIGH, 0.7, kind === 'linens'); }
       if (reach && kind !== 'folded') { shelf(over); piles(over, 0.7); }
       if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, top, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); if (!reach) { shelf(SHOES); pairs(SHOES); } pairs(0); }
       if (kind === 'double') { hang(s, p, q, rod, ROD, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); }
@@ -265,7 +265,7 @@ export function pieces(B, G, base, style) {
       if (kind === 'baskets') pull();
       if (kind === 'folded') { const step = (over - SHELF) / 3; for (let i = 0; i < 4; i++) { shelf(SHELF + i * step); piles(SHELF + i * step, 0.68); } pull(); }
       if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
-      if (kind === 'shelves' || kind === 'linens' || kind === 'bins') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (kind === 'bins') bins(k, 0.85, ['basket', 'charcoal', 'sage']); else if (!i) bins(k, 0.8); else piles(k, 0.9, kind === 'linens'); }); }
+      if (kind === 'shelves' || kind === 'linens' || kind === 'bins') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (kind === 'bins') bins(k, 0.85); else if (i) piles(k, 0.9, kind === 'linens'); }); }
       a = q;
     }
     return s;
@@ -281,7 +281,7 @@ export function pieces(B, G, base, style) {
     shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(ROD, { long: 4.1, dresses: 4.85 }[kind] ?? 2.6);
     if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); handbag(s, k * d * 0.5, mid, SHELF, Math.min(1.05, open - 0.15), pick(r, ['leather', 'rust', 'cream', 'moss'])); }
     for (let p = d + 0.35; p < far - 0.3; p += 0.8) shoes(s, k * p, d * 0.52, 0, pick(r, ['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim']));
-    for (let p = 0.75; p < far - 0.45; p += 1.25) pile(p, d * 0.52, HIGH, 1.05, 1); basket(s, ...between(far - 1.3, far - 0.1), 0.14, d - 0.12, HIGH + 1, 0.62); if (open > 1.2) { const e = along(o, s), v = [e * (d + 0.12), e * (side - 0.12)]; basket(o, Math.min(...v), Math.max(...v), 0.14, d - 0.12, HIGH, 0.68); }
+    for (let p = 0.75; p < far - 0.45; p += 1.25) pile(p, d * 0.52, HIGH, 1.05, 1);
     return s;
   }
   const pick = (r, list) => list[Math.floor(r() * list.length)];
@@ -322,7 +322,7 @@ export function pieces(B, G, base, style) {
   }
   // `boxes` are the standard cabinets from left to right, as ['sink' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
   // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side. The light is above the mirror in a narrow vanity.
-  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0 } = {}) {
+  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0, plant = true } = {}) {
     const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55, spare = w - boxes.reduce((n, [, i]) => n + i / 12, 0), sinks = [];
     if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h + (wall < 0 ? spare : wall ? 0 : spare / 2); if (at + h > 0.02) f.put('oak', -h, at, -0.06, 0.05, 0.36, z);
@@ -338,7 +338,8 @@ export function pieces(B, G, base, style) {
       const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
       s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('bronze', soap, 0.38, z + 0.46, z + 0.58, 0.02);
     }
-    if (w > 4) { pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain'); s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02); }
+    if (w > 4 && plant) pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain');
+    if (w > 4) s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02);
     return s;
   }
   // Altair Gavino 36" vanity, 557036-LB-GW-NM: 36" x 22" x 34" with the sink in the middle, two doors, a small drawer over a deep one with two pulls, and a front below the sink that tips out.

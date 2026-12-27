@@ -82,6 +82,6 @@ export function steamGenerator({ spot, basket, note }) {
   pipe('copper', 0.07, [u - w, 0.3, top - 0.25], [0, 0.3, top - 0.29]); pipe('copper', 0.045, [u - w, 0.3, low + 0.45], [0.4, 0.3, low + 0.45], [0.4, 0.3, 0]); s.beam('bronze', [0.4, 0.3, low - 0.6], [0.4, 0.46, low - 0.6], 0.06); s.beam('bronze', [0.3, 0.46, low - 0.6], [0.5, 0.46, low - 0.6], 0.05);
   pipe('pearl', 0.08, [u - w, 0.3, low + 0.15], [0.7, 0.3, low + 0.15], [0.7, 0.3, 0]); pipe('metal', 0.07, [u + w, 0.3, low + 0.3], [u + w + 0.4, 0.3, low + 0.3], [u + w + 0.4, 0.06, low + 0.3]); s.round('bar', u + w + 0.25, u + w + 0.55, 0.005, 0.2, low + 0.1, low + 0.6, 0.02);
   for (const z of [7, 8]) s.box('casing', 0.005, W, 0.005, 1.385, z - 0.1, z);
-  for (const z of [7, 8]) for (const k of [0, 1, 2]) if (z === 7 || k !== 1) basket(s, 0.08 + k * 1.14, 1.12 + k * 1.14, 0.14, 1.28, z, 0.66, ['basket', 'charcoal', 'sage'][k]);
-  for (const k of [0, 1]) basket(s, 1.05 + k * 1.2, 2.15 + k * 1.2, 0.14, 1.28, 0, 0.85, ['basket', 'sage'][k]);
+  for (const z of [7, 8]) for (const k of [0, 1, 2]) if (z === 7 || k !== 1) basket(s, 0.08 + k * 1.14, 1.12 + k * 1.14, 0.14, 1.28, z, 0.66, ['sage', 'charcoal', 'sage'][k]);
+  for (const k of [0, 1]) basket(s, 1.05 + k * 1.2, 2.15 + k * 1.2, 0.14, 1.28, 0, 0.85, ['charcoal', 'sage'][k]);
 }
