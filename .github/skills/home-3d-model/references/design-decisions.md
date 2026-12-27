@@ -51,7 +51,8 @@ anything under "Removed or rejected".
   The full peak has one level ridge from side to side, steep ends and gables, and a gentler
   front and back (25 degrees at 34 ft, 28 at 36, 32 at 38). The owner disliked a flat spot, then a
   3:12 shingled cap, whose bend real roofs do not have, and then a ridge toward the street, which
-  made a point beside a second, slightly lower ridge in the Front view: never bring any of them back. Birmingham (section 9.02) measures hips and gables
+  made a point beside a second, slightly lower ridge in the Front view, and then a second fold behind the main roof's right end:
+  never bring any of them back. The main roof is one simple hip. Birmingham (section 9.02) measures hips and gables
   to their midpoint and a mansard to its deck line, so a flat top may count at its
   full height. The lot's zone and limit are not confirmed. Rear low roofs
   have one slope. The dining room and back porch share one roof, which goes no

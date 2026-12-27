@@ -436,9 +436,10 @@ function ceilings(B, o, P) {
 
 // Upper roof, made of overlapping hips over the second floor: the front block, the wider back, and the wing over the garage.
 // A full peak has one level ridge from side to side, so its front and back run half the depth of the house and stay gentle, and
-// the ends and gables are steep. The wider back has the same ridge, and the wing's is clearly lower. A flat top is steep on every
-// side up to `knee`, with a membrane that drains at 1/4" per foot. Returns the ridge height, and the angles of the front, the
-// ends and the steepest gable.
+// the ends and gables are steep. The wing's ridge is lower: it lies where the main roof's back slope reaches the wing's middle, so
+// the strip of the back that is wider than the front carries that slope on and shares the wing's ridge, with no extra faces. A
+// flat top is steep on every side up to `knee`, with a membrane that drains at 1/4" per foot. Returns the ridge height, and the
+// angles of the front, the ends and the steepest gable.
 export const ROOF_TOPS = { peak: 'Full peak', flat: 'Flat top' }, ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten' };
 function roof(B, P, o, roofAngle, maxHeight) {
   const steep = Math.tan((roofAngle * Math.PI) / 180), ov = 1.25, front = 0.6, blocks = [[0, 32.92, 0, 52], [0, 37.67, 0, 32.83], [16, 55.66, 11.49, 32.83]];
@@ -451,12 +452,14 @@ function roof(B, P, o, roofAngle, maxHeight) {
     // Gables ease off when their ridge would not run into the main roof within 11 ft.
     bays.forEach((b, i) => { b.slope = Math.min(steep, height(11) / b.half); b.back = i < 2 ? 41.6 : 22.4; });
   } else {
-    top = Math.min(rise, run * steep * 0.9); // low enough at the ends for a ridge
-    const main = top / deep, low = Math.min(top * 0.8, wing * steep), side = low / wing;
-    slopes = [{ N: steep, S: steep, E: main, W: main }, { N: steep, S: steep, E: main, W: top / (32.83 + front + ov - deep) }, { S: steep, E: side, W: side }];
+    top = Math.min(rise, run * steep * 0.7); // low enough at the ends for a ridge
+    const main = top / deep, low = main * (32.83 + front + ov - wing), side = low / wing;
     // The three gables share a slope, and their ridges run back until they meet the roof behind them.
     const slope = Math.min(steep, ...bays.map((b, i) => ((i < 2 ? top : low) * 0.93) / b.half));
     bays.forEach((b, i) => { b.slope = slope; b.back = (i < 2 ? 52 : 32.83) + front - (b.half * slope) / (i < 2 ? main : side) - 0.2; });
+    // Each end's front corner runs up to the back of the ridge of the gable beside it, so no thin strip of the front shows between them.
+    const [left, right] = bays, N = (left.half * slope) / ((left.bay[0] + left.bay[1]) / 2 + ov), S = (right.half * slope) / (32.92 + ov - (right.bay[0] + right.bay[1]) / 2);
+    slopes = [{ N, S, E: main, W: main }, { N, S, E: main, W: side }, { S: steep, E: side, W: side }];
   }
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
   B.section('roof', [roofAngle, maxHeight, flat, o.roofing, P.bay3, P.bay4, P.bay5, faces], () => {
@@ -464,7 +467,7 @@ function roof(B, P, o, roofAngle, maxHeight) {
     bays.forEach(({ bay, front: yf, back, slope }, i) => frontGable(B, 'roof', bay, yf, back, PLATE2, slope, ov, faces[i]));
   });
   dormers(B, bays, o.dormer, { ov, deck: o.deck });
-  return [PLATE2 + HEEL + top, ...[slopes[0].W, steep, bays[0].slope].map((k) => (Math.atan(k) * 180) / Math.PI)];
+  return [PLATE2 + HEEL + top, ...[slopes[0].W, slopes[0].N, bays[0].slope].map((k) => (Math.atan(k) * 180) / Math.PI)];
 }
 
 // The choices the page opens with, which the measurements page describes.

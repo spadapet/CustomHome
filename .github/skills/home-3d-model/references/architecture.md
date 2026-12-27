@@ -91,9 +91,11 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Roof top (`options.roofTop`): 'peak' has one level ridge from side to side, at the height limit
-  or a little below where the ends would meet. The chosen angle is the slope of the ends, and the front and
-  back rise over half the depth of the house. The wider back block gets a steep front slope that ends
-  on the same ridge, and the garage wing's ridge is 0.8 as high. 'flat' keeps the angle on every side up to
+  or a little below where the ends would meet. The chosen angle is the slope of the gables, and the front and
+  back rise over half the depth of the house. The garage wing's ridge lies where the main back slope
+  reaches the wing's middle (0.86 as high), so the wider back block carries that slope on, shares the wing's
+  ridge and adds no faces. The ends are a little gentler than the gables: each front hip runs up to the back
+  of the ridge of the gable beside it, so no strip of the front shows between them. 'flat' keeps the angle on every side up to
   `knee`, then a `membrane` at 1/48. `house.roofAngle` (front and back), `house.endAngle` and `house.gableAngle` are the angles built.
 - The three gables share the chosen slope, or a little less to stay below the ridge behind them. Their ridges
   run back until they meet the main roof. With a flat top each eases off to meet it within 11 ft. A gable's ridge ends in a small hip,

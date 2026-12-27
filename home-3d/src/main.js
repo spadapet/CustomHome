@@ -281,7 +281,7 @@ function rebuild() {
   $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees${split ? `, ${split}` : ''}`);
   $('#angleOut').textContent = split || `${ends}\u00b0`;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
-  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${ends}\u00b0, ${state.maxHeight} ft`;
+  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${Math.max(ends, gables)}\u00b0, ${state.maxHeight} ft`;
   $('#roofIcon').setAttribute('d', `M4 16L12 ${(16 - Math.tan((house.endAngle * Math.PI) / 180) * 8).toFixed(1)}L20 16z`);
 }
 
