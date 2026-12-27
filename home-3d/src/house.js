@@ -98,10 +98,19 @@ function exterior(B, group, w, base, z1, z2) {
     put('metal', m - 0.03, m + 0.3, y - 0.13, y - 0.08, s + 0.11, s + 0.14); put('metal', m + 0.25, m + 0.31, y - 0.24, y - 0.08, s + 0.1, s + 0.15);
   };
 
+  // Grid bars at the given fractions of a pane, 3/4 in wide.
+  const bars = (p, q, r, u, vs, hs, y = -0.08) => {
+    for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, y, y + 0.03, r, u);
+    for (const k of hs) put('frame', p, q, y, y + 0.03, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03);
+  };
+  // Andersen's Colonial pattern: panes about 16 in wide and 17 in tall, the same in every window.
+  const split = (n) => Array.from({ length: n - 1 }, (_, i) => (i + 1) / n);
+  const colonial = (p, q, r, u, y) => bars(p, q, r, u, split(Math.max(2, Math.round((q - p) / 1.35))), split(Math.max(1, Math.round((u - r) / 1.4))), y);
+
   for (const o of ops) {
     if (o.slit) { // too low for the usual frame and casing
       const { a, b, s, h } = o, k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
-      ring('frame', k, 0.06, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
+      ring('frame', k, 0.06, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); if (B.grids) colonial(a + k, b - k, s + k, h - k, 0.17); ring('casing', 0.015, i, 0.06);
       put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s); continue;
     }
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
@@ -110,11 +119,6 @@ function exterior(B, group, w, base, z1, z2) {
       put('frame', p, p + f, back - inner, back + 0.02, r, u); put('frame', q - f, q, back - inner, back + 0.02, r, u);
       put('frame', p + f, q - f, back - inner, back + 0.02, u - f, u); put('frame', p + f, q - f, back - inner, back + 0.02, r, r + f);
       put('glass', p + f, q - f, back - 0.13, back - 0.08, r + f, u - f);
-    };
-    // Grid bars at the given fractions of a pane.
-    const bars = (p, q, r, u, vs, hs, y = -0.08) => {
-      for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, y, y + 0.03, r, u);
-      for (const k of hs) put('frame', p, q, y, y + 0.03, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03);
     };
     // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others.
     if (plain && o.kind !== 'entry') {
@@ -134,13 +138,13 @@ function exterior(B, group, w, base, z1, z2) {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
       for (let i = 0; i < 3; i++) {
         lite(x[i], x[i + 1], s, z); lite(x[i], x[i + 1], z, h);
-        bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]);
+        if (B.grids) { colonial(x[i] + f, x[i + 1] - f, s + f, z - f); colonial(x[i] + f, x[i + 1] - f, z + f, h - f); } else bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]);
       }
     } else if (isWin) {
       const n = o.units, uw = (b - a) / n;
       for (let i = 0; i < n; i++) {
         lite(a + i * uw, a + (i + 1) * uw, s, h);
-        if (plain) bars(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
+        if (B.grids) colonial(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f); else if (plain) bars(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
     else if (o.kind === 'slabDoor') {
@@ -472,10 +476,10 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade.
   house.update = (o, roofAngle, maxHeight) => {
     const P = buildPlan(o), low = 3 / 12, size = COLUMN_SIZES[o.columnSize][1];
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.skirt = o.siding.endsWith('Stone'); B.start();
-    B.section('walls 1', [P.ext1, P.int1, o.siding], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
-    B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
-    B.section('walls 2', [P.ext2, P.int2, B.sided], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.skirt = o.siding.endsWith('Stone'); B.start();
+    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.section('walls 0', [P.ext0, P.int0, o.grids], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
+    B.section('walls 2', [P.ext2, P.int2, B.sided, o.grids], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.py, P.inset, P.closet, P.bay3, P.bay4, P.bay5, o.dropSteps], () => floors(B, o, P));
     B.section('stairs', [o.stairs], () => stairs(B, o));

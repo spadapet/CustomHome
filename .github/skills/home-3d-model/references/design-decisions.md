@@ -208,6 +208,8 @@ anything under "Removed or rejected".
 - Windows are fixed glass unless they should open. Those have a crank at the
   bottom middle. Of two units side by side only one has a crank. Triple windows
   with a fixed middle keep a crank on each outer unit.
+- **Andersen 100 grids:** the `grids` option, off by default, asked for by the owner for every window: Andersen's Colonial pattern with 3/4" bars and even panes of about 16" by 17", on all three floors and the garage, not in door glass.
+  Andersen lists 100 Series casements up to 3 ft wide and 6 ft high. The crank windows of the kitchen, prep kitchen, guest room side and Bedroom 2 are 3'-2" to 3'-4" wide, and the dormers' are 6.3 ft tall, so those need other sizes or another series. Not resized; the supplier should confirm.
 - The big front windows of the office and guest room have no crank; each has a
   side window that opens. The guest room's is 2 by 4 ft, sill at 4 ft, as near the
   front corner as its trim allows: the owner wants the headboard off it and its crank easy to reach.
