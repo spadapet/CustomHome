@@ -940,7 +940,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 
 - Vanity on the left wall with two sinks, mirror above. Toilet room and linen closet at the rear.
 - **Tub:** 60" x 32" x 19", dropped into a stone deck along the front wall, starting at the left wall. Behind its far end the stone goes on 10" as a
-  ledge. Faucet on the left wall, the hand shower on one hook.
+  ledge. The faucet and folded towels are on the ledge. No hand shower, and nothing across the tub.
 - **Steam shower:** x 23.67 to 27.67 and y 11.4 to 18.35, in the front right corner beside the tub.
   - The left side has, from the rear: glass on a half wall, the door (y 13.05 to 15.25, 26 1/2" wide, opens out), then from
     y 15.35 glass on a half wall beside the tub, 42" high and 4 1/4" thick with a stone cap. The glass is flush with the shower's side, which leaves a ledge
@@ -1166,7 +1166,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Steam outlet | 24.13 to 24.47 | 18.25 to 18.32 | 0.62 to 0.88 | rear |  |
 | Steam control | 27.61 to 27.64 | 12.92 to 13.18 | 4.5 to 4.95 | left |  |
 | Tub in its stone deck | 17.34 to 23.62 | 15.32 to 18.35 | 0 to 7.05 | rear |  |
-| Tub faucet and hand shower | 17.35 to 18.76 | 15.74 to 17.32 | 1.53 to 4.56 | right |  |
+| Tub faucet | 17.67 to 18.76 | 16.38 to 17.32 | 1.53 to 2.28 | right |  |
 
 **Master toilet room**
 

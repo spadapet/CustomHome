@@ -283,11 +283,11 @@ export function tub(F, s, u1, u2, { front = 3, alcove = false } = {}) {
   ring('quartz', new THREE.Shape([[e1, y1], [e2, y1], [e2, y2], [e1, y2]].map(([x, y]) => new THREE.Vector2(x, y))), oval(THREE.Path, 0, 0.45), h, h + t);
   ring('porcelain', oval(THREE.Shape, -0.07, alcove ? 0.5 : 0.12), oval(THREE.Path, rim, 0.4), h + t, h + t + 0.05); ring('porcelain', oval(THREE.Shape, 0.01, 0.44), oval(THREE.Path, rim, 0.4), 0.3, h + t);
   s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('bronze', alcove ? a + 0.95 : mid + 1.6, (v1 + v2) / 2, 0.36, 0.38, 0.1);
-  s.round('walnut', mid + 0.35, mid + 0.95, v1 - 0.2, v2 + 0.2, h + t + 0.05, h + t + 0.12, 0.02); s.rod('candle', mid + 0.65, v1 + 0.3, h + t + 0.12, h + t + 0.4, 0.1); const linens = (u, v, z, w, d, n) => F.folded(s, u, v, z, w, d, n, dice(3), ['cream', 'linen']);
+  if (alcove) { s.round('walnut', mid + 0.35, mid + 0.95, v1 - 0.2, v2 + 0.2, h + t + 0.05, h + t + 0.12, 0.02); s.rod('candle', mid + 0.65, v1 + 0.3, h + t + 0.12, h + t + 0.4, 0.1); }
+  const linens = (u, v, z, w, d, n) => F.folded(s, u, v, z, w, d, n, dice(3), ['cream', 'linen']);
   if (alcove) { F.faucet(s, a + 1.3, 0.2, h + t, 0.75, 0.62); linens(mid + 0.65, 1.55, h + t + 0.12, 0.5, 0.6, 2); }
-  else { // the ledge, with a hand shower on one hook above it
+  else { // the ledge
     const [x, y] = s.X(u2, 0), e = F.spot(x, y - front / 2, RIGHT), z = h + t; F.faucet(e, 0, 0.42, z, 0.75, 1); linens(u2 - 0.45, 0.45, z, 0.6, 0.7, 4);
-    e.rod('bronze', 0.8, 0.42, z, z + 0.04, 0.07); e.rod('bronze', 0.8, 0.42, z, z + 0.12, 0.035); F.hook(e, 0.95, 4.35); F.handShower(e, 0.95, 0.2, 4.2, [[0.95, 0.2, 3.6], [1.05, 0.22, 2.6], [0.95, 0.3, 2], [0.82, 0.42, 1.95], [0.8, 0.42, z + 0.1]]);
   }
   // Shelf set into the back wall.
   s.box('quartz', mid - 0.75, mid + 0.75, 0.03, 0.06, 3.6, 4.7); s.box('slatBack', mid - 0.68, mid + 0.68, 0.05, 0.065, 3.67, 4.63); for (const [u, m, k] of [[-0.45, 'amber', 0.45], [-0.2, 'porcelain', 0.38], [0.35, 'moss', 0.42]]) s.rod(m, mid + u, 0.12, 3.67, 3.67 + k, 0.07);
