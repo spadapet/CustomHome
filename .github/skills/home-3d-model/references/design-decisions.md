@@ -379,12 +379,11 @@ keeps choices not saved yet; a removed design can be brought back until the next
   their rod at 68", with a shelf at 71" over it, and they hang clear to the floor, with no shoe
   shelf. He tried the corner's two rods lower too and put them back to the usual 81" and 38 1/2". The baskets have four shelves above them and
   no hanging clothes, as he drew.
-- **Bedrooms 2 to 4 (the kids'):** twin bed in a corner with one long side against
-  the wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
+- **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
-  not want swivel armchairs here. Bedroom 2 has a
-  nightstand; in 3 and 4 the window seat meets the bed, so they have a wall lamp
-  instead. No bookcases in any bedroom. Closets reach the ceiling.
+  not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
+  removed and asked for the couch next to the desk. Only the outside wall is long enough for both, so the desk is there by the window with the
+  love seat touching it, and the bed's head is against the opposite wall instead of its long side. No bookcases in any bedroom. Closets reach the ceiling.
 - **Kids' study:** two desks and a blackboard.
 - **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it
@@ -403,7 +402,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
   after 9 seconds.
 - Chairs, couches and tables have a small hit box, as asked, so he doesn't get stuck on
   them. In third person he can overlap their edges a little. Beds, cabinets, the
-  island, window seats and walls keep their full size.
+  island and walls keep their full size.
 - One button, as asked: opens and closes cabinets and appliances, sits down, lies
   down in a bed, takes the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
   the controller's A, in both views; a white dot marks what it will use; walking

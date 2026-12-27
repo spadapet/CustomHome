@@ -49,7 +49,6 @@ const STANDARD = 3 / 12;
 function cabinets(room) {
   const boxes = [];
   for (const c of room.notes.filter((n) => n.kind === 'cabinet').sort((a, b) => a.z1 - b.z1)) {
-    if (room.notes.some((n) => n.kind === 'windowSeat')) continue; // its drawers are part of the seat
     const under = boxes.find((b) => b.drawers && !b.joined && c.doors && Math.hypot(b.at[0] - c.at[0], b.at[1] - c.at[1]) < 0.01 && Math.abs(b.w - c.w) < 0.01); // drawers with doors above them are one tall cabinet
     if (under && c.z1 < 7) { under.z2 = c.z2; under.joined = true; under.gap = c.z1 - under.z1 > 3; } else boxes.push({ ...c });
   }
@@ -102,7 +101,6 @@ function extras(room, all) {
   for (const s of get('shower')) rows.push(['Shower', `${by(s.w, s.d)}${s.seat ? ', with a bench' : ''}`], ['Shower glass', `${inch(s.glass)} high`], ['Shower head', `${inch(s.head)} from the floor`]);
   for (const t of get('tub')) rows.push(['Tub', `${by(t.long, t.deep)}, rim ${inch(t.rim)} high`], ['Tile around the tub', `${inch(t.tile)} high`]);
   const [w] = get('washer'); if (w) rows.push(['Washer and dryer', `${inch(w.w)} wide, ${inch(w.d)} deep, ${inch(w.h)} high each${room.name.startsWith('Guest') ? ', stacked' : ''}`]);
-  for (const s of get('windowSeat')) rows.push(['Window seat', `${feet(s.w)} long, ${inch(s.deep)} deep, ${inch(s.top)} high with its cushion, 2 drawers`]);
   if (room.name === 'Garage') {
     rows.push(['Floor', `${inch(-GARAGE_FLOOR)} below the house floor`], ['Ceiling', `${feet(CEIL - GARAGE_FLOOR)} above the garage floor`], ['Tool wall', `${feet(TOOLS.wide)} long; shelves ${list(TOOLS.shelves.map(inch))} from the garage floor, ${inch(TOOLS.deep)} deep`], ['Bike shelves', `${feet(BIKE_SHELVES.wide)} long; ${list(BIKE_SHELVES.shelves.map(inch))} from the garage floor, ${inch(BIKE_SHELVES.deep)} deep`]);
   }

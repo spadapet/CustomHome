@@ -239,19 +239,20 @@ function second(B, F, P, o) {
   });
 
   B.section('bedrooms 3 and 4', [], () => {
-    F.bed(30.24, 51.07, REAR, { w: 3.17, cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.sconce(spot(32, 49.6, LEFT), 0, 4.9); F.art(spot(32, 46.9, LEFT), 'leaves', 2, 2.4, 5.5); F.desk(19.5, 45.4, RIGHT, 3.67, 1.8); F.deskChair(22.05, 45.4, LEFT, 'moss'); F.art(spot(19.5, 45.4, RIGHT), 'hills', 2.6, 1.9, 5.3); F.sofa(25.5, 38.16, FRONT, loveSeat('moss', 'rust'));
+    // Desk by the window with the love seat right next to it, clear of the bath door. The bed and nightstand face them, clear of the closet door.
+    F.bed(19.5, 45.9, RIGHT, { w: 3.17, cover: 'linen', throwOver: 'moss', accents: ['moss', 'cream'], head: 'couch' }); F.nightstand(19.5, 43.35, RIGHT); F.art(spot(19.5, 45.9, RIGHT), 'leaves', 2, 2.4, 5.7);
+    F.desk(32, 49.2, LEFT, 3.67, 1.8); F.deskChair(29.45, 49.2, RIGHT, 'moss'); F.sofa(32, 45.12, LEFT, loveSeat('moss', 'rust')); F.art(spot(32, 45.12, LEFT), 'hills', 2.6, 1.9, 5.3);
     F.closet(17.955, 45.54, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 71, reach: REACH }); F.closetCorner(13.5, 45.54, FRONT, RIGHT, [3.33, 3.27], { d: WALK_IN, seed: 76 }); F.closet(13.5, 49.935, RIGHT, [[2, 'dresses']], { d: WALK_IN, seed: 72, reach: REACH });
 
-    F.bed(2.68, 51.07, REAR, { w: 3.17, cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.sconce(spot(0.92, 49.6, RIGHT), 0, 4.9); F.art(spot(0.92, 46.7, RIGHT), 'sea', 2.8, 2.1, 5.5); F.desk(6.18, 37.07, FRONT, 3.67, 1.8); F.deskChair(6.18, 39.6, REAR, 'rust'); F.art(spot(6.18, 37.07), 'arches', 2, 2, 5.3); F.sofa(13.01, 47.4, LEFT, loveSeat('rust', 'denim'));
+    F.bed(13.09, 46.95, LEFT, { w: 3.17, cover: 'cream', throwOver: 'rust', accents: ['rust', 'denim'], head: 'mantel' }); F.nightstand(13.09, 49.5, LEFT); F.art(spot(13.09, 46.95, LEFT), 'arches', 2, 2, 5.5);
+    F.desk(0.92, 49.2, RIGHT, 3.67, 1.8); F.deskChair(3.47, 49.2, LEFT, 'rust'); F.sofa(0.92, 45.12, RIGHT, loveSeat('rust', 'denim')); F.art(spot(0.92, 45.12, RIGHT), 'sea', 2.8, 2.1, 5.3);
     F.closet(14.635, 40.49, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 73, reach: REACH }); F.closetCorner(19.09, 40.49, FRONT, LEFT, [3.33, 2.87], { d: WALK_IN, seed: 77 }); F.closet(19.09, 44.235, LEFT, [[1.5, 'dresses']], { d: WALK_IN, seed: 74, reach: REACH });
     F.closet(10.84, 34.16, RIGHT, [[2.29, 'linens'], [2.29, 'linens']], { d: 0.95, seed: 75 });
   });
 
-  B.section('window seats and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
-    const seat = (bay, [x1, x2], m, accents) => { const x = (bay[0] + bay[1]) / 2; F.windowSeat((x1 + x2) / 2, 52.08, REAR, x2 - x1, m, accents); /* each stops at the bed */ for (const k of [-1, 0]) F.wovenShade('x', 52.3, x + k * 2.72 + 0.07, x + (k + 1) * 2.72 - 0.07, up + 8); };
-    seat(P.bay3, [23.31, 28.5], 'boucle', ['moss', 'rust', 'cream']);
+  B.section('front shades and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
+    for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 52.3, (a + b) / 2 + k * 2.72 + 0.07, (a + b) / 2 + (k + 1) * 2.72 - 0.07, up + 8);
     F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.vanity(30.4, 32.66, FRONT, 3.16, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); F.towel(spot(27.1, 37.66, REAR), 0, 1.6, 4.3); F.rug(28.9, 31.6, 34.8, 36.5, 'cream', 'linen');
-    seat(P.bay4, [4.42, 10.02], 'couch', ['rust', 'denim', 'cream']);
     F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.vanity(2.69, 31.66, FRONT, 3.5, 1.75, [['drawers', 18], ['sink', 24]]); F.towel(spot(5.6, 36.66, REAR), 0, 1.6, 4.3); F.rug(1.4, 4, 33.8, 35.5, 'cream', 'linen');
   });
 }
