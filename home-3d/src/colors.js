@@ -42,6 +42,33 @@ function full({ special = [], paint = [], wood = [], first, woodFirst, grain = t
 const toned = (c) => ({ ...c, mortar: shade(c.hex, 0.78), tones: [0.92, 1, 1.07].map((k) => shade(c.hex, k)) });
 const masonry = (group, special) => full({ special: grouped(group, special), grain: false, make: toned });
 
+// Andersen's window colors for each series, read from its swatch pictures on 12/27/2026. The first list is sold on every series.
+// Where the inside differs from the outside, the 100 Series comes only in white, and the 400 Series in white or pine.
+const andersen = (series, all, more) => grouped(`Andersen ${series}`, all).map((c) => ({ ...c, ...more })), WOODEN = { grain: true };
+const OUTSIDE = [
+  ...andersen('100, 400, A and E-Series', list(['Dark bronze', '#493f3d'], ['Black', '#323433'], ['White', '#f3f0e9'], ['Sandtone', '#b0a299'], ['Terratone', '#786a61'])),
+  ...andersen('400, A and E-Series', list(['Canvas', '#faeed8'], ['Forest green', '#294a43'])),
+  ...andersen('A and E-Series', list(['Cocoa bean', '#604c45'], ['Dove gray', '#b9bbb8'], ['Prairie grass', '#d1b397'], ['Red rock', '#80504c'])),
+  ...andersen('E-Series', list(
+    ['Colony white', '#ffffff'], ['Abalone', '#e8e3df'], ['Balsa white', '#eee8d8'], ['Maple syrup', '#f9eac9'], ['Harvest gold', '#f4d8a8'], ['Flagstone', '#dad1c0'], ['Pebble tan', '#a79788'], ['Carmel', '#a18579'],
+    ['Hot chocolate', '#715e50'], ['Bourbon', '#644f34'], ['Acorn', '#5d4c38'], ['Coffee bean', '#61473a'], ['Sierra bronze', '#4c453f'], ['Clay canyon', '#954335'], ['Cardinal', '#ce1b2e'], ['Bing cherry', '#be1f24'], ['Fire engine red', '#af1329'], ['Cinnamon toast', '#682125'],
+    ['Olive', '#8f9b87'], ['Sage', '#80815f'], ['Billiard green', '#536d50'], ['Moss', '#504d3a'], ['Mallard green', '#073b37'], ['Spearmint', '#cce9e5'], ['Aquamarine', '#7abfc4'], ['Patina', '#1b8883'],
+    ['Sky blue', '#b3ced7'], ['Country blue', '#7995a1'], ['Blue denim', '#618ea3'], ['Watercolor blue', '#5f8da5'], ['Caribbean blue', '#4f8fa8'], ['Slate', '#536768'], ['Moody blue', '#005660'], ['Stormy blue', '#004566'],
+    ['Harbor mist', '#a09fa4'], ['Yorktown pewter', '#7c7f84'], ['Smokey gray', '#81827d'], ['Mystic gray', '#766e6c'], ['Dark ash', '#514c50'],
+    ['Clear anodized', '#dcdddf'], ['Champagne anodized', '#c9bb9e'], ['Light bronze anodized', '#9b824c'], ['Medium bronze anodized', '#9a751c'], ['Copper anodized', '#8a5b4b'], ['Dark bronze anodized', '#543b27'], ['Black anodized', '#323433'],
+  )),
+];
+const INSIDE = [
+  ...andersen('100, 400, A and E-Series', list(['White', '#f3f0e9'])),
+  ...andersen('400, A and E-Series', list(['Pine', '#e9c68f']), WOODEN),
+  ...andersen('A and E-Series paint', list(['Birch bark', '#f6f8ea'], ['Canvas', '#faeed8'], ['Sandtone', '#b0a299'], ['Terratone', '#786a61'], ['Dark bronze', '#493f3d'], ['Black', '#323433'], ['Cocoa bean', '#604c45'], ['Dove gray', '#b9bbb8'], ['Forest green', '#294a43'], ['Prairie grass', '#d1b397'], ['Red rock', '#80504c'])),
+  ...andersen('A and E-Series wood', list(['Maple', '#e0bd91'], ['Oak', '#ab845f']), WOODEN),
+  ...andersen('A and E-Series stain', list(['Clear coat', '#f7d48e'], ['Cinnamon', '#a66732'], ['Espresso', '#4b3121'], ['Honey', '#bd7935'], ['Mocha', '#7f4b21'], ['Russet', '#683623']), WOODEN),
+  ...andersen('E-Series paint', list(['Anodized silver', '#bebfb9'])),
+  ...andersen('E-Series wood', list(['Alder', '#b87e59'], ['Cherry', '#a87f5b'], ['Hickory', '#be926d'], ['Mahogany', '#a57359'], ['Mixed grain Douglas fir', '#bc9256'], ['Vertical grain Douglas fir', '#dbab73'], ['Walnut', '#775c42']), WOODEN),
+  ...andersen('E-Series stain', list(['Autumn oak', '#d29847'], ['Golden hickory', '#bb792d'], ['Wheat', '#e4b34e']), WOODEN),
+];
+
 export const COLORS = {
   windowTrim: full({
     special: [{ name: 'Suits the style', suits: true }, { name: 'Same as roof trim', roof: true, hex: '#f0ede3' }, ...grouped('Stone', list(['Limestone', '#baa88c'], ['Pale limestone', '#d6cbb5'], ['Sandstone', '#bf9f74'], ['Travertine', '#c9b69b'], ['Granite gray', '#868787'], ['Bluestone', '#66737d']))],
@@ -77,9 +104,10 @@ export const COLORS = {
   )),
   entry: full({ first: 'Dark walnut', woodFirst: true }),
   garage: full({ first: 'Soft white' }),
+  frameIn: full({ special: INSIDE }),
   frame: full({
-    first: 'Dark bronze',
-    paint: list(['Dark brown', '#311c11'], ['Black', '#1b1b1c'], ['Medium gray', '#808284'], ['Forest green', '#2f4438'], ['Slate blue', '#4d6172'], ['Navy', '#243243']),
+    special: OUTSIDE,
+    paint: list(['Dark brown', '#311c11'], ['Medium gray', '#808284'], ['Slate blue', '#4d6172'], ['Navy', '#243243']),
     wood: list(['Natural wood', '#a1703f'], ['Chestnut', '#613c26'], ['Espresso', '#241a16'], ['Cherry', '#6e3325']),
   }),
   shingle: full({ grain: false, special: grouped('Shingles', list(

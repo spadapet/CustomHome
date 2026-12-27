@@ -61,6 +61,8 @@ const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, 
 
 // Bars of Andersen's Colonial pattern, as fractions of a pane's width and height: panes about 16 in wide and 17 in tall, the same in every window and glass door.
 const split = (n) => Array.from({ length: n - 1 }, (_, i) => (i + 1) / n);
+// Depths in a window frame, out from the face of the wall: the middle of the glass, where the inside color ends, and the grid bars on each side of it.
+export const PANE = -0.105, BARS = [['frameIn', -0.145, -0.13], ['frame', -0.08, -0.05]];
 export const colonial = (wide, tall) => [split(Math.max(2, Math.round(wide / 1.35))), split(Math.max(1, Math.round(tall / 1.4)))];
 export const HIGH = 5; // windows with a sill this high or higher are short, and have no grids
 

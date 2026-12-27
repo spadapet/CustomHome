@@ -28,3 +28,14 @@ test('No color dropdown shares an id with another part of the page', options, as
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(Object.keys(COLORS).filter(key => ids.includes(key)), []);
 });
+
+test('The inside window color stays behind the glass', options, async () => {
+  const [THREE, { createHouse, defaults }, { PANE }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'plan.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update(defaults(), 54, 34);
+  // How far out from the face of the front wall each part of the big front windows is.
+  const depths = name => house.groups.f1.children.filter(m => m.name === `walls 1: ${name}`).flatMap(({ geometry: { attributes: { position: p } } }) => Array.from({ length: p.count }, (_, i) => p.getZ(i) + 26 - 51.66)).filter(d => Math.abs(d) < 0.6);
+  const inside = depths('frameIn'), outside = depths('frame');
+  assert.ok(inside.length && outside.length);
+  assert.ok(Math.max(...inside) < PANE + 1e-4 && Math.min(...outside) > PANE - 1e-4, `${Math.max(...inside)}, ${Math.min(...outside)}`);
+});

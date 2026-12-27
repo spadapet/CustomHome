@@ -122,7 +122,7 @@ function write(part, p, index, smooth, turned) {
 }
 
 // Pieces of one material that lie in every direction. Their grain runs along the longest side.
-const GRAINED = new Set(['frame', 'dormerTrim', 'shutter']), low = [0, 0, 0], high = [0, 0, 0];
+const GRAINED = new Set(['frame', 'frameIn', 'dormerTrim', 'shutter']), low = [0, 0, 0], high = [0, 0, 0];
 function alongSide(part) {
   const { start, n, position: p } = part; low.fill(Infinity); high.fill(-Infinity);
   for (let i = start * 3; i < n * 3; i++) { const k = i % 3; if (p[i] < low[k]) low[k] = p[i]; if (p[i] > high[k]) high[k] = p[i]; }

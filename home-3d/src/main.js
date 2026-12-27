@@ -64,7 +64,7 @@ let drawn = false, waiting = false, afterRebuild = null;
 const redraw = () => { drawn = false; };
 const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 
-const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Porches, steps and walkways', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
+const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', frameIn: 'Windows inside', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Porches, steps and walkways', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (c) => c.hex ?? average(c.tones);
@@ -77,10 +77,12 @@ const roofed = (c, s = state) => (c.roof && s.colors.roofTrim ? { ...c, hex: COL
 function paint(part, i) {
   redraw(); state.colors[part] = i; let c = COLORS[part][i]; const house = COLORS.brick[state.colors.brick], bricks = allBrick(state.options.windowTrim), trim = part === 'windowTrim';
   if (c.suits) { const name = trim ? trimColor(state.options.windowTrim) : COLUMN_COLORS[state.options.columnStyle]; c = trim && bricks ? house : COLORS[part].find((e) => e.name === name) ?? COLORS[part].find((e) => e.roof); }
+  if (part === 'frameIn') { const on = state.options.twoTone; $('#frameIn-row').hidden = $('#now-frameIn').hidden = !on; if (!on) c = COLORS.frame[state.colors.frame]; }
   c = roofed(c); materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : part === 'brick' && state.options.siding !== 'brick' ? { ...c, siding: state.options.siding.replace('Stone', ''), hex: swatch(c) } : part === 'shingle' ? { ...c, metal: state.options.roofing } : c);
   if (part === 'brick') $('#brick-row span').textContent = state.options.siding === 'brick' ? 'Brick' : 'Siding'; if (part === 'shingle') $('#shingle-row span').textContent = state.options.roofing === 'shingles' ? 'Roof shingles' : 'Roof color';
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
   if (part === 'brick') { paintDormers(); paint('windowTrim', state.colors.windowTrim ?? 0); }
+  if (part === 'frame') { $('#frame-row span').textContent = state.options.twoTone ? 'Windows outside' : PAINTS.frame; paint('frameIn', state.colors.frameIn ?? 0); }
   if (part === 'roofTrim') { paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
 }
 
@@ -140,7 +142,7 @@ const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
   view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
-  colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
+  colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   options: ['mud', 'dine', 'fireplace', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
@@ -160,7 +162,7 @@ function showSettings(paths) { for (const path of paths) if (!/^(view|level|colo
 // Sets everything in `paths` to what is in `saved`, or to its start, and redraws only what changed.
 function apply(paths, saved) {
   const changed = settings.write(paths, saved); showSettings(changed);
-  for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', windowTrim: 'options.windowTrim', columns: 'options.columnStyle', brick: 'options.siding', shingle: 'options.roofing' }[p])) paint(p, state.colors[p]);
+  for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', frame: 'options.twoTone', windowTrim: 'options.windowTrim', columns: 'options.columnStyle', brick: 'options.siding', shingle: 'options.roofing' }[p])) paint(p, state.colors[p]);
   if (changed.some((path) => /^(options\.)?dormer/.test(path))) paintDormers();
   if (changed.length) rebuildSoon(changed.includes('roofAngle') || changed.includes('maxHeight') ? reframe : null);
   return changed;
@@ -178,7 +180,7 @@ const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.
 const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
 let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
 // Two sets of choices that give the same house have the same `key`. Colors of parts that are not there do not count.
-const stateKey = (s) => JSON.stringify([...HOUSE.filter((path) => !path.startsWith('dormerColors')).map((path) => settings.get(path, s)), ...Object.keys(DORMER_PARTS).filter((p) => hasDormer(p, s.options.dormer)).map((p) => dormerColor(p, s).name)]);
+const stateKey = (s) => JSON.stringify([...HOUSE.filter((path) => !path.startsWith('dormerColors')).map((path) => (path === 'colors.frameIn' && !s.options.twoTone ? null : settings.get(path, s))), ...Object.keys(DORMER_PARTS).filter((p) => hasDormer(p, s.options.dormer)).map((p) => dormerColor(p, s).name)]);
 function designOption({ name, settings: saved }, o = document.createElement('option')) {
   const s = structuredClone(state); settings.write(HOUSE, saved, s);
   const colors = [COLORS.shingle[s.colors.shingle], real(dormerColor('walls', s), s), COLORS.brick[s.colors.brick], COLORS.entry[s.colors.entry], COLORS.cabinets[s.colors.cabinets]];
@@ -440,6 +442,7 @@ function ui() {
   $('#cabinets-row').insertAdjacentHTML('afterend', `<label class="paint"><span>Kitchen cabinet hardware</span><select id="hardware">${grouped(HARDWARE, state.options.hardware)}</select></label>`);
   $('#entry-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="frontDoor">Front door style</label><button data-look="frontDoor" aria-label="Show: Front doors">Show</button></span><select id="frontDoor">${grouped(FRONT_DOORS, state.options.frontDoor)}</select></div>`);
   $('#garage-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="garageDoor">Garage door style</label><button data-look="garageDoor" aria-label="Show: Garage doors">Show</button></span><select id="garageDoor">${grouped(GARAGE_DOORS, state.options.garageDoor)}</select></div>`);
+  $('#frame-row').insertAdjacentHTML('afterend', '<label class="check"><input type="checkbox" id="twoTone">Different window color inside</label>');
   $('#windowTrim-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="windowTrimStyle">Outside window trim style</label><button data-look="windowTrim" aria-label="Show: Outside window trim">Show</button></span><select id="windowTrimStyle">${grouped(WINDOW_TRIMS, state.options.windowTrim)}</select></div>`);
   $('#columns-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="columnStyle">Porch column style</label><button data-look="columnStyle" aria-label="Show: Porch columns">Show</button></span><select id="columnStyle">${grouped(COLUMNS, state.options.columnStyle)}</select></div>
     <div class="field"><span><label for="columnSize">Porch column size</label></span><select id="columnSize">${Object.entries(COLUMN_SIZES).map(([id, [name]]) => `<option value="${id}">${name}</option>`).join('')}</select></div>
@@ -448,7 +451,7 @@ function ui() {
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   $('#numberPlace').innerHTML = Object.entries(NUMBER_PLACES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#houseNumber').addEventListener('input', ({ target: t }) => { const v = digitsOnly(t.value); if (t.value !== v) t.value = v; state.options.houseNumber = v; rebuildSoon(); settings.save(); });
-  $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i style="background:var(--${p})"></i>`).join('');
+  $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i id="now-${p}" style="background:var(--${p})"></i>`).join('');
   // Opening a section brings as much of it into view as fits, and closing one keeps its heading in view.
   $('#panel').addEventListener('click', (e) => {
     const s = e.target.closest('summary'), panel = $('#panel'); if (!s) return;
@@ -477,6 +480,7 @@ function ui() {
     if (['hardware', 'fireplace', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize', 'lightStyle', 'numberPlace'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
+    if (t.id === 'twoTone') { state.options.twoTone = t.checked; paint('frame', state.colors.frame); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'grid') { state.grid = t.checked; refresh(); }

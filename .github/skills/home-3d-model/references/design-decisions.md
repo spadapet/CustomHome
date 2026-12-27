@@ -208,6 +208,10 @@ anything under "Removed or rejected".
   Andersen lists 100 Series casements up to 3 ft wide and 6 ft high. The crank windows of the kitchen, prep kitchen and Bedroom 2 are 3'-2" to 3'-4" wide, and the front gables' are 6.3 ft tall, so those need other sizes or another series. Not resized; the supplier should confirm.
 - The windows are the drawn ones. The garage's three high windows, the guest room's side window and Bath 2's rear window were the owner's or the old plan's and are not on the new
   drawings, so they are gone.
+- **Andersen colors, outside and inside:** the owner asked for a different window color inside, from Andersen's own list. The `twoTone` option, off by default, adds it, white to start with.
+  The names and which series has them are from Andersen's comparison page, read 12/27/2026, and the shades are averages of its swatch pictures, so compare real samples. Both lists are grouped by series.
+  When the inside is not the outside color, the 100 Series comes only in white and the 400 Series in white or pine; the A and E-Series take any pair. The page does not stop other pairs.
+  The dark bronze is Andersen's now, a little lighter than the one guessed before.
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
   of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. There are no pocket doors now.

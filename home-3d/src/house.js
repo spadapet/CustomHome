@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, HIGH, colonial, PATIO, PAVER, STOOP, STEP, RECESS, HEARTH, DRIVE, STREET } from './plan.js';
+import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
@@ -96,24 +96,24 @@ function exterior(B, group, w, base, z1, z2) {
 
   // Grid bars at the given fractions of a pane, 3/4 in wide.
   const bars = (p, q, r, u, vs, hs) => {
-    for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, -0.08, -0.05, r, u);
-    for (const k of hs) put('frame', p, q, -0.08, -0.05, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03);
+    for (const [m, y1, y2] of BARS) { for (const k of vs) put(m, p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, y1, y2, r, u); for (const k of hs) put(m, p, q, y1, y2, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
   };
   const grid = (p, q, r, u) => bars(p, q, r, u, ...colonial(q - p, u - r));
+  // A piece of window frame from depth `p` to `q`, with the inside color up to the middle of the glass.
+  const frame = (a, b, p, q, s, h) => { put('frameIn', a, b, p, PANE, s, h); put('frame', a, b, PANE, q, s, h); };
 
   for (const o of ops) {
     if (o.slit) { // too low for the usual frame and casing
       const { a, b, s, h } = o, k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
-      ring('frame', k, 0.06, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
+      ring('frameIn', k, 0.06, 0.155); ring('frame', k, 0.155, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
       put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s); continue;
     }
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
     const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
-    const lite = (p, q, r, u, back = 0) => {
-      put('frame', p, p + f, back - inner, back + 0.02, r, u); put('frame', q - f, q, back - inner, back + 0.02, r, u);
-      put('frame', p + f, q - f, back - inner, back + 0.02, u - f, u); put('frame', p + f, q - f, back - inner, back + 0.02, r, r + f);
-      const half = o.frosted ? (r + u) / 2 : r + f; if (o.frosted) put('frosted', p + f, q - f, back - 0.13, back - 0.08, r + f, half);
-      put('glass', p + f, q - f, back - 0.13, back - 0.08, half, u - f);
+    const lite = (p, q, r, u) => {
+      for (const [i, j, z, y] of [[p, p + f, r, u], [q - f, q, r, u], [p + f, q - f, u - f, u], [p + f, q - f, r, r + f]]) frame(i, j, -inner, 0.02, z, y);
+      const half = o.frosted ? (r + u) / 2 : r + f; if (o.frosted) put('frosted', p + f, q - f, -0.13, -0.08, r + f, half);
+      put('glass', p + f, q - f, -0.13, -0.08, half, u - f);
     };
     // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others.
     if (plain && o.kind !== 'entry') {
@@ -128,7 +128,7 @@ function exterior(B, group, w, base, z1, z2) {
         { sill: isWin, posts: posts.map((k) => a + (b - a) * k), rails: o.kind === 'picture' ? [PICTURE_BAR + base] : [] });
     }
     for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
-    if (o.kind === 'glassDoors') put('frame', (a + b) / 2 - 0.04, (a + b) / 2 + 0.04, -0.3, 0.05, s, h);
+    if (o.kind === 'glassDoors') frame((a + b) / 2 - 0.04, (a + b) / 2 + 0.04, -0.3, 0.05, s, h);
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
@@ -319,7 +319,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);

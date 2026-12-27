@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial, turned } from './plan.js';
+import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial, PANE, BARS, turned } from './plan.js';
 import { CY, roundedBox } from './builder.js';
 import { frontDoors } from './frontdoors.js';
 import { steamDoor, steamVent, STEAM_DOOR, STEAM_AT } from './steam.js';
@@ -100,9 +100,10 @@ function outside(B, group, w, base, open) {
     const s = s0 + base, h = h0 + base;
     // A glass door between `p1` and `p2`, hung at the end that `far` tells.
     const glazed = (p1, p2, far, bars) => B.hang(at(far ? p2 : p1, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
-      const f = 0.17, k = far ? p1 + 0.085 : p2 - 0.085; for (const [p, q] of [[p1, p1 + f], [p2 - f, p2]]) put('frame', p, q, -0.22, 0.02, s, h);
-      put('frame', p1 + f, p2 - f, -0.22, 0.02, h - f, h); put('frame', p1 + f, p2 - f, -0.22, 0.02, s, s + 0.7); put('glass', p1 + f, p2 - f, -0.13, -0.08, s + 0.7, h - f);
-      if (bars) { const [p, q, r, u] = [p1 + f, p2 - f, s + 0.7, h - f], [vs, hs] = colonial(q - p, u - r); for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, -0.08, -0.05, r, u); for (const k of hs) put('frame', p, q, -0.08, -0.05, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
+      const f = 0.17, k = far ? p1 + 0.085 : p2 - 0.085;
+      for (const [p, q, r, u] of [[p1, p1 + f, s, h], [p2 - f, p2, s, h], [p1 + f, p2 - f, h - f, h], [p1 + f, p2 - f, s, s + 0.7]]) { put('frameIn', p, q, -0.22, PANE, r, u); put('frame', p, q, PANE, 0.02, r, u); }
+      put('glass', p1 + f, p2 - f, -0.13, -0.08, s + 0.7, h - f);
+      if (bars) { const [p, q, r, u] = [p1 + f, p2 - f, s + 0.7, h - f], [vs, hs] = colonial(q - p, u - r); for (const [m, y1, y2] of BARS) { for (const k of vs) put(m, p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, y1, y2, r, u); for (const k of hs) put(m, p, q, y1, y2, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); } }
       handles(k, far ? 1 : -1, 0.02, -0.22, s + HANDLE, true); hinges(B, group, (u, d) => at(far ? p2 - u : p1 + u, 0.02 + d), s, h, 0.24);
     });
     if (kind === 'glassDoor') glazed(a, b, far, B.grids);

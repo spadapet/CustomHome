@@ -297,6 +297,9 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   `middle` in the choices), drawn as `cladLeft` and `cladMiddle` from wall to peak; `ownWalls`
   in `plan.js` picks it. Shiny walls use `SHINY_TINT`, which is less blue.
 
+- Window and patio door frames are `frame` outside and `frameIn` inside, split at the middle of the glass (`PANE` in `plan.js`), with grid bars on both
+  sides (`BARS`). `paint('frame')` paints both the same unless `twoTone` is on, so switching it needs no rebuild.
+
 ## Page (`main.js`, `template.html`)
 
 - `state` holds options, colors, dormer colors, level, view, roofAngle,
