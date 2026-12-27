@@ -1149,9 +1149,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bed | 0.97 to 8.17 | 4.93 to 10.27 | 0 to 4.3 | right | mattress 5'-0" x 6'-8"; cover cream, throw rust, pillows moss, rust, moss |
 | Nightstand | 0.98 to 2.38 | 2.9 to 4.7 | 0 to 3.38 | right |  |
 | Nightstand | 0.98 to 2.38 | 10.5 to 12.3 | 0 to 3.38 | right |  |
-| Bench | 8.45 to 9.85 | 5.6 to 9.6 | 0 to 1.6 | right | 4'-0" wide |
-| Media console with a TV | 15.45 to 16.88 | 5.5 to 9.7 | 0 to 5.3 | left | 4'-2 1/2" wide, 55" TV on the wall |
-| Indoor tree in a pot | 15.05 to 16.64 | 1.2 to 2.99 | 0 to 6.13 |  | 5'-9 1/2" high |
+| TV on the wall | 16.75 to 16.88 | 5.6 to 9.6 | 3.05 to 5.3 | left | 55" |
 | Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom; pillows moss, rust |
 | Picture | 3.4 to 7 | 21.39 to 21.49 | 4.5 to 6.9 | rear | sea, 3'-7" x 2'-5", middle 5'-8 1/2" up |
 

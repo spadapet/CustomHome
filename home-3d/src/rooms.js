@@ -199,8 +199,8 @@ function second(B, F, P, o) {
   const { spot } = F, up = FLOOR2;
 
   B.section('master bedroom', [], () => {
-    F.bed(0.92, 7.6, RIGHT, { w: 5, l: 6.67, cover: 'cream', throwOver: 'rust', accents: ['moss', 'rust', 'moss'] }); for (const y of [3.8, 11.4]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
-    F.bench(8.45, 7.6, RIGHT, 4); F.mediaConsole(16.92, 7.6, LEFT, 4.2, 55); F.tree(15.85, 2.1, 5.8);
+    F.bed(0.92, 7.6, RIGHT, { w: 5, l: 6.67, cover: 'cream', throwOver: 'rust', accents: ['moss', 'rust', 'moss'] }); for (const y of [3.8, 11.4]) F.nightstand(0.92, y, RIGHT, { w: 1.8, reading: false });
+    F.television(spot(16.92, 7.6, LEFT), 55);
     F.sofa(5.2, 21.5, REAR, { w: 6.6, d: 2.8, n: 2, m: 'couch', accents: ['moss', 'rust'] }); sideTable(F, spot(9.6, 20.6)); F.art(spot(5.2, 21.5, REAR), 'sea', 3.6, 2.4, 5.7);
 
     F.closet(32.585, 0.91, FRONT, [[2, 'baskets'], [2, 'baskets']], { d: WALK_IN, h: 3.62, seed: 52 }); { const s = spot(32.585, 0.91); for (const e of [-2.1875, 2.0625]) s.box('casing', e, e + PANEL, 0.005, WALK_IN, 3.62, CEIL - 0.02); } // baskets under the window, between the two corners

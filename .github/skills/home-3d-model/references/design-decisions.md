@@ -384,7 +384,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
   kids' rooms are pocket doors, as drawn. The two front bump-outs grew 6" to 9" toward each other, with their windows centered in them.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
-- **Master suite:** queen bed under a high picture window; sofa by the stairs wall.
+- **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
 - **Master bath:** the owner found the old tub too long and asked for a standard size, a shower that is also a steam room, a seat that goes all the way
   across, a pull-down shower at the seat, a shower door, one hook with the hand shower by the tub instead of a towel bar, and the long mirror out of the closet.
   - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and towels. The owner had the hand shower and its hook, the wood tray across the tub, and the bottle shelf in the wall over it removed. The basement tub keeps all three.

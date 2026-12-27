@@ -151,10 +151,10 @@ export function pieces(B, G, base, style) {
       accents.forEach((m, i) => { const u = (i - (accents.length - 1) / 2) * 1.25, v = v0 + 1.62 - (i % 2) * 0.08, draw = () => s.toss(m, u, v, 1.86, 1.25, -0.5); if (!twin && !u) draw(); else B.leaf({ pin: [...s.X(u, v), s.up(2.435)], from: [0, 0, 1], to: toHead, degrees: 61, tuck: shift((twin ? Math.sign(u) * 1.1 : 0) - u, v0 + 4.75 - v, -0.2), side: twin ? 0 : Math.sign(u) }, false, draw); });
     }, { kind: 'lie', at: s.X(0, hips), z: s.up(1.98), floor: s.up(0), face: ahead, ways: [...[-1, 1].map((k) => ({ at: s.X(k * edge, hips), out: across.map((n) => n * k), to: s.X(twin ? 0 : (k * w) / 4, hips), side: twin ? 0 : k })), ...sides.map((k) => ({ at: s.X((k * w) / 4, v1 - 0.37), out: ahead, to: s.X((k * w) / 4, hips), side: k }))] });
   }
-  function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5 } = {}) {
+  function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5, reading = true } = {}) {
     const s = spot(x, y, turn), h = 2.05; s.round(m, -w / 2, w / 2, 0.06, 1.36, 0.62, h, 0.03); legs(s, m, w - 0.2, 0.18, 1.24, 0.64, 0.11);
     for (const [a, b] of [[0.72, 1.28], [1.34, 1.93]]) { s.box('slatBack', -w / 2 + 0.07, w / 2 - 0.07, 1.35, 1.366, a - 0.02, b + 0.02); s.round(m, -w / 2 + 0.09, w / 2 - 0.09, 1.35, 1.39, a, b, 0.01); s.ball('bronze', 0, 1.42, (a + b) / 2, 0.045); }
-    lamp(s, 0, 0.52, h, shade, 0.95); stack(s, 0.24, 1.02, h, dice(Math.round(x * 11)), 2, 0.7);
+    lamp(s, 0, 0.52, h, shade, 0.95); if (reading) stack(s, 0.24, 1.02, h, dice(Math.round(x * 11)), 2, 0.7);
   }
   function bench(x, y, turn, w = 4, m = 'boucle', d = 1.4) { const s = spot(x, y, turn); for (const u of w > 3 ? [-w / 4, w / 4] : [0]) s.sit(u, d * 0.5, 1.55, [1.4, 0], -0.1); s.soft(m, -w / 2, w / 2, 0, d, 1.02, 1.55, 0.1, 0.05); s.round('walnut', -w / 2 + 0.06, w / 2 - 0.06, 0.06, d - 0.06, 0.92, 1.05, 0.02); legs(s, 'walnut', w - 0.36, 0.2, d - 0.2, 0.94, 0.11); }
 
@@ -203,11 +203,11 @@ export function pieces(B, G, base, style) {
     accents.forEach((c, i) => s.toss(c, [a + 0.6, -a - 0.62, a + 1.55][i], 1.22 + (i > 1 ? 0.16 : 0), 1.5, 1.35, -0.35, [0.12, -0.12, 0.2][i]));
     return s;
   }
+  function television(s, inches) { const w = (inches * 0.8716) / 12, h = (inches * 0.4903) / 12, z = 3.05; s.round('matteBlack', -w / 2, w / 2, 0.04, 0.16, z, z + h, 0.02); s.box('screen', -w / 2 + 0.03, w / 2 - 0.03, 0.15, 0.166, z + 0.04, z + h - 0.03); } // hung on the wall
   function mediaConsole(x, y, turn, w = 6, tv = 65) { // walnut, with fluted doors
-    const s = spot(x, y, turn), h = 1.95, d = 1.42, n = Math.round(w / 1.5), tw = (tv * 0.8716) / 12, th = (tv * 0.4903) / 12, z = 3.05; s.round('mantel', -w / 2, w / 2, 0.05, d, 0.42, h, 0.03); legs(s, 'mantel', w - 0.5, 0.25, d - 0.18, 0.44, 0.13);
+    const s = spot(x, y, turn), h = 1.95, d = 1.42, n = Math.round(w / 1.5); s.round('mantel', -w / 2, w / 2, 0.05, d, 0.42, h, 0.03); legs(s, 'mantel', w - 0.5, 0.25, d - 0.18, 0.44, 0.13);
     for (let i = 0; i < n; i++) { const a = -w / 2 + 0.06 + (i * (w - 0.12)) / n, b = a + (w - 0.12) / n; s.box('slatBack', a + 0.015, b - 0.015, d - 0.01, d + 0.006, 0.5, h - 0.09); const q = Math.round((b - a) / 0.12); for (let j = 0; j < q; j++) s.box('mantel', a + 0.03 + (j * (b - a - 0.06)) / q, a + 0.03 + ((j + 0.72) * (b - a - 0.06)) / q, d, d + 0.045, 0.52, h - 0.11); }
-    s.round('matteBlack', -tw / 2, tw / 2, 0.04, 0.16, z, z + th, 0.02); s.box('screen', -tw / 2 + 0.03, tw / 2 - 0.03, 0.15, 0.166, z + 0.04, z + th - 0.03);
-    vase(s, -w / 2 + 0.45, 0.72, h, 0.5, 0.95, 4); stack(s, w / 2 - 0.7, 0.75, h, dice(9), 3, 0.9); return s;
+    television(s, tv); vase(s, -w / 2 + 0.45, 0.72, h, 0.5, 0.95, 4); stack(s, w / 2 - 0.7, 0.75, h, dice(9), 3, 0.9); return s;
   }
 
   // ---- Shelves and closets ----
@@ -388,5 +388,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, towelRing, hook, towelHook, handShower, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, towelRing, hook, towelHook, handShower, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
 }

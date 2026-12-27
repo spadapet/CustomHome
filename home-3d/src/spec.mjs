@@ -127,6 +127,7 @@ const DETAILS = {
   deskChair: ([, , , m]) => ['Desk chair', m ? tint(m) : ''],
   sofa: ([, , , o]) => [o.n === 2 ? 'Love seat' : 'Sofa', `${by(o.w, o.d)}, ${o.n} seats${o.m ? `, ${tint(o.m)}` : ''}${o.accents ? `; pillows ${o.accents.map(tint).join(', ')}` : ''}`],
   mediaConsole: ([, , , w, tv]) => ['Media console with a TV', `${feet(w)} wide, ${tv}" TV on the wall`],
+  television: ([tv]) => ['TV on the wall', `${tv}"`],
   bookcase: ([, , , o]) => ['Bookcase', `${feet(o.w)} wide${o.h ? `, ${feet(o.h)} high` : ''}, ${o.rows} rows`],
   closet: ([, , , all, o]) => ['Closet shelving', `in order from the left as you face it: ${all.map(([w, k]) => `${inch(w)} ${HANGS[k]}`).join(', ')}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}`],
   closetCorner: ([, , , , [a, b], o]) => ['Closet corner, open L shape', `shelves ${inch(a)} along its own wall and ${inch(b)} along the next; ${HANGS[o.kind ?? 'double']}; ${inch(o.d)} deep`],
