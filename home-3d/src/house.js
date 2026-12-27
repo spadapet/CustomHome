@@ -116,7 +116,8 @@ function exterior(B, group, w, base, z1, z2) {
     const lite = (p, q, r, u, back = 0) => {
       put('frame', p, p + f, back - inner, back + 0.02, r, u); put('frame', q - f, q, back - inner, back + 0.02, r, u);
       put('frame', p + f, q - f, back - inner, back + 0.02, u - f, u); put('frame', p + f, q - f, back - inner, back + 0.02, r, r + f);
-      put('glass', p + f, q - f, back - 0.13, back - 0.08, r + f, u - f);
+      const half = o.frosted ? (r + u) / 2 : r + f; if (o.frosted) put('frosted', p + f, q - f, back - 0.13, back - 0.08, r + f, half);
+      put('glass', p + f, q - f, back - 0.13, back - 0.08, half, u - f);
     };
     // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others.
     if (plain && o.kind !== 'entry') {

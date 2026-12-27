@@ -54,7 +54,7 @@ function opening(w, o) {
   if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
   if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}`);
   if (o.slide) notes.push(`slides toward the ${ALONG[axis][o.slide > 0 ? 1 : 0]}`);
-  if (o.glass) notes.push('glass'); if (o.slit) notes.push('strip at the ceiling, no well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
+  if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('strip at the ceiling, no well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
   if (o.style) notes.push(`style ${o.style}`);
   return [KINDS[o.kind], `${axis} ${span(o.a, o.b)}`, feet(o.b - o.a), num(o.s ?? 0), num(o.h), notes.join('; ')];
 }

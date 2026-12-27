@@ -27,3 +27,14 @@ test('The window grid option adds bars to the windows upstairs and downstairs an
   assert.equal(size(true, garage)[1], size(false, garage)[1], 'garage'); assert.equal(size(true, bedroom)[2], size(false, bedroom)[2], 'high bedroom window');
   assert.deepEqual(size(false), plain);
 });
+
+test('Only the lower half of the master bath window is frosted', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update(defaults(), 54, 34);
+  const spans = name => house.groups.f2.children.filter(m => m.name === name).map(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; });
+  const [box, ...more] = spans('walls 2: frosted');
+  assert.equal(more.length, 0);
+  assert.ok(box.min.x + 28 > 20.4 && box.max.x + 28 < 23.4, 'within the bath window');
+  assert.ok(Math.abs(box.max.y - box.min.y - (5 - 2 * 0.17) / 2) < 0.01, 'half of the glass');
+});

@@ -522,7 +522,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2N1 | window | y 34.16 to 36.16 | 2'-0" | 4 | 7.5 | 1 unit; cranks open: 1 |
 | 2N1 | window | y 42.4 to 47.4 | 5'-0" | 3 | 7.5 | 2 side by side; cranks open: 1 |
 | 2E2 | window | x 4.46 to 13.13 | 8'-8" | 2.5 | 7.5 | 3 side by side; cranks open: 1 and 3 |
-| 2E2 | window | x 20.4 to 23.4 | 3'-0" | 4 | 7.5 | 1 unit; cranks open: 1 |
+| 2E2 | window | x 20.4 to 23.4 | 3'-0" | 2.5 | 7.5 | 1 unit; cranks open: 1; lower half frosted |
 | 2E2 | window | x 25.22 to 27.23 | 2'-0" | 4 | 7.5 | 1 unit; cranks open: 1 |
 | 2E2 | window | x 31.1 to 34.1 | 3'-0" | 5 | 7.5 | 1 unit; fixed |
 | 2E4 | window | x 45.49 to 48.82 | 3'-4" | 3.5 | 7.5 | 1 unit; cranks open: 1 |
@@ -939,6 +939,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 **Master bath** (x 17.34 to 27.67, y 3.9 to 18.35)
 
 - Vanity on the left wall with two sinks, mirror above. Toilet room and linen closet at the rear.
+- **Window** in the rear wall between those two: 3 by 5 ft, 2.5 to 7.5 ft up like the bedroom's. Its lower half is frosted glass, up to 5 ft.
 - **Tub:** 60" x 32" x 19", dropped into a stone deck along the front wall, starting at the left wall. Behind its far end the stone goes on 10" as a
   ledge. The faucet and folded towels are on the ledge. No hand shower, nothing across the tub, and no
   shelf in the tiled wall over it.

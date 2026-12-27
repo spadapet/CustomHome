@@ -178,7 +178,7 @@ export function buildPlan(o) {
   const bay5 = [38.25, 50.24]; // same width as bay 4, ending at the laundry wall
   const ext2 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [w2(3.6, 11.6, 1, 5.5), opens(w2(17, 19)), landing2, opens(w2(34.16, 36.16, 1, 4)), opens(w2(42.4, 47.4, 2, 3))] },
-    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(w2(4.46, 13.13, 3), SIDES), opens(w2(20.4, 23.4, 1, 4)), opens(w2(25.22, 27.23, 1, 4)), w2(31.1, 34.1, 1, 5)] },
+    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(w2(4.46, 13.13, 3), SIDES), { ...opens(w2(20.4, 23.4)), frosted: true }, opens(w2(25.22, 27.23, 1, 4)), w2(31.1, 34.1, 1, 5)] },
     { side: 'S', f: 37.67, a: 0.33, b: 12.07, e0: 0.34, e1: -0.58, ops: [] },
     { side: 'E', f: 11.49, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(w2(45.49, 48.82, 1, 3.5)), opens(w2(51.58, 53.58, 1, 4))] },
     { side: 'S', f: 55.66, a: 11.49, b: 32.83, ops: [] },
