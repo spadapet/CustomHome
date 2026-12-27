@@ -162,6 +162,15 @@ test('The steam shower is closed all around, and its door opens out far enough t
   }
   assert.ok(!hit(x1 + 1, y1 + 1, 9, -1).includes('wallTile'));
 
+  // The seat fills the glass end from side to side, and tile then glass closes the space behind it with no gap at the half wall's top.
+  const [thick, cap] = STEAM.half, down = (x, y) => { ray.set(new THREE.Vector3(x - 28, FLOOR2 + 2.5, y - 26), new THREE.Vector3(0, -1, 0)); return FLOOR2 + 2.5 - ray.intersectObject(house.groups.furn2)[0].distance - FLOOR2; };
+  for (const x of [x1 + thick + 0.05, STEAM.x[1] - 0.1]) for (const y of [y1 + thick + 0.05, STEAM.seat - 0.05]) assert.ok(Math.abs(down(x, y) - 1.5) < 0.06, `no seat at ${x}, ${y}`);
+  assert.ok(down(x1 + 2, STEAM.seat + 0.2) < 0.2 && STEAM.seat <= STEAM.door[0], 'the seat is in the way of the door');
+  for (let z = 1.62; z < 7; z += 0.05) for (const [dx, dy] of [[-1, 0], [0, -1]]) {
+    ray.set(new THREE.Vector3(x1 + 1 - 28, FLOOR2 + z, y1 + 0.9 - 26), new THREE.Vector3(dx, 0, dy)); const [h] = ray.intersectObject(house.groups.furn2), m = h.object.name.split(': ')[1];
+    assert.ok(h.distance < 1.05 && (z < cap - 0.1 ? m === 'wallTile' : z > cap + 0.02 ? m === 'showerGlass' : true), `a gap behind the seat at ${z.toFixed(2)} ft, toward ${dx}, ${dy}`);
+  }
+
   // Something closes the shower off above eye level, all along both glass sides.
   const wall = (from, way, far) => solid.reach([...from, FLOOR2 + 7], way, far) < far;
   assert.ok(wall([x1 + 1, y1 + 0.8], [0, -1, 0], 1.5) && wall([x1 + 1, y1 + 0.8], [-1, 0, 0], 1.5));
