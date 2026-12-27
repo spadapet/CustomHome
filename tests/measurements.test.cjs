@@ -115,6 +115,13 @@ test('Closet doors open out of the closet or slide into the wall, except into th
   }
 });
 
+test('The master closet door is centered between the toilet room and the shower', options, async () => {
+  const [{ measure }, { STEAM }] = await Promise.all([load('measure.mjs'), load('plan.js')]);
+  const { doors, P } = measure(), door = doors.find(({ rooms }) => ['Master bath', 'Master closet'].every((name) => rooms.some((room) => room.name === name)));
+  const toilet = P.int2.find(([axis, , face, a, b]) => axis === 'x' && a < 25 && b === STEAM.x[1] && face < door.a);
+  assert.ok(Math.abs(door.a - toilet[2] - (STEAM.y[0] - door.b)) < 0.01);
+});
+
 test('Upstairs only the laundry and mechanical rooms have 3 ft doors, and bedroom doors are 2.5 ft', options, async () => {
   const { measure } = await load('measure.mjs');
   const doors = measure().doors.filter(({ floor, kind }) => floor === 2 && (kind === 'door' || kind === 'pocket')), wide = ({ a, b }) => Math.round((b - a) * 120) / 10;

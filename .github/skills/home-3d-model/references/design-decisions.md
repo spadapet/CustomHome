@@ -396,7 +396,8 @@ keeps choices not saved yet; a removed design can be brought back until the next
   - **Steam generator** (`steamGenerator`): on the back wall of the storage closet behind the shower, 17" x 18" x 8" like MrSteam's 10 to 15 kW units, with the 12" clear at both ends and above that MrSteam asks for.
     It took the place of the closet's left shelves below 7 ft. No model is chosen, so it has no product card. It needs 240 V, water, a drain and a way to reach it. The builder must size it for about 245 cu ft of tile and
     glass, waterproof behind all the tile with a vapor barrier, and keep the bath's exhaust fan outside the shower.
-  - **Mirror:** full length, on the toilet room's outside wall beside the closet door. A 19" hanging section took its place in the closet. A towel hook is between the closet door and the shower.
+  - **Mirror:** full length, on the toilet room's outside wall beside the closet door. The door to the closet is centered on the wall between the toilet room and the shower, as the owner asked. That moved it 5 1/2" toward the shower. The closet's hanging on that
+    side lost 5 1/2" and the corner by the window gained it; the shelves between door and corner grew to 33 1/2". The towel hook no longer fit beside the door, so a towel bar is on the outside of the shower's half wall.
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
   thick, fixed shelves to the ceiling, bronze rods and a low shoe shelf, with the
   wall as the back. No drawers, doors, base or wood finish. Drawers are the
