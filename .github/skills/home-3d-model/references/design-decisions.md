@@ -389,9 +389,11 @@ keeps choices not saved yet; a removed design can be brought back until the next
   across, a pull-down shower at the seat, a shower door, one hook with the hand shower by the tub instead of a towel bar, and the long mirror out of the closet.
   - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and towels. The hand shower's hook is over the ledge.
   - **Steam shower** (`steam.js`, sizes in `STEAM` in `plan.js`): same footprint as before. Glass to 8 ft, tile everywhere else, and the wall by the tub goes to the ceiling. The tiled ceiling drops from 96" at the
-    glass to 92" at the closet wall, 1" per foot, so that drips run to the wall. It is seen only in a walk. The steam outlet is 9" up at the end away from the seat, with its control in reach of the seat.
-    The door is 27 1/2" wide and opens out, so that nobody is shut in by it.
-  - **Not drawn:** the steam generator. It needs 240 V, water, a drain and a way to reach it; the storage closet behind the shower wall is the likely place. The builder must size it for about 220 cu ft of tile and
+    glass to 92" at the closet wall, 1" per foot, so that drips run to the wall. The owner asked for tile on the ceiling and all the way up: no drywall inside. Outside of a walk the ceiling shows only from below. The steam outlet is 9" up at the end away from the seat, with its control in reach of the seat.
+    The door is 27 1/2" wide and opens out, so that nobody is shut in by it. The owner pointed out that a steam room's door matters: it has seals on all four sides. It ends at 7 ft, below a sealed glass panel that
+    tilts into the shower to let the steam out afterward ("Doors open" tilts it). The seat's top slopes 1/4" per foot, and a grab bar is beside it at 35".
+  - **Steam generator** (`steamGenerator`): on the back wall of the storage closet behind the shower, 17" x 18" x 8" like MrSteam's 10 to 15 kW units, with the 12" clear at both ends and above that MrSteam asks for.
+    It took the place of the closet's left shelves below 7 ft. No model is chosen, so it has no product card. It needs 240 V, water, a drain and a way to reach it. The builder must size it for about 220 cu ft of tile and
     glass, waterproof behind all the tile with a vapor barrier, and keep the bath's exhaust fan outside the shower.
   - **Mirror:** full length, on the toilet room's outside wall beside the closet door. A 19" hanging section took its place in the closet. A towel hook is between the closet door and the shower.
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"

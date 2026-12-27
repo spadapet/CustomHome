@@ -144,8 +144,17 @@ test('The steam shower is closed all around, and its door opens out far enough t
   const door = house.moving.find(d => d.name === 'door 2-steam'), meshes = door.leaves.flatMap(l => l.meshes);
   const bounds = () => { const box = new THREE.Box3(); for (const m of meshes) box.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return box; };
   const shut = bounds(); assert.ok(shut.min.z + 26 < STEAM.door[0] + 0.03 && shut.max.z + 26 > STEAM.door[1] - 0.03, 'the closed door leaves a gap');
-  assert.ok(shut.max.y > FLOOR2 + STEAM.high - 0.15, 'the closed door stops short of the frame');
+  const edges = [shut.min.z + 26, shut.max.z + 26, shut.min.y - FLOOR2, shut.max.y - FLOOR2]; [...STEAM.door, 0.2, STEAM.doorTop].forEach((v, i) => assert.ok(i % 2 ? edges[i] > v - 0.005 : edges[i] < v + 0.005, `steam gets out past the door's edge ${i}: ${edges[i]}`));
   openDoor(door, 1); const open = bounds(); assert.ok(open.min.x + 28 < x1 - 2 && open.max.x + 28 < x1 + 0.1, 'the door does not open into the bath'); assert.ok(open.min.z + 26 > STEAM.door[1] - 0.3, 'the open door is in the way');
+
+  // Tile covers the ceiling into every corner, in a walk and outside of one. Outside of one it is out of the way from above.
+  const ray = new THREE.Raycaster(), hit = (x, y, z, way) => { ray.set(new THREE.Vector3(x - 28, FLOOR2 + z, y - 26), new THREE.Vector3(0, way, 0)); return ray.intersectObjects(['furn2', 'lids'].map(g => house.groups[g])).map(h => h.object.name.split(': ')[1]); };
+  for (const walk of [true, false]) {
+    house.update({ ...defaults(), walk }, 54, 34); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
+    for (let z = STEAM.doorTop + 0.05; z < STEAM.high - 0.05; z += 0.05) { ray.set(new THREE.Vector3(x1 + 1 - 28, FLOOR2 + z, middle - 26), new THREE.Vector3(-1, 0, 0)); assert.ok(ray.intersectObject(house.groups.f2).concat(ray.intersectObject(house.groups.furn2)).some(h => h.distance < 1.05), `steam gets out over the door at ${z.toFixed(2)}`); }
+    for (const x of [x1 + 0.1, STEAM.x[1] - 0.1]) for (const y of [y1 + 0.1, STEAM.y[1] - 0.1]) assert.equal(hit(x, y, 7.2, 1)[0], 'wallTile', `no tile overhead at ${x}, ${y}`);
+  }
+  assert.ok(!hit(x1 + 1, y1 + 1, 9, -1).includes('wallTile'));
 
   // Something closes the shower off above eye level, all along both glass sides.
   const wall = (from, way, far) => solid.reach([...from, FLOOR2 + 7], way, far) < far;

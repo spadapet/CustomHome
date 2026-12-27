@@ -7,7 +7,7 @@ import { broom, broomClip, pantry } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { dice } from './shapes.js';
-import { steamShower } from './steam.js';
+import { steamShower, steamGenerator } from './steam.js';
 import { patioFurniture } from './patio.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
@@ -207,7 +207,7 @@ function second(B, F, P, o) {
     F.closetCorner(28.09, 0.91, RIGHT, FRONT, [3.33, 2.3075], { d: WALK_IN, seed: 51 }); F.closetCorner(37.08, 0.91, LEFT, FRONT, [3.2, 2.3075], { d: WALK_IN, seed: 53 }); F.closetCorner(37.08, 15.3, REAR, LEFT, [3.1, 2.9], { d: WALK_IN, seed: 58 }); F.closetCorner(28.09, 15.3, RIGHT, REAR, [3.1, 3], { d: WALK_IN, seed: 59 });
     F.closet(37.08, 8.255, LEFT, [[2.5967, 'shelves'], [2.5967, 'dresses'], [2.5967, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 15.3, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.565, RIGHT, [[2.4, 'shelves']], { d: WALK_IN, seed: 56 });
     F.bench(32.585, 6.2, FRONT, 2.8, 'boucle', 1.8); { const s = spot(32.6, 0.91), z = 3.62; s.round('mantel', -0.9, 0.1, 0.5, 1.2, z, z + 0.05, 0.02); s.rod('amber', -0.62, 0.8, z + 0.05, z + 0.38, 0.09); s.rod('crystal', -0.3, 0.85, z + 0.05, z + 0.28, 0.08); F.vase(s, 0.95, 0.75, z, 0.5, 0.8, 4); }
-    F.closet(30.82, 15.72, FRONT, [[2.5425, 'bins'], [2.5425, 'bins']], { d: 1.4, seed: 57 });
+    steamGenerator(F); F.closet(32.565, 15.72, FRONT, [[1.7, 'bins']], { d: 1.4, seed: 57 });
     F.closet(28.09, 11.36, RIGHT, [[1.43, 'double']], { d: WALK_IN, seed: 60 }); // up to the trim of the bath door
   });
 
