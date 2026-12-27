@@ -25,9 +25,9 @@ export function steamShower(B, F) {
 
   bar(X1, X1 + 0.07, D1, D2, z + OVER, z + OVER + 0.08); if (B.walk) steamVent(B, false, TALL);
 
-  // The main shower. Its handle is a foot nearer the door than its head, to turn it on from outside the spray.
-  const s = spot(X2, 16.6, LEFT), v = 0.12;
-  s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
+  // The main shower's head is in the middle of the end wall. Its handle and shelf are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
+  const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, 16.6, LEFT), v = 0.12;
+  r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
   s.box('quartz', 0.5, 1.4, 0.02, 0.06, 3.9, 5); s.box('slatBack', 0.56, 1.34, 0.05, 0.065, 3.96, 4.94); for (const [u, m, k] of [[0.73, 'amber', 0.5], [0.95, 'porcelain', 0.42], [1.17, 'moss', 0.46]]) s.rod(m, u, 0.12, 3.96, 3.96 + k, 0.07);
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
   const a = spot(X2, 12.45, LEFT), [low, top] = SEATED, at = 4.45;
