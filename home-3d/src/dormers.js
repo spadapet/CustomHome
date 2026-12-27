@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BAY_SILLS, FLOOR2, PLATE2, STUCCO, ownWalls } from './plan.js';
+import { BAY_SILLS, FLOOR2, HEEL, PLATE2, ownWalls } from './plan.js';
 
 // Wall materials. `art` is the drawing in siding.js, `colors` the list in DORMER_COLORS, `relief` the raised pieces and how far
 // they stand out, and `trim` the trim color that suits the style until one is picked.
@@ -48,7 +48,7 @@ export const STYLES = {
 
 // The other choices, in the order the panel shows them.
 export const DRESSING = {
-  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', slot: 'Tall vent, left dormer only', slots: 'Tall vents', round: 'Round window', star: 'Star' }],
+  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', louver: 'Narrow vent', slot: 'Tall vent, left dormer only', slots: 'Tall vents', round: 'Round window', star: 'Star' }],
   eaves: ['Under the gable eaves', { none: 'Plain', brackets: 'Timber brackets', dentils: 'Dentil blocks', scallops: 'Scalloped edge' }],
   band: ['Band below the gable', { third: 'Dormer above the garage only', all: 'All dormers', none: 'None' }],
   corners: ['Corners', { none: 'Plain', boards: 'Corner boards', quoins: 'Corner blocks' }],
@@ -61,8 +61,11 @@ const PLAIN = { gable: 'same', left: 'same', middle: 'same', decor: 'none', eave
 // The "No repainting" groups use only materials and trim colors that come without paint or in a factory finish.
 const UPKEEP = 'Stucco, wood and fiber cement', STONE = 'No repainting: stone and brick', METAL = 'No repainting: metal', TILE = 'No repainting: slate and tile', VINYL = 'No repainting: vinyl and composite';
 const BY_GROUP = {
+  'As on the blueprint': {
+  blueprint: ['Brick and narrow vents', { walls: 'brick', decor: 'louver' }, { walls: 'Same as the house', trim: 'Same as the roof trim' }],
+  },
   [UPKEEP]: {
-  plan: ['Stucco, as on the plan', { walls: 'stucco', band: 'third' }, { walls: 'Linen', trim: null }],
+  plan: ['Stucco', { walls: 'stucco', band: 'third' }, { walls: 'Linen', trim: null }],
   farmhouse: ['Modern farmhouse', { walls: 'battens', decor: 'vent', band: 'all', corners: 'boards' }, { walls: 'Bright white', trim: 'Bright white' }],
   craftsman: ['Craftsman', { walls: 'lap', gable: 'shakes', decor: 'truss', eaves: 'brackets', band: 'all', corners: 'boards', window: 'craftsman' }, { walls: 'Sage', gable: 'Cedar', trim: 'Soft white' }],
   tudor: ['Tudor', { walls: 'tudor', eaves: 'brackets' }, { walls: 'Soft white', trim: 'Dark walnut' }],
@@ -120,9 +123,9 @@ export const LOOKS = Object.fromEntries(Object.entries(BY_GROUP).flatMap(([group
 // Heights: ends of the walls and the top of the window casing. S, its bottom, differs by dormer. C is half the casing's width.
 const Z1 = 9.68, Z2 = PLATE2 - 0.03, H = FLOOR2 + 8.2, C = 2.92, TRIM = 'dormerTrim';
 
-// Draws the raised pieces of the dormers. `bays` lists each dormer's sides, front, and gable slope.
+// Draws the raised pieces of the dormers. `bays` lists each dormer's sides, front, the edge of its roof, and gable slope. `ov` is how far that roof reaches past its sides.
 export function dormers(B, bays, d, { ov, deck }) {
-  const sites = bays.map(({ bay: [x1, x2], front, slope }, i) => ({ S: FLOOR2 + BAY_SILLS[i] - 0.2, m: (x1 + x2) / 2, W: (x2 - x1) / 2 + STUCCO, y: front + STUCCO, slope }));
+  const sites = bays.map(({ bay: [x1, x2], front, edge, slope }, i) => ({ S: FLOOR2 + BAY_SILLS[i] - 0.2, m: (x1 + x2) / 2, W: (x2 - x1) / 2, y: front, F: edge - front - 0.1, slope }));
   // The choices for each dormer, with the materials of its walls and gable.
   const own = sites.map((_, i) => { const clad = ownWalls(d, i); return clad ? { ...d, walls: d[['left', 'middle'][i]], gable: 'same', clad, face: clad } : { ...d, clad: 'clad', face: 'gable' }; });
   B.section('dormer walls', [sites.map(({ m, W, y }) => [m, W, y]), d.walls, d.band, d.corners, d.window, d.shutters, d.boxes && [1, deck], d.gable !== 'same' && d.gable !== d.walls, d.left, d.middle], () => {
@@ -131,7 +134,7 @@ export function dormers(B, bays, d, { ov, deck }) {
   B.section('dormer gables', [sites, d.gable === 'same' ? d.walls : d.gable, d.decor, d.eaves, d.window === 'pediment', d.left, d.middle, d.decor === 'slot' && d.walls], () => {
     sites.forEach((D, i) => {
       const c = own[i], gable = STYLES[c.gable] ?? STYLES[c.walls];
-      const G = { ...D, apex: PLATE2 + 0.33 + (D.W - STUCCO + ov) * D.slope - 0.374 * Math.hypot(1, D.slope) + 0.03 }; G.tall = G.apex - Z2;
+      const G = { ...D, apex: PLATE2 + HEEL + 0.06 + (D.W + ov) * D.slope - 0.374 * Math.hypot(1, D.slope) + 0.03 }; G.tall = G.apex - Z2;
       const p = pen(B, 'roof', G); gableRelief(p, G, gable, c.face); decorate(p, G, gable.out ?? 0, d, i); if (d.window === 'pediment') pediment(p);
     });
   });
@@ -269,8 +272,8 @@ function pediment(p) {
 }
 
 // Gable ornament. Sizes follow the gable, which gets shorter with the roof angle.
-function decorate(p, { W, slope, apex, tall }, out, d, i) {
-  const reach = (z) => (apex - z) / slope, k = Math.min(1, tall / 9.7), z0 = Z2 + tall * 0.38, face = out + 0.02, F = 0.5; // F: just behind the front edge boards
+function decorate(p, { W, slope, apex, tall, F }, out, d, i) { // F: just behind the front edge boards
+  const reach = (z) => (apex - z) / slope, k = Math.min(1, tall / 9.7), z0 = Z2 + tall * 0.38, face = out + 0.02;
   if (d.decor === 'truss' || d.decor === 'arch') {
     const w = 0.14 + 0.24 * k, r = w / 2, z = apex - tall * (d.decor === 'truss' ? 0.5 : 0.42), B1 = F - 0.3;
     p.shape(TRIM, [[-reach(z - r), z - r], [reach(z - r), z - r], [reach(z + r), z + r], [-reach(z + r), z + r]], B1, F); p.box(TRIM, -r, r, B1 - 0.02, F + 0.04, z - (d.decor === 'truss' ? w : 0), apex);
@@ -292,6 +295,10 @@ function decorate(p, { W, slope, apex, tall }, out, d, i) {
     const w = 0.35 + 0.6 * k, h = 0.5 + 1.5 * k, z = Z2 + 0.45 + tall * 0.12, e = 0.1 + 0.1 * k, outline = (g) => [[w + g, -g], ...circle(w + g, 0, Math.PI, 20).map(([x, y]) => [x, y + h]), [-w - g, -g]];
     p.slab('dark', 0, z, outline(0), null, -0.02, face); p.slab(TRIM, 0, z, outline(e), outline(0), -0.02, face + 0.14); p.box(TRIM, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z - e + 0.02);
     for (let i = 0, n = Math.floor((h + w) / 0.2); i < n; i++) { const y = (i + 0.5) * 0.2, half = y > h ? Math.sqrt(Math.max(0, w * w - (y - h) ** 2)) : w; if (half > 0.1) p.place(TRIM, new THREE.BoxGeometry(2 * half, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + y, false); }
+  } else if (d.decor === 'louver') { // it is higher in the wing's gable
+    const w = 0.42, h = Math.min(2.6, tall * 0.4), z = Z2 + tall * (i < 2 ? 0.225 : 0.4), e = 0.1, n = Math.round(h / 0.17);
+    p.box('dark', -w, w, -0.02, face, z, z + h); p.pair(TRIM, w - 0.01, w + e, -0.02, face + 0.07, z - e, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z + h, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z - e, z);
+    for (let j = 0; j < n; j++) p.place(TRIM, new THREE.BoxGeometry(2 * w, 0.025, 0.12).rotateX(0.65), 0, face + 0.02, z + ((j + 0.5) * h) / n, false);
   } else if (d.decor === 'slot' && i === 0 || d.decor === 'slots') { // the single one is painted like the main dormer walls when those are plain
     const mat = d.decor === 'slot' && ['stucco', 'smooth'].includes(STYLES[d.walls].art) ? 'clad' : TRIM, w = 0.25 + 0.3 * k, h = Math.min(4.8, tall * 0.42), z = Z2 + tall * 0.18, e = 0.12;
     p.box('dark', -w, w, -0.02, face, z, z + h); p.pair(mat, w - 0.01, w + e, -0.02, face + 0.12, z - e, z + h + e); p.box(mat, -w, w, -0.02, face + 0.12, z + h, z + h + e); p.box(mat, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z);
@@ -310,7 +317,7 @@ function decorate(p, { W, slope, apex, tall }, out, d, i) {
   if (d.eaves === 'brackets') for (const [x, first] of [[0, true], [W * 0.52], [-W * 0.52], [W - 0.3], [0.3 - W]]) {
     if (Math.abs(x) < W - 0.4 && ['truss', 'arch'].includes(d.decor) || first && d.decor === 'sunburst') continue; // the ornament is there
     const r = 0.13, z = apex - (Math.abs(x) + (first ? 0 : r)) * slope, h = Math.min(1.15, tall * 0.3); if (z - h < Z2 - 0.6) continue;
-    p.box(TRIM, x - r, x + r, -0.02, 0.5, z - 0.26, z); p.box(TRIM, x - r, x + r, -0.02, out + 0.14, z - h, z - 0.26);
+    p.box(TRIM, x - r, x + r, -0.02, F, z - 0.26, z); p.box(TRIM, x - r, x + r, -0.02, out + 0.14, z - h, z - 0.26);
     p.place(TRIM, new THREE.BoxGeometry(2 * r - 0.04, 0.17, Math.hypot(0.4, h - 0.4)).rotateX(-Math.atan2(h - 0.4, 0.4)), x, 0.24, z - 0.2 - (h - 0.3) / 2, false);
   }
   if (d.eaves === 'dentils') p.both((s) => { const n = Math.floor((W * hyp) / 0.5); for (let i = 1; i < n; i++) { const x = (i * W) / n, h = 0.12, u = [1 / hyp, -slope / hyp], v = [-slope / hyp, -1 / hyp], q = [x, apex - x * slope]; p.shape(TRIM, [[-h, 0], [h, 0], [h, 0.34], [-h, 0.34]].map(([a, b]) => [s * (q[0] + a * u[0] + b * v[0]), q[1] + a * u[1] + b * v[1]]), -0.02, out + 0.2); } });

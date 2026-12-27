@@ -1,6 +1,6 @@
-import { CEIL, PLATE2, GRADE } from './plan.js';
+import { CEIL, FLOOR2, HEEL, PLATE2, GRADE } from './plan.js';
 
-const HEEL = 0.27, MAT = 'trim', INSIDE = 'trimShade';
+const MAT = 'trim', INSIDE = 'trimShade';
 const PIPE = [0.25, 1 / 3], OFF = PIPE[0] / 2 + 0.02; // 3 x 4 inch downspouts, and how far their middle stands off the wall
 // A gutter's outside from the top back, down and around the curved front, then its inside. Fractions of its width out and its height down.
 const OUTER = [[0, 0], [0, 1], [0.6, 1], [0.63, 0.8], [0.7, 0.62], [0.82, 0.5], [0.92, 0.42], [0.97, 0.3], [0.97, 0.15], [1, 0.13], [1, 0]];
@@ -44,36 +44,26 @@ function spout(B, g, at, out, far, z, z2, drain) {
 }
 
 export function gutters(B, P, o) {
-  const { bay3, bay4, bay5, d, dz, over } = P;
-  B.section('gutters', [bay3, bay4, bay5, d, dz, o.deck, o.shortEave], () => {
+  const { d, dz, over } = P, clad = P.blank && !B.sided;
+  B.section('gutters', [d, dz, o.deck, clad], () => {
     // Gutters hang on the fascia a little below the shingles, whose edge laps over them.
-    // Main roof. They stop at the dormers, whose gables reach 1.25 ft past their walls.
-    const ov = 1.25, L = -1.35, R = 57.01, F = 52.7, [w, h] = BIG, edge = PLATE2 + HEEL, z = edge - 0.06, bottom = z - h, mid = w * 0.32, far = 1.35 + mid;
-    const eave = (path) => { gutter(B, 'roof', BIG, z, path); sweep(B, 'roof', path.map((p) => [...p, edge]), [0, 0, 1], [[-0.13, 0.02], [0.09, 0], [0.09, 0.03], [-0.13, 0.055]], 4, 'shingle'); };
-    eave([[bay4[0] - ov, F], [L, F], [L, L], [39.02, L], [39.02, 10.14], [R, 10.14], [R, 33.53], [bay5[1] + ov, 33.53]]);
-    eave([[bay5[0] - ov, 33.53], [34.27, 33.53], [34.27, F], [bay3[1] + ov, F]]);
-    eave([[bay3[0] - ov, F], [bay4[1] + ov, F]]);
-    for (const y of [0.8, 51.2]) spout(B, 'roof', [0, y], [-1, 0], far, bottom, GRADE);
-    spout(B, 'roof', [56, 32.4], [1, 0], 1.01 + mid, bottom, GRADE);
-    // These end on the lower roofs.
-    spout(B, 'roof', [38.01, 1], [1, 0], 1.01 + mid, bottom, CEIL + HEEL + 0.5, false);
-    spout(B, 'roof', [54.9, 11.15], [0, -1], 1.01 + mid, bottom, CEIL + HEEL + 2.95, false);
-    { const y = Math.max(47.55, over.edge - 1.4); spout(B, 'roof', [32.92, y], [1, 0], far, bottom, CEIL + HEEL + (over.edge - y) * over.pitch, false); } // in front of the bedroom's side window
-    // Between the dormers it goes straight back to the brick beside the window. With square corners the window is in the way, so it moves over a little.
-    const x1 = bay4[1] + ov + 0.2, x2 = Math.min(x1, 14.6), y1 = F + mid, y2 = 52 + OFF, turn = unit([y1 - y2, x2 - x1, 0]);
-    pipe(B, 'roof', [[x1, y1, bottom + 0.03], [x1, y1, bottom - 0.15], [x2, y2, bottom - 0.5], [x2, y2, bottom - 0.65]], turn); down(B, [x2, 52], [0, 1], bottom - 0.65, CEIL + HEEL + 1.38, false);
+    // The upper roof has them along its eaves. In front they stop at the gables, and the pieces between those empty onto the low roofs.
+    const [w, h] = BIG, edge = PLATE2 + HEEL, z = edge - 0.06, bottom = z - h, mid = w * 0.32 + 0.02, low = CEIL + HEEL, front = 53.19, wing = 33.85;
+    const eave = (x1, x2, y) => { const path = [[x1, y], [x2, y]]; gutter(B, 'roof', BIG, z, path); sweep(B, 'roof', path.map((p) => [...p, edge]), [0, 0, 1], [[-0.13, 0.02], [0.09, 0], [0.09, 0.03], [-0.13, 0.055]], 4, 'shingle'); };
+    eave(-0.5, 38.47, -1.02); eave(clad ? 37.76 : 38.02, 56.5, 10.48);
+    eave(1, -0.5, front); eave(20.25, 12.92, front); eave(33.42, 32.18, front); eave(37.64, 32.94, wing); eave(56.5, 51.28, wing);
+    for (const x of [3.3, 29]) spout(B, 'roof', [x, 0], [0, -1], 1 + mid, bottom, low + 1, false);
+    spout(B, 'roof', [38.4, clad ? 11.41 : 11.15], [0, -1], (clad ? 0.91 : 0.65) + mid, bottom, low + 2.2, false);
+    for (const x of [0.6, 13.5, 32.4]) spout(B, 'roof', [x, 52], [0, 1], 1.17 + mid, bottom, low + 1.2, false);
+    for (const x of [33.18, 55.5]) spout(B, 'roof', [x, 33.17], [0, 1], 0.66 + mid, bottom, o.deck ? FLOOR2 : low + 3.66, false);
 
-    // Low roofs. The front porch has none. The fascia is deeper here, so that the gutter fits on it.
-    const top = CEIL + HEEL, [sw, sh] = SMALL, under = top - 0.11 - sh, m = sw * 0.32;
-    const run = (from, to, y) => {
-      const s = from < to ? -1 : 1, path = [[from, y], [to, y]]; gutter(B, 'roofLow', SMALL, top - 0.11, path);
-      sweep(B, 'roofLow', path.map((p) => [...p, top]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingleLow');
-      B.box('roofLow', MAT, Math.min(from, to), Math.max(from, to), Math.min(y, y - s * 0.08), Math.max(y, y - s * 0.08), 8.8, CEIL);
-    };
-    run(56.35, 33.22, over.edge + 0.02); run(37.67, 56.35, -1.02); run(-0.35, 32.35 - d, dz - 5.82);
-    spout(B, 'roofLow', [55.3, -0.01], [0, -1], 1.01 + m, under, GRADE); spout(B, 'roofLow', [31.5 - d, dz - 5.01], [0, -1], 0.81 + m, under, GRADE);
-    // The garage gutter ends at the wall of the house, so its pipe goes back and then over to that wall, at its front corner, or between its window and the garage.
-    const gx = 33.45, gy = o.shortEave ? 47.36 : 51.7, wall = 32.92 + OFF, y = over.edge + 0.02 + m;
+    // Low roofs. The front porch has none.
+    const [sw, sh] = SMALL, under = low - 0.11 - sh, m = sw * 0.32;
+    const run = (...path) => { gutter(B, 'roofLow', SMALL, low - 0.11, path); sweep(B, 'roofLow', path.map((p) => [...p, low]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingleLow'); };
+    run([56.51, over.edge + 0.02], [32.94, over.edge + 0.02]); run([clad ? 37.72 : 37.97, -1.02], [56.49, -1.02], [56.49, 11.12]); run([-1.05, -0.02], [-1.05, dz - 6.02], [33 - d, dz - 6.02], [33 - d, -0.02]);
+    spout(B, 'roofLow', [55.3, 0], [0, -1], 1.02 + m, under, GRADE); spout(B, 'roofLow', [31.5 - d, dz - 5.01], [0, -1], 1.01 + m, under, GRADE);
+    // The garage gutter ends at the wall of the house, so its pipe goes back and then over to that wall, between its window and the garage.
+    const gx = 33.45, gy = 47.36, wall = 32.92 + OFF, y = over.edge + 0.02 + m;
     pipe(B, 'roofLow', [[gx, y, under + 0.03], [gx, y, under - 0.12], [gx, gy, 8.5], [gx, gy, 8.35]], [1, 0, 0], [PIPE[1], PIPE[0]]);
     pipe(B, 'roofLow', [[gx, gy, 8.45], [gx, gy, 8.3], [wall, gy, 8.1], [wall, gy, 7.95]], [0, 1, 0]); down(B, [32.92, gy], [1, 0], 7.95, GRADE);
   });

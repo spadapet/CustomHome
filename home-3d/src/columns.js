@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { PORCH } from './plan.js';
 
 // Styles by group. The color goes on everything but the brick and stone.
 export const COLUMNS = {
@@ -12,30 +11,30 @@ export const COLUMNS = {
 };
 // How many times wider than usual, and how much taller the parts at the top and bottom are.
 export const COLUMN_SIZES = { regular: ['Regular', 1], large: ['Large', 1.25], grand: ['Grand', 1.5] };
-export const COLUMN_VIEW = { id: 'columnStyle', level: 'all', at: [10, 55.8, 3.9], from: [3, 80, 4.6] };
+export const COLUMN_VIEW = { id: 'columnStyle', level: 'all', at: [10, 55.9, 3.9], from: [3, 80, 4.6] };
 // The color that "Suits the style" picks. Other styles use the roof trim color.
 export const COLUMN_COLORS = Object.fromEntries([['Timber', 'Cedar'], ['Modern', 'Black']].flatMap(([group, color]) => COLUMNS[group].map(([id]) => [id, color])));
 
-// The corners, and the two that frame the front door, the same distance from its middle. Closer in, the Grand piers would reach the steps.
-export const PLACES = [1.5, 16.585 - 4.2, 16.585 + 4.2, 31.4];
-const G = 'site', Y = 55.8, FLOOR = -0.3, LOW = FLOOR - 0.02, TOP = 8.5; // from just into the porch floor to the beam. `rise` puts FLOOR at the real porch's height
+// The corners, and the two that frame the front door.
+export const PLACES = [1, 12.58, 20.58, 31.92], Y = 55.9;
+const G = 'site', FLOOR = -0.3, LOW = FLOOR - 0.02, TOP = 8.5; // from just into the porch floor to the beam. `rise` puts FLOOR at the real porch's height
 const LIGHT = 5.9, OUT = 0.02; // height of the lights, and how far their plates sink into the column
 
 // How far out the foremost parts are just below the light, where that is not where the light is.
 const FRONT = { twin: 0.2, cluster: 0.46, frame: 0.4, taperBrick: 0.44, taperStone: 0.44 };
 
-// Draws the four porch columns, then a light on each of the middle two. `lantern(x, y, z)` hangs a light of the style `light` on a face at depth y.
+// Draws the four porch columns and the one at the back porch, `rear` as [x, y, floor], then a light on each of the middle two. `lantern(x, y, z)` hangs a light of the style `light` on a face at depth y.
 // With `number`, the house number goes under the light on the right: `sign(x, y, face)`, where `face` is the front's distance from the middle.
-export function columns(B, style, size, light, lantern, number, sign) {
-  B.section('porch columns', [style, size, light, number], () => {
-    for (const x of PLACES) { const face = column(B, style, size, x); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); if (number && x === PLACES[2]) sign(x, Y, (FRONT[style] ?? face / size) * size); }
+export function columns(B, style, size, light, lantern, number, sign, porch, rear) {
+  B.section('porch columns', [style, size, light, number, porch, rear], () => {
+    column(B, style, size, ...rear); for (const x of PLACES) { const face = column(B, style, size, x, Y, porch); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); if (number && x === PLACES[2]) sign(x, Y, (FRONT[style] ?? face / size) * size); }
   });
 }
 
 // Returns how far the front face is from the middle, at the height of the light.
-function column(B, style, size, x) {
+function column(B, style, size, x, Y, porch) {
   // Every style is drawn at its usual size. These make it wider, and its foot and top taller, and leave the heights between them alone.
-  const marks = [[FLOOR, PORCH], [0.6, PORCH + (0.6 - FLOOR) * size], [2.4, 2.4], [6.5, 6.5], [TOP - 0.8, TOP - 0.8 * size], [TOP, TOP]];
+  const marks = [[FLOOR, porch], [0.6, porch + (0.6 - FLOOR) * size], [2.4, 2.4], [6.5, 6.5], [TOP - 0.8, TOP - 0.8 * size], [TOP, TOP]];
   const rise = (z) => { const i = Math.max(1, marks.findIndex(([q], n) => z <= q || n === marks.length - 1)), [[a, c], [b, d]] = [marks[i - 1], marks[i]]; return c + ((z - a) * (d - c)) / (b - a); };
   const part = (m, a, b, c, d, z1, z2) => B.box(G, m, x + a * size, x + b * size, Y + c * size, Y + d * size, rise(z1), rise(z2));
   const box = (m, h, z1, z2, k = h) => part(m, -h, h, -k, k, z1, z2); // h and k are half widths
@@ -135,7 +134,7 @@ function column(B, style, size, x) {
     },
     brick() { box('pier', 0.56, 0.3, TOP - 0.42); box('pier', 0.62, LOW, 0.3); box('pier', 0.6, TOP - 0.42, TOP - 0.2); box('column', 0.66, TOP - 0.2, TOP); return 0.56; },
     bands() { box('pier', 0.54, 0.4, TOP - 0.3); box('stone', 0.62, LOW, 0.4); for (const z of [2.6, 7]) box('stone', 0.57, z, z + 0.24); box('stone', 0.6, TOP - 0.42, TOP - 0.18); box('column', 0.66, TOP - 0.18, TOP); return 0.54; },
-    stone() { box('ashlar', 0.6, LOW, TOP - 0.2); box('column', 0.68, TOP - 0.2, TOP); return 0.6; },
+    stone() { box('ashlar', 0.667, 0.6, TOP - 0.62); box('stone', 0.73, LOW, 0.6); box('stone', 0.73, TOP - 0.62, TOP - 0.28); box('column', 0.69, TOP - 0.28, TOP); return 0.667; },
     steel() { const h = 0.17; box('column', h, LOW, TOP); box('column', 0.36, LOW, -0.22); box('column', 0.36, TOP - 0.09, TOP); for (const s of [-0.27, 0.27]) for (const t of [-0.27, 0.27]) part('metal', s - 0.03, s + 0.03, t - 0.03, t + 0.03, -0.22, -0.18); return h; },
     frame() {
       const h = 0.4, w = 0.075; for (const a of [-h, h - 2 * w]) for (const b of [-h, h - 2 * w]) part('column', a, a + 2 * w, b, b + 2 * w, LOW, TOP);

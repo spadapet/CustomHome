@@ -43,18 +43,17 @@ const faces = (turn) => { const d = ((Math.round((turn * 180) / Math.PI) % 360) 
 
 // ---- Walls and openings ----
 const rect = (w) => (Array.isArray(w) ? inside(w) : outside(w));
-const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', pocket: 'pocket door', cased: 'open doorway' };
+const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', glassDoors: 'sliding glass doors, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', cased: 'open doorway' };
 const axisOf = (w) => ((Array.isArray(w) ? w[0] === 'y' : w.side === 'N' || w.side === 'S') ? 'y' : 'x');
 const opsOf = (w) => (Array.isArray(w) ? w[5] : w.ops) ?? [];
 const TOWARD = { x: { 1: 'front', '-1': 'rear' }, y: { 1: 'right', '-1': 'left' } }, ALONG = { x: ['left', 'right'], y: ['rear', 'front'] };
 function opening(w, o) {
   const axis = axisOf(w), notes = [];
   if (o.kind === 'window') notes.push(`${o.units} side by side`.replace(/^1 side by side/, '1 unit'), o.opens ? `cranks open: ${o.opens.map((i) => `${i + 1}`).join(' and ')}` : 'fixed');
-  if (o.kind === 'picture') notes.push('3 panes, fixed');
+  if (o.kind === 'picture') notes.push('3 panes, fixed'); if (o.bar) notes.push('doors 6\'-8" high, arched window above');
   if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
   if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}`);
-  if (o.slide) notes.push(`slides toward the ${ALONG[axis][o.slide > 0 ? 1 : 0]}`);
-  if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('strip at the ceiling, no well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
+  if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('high short window with a shallow well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
   if (o.style) notes.push(`style ${o.style}`);
   return [KINDS[o.kind], `${axis} ${span(o.a, o.b)}`, feet(o.b - o.a), num(o.s ?? 0), num(o.h), notes.join('; ')];
 }
@@ -108,7 +107,6 @@ const SPOTS = {
   furnace: ['Furnace', 'Water heater', 'Electric panel', 'Floor drain', 'Sump pit'],
   'rec room': ['Coffee table', 'Side table with a lamp', 'Foosball table', 'Sewing table with a pegboard', 'Dress form', 'Haircut shelf', 'Barber chair'],
   'game table': ['Round card table with a light over it'],
-  'bath 5': ['Tub in a stone deck'],
   'storage room': ['Storage shelves, 18 ft', 'Chest freezer', 'Folding tables'],
   cans: ['Garbage can', 'Recycling can', 'Yard waste can'],
   firewood: ['Firewood rack with a roof'],
@@ -186,8 +184,8 @@ function tables() {
   const share = (c) => [num(c.share * 100), num(c.limit * 100)];
   return {
     levels: table(['Name in the source', 'z in feet', 'What it is'], [
-      ['FLOOR0', num(plan.FLOOR0), 'basement floor'], ['CEIL0', num(plan.CEIL0), 'basement ceiling'], ['GRADE', num(plan.GRADE), 'grass around the house'], ['PAVER', num(plan.PAVER), 'top of the pavers'], ['GARAGE_FLOOR', num(plan.GARAGE_FLOOR), 'garage floor'], ['PORCH', num(plan.PORCH), 'front porch'],
-      ['', '0', 'first floor'], ['CEIL', num(plan.CEIL), 'first floor ceiling'], ['FLOOR2', num(plan.FLOOR2), 'second floor'], ['PLATE2', num(plan.PLATE2), 'second floor ceiling, where the roof starts'], ['', num(m.ridge), 'highest ridge with the default roof, 34 ft above the grass'],
+      ['FLOOR0', num(plan.FLOOR0), 'basement floor'], ['CEIL0', num(plan.CEIL0), 'basement ceiling'], ['GRADE', num(plan.GRADE), 'grass around the house'], ['PAVER', num(plan.PAVER), 'top of the pavers'], ['GARAGE_FLOOR', num(plan.GARAGE_FLOOR), 'garage floor'], ['PORCHES', num(plan.PORCHES), 'both porches'],
+      ['', '0', 'first floor'], ['CEIL', num(plan.CEIL), 'first floor ceiling'], ['FLOOR2', num(plan.FLOOR2), 'second floor'], ['PLATE2', num(plan.PLATE2), 'second floor ceiling, where the roof starts'], ['', num(m.ridge), 'highest ridge with the default roof, 38 ft at most above the grass'],
     ]),
     options: table(['`id`', 'Name in the panel', 'Default', 'Only with'], plan.OPTIONS.map((o) => [`\`${o.id}\``, o.title, o.on ? 'on' : 'off', o.needs ? `\`${o.needs}\`` : ''])),
     choices: table(['Setting', 'Default'], Object.entries(choices).filter(([, v]) => typeof v !== 'object' && typeof v !== 'boolean').map(([k, v]) => [`\`${k}\``, String(v)])),
@@ -203,7 +201,7 @@ function tables() {
     angled: table(['What', 'Value'], [['Point it is turned about', P.angled.pin.map(num).join(', ')], ['Turned by', `${num(P.angled.degrees)}°`], ['Before turning: x', span(P.angled.wall[3], P.angled.wall[4])], ['Before turning: y', span(P.angled.wall[1], P.angled.wall[2])], ...P.angled.wall[5].map((o) => ['Its door before turning', opening(P.angled.wall, o).filter(Boolean).join(', ')]), ['Its ends after turning', [3, 4].map((i) => plan.turned(P.angled, [P.angled.wall[i], (P.angled.wall[1] + P.angled.wall[2]) / 2]).map(num).join(', ')).join(' and ')]]),
     changes: optionChanges(P),
     furniture: rooms(m),
-    other: `With \`sideEgress\` off:\n\n${rooms(measure({ sideEgress: false }), ['Bedroom 5', 'Bedroom 5 closet'])}`,
+    other: `With \`sideEgress\` on:\n\n${rooms(measure({ sideEgress: true }), ['Bedroom 5', 'Bedroom 5 closet'])}`,
     appliances: table(['`id`', 'Model', 'Page', 'x', 'y', 'z'], m.appliances.map((a) => { const p = PRODUCTS[a.id]; return [`\`${a.id}\``, p ? `${p[0]} ${p[1]}` : 'none chosen', p?.[2] ?? '', ...box(a.box)]; })),
     site: table(['What', 'Value'], [
       ['Lot', `x ${span(plan.LOT.left, plan.LOT.right)}, y ${span(plan.LOT.back, plan.LOT.front)}`], ['Sidewalk', `y ${span(...plan.STREET.walk)}`], ['Near curb', `y ${span(...plan.STREET.curb)}`], ['Far curb', `y ${span(...plan.STREET.far)}`], ['Road surface', `z ${num(plan.STREET.road)}`], ['Driveway', `x ${span(...plan.DRIVE)}, from y 47 to the road`],
@@ -225,7 +223,7 @@ function tables() {
 }
 
 function designs() {
-  const plain = DESIGNS.flatMap((g) => g.designs).find((d) => d.name === 'As planned').settings;
+  const plain = DESIGNS.flatMap((g) => g.designs).find((d) => d.name === 'Blueprint').settings;
   return DESIGNS.map((g) => `**${g.group}**\n\n${table(['Design', 'Settings that differ from the defaults'], g.designs.map((d) => [d.name, Object.entries(d.settings).filter(([k, v]) => plain[k] !== v).map(setting).join('; ') || 'none']))}`).join('\n\n');
 }
 

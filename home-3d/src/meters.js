@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { roundedBox, lathed } from './builder.js';
 import { GRADE } from './plan.js';
 
-// On the left wall under the front window. The electric one is nearer the gate, below the half of the window that opens, with the basement's panel behind the wall. That keeps the gas one's vent 3 ft from both.
-const ELECTRIC = 44.1, GAS = 47.95, EYE = 3.5; // the electric company wants the middle of its meter 3'-6" above the ground
+// On the left wall by the library. The electric one is between its window and the front corner. The gas one is low enough to go under the fixed part of the window, which keeps its vent 3 ft from the electric one and from the part that opens.
+const ELECTRIC = 49.4, GAS = 45, EYE = 3.5; // the electric company wants the middle of its meter 3'-6" above the ground
 const turned = (points, n = 32) => lathed(points, n).rotateX(Math.PI / 2); // around the way out from the wall
 
 export function meters(B) {

@@ -33,8 +33,8 @@ function sewing(B, F, s) {
   s.put('apple', new THREE.SphereGeometry(0.13, 12, 8).scale(1, 0.75, 1), 0.72, 1.55, TOP + 0.08); for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.03 + (i % 3) * 0.03; s.beam('steel', [0.72 + Math.cos(a) * r, 1.55 + Math.sin(a) * r, TOP + 0.14], [0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.25], 0.008); s.ball(['pearl', 'lemon', 'denim'][i % 3], 0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.255, 0.014); }
   s.beam('lemon', [-1.3, 1.78, TOP + 0.006], [0.1, 1.86, TOP + 0.006], 0.055, 0.008); F.lamp(s, -1.72, 0.42, TOP, 'brass', 0.85);
 
-  // Fabric rolls in a basket under the left end.
-  B.slim(() => { F.basket(s, -1.8, -1.2, 0.3, 1.2, 0, 0.95); [['rust', -1.62, 0.5], ['sage', -1.38, 0.55], ['denim', -1.6, 0.8], ['cream', -1.38, 0.95]].forEach(([m, u, v], i) => s.rod(m, u, v, 0.3, 1.5 + (i % 3) * 0.16, 0.095, 14)); });
+  // Fabric rolls in a canvas bin under the left end.
+  B.slim(() => { F.basket(s, -1.8, -1.2, 0.3, 1.2, 0, 0.95, 'cream'); [['rust', -1.62, 0.5], ['sage', -1.38, 0.55], ['denim', -1.6, 0.8], ['cream', -1.38, 0.95]].forEach(([m, u, v], i) => s.rod(m, u, v, 0.3, 1.5 + (i % 3) * 0.16, 0.095, 14)); });
 
   // Pegboard with thread, scissors, rulers and hoops, and a shelf of fabric above.
   s.round('casing', -w, w, 0.01, 0.05, 3.55, 5.75, 0.01); s.box('pegboard', -w + 0.07, w - 0.07, 0.05, 0.07, 3.62, 5.68);
@@ -47,7 +47,7 @@ function sewing(B, F, s) {
   for (const [u, z, r, m] of [[0.85, 4.25, 0.3, 'cream'], [1.74, 5.2, 0.17, 'sage'], [1.74, 4.55, 0.17, 'rust']]) { s.put('oak', new THREE.TorusGeometry(r, 0.022, 4, 20), u, 0.11, z); s.put(m, new THREE.CylinderGeometry(r, r, 0.015, 28).rotateX(Math.PI / 2), u, 0.1, z); }
   for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5; s.ball('rust', 0.85 + Math.cos(a) * 0.085, 0.11, 4.25 + Math.sin(a) * 0.085, 0.05); } s.ball('lemon', 0.85, 0.125, 4.25, 0.045);
   s.round('oak', -w, w, 0.01, 1, 6.05, 6.15, 0.01); for (const u of [-1.7, 0, 1.7]) { s.beam('matteBlack', [u, 0.03, 5.8], [u, 0.03, 6.05], 0.06, 0.03); s.beam('matteBlack', [u, 0.03, 5.8], [u, 0.75, 6.04], 0.05, 0.03); }
-  [['denim', 'cream', 'sage'], ['rust', 'linen', 'clay', 'cream'], ['moss', 'sage'], ['charcoal', 'denim', 'cream']].forEach((list, k) => list.forEach((m, i) => s.round(m, -1.92 + k * 0.72, -1.27 + k * 0.72, 0.15, 0.88, 6.15 + i * 0.16, 6.305 + i * 0.16, 0.06))); F.basket(s, 1.08, 1.92, 0.12, 0.9, 6.15, 0.6);
+  [['denim', 'cream', 'sage'], ['rust', 'linen', 'clay', 'cream'], ['moss', 'sage'], ['charcoal', 'denim', 'cream']].forEach((list, k) => list.forEach((m, i) => s.round(m, -1.92 + k * 0.72, -1.27 + k * 0.72, 0.15, 0.88, 6.15 + i * 0.16, 6.305 + i * 0.16, 0.06))); F.basket(s, 1.08, 1.92, 0.12, 0.9, 6.15, 0.6, 'sage');
 }
 
 // Seen from the chair, the needle is at the left and the wheel at the right.

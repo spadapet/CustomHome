@@ -18,7 +18,7 @@ const MORE = [[], [['Guest toilet room', 30.5, 32, 'Guest bath']], [['Master toi
 // Better places than the label to measure a room from, clear of an entry or a wide opening.
 const FROM = { 'Guest room': [30.5, 45], 'Dining area': [23, -2] };
 // Lines that part rooms with no wall between them, as [x1, x2, y1, y2].
-const PARTS = [[[11.58, 11.58, 21.91, 26.41], [16.08, 30.1, 0.91, 0.91]], [[16.08, 16.08, 0.9, 21.84], [16.08, 19.6, 19.34, 19.34], [0.9, 16.08, 21.84, 21.84], [26.17, 26.17, 0.91, 19.4], [26.17, 30.1, 0.91, 0.91]], [[17.34, 17.34, 18.6, 37.1]]];
+const PARTS = [[[11.58, 11.58, 21.91, 26.41], [17.08, 31.1, 0.91, 0.91]], [[17.08, 17.08, 0.9, 21.84], [17.08, 19.6, 19.34, 19.34], [0.9, 17.08, 21.84, 21.84], [27.17, 27.17, 0.91, 19.4], [27.17, 31.1, 0.91, 0.91]], [[17.34, 17.34, 17.9, 37.1]]];
 const EPS = 1e-6, JOIN = 0.03; // walls that meet can stop a hair apart
 
 // Fills each room from its label. Doorways count as wall, so that a room ends at its doors.
@@ -51,7 +51,7 @@ export function measure(choices) {
 function survey(choices) {
   const notes = [], keep = Builder.prototype.note; Builder.prototype.note = (kind, data) => { notes.push({ kind, ...data }); }; const made = record();
   try {
-    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(choices, 54, 34);
+    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(choices, 30, 38);
     const P = house.plan, floors = [0, 1, 2].map((n) => fill(P, n)), rooms = [1, 2, 0].flatMap((n) => floors[n].rooms), windows = [], doors = [];
     for (const [i, { at }] of floors.entries()) {
       const near = (x1, x2, y1, y2, along) => { const x = (x1 + x2) / 2, y = (y1 + y2) / 2; return along === 'x' ? [at(x, y1 - 0.2), at(x, y2 + 0.2)] : [at(x1 - 0.2, y), at(x2 + 0.2, y)]; };

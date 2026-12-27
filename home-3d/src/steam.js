@@ -30,16 +30,16 @@ export function steamShower(B, F) {
   bar(X1, X1 + 0.07, D1, D2, z + OVER, z + OVER + 0.08); if (B.walk) steamVent(B, false, TALL);
 
   // The main shower's head is in the middle of the end wall. Its handle and shelf are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
-  const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, 16.6, LEFT), v = 0.12;
+  const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, Y2 - 1.6, LEFT), v = 0.12;
   r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
   s.box('quartz', 0.5, 1.4, 0.02, 0.06, 3.9, 5); s.box('slatBack', 0.56, 1.34, 0.05, 0.065, 3.96, 4.94); for (const [u, m, k] of [[0.73, 'amber', 0.5], [0.95, 'porcelain', 0.42], [1.17, 'moss', 0.46]]) s.rod(m, u, 0.12, 3.96, 3.96 + k, 0.07);
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
-  const a = spot(X2, 12.45, LEFT), [low, top] = SEATED, at = 4.45;
+  const a = spot(X2, STEAM.seat - 0.6, LEFT), [low, top] = SEATED, at = 4.45;
   a.beam('bronze', [0, v, low], [0, v, top], 0.045); for (const k of [low + 0.1, top - 0.1]) a.beam('bronze', [0, 0.03, k], [0, v, k], 0.06); a.round('bronze', -0.05, 0.05, v - 0.04, v + 0.09, at - 0.06, at + 0.06, 0.02); valve(a, 0.6, 3.85);
   F.handShower(a, 0, v + 0.1, at, [[0, v + 0.12, at - 0.35], [0.08, v + 0.1, 3.3], [0.1, v + 0.06, 2.4], [0, 0.12, 2.15], [-0.2, 0.05, 2.4]]); a.round('bronze', -0.27, -0.13, 0.03, 0.06, 2.33, 2.47, 0.02);
   // The steam outlet, and its control beside the seat.
   const o = spot(STEAM.outlet, Y2, REAR); o.round('bronze', -0.17, 0.17, 0.03, 0.1, 0.62, 0.88, 0.02); o.box('dark', -0.12, 0.12, 0.09, 0.103, 0.645, 0.67);
-  const c = spot(X2, 13.05, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
+  const c = spot(X2, STEAM.seat, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
 
   // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid.
   if (!B.walk) { B.poly(G, 'wallTile', [[X1, Y1, z + TALL], [X2, Y1, z + LOW], [X2, Y2, z + LOW], [X1, Y2, z + TALL]]); return; }
@@ -75,7 +75,7 @@ export function steamVent(B, open, tall = STEAM.high) {
 
 // The steam generator, on the wall of the storage closet behind the shower, 17" x 18" x 8" with 12" clear at both ends and above. Pipes go to the shower's wall on the left.
 export function steamGenerator({ spot, basket, note }) {
-  const s = spot(28.09, 15.72), W = 3.5, u = W / 2, w = 17 / 24, low = 4.3, top = low + 1.5, deep = 7.875 / 12;
+  const s = spot(28.09, 14.67), W = 3.5, u = W / 2, w = 17 / 24, low = 4.3, top = low + 1.5, deep = 7.875 / 12;
   note('generator', { at: s.X(u, 0.4), w: w * 2, h: top - low, d: deep, side: u - w });
   s.box('board', u - 0.85, u + 0.85, 0.005, 0.05, low - 0.1, top + 0.1); s.round('stainless', u - w, u + w, 0.05, 0.05 + deep, low, top, 0.02); s.box('dark', u - 0.3, u + 0.3, 0.05 + deep, 0.055 + deep, top - 0.45, top - 0.2); s.box('moss', u + 0.42, u + 0.5, 0.05 + deep, 0.056 + deep, top - 0.36, top - 0.28);
   const pipe = (m, k, ...p) => { for (let i = 1; i < p.length; i++) s.beam(m, p[i - 1], p[i], k); };

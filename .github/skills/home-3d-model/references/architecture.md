@@ -4,11 +4,12 @@ Check the source when a number matters; it wins over this page.
 
 ## Plan (`plan.js`)
 
-- Constants: `FLOOR2` about 10.27, `CEIL` 9, `PLATE2` about 19.27, `GRADE` -1.9,
-  `GARAGE_FLOOR` -1.75, `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
+- Constants: `FLOOR2` about 10.27, `CEIL` 9, `PLATE2` about 19.27, `GRADE` -2,
+  `GARAGE_FLOOR` -1.9, `PORCHES` -0.5 and `FLUSH` -0.04 (tops of the porches), `HEEL` 0.51 (roof edge above the wall), `BAY` 0.17 (how far
+  the front gables stand out), `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
   to 56, front wall y 52, garage front y 47, porch to y 57.
 - `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
-  `bay3, bay4, bay5` (dormers), `laundry` (inside x range of its bay), `garage`, `closet`, `living`, `windows` and
+  `bay3, bay4, bay5` (front gables), `blank` (the walls drawn without brick), `porch` and `porch0`, `garage`, `closet`, `living`, `windows` and
   offsets: `m` is how far the mud room wall moved, `d` the dining room, `sink`
   the kitchen sink, `dz` is -1 when the dining room is deeper.
 - Outside wall: `{ side: N left | S right | E rear | W front, f, a, b, e0, e1,
@@ -18,7 +19,7 @@ Check the source when a number matters; it wins over this page.
 - `angled` is the one wall that is not square, at the master bedroom door. Its `wall` is laid out along x and turned around `pin`; `turned()` gives
   a plan point on it. `house.js`, `doors.js`, `baseboards.js`, `flooring.js` and `measure.mjs` each treat it on their own.
 - Openings: `win(a, b, units, sill, head)`, `picture`, `sash`,
-  `door(a, b, hinge, swing)`, `pocket(a, b, slide)` (1 slides toward b), `pair(a, b, swing, glass)`, `cased`, and
+  `door(a, b, hinge, swing)`, `pair(a, b, swing, glass)`, `cased`, and
   `opens(window, units)` for cranks. `continued: true` keeps a window that spans
   two floors from being counted twice. Side-by-side units count separately.
 - Code that depends on list position: `living.js` uses the first two windows of
@@ -28,10 +29,10 @@ Check the source when a number matters; it wins over this page.
 
 These have their own coordinates. Check them after moving a wall:
 
-- `house.js`: floor slabs and tile, the main roof blocks (`main` in `roof`),
-  lawn, porch and stairs
-- `kitchen.js`: the openings in its cabinet runs. The kitchen is drawn for the
-  78" mud room and then slid with `right`, so its numbers are not final positions.
+- `roofs.js`: the upper roof's blocks (`MAIN`, `MIDDLE`, `WING`) and the low roofs
+- `house.js`: floor slabs and tile, lawn, porch and stairs
+- `kitchen.js`: the openings in its cabinet runs. The kitchen is slid with `right`
+  when the mud room is wider.
 - `gutters.js`: the eaves, and downspouts placed clear of windows, doors and shrubs
 - `rooms.js` and `living.js`: most furniture
 - `baseboards.js`: `STEPS`, `TILED` (first list is the first floor, second the
@@ -88,16 +89,16 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, wideLaundry, deck, shortEave, dropSteps, undermount,
-  fridgePair, wrapWalk, insetSteps, pebblePorch, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
+- `OPTIONS` (in `plan.js`) ids: grids, allBrick, dining, stairWindow, bathWindow, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
+  undermount, fridgePair, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
-- Upper roof: the front block and the wider back rise at the chosen angle on every side. When that would pass
-  the height limit they stop at `knee`, and a 3:12 top (`cap` as steep) goes on to the ridge at the limit. The
-  wing over the garage has a steep end, and one slope with no bend from its eaves to its lower ridge.
-- A gable's slope is the smaller of the chosen slope and what lets its ridge meet the roof behind it, within
-  11 ft on the main roof. The ridge runs back until it does, and ends in a small hip,
-  because near a corner it stands above the main roof's side. An angle or height change
+- Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They rise at the chosen angle from both eaves. When that would pass
+  the height limit they bend at `knee`, and a 3:12 top goes on to the ridge at the limit. The wing over the garage has its own lower ridge. `frontGable` draws
+  the three front ones and their valleys.
+- Low roofs: `porch`, `shed` (garage), `hipped` (rear and `diningRoof`) and `deck`.
+- `P.blank` is the skin of the walls the elevations leave blank: lap siding, thinner than brick, with `trimLap` where it meets it; `allBrick` clears it.
+- A front gable rises 12:12, or at the chosen slope if that is steeper, but no more than lets its ridge meet the roof behind it. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
   not redraw. The porch, garage, dining room and other low roofs keep their own
@@ -117,7 +118,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `basement.js`: everything below the house except its walls, stairs and doors, which are drawn with
   the other floors' in `house.js` and `doors.js`. Groups `f0`, `cap0` and `furn0`; the Basement button shows only those. Joists, ducts and
   ceilings are in `lids`, so they appear only during a walk.
-- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` off removes one; `slits` in `plan.js` are the windows without wells). `holes` cuts them out of the lawn and the pavers; the
+- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` changes one; `slits` in `plan.js` are the high windows, whose wells are shallow and have no ladder). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`), or is split around them and `BED_WELL` (`layout` in `garden.js`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
 - `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio at either height, and the heater in the porch ceiling (`roofLow`).
 - `firewood.js`: the firewood rack and its split logs, also in group `base`. Each log takes the space nearest its middle, so none overlap.
@@ -125,7 +126,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
   during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and
   `SIDE_WALK` the width of the left walkway. `notch(size)` in `house.js` is the cut in the porch for its side steps, which ends short of the corner column.
-  `PORCH` in `plan.js` is the height of the front porch; its steps, columns, chairs and mailbox follow it.
+  `P.porch` is the height of the front porch and `P.porch0` of the back one; the front one's steps, columns, chairs and mailbox follow it.
 - `lot.js`: the lawn (group `ground`), and the lot line, sidewalk, curbs and road (`base`). `LOT`, `STREET` and `DRIVE` in `plan.js`
   hold their places. The Top view fits the whole lot and the sidewalk.
 
@@ -261,11 +262,11 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   walls, window trim, baseboards and doors.
 - `columns.js`: each drawing returns how far its front face is from the middle at
   z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors. Styles are drawn at regular size, and `rise` and
-  `COLUMN_SIZES` widen them, stretch the foot and cap, and stand them on `PORCH`. Grand piers may be no wider, or they reach the porch's edge.
+  `COLUMN_SIZES` widen them, stretch the foot and cap, and stand them on `P.porch`. Grand piers may be no wider, or they reach the porch's edge.
   `PLACES` holds where they stand, which the porch roof's arch follows.
 - `windowtrim.js`: one drawing per style, in sections 'window trim 1' and 'window trim 2'
   so a new style redraws nothing else. Stay within `SIDE`, `HEAD` and `FOOT` of the
-  opening: the patio door, porch roof and garage roof leave no more. Each brick is its
+  opening: the patio doors, porch roof and garage roof leave no more. Each brick is its
   own block with one of 64 tones. The stair window is drawn once per floor and cut
   where they meet. `SUITS` holds the "Suits the style" colors, and painting the
   house brick repaints the trim too.

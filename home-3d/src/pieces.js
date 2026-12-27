@@ -79,7 +79,7 @@ export function pieces(B, G, base, style) {
     for (let u = u1; u < u2 - 0.05;) { const w = Math.min(0.07 + r() * 0.11, u2 - u), h = tall * (0.72 + r() * 0.28); s.box(COVERS[Math.floor(r() * COVERS.length)], u + 0.004, u + w - 0.004, v - deep, v - r() * 0.06, z, z + h); u += w; }
   }
   function stack(s, u, v, z, r, n = 3, k = 1) { for (let i = 0; i < n; i++) { const g = new THREE.BoxGeometry(0.72 * k, 0.09, 0.52 * k).rotateY((r() - 0.5) * 0.4); s.put(COVERS[Math.floor(r() * COVERS.length)], g, u, v, z + 0.045 + i * 0.092, false); } }
-  function basket(s, u1, u2, v1, v2, z, h, m = 'basket') { s.round(m, u1, u2, v1, v2, z, z + h, 0.07); s.round('slatBack', (u1 + u2) / 2 - 0.16, (u1 + u2) / 2 + 0.16, v2 - 0.01, v2 + 0.012, z + h * 0.68, z + h * 0.82, 0.01); }
+  function basket(s, u1, u2, v1, v2, z, h, m = 'charcoal') { s.round(m, u1, u2, v1, v2, z, z + h, 0.07); s.round('slatBack', (u1 + u2) / 2 - 0.16, (u1 + u2) / 2 + 0.16, v2 - 0.01, v2 + 0.012, z + h * 0.68, z + h * 0.82, 0.01); }
   function folded(s, u, v, z, w, d, n, r, set = CLOTHES) { for (let i = 0; i < n; i++) s.round(set[Math.floor(r() * set.length)], u - w / 2, u + w / 2, v - d / 2, v + d / 2, z + i * 0.13, z + i * 0.13 + 0.125, 0.045); }
   function shoes(s, u, v, z, m) { for (const d of [-0.17, 0.17]) { s.round(m, u + d - 0.14, u + d + 0.14, v - 0.42, v + 0.42, z, z + 0.16, 0.05); s.round(m, u + d - 0.13, u + d + 0.13, v - 0.42, v - 0.02, z + 0.1, z + 0.34, 0.05); } }
   function vase(s, u, v, z, k = 0.5, tall = 0.9, n = 4) { S.vase(...s.X(u, v), s.up(z), k, tall, n); }
@@ -117,7 +117,7 @@ export function pieces(B, G, base, style) {
     S.box('rugEdge', x1, x2, y1, y2, base + 0.021, base + 0.04);
     const long = x2 - x1 > y2 - y1; B.decal(G, 'rug', [[x1, y2, 0, 0], [x2, y2, 1, 0], [x2, y1, 1, 1], [x1, y1, 0, 1]].map(([x, y, u, v]) => ({ p: [x, y, base + 0.045], uv: long ? [v, u] : [u, v] })));
   }
-  function tree(x, y, tall = 5.2, pots = 'basket') { // potted olive tree
+  function tree(x, y, tall = 5.2, pots = 'charcoal') { // potted olive tree
     const r = dice(Math.round(x * 7 + y * 3) + 5), s = spot(x, y); s.lathe(pots, 0, 0, 0, [[0.001, 0], [0.5, 0], [0.62, 0.35], [0.58, 1.05], [0.52, 1.05], [0.5, 0.9], [0.001, 0.9]]);
     s.beam('walnut', [0, 0, 0.9], [0.05, 0.04, tall * 0.62], 0.09);
     for (let i = 0; i < 9; i++) {

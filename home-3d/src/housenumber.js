@@ -5,7 +5,7 @@ import { PLACES } from './columns.js';
 // Where the house number can go.
 export const NUMBER_PLACES = { none: 'None', door: 'Above the front door', beside: 'Beside the front door', arch: 'On the porch arch', column: 'On a porch column', garage: 'Above the garage doors', between: 'Between the garage doors', light: 'Under the garage light', post: 'Stone post by the walk' };
 const VIEWS = {
-  door: [[16.585, 52, 8.2], [16.585, 68, 5]], beside: [[13.4, 52, 5.2], [15.4, 63, 5]], arch: [[16.585, 57.8, 9.4], [16.585, 74, 6]], column: [[PLACES[2], 56, 4.6], [19.4, 67, 4.8]],
+  door: [[16.585, 52, 8.2], [16.585, 68, 5]], beside: [[13.4, 52, 5.2], [15.4, 63, 5]], arch: [[16.585, 57, 9.4], [16.585, 74, 6]], column: [[PLACES[2], 56, 4.6], [19.4, 67, 4.8]],
   garage: [[44.46, 47, 6.4], [44.46, 66, 5]], between: [[44.46, 47, 3.9], [44.46, 58, 4.4]], light: [[54.6, 47, 4], [52.6, 59, 4.2]], post: [[31.9, 65.5, 0], [29.5, 77, 3]],
 };
 export const numberView = (place) => { const [at, from] = VIEWS[place] ?? VIEWS.door; return { id: 'numberPlace', level: 'all', at, from }; };
@@ -50,7 +50,7 @@ export function houseNumber(B, P, { numberPlace: place, houseNumber: text, front
     ({
       door: () => plate(B, 'f1', text, 16.585, 52, (h + 0.25 + 9.42) / 2, 6 * INCH),
       beside: () => plate(B, 'f1', text, 13.2, 52, 5.4, 4 * INCH, true),
-      arch: () => plate(B, 'roofLow', text, 16.585, 57.82, 10.1, 4 * INCH),
+      arch: () => plate(B, 'roofLow', text, 16.585, 57.02, 10.29, 4 * INCH),
       garage: () => plate(B, 'f1', text, middle, 47, 7.45, 8 * INCH),
       between: () => plate(B, 'f1', text, middle, 47, GARAGE_FLOOR + 5.6, 4 * INCH, true),
       light: () => plate(B, 'f1', text, (c + 56.2) / 2, 47, GARAGE_FLOOR + 5.25, 4 * INCH),

@@ -4,10 +4,10 @@ const TALL = 8 / 12, DEEP = 0.033, SHOE = [0.5 / 12, 0.68 / 12], CASING = 3.5 / 
 const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landing height, and the stairs as [x1, x2, y1, y2]
 
 // Tiled showers and the tub, which have no baseboard. Match these to rooms.js and basement.js.
-const CELLAR = [[0.92, 7.1, 40.05 - 32 / 12, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement tub and the unfinished room
+const CELLAR = [[0.92, 7.1, 37.1, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement shower and the unfinished room
 const TILED = [
   [[20, 23, 29.25, 34.42]],
-  [[17.34, 23.67, 15.35, 18.35], [23.67, 27.67, 11.4, 18.35], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 17.95, 20.95]],
+  [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 17.92, 20.92]],
 ];
 
 // Inside faces of a floor's walls, found on a grid made from the walls' own edges, so any change to the plan is followed.

@@ -4,7 +4,7 @@ import { LOT } from './plan.js';
 // How much of the lot is covered, seen from straight above, measured from the drawn house so it follows every option.
 // Birmingham's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31: buildings 30% of the lot, not counting open porches, bays, and eaves up to 2 ft;
 // open space at least 40%, so roofs and paving 60%; and at least 65% of the front yard planted.
-const LIMITS = { buildings: 0.3, hard: 0.6, front: 0.35 }, EAVE = 2, FRONT = 52, GARAGE = 47, STEP = 0.1;
+const LIMITS = { buildings: 0.3, hard: 0.6, front: 0.35 }, FRONT = 52, STEP = 0.1;
 export const PAVING = /^(yard|patio|garden path|garden|air conditioners): (drive|walk|ashlar|stone|concrete\w*)$/;
 const INDOORS = /^(stairs: |(floors|walls [12]): (brick|wood|tile|plaster|concrete\w*)$)/;
 
@@ -32,12 +32,10 @@ function covered(meshes, { x1 = LOT.left, x2 = LOT.right, y1 = LOT.back, y2 = LO
 export function coverage(house) {
   const lot = (LOT.right - LOT.left) * (LOT.front - LOT.back), { roof, roofLow, base, site, f1 } = house.groups, named = (test, ...groups) => groups.flatMap((g) => g.children).filter((m) => test.test(m.name));
   const over = named(/: (shingle|shingleLow)$|^garage roof/, roof, roofLow), hard = [...over, ...named(PAVING, base, site)];
-  // The garage roof reaches 5 ft past the doors unless `shortEave` is on, so what is more than an eave counts as building.
-  const awning = covered(over.filter((m) => m.name.startsWith('garage roof')), { x1: 33, x2: 56, y1: GARAGE + EAVE, y2: FRONT });
   const line = (area, whole, limit) => ({ area, share: area / whole, limit, over: limit !== undefined && area / whole > limit });
   return {
     roof: line(covered(over), lot),
-    buildings: line(covered(named(INDOORS, f1)) + awning, lot, LIMITS.buildings),
+    buildings: line(covered(named(INDOORS, f1)), lot, LIMITS.buildings),
     hard: line(covered(hard), lot, LIMITS.hard),
     front: line(covered(hard, { y1: FRONT }), (LOT.right - LOT.left) * (LOT.front - FRONT), LIMITS.front),
   };

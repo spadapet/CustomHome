@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CX, CY } from './builder.js';
-import { BRICK, GRADE, PATIO } from './plan.js';
+import { BRICK, GRADE, PATIO, STOOP } from './plan.js';
 import { PAVED, STRIP } from './fence.js';
 import { dice } from './shapes.js';
 import { BED_WELL } from './wells.js';
@@ -11,7 +11,7 @@ import { diningWall, units } from './airconditioners.js';
 const G = 'base', END = 54.6, OUTER = -9.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24;
 // The bed at the corner runs from `START` to `END`, short of the downspout, and the one beside the dining room ends at `NEAR`. `FRONT` is their front edge.
 const layout = (P) => ({ START: units(P).end + 1, ...(P.sideEgress ? { FRONT: -6.5 } : { FRONT: -4.75, NEAR: BED_WELL.a - 0.35 }) });
-const place = (P) => ({ wall: diningWall(P), face: -4.67 - BRICK + P.dz, steps: PATIO.x - P.d + 0.34 + (P.lowPatio ? 0 : 2.4) }); // side and back of the dining room, and the foot of the patio steps
+const place = (P) => ({ wall: diningWall(P), face: -4.67 - BRICK + P.dz, steps: PATIO.x - P.d + 0.34 + (P.lowPatio ? 0 : 2 * STOOP.tread) }); // side and back of the dining room, and the foot of the patio steps
 export const garden = (P) => { const { START, NEAR, FRONT } = layout(P), { wall, face } = place(P); return { beds: [...(NEAR ? [NEAR - wall] : []), END - START], deep: -FRONT, path: FRONT - OUTER, beside: face - OUTER }; };
 
 const slab = (B, mat, shape, z1, z2) => { const g = new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 16 }); g.rotateX(Math.PI / 2); g.translate(-CX, z2, -CY); B.add(G, mat, g); };

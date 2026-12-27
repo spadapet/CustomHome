@@ -26,7 +26,7 @@ import { createSettings, stored, store } from './settings.js';
 import { DESIGNS } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true, grid: false };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', roofAngle: 30, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -81,7 +81,7 @@ function paint(part, i) {
   if (part === 'brick') $('#brick-row span').textContent = state.options.siding === 'brick' ? 'Brick' : 'Siding'; if (part === 'shingle') $('#shingle-row span').textContent = state.options.roofing === 'shingles' ? 'Roof shingles' : 'Roof color';
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
   if (part === 'brick') { paintDormers(); paint('windowTrim', state.colors.windowTrim ?? 0); }
-  if (part === 'roofTrim') { paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
+  if (part === 'roofTrim') { materials.siding(swatch(c)); paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
 }
 
 // Dormer colors are kept by name for each kind of material, so a color comes back when its material does.
@@ -230,7 +230,7 @@ function designButton(what) {
   if (what === 'save' || what === 'cancel') nameDesign(what === 'save');
   if (what === 'delete') {
     const d = mine.find((e) => e.name === picked); if (!saveMine((all) => all.filter((e) => e.name !== d.name))) return;
-    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : { name: 'As planned', settings: {} }); $('[data-design=undo]').focus();
+    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : { name: 'Blueprint', settings: {} }); $('[data-design=undo]').focus();
   }
   if (what === 'undo') { const d = removed; if (saveMine((all) => [...all.filter((e) => e.name !== d.name), d])) { removed = null; pickDesign(d); $('[data-design=delete]').focus(); } }
 }

@@ -7,7 +7,9 @@ const RIM = 0.35, TOP = GRADE + 0.1;
 const RIGHT = 56, well = (side, a, b) => ({ side, a, b, out: 3.4, sill: 3.5, ladder: true }); // `RIGHT` is the brick of the right wall
 const REC = well('N', 2, 7.25), SIDE = well('S', 2.2, 7.7);
 export const BED_WELL = well('E', 36, 41.5); // of the bedroom, in the vegetable garden, unless its window is on the side
-export const wellsOf = (P) => [...(P.recEgress ? [REC] : []), P.sideEgress ? SIDE : BED_WELL];
+// Shallow ones at the short high windows.
+const shallow = (m) => ({ side: 'N', a: m - 1.8, b: m + 1.8, out: 1.9, sill: GRADE - 1.5 - FLOOR0, ladder: false }), LIVING = shallow(4.665), BATH = shallow(35.325);
+export const wellsOf = (P) => [P.recEgress ? REC : LIVING, BATH, P.sideEgress ? SIDE : BED_WELL];
 const place = (side, u, v) => ({ N: [-v, u], E: [u, -v], S: [RIGHT + v, u] })[side]; // u runs along the wall, v out from it
 
 // Outlines to cut from the ground, up to `edge` at the house.

@@ -56,10 +56,11 @@ function dormerWalls({ plan: P, groups: { roof } }, d, kinds, roofs) {
 export const stones = (house, { dormer }) => Object.entries(dormerWalls(house, dormer, STONES, lowRoofs(house))).filter(([, area]) => area > 1).map(([style, area]) => ({ style, area, count: Math.round((area * STONES[style] * EXTRA) / 10) * 10 }));
 
 export function bricks(house, { siding, dormer }) {
-  const { plan: P, groups: { f1, roofLow, site } } = house, roofs = lowRoofs(house), area = dormerWalls(house, dormer, PER_FOOT, roofs), add = (style, a) => (area[style] = (area[style] ?? 0) + a);
+  const { plan: P, groups: { f1, roof, roofLow, site } } = house, roofs = lowRoofs(house), area = dormerWalls(house, dormer, PER_FOOT, roofs), add = (style, a) => (area[style] = (area[style] ?? 0) + a);
   if (siding === 'brick') {
     add('brick', sum(P.ext1.map((w) => face(w, BRICK, 0, LOW, CEIL))) + sum(P.ext2.filter((w) => !w.skin).map((w) => face(w, BRICK, FLOOR2, w.bottom ?? CEIL, PLATE2, roofs))));
     add('brick', sum(named(roofLow, /: brick$/).filter(({ n }) => n[0] > 0.9).map((f) => f.area))); // ends of the lower roofs, and the deck's curb
+    add('brick', sum(named(roof, /: brick$/).map((f) => f.area))); // the main roof's gables
     add('brick', sum(named(f1, /^porch: brick$/).filter(({ n }) => Math.abs(n[1]) > 0.9).map((f) => f.area))); // sides of the fireplace; its front stands for the wall behind it
   }
   // Brick columns. Two sides share the brick at each corner, which matters on something this narrow.

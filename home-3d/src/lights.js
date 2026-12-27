@@ -73,8 +73,8 @@ function floodlight(B, group, [x, y, z], side, aside, down) {
 
 // By the patio door, and floodlights at the rear, on the left side under the stair window, between its two cameras, over the garage's side door, and between the kitchen and prep kitchen windows.
 export function rearLights(B, P, style) {
-  const [family, door] = P.ext1[1].ops, dining = P.ext1[3], back = P.ext1[5], sideDoor = P.ext1[6].ops.find((o) => o.kind === 'slabDoor');
-  B.section('porch light', [family, door, style], () => lantern(B, 'f1', style, (family.b + door.a) / 2, -0.01, 6.05, -1, 0.65)); // smaller, to fit between the trim of the window and the door
+  const [door] = P.ext1[1].ops, dining = P.ext1[3], back = P.ext1[5], sideDoor = P.ext1[6].ops.find((o) => o.kind === 'slabDoor');
+  B.section('porch light', [door, dining, style], () => lantern(B, 'f1', style, (door.b + dining.a - BRICK) / 2, -0.01, 6.05, -1, 0.65)); // smaller, to fit between the doors and the corner
   // Beside the dining room's window, at the end by the patio. There is too little wall above it.
   B.section('floodlights', [dining, back, sideDoor], () => {
     floodlight(B, 'f1', [(dining.a - BRICK + dining.ops[0].a) / 2, dining.f - BRICK, 8], 'E', 42, 32);

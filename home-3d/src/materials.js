@@ -281,6 +281,7 @@ export function createMaterials(aniso, env) {
     headlamp: std({ color: 0xf2f6f8, emissive: 0xdfeaf2, emissiveIntensity: 0.45, roughness: 0.2 }), taillamp: std({ color: 0xa81812, emissive: 0x8a0d08, emissiveIntensity: 0.4, roughness: 0.25 }), caliper: std({ color: 0x1f5fae, roughness: 0.4 }), led: std({ color: 0x4fd08a, emissive: 0x38c878, emissiveIntensity: 1 }),
     shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
+  { const [picture, ft] = siding('lap', null, 'paint'); M.trimLap = std({ map: tex(picture, ft, aniso), roughness: 0.9, side: THREE.DoubleSide }); }
   // Kitchen
   const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), OAK = '#92765a', grain = oak(OAK), veined = quartzite('#d3c6ae'), across = tex(grain, [4, 8], aniso);
   across.rotation = Math.PI / 2;
@@ -301,7 +302,7 @@ export function createMaterials(aniso, env) {
   M.shrub.side = THREE.DoubleSide;
   // Living room
   const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);
-  const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45), rattan = weave('#a07a4e', 12, 12, 1.25);
+  const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45);
   M.mulch = mapped('#4b3526', '#d8d8d8', rough, [2, 2], { roughness: 1 });
   for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
   Object.assign(M, {
@@ -313,7 +314,7 @@ export function createMaterials(aniso, env) {
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }), candle: tinted('#e9dcc0', { roughness: 0.6 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),
     knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), stripe: mapped('#ffffff', '#ffffff', stripes(), [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),
-    woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), basket: mapped('#ffffff', '#ffffff', rattan, [0.8, 0.8], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
+    woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
     pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
     beamWood: std({ map: across, color: over(new THREE.Color('#b8946a'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.6 }), ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
@@ -391,6 +392,7 @@ export function createMaterials(aniso, env) {
       M.plaster.map = map; flat('plaster', c.hex, map ? BASE : '#ffffff');
     } else paintable([part], '', 0, c);
   };
+  M.siding = (hex) => M.trimLap.color.copy(over(new THREE.Color(hex), new THREE.Color(BASE)).multiply(TINT)); // of the walls that the blueprint shows without brick
   M.tone = (part, c) => { paintable([part], part + 'Shade', 0.4, c); if (c.roof) M[part].color.copy(M.trim.color); };
   // Covers the dormer walls ('clad', 'cladLeft', 'cladMiddle') or gables ('gable') with a drawn material, in an entry from its color list.
   const drawn = new Map(), COVERED = ['clad', 'cladLeft', 'cladMiddle', 'gable'];

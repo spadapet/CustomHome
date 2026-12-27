@@ -202,7 +202,7 @@ export function living(B, P, o) {
   function tree() {
     const x = 2.78, y = 2.78, foot = 0.85, top = 7.5, wide = 1.72, r = dice(41), turn = 2.39996; // golden angle, so nothing lines up
     const reach = (z) => wide * ((top - z) / (top - foot)) ** 0.88, at = (a, q, z) => [x + Math.cos(a) * q, y + Math.sin(a) * q, z];
-    lathe('basket', x, y, 0, [[0.001, 0], [0.92, 0], [0.76, 0.62], [0.72, 0.62], [0.72, 0.5], [0.001, 0.5]]); rod('walnut', x, y, 0.4, foot + 0.2, 0.12); rod('pineDark', x, y, foot, top - 0.2, 0.05);
+    lathe('walnut', x, y, 0, [[0.001, 0], [0.92, 0], [0.76, 0.62], [0.72, 0.62], [0.72, 0.5], [0.001, 0.5]]); rod('walnut', x, y, 0.4, foot + 0.2, 0.12); rod('pineDark', x, y, foot, top - 0.2, 0.05);
     lathe('pineDark', x, y, foot - 0.1, [[0.001, 0], [wide * 0.62, 0.12], [0.001, top - foot - 0.25]]);
     const n = 430; // each branch is two crossed sheets, plus a drooping tip that faces outward
     for (let i = 0; i < n; i++) {
@@ -237,10 +237,10 @@ export function living(B, P, o) {
     }
   }
 
-  // Basket of blankets beside the fire.
+  // Felt bin of blankets beside the fire.
   function blankets() {
     const bx = 1.72, by = c + 4.47 + (o.fireplace === 'plaster' ? 0.92 : 0.4);
-    lathe('basket', bx, by, 0, [[0.001, 0], [0.5, 0], [0.6, 0.25], [0.6, 0.95], [0.55, 0.98], [0.54, 0.3], [0.001, 0.28]]);
+    lathe('charcoal', bx, by, 0, [[0.001, 0], [0.5, 0], [0.6, 0.25], [0.6, 0.95], [0.55, 0.98], [0.54, 0.3], [0.001, 0.28]]);
     for (const [m, dy, z] of [['knit', -0.2, 0.62], ['rust', 0.05, 0.68], ['cream', 0.27, 0.6]]) { const g = cushion(0.78, 0.95, 0.24, 0.1, 0.03); g.rotateX(dy * 0.3); put(m, g, bx, by + dy, z + 0.1); }
   }
 

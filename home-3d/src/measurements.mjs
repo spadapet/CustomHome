@@ -39,10 +39,10 @@ const typeName = (type) => TYPES.find(([t]) => t === type)[1];
 const sashSize = (s) => by(s.wide, s.high) + (s.front ? ' for all three' : ''); // the three front windows are one wide frame
 
 // ---- Doors ----
-const DOOR = { entry: 'Front double door', glassDoor: 'Glass patio door', slabDoor: 'Garage side door', garage: 'Garage door', door: 'Single door', pair: 'Double door', pocket: 'Pocket door', cased: 'Open doorway, no door' };
+const DOOR = { entry: 'Front double door', glassDoor: 'Glass patio door', glassDoors: 'Sliding patio doors', slabDoor: 'Garage side door', garage: 'Garage door', door: 'Single door', pair: 'Double door', cased: 'Open doorway, no door' };
 const doorName = (d) => (d.kind === 'pair' && d.glass ? 'Double glass door' : DOOR[d.kind]);
-const doorSize = (d) => by(d.b - d.a, d.kind === 'entry' ? 8 : d.h - d.s);
-const beyond = (d, room) => d.rooms.find((r) => r !== room)?.name ?? (d.kind === 'glassDoor' ? 'Patio' : 'Outside');
+const doorSize = (d) => by(d.b - d.a, d.kind === 'entry' ? d.bar ?? 8 : d.h - d.s);
+const beyond = (d, room) => d.rooms.find((r) => r !== room)?.name ?? (d.kind.startsWith('glassDoor') ? 'Patio' : 'Outside');
 
 // ---- Cabinets ----
 const STANDARD = 3 / 12;
@@ -136,13 +136,13 @@ ${facts([
     ['Flooring', Object.entries({ hardwood: 'hardwood', bath: 'bathroom tile', tile: 'other tile (mud room, laundry and mechanical room)', vinyl: 'luxury vinyl in the basement' }).map(([k, name]) => `${Math.round(m.flooring[k]).toLocaleString('en-US')} sq ft ${name}`).join(', ') + '. Floor only, with what is under cabinets and tubs, without stairs or cutting waste.'],
     ['House, outside of brick', `${by(wide, deep)}, plus the dining room and dormers`],
     ['Windows', `${glass.length}: ${list(TYPES.map(([t, name]) => `${glass.filter((s) => s.type === t).length} ${name.toLowerCase()}`))}`],
-    ['Doors', `${real.length}, all ${feet(8)} high, and ${count(m.doors.length - real.length, 'open doorway')}`],
+    ['Doors', `${real.length}, all ${feet(8)} high except the front door, and ${count(m.doors.length - real.length, 'open doorway')}`],
     ['Cabinets', `${boxes.length}, not counting closets or cubbies`],
     ['Ceilings', `${feet(CEIL)} on all three floors, ${feet(CEIL - GARAGE_FLOOR)} in the garage`],
     ['Floor to floor', feet(m.FLOOR2, 4)],
     ['Stairs', `${stairs.risers} steps, ${inch(stairs.rise)} rise, ${inch(stairs.run)} run, ${feet(stairs.wide)} wide`],
     ['First floor above the ground', inch(-GRADE)],
-    ['Roof', `54&deg; slope, top ${feet(m.ridge - GRADE)} above the ground`],
+    ['Roof', `30&deg; slope, top ${feet(m.ridge - GRADE)} above the ground`],
     ['Walls', `${inch(STUD + BRICK)} thick outside with brick, ${inch(0.42)} inside`],
     ['Trim', '8" baseboards, 3 1/2" around doors'],
   ])}

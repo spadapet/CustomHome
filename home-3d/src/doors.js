@@ -28,9 +28,9 @@ function moving(B, P) {
 // Opens a door part way, from 0 (closed) to 1.
 const turn = new THREE.Matrix4(), back = new THREE.Matrix4();
 export function openDoor({ leaves }, t) {
-  for (const { meshes, pin, axis, turn: angle, roll, move } of leaves) {
+  for (const { meshes, pin, axis, turn: angle, roll } of leaves) {
     if (roll) { meshes.forEach((m) => rollUp(m, roll, t)); continue; }
-    if (move) turn.makeTranslation(move.x * t, move.y * t, move.z * t); else turn.makeRotationAxis(axis, angle * t).setPosition(pin).multiply(back.makeTranslation(-pin.x, -pin.y, -pin.z));
+    turn.makeRotationAxis(axis, angle * t).setPosition(pin).multiply(back.makeTranslation(-pin.x, -pin.y, -pin.z));
     for (const m of meshes) { m.matrix.copy(turn); m.matrixWorldNeedsUpdate = true; }
   }
 }
@@ -63,20 +63,10 @@ function hinges(B, group, at, z, h, thick) {
   }
 }
 
-// A pocket door runs in the middle of its wall. Open, its edge still shows by half an inch.
-function sliding(B, group, axis, c1, c2, { a, b, h, slide }, base, open) {
-  const mid = (c1 + c2) / 2 + 0.06, far = slide * (b - a - 0.04), put = (m, u1, u2, d1, d2, s, t) => (axis === 'x' ? B.box(group, m, a + u1, a + u2, mid + d1, mid + d2, s, t) : B.box(group, m, mid + d1, mid + d2, a + u1, a + u2, s, t));
-  B.pocket(axis === 'x' ? [far, 0, 0] : [0, far, 0], open, () => {
-    const len = b - a, w = panels(put, len, base + 0.03, base + h - 0.025), k = slide > 0 ? w / 2 : len - w / 2, y = base + HANDLE;
-    for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('bronze', k - 0.06, k + 0.06, d1, d2, y - 0.2, y + 0.2); // flush pulls
-  });
-}
-
 // `angled` tells how a wall that isn't square with the others is turned.
 function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
   const place = (p) => (angled ? turned(angled, p) : p), heading = (v) => (angled ? turned({ degrees: angled.degrees }, v) : v), slant = (draw) => (angled ? () => B.swing(angled.pin, [1, 0], [0, -1], angled.degrees, draw) : draw);
   for (const o of ops) {
-    if (o.kind === 'pocket') sliding(B, group, axis, c1, c2, o, base, open);
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
     const face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
     // One door, `len` wide, hung at `at` and reaching toward `e`. `u` is measured from the hinge, and `d` from the wall face on the side it opens to.
@@ -108,12 +98,15 @@ function outside(B, group, w, base, open) {
   for (const o of w.ops) {
     const { kind, a, b, s: s0, h: h0 } = o, far = o.hinge === 'b';
     const s = s0 + base, h = h0 + base;
-    if (kind === 'glassDoor') B.hang(at(far ? b : a, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
-      const f = 0.17, k = far ? a + 0.085 : b - 0.085; for (const [p, q] of [[a, a + f], [b - f, b]]) put('frame', p, q, -0.22, 0.02, s, h);
-      put('frame', a + f, b - f, -0.22, 0.02, h - f, h); put('frame', a + f, b - f, -0.22, 0.02, s, s + 0.7); put('glass', a + f, b - f, -0.13, -0.08, s + 0.7, h - f);
-      if (B.grids) { const [p, q, r, u] = [a + f, b - f, s + 0.7, h - f], [vs, hs] = colonial(q - p, u - r); for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, -0.08, -0.05, r, u); for (const k of hs) put('frame', p, q, -0.08, -0.05, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
-      handles(k, far ? 1 : -1, 0.02, -0.22, s + HANDLE, true); hinges(B, group, (u, d) => at(far ? b - u : a + u, 0.02 + d), s, h, 0.24);
+    // A glass door between `p1` and `p2`, hung at the end that `far` tells.
+    const glazed = (p1, p2, far, bars) => B.hang(at(far ? p2 : p1, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
+      const f = 0.17, k = far ? p1 + 0.085 : p2 - 0.085; for (const [p, q] of [[p1, p1 + f], [p2 - f, p2]]) put('frame', p, q, -0.22, 0.02, s, h);
+      put('frame', p1 + f, p2 - f, -0.22, 0.02, h - f, h); put('frame', p1 + f, p2 - f, -0.22, 0.02, s, s + 0.7); put('glass', p1 + f, p2 - f, -0.13, -0.08, s + 0.7, h - f);
+      if (bars) { const [p, q, r, u] = [p1 + f, p2 - f, s + 0.7, h - f], [vs, hs] = colonial(q - p, u - r); for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, -0.08, -0.05, r, u); for (const k of hs) put('frame', p, q, -0.08, -0.05, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
+      handles(k, far ? 1 : -1, 0.02, -0.22, s + HANDLE, true); hinges(B, group, (u, d) => at(far ? p2 - u : p1 + u, 0.02 + d), s, h, 0.24);
     });
+    if (kind === 'glassDoor') glazed(a, b, far, B.grids);
+    if (kind === 'glassDoors') { const m = (a + b) / 2, e = 0.04, g = 0.012; for (const [p, q] of [[a, m - e], [m + e, b]]) { const c = (p + q) / 2; glazed(p, c - g, false); glazed(c + g, q, true); } } // two pairs beside a post
     else if (kind === 'slabDoor') B.hang(at(b - 0.15, skin), along(-1), away(1), 90, open, () => {
       put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); handles(a + 0.38, 1, -0.08, -0.22, s + HANDLE); hinges(B, group, (u, d) => at(b - 0.15 - u, d - 0.08), s, h - 0.15, 0.14);
     });

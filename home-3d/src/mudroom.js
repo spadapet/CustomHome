@@ -63,12 +63,12 @@ const FILL = {
 
 // The storage wall. `s` looks along it, so `u` is the plan's y, from the closet to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1).
 export function cubbies(s, side, F, P) {
-  const start = 9.83 + P.py, end = RECESS - 0.5, corner = P.closet.y[1] + 0.42, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, r = dice(41);
-  const tall = end - WIRE[0] - 2 * t, w = (tall - corner) / 4; // shelving at the garage end has an 18" opening; the cubby by the closet also takes the space behind the closet's side wall
-  const edge = [start, 1, 2, 3, 4].map((v, i) => (i ? corner + i * w : v)), H = [6.3, 7.62], UP = 1.42, m = 'sage';
+  const start = P.closet.y[1] + 0.42, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, r = dice(41);
+  const tall = end - WIRE[0] - 2 * t, w = (tall - start) / 4; // shelving at the garage end has an 18" opening
+  const edge = [0, 1, 2, 3, 4].map((i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'sage';
   s.box(m, start, end, 0, 0.05, 0, top); s.box(m, start, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
-  s.round('board', start, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', corner, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
+  s.round('board', start, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', start, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
   for (const z of H) s.box(m, start, tall, 0, UP, z - 0.08, z); s.box(m, start, tall, 0, UP + 0.02, top - 0.22, top);
   for (const u of edge.slice(1, -1)) { s.box(m, u - 0.035, u + 0.035, 0, D - 0.03, 0, 1.46); s.box(m, u - 0.035, u + 0.035, 0, UP, 1.6, top); }
   F.note('cubbies', { widths: edge.slice(1).map((e, i) => e - edge[i] - 0.07), long: end - start, deep: D, high: top, bench: 1.6, hang: H[0] - 0.08 - 1.6, shoes: 1.46 - 0.18, shelves: H, shelfDeep: UP, tower: WIRE[0] });
@@ -82,7 +82,7 @@ export function cubbies(s, side, F, P) {
     hook(q, 5.85); coat(q, 0, 0.2, 5.87, jacket, long, k); hook(q, 3.32); backpack(q, 0, 0.03, 3.3, bag, trim, 0.8);
   });
   // Shoes under the bench.
-  const row = (i, z, v, list) => { const [a, b] = [i ? edge[i] : corner - 0.35, edge[i + 1]], n = list.length; list.forEach(([m2, sole, k], j) => pair(s, a + ((b - a) * (j + 0.5)) / n, v, z, m2, sole, k)); };
+  const row = (i, z, v, list) => { const [a, b] = [i ? edge[i] : start + 0.1, edge[i + 1]], n = list.length; list.forEach(([m2, sole, k], j) => pair(s, a + ((b - a) * (j + 0.5)) / n, v, z, m2, sole, k)); };
   row(0, 0.18, 1.35, [['charcoal', 'ivory', 0.98], ['leather', 'tire', 1], ['denim', 'ivory', 0.92]]);
   boots(s, mid[1] - 0.31, 1.3, 0.18, 'leather', 'boucle', 0.92); pair(s, mid[1] + 0.33, 1.38, 0.18, 'apple', 'ivory', 0.88);
   row(2, 0.18, 1.35, [['ivory', 'denim', 0.88], ['matteBlack', 'ivory', 0.9]]);

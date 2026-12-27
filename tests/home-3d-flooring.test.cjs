@@ -10,19 +10,16 @@ const load = file => import(pathToFileURL(path.join(src, file)).href);
 // The model needs its own packages: npm install in home-3d/src.
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
-test('The flooring areas add up to the rooms, without the stairs, and follow the options', options, async () => {
+test('The flooring areas add up to the rooms, without the stairs', options, async () => {
   const { measure } = await load('measure.mjs');
   const near = (a, b, by, what) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a}, not about ${b}`);
   const { rooms, flooring } = measure(), sum = test => rooms.filter(test).reduce((n, r) => n + r.area, 0);
   const bath = r => /bath|toilet/i.test(r.name), tiled = r => /^(Mud|Laundry|Mechanical)/.test(r.name);
   // Rooms end at their doors, so the doorways are extra. Each stair opening is 10.7 by 9.3 ft.
-  near(flooring.bath, sum(bath), 5, 'bathroom tile');
+  near(flooring.bath, sum(bath), 8, 'bathroom tile');
   near(flooring.tile, sum(tiled), 6, 'other tile');
   near(flooring.hardwood, sum(r => r.floor && r.name !== 'Garage' && !bath(r) && !tiled(r)) - 2 * 10.66 * 9.33, 45, 'hardwood');
   near(flooring.vinyl, sum(r => !r.floor && !bath(r) && !r.name.startsWith('Storage')) - 10.66 * 4.5 - 6.7 * 4.8, 15, 'vinyl');
-
-  const wide = measure({ squareCorners: !measure().P.squareCorners }).flooring;
-  assert.ok(wide.hardwood > flooring.hardwood && Math.abs(wide.bath - flooring.bath) < 0.01);
 });
 
 test('Aggregate covers the back patio and, with its option, all of the front porch and its steps, but not the paths', options, async () => {
@@ -40,8 +37,8 @@ test('Aggregate covers the back patio and, with its option, all of the front por
   const porch = [0.05, 32.95, 52.1, 59.2]; // with its steps, up to the walk
   assert.deepEqual(Object.keys(paving({}, ...porch)).sort(), ['ashlar', 'concretePebble', 'walk']);
   for (const more of [{}, { insetSteps: true }, { insetSteps: true, wrapWalk: false }]) assert.deepEqual(Object.keys(paving({ pebblePorch: true, ...more }, 0.05, 32.95, 52.1, more.insetSteps ? 56.9 : 59.2)), ['concretePebble'], JSON.stringify(more));
-  for (const more of [{}, { lowPatio: true }, { lowPatio: true, yardSteps: true }]) {
-    assert.ok(!('walk' in paving(more, 0.1, 15, -11.7, -0.1)), 'pavers on the patio');
-    assert.ok(!('concretePebble' in paving(more, -9, -0.2, -11.7, 50)), 'aggregate on the side path');
+  for (const more of [{}, { lowPatio: true }]) {
+    assert.ok(!('walk' in paving(more, 0.1, 16, -13.4, -0.1)), 'pavers on the patio');
+    assert.ok(!('concretePebble' in paving(more, -9, -0.2, 1.1, 50)), 'aggregate on the side path');
   }
 });

@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { CX, CY } from './builder.js';
 
-// Styles by group. The first copies the owner's photo.
+// Styles by group. The first copies the owner's photo, and `drawn` the blueprint.
 export const FRONT_DOORS = {
   'Arched pair': [['arched', 'Six panes over a panel'], ['tall', 'Tall glass, ten panes'], ['iron', 'Iron scrolls over glass'], ['strapped', 'Upright planks, iron straps'], ['solid', 'Raised panels, no glass']],
   'Square pair': [['panes', 'Six panes over a panel'], ['slim', 'Slim frames, tall glass'], ['panels', 'Three raised panels, no glass'], ['planks', 'Wide planks, long handles']],
   'One door between side windows': [['craftsman', 'Three panes over tall panels'], ['half', 'Half glass over two panels'], ['modern', 'Wide planks, narrow glass'], ['full', 'One tall pane']],
-  'Shorter pair under an arched window': [['transom', 'Six panes over a panel']],
+  'Shorter pair under an arched window': [['drawn', 'Arched glass, eight panes'], ['transom', 'Six panes over a panel']],
 };
 export const FRONT_DOOR_VIEW = { id: 'frontDoor', level: 'all', at: [16.585, 52, 4.2], from: [16.585, 70, 5] };
 
@@ -89,6 +89,10 @@ export function frontDoors(B, w, o, open) {
     if (style === 'arched' || style === 'panes' || style === 'transom') {
       const k = 0.5, z = bar ? 1.95 : 2.1, u = bar ? 1.5 : 1.64, deep = bar ? 0.45 : 0.56, rise = inner.top(x1 + wide / 2, deep) - z;
       d.stiles(k); d.top(k, deep); d.rail(k, z0, 0.74); d.rail(k, u, z); d.panel(x1 + k, x2 - k, 0.74, u); d.glass(x1 + k, x2 - k, z, deep, 2, [z + rise * 0.345, z + rise * 0.685]);
+    } else if (style === 'drawn') {
+      const k = wide * 0.15, [p, q, r, t] = [x1 + k, x2 - k, 1, inner.top(x1)], arch = shape({ a: p, b: q, spring: 5.9, crown: 6.2 });
+      d.stiles(k); d.rail(k, z0, r); d.slab('entryAcross', [[p, t], [q, t], ...arch.edge(p, q).toReversed()]); d.slab('glass', arch.under(p, q, r), MID - 0.012, MID + 0.012);
+      d.slab('entry', arch.under((p + q) / 2 - 0.035, (p + q) / 2 + 0.035, r), IN + 0.03, OUT - 0.03); for (const z of [2.25, 3.5, 4.75]) d.box('entryAcross', p, q, z - 0.035, z + 0.035, IN + 0.034, OUT - 0.034);
     } else if (style === 'tall') {
       const k = 0.44, z = 0.85, rise = inner.top(x1 + wide / 2, 0.45) - z; d.stiles(k); d.top(k, 0.45); d.rail(k, z0, z); d.glass(x1 + k, x2 - k, z, 0.45, 2, [0.2, 0.4, 0.6, 0.8].map((t) => z + rise * t), 0.04);
     } else if (style === 'iron') {

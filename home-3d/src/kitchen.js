@@ -54,7 +54,7 @@ export function kitchen(B, plan, o) {
 
   function sinkRun() {
     const back = WALL + SLAB, at = 2.93, s = (wx[0] + wx[1]) / 2, [a, b] = [s - 1.5, s + 1.5], dw = b + 2, f = face('+y', at, at - back), under = o.undermount, end = x0 + Math.min(1.5, (a - x0) * 0.55);
-    f.body(x0, a, TOE, BASE); f.body(a, b, TOE, 2); box('oak', a, b, at - 0.06, at, under && B.walk ? 2.35 : 2, under ? BASE : 2.08); const tub = open || B.walk ? [[(b + dw) / 2 - 0.97, (b + dw) / 2 + 0.97, TOE + 0.02, BASE - 0.03]] : [], last = k - dw > 0.3, holes = B.walk && last ? [...tub, [dw + 0.03, k - 0.03, TOE + 0.03, BASE - 0.03]] : tub; cut(f, at, 1, 'oak', [b, k, TOE, BASE], back - at, 0, holes);
+    f.body(x0, a, TOE, BASE); f.body(a, b, TOE, 2); box('oak', a, b, at - 0.06, at, under && B.walk ? 2.35 : 2, under ? BASE : 2.08); const tub = open || B.walk ? [[(b + dw) / 2 - 0.97, (b + dw) / 2 + 0.97, TOE + 0.02, BASE - 0.03]] : [], last = k - dw > 0.49, holes = B.walk && last ? [...tub, [dw + 0.03, k - 0.03, TOE + 0.03, BASE - 0.03]] : tub; cut(f, at, 1, 'oak', [b, k, TOE, BASE], back - at, 0, holes);
     box('oakDark', x0 + 0.02, k, back, at - 0.25, 0, TOE);
     f.gap(x0 + 0.02, a, TOE, BASE); f.gap(a, b, TOE, under ? BASE : 2.08); cut(f, at, 1, 'gap', [b, k, TOE, BASE], 0, 0.004, holes);
     f.drawers(x0, end, ROWS); f.doors(end, a, TOE, BASE, 2.45, 1); if (under) { f.front(a, b, 2.35, BASE); f.doors(a, b, TOE, 2.35, 1.9, 2, 1.98); } else f.doors(a, b, TOE, 2.08, 1.65, 2, 1.98);

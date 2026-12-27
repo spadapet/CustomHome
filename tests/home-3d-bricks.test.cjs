@@ -12,7 +12,7 @@ const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) 
 
 test('The brick estimate matches the walls as drawn, and follows the siding, dormers, columns and roof', options, async () => {
   const [THREE, { createHouse, defaults }, { bricks, stones }, { BRICK }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'bricks.js', 'plan.js'].map(load));
-  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), base = defaults();
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), base = defaults(); base.dormer.walls = 'stucco'; // the drawn ones are brick, and are counted last
   const count = (choices = {}, dormer = {}, angle = 54) => { const o = { ...base, ...choices, dormer: { ...base.dormer, ...dormer } }; house.update(o, angle, 34); return Object.assign(bricks(house, o), { stone: stones(house, o) }); };
   const near = (a, b, by, what) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a}, not about ${b}`);
 
@@ -23,8 +23,10 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
     const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3());
     for (let i = 0; i < p.length; i += 9) { v.forEach((c, j) => c.fromArray(p, i + j * 3)); drawn += v[0].dot(v[1].cross(v[2])) / 6 / BRICK; }
   }
-  // The lower roofs hide about 190 sq ft of it, and their ends and the fireplace add about 60.
-  near(plain.area, drawn - 130, 25, 'area');
+  // The gables at the ends of the main roof are flat faces. The lower roofs hide about 160 sq ft of the walls, and their ends and the fireplace add about 95.
+  const faces = house.groups.roof.children.filter(({ name }) => name === 'roof: brick').flatMap((m) => { const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3()); return Array.from({ length: p.length / 9 }, (_, i) => { v.forEach((c, j) => c.fromArray(p, i * 9 + j * 3)); return new THREE.Triangle(...v).getArea(); }); });
+  const gable = faces.reduce((n, a) => n + a, 0); assert.ok(gable > 300);
+  near(plain.area, drawn + gable - 65, 25, 'area');
   near(plain.count, plain.area * 6.86 * 1.1, 50, 'count');
 
   assert.deepEqual(count({ siding: 'lap' }), { area: 0, count: 0, stone: [] });
@@ -34,6 +36,8 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
   assert.ok(all.area > gables.area && gables.area > plain.area && all.area > left.area && left.area > plain.area);
   near(long.area, all.area, 1, 'long brick area'); assert.ok(long.count < all.count && long.count > plain.count);
   assert.ok(count({}, { walls: 'brick' }, 45).area < all.area, 'a flatter roof has smaller gables');
+
+  const blank = count({ allBrick: true }); assert.ok(blank.area > plain.area + 500, 'brick also on the walls the drawings leave blank');
 
   // Stone covers what brick would, and each kind has its own line.
   const wall = all.area - plain.area, cut = count({}, { walls: 'cut' }), mixed = count({}, { walls: 'ledge', gable: 'slabs' });

@@ -9,12 +9,12 @@ const REACH = 0.3, LENS = 0.4; // from the wall or soffit to the swivel, and fro
 
 // Wired cameras around the house. `out` is the way each stands off what it is on, `turn` is the way it faces on the plan, in degrees from the right toward the street, and `down` is how far it tilts.
 // The aims came from a search for those that cover the most of the lot. The owner chose the places. The right side's one looks over the garbage cans and the side door.
-export function cameras({ over, dz }) {
+export function cameras({ over }) {
   const under = (id, x, y, turn, down) => ({ id, group: 'roofLow', at: [x, y, SOFFIT], out: [0, 0, -1], turn, down }), wall = (id, x, y, out, turn, down, z = WALL) => ({ id, group: 'f1', at: [x, y, z], out: [...out, 0], turn, down });
   return [
-    under('porch', 0.35, 57.8 - IN, 30, 33),
-    under('garage', 55.85, over.edge - IN, 175, 32),
-    under('rear left', 0.2, -0.4, -54, 39),
+    under('porch', 0.35, 57 - IN, 30, 33),
+    under('garage', 55.85, over.edge - IN, 145, 32),
+    under('rear left', 0.2, -0.4, -39, 44),
     wall('rear right', 54.4, 0, [0, -1], -120, 33),
     wall('left to street', 0, 31, [-1, 0], 138, 35, 6.4),
     wall('left to yard', 0, 24.3, [-1, 0], -140, 30, 6.4),

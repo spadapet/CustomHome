@@ -5,11 +5,11 @@ import { diningWall } from './airconditioners.js';
 
 // Frost-free hose bibs, 19 inches above the ground. That is level with the first floor's joists, with basement behind the left and garden ones, so their pipes stay inside. The right one has the garage behind it.
 const Z = GRADE + 1.6;
-// `out` is the way each faces, and `rack` is how far along the wall its hose hangs. The garden's hangs above it, because there is an air conditioner beside it. The three are: just outside the right gate, for washing the cars; between the left gate and the electric meter, clear of the space to work on the meter; and beside the dining room for the vegetables, the patio and the back. Both gates open away from them.
+// `out` is the way each faces, and `rack` is how far along the wall its hose hangs. The left and garden ones hang above it, because there is a window beside each. The three are: just outside the right gate, for washing the cars; between the left gate and the library's window; and beside the dining room for the vegetables, the patio and the back. Both gates open away from them.
 export const hoseBibs = (P) => [
   { id: 'right', at: [56, 33.7, Z], out: 1, rack: 1.35 },
-  { id: 'left', at: [0, 40.6, Z], out: -1, rack: 1.35 },
-  { id: 'garden', at: [diningWall(P), P.dz - 4.35, Z], out: 1, rack: 0.05 },
+  { id: 'left', at: [0, 39.5, Z], out: -1, rack: -0.05 },
+  { id: 'garden', at: [diningWall(P), P.dz - 4.45, Z], out: 1, rack: 0.05 },
 ];
 
 // A hose hung in loops on a metal rack, and joined to its hose bib. Measured from the hose bib: along the wall, up, and out. `x` is the middle of the rack, and `s` the side it is on.
