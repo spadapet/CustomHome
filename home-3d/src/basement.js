@@ -108,7 +108,7 @@ function bedroom(B, F, o) {
     F.closetCorner(55.08, 9, REAR, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 104 }); F.closet(49.55, 9, REAR, [[2.255, 'shoes']], { d: WALK_IN, seed: 105 }); F.bench(50, 5.5, FRONT, 2.6, 'boucle', 1.3);
   });
   B.section('bath 5', [o.hardware], () => {
-    F.toilet(2.4, 31.66, FRONT); F.vanity(5.45, 31.66, FRONT, 3, 1.75, [0]); tub(F, spot(0, 40.05, REAR), -7.1, -0.92, { front: 32 / 12, alcove: true }); F.towel(spot(0.92, 35.3, RIGHT), 0, 1.6, 4.2); F.rug(4, 6.7, 33.9, 35.5, 'cream', 'linen');
+    F.toilet(2.4, 31.66, FRONT); F.vanity(5.52, 31.66, FRONT, 3.14, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); tub(F, spot(0, 40.05, REAR), -7.1, -0.92, { front: 32 / 12, alcove: true }); F.towel(spot(0.92, 35.3, RIGHT), 0, 1.6, 4.2); F.rug(4, 6.7, 33.9, 35.5, 'cream', 'linen');
   });
 }
 

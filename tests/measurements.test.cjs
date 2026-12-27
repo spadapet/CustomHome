@@ -43,6 +43,19 @@ test('Bedroom walk-in closets are 16 inches deep with corners left open', option
   }
 });
 
+test('Every bathroom vanity is made of standard cabinets, with drawers and a trash can under each sink', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const baths = measure().rooms.filter(({ notes }) => notes.some(({ kind }) => kind === 'vanity'));
+  assert.equal(baths.length, 7);
+  for (const { name, notes } of baths) {
+    const boxes = notes.filter(({ kind, z2 }) => kind === 'cabinet' && z2 === 2.76), sinks = boxes.filter(({ sink }) => sink), [vanity] = notes.filter(({ kind }) => kind === 'vanity');
+    assert.ok(boxes.some(({ drawers }) => drawers), `${name} has no drawers`);
+    assert.equal(sinks.length, vanity.sinks, name);
+    assert.ok(sinks.every(({ bin }) => bin), `${name} has no trash can under a sink`);
+    for (const { w } of boxes) assert.ok(Math.abs(w * 4 - Math.round(w * 4)) < 1e-6, `${name} has a cabinet ${w * 12} inches wide`);
+  }
+});
+
 test('Every bedroom closet has room to hang dresses', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name))) {

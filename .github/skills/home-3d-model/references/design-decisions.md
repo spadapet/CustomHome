@@ -199,7 +199,8 @@ anything under "Removed or rejected".
   bottom middle. Of two units side by side only one has a crank. Triple windows
   with a fixed middle keep a crank on each outer unit.
 - The big front windows of the office and guest room have no crank; each has a
-  side window that opens. The guest room's is 2 by 4 ft, sill at 4 ft.
+  side window that opens. The guest room's is 2 by 4 ft, sill at 4 ft, as near the
+  front corner as its trim allows: the owner wants the headboard off it and its crank easy to reach.
 - The garage has three high fixed windows, 6 by 2 ft, sill 6 ft above the house
   floor: two beside the truck and one in the back storage.
 - The stair window is centered on the second floor level, clear of the stairs.
@@ -316,9 +317,14 @@ keeps choices not saved yet; a removed design can be brought back until the next
   its left and right walls, none on the back, and one shoe row under the bench, with
   no half shelf. The mud room closet's high shelves are out of reach, so they
   stay empty. No wicker.
-- **Office:** two IKEA IDASEN sit/stand desks (892.810.11, brown on dark gray,
-  63" x 31 1/2"), each against a different wall so they face different
-  directions, two monitors each; an elliptical, loveseat and rug. No plant. The owner wants the couch next to a desk: it is on the left wall,
+- **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
+  Each is made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls, and has an
+  8 quart can on the inside of a sink door (after Rev-A-Shelf 4SOWC-8-1). It shows when the door is opened on a walk.
+  In the narrow ones the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
+- **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
+- **Office:** two sit/stand desks, each against a different wall so they face different
+  directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
+  monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical, loveseat and rug. No plant. The owner wants the couch next to a desk: it is on the left wall,
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
 - **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
   brass and ribbed glass light, and white

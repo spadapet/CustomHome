@@ -92,6 +92,14 @@ export function pieces(B, G, base, style) {
     for (const k of [-1, 1]) s.beam('brass', [u + k * w / 2, 0, z], [u + k * w / 2, 0.24, z], 0.04); s.beam('brass', [u - w / 2, 0.22, z], [u + w / 2, 0.22, z], 0.04);
     s.round(m, u - w * 0.34, u + w * 0.34, 0.18, 0.27, z - 1.5, z + 0.035, 0.04); s.round(m, u - w * 0.34, u + w * 0.34, 0.12, 0.2, z - 1.1, z + 0.03, 0.04);
   }
+  // A hand towel pulled through a closed ring, so that it cannot slide off. `z` is the top of the ring.
+  function towelRing(s, u, z, m = 'cream') {
+    const r = 0.25, v = 0.17, low = z - 2 * r; s.put('brass', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.015, z); s.beam('brass', [u, 0.02, z], [u, v + 0.02, z], 0.045); s.put('brass', new THREE.TorusGeometry(r, 0.018, 10, 40), u, v, z - r);
+    for (const [out, long] of [[0.045, 1.15], [-0.045, 0.95]]) { // the front and back halves, gathered at the ring and wider below it
+      const g = cushion(0.8, long, 0.07, 0.03, 0, 16), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const down = Math.max(0, 0.5 - p.getY(i) / long), x = p.getX(i); p.setXYZ(i, x * (0.42 + 0.58 * down ** 0.8), p.getY(i), p.getZ(i) + Math.cos(x * 23.5) * (0.034 - 0.016 * down)); }
+      g.computeVertexNormals(); s.put(m, g, u, v + out, low + 0.05 - long / 2);
+    }
+  }
   function rug(x1, x2, y1, y2, m, edge = 'rugEdge') { S.box(edge, x1, x2, y1, y2, base + 0.021, base + 0.04); S.box(m, x1 + 0.16, x2 - 0.16, y1 + 0.16, y2 - 0.16, base + 0.03, base + 0.055); }
   function patternRug(x1, x2, y1, y2) {
     S.box('rugEdge', x1, x2, y1, y2, base + 0.021, base + 0.04);
@@ -151,17 +159,22 @@ export function pieces(B, G, base, style) {
     return s;
   }
   // IKEA IDASEN sit/stand desk 892.810.11, brown on dark gray, 63" x 31 1/2", set for sitting (it goes from 24 3/4" to 50"). `v` = 0 is its back edge.
-  function standingDesk(x, y, turn) {
-    const s = spot(x, y, turn), w = 5.25, d = 2.625, h = 2.42, t = 0.085, u0 = w / 2 - 0.72, mid = d / 2, m = 'deskFrame'; s.round('deskTop', -w / 2, w / 2, 0, d, h - t, h, 0.012);
+  // With 3 screens it is drawn with a 72" x 30" top instead, a common sit/stand size (UPLIFT V2, Vari), as three 27" screens are wider than 63".
+  function standingDesk(x, y, turn, screens = 2) {
+    const s = spot(x, y, turn), [w, d] = screens > 2 ? [6, 2.5] : [5.25, 2.625], h = 2.42, t = 0.085, u0 = w / 2 - 0.72, mid = d / 2, m = 'deskFrame'; s.round('deskTop', -w / 2, w / 2, 0, d, h - t, h, 0.012);
     for (const u of [-u0, u0]) {
       s.rod(m, u, mid, 0.05, 1.86, 0.13, 24); s.rod(m, u, mid, 1.86, h - t - 0.05, 0.112, 24); s.box(m, u - 0.14, u + 0.14, mid - 0.95, mid + 0.95, h - t - 0.05, h - t); s.box(m, u - 0.1, u + 0.1, mid - 0.6, mid + 0.6, h - t - 0.1, h - t - 0.04);
       for (const e of [-1, 1]) { s.beam(m, [u, mid + e * 1.02, 0.07], [u, mid + e * 0.07, 1.38], 0.12); s.beam(m, [u, mid + e * 1.02, 0.09], [u, mid, 0.09], 0.12, 0.05); s.put(m, new THREE.CylinderGeometry(0.1, 0.1, 0.06, 18), u, mid + e * 1.04, 0.03); }
     }
     s.box(m, -u0, u0, mid - 0.35, mid - 0.22, h - t - 0.08, h - t); s.round('dark', -u0 + 0.25, u0 - 0.25, mid - 0.2, mid + 0.45, h - t - 0.13, h - t - 0.02, 0.05); s.round('dark', w / 2 - 1.35, w / 2 - 1.08, d - 0.3, d - 0.02, h - t - 0.08, h - t, 0.02);
-    workstation(s, h);
+    workstation(s, h, screens > 2 && ((u, v, a) => spot(...s.X(u, v), turn + a)));
     return s;
   }
-  function workstation(s, h) { for (const e of [-1, 1]) monitor(s, e * 1.06, 0.48, h, 2.02); s.round('charcoal', -0.75, 0.62, 1.05, 1.45, h, h + 0.05, 0.02); s.round('charcoal', 0.86, 1.06, 1.08, 1.4, h, h + 0.09, 0.05); }
+  // `angled` gives a turned place on the desk, for a screen in the middle and one on each side turned toward the chair.
+  function workstation(s, h, angled) {
+    const w = 2.02, a = 0.44; if (angled) { monitor(s, 0, 0.42, h, w); for (const e of [-1, 1]) monitor(angled(e * (w / 2 + 0.03 + (w / 2) * Math.cos(a)), 0.42 + (w / 2) * Math.sin(a), -e * a), 0, 0, h, w); } else for (const e of [-1, 1]) monitor(s, e * 1.06, 0.48, h, w);
+    s.round('charcoal', -0.75, 0.62, 1.05, 1.45, h, h + 0.05, 0.02); s.round('charcoal', 0.86, 1.06, 1.08, 1.4, h, h + 0.09, 0.05);
+  }
   // The origin is the middle of the seat, and the back is behind it.
   function chair(x, y, turn, { m = 'boucle', leg = 'walnut' } = {}) {
     const s = spot(x, y, turn); s.sit(0, -0.34, 1.66, [1.6, 0], -0.08); s.soft(m, -0.76, 0.76, -0.7, 0.75, 1.36, 1.66, 0.1, 0.05); s.round(leg, -0.68, 0.68, -0.64, 0.68, 1.26, 1.4, 0.03);
@@ -296,17 +309,25 @@ export function pieces(B, G, base, style) {
       s.rod('brass', u + e * 0.16, v, z + 0.26, z + 0.4, 0.0135);
     }
   }
-  // `sinks` are the middles of the sinks. Each one gets a mirror and a pair of lights.
-  function vanity(x, y, turn, w, d, sinks, { mirrorTop = 6.7, seed = 1 } = {}) {
-    const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55; B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length }); if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
-    let at = -h; const fill = (a, b) => { const n = Math.max(1, Math.round((b - a) / 1.9)); for (let i = 0; i < n; i++) f.drawers(a + (i * (b - a)) / n, a + ((i + 1) * (b - a)) / n, [0.36, 1.2, 2.02, z]); };
-    for (const u of [...sinks].sort((a, b) => a - b)) { let [a, b] = [u - 1.15, u + 1.15]; if (a - at < 0.8) a = at; if (h - b < 0.8) b = h; if (a > at) fill(at, a); f.doors(a, b, 0.36, z, 2.3, 2, box + 0.04); at = b; } if (h - at > 0.1) fill(at, h);
-    stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map((u) => [u, d * 0.56, 1.45, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
-    for (const u of sinks) {
-      const mw = Math.min(2.1, w - 1.1), room = h - Math.abs(u) > mw / 2 + 0.42; faucet(s, u, 0.24, z + 0.13); mirror(s, u, mw, 3.55, mirrorTop); if (room) for (const e of [-1, 1]) sconce(s, u + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [u - 0.7, 0.05, mirrorTop + 0.3], [u + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', u + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
-      s.rod('amber', u + 0.86, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('brass', u + 0.86, 0.38, z + 0.46, z + 0.58, 0.02);
+  // `boxes` are the standard cabinets from left to right, as ['sink' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
+  // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side.
+  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0 } = {}) {
+    const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55, spare = w - boxes.reduce((n, [, i]) => n + i / 12, 0), sinks = [];
+    if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
+    let at = -h + (wall < 0 ? spare : wall ? 0 : spare / 2); if (at + h > 0.02) f.put('oak', -h, at, -0.06, 0.05, 0.36, z);
+    boxes.forEach(([kind, inches], i) => {
+      const a = at, b = (at += inches / 12), mid = (a + b) / 2, side = mid > 0.01 || (mid > -0.01 && i > boxes.length / 2) ? -1 : 1; // the hinges are at the outer end, so an open door is not in front of the middle drawers
+      if (kind === 'drawers') return f.drawers(a, b, [0.36, 1.2, 2.02, z]);
+      f.doors(a, b, 0.36, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25), side]);
+    });
+    if (h - at > 0.02) f.put('oak', at, h, -0.06, 0.05, 0.36, z);
+    B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: 3 * (boxes.length - sinks.length) });
+    stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
+    for (const [u, bowl, side] of sinks) {
+      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
+      s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('brass', soap, 0.38, z + 0.46, z + 0.58, 0.02);
     }
-    if (w > 4) { pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain'); s.round('mantel', (sinks.length > 1 ? 0.35 : -h + 0.2), (sinks.length > 1 ? 1.15 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02); }
+    if (w > 4) { pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain'); s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02); }
     return s;
   }
   // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to].
@@ -335,5 +356,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), windowSeat, monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
+  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, towelRing, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), windowSeat, monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
 }

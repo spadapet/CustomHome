@@ -37,8 +37,10 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
       u += w + 0.1;
     }
   };
+  // An 8 quart trash can with a lid, held in a wood ring on the inside of a door so that it swings out with it, after Rev-A-Shelf's 4SOWC-8-1.
+  const trashCan = (u, z) => { for (const [m, z1, pts] of [['porcelain', 0, [[0.001, 0], [0.23, 0], [0.275, 0.95], [0.001, 0.95]]], ['board', 0.6, [[0.25, 0], [0.3, 0], [0.3, 0.14], [0.25, 0.14]]], ['charcoal', 0.95, [[0.001, 0], [0.29, 0], [0.29, 0.03], [0.22, 0.075], [0.001, 0.08]]]]) mount(m, lathed(pts, 28).scale(1.4, 1, 1), u, -0.31, z + z1, true); };
   // One door from `u1` to `u2`. `way` is 1 when its hinges are at `u1` and -1 when they are at `u2`.
-  const door = (u1, u2, z1, z2, hang, way, base = hang > (z1 + z2) / 2) => B.leaf({ pin: at(way > 0 ? u1 + GAP : u2 - GAP, FACE), from: along.map((v) => v * way), to: out, degrees: 90, tuck: out.map((v) => v * -0.055) }, false, () => { front(u1, u2, z1, z2); fit.door(way > 0 ? u2 - GAP : u1 + GAP, -way, hang, base); });
+  const door = (u1, u2, z1, z2, hang, way, bin = false, base = hang > (z1 + z2) / 2) => B.leaf({ pin: at(way > 0 ? u1 + GAP : u2 - GAP, FACE), from: along.map((v) => v * way), to: out, degrees: 90, tuck: out.map((v) => v * -0.055) }, false, () => { front(u1, u2, z1, z2); fit.door(way > 0 ? u2 - GAP : u1 + GAP, -way, hang, base); if (bin && B.walk) trashCan((way > 0 ? u1 : u2) + way * Math.min((u2 - u1) / 2, 0.6), z1 + 0.12); });
   // One cabinet box, for the measurements page.
   const note = (u1, u2, z1, z2, more) => B.note('cabinet', { floor: G, at: at((u1 + u2) / 2, 0), w: u2 - u1, z1, z2, deep: deep + FACE, ...more });
   return {
@@ -51,13 +53,14 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
     // The dark lines between fronts.
     gap(u1, u2, z1, z2) { if (!B.walk) put('gap', u1, u2, 0, 0.004, z1, z2); },
     // `hang` is the height of the pulls: near the top of base doors, near the bottom of wall doors. Under a sink the cabinet stops at `top`.
-    doors(u1, u2, z1, z2, hang, n = 2, top) {
-      const w = (u2 - u1) / n; note(u1, u2, z1, z2, { doors: n, sink: top !== undefined });
+    // `bin` puts a trash can on the door with its hinges on that side, 1 for `u1` and -1 for `u2`.
+    doors(u1, u2, z1, z2, hang, n = 2, top, bin = 0) {
+      const w = (u2 - u1) / n; note(u1, u2, z1, z2, { doors: n, sink: top !== undefined, bin: !!bin });
       if (B.walk) {
         hollow(u1, u2, z1, z2, top); const high = (top ?? z2) - z1 - 2 * T, rows = top ? 1 : Math.max(1, Math.round(high / 1.2)), r = dice(Math.round(1000 * Math.abs(at(u1, 0)[0] * 3 + at(u1, 0)[1] * 7 + z1)) + 17);
         for (let i = 0; i < rows; i++) { const z = z1 + T + (i * high) / rows; if (i) put('oak', u1 + T, u2 - T, T - deep, -0.1, z - T, z); if (!top) dishes(u1 + T, u2 - T, z + 0.002, high / rows, r); }
       }
-      B.pair(() => { door(u1, u1 + w, z1, z2, hang, 1); if (n === 2) door(u1 + w, u2, z1, z2, hang, -1); });
+      B.pair(() => { if (n === 1) return door(u1, u2, z1, z2, hang, bin || 1, !!bin); door(u1, u1 + w, z1, z2, hang, 1, bin === 1); door(u1 + w, u2, z1, z2, hang, -1, bin === -1); });
     },
     // One door with its hinges on the far side.
     door(u1, u2, z1, z2, hang) { note(u1, u2, z1, z2, { doors: 1 }); if (B.walk) hollow(u1, u2, z1, z2); door(u1, u2, z1, z2, hang, -1); },

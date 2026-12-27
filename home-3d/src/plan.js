@@ -125,7 +125,7 @@ export function buildPlan(o) {
     // The garage has high fixed windows, 6 ft by 2 ft, with their tops in line with the other windows on this floor.
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(4.67, 6.67, 1, 3.5)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...[10.9, 24.6, 35.4].map((a) => win(a, a + 6, 1, 6))] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
-    { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [opens(win(47.95, 49.95, 1, 4))] },
+    { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [opens(win(48.6, 50.6, 1, 4))] }, // as near the front corner as its trim allows, so that the bed is clear of the glass and the crank
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, top: 10.3, ops: [picture(2.55, 10.05), frontDoor(o.frontDoor), picture(22.7, 30.3)] },
   ];
 
