@@ -11,6 +11,7 @@ export const PLATE2 = FLOOR2 + CEIL;
 export const FLOOR0 = -FLOOR2; // the basement stairs have as many steps as the ones going up
 export const CEIL0 = FLOOR0 + CEIL;
 export const GRADE = -1.9;
+export const PORCH = -0.04; // top of the front porch, half an inch below the front door's sill, so that nobody trips there
 export const GARAGE_FLOOR = -1.75;
 export const STUD = 0.58; // interior face of brick to interior face of wall, used where walls meet
 export const BRICK = 0.34;

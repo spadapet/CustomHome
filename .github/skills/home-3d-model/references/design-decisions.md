@@ -110,9 +110,11 @@ anything under "Removed or rejected".
   idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide along the house and 4 ft wide in front of the porch.
   The beds between it and the porch are 3 ft deep. The owner drew both of those smaller than before (4 1/2 ft and 5 ft).
 - **Front steps:** as wide as the front door, 5 1/2 ft, and so is the walk to them; the owner drew them narrower than the first 8 ft. They come out from the porch's edge. The `insetSteps` option, off by default, asked for by the owner, sets them into the porch instead, between the middle columns, with the
-  bottom tread flush with the porch's front. The porch is only 5 ft deep, so the two treads are 12" instead of 14", to leave just under 37" of porch in front of the door; the IRC wants 36".
-- **Front porch chairs:** two pairs of walnut rockers against the front wall, one on each side of the
-  door, with a small table in each pair. They are furniture, so the Furniture checkbox hides them.
+  bottom tread flush with the porch's front. The porch is only 5 ft deep, so the two treads are 12" instead of 14", to leave just under 37" of porch in front of the door; the IRC wants 36". The porch is 1/2" below the front door's sill, with a metal threshold in between:
+  the owner called the first sill, 3 1/2" up, a trip hazard. Keep it flush. The three risers are equal, about 7 1/4".
+- **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
+  door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
+  (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
 - **Back patio furniture:** a 30" round table between two armchairs, close against the wall under the family room window as the owner asked, just left of the shoe bench. He wants the chairs' backs to the wall, facing the yard, not the table. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling over the table; it is part of the roof, not furniture.
@@ -140,7 +142,8 @@ anything under "Removed or rejected".
   yard waste cans stand along the wall behind the garage's side door, on the back yard side, as asked.
 - **Firewood rack:** the owner's pick, the Anleolife 8 ft rack with a hardtop roof (Amazon B0HCZ7XY1Y), against the garage side fence just behind the gate, where he circled it.
   98" wide, 18" deep and 51" high from the listing; the eave and shelf heights are read from its photo. No city rule on storing firewood has been checked.
-- **Porch columns:** 24 styles, thin by default ("Recessed center"). "Suits the
+- **Porch columns:** 25 styles, thin by default ("Recessed center"). "Porch column size", which the owner asked for to have bigger, grander columns, makes any
+  of them 25% (Large) or 50% (Grand) wider, with a taller foot and cap, more moldings and a wider porch beam; Regular is the default. "Suits the
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color
   choice changes only painted or wood parts.

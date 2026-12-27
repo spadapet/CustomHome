@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PORCH } from './plan.js';
 
 // Styles by group. The color goes on everything but the brick and stone.
 export const COLUMNS = {
@@ -9,31 +10,36 @@ export const COLUMNS = {
   Masonry: [['brick', 'Brick'], ['bands', 'Brick with stone bands'], ['stone', 'Stone']],
   Modern: [['steel', 'Slim posts'], ['frame', 'Open frame'], ['slats', 'Slats']],
 };
+// How many times wider than usual, and how much taller the parts at the top and bottom are.
+export const COLUMN_SIZES = { regular: ['Regular', 1], large: ['Large', 1.25], grand: ['Grand', 1.5] };
 export const COLUMN_VIEW = { id: 'columnStyle', level: 'all', at: [10, 55.8, 3.9], from: [3, 80, 4.6] };
 // The color that "Suits the style" picks. Other styles use the roof trim color.
 export const COLUMN_COLORS = Object.fromEntries([['Timber', 'Cedar'], ['Modern', 'Black']].flatMap(([group, color]) => COLUMNS[group].map(([id]) => [id, color])));
 
-const G = 'site', PLACES = [1.5, 11.05, 22.05, 31.4], Y = 55.8, LOW = -0.32, TOP = 8.5; // from just into the porch floor to the beam
+const G = 'site', PLACES = [1.5, 11.05, 22.05, 31.4], Y = 55.8, FLOOR = -0.3, LOW = FLOOR - 0.02, TOP = 8.5; // from just into the porch floor to the beam. `rise` puts FLOOR at the real porch's height
 const LIGHT = 5.9, OUT = 0.02; // height of the lights, and how far their plates sink into the column
 
 // Draws the four porch columns, then a light on each of the middle two. `lantern(x, y, z)` hangs a light on a face at depth y.
-export function columns(B, style, lantern) {
-  B.section('porch columns', [style], () => {
-    for (const x of PLACES) { const face = column(B, style, x); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); }
+export function columns(B, style, size, lantern) {
+  B.section('porch columns', [style, size], () => {
+    for (const x of PLACES) { const face = column(B, style, size, x); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); }
   });
 }
 
 // Returns how far the front face is from the middle, at the height of the light.
-function column(B, style, x) {
-  const box = (m, h, z1, z2, k = h) => B.box(G, m, x - h, x + h, Y - k, Y + k, z1, z2); // h and k are half widths
-  const part = (m, a, b, c, d, z1, z2) => B.box(G, m, x + a, x + b, Y + c, Y + d, z1, z2);
-  const place = (m, g, z, smooth = true, dx = 0, dy = 0) => B.place(G, m, g, x + dx, Y + dy, z, smooth);
+function column(B, style, size, x) {
+  // Every style is drawn at its usual size. These make it wider, and its foot and top taller, and leave the heights between them alone.
+  const marks = [[FLOOR, PORCH], [0.6, PORCH + (0.6 - FLOOR) * size], [2.4, 2.4], [6.5, 6.5], [TOP - 0.8, TOP - 0.8 * size], [TOP, TOP]];
+  const rise = (z) => { const i = Math.max(1, marks.findIndex(([q], n) => z <= q || n === marks.length - 1)), [[a, c], [b, d]] = [marks[i - 1], marks[i]]; return c + ((z - a) * (d - c)) / (b - a); };
+  const part = (m, a, b, c, d, z1, z2) => B.box(G, m, x + a * size, x + b * size, Y + c * size, Y + d * size, rise(z1), rise(z2));
+  const box = (m, h, z1, z2, k = h) => part(m, -h, h, -k, k, z1, z2); // h and k are half widths
+  const place = (m, g, z, smooth = true, dx = 0, dy = 0) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * size, rise(p.getY(i) + z), p.getZ(i) * size); B.place(G, m, g, x + dx * size, Y + dy * size, 0, smooth); };
   const lathe = (m, pts, dx, dy, seg = 40) => place(m, new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), seg), 0, true, dx, dy);
   const taper = (m, h1, h2, z1, z2, dx = 0) => place(m, new THREE.CylinderGeometry(h2 * Math.SQRT2, h1 * Math.SQRT2, z2 - z1, 4, 1).rotateY(Math.PI / 4), (z1 + z2) / 2, false, dx);
   // The same piece on all four faces. `a` to `b` runs along a face, and the depths are from the middle.
   const around = (m, a, b, d1, d2, z1, z2) => { part(m, a, b, d1, d2, z1, z2); part(m, a, b, -d2, -d1, z1, z2); part(m, d1, d2, a, b, z1, z2); part(m, -d2, -d1, a, b, z1, z2); };
   const foot = (h = 0.52) => { box('stone', h + 0.1, LOW, -0.02); box('column', h, -0.02, 0.32); box('column', h - 0.05, 0.32, 0.42); };
-  const cap = (h = 0.52, z = TOP) => { box('column', h, z - 0.26, z); box('column', h - 0.05, z - 0.36, z - 0.26); };
+  const cap = (h = 0.52, z = TOP) => { box('column', h, z - 0.26, z); box('column', h - 0.05, z - 0.36, z - 0.26); if (size > 1) box('column', h - 0.07, z - 0.46, z - 0.41); };
   // Frame with a recessed panel on every face, and a shadow line around the panel.
   const paneled = (h, z1, z2, stiles = 0.11, splits = []) => {
     const e = h - 0.035, zs = [z1, ...splits, z2]; box('column', e, z1, z2);
@@ -53,11 +59,11 @@ function column(B, style, x) {
   };
   const roundBase = (r) => { box('stone', r + 0.26, LOW, -0.02); box('column', r + 0.17, -0.02, 0.16); lathe('column', [[r + 0.15, 0.16], [r + 0.17, 0.22], [r + 0.15, 0.3], [r + 0.07, 0.33], [r + 0.06, 0.38], [r + 0.1, 0.42], [r + 0.08, 0.48], [r, 0.52], [r, 0.6]]); };
   const roundCap = (r, z = TOP) => { box('column', r + 0.17, z - 0.16, z); lathe('column', [[r, z - 0.72], [r + 0.05, z - 0.7], [r + 0.05, z - 0.64], [r, z - 0.62], [r, z - 0.42], [r + 0.04, z - 0.38], [r + 0.13, z - 0.2], [r + 0.14, z - 0.16]]); };
-  const pier = (m, h, z) => { box(m, h, LOW, z); box('stone', h + 0.07, z, z + 0.17); return z + 0.17; };
+  const pier = (m, h, z) => { const t = z + 0.17 * size; box(m, h, LOW, z); box('stone', h + 0.07, z, t); if (size > 1) { box('stone', h + 0.07, LOW, 0); box('stone', h + 0.03, z - 0.06 * size, z); } return t; };
   // Bolted plate at the foot of a post.
   const shoe = (h, dx = 0, dy = 0) => {
-    B.box(G, 'metal', x + dx - h - 0.02, x + dx + h + 0.02, Y + dy - h - 0.02, Y + dy + h + 0.02, LOW, 0.32);
-    for (const s of [-0.5, 0.5]) for (const z of [0.02, 0.2]) B.box(G, 'dark', x + dx + s * h - 0.03, x + dx + s * h + 0.03, Y + dy + h + 0.02, Y + dy + h + 0.05, z - 0.03, z + 0.03);
+    part('metal', dx - h - 0.02, dx + h + 0.02, dy - h - 0.02, dy + h + 0.02, LOW, 0.32);
+    for (const s of [-0.5, 0.5]) for (const z of [0.02, 0.2]) part('dark', dx + s * h - 0.03, dx + s * h + 0.03, dy + h + 0.02, dy + h + 0.05, z - 0.03, z + 0.03);
   };
   const sides = x < 5 ? [1] : x > 28 ? [-1] : x < 16 ? [-1] : [1]; // braces hold up the straight beams, and leave the arch clear
 
@@ -75,7 +81,7 @@ function column(B, style, x) {
       const step = (2 * h - 0.1) / n; for (let i = 0; i <= n; i++) { const a = -h + 0.1 / 2 + i * step; around('column', i ? a - (step - w) / 2 : -h, i < n ? a + (step - w) / 2 : h, h - 0.03, h, 0.8, TOP - 0.8); }
       foot(0.51); cap(0.51); return h;
     },
-    pedestal() { box('stone', 0.66, LOW, -0.02); box('column', 0.6, -0.02, 0.2); paneled(0.53, 0.2, 2.5, 0.12); box('column', 0.6, 2.5, 2.66); box('column', 0.41, 2.66, 2.8); box('column', 0.35, 2.8, TOP - 0.36); cap(0.47); return 0.35; },
+    pedestal() { const t = 0.15 * size; box('stone', 0.66, LOW, -0.02); box('column', 0.6, -0.02, 0.2); paneled(0.53, 0.2, 2.5, 0.12); box('column', 0.6, 2.5, 2.5 + t); box('column', 0.41, 2.5 + t, 2.5 + 2 * t); box('column', 0.35, 2.5 + 2 * t, TOP - 0.36); cap(0.47); return 0.35; },
     round() { const r = 0.37; roundBase(r); lathe('column', [[r, 0.6], [r, 3], [r * 0.97, 5], [r * 0.88, TOP - 0.72]]); roundCap(r * 0.88); return r * 0.93; },
     roundFlutes() { const r = 0.38; roundBase(r); fluted(r - 0.01, 0.6, TOP - 0.72); roundCap(r - 0.02); return r - 0.01; },
     scrolls() {
@@ -98,22 +104,22 @@ function column(B, style, x) {
       for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), end = Math.min(1, ((z2 - z1) / 2 - Math.abs(y)) / 0.35), q = r - 0.02 + 0.065 * end * Math.sin(3 * a + y * 3.4); p.setX(i, Math.cos(a) * q); p.setZ(i, Math.sin(a) * q); }
       place('column', g, (z1 + z2) / 2); return r + 0.02;
     },
-    taperBrick() { const z = pier('pier', 0.68, 2.7); box('column', 0.5, z, z + 0.14); taper('column', 0.46, 0.33, z + 0.14, TOP - 0.3); cap(0.47); return 0.395; },
-    taperStone() { const z = pier('ashlar', 0.7, 2.9); box('column', 0.5, z, z + 0.14); taper('column', 0.46, 0.33, z + 0.14, TOP - 0.3); cap(0.47); return 0.395; },
+    taperBrick() { const z = pier('pier', 0.68, 2.7); box('column', 0.5, z, z + 0.14 * size); taper('column', 0.46, 0.33, z + 0.14 * size, TOP - 0.3); cap(0.47); return 0.395; },
+    taperStone() { const z = pier('ashlar', 0.7, 2.9); box('column', 0.5, z, z + 0.14 * size); taper('column', 0.46, 0.33, z + 0.14 * size, TOP - 0.3); cap(0.47); return 0.395; },
     twin() {
-      const z = pier('ashlar', 0.7, 2.9); part('column', -0.56, 0.56, -0.3, 0.3, z, z + 0.16); part('column', -0.58, 0.58, -0.4, 0.4, TOP - 0.24, TOP);
-      for (const s of [-1, 1]) part('column', s * 0.34 - 0.18, s * 0.34 + 0.18, -0.2, 0.2, z + 0.16, TOP - 0.24);
+      const z = pier('ashlar', 0.7, 2.9); part('column', -0.56, 0.56, -0.3, 0.3, z, z + 0.16 * size); part('column', -0.58, 0.58, -0.4, 0.4, TOP - 0.24, TOP);
+      for (const s of [-1, 1]) part('column', s * 0.34 - 0.18, s * 0.34 + 0.18, -0.2, 0.2, z + 0.16 * size, TOP - 0.24);
       for (const h of [3.7, LIGHT - 0.35, LIGHT + 0.25, 7.6]) part('column', -0.18, 0.18, -0.09, 0.09, h, h + 0.2); part('column', -0.17, 0.17, 0.05, 0.12, LIGHT - 0.55, LIGHT + 0.65); return 0.12;
     },
-    squareStone() { const z = pier('ashlar', 0.68, 2.7); box('column', 0.47, z, z + 0.3); box('column', 0.41, z + 0.3, TOP - 0.36); cap(0.5); return 0.41; },
+    squareStone() { const z = pier('ashlar', 0.68, 2.7); box('column', 0.47, z, z + 0.3 * size); box('column', 0.41, z + 0.3 * size, TOP - 0.36); cap(0.5); return 0.41; },
     squareBrick() { const z = pier('pier', 0.62, 2.5); paneled(0.38, z, TOP - 0.36, 0.1); cap(0.49); return 0.345; },
     timber() { box('column', 0.33, 0.3, TOP); shoe(0.33); part('column', -0.62, 0.62, -0.33, 0.33, TOP - 0.36, TOP); return 0.33; },
-    braces() { box('column', 0.33, 0.3, TOP); shoe(0.33); for (const s of sides) B.beam(G, 'column', [x + s * 0.24, Y, TOP - 1.95], [x + s * 1.75, Y, TOP + 0.02], 0.4, 0.36); return 0.33; },
+    braces() { box('column', 0.33, 0.3, TOP); shoe(0.33); for (const s of sides) B.beam(G, 'column', [x + s * 0.24 * size, Y, TOP - 1.95 * size], [x + s * 1.75 * size, Y, TOP + 0.02], 0.4 * size, 0.36 * size); return 0.33; },
     curves() {
       box('column', 0.33, 0.3, TOP); shoe(0.33);
       for (const s of sides) { // quarter ring from the post up to the beam
-        const c = 1.75, at = (r, n) => Array.from({ length: 17 }, (_, i) => { const a = ((n ? 16 - i : i) / 16) * (Math.PI / 2); return [x + s * (0.3 + c - Math.cos(a) * r), TOP - c + 0.03 + Math.sin(a) * r]; });
-        B.prism(G, 'column', [...at(c), ...at(c - 0.4, true)], Y - 0.18, Y + 0.18);
+        const c = 1.75, at = (r, n) => Array.from({ length: 17 }, (_, i) => { const a = ((n ? 16 - i : i) / 16) * (Math.PI / 2); return [x + s * size * (0.3 + c - Math.cos(a) * r), TOP + 0.03 + size * (Math.sin(a) * r - c)]; });
+        B.prism(G, 'column', [...at(c), ...at(c - 0.4, true)], Y - 0.18 * size, Y + 0.18 * size);
       }
       return 0.33;
     },
@@ -134,5 +140,5 @@ function column(B, style, x) {
       for (let i = 0; i < n; i++) { const a = -h + ((2 * h - w) * i) / (n - 1); around('column', a, a + w, h - 0.09, h, 0.04, TOP - 0.24); } return h;
     },
   }[style];
-  return draw();
+  return draw() * size;
 }

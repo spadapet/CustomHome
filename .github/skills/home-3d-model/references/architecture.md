@@ -122,7 +122,8 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each
   during a walk. `PAVED` is where the side pavers end, `STRIP` the pavers along the fence, and
-  `SIDE_WALK` the width of the left walkway. `NOTCH` in `house.js` is the cut in the porch for its side steps.
+  `SIDE_WALK` the width of the left walkway. `notch(size)` in `house.js` is the cut in the porch for its side steps, which ends short of the corner column.
+  `PORCH` in `plan.js` is the height of the front porch; its steps, columns, chairs and mailbox follow it.
 - `lot.js`: the lawn (group `ground`), and the lot line, sidewalk, curbs and road (`base`). `LOT`, `STREET` and `DRIVE` in `plan.js`
   hold their places. The Top view fits the whole lot and the sidewalk.
 
@@ -246,7 +247,8 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   matches the groups of `FRONT_DOORS` in order. A new style redraws the first floor
   walls, window trim, baseboards and doors.
 - `columns.js`: each drawing returns how far its front face is from the middle at
-  z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors.
+  z 5.9, where the light hangs. `COLUMN_COLORS` holds the "Suits the style" colors. Styles are drawn at regular size, and `rise` and
+  `COLUMN_SIZES` widen them, stretch the foot and cap, and stand them on `PORCH`. Grand piers may be no wider, or they reach the porch's edge.
 - `windowtrim.js`: one drawing per style, in sections 'window trim 1' and 'window trim 2'
   so a new style redraws nothing else. Stay within `SIDE`, `HEAD` and `FOOT` of the
   opening: the patio door, porch roof and garage roof leave no more. Each brick is its

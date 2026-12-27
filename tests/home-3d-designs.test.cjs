@@ -18,7 +18,7 @@ test('Every ready-made design is different and uses only colors and styles the p
     assert.ok(styles[i][name], name);
     return Object.entries(styles[i][name]).flatMap(([key, group]) => (Array.isArray(group) ? group.map(([id]) => id) : key));
   });
-  const offered = { frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace, roofing: Object.keys(ROOFINGS), siding: Object.keys(HOUSE_WALLS) };
+  const offered = { frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace, columnSize: Object.keys(styles[2].COLUMN_SIZES), roofing: Object.keys(ROOFINGS), siding: Object.keys(HOUSE_WALLS) };
   const start = defaults();
   const problem = (key, value) => {
     const [kind, name, list] = key.split('.');

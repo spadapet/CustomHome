@@ -69,18 +69,21 @@ test('The back patio is reached from the walkway, or from every side when it is 
   assert.deepEqual(climbs(true, true, true), [true, true, true]);
 });
 
-test('The front steps lead to the door, on the porch\'s edge or set into it, with 3 ft in front of the door', options, async () => {
+test('The front steps lead to the door, on the porch\'s edge or set into it, with 3 ft in front of the door and nothing to trip over', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
-  const [THREE, { Solid }, { createHouse, defaults }, { GRADE }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);
+  const [THREE, { Solid }, { createHouse, defaults }, { GRADE, PORCH }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);
+  assert.ok(PORCH < 0 && PORCH > -0.05, 'the porch is not level with the front door'); // the owner wants no raised sill
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  for (const chosen of [{}, { insetSteps: true }, { insetSteps: true, wrapWalk: false }]) {
+  for (const chosen of [{}, { insetSteps: true }, { insetSteps: true, wrapWalk: false }, { columnStyle: 'taperStone', columnSize: 'grand' }, { columnStyle: 'taperStone', columnSize: 'grand', insetSteps: true, wrapWalk: false }]) {
     house.update({ ...defaults(), walk: true, ...chosen }, 54, 34);
     const solid = new Solid();
     solid.build(house.groups);
     for (const x of [14.6, 16.6, 18.6]) {
-      let z = GRADE, risers = 0;
-      for (let y = 64; y > 53; y -= 0.05) { assert.ok(solid.free(x, y, z), `blocked at ${x}, ${y}`); const to = solid.floor(x, y, z); if (to > z + 0.2) risers++; z = to; if (y < 55) assert.ok(Math.abs(z + 0.3) < 0.01, `not on the porch at ${x}, ${y}`); }
-      assert.equal(risers, 3);
+      let z = GRADE;
+      const risers = [];
+      for (let y = 64; y > 53; y -= 0.05) { assert.ok(solid.free(x, y, z), `blocked at ${x}, ${y}`); const to = solid.floor(x, y, z); if (to > z + 0.2) risers.push(to - z); z = to; if (y < 55) assert.ok(Math.abs(z - PORCH) < 0.01, `not on the porch at ${x}, ${y}`); }
+      assert.equal(risers.length, 3);
+      assert.ok(Math.max(...risers) < 7.75 / 12 && Math.max(...risers) - Math.min(...risers) < 3 / 96, `uneven steps: ${risers}`);
     }
   }
 });

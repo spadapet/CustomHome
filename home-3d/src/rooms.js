@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY } from './plan.js';
+import { FLOOR2, CEIL, PORCH, GARAGE_FLOOR, CUBBY } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies } from './mudroom.js';
@@ -284,26 +284,26 @@ export function tub(F, s, u1, u2, { front = 2.46, alcove = false } = {}) {
   s.box('quartz', mid - 0.75, mid + 0.75, 0.03, 0.06, 3.6, 4.7); s.box('slatBack', mid - 0.68, mid + 0.68, 0.05, 0.065, 3.67, 4.63); for (const [u, m, k] of [[-0.45, 'amber', 0.45], [-0.2, 'porcelain', 0.38], [0.35, 'moss', 0.42]]) s.rod(m, mid + u, 0.12, 3.67, 3.67 + k, 0.07);
 }
 
-const PORCH = -0.3; // height of its floor
-// Two pairs of rocking chairs against the front wall, one on each side of the door, each with a small table between them.
+// Two pairs of chairs against the front wall, one on each side of the door, each with a small table between them. All of it is solid plastic lumber with no cushions, to stay out all year.
 function porch(B, F) {
-  for (const x of [6.3, 26.75]) {
-    for (const e of [-1, 1]) rocker(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut', 'linen', 'rust');
-    const s = F.spot(x, 53.3); s.lathe('walnut', 0, 0, 1.5, [[0.001, 0], [0.6, 0], [0.62, 0.05], [0.6, 0.1], [0.001, 0.1]], 28); for (const a of [0, 1, 2]) { const t = (a * 2 * Math.PI) / 3; s.beam('walnut', [Math.cos(t) * 0.2, Math.sin(t) * 0.2, 1.5], [Math.cos(t) * 0.48, Math.sin(t) * 0.48, 0], 0.1); } F.pot(s, 0, 0, 1.6, 0.15);
-  }
+  for (const x of [6.3, 26.75]) { for (const e of [-1, 1]) adirondack(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut'); slatTable(F.spot(x, 52.75, FRONT), 'walnut'); }
 }
-// A porch rocker with a slatted back, on curved runners. Its back leans toward the wall.
-function rocker(B, s, m, cushion, pillow) {
+// An upright Adirondack chair on four straight legs, with a fanned back that leans toward the wall and wide, flat arms.
+function adirondack(B, s, m) {
   B.slim(() => {
-    const w = 0.92, bow = (v) => 0.05 + 0.07 * (v - 1.35) ** 2, back = (z) => 0.62 - (z - 1.2) * 0.2; // half its width, the height of a runner, and how far out the back is at height z
+    const w = 0.86, back = (z) => 0.66 - (z - 1.2) * 0.23, seat = (v) => 1.14 + (v - 0.6) * 0.15; // half its width, how far out the back is at height z, and the height of the seat
     for (const e of [-w, w]) {
-      for (let i = 0; i < 10; i++) { const a = 0.05 + i * 0.27, b = a + 0.275; s.beam(m, [e, a, bow(a)], [e, b, bow(b)], 0.1, 0.11); }
-      s.beam(m, [e, 2.05, bow(2.05)], [e, 2.05, 2.02], 0.13); s.beam(m, [e, 0.72, bow(0.72)], [e, back(3.6), 3.6], 0.13); // front post, and a long back post
-      s.round(m, e - 0.17, e + 0.17, 0.42, 2.3, 2.02, 2.1, 0.03); s.beam(m, [e, 0.7, 1.12], [e, 2.05, 1.26], 0.08, 0.16);
+      s.box(m, e - 0.06, e + 0.06, 1.8, 2.16, 0, 2.02); s.beam(m, [e, 0.36, 0], [e, 0.52, 2.02], 0.12, 0.3); s.beam(m, [e * 0.9, 0.4, seat(0.4) - 0.16], [e * 0.9, 2.12, seat(2.12) - 0.16], 0.09, 0.28);
+      s.round(m, e - 0.19, e + 0.19, 0.24, 2.36, 2.02, 2.11, 0.03); s.beam(m, [e * 1.12, 1.98, 1.62], [e * 1.12, 1.98, 2.02], 0.09, 0.2); // arm, and a block that holds up its front
     }
-    for (const [v, z] of [[2.05, 1.26], [0.7, 1.12], [2.05, 0.6], [0.74, 0.6]]) s.beam(m, [-w, v, z], [w, v, z], z < 1 ? 0.07 : 0.1, z < 1 ? 0.07 : 0.16);
-    for (let i = 0; i < 6; i++) { const v = 0.78 + i * 0.25; s.beam(m, [-w, v, 1.21 + (v - 0.7) * 0.1], [w, v, 1.21 + (v - 0.7) * 0.1], 0.2, 0.05); }
-    for (const z of [1.5, 3.5]) s.beam(m, [-w, back(z), z], [w, back(z), z], 0.08, z > 3 ? 0.3 : 0.14); for (let i = 0; i < 7; i++) { const u = -0.72 + i * 0.24; s.beam(m, [u, back(1.5), 1.5], [u, back(3.42), 3.42], 0.13, 0.05); }
-    s.soft(cushion, -0.78, 0.78, 0.72, 2.12, 1.28, 1.56, 0.08, 0.04, -0.09); s.toss(pillow, 0, 0.78, 1.55, 0.95, -0.28); s.sit(0, 1.25, 1.56, [1.35, 0], -0.2);
+    for (let i = 0; i < 6; i++) { const v = 0.72 + i * 0.27; s.beam(m, [-w + 0.07, v, seat(v)], [w - 0.07, v, seat(v)], 0.24, 0.07); }
+    s.beam(m, [-w + 0.06, 2.14, seat(2.14) - 0.14], [w - 0.06, 2.14, seat(2.14) - 0.14], 0.07, 0.3); // front edge
+    for (let i = -3; i <= 3; i++) { const top = 3.72 - 0.045 * i * i; s.beam(m, [i * 0.205, back(1.05), 1.05], [i * 0.27, back(top), top], 0.2 + 0.015 * Math.abs(i), 0.07); }
+    for (const [z, k] of [[1.6, 0.78], [2.95, 0.88]]) s.beam(m, [-k, back(z) - 0.07, z], [k, back(z) - 0.07, z], 0.08, 0.22);
+    s.sit(0, 1.25, seat(1.25) + 0.04, [1.35, 0], -0.22);
   });
+}
+function slatTable(s, m) {
+  const w = 0.62, d = 1.24, h = 1.6; for (const u of [-w + 0.07, w - 0.07]) { for (const v of [0.07, d - 0.07]) s.box(m, u - 0.06, u + 0.06, v - 0.06, v + 0.06, 0, h - 0.07); s.box(m, u - 0.04, u + 0.04, 0.13, d - 0.13, h - 0.24, h - 0.07); s.box(m, u - 0.04, u + 0.04, 0.13, d - 0.13, 0.4, 0.52); }
+  for (let i = 0; i < 5; i++) { const v = 0.02 + i * 0.244; s.box(m, -w, w, v, v + 0.224, h - 0.07, h); if (i && i < 4) s.box(m, -w + 0.05, w - 0.05, v, v + 0.224, 0.52, 0.58); }
 }

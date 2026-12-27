@@ -4,7 +4,7 @@ import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { HARDWARE } from './hardware.js';
 import { GARAGE_DOORS, GARAGE_VIEW } from './garage.js';
 import { FRONT_DOORS, FRONT_DOOR_VIEW } from './frontdoors.js';
-import { COLUMNS, COLUMN_COLORS, COLUMN_VIEW } from './columns.js';
+import { COLUMNS, COLUMN_COLORS, COLUMN_SIZES, COLUMN_VIEW } from './columns.js';
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
@@ -134,7 +134,7 @@ for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const settings = createSettings(state, {
   view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
-  colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle'].map((k) => `options.${k}`)],
+  colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize'].map((k) => `options.${k}`)],
   options: ['mud', 'dine', 'fireplace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
@@ -428,7 +428,8 @@ function ui() {
   $('#entry-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="frontDoor">Front door style</label><button data-look="frontDoor" aria-label="Show: Front doors">Show</button></span><select id="frontDoor">${grouped(FRONT_DOORS, state.options.frontDoor)}</select></div>`);
   $('#garage-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="garageDoor">Garage door style</label><button data-look="garageDoor" aria-label="Show: Garage doors">Show</button></span><select id="garageDoor">${grouped(GARAGE_DOORS, state.options.garageDoor)}</select></div>`);
   $('#windowTrim-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="windowTrimStyle">Outside window trim style</label><button data-look="windowTrim" aria-label="Show: Outside window trim">Show</button></span><select id="windowTrimStyle">${grouped(WINDOW_TRIMS, state.options.windowTrim)}</select></div>`);
-  $('#columns-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="columnStyle">Porch column style</label><button data-look="columnStyle" aria-label="Show: Porch columns">Show</button></span><select id="columnStyle">${grouped(COLUMNS, state.options.columnStyle)}</select></div>`);
+  $('#columns-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="columnStyle">Porch column style</label><button data-look="columnStyle" aria-label="Show: Porch columns">Show</button></span><select id="columnStyle">${grouped(COLUMNS, state.options.columnStyle)}</select></div>
+    <div class="field"><span><label for="columnSize">Porch column size</label></span><select id="columnSize">${Object.entries(COLUMN_SIZES).map(([id, [name]]) => `<option value="${id}">${name}</option>`).join('')}</select></div>`);
   for (const [row, id, name, all] of [['brick', 'siding', 'House walls', HOUSE_WALLS], ['shingle', 'roofing', 'Roofing', ROOFINGS]]) $(`#${row}-row`).insertAdjacentHTML('beforebegin', `<label class="field"><span>${name}</span><select id="${id}" data-skin="${row}">${Object.entries(all).map(([v, label]) => `<option value="${v}">${label}</option>`).join('')}</select></label>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i style="background:var(--${p})"></i>`).join('');
@@ -457,7 +458,7 @@ function ui() {
     if (t.id === 'dormer-look' && t.value) setLook(t.value);
     if (t.id === 'dormer-boxes') setDormer('boxes', t.checked);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
-    if (['hardware', 'fireplace', 'garageDoor', 'frontDoor', 'columnStyle'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
+    if (['hardware', 'fireplace', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
