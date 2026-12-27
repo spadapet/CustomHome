@@ -127,6 +127,7 @@ commit so the next session starts with the truth.
 | `mirrors.js` | Mirrors that show the room during a walk |
 | `measure.mjs`, `measurements.mjs` | Rooms, windows, doors and sizes read from the model; the site's `measurements.html` made from them |
 | `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
+| `bricks.js` | Estimate of the bricks the choices need |
 | `dimensions.js` | The sizes drawn around the front, rear and side views |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |

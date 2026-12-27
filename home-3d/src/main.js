@@ -13,6 +13,7 @@ import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, ST
 import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
+import { bricks } from './bricks.js';
 import { dimensions } from './dimensions.js';
 import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
@@ -275,8 +276,9 @@ function rebuild() {
   waiting = false; house.update({ ...state.options, walk: walk.on }, state.roofAngle, state.maxHeight);
   refresh(); drawMarks();
   const { cellar } = house.plan, area = [...house.plan.living, cellar.living].map(Math.round), windows = [...house.plan.windows, cellar.windows], sum = (list) => list.reduce((n, v) => n + v, 0);
-  $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
+  $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['First + second', area[0] + area[1], windows[0] + windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
+  const wall = bricks(house, state.options); $('#bricks').innerHTML = `<tr><th scope="row">Estimate</th><td>${Math.round(wall.area).toLocaleString('en-US')} sq ft</td><td>${wall.count.toLocaleString('en-US')}</td></tr>`;
   const { roof, buildings, hard, front } = coverage(house);
   $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');

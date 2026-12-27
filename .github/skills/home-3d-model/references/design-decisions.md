@@ -126,6 +126,9 @@ anything under "Removed or rejected".
   runs out to the road. Do not write the address in the project. Setbacks have not been checked.
 - **Sizes on the elevations:** the owner wants the house's own sizes there, not the patio or pavers. `dimensions.js` gives them, on the outside of the brick:
   below, the parts, the house and the house with its porch, and on the front, as he asked, the distance to the property line on each side; above, the upstairs walls and the roof edges; at the left, the heights.
+- **Brick estimate and floor area:** the owner asked for both under House size: how many bricks the selection needs, and the area of the first and second floor without the basement.
+  `bricks.js` counts the outside brick with openings and the strips behind the lower roofs taken out, plus brick dormers and columns, at 6.86 standard bricks per sq ft (3.75 long thin ones)
+  and 10% extra, to the nearest 100. The brick sizes and the 10% were chosen here. Siding takes the walls out.
 - **Lot coverage:** the owner asked for it under House size. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
   The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.
   Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft, but count the rest of the garage roof's reach past the doors. That puts

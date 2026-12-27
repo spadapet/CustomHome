@@ -1,0 +1,37 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const src = path.resolve(__dirname, '..', 'home-3d', 'src');
+const load = file => import(pathToFileURL(path.join(src, file)).href);
+// The model needs its own packages: npm install in home-3d/src.
+const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
+
+test('The brick estimate matches the walls as drawn, and follows the siding, dormers, columns and roof', options, async () => {
+  const [THREE, { createHouse, defaults }, { bricks }, { BRICK }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'bricks.js', 'plan.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), base = defaults();
+  const count = (choices = {}, dormer = {}, angle = 54) => { const o = { ...base, ...choices, dormer: { ...base.dormer, ...dormer } }; house.update(o, angle, 34); return bricks(house, o); };
+  const near = (a, b, by, what) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a}, not about ${b}`);
+
+  const plain = count();
+  // Volume of the brick walls as drawn, over their thickness.
+  let drawn = 0;
+  for (const m of [...house.groups.f1.children, ...house.groups.f2.children].filter(({ name }) => /^walls [12]: brick$/.test(name))) {
+    const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3());
+    for (let i = 0; i < p.length; i += 9) { v.forEach((c, j) => c.fromArray(p, i + j * 3)); drawn += v[0].dot(v[1].cross(v[2])) / 6 / BRICK; }
+  }
+  // The lower roofs hide about 190 sq ft of it, and their ends and the fireplace add about 60.
+  near(plain.area, drawn - 130, 25, 'area');
+  near(plain.count, plain.area * 6.86 * 1.1, 50, 'count');
+
+  assert.deepEqual(count({ siding: 'lap' }), { area: 0, count: 0 });
+  const columns = count({ siding: 'lapStone', columnStyle: 'brick' }).area; assert.ok(columns > 60 && columns < 200, 'brick columns stay with siding');
+  assert.ok(count({ columnStyle: 'brick', columnSize: 'grand' }).area > count({ columnStyle: 'brick' }).area);
+  const all = count({}, { walls: 'brick' }), long = count({}, { walls: 'longBrick' }), gables = count({}, { gable: 'brick' }), left = count({}, { left: 'brick' });
+  assert.ok(all.area > gables.area && gables.area > plain.area && all.area > left.area && left.area > plain.area);
+  near(long.area, all.area, 1, 'long brick area'); assert.ok(long.count < all.count && long.count > plain.count);
+  assert.ok(count({}, { walls: 'brick' }, 45).area < all.area, 'a flatter roof has smaller gables');
+});
