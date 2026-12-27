@@ -20,13 +20,13 @@ import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 import { createWalk } from './walk.js';
-import { createNames } from './names.js';
+import { createCard } from './card.js';
 import { unseen } from './sight.js';
 import { createSettings, stored, store } from './settings.js';
 import { DESIGNS } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, applianceNames: false, furniture: true, grid: false };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', roofAngle: 54, maxHeight: 34, floorWidth: 7.5, labels: false, furniture: true, grid: false };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -138,7 +138,7 @@ function dormerPanel() {
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
-  view: ['view'], inside: ['level', 'labels', 'applianceNames', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
+  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   options: ['mud', 'dine', 'fireplace', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
@@ -242,8 +242,9 @@ function designPanel() {
 }
 
 const house = createHouse(materials), labels = new THREE.Group(), marks = new THREE.Group();
-const names = createNames({ house, canvas: renderer.domElement, sprite: (...a) => textSprite(...a), camera: () => camera });
-scene.add(...Object.values(house.groups), labels, names.group, marks);
+const card = createCard({ house, canvas: renderer.domElement, card: $('#card'), camera: () => camera });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') card.open(null); });
+scene.add(...Object.values(house.groups), labels, marks);
 
 // `text` may have a second line, drawn smaller.
 function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b', align = 0.5, round = 14 } = {}) {
@@ -311,7 +312,7 @@ function refresh() {
     s.visible = String(s.userData.floor) === L;
     const h = (state.view === '3d' ? 0.0165 : 1.55) * s.userData.lines; s.scale.set(h * s.userData.aspect, h, 1);
   });
-  names.show(L, state.applianceNames && state.furniture && L !== 'all' && !elev, state.view !== '3d');
+  card.show(L, state.furniture && L !== 'all' && !elev);
   marks.visible = elev;
   // Elevations are lit from over the viewer's shoulder so every side reads clearly.
   const d = elev ? VIEWS[state.view].dir : null;
@@ -478,7 +479,6 @@ function ui() {
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
-    if (t.id === 'applianceNames') { state.applianceNames = t.checked; refresh(); }
     if (t.id === 'grid') { state.grid = t.checked; refresh(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
     settings.save(); showDesign();
@@ -498,16 +498,14 @@ function ui() {
 }
 // Where labels would cover each other, the smaller room's label waits until you zoom in.
 function declutter() {
-  if (!labels.visible && !names.group.visible) return;
+  if (!labels.visible) return;
   const p = camera.projectionMatrix.elements, v = new THREE.Vector3(), placed = [];
-  camera.updateMatrixWorld();
-  if (labels.visible) for (const s of labels.children.filter((s) => String(s.userData.floor) === state.level).sort((a, b) => b.userData.area - a.userData.area)) {
+  for (const s of labels.children.filter((s) => String(s.userData.floor) === state.level).sort((a, b) => b.userData.area - a.userData.area)) {
     v.copy(s.position).project(camera);
     const b = { x: v.x, y: v.y, w: s.scale.x * p[0], h: s.scale.y * p[5] };
     s.visible = v.z < 1 && !placed.some((q) => Math.abs(q.x - b.x) < (q.w + b.w) * 0.44 && Math.abs(q.y - b.y) < (q.h + b.h) * 0.36);
     if (s.visible) placed.push(b);
   }
-  if (names.group.visible) names.place(placed);
 }
 function resize() { if (state.view === '3d' || walk.on) frame(); else setView(state.view); }
 addEventListener('resize', resize);
@@ -524,8 +522,8 @@ renderer.setAnimationLoop((now) => {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
-  if (!walk.on) { controls.update(); names.tick(); }
-  if (!drawn) { drawn = true; declutter(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; renderer.render(scene, camera); for (const g of hidden) g.visible = true; }
+  if (!walk.on) { controls.update(); card.tick(); }
+  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; renderer.render(scene, camera); for (const g of hidden) g.visible = true; }
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.
@@ -546,4 +544,4 @@ addEventListener('hashchange', () => { if (settings.shared(location.hash)) locat
 ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (p !== 'windowTrim') paint(p, state.colors[p]); // brick paints the window trim too
 designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, names, house };
+window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, house };

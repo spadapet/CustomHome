@@ -129,7 +129,7 @@ commit so the next session starts with the truth.
 | `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
 | `bricks.js` | Estimate of the bricks and dormer stone the choices need |
 | `flooring.js` | Floor area of the hardwood, tile and vinyl |
-| `products.js`, `names.js` | Brand, model and page of each chosen appliance; the names over them and the clicks |
+| `products.js`, `card.js` | Brand, model and page of each chosen appliance; the card that a click on one opens |
 | `dimensions.js` | The sizes drawn around the front, rear and side views |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
