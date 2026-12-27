@@ -10,7 +10,7 @@ import { createUse, heading } from './use.js';
 
 const EYE = 5.3, WALK = 5.2, RUN = 12, TURN = 2.5, FAR = 130; // feet, feet per second, turns in radians per second, and how far from the house the walk goes
 const FOLLOW = 7.5, FOV = 64, DROP = 3;
-const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [24, 27, FLOOR2, -1.2], 0: [15, 24, FLOOR0, 0.35] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
+const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [16.5, 30, FLOOR2, 0.75], 0: [15, 24, FLOOR0, 0.35] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
 const KEYS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] }, TURNS = { ArrowLeft: -1, KeyQ: -1, ArrowRight: 1, KeyE: 1 };
 const HINTS = {
   keys: 'W A S D to walk, arrows or drag to turn, Shift to run, F to use, V to change view',

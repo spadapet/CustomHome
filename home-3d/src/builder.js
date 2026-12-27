@@ -192,6 +192,11 @@ export class Builder {
     const name = `${this.door} ${this.leaves.length}`; this.section(name, [pin, from, to, this.doorway, this.grids], draw);
     this.leaves.push({ meshes: this.sections.get(name).meshes, pin: toWorld(pin[0], pin[1], 0), axis: hinge(from, to), turn: (degrees * Math.PI) / 180 });
   }
+  // A door leaf that slides by `move` when `open`, in the same way.
+  pocket(move, open, draw) {
+    if (!this.leaves) return this.swing([0, 0], [1, 0], [0, 1], 0, draw, open ? move : undefined);
+    const name = `${this.door} ${this.leaves.length}`; this.section(name, [move, this.doorway], draw); this.leaves.push({ meshes: this.sections.get(name).meshes, move: plan(move) });
+  }
   // Reports a size to `measure.mjs`, which replaces this. The page itself ignores it.
   note() {}
   // Notes something that a person walking around can use, like a seat or a sink.

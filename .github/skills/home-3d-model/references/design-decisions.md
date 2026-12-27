@@ -371,8 +371,15 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), white 2026
   GMC Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
   doors. No logos.
-- **Master suite:** queen bed under a high picture window; tub built in with
-  tile; tall brass mirror in the closet between the bath door and the clothes.
+- **Second floor layout:** the owner sent a new plan picture in December 2026, and the rooms and furniture follow it: angled master bedroom door,
+  longer master bath and closet, laundry machines under the window, square corner in Bedroom 4. His rules: outside walls stay where they
+  are (his picture is about 8" wider on the right), the laundry keeps its bump-out, the toilet room and the closet between the two front bedrooms
+  keep their windows. Bedroom doors are 2.5 ft wide; only the laundry and mechanical room have 3 ft doors. Closet and bath doors in the three
+  kids' rooms are pocket doors, as drawn. The two front bump-outs grew 6" to 9" toward each other, with their windows centered in them.
+- **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
+  needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
+- **Master suite:** queen bed under a high picture window; sofa by the stairs wall; tub built in with
+  tile next to the shower; full-length mirror in the closet beside its door.
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
   thick, fixed shelves to the ceiling, dark rods and a low shoe shelf, with the
   wall as the back. No drawers, doors, base or wood finish. Drawers are the
@@ -394,9 +401,10 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
-  removed and asked for the couch next to the desk. Only the outside wall is long enough for both, so the desk is there by the window with the
-  love seat touching it, and the bed's head is against the opposite wall instead of its long side. No bookcases in any bedroom. Closets reach the ceiling.
+  removed and asked for the couch next to the desk. Both now follow his plan picture: the bed is under the front window with its head at the right wall;
+  in Bedroom 4 the desk and love seat share the left wall, in Bedroom 3 they face each other. No bookcases in any bedroom. Closets reach the ceiling.
 - **Kids' study:** two desks and a blackboard.
+- **Loft:** sofa facing the TV with an end table on each side, two swivel chairs facing each other, and the coffee table he drew.
 - **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it
   stops short of the machine fronts so the controls show. From the owner's picture.
@@ -428,7 +436,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
 ## Removed or rejected
 
 Fabric drapes, mud room wicker baskets and bench cushion, office library shelves and plant, entry table and lamp, loft game table,
-water heater upstairs, coffee tables, dressers, bedroom rugs and bookcases, floor lamps,
+water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
 the separate vertical wood trim checkbox.

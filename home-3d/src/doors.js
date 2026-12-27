@@ -1,15 +1,15 @@
 import * as THREE from 'three';
-import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial } from './plan.js';
+import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial, turned } from './plan.js';
 import { CY, sides, sphere } from './builder.js';
 import { frontDoors } from './frontdoors.js';
 
-// Every hinged door in the house, closed or open. Each is drawn closed, then turned around its hinges.
+// Every hinged or sliding door in the house, closed or open. Each is drawn closed, then turned around its hinges or slid into its wall.
 // They are kept apart from the walls, so opening them all redraws only the doors.
 export function doors(B, P, { doors: open, walk }) {
   if (walk) return moving(B, P);
   B.section('doors 0', [P.ext0, P.int0, open], () => P.int0.forEach((w) => inside(B, 'f0', w, FLOOR0, open)));
   B.section('doors 1', [P.ext1, P.int1, open, B.grids], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
-  B.section('doors 2', [P.ext2, P.int2, open, B.grids], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); });
+  B.section('doors 2', [P.ext2, P.int2, P.angled, open, B.grids], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); inside(B, 'f2', P.angled.wall, FLOOR2, open, P.angled); });
 }
 
 // The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move. The leaf that "Doors open" leaves closed is listed by itself, with its own middle as `shut`.
@@ -19,6 +19,7 @@ function moving(B, P) {
     const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { const spot = [...at, base + op.s], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
+    if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); }
   }
   return list;
 }
@@ -26,15 +27,39 @@ function moving(B, P) {
 // Opens a door part way, from 0 (closed) to 1.
 const turn = new THREE.Matrix4(), back = new THREE.Matrix4();
 export function openDoor({ leaves }, t) {
-  for (const { meshes, pin, axis, turn: angle, roll } of leaves) {
+  for (const { meshes, pin, axis, turn: angle, roll, move } of leaves) {
     if (roll) { meshes.forEach((m) => rollUp(m, roll, t)); continue; }
-    turn.makeRotationAxis(axis, angle * t).setPosition(pin).multiply(back.makeTranslation(-pin.x, -pin.y, -pin.z));
+    if (move) turn.makeTranslation(move.x * t, move.y * t, move.z * t); else turn.makeRotationAxis(axis, angle * t).setPosition(pin).multiply(back.makeTranslation(-pin.x, -pin.y, -pin.z));
     for (const m of meshes) { m.matrix.copy(turn); m.matrixWorldNeedsUpdate = true; }
   }
 }
 
-function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
+// Frame and flat panels of a door, `len` wide. `put` takes a span along the door, a depth from its front, and heights.
+function panels(put, len, z, h, glass) {
+  const w = glass ? 0.25 : Math.min(0.38, len * 0.17), rails = glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [h - 0.42, h]];
+  for (const [p, q] of [[0, w], [len - w, len]]) put('leaf', p, q, -0.12, 0, z, h);
+  for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);
+  for (let i = 1; i < rails.length; i++) {
+    const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
+    put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
+  }
+  return w;
+}
+
+// A pocket door runs in the middle of its wall. Open, its edge still shows by half an inch.
+function sliding(B, group, axis, c1, c2, { a, b, h, slide }, base, open) {
+  const mid = (c1 + c2) / 2 + 0.06, far = slide * (b - a - 0.04), put = (m, u1, u2, d1, d2, s, t) => (axis === 'x' ? B.box(group, m, a + u1, a + u2, mid + d1, mid + d2, s, t) : B.box(group, m, mid + d1, mid + d2, a + u1, a + u2, s, t));
+  B.pocket(axis === 'x' ? [far, 0, 0] : [0, far, 0], open, () => {
+    const len = b - a, w = panels(put, len, base + 0.03, base + h - 0.025), k = slide > 0 ? w / 2 : len - w / 2, y = base + 3.12;
+    for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('metal', k - 0.06, k + 0.06, d1, d2, y - 0.2, y + 0.2); // flush pulls
+  });
+}
+
+// `angled` tells how a wall that isn't square with the others is turned.
+function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
+  const place = (p) => (angled ? turned(angled, p) : p), heading = (v) => (angled ? turned({ degrees: angled.degrees }, v) : v), slant = (draw) => (angled ? () => B.swing(angled.pin, [1, 0], [0, -1], angled.degrees, draw) : draw);
   for (const o of ops) {
+    if (o.kind === 'pocket') sliding(B, group, axis, c1, c2, o, base, open);
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
     const face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
     // One door, `len` wide, hung at `at` and reaching toward `e`. `u` is measured from the hinge, and `d` from the wall face on the side it opens to.
@@ -43,15 +68,8 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
       const flat = o.only && e > 0;
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
-      B.hang(point(0, flat ? 0.07 : 0), along.map((v) => v * e), away, flat ? 175 : 90, open && (flat || !o.only), () => {
-        const w = o.glass ? 0.25 : Math.min(0.38, len * 0.17), rails = o.glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [h - 0.42, h]];
-        for (const [p, q] of [[0, w], [len - w, len]]) put('leaf', p, q, -0.12, 0, z, h);
-        for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);
-        for (let i = 1; i < rails.length; i++) {
-          const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (o.glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
-          put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
-        }
-        const k = len - w * 0.5, y = base + 3.12;
+      B.hang(place(point(0, flat ? 0.07 : 0)), heading(along.map((v) => v * e)), heading(away), flat ? 175 : 90, open && (flat || !o.only), slant(() => {
+        const w = panels(put, len, z, h, o.glass), k = len - w * 0.5, y = base + 3.12;
         if (o.pulls) { // square black pulls
           for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('matteBlack', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
           return;
@@ -60,7 +78,7 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open) {
           const from = s > 0 ? 0 : -0.12, stem = (r, d1, d2) => { const g = new THREE.CylinderGeometry(r, r, d2 - d1, sides(r, 14)); axis === 'x' ? g.rotateX(Math.PI / 2) : g.rotateZ(Math.PI / 2); B.place(group, 'metal', g, ...point(k, from + (s * (d1 + d2)) / 2), y); };
           stem(0.095, 0, 0.02); stem(0.035, 0, 0.13); B.place(group, 'metal', sphere(0.09, 12), ...point(k, from + s * 0.17), y);
         }
-      });
+      }));
     };
     if (o.kind === 'pair') { const w = (o.b - o.a) / 2 - 0.024; leaf(o.a + 0.02, 1, w); leaf(o.b - 0.02, -1, w); } else o.hinge === 'a' ? leaf(o.a + 0.02, 1, o.b - o.a - 0.04) : leaf(o.b - 0.02, -1, o.b - o.a - 0.04);
   }

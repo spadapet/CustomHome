@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { Builder } from './builder.js';
 import { createHouse, defaults } from './house.js';
 import { coverage } from './coverage.js';
-import { flooring, inside, outside } from './flooring.js';
-import { FLOOR2 } from './plan.js';
+import { flooring, inside, outside, strips } from './flooring.js';
+import { FLOOR2, turned } from './plan.js';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
 const NAMES = [
@@ -13,16 +13,16 @@ const NAMES = [
   ['Master bedroom', 'Master bath', 'Master closet', 'Storage closet', 'Loft', 'Bedroom 2', 'Bath 2', 'Bedroom 2 closet', 'Laundry', 'Mechanical room', 'Bedroom 3', 'Bedroom 4', 'Bath 3', 'Bath 4', 'Linen closet', 'Bedroom 4 closet', 'Bedroom 3 closet'],
 ];
 // Rooms the plan draws without a label, as [label, x, y, the room it is listed after].
-const MORE = [[], [['Guest toilet room', 30.5, 32, 'Guest bath']], [['Master toilet room', 26, 4, 'Master bath'], ['Upstairs hall', 13, 20, 'Loft']]];
+const MORE = [[], [['Guest toilet room', 30.5, 32, 'Guest bath']], [['Master toilet room', 26, 4, 'Master bath'], ['Master linen closet', 18.3, 2.2, 'Master toilet room'], ['Upstairs hall', 14, 30, 'Loft']]];
 // Better places than the label to measure a room from, clear of an entry or a wide opening.
 const FROM = { 'Guest room': [30.5, 45], 'Dining area': [23, -2] };
 // Lines that part rooms with no wall between them, as [x1, x2, y1, y2].
-const PARTS = [[[11.58, 11.58, 21.91, 26.41], [16.08, 30.1, 0.91, 0.91]], [[16.08, 16.08, 0.9, 21.84], [16.08, 19.6, 19.34, 19.34], [0.9, 16.08, 21.84, 21.84], [26.17, 26.17, 0.91, 19.4], [26.17, 30.1, 0.91, 0.91]], [[17.2, 17.2, 17.3, 37.1]]];
+const PARTS = [[[11.58, 11.58, 21.91, 26.41], [16.08, 30.1, 0.91, 0.91]], [[16.08, 16.08, 0.9, 21.84], [16.08, 19.6, 19.34, 19.34], [0.9, 16.08, 21.84, 21.84], [26.17, 26.17, 0.91, 19.4], [26.17, 30.1, 0.91, 0.91]], [[17.34, 17.34, 18.6, 37.1]]];
 const EPS = 1e-6, JOIN = 0.03; // walls that meet can stop a hair apart
 
 // Fills each room from its label. Doorways count as wall, so that a room ends at its doors.
 function fill(P, n) {
-  const walls = [...P[`ext${n}`].map((w) => outside(w, JOIN)), ...P[`int${n}`].map((w) => inside(w, JOIN))], parts = PARTS[n], names = [...NAMES[n], ...MORE[n].map(([name]) => name)], labels = [...P[`rooms${n}`], ...MORE[n].map((r) => r.slice(0, 3))]; if (NAMES[n].length !== P[`rooms${n}`].length) throw new Error('The plan has new labels');
+  const walls = [...P[`ext${n}`].map((w) => outside(w, JOIN)), ...P[`int${n}`].map((w) => inside(w, JOIN)), ...(n === 2 ? strips(P.angled) : [])], parts = PARTS[n], names = [...NAMES[n], ...MORE[n].map(([name]) => name)], labels = [...P[`rooms${n}`], ...MORE[n].map((r) => r.slice(0, 3))]; if (NAMES[n].length !== P[`rooms${n}`].length) throw new Error('The plan has new labels');
   const cuts = (i) => [...new Set([-20, 80, ...walls.flatMap((w) => [w[i], w[i + 1]]), ...parts.flatMap((w) => [w[i], w[i + 1]])].map((v) => +v.toFixed(3)))].sort((a, b) => a - b), xs = cuts(0), ys = cuts(2);
   const mid = (list, i) => (list[i] + list[i + 1]) / 2, find = (list, v) => list.findIndex((c, i) => v >= c && v < list[i + 1]);
   const solid = (x, y) => walls.some(([x1, x2, y1, y2]) => x > x1 - EPS && x < x2 + EPS && y > y1 - EPS && y < y2 + EPS);
@@ -54,12 +54,13 @@ function survey(choices) {
     const P = house.plan, floors = [0, 1, 2].map((n) => fill(P, n)), rooms = [1, 2, 0].flatMap((n) => floors[n].rooms), windows = [], doors = [];
     for (const [i, { at }] of floors.entries()) {
       const near = (x1, x2, y1, y2, along) => { const x = (x1 + x2) / 2, y = (y1 + y2) / 2; return along === 'x' ? [at(x, y1 - 0.2), at(x, y2 + 0.2)] : [at(x1 - 0.2, y), at(x2 + 0.2, y)]; };
-      const add = (op, [x1, x2, y1, y2], along) => {
-        const box = along === 'x' ? [op.a, op.b, y1, y2] : [x1, x2, op.a, op.b], beside = near(...box, along).filter(Boolean), item = { ...op, floor: i, rooms: beside };
+      const add = (op, [x1, x2, y1, y2], along, turn) => {
+        const box = along === 'x' ? [op.a, op.b, y1, y2] : [x1, x2, op.a, op.b], beside = (turn ? [y1 - 0.2, y2 + 0.2].map((y) => at(...turned(turn, [(op.a + op.b) / 2, y]))) : near(...box, along)).filter(Boolean), item = { ...op, floor: i, rooms: beside };
         if (op.kind === 'window' || op.kind === 'picture') { if (!op.continued) { windows.push(item); beside.forEach((r) => r.windows.push(item)); } } else { doors.push(item); beside.forEach((r) => r.doors.push(item)); }
       };
       for (const w of P[`ext${i}`]) for (const op of w.ops ?? []) add(op, outside(w), w.side === 'N' || w.side === 'S' ? 'y' : 'x');
       for (const w of P[`int${i}`]) for (const op of w[5] ?? []) add(op, inside(w), w[0] === 'y' ? 'y' : 'x');
+      if (i === 2) for (const op of P.angled.wall[5]) add(op, inside(P.angled.wall), 'x', P.angled);
     }
     for (const n of notes) { if (!n.at) continue; const room = floors[{ 0: 0, 2: 2 }[n.floor.at(-1)] ?? 1].at(...n.at); if (!room) throw new Error(`No room at ${n.kind} ${n.at}`); room.notes.push(n); }
     return { P, rooms, windows, doors, notes, cover: coverage(house), flooring: flooring(house), ridge: house.ridge, FLOOR2 };

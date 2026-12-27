@@ -58,9 +58,9 @@ export function gutters(B, P, o) {
     // These end on the lower roofs.
     spout(B, 'roof', [38.01, 1], [1, 0], 1.01 + mid, bottom, CEIL + HEEL + 0.5, false);
     spout(B, 'roof', [54.9, 11.15], [0, -1], 1.01 + mid, bottom, CEIL + HEEL + 2.95, false);
-    spout(B, 'roof', [32.92, over.edge - 1.4], [1, 0], far, bottom, CEIL + HEEL + 1.4 * over.pitch, false);
+    { const y = Math.max(47.55, over.edge - 1.4); spout(B, 'roof', [32.92, y], [1, 0], far, bottom, CEIL + HEEL + (over.edge - y) * over.pitch, false); } // in front of the bedroom's side window
     // Between the dormers it goes straight back to the brick beside the window. With square corners the window is in the way, so it moves over a little.
-    const x1 = bay4[1] + ov + 0.2, x2 = Math.min(x1, 14.85), y1 = F + mid, y2 = 52 + OFF, turn = unit([y1 - y2, x2 - x1, 0]);
+    const x1 = bay4[1] + ov + 0.2, x2 = Math.min(x1, 14.6), y1 = F + mid, y2 = 52 + OFF, turn = unit([y1 - y2, x2 - x1, 0]);
     pipe(B, 'roof', [[x1, y1, bottom + 0.03], [x1, y1, bottom - 0.15], [x2, y2, bottom - 0.5], [x2, y2, bottom - 0.65]], turn); down(B, [x2, 52], [0, 1], bottom - 0.65, CEIL + HEEL + 1.38, false);
 
     // Low roofs. The front porch has none. The fascia is deeper here, so that the gutter fits on it.

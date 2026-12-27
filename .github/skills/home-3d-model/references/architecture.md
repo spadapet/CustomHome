@@ -15,8 +15,10 @@ Check the source when a number matters; it wins over this page.
   skin, bottom, ops }`. `f` is the outer stud face; the stud part goes inward.
 - Inside wall: `[axis, c1, c2, a, b, ops]`. Axis 'x' runs along x from a to b,
   between y = c1 and c2. Axis 'y' is the same with x and y swapped.
+- `angled` is the one wall that is not square, at the master bedroom door. Its `wall` is laid out along x and turned around `pin`; `turned()` gives
+  a plan point on it. `house.js`, `doors.js`, `baseboards.js`, `flooring.js` and `measure.mjs` each treat it on their own.
 - Openings: `win(a, b, units, sill, head)`, `picture`, `sash`,
-  `door(a, b, hinge, swing)`, `pair(a, b, swing, glass)`, `cased`, and
+  `door(a, b, hinge, swing)`, `pocket(a, b, slide)` (1 slides toward b), `pair(a, b, swing, glass)`, `cased`, and
   `opens(window, units)` for cranks. `continued: true` keeps a window that spans
   two floors from being counted twice. Side-by-side units count separately.
 - Code that depends on list position: `living.js` uses the first two windows of

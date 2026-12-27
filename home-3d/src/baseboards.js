@@ -7,7 +7,7 @@ const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landi
 const CELLAR = [[0.92, 7.1, 40.05 - 32 / 12, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement tub and the unfinished room
 const TILED = [
   [[20, 23, 29.25, 34.42]],
-  [[17.34, 23.67, 14.2, 16.66], [23.67, 27.67, 10.66, 16.66], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 18.41, 21.41]],
+  [[17.34, 23.67, 15.89, 18.35], [23.67, 27.67, 11.4, 18.35], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 17.95, 20.95]],
 ];
 
 // Inside faces of a floor's walls, found on a grid made from the walls' own edges, so any change to the plan is followed.
@@ -66,5 +66,8 @@ export function baseboards(B, P) {
     B.prism('f1', 'casing', [[x1, LAND], [4.91, LAND], [STEPS[1], line(STEPS[1]) - 1.05], [x2, FLOOR2], [x2, FLOOR2 + TALL], [x1, LAND + TALL]], STEPS[3] - 0.09, 31.25);
   });
   B.section('baseboards 0', [P.ext0, P.int0], () => { for (const f of faces(P.ext0, P.int0, [STEPS.with(0, 0.92).with(1, 12.1), ...CELLAR], [yard])) run('f0', FLOOR0, f); });
-  B.section('baseboards 2', [P.ext2, P.int2], () => { for (const f of faces(P.ext2, P.int2, [STEPS, ...TILED[1]], [yard])) run('f2', FLOOR2, f); });
+  B.section('baseboards 2', [P.ext2, P.int2, P.angled], () => {
+    const { pin, degrees, wall: [axis, c1, c2, , , [door]], beside, boards } = P.angled; for (const f of faces(P.ext2, P.int2, [STEPS, beside, ...TILED[1]], [yard])) run('f2', FLOOR2, f);
+    B.swing(pin, [1, 0], [0, -1], degrees, () => [[c1, -1], [c2, 1]].forEach(([c, side], i) => { const [from, to] = boards[i]; run('f2', FLOOR2, [axis, c, side, from, door.a - CASING, [i === 1, false]]); run('f2', FLOOR2, [axis, c, side, door.b + CASING, to]); }));
+  });
 }

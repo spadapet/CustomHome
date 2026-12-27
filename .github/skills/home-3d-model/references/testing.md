@@ -37,7 +37,7 @@ Good views:
 | First floor from above | 28, 24, 0 | 28, 30, 62 | fov 60, level 1 |
 | Master bedroom | 9, 5, 12 | 9, 20, 24 | fov 60, level 2 |
 | Master closet | 32, 8, 11 | 32, 20, 28 | fov 60, level 2 |
-| Laundry | 47, 26, 12 | 45, 32, 15.5 | fov 60, level 2 |
+| Laundry | 44.5, 33, 13 | 43.5, 26, 16.5 | fov 75, level 2 |
 | Second floor, right side | 43, 20, 13 | 43, 32, 40 | level 2 |
 
 A camera inside a wall shows one flat color; move it into the room or above the

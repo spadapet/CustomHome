@@ -107,12 +107,22 @@ test('The air conditioners have room to breathe and stay clear of the way out of
   assert.ok(side.path >= 3, 'the walkway passes in front of the deeper bed');
 });
 
-test('Closet doors open out of the closet', options, async () => {
+test('Closet doors open out of the closet or slide into the wall, except into the big master closet', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of [true, false].flatMap((sideEgress) => measure({ sideEgress }).rooms).filter(({ name }) => /closet/i.test(name))) {
     assert.ok(room.doors.length, `${room.name} has no door`);
-    for (const door of room.doors) assert.notEqual(door.rooms[door.swing > 0 ? 1 : 0].name, room.name, `${room.name} door opens inward`);
+    for (const door of room.doors) if (door.kind !== 'pocket' && room.name !== 'Master closet') assert.notEqual(door.rooms[door.swing > 0 ? 1 : 0].name, room.name, `${room.name} door opens inward`);
   }
+});
+
+test('Upstairs only the laundry and mechanical rooms have 3 ft doors, and bedroom doors are 2.5 ft', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const doors = measure().doors.filter(({ floor, kind }) => floor === 2 && (kind === 'door' || kind === 'pocket')), wide = ({ a, b }) => Math.round((b - a) * 120) / 10;
+  const into = (pattern) => doors.filter(({ rooms }) => rooms.some(({ name }) => pattern.test(name)));
+  assert.deepEqual(doors.filter((d) => wide(d) === 36).map((d) => d.rooms.map(({ name }) => name).filter((name) => /^(Laundry|Mechanical)/.test(name)).length > 0), [true, true]);
+  assert.ok(doors.every((d) => wide(d) <= 36));
+  const bedrooms = into(/^(Master bedroom|Bedroom [234])$/);
+  assert.ok(bedrooms.length >= 10 && bedrooms.every((d) => wide(d) === 30), bedrooms.map(wide).join());
 });
 
 test('The house, porch and fence stay on the lot, and the driveway reaches the sidewalk', options, async () => {
