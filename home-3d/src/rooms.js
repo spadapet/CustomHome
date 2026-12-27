@@ -111,8 +111,8 @@ function first(B, F, P, o) {
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the left one touches the window trim
     F.standingDesk(8.2, 38.09, FRONT); F.deskChair(8.2, 41.3, REAR); F.art(spot(8.2, 38.08), 'hills', 3, 1.9, 5.7);
-    F.standingDesk(0.99, 46.35, RIGHT); F.deskChair(4.2, 46.35, LEFT);
-    elliptical(spot(1.98, 40.9, FRONT)); F.patternRug(5.7, 10.3, 42.9, 47.2); F.sofa(7.9, 50.65, REAR, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] });
+    F.standingDesk(0.99, 46.35, RIGHT); F.deskChair(4.2, 46.35, LEFT); F.sofa(0.99, 40.85, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream', accents: ['rust', 'moss'] }); // end to end with the left desk
+    elliptical(spot(8.6, 49.95, LEFT)); F.patternRug(5.7, 10.3, 42.9, 47.2);
   });
 
   B.section('foyer', [o.hardware], () => {
@@ -124,7 +124,7 @@ function first(B, F, P, o) {
   B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR))); B.section('bike shelves', [], () => bikeShelves(spot(50.25, 9.5, FRONT, GARAGE_FLOOR)));
 }
 
-function elliptical(s) { // faces the rear windows, 5'-5" x 1'-10"
+function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall behind `s`
   for (const v of [-2.5, 2.3]) s.round('dark', -0.85, 0.85, v - 0.12, v + 0.12, 0, 0.2, 0.06); s.beam('charcoal', [0, -2.5, 0.22], [0, 2.3, 0.22], 0.26, 0.2);
   s.put('charcoal', new THREE.CylinderGeometry(0.88, 0.88, 0.5, 32).rotateZ(Math.PI / 2), 0, 1.6, 1.15); s.put('bar', new THREE.CylinderGeometry(0.56, 0.56, 0.53, 32).rotateZ(Math.PI / 2), 0, 1.6, 1.15);
   s.beam('charcoal', [0, 1.75, 1.6], [0, 1.0, 4.7], 0.24); s.put('matteBlack', new THREE.BoxGeometry(1.25, 0.85, 0.12).rotateX(0.35), 0, 0.98, 4.95, false); s.put('screen', new THREE.BoxGeometry(1.08, 0.66, 0.02).rotateX(0.35), 0, 0.912, 4.975, false);
