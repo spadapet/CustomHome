@@ -3,7 +3,8 @@ import { BRICK, CEIL, FLOOR2, PLATE2, STUCCO } from './plan.js';
 
 // How many bricks the choices need: the outside brick, with windows, doors and what the lower roofs hide taken out.
 // Standard 8" x 2 1/4" bricks with 3/8" joints, as drawn, and long thin ones in their own size. EXTRA is for cuts and breakage.
-const PER_FOOT = { brick: 6.86, endBrick: 6.86, longBrick: 3.75 }, EXTRA = 1.1, LOW = -0.9, STEP = 0.25;
+// The dormers' stones are counted at the sizes drawn in siding.js.
+const PER_FOOT = { brick: 6.86, endBrick: 6.86, longBrick: 3.75 }, STONES = { cut: 1, ledge: 3.35, field: 1, slabs: 0.25 }, EXTRA = 1.1, LOW = -0.9, STEP = 0.25;
 
 function triangles(meshes) {
   return meshes.flatMap((m) => {
@@ -40,17 +41,27 @@ function face(w, t, base, z1, z2, roofs) {
   return area;
 }
 
+const named = (g, test) => triangles(g.children.filter((m) => test.test(m.name))), sum = (list) => list.reduce((n, v) => n + v, 0);
+const lowRoofs = ({ groups: { roofLow } }) => named(roofLow, /: (shingle|shingleLow|concreteLight)$/).filter(({ n, area }) => n[2] > 0.5 && area > 1);
+
+// Area of each of the `kinds` of dormer wall, gables included.
+function dormerWalls({ plan: P, groups: { roof } }, d, kinds, roofs) {
+  const own = { clad: d.walls, gable: d.gable === 'same' ? d.walls : d.gable, cladLeft: d.left, cladMiddle: d.middle }, area = {}, add = (style, a) => (area[style] = (area[style] ?? 0) + a);
+  for (const w of P.ext2) if (own[w.skin] in kinds) add(own[w.skin], face(w, STUCCO, FLOOR2, w.bottom ?? CEIL, PLATE2, roofs));
+  for (const [mat, style] of Object.entries(own)) if (style in kinds) add(style, sum(named(roof, new RegExp(`^roof: ${mat}$`)).filter(({ n }) => n[1] > 0.9).map((f) => f.area)));
+  return area;
+}
+
+// The stone on the dormers: a line for each kind that is chosen.
+export const stones = (house, { dormer }) => Object.entries(dormerWalls(house, dormer, STONES, lowRoofs(house))).filter(([, area]) => area > 1).map(([style, area]) => ({ style, area, count: Math.round((area * STONES[style] * EXTRA) / 10) * 10 }));
+
 export function bricks(house, { siding, dormer }) {
-  const { plan: P, groups: { f1, roof, roofLow, site } } = house, named = (g, test) => triangles(g.children.filter((m) => test.test(m.name))), sum = (list) => list.reduce((n, v) => n + v, 0);
-  const roofs = named(roofLow, /: (shingle|shingleLow|concreteLight)$/).filter(({ n, area }) => n[2] > 0.5 && area > 1), area = {}, add = (style, a) => { if (style in PER_FOOT) area[style] = (area[style] ?? 0) + a; };
+  const { plan: P, groups: { f1, roofLow, site } } = house, roofs = lowRoofs(house), area = dormerWalls(house, dormer, PER_FOOT, roofs), add = (style, a) => (area[style] = (area[style] ?? 0) + a);
   if (siding === 'brick') {
     add('brick', sum(P.ext1.map((w) => face(w, BRICK, 0, LOW, CEIL))) + sum(P.ext2.filter((w) => !w.skin).map((w) => face(w, BRICK, FLOOR2, w.bottom ?? CEIL, PLATE2, roofs))));
     add('brick', sum(named(roofLow, /: brick$/).filter(({ n }) => n[0] > 0.9).map((f) => f.area))); // ends of the lower roofs, and the deck's curb
     add('brick', sum(named(f1, /^porch: brick$/).filter(({ n }) => Math.abs(n[1]) > 0.9).map((f) => f.area))); // sides of the fireplace; its front stands for the wall behind it
   }
-  const own = { clad: dormer.walls, gable: dormer.gable === 'same' ? dormer.walls : dormer.gable, cladLeft: dormer.left, cladMiddle: dormer.middle };
-  for (const w of P.ext2) if (own[w.skin] in PER_FOOT) add(own[w.skin], face(w, STUCCO, FLOOR2, w.bottom ?? CEIL, PLATE2, roofs));
-  for (const [mat, style] of Object.entries(own)) if (style in PER_FOOT) add(style, sum(named(roof, new RegExp(`^roof: ${mat}$`)).filter(({ n }) => n[1] > 0.9).map((f) => f.area)));
   // Brick columns. Two sides share the brick at each corner, which matters on something this narrow.
   add('brick', sum(named(site, /^porch columns: pier$/).filter(({ n }) => Math.abs(n[2]) < 0.7).map(({ t, area: a }) => { const wide = Math.max(...t.map((p) => Math.hypot(p[0] - t[0][0], p[1] - t[0][1])), Math.hypot(t[1][0] - t[2][0], t[1][1] - t[2][1])); return a * Math.max(0, 1 - 0.3 / wide); })));
   return { area: sum(Object.values(area)), count: Math.round((sum(Object.entries(area).map(([k, a]) => a * PER_FOOT[k])) * EXTRA) / 100) * 100 };

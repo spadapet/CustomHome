@@ -129,6 +129,8 @@ anything under "Removed or rejected".
 - **Brick estimate and floor area:** the owner asked for both under House Stats (he renamed it from House size): how many bricks the selection needs, and the area of the first and second floor without the basement.
   `bricks.js` counts the outside brick with openings and the strips behind the lower roofs taken out, plus brick dormers and columns, at 6.86 standard bricks per sq ft (3.75 long thin ones)
   and 10% extra, to the nearest 100. The brick sizes and the 10% were chosen here. Siding takes the walls out.
+- **Dormer stone estimate:** the owner asked for the square footage and count of stone when the dormers have it. `stones()` in `bricks.js` gives a line for each kind of stone, and the table is hidden without any.
+  Stones are counted at the sizes drawn: about 1 per sq ft for cut stone and fieldstone, 3.4 for ledgestone, and one 32" x 18" block per 4 sq ft. Stone trim, corner blocks, columns and the stone base of siding are not in it.
 - **Flooring areas:** the owner asked for hardwood, bathroom tile and the basement's luxury vinyl. `flooring.js` measures the drawn floors between the walls, doorways included, so it follows the options.
   The tile in the mud room, laundry and mechanical room is on its own line. What is under cabinets, tubs and showers counts; stairs, wall tile and cutting waste do not. The powder room is drawn in hardwood.
 - **Appliance names:** the owner asked for the brand and model of each appliance, with a click going to its web site. `products.js` holds the ones he chose; `B.name()` marks where each one is.
