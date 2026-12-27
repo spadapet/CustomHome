@@ -473,7 +473,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N1 | window | y 3.55 to 6.55 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 15.88 to 18.88 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 3.6 | 8 | 1 unit; cranks open: 1 |
-| 1E2 | sliding glass doors, outside | x 2.42 to 14.75 | 12'-4" | 0 | 8 |  |
+| 1E2 | glass doors that swing out, outside | x 2.42 to 14.75 | 12'-4" | 0 | 8 |  |
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1E4 | window | x 19.58 to 28.58 | 9'-0" | 1.67 | 8 | 3 side by side; fixed |
 | 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
@@ -562,7 +562,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - Closet doors open out of the closet, except as drawn at Bedrooms 3, 4 and 5 and from the loft into the master closet. The one
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
-- The patio doors are two sliding pairs side by side, four panes in all, x 2.42 to 14.75.
+- The patio doors are two pairs of glass doors side by side that swing out, four panes in all, x 2.42 to 14.75.
 - Handles are bronze levers with a square plate. The library doors have square pulls.
 - **Front door:** an opening from x 13.835 to 19.335 (5'-6"), centered on the hall. Shapes by style: arched pair (straight up to
   7.35, top of the arch 8.08), square pair, single 3 ft door with a window on each side, or a shorter pair with an
@@ -1406,11 +1406,11 @@ Heights here are above the first floor.
 | Adirondack chair | 23.85 to 25.95 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
 | Adirondack chair | 27.55 to 29.65 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
 | Small slatted table | 26.13 to 27.37 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
-| Round table, 30" | 8.32 to 10.88 | -10.28 to -7.72 | -0.49 to 1.92 | front |  |
-| Armchair | 6.3 to 8.26 | -9.84 to -7.96 | -0.5 to 2.46 | rear |  |
-| Armchair | 10.94 to 12.9 | -9.84 to -7.96 | -0.5 to 2.46 | rear |  |
+| Round table, 30" | 3.81 to 6.36 | -2.68 to -0.12 | -0.49 to 1.92 | front |  |
+| Armchair | 1.78 to 3.75 | -2.24 to -0.36 | -0.5 to 2.46 | rear |  |
+| Armchair | 6.42 to 8.39 | -2.24 to -0.36 | -0.5 to 2.46 | rear |  |
 | Gas grill | 0.75 to 5.45 | -13.19 to -11.16 | -0.5 to 3.48 | front |  |
-| Cedar shoe bench | 14.74 to 16.13 | -4.82 to -2.84 | -0.5 to 1.72 | left |  |
+| Cedar shoe bench | 14.77 to 16.13 | -4.82 to -2.84 | -0.5 to 1.72 | left |  |
 | Electric heater, set into the porch ceiling | 6.05 to 11.15 | -3.84 to -3.16 | 8.89 to 8.96 | front |  |
 | Garbage can | 56.12 to 58.39 | 15.35 to 17.45 | -1.93 to 1.43 | right |  |
 | Recycling can | 56.12 to 58.39 | 13.13 to 15.23 | -1.93 to 1.43 | right |  |

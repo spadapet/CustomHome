@@ -43,7 +43,7 @@ const faces = (turn) => { const d = ((Math.round((turn * 180) / Math.PI) % 360) 
 
 // ---- Walls and openings ----
 const rect = (w) => (Array.isArray(w) ? inside(w) : outside(w));
-const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', glassDoors: 'sliding glass doors, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', cased: 'open doorway' };
+const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', glassDoors: 'glass doors that swing out, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', cased: 'open doorway' };
 const axisOf = (w) => ((Array.isArray(w) ? w[0] === 'y' : w.side === 'N' || w.side === 'S') ? 'y' : 'x');
 const opsOf = (w) => (Array.isArray(w) ? w[5] : w.ops) ?? [];
 const TOWARD = { x: { 1: 'front', '-1': 'rear' }, y: { 1: 'right', '-1': 'left' } }, ALONG = { x: ['left', 'right'], y: ['rear', 'front'] };

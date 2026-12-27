@@ -51,10 +51,10 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GRADE, PAVER, PORCHES }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  // From each place to the foot of the glass doors, from the walkway between them and the table.
-  const starts = [[26, -7.4, 13, -7.4], [8, -18, 6, -9.5], [-5, -8, 6, -9.5]];
-  const climbs = (lowPatio, flushPorch = false) => {
-    house.update({ ...defaults(), walk: true, lowPatio, flushPorch }, 30, 38);
+  // From each place to the foot of the right pair of glass doors. The table and chairs stand against the left pair.
+  const starts = [[26, -7.4, 13, -7.4], [8, -18, 11.7, -9.5], [-5, -8, 11.7, -9.5]];
+  const climbs = (lowPatio) => {
+    house.update({ ...defaults(), walk: true, lowPatio }, 30, 38);
     const solid = new Solid();
     solid.build(house.groups);
     return starts.map(([x, y, u1, v1]) => {
@@ -64,6 +64,18 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
     });
   };
   for (const lowPatio of [false, true]) assert.deepEqual(climbs(lowPatio), [true, true, true]);
+
+  // Nothing stands where the working doors swing, however far the dining room is moved over.
+  for (const [mud, dine, near] of [[72, 0, true], [78, 6, true], [96, 0, true], [96, 36, false]]) {
+    house.update({ ...defaults(), mud, dine }, 30, 38);
+    const { ops: [{ a, b, set }] } = house.plan.ext1[1], from = set == null ? a : (a + b) / 2, leaf = (b - a) / 4 + 0.1, box = new THREE.Box3();
+    assert.equal(set != null, near, `mud room ${mud}, dining room ${dine}`);
+    for (const m of house.groups.furn.children.filter(({ name }) => /^(patio furniture|shoe bench)/.test(name))) {
+      const p = m.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; box.expandByPoint(new THREE.Vector3(x, 0, y)); assert.ok(x < from || x > b || y < -leaf, `${m.name} is in the way of a door at ${x}, ${y}`); }
+    }
+    assert.ok(box.min.x > 0 && box.max.z < 0, 'the furniture is on the patio, clear of the wall');
+  }
 });
 
 test('The front steps lead to the door, on the porch\'s edge or set into it, with 3 ft in front of the door, 6 inches below it as drawn or level with it', options, async () => {

@@ -4,11 +4,11 @@ import { pieces, FACING } from './pieces.js';
 import { LAST, loft } from './mudroom.js';
 
 const { FRONT, REAR, LEFT } = FACING;
-const TABLE = [9.6, -9], SIDE = 2.32, HEATER = [8.6, -3.5]; // the middle of the table, past the open doors and the steps of a low patio; how far the chairs are from it; and the heater on the porch ceiling
-const BENCH = { wide: 1.9, deep: 1.35, high: 1.5, y: -3.82 }; // the shoe bench against the dining room's wall, just clear of the open door: its size, and its middle
+const NEAR = -1.4, TABLE = [9.6, -9], SIDE = 2.32, HEATER = [8.6, -3.5]; // the middle of the table: how far it is from the glass doors, and where it is when there is no room for it there; how far the chairs are from it; and the heater on the porch ceiling
+const BENCH = { wide: 1.9, deep: 1.33, high: 1.5, y: -3.82 }; // the shoe bench against the dining room's wall, just clear of the open door: its size, and its middle
 
 export function patioFurniture(B, P, o) {
-  B.section('patio furniture', [P.d, P.lowPatio], () => { const F = pieces(B, 'furn', P.lowPatio ? PAVER : P.porch0, o.hardware); smallTable(B, F, TABLE[0] - P.d, TABLE[1]); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
+  B.section('patio furniture', [P.d, P.lowPatio, P.patioSet], () => { const at = (z) => pieces(B, 'furn', z, o.hardware), F = at(P.lowPatio ? PAVER : P.porch0); if (P.patioSet != null) smallTable(B, at(P.porch0), P.patioSet, NEAR); else smallTable(B, F, TABLE[0] - P.d, TABLE[1]); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
   B.section('shoe bench', [P.d, P.dz], () => shoeBench(B, pieces(B, 'furn', P.porch0, o.hardware).spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.wide / 2, [-1, 0], true));
   B.section('patio heater', [P.d], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(HEATER[0] - P.d, HEATER[1], FRONT)));
 }

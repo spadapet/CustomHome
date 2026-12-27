@@ -21,6 +21,7 @@ export const BRICK = 0.34;
 export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 41], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 16.16, y: -13.57, roof: -6 }; // back porch, from the rear-left corner of the house, and the edge of the roof over the part by the house
+export const PATIO_SET = 3.3; // half the width of the patio table with its two chairs
 export const PAVER = GRADE + 0.07, STOOP = { y: -5, tread: 1 }; // top of the pavers on the ground; and the rear edge of the landing at the patio doors when the rest of the patio is that low, and the depth of the steps
 // The lot is 75 by 130 ft, with the fence on its side and back lines. The street in front is as in the county's map and aerial photo: a 5 ft sidewalk 1 ft outside the lot,
 // 12 ft of grass, and a road 33 ft wide between the curbs, half a foot lower. Each pair is a near and a far edge; `dip` is how far the driveway slopes down at the road.
@@ -120,6 +121,8 @@ export function buildPlan(o) {
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
   const landing = win(23.52, 29.52, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
   const patioDoors = { kind: 'glassDoors', units: 4, a: Math.max(1.4, 2.42 - d), b: 14.75 - d, s: 0, h: 8 }; // they slide with the dining room, then narrow
+  // The patio table and chairs stand against the left pair, clear of the swing of the right one. `set` is their middle, or null when there is no room for them there.
+  const beside = (patioDoors.a + patioDoors.b) / 2 - 0.2 - PATIO_SET; patioDoors.set = beside > PATIO_SET + 0.1 ? beside : null;
 
   const ext1 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(3.55, 6.55, 1, 1.67), win(15.88, 18.88, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6))] },
@@ -247,5 +250,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, patioSet: patioDoors.set, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

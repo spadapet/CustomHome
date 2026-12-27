@@ -18,7 +18,7 @@ function moving(B, P) {
   const list = [];
   for (const [n, group, base, ext, int] of [[0, 'f0', FLOOR0, P.ext0, P.int0], [1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
     const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { const spot = [...at, base + op.s], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
-    ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
+    ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [o.set == null ? (o.a + o.b) / 2 : (o.a + 3 * o.b) / 4, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
     if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); add('steam', STEAM_DOOR, STEAM_AT, () => steamDoor(B, false)); }
   }
@@ -98,8 +98,10 @@ function outside(B, group, w, base, open) {
   for (const o of w.ops) {
     const { kind, a, b, s: s0, h: h0 } = o, far = o.hinge === 'b';
     const s = s0 + base, h = h0 + base;
+    // A door that something stands against. While someone walks around it is a section of its own, which is not named as a door, so it is in the way.
+    const shut = (pin, from, to, degrees, on, draw) => (B.leaves ? B.section(`shut ${B.door} ${pin}`, [o], draw) : draw());
     // A glass door between `p1` and `p2`, hung at the end that `far` tells.
-    const glazed = (p1, p2, far, bars) => B.hang(at(far ? p2 : p1, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
+    const glazed = (p1, p2, far, bars, stay) => (stay ? shut : B.hang.bind(B))(at(far ? p2 : p1, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
       const f = 0.17, k = far ? p1 + 0.085 : p2 - 0.085;
       for (const [p, q, r, u] of [[p1, p1 + f, s, h], [p2 - f, p2, s, h], [p1 + f, p2 - f, h - f, h], [p1 + f, p2 - f, s, s + 0.7]]) { put('frameIn', p, q, -0.22, PANE, r, u); put('frame', p, q, PANE, 0.02, r, u); }
       put('glass', p1 + f, p2 - f, -0.13, -0.08, s + 0.7, h - f);
@@ -107,7 +109,7 @@ function outside(B, group, w, base, open) {
       handles(k, far ? 1 : -1, 0.02, -0.22, s + HANDLE, true); hinges(B, group, (u, d) => at(far ? p2 - u : p1 + u, 0.02 + d), s, h, 0.24);
     });
     if (kind === 'glassDoor') glazed(a, b, far, B.grids);
-    if (kind === 'glassDoors') { const m = (a + b) / 2, e = 0.04, g = 0.012; for (const [p, q] of [[a, m - e], [m + e, b]]) { const c = (p + q) / 2; glazed(p, c - g, false); glazed(c + g, q, true); } } // two pairs beside a post
+    if (kind === 'glassDoors') { const m = (a + b) / 2, e = 0.04, g = 0.012; for (const [p, q] of [[a, m - e], [m + e, b]]) { const c = (p + q) / 2, stay = p === a && o.set != null; glazed(p, c - g, false, false, stay); glazed(c + g, q, true, false, stay); } } // two pairs beside a post
     else if (kind === 'slabDoor') B.hang(at(b - 0.15, skin), along(-1), away(1), 90, open, () => {
       put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); handles(a + 0.38, 1, -0.08, -0.22, s + HANDLE); hinges(B, group, (u, d) => at(b - 0.15 - u, d - 0.08), s, h - 0.15, 0.14);
     });

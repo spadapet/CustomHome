@@ -39,7 +39,7 @@ const typeName = (type) => TYPES.find(([t]) => t === type)[1];
 const sashSize = (s) => by(s.wide, s.high) + (s.front ? ' for all three' : ''); // the three front windows are one wide frame
 
 // ---- Doors ----
-const DOOR = { entry: 'Front double door', glassDoor: 'Glass patio door', glassDoors: 'Sliding patio doors', slabDoor: 'Garage side door', garage: 'Garage door', door: 'Single door', pair: 'Double door', cased: 'Open doorway, no door' };
+const DOOR = { entry: 'Front double door', glassDoor: 'Glass patio door', glassDoors: 'Glass patio doors', slabDoor: 'Garage side door', garage: 'Garage door', door: 'Single door', pair: 'Double door', cased: 'Open doorway, no door' };
 const doorName = (d) => (d.kind === 'pair' && d.glass ? 'Double glass door' : DOOR[d.kind]);
 const doorSize = (d) => by(d.b - d.a, d.kind === 'entry' ? d.bar ?? 8 : d.h - d.s);
 const beyond = (d, room) => d.rooms.find((r) => r !== room)?.name ?? (d.kind.startsWith('glassDoor') ? 'Patio' : 'Outside');

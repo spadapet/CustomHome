@@ -112,7 +112,8 @@ anything under "Removed or rejected".
 - **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
   door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
   (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
-- **Back patio furniture:** a 30" round table between two armchairs, past the roof, clear of the drawn patio doors, which now fill the family room's rear wall. They are there instead of the picnic table he had first, and a gas grill at the back left,
+- **Back patio furniture:** a 30" round table between two armchairs, with their backs to the left pair of patio doors, since the owner wants the furniture against the wall and the glass as much as possible. That pair stays shut
+  behind them (the Christmas tree is inside it too), and the right pair is the way in and out. With the dining room moved over more than 2 ft or so, they stand past the roof instead. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling; it is part of the roof, not furniture.
 - **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
@@ -190,7 +191,7 @@ anything under "Removed or rejected".
 - **Site:** the walkway turns to the driveway. A walk runs from the
   garage side door to the front driveway. No trees outside.
 - **Back porch:** as drawn: 16'-2" wide and 13'-8" deep, 6" below the doors, covered to 6 ft from the house, a stone column at the roof's corner and two
-  steps all around. Its doors are two sliding pairs, so nothing swings over the patio.
+  steps all around. Its doors are four glass panels that swing out over the patio, two from each side of a post (note 9 on the plan).
 - **Low patio:** the `lowPatio` option, off by default, puts the open part of the patio at the height of the walkway instead, which the owner likes for the yard. A landing by the doors stays up, with steps down
   to it. He does not want a small landing: it is where shoes come off.
 - **Shoe bench:** the owner had one removed, then asked for five pairs of sandals outside the door, then for a little container for them against the wall, and last for a storage seat to throw shoes into, because the open crate looked like it would fall off. It is a cedar box, 16" deep and 18" high, with a seat that lifts up; the sandals are inside, and are drawn only while someone walks around, who can sit on it, or open it by looking down at it. Sitting down shuts the lid.
