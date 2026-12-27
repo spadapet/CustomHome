@@ -64,6 +64,6 @@ function survey(choices) {
       for (const w of P[`int${i}`]) for (const op of w[5] ?? []) add(op, inside(w), w[0] === 'y' ? 'y' : 'x');
     }
     for (const n of notes) { if (!n.at) continue; const room = floors[{ 0: 0, 2: 2 }[n.floor.at(-1)] ?? 1].at(...n.at); if (!room) throw new Error(`No room at ${n.kind} ${n.at}`); room.notes.push(n); }
-    return { P, rooms, windows, doors, notes, cover: coverage(house), ridge: house.ridge, roofAngle: house.roofAngle, endAngle: house.endAngle, gableAngle: house.gableAngle, FLOOR2 };
+    return { P, rooms, windows, doors, notes, cover: coverage(house), ridge: house.ridge, FLOOR2 };
   } finally { Builder.prototype.note = keep; }
 }

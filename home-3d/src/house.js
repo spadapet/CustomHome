@@ -192,7 +192,7 @@ function seam(B, group, top, foot, [ax, ay], [nx, ny, nz]) {
 }
 
 // Hip roof made of planes rising from the listed eaves. Unlisted sides butt against a wall. `slopes` gives the
-// slope of each side. Above a rise of `knee` the roof is nearly flat, `cap` as steep as the sides. Overlapping hips on the same
+// slope of each side. Above a rise of `knee` the slopes are only `cap` as steep. Overlapping hips on the same
 // plate height form correct hips and valleys.
 function planeRoof(B, group, r, sides, top, slopes, knee, cap, ov, front = ov) {
   const X1 = r[0] - (sides.includes('N') ? ov : 0), X2 = r[1] + (sides.includes('S') ? ov : 0);
@@ -201,9 +201,9 @@ function planeRoof(B, group, r, sides, top, slopes, knee, cap, ov, front = ov) {
   for (const s of sides) {
     let face = [[X1, Y1], [X1, Y2], [X2, Y2], [X2, Y1]];
     for (const o of sides) if (o !== s) face = clip(face, (p) => D[o](p) - D[s](p) + 1e-6);
-    for (const [cover, part] of [[roofing, (p) => knee - D[s](p)], [(b, g, pts) => b.poly(g, 'membrane', pts), (p) => D[s](p) - knee]]) {
+    for (const part of [(p) => knee - D[s](p), (p) => D[s](p) - knee]) {
       const poly = clip(face, part);
-      if (poly.length > 2) cover(B, group, poly.map((p) => [...p, top + HEEL + height(D[s](p))]));
+      if (poly.length > 2) roofing(B, group, poly.map((p) => [...p, top + HEEL + height(D[s](p))]));
     }
   }
   B.box(group, 'trim', X1, X2, Y1, Y2, top - 0.3, top - 0.24);
@@ -435,43 +435,32 @@ function ceilings(B, o, P) {
 }
 
 // Upper roof, made of overlapping hips over the second floor: the front block, the wider back, and the wing over the garage.
-// A full peak has one level ridge from side to side, so its front and back run half the depth of the house and stay gentle, and
-// the ends and gables are steep. The wing's ridge is lower: it lies where the main roof's back slope reaches the wing's middle, so
-// the strip of the back that is wider than the front carries that slope on and shares the wing's ridge, with no extra faces. A
-// flat top is steep on every side up to `knee`, with a membrane that drains at 1/4" per foot. Returns the ridge height, and the
-// angles of the front, the ends and the steepest gable.
-export const ROOF_TOPS = { peak: 'Full peak', flat: 'Flat top' }, ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
+// The first two rise at the chosen angle on every side. When that would pass `maxHeight`, they stop at `knee` and a gentle 3:12
+// top carries on to a ridge at the maximum. The wing has a steep end, and one slope from its eaves to its lower ridge. Returns
+// the ridge height.
+export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
 function roof(B, P, o, roofAngle, maxHeight) {
   const steep = Math.tan((roofAngle * Math.PI) / 180), ov = 1.25, front = 0.6, blocks = [[0, 32.92, 0, 52], [0, 37.67, 0, 32.83], [16, 55.66, 11.49, 32.83]];
-  const rise = maxHeight + GRADE - PLATE2 - HEEL, flat = o.roofTop === 'flat', all = (k) => ({ N: k, S: k, E: k, W: k }), [run, deep, wing] = [32.92 / 2 + ov, (52 + ov + front) / 2, (32.83 - 11.49 + ov + front) / 2]; // eave to middle
-  const bays = [[P.bay4, 52.66], [P.bay3, 52.66], [P.bay5, 33.83]].map(([bay, front]) => ({ bay, front, half: (bay[1] - bay[0]) / 2 + ov }));
-  let slopes, knee = Infinity, cap = 0, top;
-  if (flat) {
-    const drain = 1 / 48; if (run * steep > rise) { cap = drain / steep; knee = (rise - run * drain) / (1 - cap); }
-    slopes = blocks.map(() => all(steep)); const height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap; top = height(run);
-    // Gables ease off when their ridge would not run into the main roof within 11 ft.
-    bays.forEach((b, i) => { b.slope = Math.min(steep, height(11) / b.half); b.back = i < 2 ? 41.6 : 22.4; });
-  } else {
-    top = Math.min(rise, run * steep * 0.7); // low enough at the ends for a ridge
-    const main = top / deep, low = main * (32.83 + front + ov - wing), side = low / wing;
-    // The three gables share a slope, and their ridges run back until they meet the roof behind them.
-    const slope = Math.min(steep, ...bays.map((b, i) => ((i < 2 ? top : low) * 0.93) / b.half));
-    bays.forEach((b, i) => { b.slope = slope; b.back = (i < 2 ? 52 : 32.83) + front - (b.half * slope) / (i < 2 ? main : side) - 0.2; });
-    // Each end's front corner runs up to the back of the ridge of the gable beside it, so no thin strip of the front shows between them.
-    const [left, right] = bays, N = (left.half * slope) / ((left.bay[0] + left.bay[1]) / 2 + ov), S = (right.half * slope) / (32.92 + ov - (right.bay[0] + right.bay[1]) / 2);
-    slopes = [{ N, S, E: main, W: main }, { N, S, E: main, W: side }, { S: steep, E: side, W: side }];
-  }
+  const rise = maxHeight + GRADE - PLATE2 - HEEL, [run, wing] = [32.92 / 2 + ov, (32.83 - 11.49 + ov + front) / 2], gentle = 3 / 12; // eave to middle
+  const cap = gentle / steep, knee = run * steep <= rise ? Infinity : (rise - run * gentle) / (1 - cap);
+  const height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap, low = height(wing), side = low / wing;
+  const slopes = [steep, steep, side].map((k) => ({ N: steep, S: steep, E: k, W: k }));
+  // A gable eases off when its ridge would not run into the roof behind it, and its ridge runs back until it does.
+  const bays = [[P.bay4, 52.66], [P.bay3, 52.66], [P.bay5, 33.83]].map(([bay, yf], i) => {
+    const half = (bay[1] - bay[0]) / 2 + ov, slope = Math.min(steep, (i < 2 ? height(11) : low * 0.93) / half), H = half * slope;
+    return { bay, front: yf, slope, back: yf - 0.06 - 0.2 - (i === 2 ? H / side : H <= knee ? H / steep : (H - knee) / gentle + knee / steep) };
+  });
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
-  B.section('roof', [roofAngle, maxHeight, flat, o.roofing, P.bay3, P.bay4, P.bay5, faces], () => {
-    blocks.forEach((r, i) => planeRoof(B, 'roof', r, i < 2 ? 'NSEW' : 'SEW', PLATE2, slopes[i], knee, cap, ov, front));
+  B.section('roof', [roofAngle, maxHeight, o.roofing, P.bay3, P.bay4, P.bay5, faces], () => {
+    blocks.forEach((r, i) => planeRoof(B, 'roof', r, i < 2 ? 'NSEW' : 'SEW', PLATE2, slopes[i], i < 2 ? knee : Infinity, cap, ov, front));
     bays.forEach(({ bay, front: yf, back, slope }, i) => frontGable(B, 'roof', bay, yf, back, PLATE2, slope, ov, faces[i]));
   });
   dormers(B, bays, o.dormer, { ov, deck: o.deck });
-  return [PLATE2 + HEEL + top, ...[slopes[0].W, slopes[0].N, bays[0].slope].map((k) => (Math.atan(k) * 180) / Math.PI)];
+  return PLATE2 + HEEL + height(run);
 }
 
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', frontDoor: 'arched', windowTrim: 'lintel', columnStyle: 'groove', fireplace: 'ledge', roofTop: 'peak', roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'arched', frontDoor: 'arched', windowTrim: 'lintel', columnStyle: 'groove', fireplace: 'ledge', roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.plan.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -492,7 +481,7 @@ export function createHouse(materials) {
     vehicles(B, P.garage);
     B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress], () => yard(B, P, o.wrapWalk, o.insetSteps)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio, P.yardSteps, P.noLanding], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
-    [house.ridge, house.roofAngle, house.endAngle, house.gableAngle] = roof(B, P, o, roofAngle, maxHeight);
+    house.ridge = roof(B, P, o, roofAngle, maxHeight);
     B.section('porch', [o.roofing, o.siding], () => {
       porch(B, low);
       B.box('roofLow', 'brick', 0, 32.92, 51.66, 52, CEIL, 10.3); // front wall behind the porch roof

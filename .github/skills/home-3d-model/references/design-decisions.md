@@ -47,14 +47,11 @@ anything under "Removed or rejected".
 
 - **Roof:** 54 degrees by default, at most 34 ft high. Sliders: 20 to 60
   degrees and 30 to 38 ft. Shingles to start; metal everywhere or only on the low roofs is
-  a choice. "Top of the roof" has Full peak, the start, and Flat top, with steep sides and a membrane.
-  The full peak has one level ridge from side to side, steep ends and gables, and a gentler
-  front and back (25 degrees at 34 ft, 28 at 36, 32 at 38). The owner disliked a flat spot, then a
-  3:12 shingled cap, whose bend real roofs do not have, and then a ridge toward the street, which
-  made a point beside a second, slightly lower ridge in the Front view, and then a second fold behind the main roof's right end:
-  never bring any of them back. The main roof is one simple hip. Birmingham (section 9.02) measures hips and gables
-  to their midpoint and a mansard to its deck line, so a flat top may count at its
-  full height. The lot's zone and limit are not confirmed. Rear low roofs
+  a choice. Where the height limit cuts off the
+  ridge, the main roof bends to a gentle 3:12 top. The owner tried other tops, a single gentler
+  slope, a ridge from side to side with steep ends, a simpler hip and a flat top, disliked them all
+  and asked for this one back: do not change it or offer them again. The garage side keeps its single
+  slope with a lower ridge, which the owner likes. The lot's zone and height limit are not confirmed. Rear low roofs
   have one slope. The dining room and back porch share one roof, which goes no
   farther out than the dining room's.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and

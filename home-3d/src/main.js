@@ -9,7 +9,7 @@ import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtri
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
-import { createHouse, defaults, ROOF_TOPS, ROOFINGS, HOUSE_WALLS } from './house.js';
+import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
 import { dimensions } from './dimensions.js';
 import { createMaterials } from './materials.js';
@@ -132,7 +132,7 @@ function dormerPanel() {
 // Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const settings = createSettings(state, {
-  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight', 'options.roofTop'],
+  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle'].map((k) => `options.${k}`)],
   options: ['mud', 'dine', 'fireplace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
@@ -155,7 +155,7 @@ function apply(paths, saved) {
   const changed = settings.write(paths, saved); showSettings(changed);
   for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', windowTrim: 'options.windowTrim', columns: 'options.columnStyle', brick: 'options.siding', shingle: 'options.roofing' }[p])) paint(p, state.colors[p]);
   if (changed.some((path) => /^(options\.)?dormer/.test(path))) paintDormers();
-  if (changed.length) rebuildSoon(changed.includes('roofAngle') || changed.includes('maxHeight') || changed.includes('options.roofTop') ? reframe : null);
+  if (changed.length) rebuildSoon(changed.includes('roofAngle') || changed.includes('maxHeight') ? reframe : null);
   return changed;
 }
 function reset(section) {
@@ -277,12 +277,12 @@ function rebuild() {
   $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
   for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
-  const [slope, ends, gables] = [house.roofAngle, house.endAngle, house.gableAngle].map(Math.round), split = (slope !== ends || ends !== gables) && `front ${slope}\u00b0, ends ${ends}\u00b0, gables ${gables}\u00b0`; // the height limit holds the front and back below the chosen angle
-  $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees${split ? `, ${split}` : ''}`);
-  $('#angleOut').textContent = split || `${ends}\u00b0`;
+  const pitch = `${+(Math.tan((state.roofAngle * Math.PI) / 180) * 12).toFixed(1)}:12`;
+  $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
+  $('#angleOut').textContent = `${state.roofAngle}\u00b0 (${pitch} pitch)`;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
-  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${Math.max(ends, gables)}\u00b0, ${state.maxHeight} ft`;
-  $('#roofIcon').setAttribute('d', `M4 16L12 ${(16 - Math.tan((house.endAngle * Math.PI) / 180) * 8).toFixed(1)}L20 16z`);
+  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.roofAngle}\u00b0, ${state.maxHeight} ft`;
+  $('#roofIcon').setAttribute('d', `M4 16L12 ${(16 - Math.tan((state.roofAngle * Math.PI) / 180) * 8).toFixed(1)}L20 16z`);
 }
 
 function refresh() {
@@ -430,7 +430,6 @@ function ui() {
   $('#windowTrim-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="windowTrimStyle">Outside window trim style</label><button data-look="windowTrim" aria-label="Show: Outside window trim">Show</button></span><select id="windowTrimStyle">${grouped(WINDOW_TRIMS, state.options.windowTrim)}</select></div>`);
   $('#columns-row').insertAdjacentHTML('afterend', `<div class="field"><span><label for="columnStyle">Porch column style</label><button data-look="columnStyle" aria-label="Show: Porch columns">Show</button></span><select id="columnStyle">${grouped(COLUMNS, state.options.columnStyle)}</select></div>`);
   for (const [row, id, name, all] of [['brick', 'siding', 'House walls', HOUSE_WALLS], ['shingle', 'roofing', 'Roofing', ROOFINGS]]) $(`#${row}-row`).insertAdjacentHTML('beforebegin', `<label class="field"><span>${name}</span><select id="${id}" data-skin="${row}">${Object.entries(all).map(([v, label]) => `<option value="${v}">${label}</option>`).join('')}</select></label>`);
-  $('#roofTop').innerHTML = Object.entries(ROOF_TOPS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i style="background:var(--${p})"></i>`).join('');
   // Opening a section brings as much of it into view as fits, and closing one keeps its heading in view.
@@ -460,7 +459,6 @@ function ui() {
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
     if (['hardware', 'fireplace', 'garageDoor', 'frontDoor', 'columnStyle'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
-    if (t.id === 'roofTop') { state.options.roofTop = t.value; rebuildSoon(reframe); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }

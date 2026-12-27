@@ -90,15 +90,11 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   fridgePair, wrapWalk, insetSteps, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
-- Roof top (`options.roofTop`): 'peak' has one level ridge from side to side, at the height limit
-  or a little below where the ends would meet. The chosen angle is the slope of the gables, and the front and
-  back rise over half the depth of the house. The garage wing's ridge lies where the main back slope
-  reaches the wing's middle (0.86 as high), so the wider back block carries that slope on, shares the wing's
-  ridge and adds no faces. The ends are a little gentler than the gables: each front hip runs up to the back
-  of the ridge of the gable beside it, so no strip of the front shows between them. 'flat' keeps the angle on every side up to
-  `knee`, then a `membrane` at 1/48. `house.roofAngle` (front and back), `house.endAngle` and `house.gableAngle` are the angles built.
-- The three gables share the chosen slope, or a little less to stay below the ridge behind them. Their ridges
-  run back until they meet the main roof. With a flat top each eases off to meet it within 11 ft. A gable's ridge ends in a small hip,
+- Upper roof: the front block and the wider back rise at the chosen angle on every side. When that would pass
+  the height limit they stop at `knee`, and a 3:12 top (`cap` as steep) goes on to the ridge at the limit. The
+  wing over the garage has a steep end, and one slope with no bend from its eaves to its lower ridge.
+- A gable's slope is the smaller of the chosen slope and what lets its ridge meet the roof behind it, within
+  11 ft on the main roof. The ridge runs back until it does, and ends in a small hip,
   because near a corner it stands above the main roof's side. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
