@@ -45,6 +45,7 @@ export const OPTIONS = [
   { id: 'yardSteps', level: 'all', title: 'Patio door steps toward the yard', needs: 'lowPatio', at: [12.5, -4, 0], from: [3, -21, 7] },
   { id: 'noLanding', level: 'all', title: 'No landing, steps start at the patio door', needs: 'yardSteps', at: [12.5, -2, 0], from: [3, -19, 7] },
   { id: 'squareCorners', level: 'all', title: 'Square bedroom corners at the front', at: [16, 50, 14], from: [16, 86, 26] },
+  { id: 'wideLaundry', level: '2', title: 'Rectangular laundry room, wider dormer', at: [44.2, 32, 12.5], from: [44.2, 48, 30] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'shortEave', level: 'all', title: 'Garage roof overhang cut to 1 ft', at: [44, 47, 7], from: [52, 80, 16] },
   { id: 'grids', level: 'all', title: 'Andersen 100 windows with grids', at: [24, 0, 6], from: [6, -34, 11] },
@@ -175,7 +176,9 @@ export function buildPlan(o) {
   const w2 = (a, b, units = 1, sill = 2.5) => win(a, b, units, sill, 7.5);
   const bay4 = o.squareCorners ? [0.34, 13.67] : [1.13, 13.67];
   const bay3 = o.squareCorners ? [18.92, 32.58] : [19.3, 32.38];
-  const bay5 = [38.25, 50.24]; // same width as bay 4, ending at the laundry wall
+  const flush = o.wideLaundry ? 38.25 + STUD - 37.5 : 0; // how far each side of the laundry's bay moves out, to put its left wall in line with the room's
+  const bay5 = [38.25 - flush, 50.24 + flush]; // same width as bay 4, ending at the laundry wall
+  const laundry = [bay5[0] + STUD, 50.24 - STUD]; // inside of the bay. When it is wider, the wall on its right is solid out to the bay's side
   const ext2 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [w2(3.6, 11.6, 1, 5.5), opens(w2(17, 19)), landing2, opens(w2(34.16, 36.16, 1, 4)), opens(w2(42.4, 47.4, 2, 3))] },
     { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(w2(4.46, 13.13, 3), SIDES), { ...opens(w2(20.4, 23.4)), frosted: true }, opens(w2(25.22, 27.23, 1, 4)), w2(31.1, 34.1, 1, 5)] },
@@ -183,7 +186,7 @@ export function buildPlan(o) {
     { side: 'E', f: 11.49, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(w2(45.49, 48.82, 1, 3.5)), opens(w2(51.58, 53.58, 1, 4))] },
     { side: 'S', f: 55.66, a: 11.49, b: 32.83, ops: [] },
     { side: 'W', f: 32.83, a: 32.0, b: bay5[0] + STUD, e0: -0.92, e1: -STUD, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : opens(sash(33.8, 36.3, 1, 3.4))] },
-    { side: 'W', f: 32.83, a: bay5[1] - STUD, b: 55.66, e0: -STUD, ops: [sash(51.33, 53.83, 1, 3.4)] },
+    { side: 'W', f: 32.83, a: bay5[1] - STUD, b: 55.66, e0: -STUD, ops: [o.wideLaundry ? sash(52.19, 54.69, 1, 3.4) : sash(51.33, 53.83, 1, 3.4)] }, // beside the wider bay it is as far from it as the loft's window
     { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [opens(w2(35.16, 37.16, 1, 4.6)), opens(w2(42.2, 47, 2, 3))] }, // the second looks out over the garage roof
     ...(o.squareCorners ? [] : [
       { side: 'W', f: 51.66, a: 0.34, b: 1.71, e1: -0.58, ops: [] },
@@ -227,6 +230,7 @@ export function buildPlan(o) {
     ['y', 13.09, 13.5, 39.57, 51.07, [pocket(40.3, 42.8, 1)]],
     ['y', 19.09, 19.5, 39.57, 51.07, [pocket(48.27, 50.77, -1)]],
     ['x', 45.3, 45.72, 13.5, 19.09],
+    ...(flush ? [['x', 32.25, 33.25, laundry[1], bay5[1] - STUD]] : []),
   ];
   // The wall across the corner of the master bedroom, with its door. It is laid out along x, then turned around `pin`.
   // `beside` is where the walls it joins are hidden behind it, as [x1, x2, y1, y2], and `boards` is how far its own baseboards reach on each face.
@@ -261,11 +265,11 @@ export function buildPlan(o) {
   // Living area starts from the totals printed on the plans, which match the space inside the outer walls with the stairs
   // counted once. The options that move an outer wall or the garage wall adjust it.
   const bays = bay4[1] - bay4[0] + bay3[1] - bay3[0];
-  const living = [1994 - dz * (31.09 - 17.08) + py * (55.08 - 46.25) - (o.dropSteps ? inset * (21.84 - RECESS + 0.5) : 0), 2005 + bays - 24.33]; // the printed total has bays that are 24.33 ft wide together and 1 ft deep
+  const living = [1994 - dz * (31.09 - 17.08) + py * (55.08 - 46.25) - (o.dropSteps ? inset * (21.84 - RECESS + 0.5) : 0), 2005 + bays - 24.33 + flush]; // the printed total has bays that are 24.33 ft wide together and 1 ft deep
   const windows = [ext1, ext2].map((walls) => walls.flatMap((w) => w.ops).reduce((n, q) => n + (q.continued ? 0 : q.units ?? 0), 0)); // side-by-side windows count separately
 
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, yardSteps: o.lowPatio && o.yardSteps, noLanding: o.lowPatio && o.yardSteps && o.noLanding, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, yardSteps: o.lowPatio && o.yardSteps, noLanding: o.lowPatio && o.yardSteps && o.noLanding, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, laundry, dz, py, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

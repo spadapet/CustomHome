@@ -8,7 +8,7 @@ Check the source when a number matters; it wins over this page.
   `GARAGE_FLOOR` -1.75, `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
   to 56, front wall y 52, garage front y 47, porch to y 57.
 - `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
-  `bay3, bay4, bay5` (dormers), `garage`, `closet`, `living`, `windows` and
+  `bay3, bay4, bay5` (dormers), `laundry` (inside x range of its bay), `garage`, `closet`, `living`, `windows` and
   offsets: `m` is how far the mud room wall moved, `d` the dining room, `sink`
   the kitchen sink, `dz` is -1 when the dining room is deeper.
 - Outside wall: `{ side: N left | S right | E rear | W front, f, a, b, e0, e1,
@@ -88,7 +88,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, deck, shortEave, dropSteps, undermount,
+- `OPTIONS` (in `plan.js`) ids: dining, stairs, squareCorners, wideLaundry, deck, shortEave, dropSteps, undermount,
   fridgePair, wrapWalk, insetSteps, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.

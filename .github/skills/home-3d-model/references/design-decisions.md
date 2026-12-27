@@ -63,7 +63,9 @@ anything under "Removed or rejected".
   end on the lower roofs, and only those have a turned-out foot.
 - **Walls:** brick to start, including above the garage; lap siding and board and batten, each also on a stone base, are choices; no brick on dormer fronts by
   default. The garage dormer is as wide as the left front one (12 ft; the middle
-  one is 4" wider) and dormer windows are centered.
+  one is 4" wider) and dormer windows are centered. The `wideLaundry` option, off by default, makes the laundry a rectangle and this dormer
+  14'-8" wide, 16" more on each side as the owner asked. He knows it then differs from the others "for now". He colored the space right of the
+  laundry solid, so it is wall, and the mechanical room's window moves to mirror the loft's.
 - **Dormers:** 39 wall styles in groups, decorative trim, shutters, flower
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
   that never need repainting, so the "No repainting" groups use only stone, brick,

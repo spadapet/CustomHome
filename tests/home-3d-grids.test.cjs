@@ -38,3 +38,16 @@ test('Only the lower half of the master bath window is frosted', options, async 
   assert.ok(box.min.x + 28 > 20.4 && box.max.x + 28 < 23.4, 'within the bath window');
   assert.ok(Math.abs(box.max.y - box.min.y - (5 - 2 * 0.17) / 2) < 0.01, 'half of the glass');
 });
+
+test('The rectangular laundry option widens its dormer the same on both sides, in line with the side walls, clear of the windows beside it', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const [off, on] = [false, true].map(wideLaundry => measure({ wideLaundry }).P), near = (a, b, why) => assert.ok(Math.abs(a - b) < 0.001, `${why}: ${a}, not ${b}`);
+  assert.ok(off.bay5[0] - on.bay5[0] > 1);
+  near(off.bay5[0] - on.bay5[0], on.bay5[1] - off.bay5[1], 'both sides grow the same');
+  near(on.laundry[0], 37.5, 'left wall'); near(on.laundry[1], 49.66, 'right wall');
+  const front = P => P.ext2.filter(w => w.side === off.ext2.find(e => e.a === off.bay5[0]).side && w.f > 32 && w.f < 34).flatMap(w => w.ops.filter(op => !op.cut));
+  const [loft, laundry, mechanical] = front(on).sort((p, q) => p.a - q.a);
+  near((laundry.a + laundry.b) / 2, (on.bay5[0] + on.bay5[1]) / 2, 'window in the middle');
+  assert.ok(on.bay5[0] - loft.b > 0.6 && mechanical.a - on.bay5[1] > 0.6, 'room for the trim beside the dormer');
+  assert.ok(on.int2.some(([axis, y1, y2, x1, x2]) => axis === 'x' && y1 === 32.25 && y2 === 33.25 && x1 === on.laundry[1] && x2 > 50.9), 'solid wall on the right');
+});

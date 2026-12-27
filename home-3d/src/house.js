@@ -432,7 +432,7 @@ function floors(B, o, P) {
   const mud = 39.67 - P.m, drop = o.dropSteps ? [[mud, 9.83 + P.py, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, 45.66 - P.inset, 21.84]] : [[mud, 9.83 + P.py, 45.66, 21.84]];
   const sill = 45.66 - (o.dropSteps ? P.inset : 0); drop.push([sill, 18.5, sill + 0.59, 21.5], [mud, P.closet.y[0], P.closet.x[1], 9.83 + P.py]);
   lay('f1', 0, 'tile', [[20, 29.25, 32, 34.42], ...drop]);
-  lay('f2', FLOOR2, 'tile', [[19.42, 0.91, 27.67, 3.72], [17.34, 3.72, 27.67, 18.35], [50.08, 12.07, 55.08, 20.95], [0.92, 31.66, 10.42, 36.66], [22.5, 32.66, 32, 37.66], [37.5, 25.25, 49.66, 32.25], [P.bay5[0] + STUD, 32.25, P.bay5[1] - STUD, 33.25], [50.08, 26.77, 55.08, 32.25]]);
+  lay('f2', FLOOR2, 'tile', [[19.42, 0.91, 27.67, 3.72], [17.34, 3.72, 27.67, 18.35], [50.08, 12.07, 55.08, 20.95], [0.92, 31.66, 10.42, 36.66], [22.5, 32.66, 32, 37.66], [37.5, 25.25, 49.66, 32.25], [P.laundry[0], 32.25, P.laundry[1], 33.25], [50.08, 26.77, 55.08, 32.25]]);
 }
 
 // Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.

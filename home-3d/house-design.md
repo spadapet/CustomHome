@@ -129,6 +129,7 @@ Switches in the panel:
 | `yardSteps` | Patio door steps toward the yard | off | `lowPatio` |
 | `noLanding` | No landing, steps start at the patio door | off | `yardSteps` |
 | `squareCorners` | Square bedroom corners at the front | off |  |
+| `wideLaundry` | Rectangular laundry room, wider dormer | off |  |
 | `deck` | Deck above the garage | off |  |
 | `shortEave` | Garage roof overhang cut to 1 ft | off |  |
 | `grids` | Andersen 100 windows with grids | off |  |
@@ -153,6 +154,9 @@ What they do beyond the walls in section 9:
 - **`yardSteps`** turns those steps toward the yard. **`noLanding`** leaves out the landing: two treads of 1.1 ft
   and three equal risers straight from the door.
 - **`squareCorners`** gives Bedrooms 3 and 4 square front corners, with wider front gables.
+- **`wideLaundry`** makes the laundry a plain rectangle. Its dormer grows 16" on each side, so the left inside corner is
+  gone and the window stays centered. On the right the inside wall stays, with solid wall out to the dormer's side. The
+  mechanical room's window moves 10" right. The counter gains a 15" drawer cabinet at its left end.
 - **`deck`** puts a concrete deck above the garage (section 12).
 - **`shortEave`** cuts the garage roof's reach from 5 ft past the house front line to 1 ft past the doors (y 48 instead of 52).
 - **`grids`** adds bars to windows and glass doors (section 8).
@@ -640,6 +644,22 @@ together with the option it needs.
 - In: Second floor, outer wall x 18.92 to 19.5, y 51.07 to 52.66
 - In: Second floor, outer wall x 32 to 32.58, y 51.07 to 52.66
 
+**`wideLaundry` turned on**
+
+- Out: Second floor, outer wall x 32 to 38.83, y 32.25 to 32.83
+- Out: Second floor, outer wall x 49.66 to 55.66, y 32.25 to 32.83
+- Out: Second floor, window at x 51.33 to 53.83 in the wall at y 32.25 to 32.83, z 3.4 to 8 (1 unit; fixed; front window)
+- Out: Second floor, outer wall x 38.25 to 50.24, y 33.25 to 33.83
+- Out: Second floor, outer wall x 38.25 to 38.83, y 32.24 to 33.83
+- Out: Second floor, outer wall x 49.66 to 50.24, y 32.24 to 33.83
+- In: Second floor, outer wall x 32 to 37.5, y 32.25 to 32.83
+- In: Second floor, outer wall x 50.99 to 55.66, y 32.25 to 32.83
+- In: Second floor, window at x 52.19 to 54.69 in the wall at y 32.25 to 32.83, z 3.4 to 8 (1 unit; fixed; front window)
+- In: Second floor, outer wall x 36.92 to 51.57, y 33.25 to 33.83
+- In: Second floor, outer wall x 36.92 to 37.5, y 32.24 to 33.83
+- In: Second floor, outer wall x 50.99 to 51.57, y 32.24 to 33.83
+- In: Second floor, inner wall x 49.66 to 50.99, y 32.25 to 33.25
+
 **`deck` turned on**
 
 - Out: Second floor, window at x 33.8 to 36.3 in the wall at y 32.25 to 32.83, z 3.4 to 8 (1 unit; cranks open: 1; front window)
@@ -679,7 +699,7 @@ together with the option it needs.
 - Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.42; mud room and its closet.
 - Tile on the second floor: master linen closet 19.42, 0.91, 27.67, 3.72; master bath 17.34, 3.72, 27.67, 18.35; Bath 2 50.08,
   12.07, 55.08, 20.95; Bath 4 0.92, 31.66, 10.42, 36.66; Bath 3 22.5, 32.66, 32, 37.66; laundry 37.5, 25.25, 49.66,
-  32.25; mechanical room 50.08, 26.77, 55.08, 32.25.
+  32.25, and its dormer out to y 33.25; mechanical room 50.08, 26.77, 55.08, 32.25.
 - Basement: vinyl planks that look like the oak, tile in the bath, bare concrete in the storage room.
 - The first floor is about 0.95 ft thick and the second 1.15 ft.
 
@@ -722,7 +742,7 @@ strip (1/2" by 2/3") at the floor. White casing around doors and windows.
 | --- | --- | --- | --- |
 | Left, Bedroom 4 | 1.13 to 13.67 | y 52.66 | 0.34 to 13.67 |
 | Middle, Bedroom 3 | 19.3 to 32.38 | y 52.66 | 18.92 to 32.58 |
-| Garage, laundry | 38.25 to 50.24 | y 33.83 | the same |
+| Garage, laundry | 38.25 to 50.24 (36.92 to 51.57 with `wideLaundry`) | y 33.83 | the same |
 
 Each has the roof's angle, or less if its ridge would not run into the roof behind. Eaves reach out 1.25 ft and turn the corner a
 short way. Each has two windows side by side, 5.44 ft wide together, centered. By default the walls are Linen stucco with

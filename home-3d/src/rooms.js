@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, STUD, PORCH, GARAGE_FLOOR, CUBBY, STEAM } from './plan.js';
+import { FLOOR2, CEIL, PORCH, GARAGE_FLOOR, CUBBY, STEAM } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies } from './mudroom.js';
@@ -230,11 +230,12 @@ function second(B, F, P, o) {
 
   // The counter and machines stand in the bump-out, under its window.
   B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
-    const x1 = P.bay5[0] + STUD, x2 = P.bay5[1] - STUD, s = spot(x1, 33.25, REAR), u = (x) => x1 - x, a = x1 + 0.08, m = a + 2.75, c = m + 3; // sink and door cabinets end at c, 33" and 36" wide
-    baseRun(B, F, s, u(c), u(x1), 2.05, [[u(c), u(m), 'doors'], [u(m), u(a), 'sink']], [[u(a + 1.375), 1.12, 1.9, 1.3]]); F.faucet(s, u(a + 1.375), 0.28, 3, 1.05, 0.68);
+    const [x1, x2] = P.laundry, wide = o.wideLaundry, s = spot(x1, 33.25, REAR), u = (x) => x1 - x, a = x1 + 0.08 + (wide ? 1.25 : 0), m = a + 2.75, c = m + 3; // sink and door cabinets end at c, 33" and 36" wide, with a 15" one before them in the wider room
+    const cased = (P.bay5[0] + P.bay5[1]) / 2 - 3.065; // tile ends here, at the window's trim
+    baseRun(B, F, s, u(c), u(x1), 2.05, [[u(c), u(m), 'doors'], [u(m), u(a), 'sink'], ...(wide ? [[u(a), u(a - 1.25), 'drawers']] : [])], [[u(a + 1.375), 1.12, 1.9, 1.3]]); F.faucet(s, u(a + 1.375), 0.28, 3, 1.05, 0.68);
     for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, 33.25 - 0.17, REAR, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
     s.box('quartz', u(c + 0.11), u(c), 0.03, 2.56, 0.02, 3.44); s.box('quartz', u(x2 - 0.01), u(x2 - 0.05), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, u(x2 - 0.01), u(c - 0.04), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
-    for (const [p, q] of [[x1 + 0.02, x1 + 2.02], [x2 - 2.02, x2 - 0.02]]) wallCabinets(s, u(q), u(p), 4.75, 7.9, 2); s.box('wallTile', u(x1 + 2.35), u(x1), 0, 0.03, 3, 4.75); s.box('wallTile', u(c), u(x1 + 2.35), 0, 0.03, 3, 3.3); s.box('wallTile', u(x2), u(x2 - 2.35), 0, 0.03, 3.57, 4.75);
+    for (const [p, q] of [[x1 + 0.02, x1 + (wide ? 3.52 : 2.02)], [x2 - 2.02, x2 - 0.02]]) wallCabinets(s, u(q), u(p), 4.75, 7.9, 2); s.box('wallTile', u(cased), u(x1), 0, 0.03, 3, 4.75); s.box('wallTile', u(c), u(cased), 0, 0.03, 3, 3.3); s.box('wallTile', u(x2), u(x2 - 2.35), 0, 0.03, 3.57, 4.75);
     F.folded(s, u(c + 3.6), 1.5, 3.57, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); F.folded(s, u(c + 2.2), 1.55, 3.57, 0.95, 0.85, 3, dice(9), ['denim', 'moss', 'rust']); F.basket(s, u(c + 1.5), u(c + 0.2), 0.7, 1.9, 3.57, 0.7); s.rod('porcelain', u(c - 0.6), 0.6, 3, 3.6, 0.2); s.rod('board', u(c - 0.6), 0.6, 3.6, 3.67, 0.2); s.rod('amber', u(a + 2.7), 0.45, 3, 3.5, 0.11);
     const b = spot(45.4, 25.25); for (const e of [-1.6, 0, 1.6]) { F.basket(b, e - 0.68, e + 0.68, 0.15, 1.35, 0, 1.6); b.soft('linen', e - 0.6, e + 0.6, 0.22, 1.28, 1.3, 1.75, 0.15, 0.08); } F.rug(40.6, 47.8, 28, 30.2, 'couch', 'charcoal');
     const f = spot(55.06, 31.1, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
