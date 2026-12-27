@@ -84,7 +84,7 @@ export function frontDoors(B, w, o, open) {
   // Hinged at x1 when `e` is 1, or at x2 when it is -1.
   const leaf = (x1, x2, e) => B.hang([e > 0 ? x1 : x2, y(IN)], [e, 0], [0, -1], 90, open, () => {
     const d = parts(B, w, inner, x1, x2, z0), main = e < 0, lock = main ? x1 : x2, wide = x2 - x1, at = (u) => lock - e * u, span = (u1, u2) => [at(u1), at(u2)].sort((i, j) => i - j); // `at` measures from the edge with the handle
-    const iron = (p, q, r, u, d1, d2) => d.sides((f) => d.box('matteBlack', p, q, r, u, ...f(d1, d2)));
+    const iron = (p, q, r, u, d1, d2) => d.sides((f) => d.box('bronze', p, q, r, u, ...f(d1, d2)));
     let long = false;
     if (style === 'arched' || style === 'panes' || style === 'transom') {
       const k = 0.5, z = bar ? 1.95 : 2.1, u = bar ? 1.5 : 1.64, deep = bar ? 0.45 : 0.56, rise = inner.top(x1 + wide / 2, deep) - z;
@@ -100,16 +100,16 @@ export function frontDoors(B, w, o, open) {
       for (let i = 0; i < n; i++) around('entry', x1 + i * bw + (i ? 0.008 : 0), x1 + (i + 1) * bw - (i < n - 1 ? 0.008 : 0), IN, OUT);
       d.box('glass', p, q, r, u, MID - 0.012, MID + 0.012);
       for (const [i, j, c, t] of [[p - 0.07, q + 0.07, r - 0.07, r], [p - 0.07, q + 0.07, u, u + 0.07], [p - 0.07, p, r, u], [q, q + 0.07, r, u]]) d.sides((f) => d.box('entryAcross', i, j, c, t, ...f(-0.09, 0.03)));
-      for (const t of [0.25, 0.5, 0.75]) d.box('matteBlack', p + (q - p) * t - 0.022, p + (q - p) * t + 0.022, r, u, OUT - 0.07, OUT - 0.025); d.box('matteBlack', p, q, (r + u) / 2 - 0.022, (r + u) / 2 + 0.022, OUT - 0.074, OUT - 0.021);
+      for (const t of [0.25, 0.5, 0.75]) d.box('bronze', p + (q - p) * t - 0.022, p + (q - p) * t + 0.022, r, u, OUT - 0.07, OUT - 0.025); d.box('bronze', p, q, (r + u) / 2 - 0.022, (r + u) / 2 + 0.022, OUT - 0.074, OUT - 0.021);
       const back = (v) => at(wide - v); // measured from the hinges
-      for (const z of [1.1, 4.3, 6.85]) { d.sides((f) => d.slab('matteBlack', [[back(0.03), z + 0.085], [back(1.62), z + 0.06], [back(1.85), z], [back(1.62), z - 0.06], [back(0.03), z - 0.085]], ...f(0, 0.025))); for (const v of [0.2, 0.7, 1.2, 1.6]) iron(back(v) - 0.028, back(v) + 0.028, z - 0.028, z + 0.028, 0.025, 0.045); }
+      for (const z of [1.1, 4.3, 6.85]) { d.sides((f) => d.slab('bronze', [[back(0.03), z + 0.085], [back(1.62), z + 0.06], [back(1.85), z], [back(1.62), z - 0.06], [back(0.03), z - 0.085]], ...f(0, 0.025))); for (const v of [0.2, 0.7, 1.2, 1.6]) iron(back(v) - 0.028, back(v) + 0.028, z - 0.028, z + 0.028, 0.025, 0.045); }
     } else if (style === 'solid') { const k = 0.46; d.stiles(k); d.top(k, 0.5); d.rail(k, z0, 0.76); d.rail(k, 2.75, 3.25); d.panel(x1 + k, x2 - k, 0.76, 2.75); d.archPanel(x1 + k, x2 - k, 3.25, 0.5); }
     else if (style === 'panels') { const k = 0.44; d.stiles(k); d.top(k, 0.42); d.rail(k, z0, 0.76); d.rail(k, 2.72, 3.2); d.rail(k, 5.75, 6.15); for (const [r, u] of [[0.76, 2.72], [3.2, 5.75], [6.15, inner.top(0, 0.42)]]) d.panel(x1 + k, x2 - k, r, u); }
     else if (style === 'slim') { const k = 0.2, z = 0.75, t = inner.top(0, 0.2); long = true; d.stiles(k); d.top(k, 0.2); d.rail(k, z0, z); d.glass(x1 + k, x2 - k, z, 0.2, 2, [1, 2, 3].map((i) => z + ((t - z) * i) / 4), 0.028); }
     else if (style === 'planks' || style === 'modern') {
       const slot = style === 'modern' ? span(0.75, 1.2) : null, t = inner.top(0), n = 8, bh = (t - z0) / n; long = true;
       for (const [p, q] of slot ? [[x1, slot[0]], [slot[1], x2]] : [[x1, x2]]) { d.box('entryShade', p, q, z0, t, IN + 0.02, OUT - 0.02); for (let i = 0; i < n; i++) d.box('entryAcross', p, q, z0 + i * bh + (i ? 0.01 : 0), z0 + (i + 1) * bh - (i < n - 1 ? 0.01 : 0)); }
-      if (slot) { const [p, q] = slot; d.box('entryAcross', p, q, z0, 0.75); d.box('entryAcross', p, q, t - 0.7, t); d.box('glass', p, q, 0.75, t - 0.7, MID - 0.012, MID + 0.012); d.sides((f) => { for (const x of [p, q - 0.04]) d.box('matteBlack', x, x + 0.04, 0.75, t - 0.7, ...f(-0.06, 0.012)); for (const z of [0.75, t - 0.74]) d.box('matteBlack', p, q, z, z + 0.04, ...f(-0.062, 0.01)); }); }
+      if (slot) { const [p, q] = slot; d.box('entryAcross', p, q, z0, 0.75); d.box('entryAcross', p, q, t - 0.7, t); d.box('glass', p, q, 0.75, t - 0.7, MID - 0.012, MID + 0.012); d.sides((f) => { for (const x of [p, q - 0.04]) d.box('bronze', x, x + 0.04, 0.75, t - 0.7, ...f(-0.06, 0.012)); for (const z of [0.75, t - 0.74]) d.box('bronze', p, q, z, z + 0.04, ...f(-0.062, 0.01)); }); }
     } else if (style === 'craftsman') {
       const k = 0.44; d.stiles(k); d.top(k, 0.42); d.rail(k, z0, 0.76); d.rail(k, 5.65, 6.1); d.glass(x1 + k, x2 - k, 6.1, 0.42, 3); d.box('entry', m - 0.18, m + 0.18, 0.76, 5.65);
       for (const [p, q] of [[x1 + k, m - 0.18], [m + 0.18, x2 - k]]) d.panel(p, q, 0.76, 5.65, false);
@@ -118,15 +118,15 @@ export function frontDoors(B, w, o, open) {
     else { const k = 0.42; d.stiles(k); d.top(k, 0.42); d.rail(k, z0, 0.85); d.glass(x1 + k, x2 - k, 0.85, 0.42); }
 
     if (!main) { d.box('entry', x2 - 0.04, x2 + 0.05, z0, inner.top(x2 + 0.05), OUT, OUT + 0.035); d.box('entryShade', x2, x2 + 0.007, z0, inner.top(x2), IN + 0.03, OUT); } // covers and fills the joint between the two doors
-    for (const z of [0.75, 2.95, 5.15, 7.1]) if (z < inner.top(e > 0 ? x1 : x2) - 0.3) B.cyl(G, 'matteBlack', e > 0 ? x1 : x2, y(IN - 0.012), z - 0.17, z + 0.17, 0.024, 0.024, 10);
+    for (const z of [0.75, 2.95, 5.15, 7.1]) if (z < inner.top(e > 0 ? x1 : x2) - 0.3) B.cyl(G, 'bronze', e > 0 ? x1 : x2, y(IN - 0.012), z - 0.17, z + 0.17, 0.024, 0.024, 10);
     const c = style === 'slim' ? 0.1 : 0.22;
     if (long) { // a long bar on short posts, with the deadbolt above
       const [p, q] = span(c + 0.04, c - 0.04), top = Math.min(6.1, inner.top(0) - 1.6); iron(p, q, 2, top, 0.14, 0.22); for (const z of [2.3, top - 0.35]) iron(p + 0.015, q - 0.015, z, z + 0.05, 0, 0.14);
       if (main) { const [i, j] = span(c + 0.075, c - 0.075); iron(i, j, top + 0.15, top + 0.3, 0, 0.05); }
     } else if (main) {
       const [p, q] = span(c + 0.09, c - 0.09), [i, j] = span(c - 0.03, c + 0.42), t = MID; iron(p, q, 2.93, 3.13, 0, 0.04); iron(p, q, 3.36, 3.56, 0, 0.055);
-      d.sides((f) => { const [n, v] = f(0.04, 0.17); d.box('matteBlack', at(c) - 0.03, at(c) + 0.03, 3, 3.06, n, v); d.box('matteBlack', i, j, 3, 3.06, ...f(0.13, 0.18)); });
-      d.box('matteBlack', at(c) - 0.02, at(c) + 0.02, 3.4, 3.52, IN - 0.11, IN - 0.055); // thumb turn on the inside
+      d.sides((f) => { const [n, v] = f(0.04, 0.17); d.box('bronze', at(c) - 0.03, at(c) + 0.03, 3, 3.06, n, v); d.box('bronze', i, j, 3, 3.06, ...f(0.13, 0.18)); });
+      d.box('bronze', at(c) - 0.02, at(c) + 0.02, 3.4, 3.52, IN - 0.11, IN - 0.055); // thumb turn on the inside
     }
   });
   if (o.single) leaf(m - SOLO / 2, m + SOLO / 2, -1); else { leaf(a + FRAME + 0.004, m - 0.004, 1); leaf(m + 0.004, b - FRAME - 0.004, -1); }

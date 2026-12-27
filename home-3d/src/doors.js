@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial, turned } from './plan.js';
-import { CY, sides, sphere } from './builder.js';
+import { CY, roundedBox } from './builder.js';
 import { frontDoors } from './frontdoors.js';
 
 // Every hinged or sliding door in the house, closed or open. Each is drawn closed, then turned around its hinges or slid into its wall.
@@ -46,12 +46,28 @@ function panels(put, len, z, h, glass) {
   return w;
 }
 
+// Door handle after Kwikset's Halifax lever: a square plate with a flat, straight lever 4 3/8" long that stands 2 1/2" out. `u` runs along the door toward the hinges, which is where the lever points, and `d` is out from its face.
+// A glass door has a narrow frame, so it gets a tall, narrow plate.
+const PLATE = 0.108, HANDLE = 3.12;
+function lever(piece, tall) {
+  if (tall) piece(-0.06, 0.06, 0, 0.025, -0.52, 0.2, 0.012); else piece(-PLATE, PLATE, 0, 0.026, -PLATE, PLATE, 0.012);
+  piece(-0.032, 0.032, 0.02, 0.17, -0.032, 0.032, 0.02); piece(-0.036, 0.33, 0.155, 0.205, -0.034, 0.034, 0.012);
+  if (tall) piece(-0.02, 0.02, 0.02, 0.06, -0.42, -0.34, 0.01); // the lock
+}
+// Hinges on the edge of a door from `z` to `h`: a barrel in the corner and a plate that shows when the door is open. `at` gives the plan point for a distance along the door and out from its face.
+function hinges(B, group, at, z, h, thick) {
+  for (let i = 0; i < 4; i++) {
+    const m = z + 0.6 + ((h - z - 1.2) * i) / 3, [x, y] = at(-0.006, 0.014), [p, q] = [at(-0.006, -thick), at(0.002, 0)];
+    B.cyl(group, 'bronze', x, y, m - 0.17, m + 0.17, 0.021, 0.021, 10); B.box(group, 'bronze', Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), m - 0.165, m + 0.165);
+  }
+}
+
 // A pocket door runs in the middle of its wall. Open, its edge still shows by half an inch.
 function sliding(B, group, axis, c1, c2, { a, b, h, slide }, base, open) {
   const mid = (c1 + c2) / 2 + 0.06, far = slide * (b - a - 0.04), put = (m, u1, u2, d1, d2, s, t) => (axis === 'x' ? B.box(group, m, a + u1, a + u2, mid + d1, mid + d2, s, t) : B.box(group, m, mid + d1, mid + d2, a + u1, a + u2, s, t));
   B.pocket(axis === 'x' ? [far, 0, 0] : [0, far, 0], open, () => {
-    const len = b - a, w = panels(put, len, base + 0.03, base + h - 0.025), k = slide > 0 ? w / 2 : len - w / 2, y = base + 3.12;
-    for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('metal', k - 0.06, k + 0.06, d1, d2, y - 0.2, y + 0.2); // flush pulls
+    const len = b - a, w = panels(put, len, base + 0.03, base + h - 0.025), k = slide > 0 ? w / 2 : len - w / 2, y = base + HANDLE;
+    for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('bronze', k - 0.06, k + 0.06, d1, d2, y - 0.2, y + 0.2); // flush pulls
   });
 }
 
@@ -69,15 +85,12 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.hang(place(point(0, flat ? 0.07 : 0)), heading(along.map((v) => v * e)), heading(away), flat ? 175 : 90, open && (flat || !o.only), slant(() => {
-        const w = panels(put, len, z, h, o.glass), k = len - w * 0.5, y = base + 3.12;
-        if (o.pulls) { // square black pulls
-          for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('matteBlack', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
+        const w = panels(put, len, z, h, o.glass), k = len - w * 0.5, y = base + HANDLE; hinges(B, group, point, z, h, 0.12);
+        if (o.pulls) { // square pulls
+          for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('bronze', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
           return;
         }
-        for (const s of [1, -1]) {
-          const from = s > 0 ? 0 : -0.12, stem = (r, d1, d2) => { const g = new THREE.CylinderGeometry(r, r, d2 - d1, sides(r, 14)); axis === 'x' ? g.rotateX(Math.PI / 2) : g.rotateZ(Math.PI / 2); B.place(group, 'metal', g, ...point(k, from + (s * (d1 + d2)) / 2), y); };
-          stem(0.095, 0, 0.02); stem(0.035, 0, 0.13); B.place(group, 'metal', sphere(0.09, 12), ...point(k, from + s * 0.17), y);
-        }
+        for (const s of [1, -1]) lever((u1, u2, d1, d2, z1, z2, r) => { const [w, d] = [u2 - u1, d2 - d1]; B.place(group, 'bronze', roundedBox(axis === 'x' ? w : d, z2 - z1, axis === 'x' ? d : w, 3, r), ...point(k - (u1 + u2) / 2, (s > 0 ? 0 : -0.12) + (s * (d1 + d2)) / 2), y + (z1 + z2) / 2); });
       }));
     };
     if (o.kind === 'pair') { const w = (o.b - o.a) / 2 - 0.024; leaf(o.a + 0.02, 1, w); leaf(o.b - 0.02, -1, w); } else o.hinge === 'a' ? leaf(o.a + 0.02, 1, o.b - o.a - 0.04) : leaf(o.b - 0.02, -1, o.b - o.a - 0.04);
@@ -89,6 +102,8 @@ function outside(B, group, w, base, open) {
   const x = w.side === 'N' || w.side === 'S', out = w.side === 'N' || w.side === 'E' ? -1 : 1, skin = (w.skin ?? 'brick') === 'brick' ? BRICK : STUCCO;
   const at = (u, y) => (x ? [w.f + out * y, u] : [u, w.f + out * y]), along = (e) => (x ? [0, e] : [e, 0]), away = (e) => (x ? [out * e, 0] : [0, out * e]);
   const put = (m, a, b, p, q, s, h) => { const [i, j] = [at(a, p), at(b, q)]; B.box(group, m, Math.min(i[0], j[0]), Math.max(i[0], j[0]), Math.min(i[1], j[1]), Math.max(i[1], j[1]), s, h); };
+  // A lever on both faces of a door, at `k` along the wall and pointing toward `e`.
+  const handles = (k, e, front, rear, z, tall) => { for (const [f, s] of [[front, 1], [rear, -1]]) lever((u1, u2, d1, d2, z1, z2, r) => { const [l, d] = [u2 - u1, d2 - d1]; B.place(group, 'bronze', roundedBox(x ? d : l, z2 - z1, x ? l : d, 3, r), ...at(k + (e * (u1 + u2)) / 2, f + (s * (d1 + d2)) / 2), z + (z1 + z2) / 2); }, tall); };
   for (const o of w.ops) {
     const { kind, a, b, s: s0, h: h0 } = o, far = o.hinge === 'b';
     const s = s0 + base, h = h0 + base;
@@ -96,10 +111,10 @@ function outside(B, group, w, base, open) {
       const f = 0.17, k = far ? a + 0.085 : b - 0.085; for (const [p, q] of [[a, a + f], [b - f, b]]) put('frame', p, q, -0.22, 0.02, s, h);
       put('frame', a + f, b - f, -0.22, 0.02, h - f, h); put('frame', a + f, b - f, -0.22, 0.02, s, s + 0.7); put('glass', a + f, b - f, -0.13, -0.08, s + 0.7, h - f);
       if (B.grids) { const [p, q, r, u] = [a + f, b - f, s + 0.7, h - f], [vs, hs] = colonial(q - p, u - r); for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, -0.08, -0.05, r, u); for (const k of hs) put('frame', p, q, -0.08, -0.05, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
-      for (const [p, q] of [[0.02, 0.14], [-0.34, -0.22]]) put('metal', k - 0.035, k + 0.035, p, q, s + 3, s + 3.6);
+      handles(k, far ? 1 : -1, 0.02, -0.22, s + HANDLE, true); hinges(B, group, (u, d) => at(far ? b - u : a + u, 0.02 + d), s, h, 0.24);
     });
     else if (kind === 'slabDoor') B.hang(at(b - 0.15, skin), along(-1), away(1), 90, open, () => {
-      put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); for (const [p, q] of [[-0.08, 0.1], [-0.4, -0.22]]) put('metal', a + 0.35, a + 0.5, p, q, s + 3, s + 3.15);
+      put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); handles(a + 0.38, 1, -0.08, -0.22, s + HANDLE); hinges(B, group, (u, d) => at(b - 0.15 - u, d - 0.08), s, h - 0.15, 0.14);
     });
     else if (o.kind === 'entry') frontDoors(B, w, o, open);
   }

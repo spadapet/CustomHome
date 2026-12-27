@@ -75,7 +75,7 @@ export function cubbies(s, side, F, P) {
   const mid = edge.slice(1).map((e, i) => (edge[i] + e) / 2);
 
   // Each side wall of a cubby has a jacket on a high hook and a backpack on a low one, so the two sides of a cubby can go to different people.
-  const hook = (q, z) => { q.round('brass', -0.07, 0.07, 0, 0.025, z - 0.16, z + 0.12, 0.02); q.beam('brass', [0, 0.02, z - 0.02], [0, 0.25, z], 0.045); q.ball('brass', 0, 0.26, z + 0.02, 0.05); };
+  const hook = (q, z) => { q.round('bronze', -0.07, 0.07, 0, 0.025, z - 0.16, z + 0.12, 0.02); q.beam('bronze', [0, 0.02, z - 0.02], [0, 0.25, z], 0.045); q.ball('bronze', 0, 0.26, z + 0.02, 0.05); };
   const wears = [['charcoal', 2.35, 1, 'moss', 'leather'], ['rust', 2.1, 0.94, 'denim', 'matteBlack'], ['denim', 2.2, 0.96, 'rust', 'cream'], ['cream', 2.3, 0.95, 'charcoal', 'leather'], ['moss', 2.05, 0.9, 'clay', 'matteBlack'], ['boucle', 2.2, 0.94, 'denim', 'leather'], ['leather', 2.25, 0.98, 'olive', 'matteBlack'], ['couch', 2, 0.88, 'apple', 'charcoal']];
   wears.forEach(([jacket, long, k, bag, trim], j) => {
     const i = j >> 1, e = j % 2 ? -1 : 1, wall = e > 0 ? edge[i] + (i ? 0.035 : 0.04) : edge[i + 1] - (i < 3 ? 0.035 : 0), q = side(wall, 0.78, e);

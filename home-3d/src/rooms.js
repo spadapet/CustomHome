@@ -269,9 +269,9 @@ export function tub(F, s, u1, u2, { front = 2.46, alcove = false } = {}) {
   if (!alcove) { s.box('wallTile', u1, a, 0, front, 0, H); s.box('quartz', u1 - 0.02, a + 0.02, 0, front + 0.02, H, H + 0.08); }
   else {
     const c = (v1 + v2) / 2, x = a + 0.13; s.box('wallTile', a, a + 0.03, 0.03, front, h, H); s.box('quartz', a, a + 0.05, 0, front, H, H + 0.05);
-    s.beam('brass', [x, c, 3.7], [x, c, 6], 0.045); for (const z of [3.8, 5.9]) s.beam('brass', [a + 0.03, c, z], [x, c, z], 0.05); s.beam('brass', [x, c, 5.45], [x + 0.2, c, 5.7], 0.07); s.beam('brass', [x + 0.17, c, 5.76], [x + 0.24, c, 5.64], 0.26);
-    const hose = [[x + 0.03, c, 5.45], [x + 0.16, c - 0.12, 4.4], [x + 0.17, c - 0.24, 3.3], [x + 0.08, c - 0.36, 2.95], [a + 0.05, c - 0.4, 3.2]]; for (let i = 1; i < hose.length; i++) s.beam('brass', hose[i - 1], hose[i], 0.035);
-    s.box('brass', a + 0.03, a + 0.06, c - 0.5, c - 0.3, 3.1, 3.3);
+    s.beam('bronze', [x, c, 3.7], [x, c, 6], 0.045); for (const z of [3.8, 5.9]) s.beam('bronze', [a + 0.03, c, z], [x, c, z], 0.05); s.beam('bronze', [x, c, 5.45], [x + 0.2, c, 5.7], 0.07); s.beam('bronze', [x + 0.17, c, 5.76], [x + 0.24, c, 5.64], 0.26);
+    const hose = [[x + 0.03, c, 5.45], [x + 0.16, c - 0.12, 4.4], [x + 0.17, c - 0.24, 3.3], [x + 0.08, c - 0.36, 2.95], [a + 0.05, c - 0.4, 3.2]]; for (let i = 1; i < hose.length; i++) s.beam('bronze', hose[i - 1], hose[i], 0.035);
+    s.box('bronze', a + 0.03, a + 0.06, c - 0.5, c - 0.3, 3.1, 3.3);
   }
   s.box('wallTile', a, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H); for (const [p, q, d1, d2] of [[a, u2, 0, 0.05], [u2 - 0.05, u2, 0, front]]) s.box('quartz', p, q, d1, d2, H, H + 0.05);
   s.box('wallTile', a, u2, front - 0.1, front, 0, h);
@@ -281,7 +281,7 @@ export function tub(F, s, u1, u2, { front = 2.46, alcove = false } = {}) {
   const y1 = (v1 + v2) / 2 - front - 0.03, y2 = (v1 + v2) / 2, e = (u2 - a) / 2; // the shape's y points to the wall
   ring('quartz', new THREE.Shape([[-e, y1], [e, y1], [e, y2], [-e, y2]].map(([x, y]) => new THREE.Vector2(x, y))), oval(THREE.Path, 0, 0.45), h, h + t);
   ring('porcelain', oval(THREE.Shape, -0.07, 0.5), oval(THREE.Path, 0.07, 0.4), h + t, h + t + 0.05); ring('porcelain', oval(THREE.Shape, 0.01, 0.44), oval(THREE.Path, 0.07, 0.4), 0.3, h + t);
-  s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('brass', a + 0.95, (v1 + v2) / 2, 0.36, 0.38, 0.1);
+  s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('bronze', a + 0.95, (v1 + v2) / 2, 0.36, 0.38, 0.1);
   F.faucet(s, a + 1.3, 0.2, h + t, 0.75, 0.62);
   s.round('walnut', mid + 0.35, mid + 0.95, v1 - 0.2, v2 + 0.2, h + t + 0.05, h + t + 0.12, 0.02); s.rod('candle', mid + 0.65, v1 + 0.3, h + t + 0.12, h + t + 0.4, 0.1); F.folded(s, mid + 0.65, 1.55, h + t + 0.12, 0.5, 0.6, 2, dice(3), ['cream', 'linen']);
   // Shelf set into the back wall.

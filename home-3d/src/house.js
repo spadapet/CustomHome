@@ -94,8 +94,8 @@ function exterior(B, group, w, base, z1, z2) {
 
   // Folding crank on the inside sill, at the bottom middle of a unit that opens.
   const crank = (m, s, y) => {
-    put('metal', m - 0.17, m + 0.17, y - 0.11, y, s, s + 0.065); put('metal', m - 0.05, m + 0.05, y - 0.16, y - 0.05, s + 0.065, s + 0.11);
-    put('metal', m - 0.03, m + 0.3, y - 0.13, y - 0.08, s + 0.11, s + 0.14); put('metal', m + 0.25, m + 0.31, y - 0.24, y - 0.08, s + 0.1, s + 0.15);
+    put('bronze', m - 0.17, m + 0.17, y - 0.11, y, s, s + 0.065); put('bronze', m - 0.05, m + 0.05, y - 0.16, y - 0.05, s + 0.065, s + 0.11);
+    put('bronze', m - 0.03, m + 0.3, y - 0.13, y - 0.08, s + 0.11, s + 0.14); put('bronze', m + 0.25, m + 0.31, y - 0.24, y - 0.08, s + 0.1, s + 0.15);
   };
 
   // Grid bars at the given fractions of a pane, 3/4 in wide.
@@ -386,7 +386,7 @@ function yard(B, P, wrap, inset, size) {
     front(cut, cut - 0.06); B.box('site', 'ashlar', 0, cut, side, 57, GRADE - 0.3, under); B.box('site', 'walk', -0.12, cut - 0.06, side - 0.06, 57.12, under, PORCH);
     B.box('site', 'walk', cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, upper); B.box('site', 'walk', 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, lower); // side steps, set into the porch between the house and the corner column
   }
-  B.box('f1', 'metal', a, b, 51.6, 52.12, PORCH - 0.01, 0.006); // threshold, from the porch up to the front door's sill
+  B.box('f1', 'bronze', a, b, 51.6, 52.12, PORCH - 0.01, 0.006); // threshold, from the porch up to the front door's sill
   if (inset) { step(ENTRY.y - 0.06, 56.06, upper); step(56.06, 57.12, lower); } else { step(57, 59.4, lower); step(57, 58.2, upper); }
   for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
   shrub(B, -6.4, 45, 1.47);

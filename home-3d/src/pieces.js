@@ -20,21 +20,21 @@ const COVERS = ['rust', 'moss', 'cream', 'denim', 'charcoal', 'leather', 'couch'
 // Whole pieces of furniture for one floor. `base` is the floor height and `style` the cabinet hardware.
 // Soap pump built into a counter at height `z`.
 export function soapPump(s, u, v, z) {
-  s.rod('brass', u, v, z, z + 0.03, 0.085); s.rod('brass', u, v, z, z + 0.24, 0.05); s.rod('brass', u, v, z + 0.24, z + 0.31, 0.022); s.rod('brass', u, v, z + 0.3, z + 0.37, 0.055);
-  s.beam('brass', [u, v, z + 0.335], [u, v + 0.46, z + 0.335], 0.042); s.rod('brass', u, v + 0.44, z + 0.27, z + 0.356, 0.021);
+  s.rod('bronze', u, v, z, z + 0.03, 0.085); s.rod('bronze', u, v, z, z + 0.24, 0.05); s.rod('bronze', u, v, z + 0.24, z + 0.31, 0.022); s.rod('bronze', u, v, z + 0.3, z + 0.37, 0.055);
+  s.beam('bronze', [u, v, z + 0.335], [u, v + 0.46, z + 0.335], 0.042); s.rod('bronze', u, v + 0.44, z + 0.27, z + 0.356, 0.021);
 }
 // Delta Essa 9113T-DST pull-down touch faucet: 15 3/4" tall with a 9 1/4" reach. Sizes are in inches.
 export function essa(s, u, v, z) {
   const tilt = 0.318, R = 4.15, high = 11.05, N = 36, out = [-Math.cos(tilt), Math.sin(tilt)], seam = [high + R * Math.sin(tilt) + 0.8 * out[0], R + R * Math.cos(tilt) + 0.8 * out[1]];
   const put = (m, g) => s.put(m, g.scale(1 / 12, 1 / 12, 1 / 12), u, v, z), turned = (pts, n = 24) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n), at = (a) => new THREE.Vector3(0, high + R * Math.sin(a), R - R * Math.cos(a));
-  put('dark', turned([[0.001, 0], [1.17, 0], [1.17, 0.06], [1.06, 0.3], [1.02, 0.5], [0.001, 0.5]]));
-  put('brass', turned([[0.001, 0.5], [0.98, 0.5], [0.97, 1.5], [0.95, 2.6], [0.91, 3.6], [0.83, 4.7], [0.72, 6], [0.62, 7.3], [0.565, 8.28], [0.53, 8.3]])); put('dark', turned([[0.545, 8.29], [0.545, 8.35]]));
+  put('bronzeShade', turned([[0.001, 0], [1.17, 0], [1.17, 0.06], [1.06, 0.3], [1.02, 0.5], [0.001, 0.5]]));
+  put('bronze', turned([[0.001, 0.5], [0.98, 0.5], [0.97, 1.5], [0.95, 2.6], [0.91, 3.6], [0.83, 4.7], [0.72, 6], [0.62, 7.3], [0.565, 8.28], [0.53, 8.3]])); put('bronzeShade', turned([[0.545, 8.29], [0.545, 8.35]]));
   // The spout goes straight up, over, and down at a slant.
-  const path = new THREE.CurvePath(); path.add(new THREE.LineCurve3(new THREE.Vector3(0, 8.34, 0), at(0))); path.add(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => at(((Math.PI - tilt) * i) / 24)))); path.add(new THREE.LineCurve3(at(Math.PI - tilt), new THREE.Vector3(0, ...seam))); put('brass', new THREE.TubeGeometry(path, N, 0.56, 16));
-  const head = (m, g) => put(m, g.rotateX(-tilt).translate(0, ...seam)); head('dark', turned([[0.001, -0.05], [0.545, -0.05], [0.545, 0.01], [0.001, 0.01]]));
-  head('brass', turned([[0.78, -2.98], [0.86, -2.99], [0.885, -2.94], [0.86, -2.5], [0.78, -1.7], [0.67, -0.8], [0.59, -0.2], [0.57, -0.04], [0.001, -0.04]])); head('dark', turned([[0.001, -2.94], [0.8, -2.94], [0.8, -2.85], [0.001, -2.85]])); head('dark', roundedBox(0.42, 1.25, 0.34, 2, 0.08).rotateX(0.1).translate(0, -1.3, -0.77));
-  const hub = (m, r, a, b) => put(m, new THREE.CylinderGeometry(r, r, b - a, 20).rotateZ(Math.PI / 2).translate((a + b) / 2, 3, 0)); hub('brass', 0.76, 0.5, 1.9); hub('dark', 0.73, 1.9, 1.98); hub('brass', 0.8, 1.98, 2.98); hub('brass', 0.75, 2.98, 3.02);
-  const lever = turned([[0.001, 3.6], [0.17, 3.6], [0.175, 4.6], [0.21, 5.6], [0.27, 6.6], [0.001, 6.6]], 12), p = lever.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 6.5) p.setY(i, 6.6 - p.getX(i) * 0.55); put('brass', lever.translate(2.72, 0, 0)); // its top is cut at a slant
+  const path = new THREE.CurvePath(); path.add(new THREE.LineCurve3(new THREE.Vector3(0, 8.34, 0), at(0))); path.add(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => at(((Math.PI - tilt) * i) / 24)))); path.add(new THREE.LineCurve3(at(Math.PI - tilt), new THREE.Vector3(0, ...seam))); put('bronze', new THREE.TubeGeometry(path, N, 0.56, 16));
+  const head = (m, g) => put(m, g.rotateX(-tilt).translate(0, ...seam)); head('bronzeShade', turned([[0.001, -0.05], [0.545, -0.05], [0.545, 0.01], [0.001, 0.01]]));
+  head('bronze', turned([[0.78, -2.98], [0.86, -2.99], [0.885, -2.94], [0.86, -2.5], [0.78, -1.7], [0.67, -0.8], [0.59, -0.2], [0.57, -0.04], [0.001, -0.04]])); head('bronzeShade', turned([[0.001, -2.94], [0.8, -2.94], [0.8, -2.85], [0.001, -2.85]])); head('bronzeShade', roundedBox(0.42, 1.25, 0.34, 2, 0.08).rotateX(0.1).translate(0, -1.3, -0.77));
+  const hub = (m, r, a, b) => put(m, new THREE.CylinderGeometry(r, r, b - a, 20).rotateZ(Math.PI / 2).translate((a + b) / 2, 3, 0)); hub('bronze', 0.76, 0.5, 1.9); hub('bronzeShade', 0.73, 1.9, 1.98); hub('bronze', 0.8, 1.98, 2.98); hub('bronze', 0.75, 2.98, 3.02);
+  const lever = turned([[0.001, 3.6], [0.17, 3.6], [0.175, 4.6], [0.21, 5.6], [0.27, 6.6], [0.001, 6.6]], 12), p = lever.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 6.5) p.setY(i, 6.6 - p.getX(i) * 0.55); put('bronze', lever.translate(2.72, 0, 0)); // its top is cut at a slant
 }
 export function pieces(B, G, base, style) {
   const S = shapes(B, G);
@@ -91,12 +91,12 @@ export function pieces(B, G, base, style) {
   function mirror(s, u, w, z1, z2, frame = 'brass') { s.round(frame, u - w / 2, u + w / 2, 0.01, 0.09, z1, z2, 0.04); s.box('mirror', u - w / 2 + 0.06, u + w / 2 - 0.06, 0.08, 0.1, z1 + 0.06, z2 - 0.06); }
   function sconce(s, u, z) { s.round('brass', u - 0.08, u + 0.08, 0.01, 0.05, z - 0.3, z + 0.3, 0.02); s.beam('brass', [u, 0.03, z - 0.12], [u, 0.3, z - 0.12], 0.035); s.lathe('shade', u, 0.3, z - 0.14, [[0.17, 0], [0.12, 0.42], [0.115, 0.42], [0.165, 0]]); }
   function towel(s, u, w, z, m = 'cream') { // on a brass bar
-    for (const k of [-1, 1]) s.beam('brass', [u + k * w / 2, 0, z], [u + k * w / 2, 0.24, z], 0.04); s.beam('brass', [u - w / 2, 0.22, z], [u + w / 2, 0.22, z], 0.04);
+    for (const k of [-1, 1]) s.beam('bronze', [u + k * w / 2, 0, z], [u + k * w / 2, 0.24, z], 0.04); s.beam('bronze', [u - w / 2, 0.22, z], [u + w / 2, 0.22, z], 0.04);
     s.round(m, u - w * 0.34, u + w * 0.34, 0.18, 0.27, z - 1.5, z + 0.035, 0.04); s.round(m, u - w * 0.34, u + w * 0.34, 0.12, 0.2, z - 1.1, z + 0.03, 0.04);
   }
   // A hand towel pulled through a closed ring, so that it cannot slide off. `z` is the top of the ring.
   function towelRing(s, u, z, m = 'cream') {
-    const r = 0.25, v = 0.17, low = z - 2 * r; s.put('brass', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.015, z); s.beam('brass', [u, 0.02, z], [u, v + 0.02, z], 0.045); s.put('brass', new THREE.TorusGeometry(r, 0.018, 10, 40), u, v, z - r);
+    const r = 0.25, v = 0.17, low = z - 2 * r; s.put('bronze', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.015, z); s.beam('bronze', [u, 0.02, z], [u, v + 0.02, z], 0.045); s.put('bronze', new THREE.TorusGeometry(r, 0.018, 10, 40), u, v, z - r);
     for (const [out, long] of [[0.045, 1.15], [-0.045, 0.95]]) { // the front and back halves, gathered at the ring and wider below it
       const g = cushion(0.8, long, 0.07, 0.03, 0, 16), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const down = Math.max(0, 0.5 - p.getY(i) / long), x = p.getX(i); p.setXYZ(i, x * (0.42 + 0.58 * down ** 0.8), p.getY(i), p.getZ(i) + Math.cos(x * 23.5) * (0.034 - 0.016 * down)); }
       g.computeVertexNormals(); s.put(m, g, u, v + out, low + 0.05 - long / 2);
@@ -139,7 +139,7 @@ export function pieces(B, G, base, style) {
   }
   function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5 } = {}) {
     const s = spot(x, y, turn), h = 2.05; s.round(m, -w / 2, w / 2, 0.06, 1.36, 0.62, h, 0.03); legs(s, m, w - 0.2, 0.18, 1.24, 0.64, 0.11);
-    for (const [a, b] of [[0.72, 1.28], [1.34, 1.93]]) { s.box('slatBack', -w / 2 + 0.07, w / 2 - 0.07, 1.35, 1.366, a - 0.02, b + 0.02); s.round(m, -w / 2 + 0.09, w / 2 - 0.09, 1.35, 1.39, a, b, 0.01); s.ball('brass', 0, 1.42, (a + b) / 2, 0.045); }
+    for (const [a, b] of [[0.72, 1.28], [1.34, 1.93]]) { s.box('slatBack', -w / 2 + 0.07, w / 2 - 0.07, 1.35, 1.366, a - 0.02, b + 0.02); s.round(m, -w / 2 + 0.09, w / 2 - 0.09, 1.35, 1.39, a, b, 0.01); s.ball('bronze', 0, 1.42, (a + b) / 2, 0.045); }
     lamp(s, 0, 0.52, h, shade, 0.95); stack(s, 0.24, 1.02, h, dice(Math.round(x * 11)), 2, 0.7);
   }
   function bench(x, y, turn, w = 4, m = 'boucle', d = 1.4) { const s = spot(x, y, turn); for (const u of w > 3 ? [-w / 4, w / 4] : [0]) s.sit(u, d * 0.5, 1.55, [1.4, 0], -0.1); s.soft(m, -w / 2, w / 2, 0, d, 1.02, 1.55, 0.1, 0.05); s.round('walnut', -w / 2 + 0.06, w / 2 - 0.06, 0.06, d - 0.06, 0.92, 1.05, 0.02); legs(s, 'walnut', w - 0.36, 0.2, d - 0.2, 0.94, 0.11); }
@@ -149,7 +149,7 @@ export function pieces(B, G, base, style) {
   function desk(x, y, turn, w = 4, d = 1.9, { m = 'mantel', leg = m, drawers = 1 } = {}) {
     const s = spot(x, y, turn), h = 2.46, k = drawers; s.round(m, -w / 2, w / 2, 0.04, d, h - 0.13, h, 0.03);
     legs(s, leg, w - 0.22, 0.16, d - 0.14, h - 0.12, 0.14);
-    if (k) { const a = k * (w / 2 - 0.2), b = k * (w / 2 - 1.45), [p, q] = [Math.min(a, b), Math.max(a, b)]; s.round(m, p, q, 0.14, d - 0.1, 0.55, h - 0.12, 0.02); for (const [z1, z2] of [[0.62, 1.36], [1.42, 1.86], [1.92, 2.28]]) { s.box('slatBack', p + 0.04, q - 0.04, d - 0.11, d - 0.094, z1 - 0.02, z2 + 0.02); s.round(m, p + 0.06, q - 0.06, d - 0.11, d - 0.07, z1, z2, 0.01); s.ball('brass', (p + q) / 2, d - 0.04, (z1 + z2) / 2, 0.04); } }
+    if (k) { const a = k * (w / 2 - 0.2), b = k * (w / 2 - 1.45), [p, q] = [Math.min(a, b), Math.max(a, b)]; s.round(m, p, q, 0.14, d - 0.1, 0.55, h - 0.12, 0.02); for (const [z1, z2] of [[0.62, 1.36], [1.42, 1.86], [1.92, 2.28]]) { s.box('slatBack', p + 0.04, q - 0.04, d - 0.11, d - 0.094, z1 - 0.02, z2 + 0.02); s.round(m, p + 0.06, q - 0.06, d - 0.11, d - 0.07, z1, z2, 0.01); s.ball('bronze', (p + q) / 2, d - 0.04, (z1 + z2) / 2, 0.04); } }
     lamp(s, -k * (w / 2 - 0.42), 0.45, h, 'brass', 0.78); const g = new THREE.BoxGeometry(0.72, 0.02, 0.92).rotateY(0.12); s.put('pearl', g, 0.05, 1.18, h + 0.012, false);
     s.lathe('crock', k * (w / 2 - 0.35), 0.42, h, [[0.001, 0], [0.13, 0], [0.13, 0.32], [0.11, 0.32], [0.1, 0.05], [0.001, 0.05]], 14); for (let i = 0; i < 5; i++) s.beam(['rust', 'moss', 'brass', 'denim', 'walnut'][i], [k * (w / 2 - 0.35), 0.42, h + 0.05], [k * (w / 2 - 0.35) + Math.cos(i * 1.3) * 0.13, 0.42 + Math.sin(i * 1.3) * 0.1, h + 0.56], 0.028);
     books(s, k * (w / 2 - 1.5), k * (w / 2 - 1.5) + 0.62, 0.62, h, 0.72, dice(Math.round(x * 5 + y)), 0.46);
@@ -218,7 +218,7 @@ export function pieces(B, G, base, style) {
   }
   // Clothes on a rod. With `dresses`, most of them are floor-length dresses that need all of `len`.
   function hang(s, a, b, v, z, len, r, set = CLOTHES, dresses = false) {
-    s.put('matteBlack', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12, 1, true).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = (dresses ? 0.12 : 0.09) + r() * 0.09; if (r() > 0.13) (dresses && r() > 0.25 ? dress : garment)(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
+    s.put('bronze', new THREE.CylinderGeometry(0.05, 0.05, b - a, 12, 1, true).rotateZ(Math.PI / 2), (a + b) / 2, v, z); for (let u = a + 0.14; u < b - 0.12;) { const t = (dresses ? 0.12 : 0.09) + r() * 0.09; if (r() > 0.13) (dresses && r() > 0.25 ? dress : garment)(s, set[Math.floor(r() * set.length)], u + t / 2, v, z - 0.1, len * (0.8 + r() * 0.2), t); u += t + 0.07 + r() * 0.05; }
   }
   // Chrome wire basket on side runners. `size` is the width, depth and height it is sold by, and the width is also the opening it needs. `v` is its front.
   function wireBasket(s, u, v, z, [w, d, h], fill) {
@@ -279,7 +279,7 @@ export function pieces(B, G, base, style) {
 
   // ---- Baths ----
   function toilet(x, y, turn) {
-    const s = spot(x, y, turn), m = 'porcelain'; s.round(m, -0.72, 0.72, 0.04, 0.62, 1.2, 2.42, 0.07); s.round(m, -0.76, 0.76, 0.02, 0.66, 2.41, 2.52, 0.04); s.rod('brass', 0, 0.34, 2.52, 2.56, 0.09);
+    const s = spot(x, y, turn), m = 'porcelain'; s.round(m, -0.72, 0.72, 0.04, 0.62, 1.2, 2.42, 0.07); s.round(m, -0.76, 0.76, 0.02, 0.66, 2.41, 2.52, 0.04); s.rod('bronze', 0, 0.34, 2.52, 2.56, 0.09);
     s.round(m, -0.42, 0.42, 0.2, 1.5, 0, 1.2, 0.12); s.lathe(m, 0, 1.38, 0, [[0.001, 0], [0.4, 0], [0.38, 0.3], [0.48, 0.78], [0.6, 1.12], [0.61, 1.26], [0.001, 1.26]], 24, 1.3);
     s.lathe('casing', 0, 1.38, 1.26, [[0.001, 0], [0.61, 0], [0.63, 0.04], [0.6, 0.1], [0.001, 0.12]], 24, 1.3); s.round('casing', -0.5, 0.5, 0.58, 0.8, 1.26, 1.38, 0.04);
   }
@@ -288,22 +288,22 @@ export function pieces(B, G, base, style) {
     let at = u1;
     for (const [u, v, w, d] of sinks) {
       const [a, b, c, e] = [u - w / 2, u + w / 2, v - d / 2, v + d / 2], k = 0.05; s.box(m, at, a, v1, v2, z, z + t); s.box(m, a, b, v1, c, z, z + t); s.box(m, a, b, e, v2, z, z + t); at = b;
-      s.box('porcelain', a - k, a, c - k, e + k, z - deep, z); s.box('porcelain', b, b + k, c - k, e + k, z - deep, z); s.box('porcelain', a, b, c - k, c, z - deep, z); s.box('porcelain', a, b, e, e + k, z - deep, z); s.box('porcelain', a, b, c, e, z - deep - 0.03, z - deep + 0.02); s.rod('brass', u, v, z - deep + 0.02, z - deep + 0.035, 0.08);
+      s.box('porcelain', a - k, a, c - k, e + k, z - deep, z); s.box('porcelain', b, b + k, c - k, e + k, z - deep, z); s.box('porcelain', a, b, c - k, c, z - deep, z); s.box('porcelain', a, b, e, e + k, z - deep, z); s.box('porcelain', a, b, c, e, z - deep - 0.03, z - deep + 0.02); s.rod('bronze', u, v, z - deep + 0.02, z - deep + 0.035, 0.08);
     }
     s.box(m, at, u2, v1, v2, z, z + t);
   }
   function faucet(s, u, v, z, h = 0.72, reach = 0.5) { // on a stone top with a sink cut in
     const [a, b] = [s.X(0, 0), s.X(0, 1)]; B.use({ kind: 'sink', at: s.X(u, v + reach - 0.04), z: s.up(z + h - 0.18), low: s.up(z - 0.515), out: [b[0] - a[0], b[1] - a[1]] });
-    s.rod('brass', u, v, z, z + 0.04, 0.09); s.rod('brass', u, v, z, z + h, 0.045); s.beam('brass', [u, v - 0.045, z + h - 0.045], [u, v + reach, z + h - 0.045], 0.08); s.rod('brass', u, v + reach - 0.04, z + h - 0.18, z + h, 0.035);
-    for (const e of [-0.32, 0.32]) { s.rod('brass', u + e, v, z, z + 0.14, 0.055); s.beam('brass', [u + e, v, z + 0.15], [u + e * 1.45, v, z + 0.17], 0.035); }
+    s.rod('bronze', u, v, z, z + 0.04, 0.09); s.rod('bronze', u, v, z, z + h, 0.045); s.beam('bronze', [u, v - 0.045, z + h - 0.045], [u, v + reach, z + h - 0.045], 0.08); s.rod('bronze', u, v + reach - 0.04, z + h - 0.18, z + h, 0.035);
+    for (const e of [-0.32, 0.32]) { s.rod('bronze', u + e, v, z, z + 0.14, 0.055); s.beam('bronze', [u + e, v, z + 0.15], [u + e * 1.45, v, z + 0.17], 0.035); }
   }
   // Hot and cold drinking water, after InSinkErator's FHC3010: 9" tall, with a lever on each side and a 4" reach.
   function waterDispenser(s, u, v, z) {
-    s.lathe('brass', u, v, z, [[0.001, 0], [0.081, 0], [0.081, 0.018], [0.064, 0.024], [0.063, 0.314], [0.058, 0.32], [0.001, 0.32]], 28);
-    const path = [[0, 0.3], [0, 0.44], [0, 0.55], [0.028, 0.655], [0.095, 0.718], [0.17, 0.724], [0.243, 0.682], [0.3, 0.61], [0.33, 0.535]].map(([a, b]) => new THREE.Vector3(0, b, a)); s.put('brass', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 40, 0.022, 14), u, v, z);
+    s.lathe('bronze', u, v, z, [[0.001, 0], [0.081, 0], [0.081, 0.018], [0.064, 0.024], [0.063, 0.314], [0.058, 0.32], [0.001, 0.32]], 28);
+    const path = [[0, 0.3], [0, 0.44], [0, 0.55], [0.028, 0.655], [0.095, 0.718], [0.17, 0.724], [0.243, 0.682], [0.3, 0.61], [0.33, 0.535]].map(([a, b]) => new THREE.Vector3(0, b, a)); s.put('bronze', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 40, 0.022, 14), u, v, z);
     for (const e of [-1, 1]) {
-      s.put('brass', new THREE.CylinderGeometry(0.056, 0.056, 0.125, 24).rotateZ(Math.PI / 2), u + e * 0.0675, v, z + 0.215); s.put('brassShade', new THREE.CylinderGeometry(0.0545, 0.0555, 0.006, 24).rotateZ(Math.PI / 2), u + e * 0.132, v, z + 0.215); s.put('brass', new THREE.CylinderGeometry(0.056, 0.056, 0.05, 24).rotateZ(Math.PI / 2), u + e * 0.16, v, z + 0.215);
-      s.rod('brass', u + e * 0.16, v, z + 0.26, z + 0.4, 0.0135);
+      s.put('bronze', new THREE.CylinderGeometry(0.056, 0.056, 0.125, 24).rotateZ(Math.PI / 2), u + e * 0.0675, v, z + 0.215); s.put('bronzeShade', new THREE.CylinderGeometry(0.0545, 0.0555, 0.006, 24).rotateZ(Math.PI / 2), u + e * 0.132, v, z + 0.215); s.put('bronze', new THREE.CylinderGeometry(0.056, 0.056, 0.05, 24).rotateZ(Math.PI / 2), u + e * 0.16, v, z + 0.215);
+      s.rod('bronze', u + e * 0.16, v, z + 0.26, z + 0.4, 0.0135);
     }
   }
   // `boxes` are the standard cabinets from left to right, as ['sink' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
@@ -322,14 +322,14 @@ export function pieces(B, G, base, style) {
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
     for (const [u, bowl, side] of sinks) {
       const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
-      s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('brass', soap, 0.38, z + 0.46, z + 0.58, 0.02);
+      s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('bronze', soap, 0.38, z + 0.46, z + 0.58, 0.02);
     }
     if (w > 4) { pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain'); s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02); }
     return s;
   }
   // Altair Gavino 36" vanity, 557036-LB-GW-NM: 36" x 22" x 34" with the sink in the middle, two doors, a small drawer over a deep one with two pulls, and a front below the sink that tips out.
-  // It is light brown with black pulls, whatever the other cabinets look like. The trash can is on the left door.
-  const LIGHT = { oak: 'vanityWood', oakPanel: 'vanityWood', oakAcross: 'vanityAcross', gap: 'vanityGap', brass: 'matteBlack' };
+  // It is light brown, whatever the other cabinets look like. The trash can is on the left door.
+  const LIGHT = { oak: 'vanityWood', oakPanel: 'vanityWood', oakAcross: 'vanityAcross', gap: 'vanityGap' };
   function gavino(x, y, turn) {
     const s = spot(x, y, turn), i = 1 / 12, h = 17.6 * i, d = 21.625 * i, z = 33.125 * i, t = 0.8 * i, f = s.cab(d - 0.065, { finish: LIGHT, pulls: 'square' }), box = z - 0.6, low = 1.6 * i, wood = 'vanityWood', across = 'vanityAcross';
     if (!B.walk) s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.065, low, box); else s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.07, low, low + 0.05);
@@ -346,7 +346,7 @@ export function pieces(B, G, base, style) {
     f.drawers(m2, b, [z1, z2 - 7.4 * i], 2); f.tip(a, b, z3, z4);
     B.note('vanity', { floor: G, at: s.X(0, d), product: 'Altair Gavino 36", light brown', w: 3, d: 22 * i, top: z + t, sinks: 1, middle: true, bin: true, drawers: 2 });
     const [bowl, deep] = [18.7 * i, 12.6 * i], v = 1; stoneTop(s, -1.5, 1.5, 0.005, 22 * i, z, [[0, v, bowl, deep]], { m: 'vanityStone', t }); s.box('vanityStone', -1.5, 1.5, 0.005, 0.07, z + t, z + t + 4 * i);
-    faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4); s.rod('amber', 1.08, 0.4, z + t, z + t + 0.33, 0.075); s.rod('brass', 1.08, 0.4, z + t + 0.33, z + t + 0.45, 0.02);
+    faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4); s.rod('amber', 1.08, 0.4, z + t, z + t + 0.33, 0.075); s.rod('bronze', 1.08, 0.4, z + t + 0.33, z + t + 0.45, 0.02);
     return s;
   }
   // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to].
@@ -355,11 +355,11 @@ export function pieces(B, G, base, style) {
     B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: !!seat });
     S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); S.box(...side[q](a ?? p0, b ?? p1, 'wallTile', 0.03), z, z + 8.4); }
     for (const k of glass) {
-      const [q, a0, b0] = [].concat(k), [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1; S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, z + 0.26); S.box(...side[q](a, b, 'showerGlass', t), z + 0.26, z + h); S.box(...side[q](a, b, 'brass', 0.07), z + h, z + h + 0.08);
-      for (const e of [a, b - 0.06]) S.box(...side[q](e, e + 0.06, 'brass', 0.07), z + 0.26, z + h);
+      const [q, a0, b0] = [].concat(k), [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1; S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, z + 0.26); S.box(...side[q](a, b, 'showerGlass', t), z + 0.26, z + h); S.box(...side[q](a, b, 'bronze', 0.07), z + h, z + h + 0.08);
+      for (const e of [a, b - 0.06]) S.box(...side[q](e, e + 0.06, 'bronze', 0.07), z + 0.26, z + h);
     }
-    const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('brass', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('brass', 0, 1.0, 6.62, 6.77, 0.03); s.rod('brass', 0, 1.0, 6.57, 6.63, 0.36, 24); s.round('brass', -0.2, 0.2, 0.03, 0.06, 3.7, 4.1, 0.02); s.beam('brass', [0, 0.05, 3.9], [0, 0.2, 3.9], 0.09); s.beam('brass', [0, 0.18, 3.9], [0.2, 0.18, 3.9], 0.04);
-    s.beam('brass', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('brass', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04); for (const [u, m, k] of [[-1.12, 'amber', 0.5], [-0.9, 'porcelain', 0.42], [-0.68, 'moss', 0.46]]) s.rod(m, u, 0.12, 4.06, 4.06 + k, 0.07);
+    const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); s.round('bronze', -0.2, 0.2, 0.03, 0.06, 3.7, 4.1, 0.02); s.beam('bronze', [0, 0.05, 3.9], [0, 0.2, 3.9], 0.09); s.beam('bronze', [0, 0.18, 3.9], [0.2, 0.18, 3.9], 0.04);
+    s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04); for (const [u, m, k] of [[-1.12, 'amber', 0.5], [-0.9, 'porcelain', 0.42], [-0.68, 'moss', 0.46]]) s.rod(m, u, 0.12, 4.06, 4.06 + k, 0.07);
     if (seat) S.box('quartz', ...seat, z + 0.05, z + 1.5);
   }
   function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45 } = {}) {

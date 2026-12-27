@@ -10,7 +10,7 @@ export const HARDWARE = {
   Fancy: [
     ['rope', 'Twisted rope pulls'], ['fluted', 'Fluted pulls'], ['knurled', 'Knurled pulls'], ['bamboo', 'Bamboo pulls'], ['leaf', 'Leaf pulls'], ['french', 'French scroll pulls'],
     ['deco', 'Art deco pulls'], ['plate', 'Pulls on backplates'], ['bail', 'Antique drop pulls'], ['ring', 'Ring pulls'], ['shell', 'Seashell pulls'],
-    ['glass', 'Glass and brass pulls'], ['crystal', 'Crystal knobs'], ['porcelain', 'Porcelain knobs'], ['flower', 'Flower knobs'],
+    ['glass', 'Glass and bronze pulls'], ['crystal', 'Crystal knobs'], ['porcelain', 'Porcelain knobs'], ['flower', 'Flower knobs'],
   ],
 };
 
@@ -82,10 +82,10 @@ const PULLS = {
   },
   knob: () => [turned([[0.001, 0], [0.034, 0], [0.034, 0.008], [0.018, 0.016], [0.017, 0.045], [0.044, 0.062], [0.054, 0.078], [0.047, 0.094], [0.024, 0.102], [0.001, 0.104]])],
   squareKnob: () => [post(0.03, 0, 0.008), post(0.017, 0, 0.06), slab(0.1, 0.1, 0.034, 0.058)],
-  // A shallow brass dish with a raised rim. The dish is drawn darker, since the doors are not cut away behind it.
+  // A shallow dish with a raised rim. The dish is drawn darker, since the doors are not cut away behind it.
   recessed(len, big) {
     const w = big ? 0.13 : 0.1, t = 0.014, rim = [slab(len, t, 0.01, 0, 0, 0.003).translate(0, w / 2 - t / 2, 0), slab(len, t, 0.01, 0, 0, 0.003).translate(0, t / 2 - w / 2, 0)];
-    return [...rim, slab(t, w, 0.01, 0, t / 2 - len / 2, 0.003), slab(t, w, 0.01, 0, len / 2 - t / 2, 0.003), { mat: 'brassShade', geo: slab(len - t, w - t, 0.004, 0, 0, 0.001) }];
+    return [...rim, slab(t, w, 0.01, 0, t / 2 - len / 2, 0.003), slab(t, w, 0.01, 0, len / 2 - t / 2, 0.003), { mat: 'bronzeShade', geo: slab(len - t, w - t, 0.004, 0, 0, 0.001) }];
   },
 
   rope: (len, big) => footed(len, big, (r, out, e) => {
@@ -128,7 +128,7 @@ const PULLS = {
     return [plaque([[0, y], [b, y], [b + 0.004, y * 0.62, b + 0.022 * k, y * 0.62], [a - 0.02 * k, y * 0.6, a, 0], [a - 0.02 * k, -y * 0.6, b + 0.022 * k, -y * 0.62], [b + 0.004, -y * 0.62, b, -y], [0, -y]]),
       sweep(bowed(e, big ? 0.19 : 0.14), (t) => r * (0.85 + 0.4 * Math.sin(Math.PI * t) ** 2), 36, 16), ...[-e, e].map((x) => post(r * 1.6, 0.012, 0.024, x))];
   },
-  // Shaped brass plate with a handle that hangs from two posts.
+  // Shaped plate with a handle that hangs from two posts.
   bail() {
     const hang = new THREE.CatmullRomCurve3([[-0.13, 0, 0.052], [-0.142, -0.035, 0.056], [-0.115, -0.078, 0.062], [-0.05, -0.083, 0.066], [0, -0.092, 0.068], [0.05, -0.083, 0.066], [0.115, -0.078, 0.062], [0.142, -0.035, 0.056], [0.13, 0, 0.052]].map((p) => new THREE.Vector3(...p)));
     return [plaque([[0, 0.092], [0.03, 0.088, 0.045, 0.062], [0.085, 0.088, 0.125, 0.07], [0.15, 0.06, 0.158, 0.034], [0.19, 0.04, 0.208, 0], [0.19, -0.04, 0.158, -0.034], [0.15, -0.06, 0.125, -0.066], [0.085, -0.07, 0.045, -0.052], [0.03, -0.08, 0, -0.1]]),
@@ -170,7 +170,7 @@ const LONG = { cup: 'arch', knob: 'arch', squareKnob: 'square', bail: 'plate', r
 export function hardware(kind, { mount, put, round, fine = true }) {
   const fit = (name, u, d, z, { len, big = false, upright = false } = {}) => {
     detail = fine ? 1 : 0.4;
-    for (const p of PULLS[name](len, big)) { const { mat = 'brass', geo, flat = false } = p.geo ? p : { geo: p }; mount(mat, upright ? geo.rotateZ(Math.PI / 2) : geo, u, d, z, !flat); }
+    for (const p of PULLS[name](len, big)) { const { mat = 'bronze', geo, flat = false } = p.geo ? p : { geo: p }; mount(mat, upright ? geo.rotateZ(Math.PI / 2) : geo, u, d, z, !flat); }
   };
   // Edge pull: a strip along the edge of a door or drawer with a short lip to grip.
   const lip = (span) => { for (const [d1, d2, v] of [[FRAME - 0.005, 0.074, 0.1], [0.062, 0.115, 0.018], [0.099, 0.115, 0.045]]) span(d1, d2, v); };
@@ -180,7 +180,7 @@ export function hardware(kind, { mount, put, round, fine = true }) {
     // `edge` is the edge that opens, `dir` points from it across the door, and `base` is true on doors below a counter.
     door(edge, dir, z, base, long) {
       if (kind === 'none') return;
-      if (kind === 'edge') { const len = long ? 3 : 0.6; lip((d1, d2, v) => put('brass', ...[edge, edge + dir * v].sort((p, q) => p - q), d1, d2, z - len / 2, z + len / 2, round, 0.006)); return; }
+      if (kind === 'edge') { const len = long ? 3 : 0.6; lip((d1, d2, v) => put('bronze', ...[edge, edge + dir * v].sort((p, q) => p - q), d1, d2, z - len / 2, z + len / 2, round, 0.006)); return; }
       const u = edge + dir * STILE;
       if (long) fit(LONG[kind] ?? kind, u, FRAME, z, { len: 2, big: true, upright: true });
       else if (knobs) fit(ON_DOORS[kind] ?? kind, u, FRAME, z + (base ? 0.15 : -0.15));
@@ -189,7 +189,7 @@ export function hardware(kind, { mount, put, round, fine = true }) {
     drawer(u1, u2, z1, z2) {
       if (kind === 'none') return;
       const u = (u1 + u2) / 2, w = u2 - u1, z = (z1 + z2) / 2, len = Math.min(1, w * 0.45);
-      if (kind === 'edge') { const l = Math.min(1.2, w * 0.45); lip((d1, d2, v) => put('brass', u - l / 2, u + l / 2, d1, d2, z2 - v, z2, round, 0.006)); }
+      if (kind === 'edge') { const l = Math.min(1.2, w * 0.45); lip((d1, d2, v) => put('bronze', u - l / 2, u + l / 2, d1, d2, z2 - v, z2, round, 0.006)); }
       else if (knobs) for (const q of w > 2.4 ? [u - w * 0.27, u + w * 0.27] : [u]) fit(kind, q, PANEL, z);
       else fit(kind, u, PANEL, z, { len });
     },

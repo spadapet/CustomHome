@@ -70,7 +70,7 @@ export function kitchen(B, plan, o) {
       box('porcelain', a + 0.03, b - 0.03, rim + 0.03, out - 0.05, 2.1, 2.2); rod('steel', s, 2.2, 2.2, 2.215, 0.12); rod('dark', s, 2.2, 2.21, 2.222, 0.07);
     }
 
-    // Brass faucet, and a matching soap dispenser built into the counter.
+    // Bronze faucet, and a matching soap dispenser built into the counter.
     const y1 = 1.18, soap = s - 0.55; essa({ put: (m, g, x, y, z) => B.place(G, m, g, x, y, z) }, s, y1, TOP); B.use({ kind: 'sink', at: [s, y1 + 0.772], z: TOP + 0.73, low: under ? 2.1 : 2.215, out: [0, 1] });
     soapPump({ rod, beam: (...p) => B.beam(G, ...p) }, soap, y1, TOP);
 

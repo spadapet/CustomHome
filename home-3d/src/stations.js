@@ -24,7 +24,7 @@ function sewing(B, F, s) {
   B.slim(() => {
     s.round('oak', -w, w, 0.04, d, TOP - 0.13, TOP, 0.02); for (const v of [0.18, d - 0.16]) s.beam('casing', [-w + 0.14, v, TOP - 0.12], [-w + 0.14, v, 0], 0.15);
     s.round('casing', 0.9, w - 0.05, 0.1, d - 0.1, 0.12, TOP - 0.13, 0.02); s.box('dark', 0.96, w - 0.1, 0.14, d - 0.2, 0, 0.13);
-    for (const [z1, z2] of [[0.2, 1], [1.06, 1.62], [1.68, 2.24]]) { s.box('slatBack', 0.96, w - 0.11, d - 0.11, d - 0.095, z1 - 0.02, z2 + 0.02); s.round('casing', 0.98, w - 0.13, d - 0.11, d - 0.07, z1, z2, 0.01); s.beam('brass', [1.24, d - 0.04, z2 - 0.14], [1.68, d - 0.04, z2 - 0.14], 0.035); }
+    for (const [z1, z2] of [[0.2, 1], [1.06, 1.62], [1.68, 2.24]]) { s.box('slatBack', 0.96, w - 0.11, d - 0.11, d - 0.095, z1 - 0.02, z2 + 0.02); s.round('casing', 0.98, w - 0.13, d - 0.11, d - 0.07, z1, z2, 0.01); s.beam('bronze', [1.24, d - 0.04, z2 - 0.14], [1.68, d - 0.04, z2 - 0.14], 0.035); }
   });
   machine(s, -0.45, 1.02, TOP);
 
@@ -71,7 +71,7 @@ function haircut(F, s) {
   // Mirror between two lights, over a hanging shelf with drawers. Feet fit below it.
   F.mirror(s, 0, 2.5, 3.5, 6.8, 'matteBlack'); for (const u of [-1.65, 1.65]) F.sconce(s, u, 5.5);
   s.round('walnut', -1.95, 1.95, 0.02, 1.2, 2.98, 3.1, 0.02); s.round('walnut', -1.9, 1.9, 0.02, 1.12, 2.42, 2.98, 0.02);
-  for (const u of [-1.26, 0, 1.26]) { s.box('slatBack', u - 0.61, u + 0.61, 1.11, 1.126, 2.46, 2.95); s.round('walnut', u - 0.59, u + 0.59, 1.11, 1.15, 2.48, 2.93, 0.01); s.beam('brass', [u - 0.2, 1.18, 2.72], [u + 0.2, 1.18, 2.72], 0.035); }
+  for (const u of [-1.26, 0, 1.26]) { s.box('slatBack', u - 0.61, u + 0.61, 1.11, 1.126, 2.46, 2.95); s.round('walnut', u - 0.59, u + 0.59, 1.11, 1.15, 2.48, 2.93, 0.01); s.beam('bronze', [u - 0.2, 1.18, 2.72], [u + 0.2, 1.18, 2.72], 0.035); }
   const z = 3.1;
   for (const [i, m] of ['cream', 'pearl', 'cream', 'pearl'].entries()) s.round(m, -1.85, -1.15, 0.2, 0.85, z + i * 0.13, z + i * 0.13 + 0.125, 0.045);
   s.round('matteBlack', -0.98, -0.62, 0.35, 0.75, z, z + 0.09, 0.03); s.round('matteBlack', -0.9, -0.7, 0.42, 0.62, z + 0.08, z + 0.55, 0.05); s.round('metal', -0.91, -0.69, 0.44, 0.6, z + 0.53, z + 0.63, 0.015); // clippers on their charger
@@ -80,7 +80,7 @@ function haircut(F, s) {
   s.lathe('walnut', 0.45, 0.55, z, [[0.001, 0], [0.09, 0], [0.07, 0.16], [0.1, 0.24], [0.001, 0.26]], 16); s.lathe('cream', 0.45, 0.55, z + 0.24, [[0.09, 0], [0.15, 0.26], [0.001, 0.3]], 16); // neck brush
   s.put('matteBlack', new THREE.CylinderGeometry(0.13, 0.17, 0.62, 20).rotateZ(Math.PI / 2), 1.35, 0.55, z + 0.17); s.put('brass', lying(0.135, 0.05), 1.05, 0.55, z + 0.17); s.beam('matteBlack', [1.45, 0.62, z + 0.12], [1.5, 0.98, z + 0.06], 0.11); // hair dryer
   // A cape on its hook.
-  s.round('brass', 2.36, 2.46, 0.01, 0.05, 5.55, 5.75, 0.01); s.beam('brass', [2.41, 0.03, 5.62], [2.41, 0.2, 5.68], 0.035); s.lathe('charcoal', 2.41, 0.16, 2.85, [[0.36, 0], [0.33, 0.7], [0.24, 1.9], [0.1, 2.68], [0.05, 2.8], [0.001, 2.82]], 20, 0.38);
+  s.round('bronze', 2.36, 2.46, 0.01, 0.05, 5.55, 5.75, 0.01); s.beam('bronze', [2.41, 0.03, 5.62], [2.41, 0.2, 5.68], 0.035); s.lathe('charcoal', 2.41, 0.16, 2.85, [[0.36, 0], [0.33, 0.7], [0.24, 1.9], [0.1, 2.68], [0.05, 2.8], [0.001, 2.82]], 20, 0.38);
 }
 
 // On a pump base, with a footrest toward the mirror. The dark mat keeps cut hair in one place.

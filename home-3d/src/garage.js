@@ -79,7 +79,7 @@ function door(B, [a, b], wall, style, first) {
   // The board over a window, cut to a curve along the bottom.
   const curved = (l, r, zs, top, d) => B.prism(G, 'garageAcross', [...arch(l, r, zs, top), [r, top + 0.002], [l, top + 0.002]], y(-0.04), y(d));
 
-  // Looks like a pair of swinging doors: boards behind a raised frame, with black hinges and handles.
+  // Looks like a pair of swinging doors: boards behind a raised frame, with bronze hinges and handles.
   const carriage = ({ field = 'boards', brace, arched, eyebrow, cols = 2, rows = 2, split = false, belt = [z2 - 2.35, z2 - 2.02], windows = true }) => {
     const D = 0.055, stile = 0.4, foot = z1 + 0.5, top = z2 - (arched || eyebrow ? 0.28 : 0.4), low = belt[1] < z2 - 2.5;
     // Fills the space between the frame pieces.
@@ -110,11 +110,11 @@ function door(B, [a, b], wall, style, first) {
 
       const edge = out > 0 ? p : q, x = (k) => edge + out * k, near = out > 0 ? q - 0.2 : p + 0.2;
       for (const z of [z1 + 0.25, (belt[0] + belt[1]) / 2, ...(low ? [z2 - 0.2] : [])]) {
-        B.prism(G, 'matteBlack', [[0.02, -0.075], [1.15, -0.04], [1.2, -0.085], [1.45, 0], [1.2, 0.085], [1.15, 0.04], [0.02, 0.075]].map(([k, h]) => [x(k), z + h]), y(D), y(D + 0.025));
-        for (const k of [0.14, 0.55, 0.98]) box('matteBlack', x(k) - 0.022, x(k) + 0.022, z - 0.022, z + 0.022, D + 0.025, D + 0.04);
+        B.prism(G, 'bronze', [[0.02, -0.075], [1.15, -0.04], [1.2, -0.085], [1.45, 0], [1.2, 0.085], [1.15, 0.04], [0.02, 0.075]].map(([k, h]) => [x(k), z + h]), y(D), y(D + 0.025));
+        for (const k of [0.14, 0.55, 0.98]) box('bronze', x(k) - 0.022, x(k) + 0.022, z - 0.022, z + 0.022, D + 0.025, D + 0.04);
       }
-      const h = z1 + 3.1; box('matteBlack', near - 0.065, near + 0.065, h - 0.42, h + 0.42, D, D + 0.02); box('matteBlack', near - 0.03, near + 0.03, h - 0.33, h + 0.33, D + 0.1, D + 0.15);
-      for (const z of [h - 0.29, h + 0.29]) box('matteBlack', near - 0.03, near + 0.03, z - 0.04, z + 0.04, D + 0.02, D + 0.1);
+      const h = z1 + 3.1; box('bronze', near - 0.065, near + 0.065, h - 0.42, h + 0.42, D, D + 0.02); box('bronze', near - 0.03, near + 0.03, h - 0.33, h + 0.33, D + 0.1, D + 0.15);
+      for (const z of [h - 0.29, h + 0.29]) box('bronze', near - 0.03, near + 0.03, z - 0.04, z + 0.04, D + 0.02, D + 0.1);
     }
     // One arch over both doors, cut into the board above the windows.
     if (arched) for (const [p, q] of [[x1, mid - 0.018], [mid + 0.018, x2]]) {

@@ -103,5 +103,5 @@ export function broom(s) {
   s.rod('walnut', 0, v, z + 1.1, z + 4.55, 0.042, 12); s.ball('walnut', 0, v, z + 4.55, 0.043);
 }
 export function broomClip(s) {
-  s.round('matteBlack', -0.13, 0.13, 0, 0.04, 4.82, 5.06, 0.02); for (const k of [-1, 1]) s.beam('matteBlack', [k * 0.065, 0.03, 4.94], [k * 0.065, 0.25, 4.94], 0.035);
+  s.round('bronze', -0.13, 0.13, 0, 0.04, 4.82, 5.06, 0.02); for (const k of [-1, 1]) s.beam('bronze', [k * 0.065, 0.03, 4.94], [k * 0.065, 0.25, 4.94], 0.035);
 }

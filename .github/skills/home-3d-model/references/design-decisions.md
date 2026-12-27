@@ -78,7 +78,7 @@ anything under "Removed or rejected".
   windows) and "White siding, stone base" (white siding, black windows and gutters, shingles above and black metal on the
   low roofs, square columns on stone). They copy materials and colors; the house keeps its own shape.
 - **Front doors:** after the owner's photo: a dark walnut arched pair, six panes over a
-  panel, black lever, white arched trim. 14 styles in four groups. The opening is 5'-6" wide, not the
+  panel, lever with a deadbolt above it, white arched trim. 14 styles in four groups. The opening is 5'-6" wide, not the
   old 6'-8", because the hall is only 6 ft wide; now the doors open all the way. Each
   door of a pair is about 2'-8", so the builder should confirm which door is the
   required exit. Colors are the shared lists; see Colors.
@@ -255,6 +255,13 @@ as a talented designer would pick; the owner saves the present choices under a n
 removes only his own. Chosen here: 52 in 8 groups, the first one, As planned, being the
 defaults; View and Look inside are left alone and room sizes go back to their start; Custom
 keeps choices not saved yet; a removed design can be brought back until the next change.
+- **Hardware:** the owner wants every handle, hinge, faucet and other fitting in bronze, never black. It is the material
+  `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel bars, hooks, closet rods,
+  window cranks, and the hardware on the garage doors and gates. Lights, mirror frames and decor stay brass, the mailbox,
+  house number and stair rails black, and the handles on stainless appliances steel.
+  Doors have levers instead of knobs: the Kwikset Halifax (https://www.amazon.com/dp/B0CPQYTL6V), `lever` in `doors.js`. The page could not be
+  opened, so the square plate and Venetian Bronze (720HFL SQT 11P) are assumed. It also comes with a round plate. Doors to the outside have the same
+  lever on the inside and outside, but it is made for inside doors; those need a matching lock set. The office glass doors keep square pulls and pocket doors flush ones.
 
 ## Kitchen and dining
 
@@ -262,14 +269,13 @@ keeps choices not saved yet; a removed design can be brought back until the next
   Shaker cabinets, fluted pulls, several hardware styles and cabinet colors.
 - The owner wants the same 20" from counter to upper cabinets in the kitchen and the prep
   kitchen. Both use 36" cabinets with 15" ones above, and those doors line up.
-- Apron sink, or undermount as an option. Brass gold faucet with a matching
+- Apron sink, or undermount as an option. Bronze faucet with a matching
   built-in soap dispenser on its left. The hot water faucet belongs in the prep
   kitchen, not here.
 - The main kitchen and prep kitchen sinks both use the Delta Essa 9113T-DST pull-down touch
   faucet (`essa` in `pieces.js`; 15-3/4" tall, 9-1/4" reach). It replaced a Delta Renaldi
   9184TL-DST the owner linked by mistake. The finish in the link could not be read, so it is
-  drawn in the kitchen's brass gold; Champagne Bronze, 9113T-CZ-DST, is the closest Delta
-  finish. Its touch control needs batteries or an AC adapter under the sink. The other sinks
+  drawn in bronze like all the hardware; Venetian Bronze, 9113T-RB-DST, is the Delta finish. Its touch control needs batteries or an AC adapter under the sink. The other sinks
   keep their own faucets.
 - Fisher & Paykel DD24DT4DX2 dish drawers. Thermador MC30WP speed oven above a
   PODS301B steam oven, drawn from the maker's front photos. The owner asked
@@ -343,8 +349,8 @@ keeps choices not saved yet; a removed design can be brought back until the next
   The powder room and Baths 2, 3 and 4 have the one the owner chose, a 36" Altair Gavino
   (https://www.fergusonhome.com/altair-557036-gw-nm/s1959461): 36" x 22" x 34", with the sink in the middle. `gavino` in `pieces.js` follows the maker's photos:
   two doors on the left, a small drawer over a deep one with two pulls, and a front below the sink that tips out.
-  The color is not confirmed; it is drawn in Light Brown with black pulls (557036-LB-GW-NM), the page's own title. It also comes in blue, white, and natural ash with gold pulls.
-  Faucet and mirror are sold separately, so they stay brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them.
+  The color is not confirmed; it is drawn in Light Brown (557036-LB-GW-NM), the page's own title. It is sold with black pulls, drawn in bronze, so bronze ones are bought separately. It also comes in blue, white, and natural ash with gold pulls.
+  Faucet and mirror are sold separately, so the faucet is bronze and the mirror brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them.
   The others are made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls.
   In the basement bath the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
@@ -354,7 +360,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
 - **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
   brass and ribbed glass light, and white
-  glass library doors with square black pulls, in white trim like every other door (the owner
+  glass library doors with square bronze pulls, in white trim like every other door (the owner
   dropped the dark trim, dark door frames, dark beams and the opening at the back, so the
   hall runs straight through). The hardwood floor stays: the owner does not
   want the photo's tiles. Leather bench and one picture; no mirror, rug, basket, table or lamp.
@@ -381,7 +387,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall; tub built in with
   tile next to the shower; full-length mirror in the closet beside its door.
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
-  thick, fixed shelves to the ceiling, dark rods and a low shoe shelf, with the
+  thick, fixed shelves to the ceiling, bronze rods and a low shoe shelf, with the
   wall as the back. No drawers, doors, base or wood finish. Drawers are the
   owner's Rev-A-Shelf CB-241411CR pull-out wire baskets, 24" wide x 14" deep x 11"
   high, three to a stack. Each stack needs exactly 24" between panels, 14" of
@@ -410,7 +416,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
   stops short of the machine fronts so the controls show. From the owner's picture.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
-- **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass;
+- **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass lights, bronze hardware;
   woven wood shades.
 
 ## Walking around
