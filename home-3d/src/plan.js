@@ -66,6 +66,7 @@ export const colonial = (wide, tall) => [split(Math.max(2, Math.round(wide / 1.3
 export const HIGH = 5; // windows with a sill this high or higher are short, and have no grids
 
 const picture = (a, b) => ({ kind: 'picture', units: 3, a, b, s: 0.25, h: 8 });
+export const BAY_SILLS = [1.7, 1.7, 3.6]; // of the dormer windows: left, middle, and the laundry's, which is above its counter
 const sash = (a, b, units, sill = 1.7) => ({ ...win(a, b, units, sill, 8), plain: true });
 const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 8 });
 const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 8 });
@@ -193,7 +194,7 @@ export function buildPlan(o) {
       { side: 'W', f: 51.66, a: 31.8, b: 32.58, e0: -0.58, ops: [] },
     ]),
     { side: 'W', f: 51.66, a: bay4[1] - STUD, b: bay3[0] + STUD, e0: -STUD, e1: -STUD, ops: [sash(15.2, 18, 1)] },
-    ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83, 3.6]].map(([b, f, sill], i) => [b, f, opens(sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2, sill)), ownWalls(o.dormer, i) ?? 'clad']).flatMap(([[a, b], f, w, skin]) => [
+    ...[[bay4, 52.66], [bay3, 52.66], [bay5, 33.83]].map(([b, f], i) => [b, f, opens(sash((b[0] + b[1]) / 2 - 2.72, (b[0] + b[1]) / 2 + 2.72, 2, BAY_SILLS[i])), ownWalls(o.dormer, i) ?? 'clad']).flatMap(([[a, b], f, w, skin]) => [
       { side: 'W', f, a, b, bottom: 9.7, skin, ops: [w] },
       { side: 'N', f: a, a: f - 1.58, b: f, e0: -0.02, bottom: 9.7, skin, ops: [] }, // the outside stops short of the room behind, or it shows as a thin strip on its wall
       { side: 'S', f: b, a: f - 1.58, b: f, e0: -0.02, bottom: 9.7, skin, ops: [] },

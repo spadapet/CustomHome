@@ -51,3 +51,13 @@ test('The rectangular laundry option widens its dormer the same on both sides, i
   assert.ok(on.bay5[0] - loft.b > 0.6 && mechanical.a - on.bay5[1] > 0.6, 'room for the trim beside the dormer');
   assert.ok(on.int2.some(([axis, y1, y2, x1, x2]) => axis === 'x' && y1 === 32.25 && y2 === 33.25 && x1 === on.laundry[1] && x2 > 50.9), 'solid wall on the right');
 });
+
+test('The trim around each dormer window ends at that window, also at the higher one in the laundry', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), base = defaults();
+  house.update({ ...base, dormer: { ...base.dormer, walls: 'slabs', window: 'craftsman', band: 'none', corners: 'none', shutters: 'none', boxes: false } }, 54, 34);
+  const trim = house.groups.f2.children.filter(m => m.name === 'dormer walls: dormerTrim');
+  // Lowest point of the trim, measured from the second floor.
+  const bottom = (x1, x2, y1, y2) => Math.min(...trim.flatMap(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i)]).filter(([x, y]) => x > x1 && x < x2 && y > y1 && y < y2).map(([, , z]) => z - 10.27); }));
+  for (const [box, sill] of [[[1, 14, 52, 55], 1.7], [[19, 33, 52, 55], 1.7], [[38, 51, 33, 36], 3.6]]) assert.ok(Math.abs(bottom(...box) - (sill - 0.7)) < 0.02, `${bottom(...box)} below a sill at ${sill}`);
+});

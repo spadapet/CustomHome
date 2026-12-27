@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, PLATE2, STUCCO, ownWalls } from './plan.js';
+import { BAY_SILLS, FLOOR2, PLATE2, STUCCO, ownWalls } from './plan.js';
 
 // Wall materials. `art` is the drawing in siding.js, `colors` the list in DORMER_COLORS, `relief` the raised pieces and how far
 // they stand out, and `trim` the trim color that suits the style until one is picked.
@@ -117,12 +117,12 @@ const BY_GROUP = {
 };
 export const LOOKS = Object.fromEntries(Object.entries(BY_GROUP).flatMap(([group, looks]) => Object.entries(looks).map(([id, [name, choices, colors]]) => [id, { group, name, choices: { ...PLAIN, ...choices }, colors }])));
 
-// Heights: ends of the walls and the window casing's outside edges. C is half the casing's width.
-const Z1 = 9.68, Z2 = PLATE2 - 0.03, S = FLOOR2 + 1.5, H = FLOOR2 + 8.2, C = 2.92, TRIM = 'dormerTrim';
+// Heights: ends of the walls and the top of the window casing. S, its bottom, differs by dormer. C is half the casing's width.
+const Z1 = 9.68, Z2 = PLATE2 - 0.03, H = FLOOR2 + 8.2, C = 2.92, TRIM = 'dormerTrim';
 
 // Draws the raised pieces of the dormers. `bays` lists each dormer's sides, front, and gable slope.
 export function dormers(B, bays, d, { ov, deck }) {
-  const sites = bays.map(({ bay: [x1, x2], front, slope }) => ({ m: (x1 + x2) / 2, W: (x2 - x1) / 2 + STUCCO, y: front + STUCCO, slope }));
+  const sites = bays.map(({ bay: [x1, x2], front, slope }, i) => ({ S: FLOOR2 + BAY_SILLS[i] - 0.2, m: (x1 + x2) / 2, W: (x2 - x1) / 2 + STUCCO, y: front + STUCCO, slope }));
   // The choices for each dormer, with the materials of its walls and gable.
   const own = sites.map((_, i) => { const clad = ownWalls(d, i); return clad ? { ...d, walls: d[['left', 'middle'][i]], gable: 'same', clad, face: clad } : { ...d, clad: 'clad', face: 'gable' }; });
   B.section('dormer walls', [sites.map(({ m, W, y }) => [m, W, y]), d.walls, d.band, d.corners, d.window, d.shutters, d.boxes && [1, deck], d.gable !== 'same' && d.gable !== d.walls, d.left, d.middle], () => {
@@ -164,7 +164,7 @@ const spread = (W, r, step) => { const n = Math.round((W - r) / step); return Ar
 const RIBS = { boards: { mat: TRIM, r: 0.1, step: 1.3 }, battens: { r: 0.07, step: 1 }, seams: { r: 0.028, step: 1.33 } };
 const EDGE = { none: 0, boards: 0.45, quoins: 1.05 };
 
-function wallRelief(p, { W }, { relief, out, straight }, d) {
+function wallRelief(p, { W, S }, { relief, out, straight }, d) {
   const ribs = RIBS[relief], edge = EDGE[d.corners];
   if (ribs) {
     const { r, step, mat = d.clad } = ribs, put = (m, x, e, o) => { if (Math.abs(x) - r < C) { p.box(m, x - e, x + e, -0.02, o, Z1, S); p.box(m, x - e, x + e, -0.02, o, H - 0.02, Z2); } else p.box(m, x - e, x + e, -0.02, o, Z1, Z2); };
@@ -211,7 +211,7 @@ function gableRelief(p, { W, slope, apex, tall }, { relief, out, straight }, fac
 }
 
 // Bands, corners, window trim, shutters and flower boxes.
-function dress(p, { W }, out, d, third, deck) {
+function dress(p, { W, S }, out, d, third, deck) {
   const lip = out ? out + 0.02 : 0.02, t = Math.max(0.1, out + 0.05), all = d.band === 'all';
   if (all || (third && d.band === 'third')) {
     p.wrap(TRIM, lip + 0.07, H, 18.72, all ? -0.7 : -0.11); p.wrap(TRIM, lip + 0.11, 18.72, 19, all ? -0.7 : -0.11);
