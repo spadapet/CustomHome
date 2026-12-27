@@ -30,6 +30,8 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
   near(plain.count, plain.area * 6.86 * 1.1, 50, 'count');
 
   assert.deepEqual(count({ siding: 'lap' }), { area: 0, count: 0, stone: [] });
+  for (const siding of ['lap', 'lapStone']) { const o = { ...base, siding }; house.update(o, 54, 34); const fire = bricks(house, o, true).area; assert.ok(fire > 30 && fire < 70, `a brick fireplace on ${siding}: ${fire}`); }
+  assert.equal(bricks((house.update(base, 54, 34), house), base, true).area, plain.area, 'the fireplace is already counted on a brick house');
   const columns = count({ siding: 'lapStone', columnStyle: 'brick' }).area; assert.ok(columns > 60 && columns < 200, 'brick columns stay with siding');
   assert.ok(count({ columnStyle: 'brick', columnSize: 'grand' }).area > count({ columnStyle: 'brick' }).area);
   const all = count({}, { walls: 'brick' }), long = count({}, { walls: 'longBrick' }), gables = count({}, { gable: 'brick' }), left = count({}, { left: 'brick' });

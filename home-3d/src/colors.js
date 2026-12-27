@@ -141,6 +141,14 @@ export const COLORS = {
   )) }),
 };
 
+// The outside of the fireplace. The first choice is a brick that stands out from the house color but is as warm or cool.
+COLORS.brickFire = [{ name: 'Suits the house', suits: true }, { name: 'Same as the house', house: true }, ...COLORS.brick];
+export function fireBrick({ hex, tones = [hex] }) {
+  const mean = (all) => [1, 3, 5].map((i) => all.reduce((n, c) => n + parseInt(c.slice(i, i + 2), 16), 0) / all.length), light = ([r, g, b]) => (r + g + b) / 765, house = mean(tones);
+  const names = house[0] - house[2] > 17 ? ['Rustic brown', 'Dark brown', 'Tan'] : ['Charcoal', 'Medium gray'], all = names.map((name) => COLORS.brick.find((c) => c.name === name));
+  return all.find((c) => Math.abs(light(mean(c.tones)) - light(house)) > 0.15) ?? all.at(-1);
+}
+
 // Porch columns and dormers have their own shade of some colors.
 const TRIM = {
   paint: list(
