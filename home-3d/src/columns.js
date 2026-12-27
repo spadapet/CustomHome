@@ -4,7 +4,7 @@ import * as THREE from 'three';
 export const COLUMNS = {
   Square: [['groove', 'Recessed center'], ['square', 'Plain'], ['panels', 'Panels'], ['flutes', 'Fluted'], ['pedestal', 'On a paneled base']],
   Round: [['round', 'Smooth'], ['roundFlutes', 'Fluted'], ['scrolls', 'Fluted with scrolls'], ['turned', 'Turned'], ['twist', 'Spiral']],
-  Craftsman: [['taperBrick', 'Tapered on brick'], ['taperStone', 'Tapered on stone'], ['twin', 'Two posts on stone'], ['squareBrick', 'Square on brick']],
+  Craftsman: [['taperBrick', 'Tapered on brick'], ['taperStone', 'Tapered on stone'], ['twin', 'Two posts on stone'], ['squareBrick', 'Square on brick'], ['squareStone', 'Square on stone']],
   Timber: [['timber', 'Timber post'], ['braces', 'Straight braces'], ['curves', 'Curved braces'], ['cluster', 'Four posts']],
   Masonry: [['brick', 'Brick'], ['bands', 'Brick with stone bands'], ['stone', 'Stone']],
   Modern: [['steel', 'Slim posts'], ['frame', 'Open frame'], ['slats', 'Slats']],
@@ -98,14 +98,15 @@ function column(B, style, x) {
       for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), end = Math.min(1, ((z2 - z1) / 2 - Math.abs(y)) / 0.35), q = r - 0.02 + 0.065 * end * Math.sin(3 * a + y * 3.4); p.setX(i, Math.cos(a) * q); p.setZ(i, Math.sin(a) * q); }
       place('column', g, (z1 + z2) / 2); return r + 0.02;
     },
-    taperBrick() { const z = pier('brick', 0.68, 2.7); box('column', 0.5, z, z + 0.14); taper('column', 0.46, 0.33, z + 0.14, TOP - 0.3); cap(0.47); return 0.395; },
+    taperBrick() { const z = pier('pier', 0.68, 2.7); box('column', 0.5, z, z + 0.14); taper('column', 0.46, 0.33, z + 0.14, TOP - 0.3); cap(0.47); return 0.395; },
     taperStone() { const z = pier('ashlar', 0.7, 2.9); box('column', 0.5, z, z + 0.14); taper('column', 0.46, 0.33, z + 0.14, TOP - 0.3); cap(0.47); return 0.395; },
     twin() {
       const z = pier('ashlar', 0.7, 2.9); part('column', -0.56, 0.56, -0.3, 0.3, z, z + 0.16); part('column', -0.58, 0.58, -0.4, 0.4, TOP - 0.24, TOP);
       for (const s of [-1, 1]) part('column', s * 0.34 - 0.18, s * 0.34 + 0.18, -0.2, 0.2, z + 0.16, TOP - 0.24);
       for (const h of [3.7, LIGHT - 0.35, LIGHT + 0.25, 7.6]) part('column', -0.18, 0.18, -0.09, 0.09, h, h + 0.2); part('column', -0.17, 0.17, 0.05, 0.12, LIGHT - 0.55, LIGHT + 0.65); return 0.12;
     },
-    squareBrick() { const z = pier('brick', 0.62, 2.5); paneled(0.38, z, TOP - 0.36, 0.1); cap(0.49); return 0.345; },
+    squareStone() { const z = pier('ashlar', 0.68, 2.7); box('column', 0.47, z, z + 0.3); box('column', 0.41, z + 0.3, TOP - 0.36); cap(0.5); return 0.41; },
+    squareBrick() { const z = pier('pier', 0.62, 2.5); paneled(0.38, z, TOP - 0.36, 0.1); cap(0.49); return 0.345; },
     timber() { box('column', 0.33, 0.3, TOP); shoe(0.33); part('column', -0.62, 0.62, -0.33, 0.33, TOP - 0.36, TOP); return 0.33; },
     braces() { box('column', 0.33, 0.3, TOP); shoe(0.33); for (const s of sides) B.beam(G, 'column', [x + s * 0.24, Y, TOP - 1.95], [x + s * 1.75, Y, TOP + 0.02], 0.4, 0.36); return 0.33; },
     curves() {
@@ -120,8 +121,8 @@ function column(B, style, x) {
       const d = 0.31, h = 0.15; for (const a of [-d, d]) for (const b of [-d, d]) { part('column', a - h, a + h, b - h, b + h, 0.3, TOP); shoe(h, a, b); }
       for (const z of [2.2, LIGHT - 0.3, 7.7]) box('column', d + h - 0.06, z, z + 0.3); part('column', -d + h, d - h, d - 0.05, d + 0.09, LIGHT - 0.55, LIGHT + 0.65); return d + 0.09;
     },
-    brick() { box('brick', 0.56, 0.3, TOP - 0.42); box('brick', 0.62, LOW, 0.3); box('brick', 0.6, TOP - 0.42, TOP - 0.2); box('column', 0.66, TOP - 0.2, TOP); return 0.56; },
-    bands() { box('brick', 0.54, 0.4, TOP - 0.3); box('stone', 0.62, LOW, 0.4); for (const z of [2.6, 7]) box('stone', 0.57, z, z + 0.24); box('stone', 0.6, TOP - 0.42, TOP - 0.18); box('column', 0.66, TOP - 0.18, TOP); return 0.54; },
+    brick() { box('pier', 0.56, 0.3, TOP - 0.42); box('pier', 0.62, LOW, 0.3); box('pier', 0.6, TOP - 0.42, TOP - 0.2); box('column', 0.66, TOP - 0.2, TOP); return 0.56; },
+    bands() { box('pier', 0.54, 0.4, TOP - 0.3); box('stone', 0.62, LOW, 0.4); for (const z of [2.6, 7]) box('stone', 0.57, z, z + 0.24); box('stone', 0.6, TOP - 0.42, TOP - 0.18); box('column', 0.66, TOP - 0.18, TOP); return 0.54; },
     stone() { box('ashlar', 0.6, LOW, TOP - 0.2); box('column', 0.68, TOP - 0.2, TOP); return 0.6; },
     steel() { const h = 0.17; box('column', h, LOW, TOP); box('column', 0.36, LOW, -0.22); box('column', 0.36, TOP - 0.09, TOP); for (const s of [-0.27, 0.27]) for (const t of [-0.27, 0.27]) part('metal', s - 0.03, s + 0.03, t - 0.03, t + 0.03, -0.22, -0.18); return h; },
     frame() {

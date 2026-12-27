@@ -20,6 +20,15 @@ const lap = (g, w, h) => {
   }
 };
 
+// Smooth sheets with a 2 1/2" strip over every joint, 16" apart.
+const battens = (g, w, h) => {
+  plain(0.025, 9000)(g, w, h); const n = 6, k = w / n, b = k * 0.156;
+  for (let i = 0; i < n; i++) {
+    const x = i * k + k / 2 - b / 2, f = g.createLinearGradient(x + b, 0, x + b + 12, 0); f.addColorStop(0, 'rgba(0,0,0,.42)'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(x + b, 0, 12, h);
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x - 3, 0, 3, h); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(x, 0, b, h);
+  }
+};
+
 // Paint hides most of the grain and evens out the boards.
 const planks = (g, w, h, colors, look) => {
   const rows = 16, k = h / rows, painted = look === 'paint';
@@ -217,7 +226,7 @@ const glazed = (g, w, h) => {
 };
 
 const DRAW = {
-  stucco: [5, 5, plain(0.1, 14000), 512, 512], smooth: [5, 5, plain(0.025, 5000), 256, 256], lap: [8, 4, lap, 1024, 512],
+  stucco: [5, 5, plain(0.1, 14000), 512, 512], smooth: [5, 5, plain(0.025, 5000), 256, 256], lap: [8, 4, lap, 1024, 512], batten: [8, 4, battens, 1024, 512],
   planks: [8, 8, planks, 1024, 1024], upright: [8, 8, upright(planks), 1024, 1024], shakes: [8, 6, shakes, 1024, 768],
   square: [5, 5, shingles('square'), 640, 640], round: [4, 4, shingles('round'), 640, 640], point: [4, 4, shingles('point'), 640, 640],
   cement: [8, 8, cement, 1024, 1024], cut: [8, 5, cut, 1024, 640], ledge: [7, 5, ledge, 1120, 800], field: [7, 7, field, 700, 700],

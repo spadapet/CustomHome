@@ -34,6 +34,10 @@ const ashlar = (col) => canvas(768, 256, (g, w, h) => {
 const shingle = (col) => canvas(512, 512, (g, w, h) => {
   const rows = 14, rh = h / rows; for (let r = 0; r < rows; r++) { let x = -20; while (x < w) { const k = 22 + rnd() * 34; g.fillStyle = shade(col, 0.72 + rnd() * 0.5); g.fillRect(x, r * rh, k, rh); x += k; } g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(0, r * rh, w, 3); }
 });
+// Smooth metal, shaded along both sides of the raised seams that `house.js` builds.
+const sheets = (col) => canvas(384, 64, (g, w, h) => {
+  const k = w / 3; for (let i = 0; i < 3; i++) { const f = g.createLinearGradient(i * k, 0, (i + 1) * k, 0); for (const [at, tone] of [[0, 0.62], [0.08, 0.92], [0.5, 1.02], [0.92, 0.96], [1, 0.7]]) f.addColorStop(at, shade(col, tone)); g.fillStyle = f; g.fillRect(i * k, 0, k, h); }
+});
 // Hardwood boards, mixing paler and darker wood as hickory does. Covers 20 ft of length and a whole number of boards.
 const BOARD_TONES = ['#ccae86', '#c6a67b', '#bf9b70', '#b78f64', '#ac8359', '#a0764e', '#946a44'].map((t) => over(new THREE.Color(t), new THREE.Color('#b78f64')));
 // Painted boards hide nearly all of the grain.
@@ -250,7 +254,7 @@ const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Co
 export function createMaterials(aniso, env) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
-    brick: std({ roughness: 0.95 }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }), membrane: std({ color: 0x8d8f90, roughness: 0.9, side: THREE.DoubleSide }),
+    brick: std({ roughness: 0.95 }), pier: std({ roughness: 0.95 }), shingleLow: std({ roughness: 1, side: THREE.DoubleSide }), seam: std({ side: THREE.DoubleSide }), ashlar: std({}), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }), membrane: std({ color: 0x8d8f90, roughness: 0.9, side: THREE.DoubleSide }),
     frame: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), door: std({ color: 0x26394a, roughness: 0.5 }), entry: std({ roughness: 0.55 }), entryAcross: std({ roughness: 0.55 }), entryShade: std({}), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
@@ -351,8 +355,12 @@ export function createMaterials(aniso, env) {
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
     reseed();
-    if (part === 'brick') setMap('brick', brick(c.tones, c.mortar), [5.33, 5.33]);
-    else if (part === 'shingle') setMap('shingle', shingle(c.hex), [6.5, 6.5]);
+    if (part === 'brick') { // brick columns stay brick on a house with siding
+      setMap('pier', brick(c.tones, c.mortar), [5.33, 5.33]); if (c.siding) { setMap('brick', ...siding(c.siding, null, 'paint')); flat('brick', c.hex, BASE); } else setMap('brick', brick(c.tones, c.mortar), [5.33, 5.33]);
+    } else if (part === 'shingle') {
+      for (const [k, metal] of [['shingle', c.metal === 'metal'], ['shingleLow', c.metal !== 'shingles']]) { if (metal) setMap(k, sheets(c.hex), [4, 4]); else setMap(k, shingle(c.hex), [6.5, 6.5]); M[k].roughness = metal ? 0.55 : 1; }
+      M.seam.color.set(c.hex).multiply(TINT); M.seam.roughness = 0.55;
+    }
     else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); }
     else if (part === 'floor') {
       const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows, c.grain), ft = [20, (rows * c.width) / 12];
@@ -388,7 +396,7 @@ export function createMaterials(aniso, env) {
   // Materials that differ only in color and shine. `Builder.section` draws each kind as one mesh, much quicker than one for every color, and keeps the
   // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
-  const APART = /^(brick|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap)/; M.blend = {};
+  const APART = /^(brick|pier|seam|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap)/; M.blend = {};
   for (const [kind, map] of [['plain'], ['shiny'], ['cloth', cloth], ['grain', grain]]) {
     const shiny = kind === 'shiny', all = Object.entries(M).filter(([k, m]) => m.isMeshStandardMaterial && !APART.test(k) && (map ? m.map?.image === map && m.map.rotation === 0 : !m.map) && (shiny ? m.envMap || m.metalness : !m.envMap && !m.metalness) && !m.transparent && m.side === THREE.FrontSide && !m.emissive.getHex() && !Object.hasOwn(m, 'onBeforeCompile'));
     const top = Math.max(...all.flatMap(([, { color: { r, g, b } }]) => [r, g, b])), mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(top, top, top), map: all[0][1].map, envMap: shiny ? env : null, vertexColors: true });

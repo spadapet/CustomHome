@@ -46,11 +46,12 @@ anything under "Removed or rejected".
 ## Outside
 
 - **Roof:** 54 degrees by default, at most 34 ft high. Sliders: 20 to 60
-  degrees and 30 to 38 ft. All shingles, no metal. "Top of the roof" has Full
-  peak, the start, where the height limit makes the main roof gentler than its
-  front gables, and Flat top, with steep sides and a membrane. The owner disliked
-  a flat spot and then a 3:12 shingled cap, whose bend real roofs do not have:
-  never bring the bend back. Birmingham (section 9.02) measures hips and gables
+  degrees and 30 to 38 ft. Shingles to start; metal everywhere or only on the low roofs is
+  a choice. "Top of the roof" has Full peak, the start, and Flat top, with steep sides and a membrane.
+  The full peak has one level ridge from side to side, steep ends and gables, and a gentler
+  front and back (25 degrees at 34 ft, 28 at 36, 32 at 38). The owner disliked a flat spot, then a
+  3:12 shingled cap, whose bend real roofs do not have, and then a ridge toward the street, which
+  made a point beside a second, slightly lower ridge in the Front view: never bring any of them back. Birmingham (section 9.02) measures hips and gables
   to their midpoint and a mansard to its deck line, so a flat top may count at its
   full height. The lot's zone and limit are not confirmed. Rear low roofs
   have one slope. The dining room and back porch share one roof, which goes no
@@ -62,7 +63,7 @@ anything under "Removed or rejected".
   beside the driveway, or with `shortEave` between the side window and the garage. At the ground
   each goes into a buried drain pipe, never out over the grass. Some main downspouts
   end on the lower roofs, and only those have a turned-out foot.
-- **Walls:** brick, including above the garage; no brick on dormer fronts by
+- **Walls:** brick to start, including above the garage; lap siding, lap siding on a stone base, and board and batten are choices for the designs after the owner's photos; no brick on dormer fronts by
   default. The garage dormer is as wide as the left front one (12 ft; the middle
   one is 4" wider) and dormer windows are centered.
 - **Dormers:** 39 wall styles in groups, decorative trim, shutters, flower
@@ -74,6 +75,10 @@ anything under "Removed or rejected".
 - **"Modern Tudor" design:** after the owner's photo of a house: light greige brick, thick
   black roof edges and gutters, and three different gables: brick with a tall vent, white stucco,
   and greige board and batten.
+- **More designs after the owner's photos:** "Brown brick Tudor" (rustic brown brick, timbered and stone gables,
+  cedar garage doors), "White siding, metal roof" (white lap siding, blue gray standing seam roof, white
+  windows) and "White siding, stone base" (white siding, black windows and gutters, shingles above and black metal on the
+  low roofs, square columns on stone). They copy materials and colors; the house keeps its own shape.
 - **Front doors:** after the owner's photo: a dark walnut arched pair, six panes over a
   panel, black lever, white arched trim. 14 styles in four groups. The opening is 5'-6" wide, not the
   old 6'-8", because the hall is only 6 ft wide; now the doors open all the way. Each
@@ -389,7 +394,7 @@ keeps choices not saved yet; a removed design can be brought back until the next
 
 Fabric drapes, mud room wicker baskets and bench cushion, office library shelves and plant, entry table and lamp, loft game table,
 water heater upstairs, coffee tables, dressers, bedroom rugs and bookcases, floor lamps,
-built-ins beside the fireplace, burning-fire animation outside a walk, metal roofs, outdoor
+built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
 the separate vertical wood trim checkbox.
 

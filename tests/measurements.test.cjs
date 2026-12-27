@@ -132,13 +132,28 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
 test('The roof stays under its height limit without a bend, or with a flat top when chosen', options, async () => {
   const [{ GRADE }, { coverage }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('coverage.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  // How high the roof looks from the street, every half foot across it.
+  const skyline = ({ groups }) => {
+    const tops = Array(110).fill(-Infinity), { array } = groups.roof.children.find((m) => m.name === 'roof: shingle').geometry.attributes.position;
+    for (let i = 0; i < array.length; i += 9) for (const [a, b] of [[0, 3], [3, 6], [6, 0]]) {
+      const [x1, z1, x2, z2] = [array[i + a], array[i + a + 1], array[i + b], array[i + b + 1]];
+      tops.forEach((top, n) => { const t = ((n + 0.5) / 2 - 27.5 - x1) / (x2 - x1); if (t >= 0 && t <= 1) tops[n] = Math.max(top, z1 + (z2 - z1) * t); });
+    }
+    return tops;
+  };
   const build = (roofTop, angle, limit) => {
     house.update({ ...defaults(), roofTop }, angle, limit);
-    return { top: house.ridge - GRADE, main: house.roofAngle, gables: house.gableAngle, area: coverage(house).roof.area, flat: house.groups.roof.children.some((m) => m.name === 'roof: membrane') };
+    return { top: house.ridge - GRADE, main: house.roofAngle, ends: house.endAngle, gables: house.gableAngle, skyline: skyline(house), area: coverage(house).roof.area, flat: house.groups.roof.children.some((m) => m.name === 'roof: membrane') };
   };
   const peak = build('peak', 54, 34), low = build('peak', 30, 34), tall = build('peak', 54, 38), flat = build('flat', 54, 34);
-  assert.ok(Math.abs(peak.top - 34) < 0.01 && peak.main < 36 && peak.gables > peak.main + 10 && !peak.flat);
-  assert.ok(low.top < 34 && Math.abs(low.main - 30) < 0.01 && !low.flat);
+  assert.ok(Math.abs(peak.top - 34) < 0.01 && Math.abs(peak.ends - 54) < 0.01 && peak.gables > 50 && peak.main < 30 && !peak.flat);
+  // One level ridge, not a point beside a lower one: the roof is either at the top or well below it, and never dips and rises again on the way to the garage.
+  for (const { skyline: tops } of [peak, low, tall]) {
+    const top = Math.max(...tops), first = tops.findIndex((z) => z > top - 0.01), last = tops.findLastIndex((z) => z > top - 0.01);
+    assert.ok(last - first > 12 && tops.slice(first, last).every((z) => z > top - 0.01), `ridge from ${first} to ${last}`);
+    assert.ok(tops.every((z, i) => i <= last || z <= tops[i - 1] + 0.01));
+  }
+  assert.ok(low.top < 34 && Math.abs(low.ends - 30) < 0.01 && Math.abs(low.gables - 30) < 0.01 && low.main > 9.5 && !low.flat);
   assert.ok(tall.main > peak.main + 5 && Math.abs(tall.gables - 54) < 0.01);
   assert.ok(Math.abs(flat.top - 34) < 0.01 && Math.abs(flat.main - 54) < 0.01 && flat.flat);
   for (const { area } of [low, tall, flat]) assert.ok(Math.abs(area - peak.area) < 1, `roof covers ${area}`);

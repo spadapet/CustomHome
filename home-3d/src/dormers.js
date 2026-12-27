@@ -7,6 +7,7 @@ export const STYLES = {
   stucco: { group: 'Stucco', name: 'Smooth stucco', art: 'stucco', colors: 'paint', rough: 1 },
   stuccoBoards: { group: 'Stucco', name: 'Stucco with vertical wood trim', art: 'stucco', colors: 'paint', rough: 1, relief: 'boards', out: 0.08, trim: 'Cream' },
   tudor: { group: 'Stucco', name: 'Stucco with Tudor timbers', art: 'stucco', colors: 'paint', rough: 1, relief: 'timbers', out: 0.1, trim: 'Dark walnut' },
+  straightTudor: { group: 'Stucco', name: 'Stucco with straight timbers', art: 'stucco', colors: 'paint', rough: 1, relief: 'timbers', straight: true, out: 0.1, trim: 'Dark walnut' },
   woodVertical: { group: 'Wood', name: 'Vertical wood boards', art: 'upright', colors: 'wood' },
   woodHorizontal: { group: 'Wood', name: 'Horizontal wood boards', art: 'planks', colors: 'wood' },
   woodBattens: { group: 'Wood', name: 'Wood board and batten', art: 'upright', colors: 'wood', relief: 'battens', out: 0.07 },
@@ -47,7 +48,7 @@ export const STYLES = {
 
 // The other choices, in the order the panel shows them.
 export const DRESSING = {
-  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', slot: 'Tall vent, left dormer only', round: 'Round window', star: 'Star' }],
+  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', slot: 'Tall vent, left dormer only', slots: 'Tall vents', round: 'Round window', star: 'Star' }],
   eaves: ['Under the gable eaves', { none: 'Plain', brackets: 'Timber brackets', dentils: 'Dentil blocks', scallops: 'Scalloped edge' }],
   band: ['Band below the gable', { third: 'Dormer above the garage only', all: 'All dormers', none: 'None' }],
   corners: ['Corners', { none: 'Plain', boards: 'Corner boards', quoins: 'Corner blocks' }],
@@ -163,7 +164,7 @@ const spread = (W, r, step) => { const n = Math.round((W - r) / step); return Ar
 const RIBS = { boards: { mat: TRIM, r: 0.1, step: 1.3 }, battens: { r: 0.07, step: 1 }, seams: { r: 0.028, step: 1.33 } };
 const EDGE = { none: 0, boards: 0.45, quoins: 1.05 };
 
-function wallRelief(p, { W }, { relief, out }, d) {
+function wallRelief(p, { W }, { relief, out, straight }, d) {
   const ribs = RIBS[relief], edge = EDGE[d.corners];
   if (ribs) {
     const { r, step, mat = d.clad } = ribs, put = (m, x, e, o) => { if (Math.abs(x) - r < C) { p.box(m, x - e, x + e, -0.02, o, Z1, S); p.box(m, x - e, x + e, -0.02, o, H - 0.02, Z2); } else p.box(m, x - e, x + e, -0.02, o, Z1, Z2); };
@@ -175,6 +176,7 @@ function wallRelief(p, { W }, { relief, out }, d) {
     p.both((s) => {
       const x = (a, b) => [Math.min(s * a, s * b), Math.max(s * a, s * b)], a = C + w, b = W - w;
       p.box(TRIM, ...x(W - w, W + o), -0.5, o, Z1, Z2); p.box(TRIM, ...x(C, C + w), -0.02, o, Z1, H); p.box(TRIM, ...x(1.0, 1.0 + w), -0.02, o, Z1, S - w);
+      if (straight) return;
       p.box(TRIM, ...x(a, b), -0.02, o, mid - w / 2, mid + w / 2);
       p.bar(TRIM, [s * a, S + 0.12], [s * b, mid - w / 2 - 0.12], w * 0.8, -0.02, o - 0.012); p.bar(TRIM, [s * b, mid + w / 2 + 0.12], [s * a, H - 0.12], w * 0.8, -0.02, o - 0.012);
     });
@@ -188,14 +190,16 @@ function wallRelief(p, { W }, { relief, out }, d) {
 }
 
 // Gable pieces run up behind the edge boards.
-function gableRelief(p, { W, slope, apex, tall }, { relief, out }, face) {
+function gableRelief(p, { W, slope, apex, tall }, { relief, out, straight }, face) {
   const top = (x) => apex - Math.abs(x) * slope, reach = (z) => (apex - z) / slope, ribs = RIBS[relief];
   const rib = (mat, x, r, o, z1 = Z2) => p.shape(mat, [[x - r, z1], [x + r, z1], [x + r, top(x + r)], ...(Math.abs(x) < r ? [[0, apex]] : []), [x - r, top(x - r)]], -0.02, o);
   const level = (mat, z, r, o) => p.shape(mat, [[-Math.min(W, reach(z - r)), z - r], [Math.min(W, reach(z - r)), z - r], [Math.min(W, reach(z + r)), z + r], [-Math.min(W, reach(z + r)), z + r]], -0.02, o);
   if (ribs) for (const x of spread(W, ribs.r, ribs.step)) { rib(face + 'Shade', x, ribs.r + (Math.abs(x) + ribs.r + 0.03 < W ? 0.022 : 0), 0.012); rib(ribs.mat ?? face, x, ribs.r, out); }
   else if (relief === 'timbers') {
     const w = Math.min(0.36, tall * 0.09), z = Z2 + tall * 0.46, r = w / 2, foot = Z2 + 0.3;
-    p.box(TRIM, -W, W, -0.02, out, Z2, foot); level(TRIM, z, r, out);
+    p.box(TRIM, -W, W, -0.02, out, Z2, foot);
+    if (straight) { p.both((s) => { for (const x of [1.18, C + 0.18]) if (top(x + 0.18) > foot + 0.3) rib(TRIM, s * x, 0.18, out - 0.012, foot); }); return; } // in line with the posts around the window
+    level(TRIM, z, r, out);
     p.both((s) => p.bar(TRIM, [s * W, top(W) - r * 1.2], [0, apex - r * 1.2], w * 1.5, -0.02, out - 0.006));
     for (const x of spread(W, r, 1.5)) if (Math.abs(x) < reach(foot) - 0.6) { const end = Math.min(z - r, top(x)); if (end > foot + 0.3) p.box(TRIM, x - r, x + r, -0.02, out - 0.012, foot, end); }
     p.box(TRIM, -r, r, -0.02, out - 0.012, z + r, apex - w); p.both((s) => p.bar(TRIM, [s * r, z + r], [s * reach(z) * 0.52, top(reach(z) * 0.52)], w * 0.9, -0.02, out - 0.018));
@@ -288,8 +292,8 @@ function decorate(p, { W, slope, apex, tall }, out, d, i) {
     const w = 0.35 + 0.6 * k, h = 0.5 + 1.5 * k, z = Z2 + 0.45 + tall * 0.12, e = 0.1 + 0.1 * k, outline = (g) => [[w + g, -g], ...circle(w + g, 0, Math.PI, 20).map(([x, y]) => [x, y + h]), [-w - g, -g]];
     p.slab('dark', 0, z, outline(0), null, -0.02, face); p.slab(TRIM, 0, z, outline(e), outline(0), -0.02, face + 0.14); p.box(TRIM, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z - e + 0.02);
     for (let i = 0, n = Math.floor((h + w) / 0.2); i < n; i++) { const y = (i + 0.5) * 0.2, half = y > h ? Math.sqrt(Math.max(0, w * w - (y - h) ** 2)) : w; if (half > 0.1) p.place(TRIM, new THREE.BoxGeometry(2 * half, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + y, false); }
-  } else if (d.decor === 'slot' && i === 0) { // painted like the main dormer walls when those are plain
-    const mat = ['stucco', 'smooth'].includes(STYLES[d.walls].art) ? 'clad' : TRIM, w = 0.25 + 0.3 * k, h = Math.min(4.8, tall * 0.42), z = Z2 + tall * 0.18, e = 0.12;
+  } else if (d.decor === 'slot' && i === 0 || d.decor === 'slots') { // the single one is painted like the main dormer walls when those are plain
+    const mat = d.decor === 'slot' && ['stucco', 'smooth'].includes(STYLES[d.walls].art) ? 'clad' : TRIM, w = 0.25 + 0.3 * k, h = Math.min(4.8, tall * 0.42), z = Z2 + tall * 0.18, e = 0.12;
     p.box('dark', -w, w, -0.02, face, z, z + h); p.pair(mat, w - 0.01, w + e, -0.02, face + 0.12, z - e, z + h + e); p.box(mat, -w, w, -0.02, face + 0.12, z + h, z + h + e); p.box(mat, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z);
     for (let j = 0, n = Math.round(h / 0.2); j < n; j++) p.place(mat, new THREE.BoxGeometry(2 * w, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + ((j + 0.5) * h) / n, false);
   } else if (d.decor === 'round') {

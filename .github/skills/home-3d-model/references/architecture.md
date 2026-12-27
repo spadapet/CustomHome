@@ -90,17 +90,22 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   fridgePair, wrapWalk, insetSteps, lowPatio, yardSteps, noLanding, sideEgress, recEgress. Each has a level, title, default and the view its Show button uses.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
-- Roof top (`options.roofTop`): 'peak' lowers the main slope to `rise / half` when the
-  chosen angle would pass the height limit, with no bend. 'flat' keeps the angle up to
-  `knee`, then a `membrane` at 1/48. `house.roofAngle` and `house.gableAngle` are the angles built.
-- The roof angle changes the main roof and the dormer gables. A gable's slope is
-  the smaller of the chosen slope and what lets its ridge meet the main roof within
-  11 ft, so wide dormers stay flatter on steep roofs. Its ridge ends in a small hip,
+- Roof top (`options.roofTop`): 'peak' has one level ridge from side to side, at the height limit
+  or a little below where the ends would meet. The chosen angle is the slope of the ends, and the front and
+  back rise over half the depth of the house. The wider back block gets a steep front slope that ends
+  on the same ridge, and the garage wing's ridge is 0.8 as high. 'flat' keeps the angle on every side up to
+  `knee`, then a `membrane` at 1/48. `house.roofAngle` (front and back), `house.endAngle` and `house.gableAngle` are the angles built.
+- The three gables share the chosen slope, or a little less to stay below the ridge behind them. Their ridges
+  run back until they meet the main roof. With a flat top each eases off to meet it within 11 ft. A gable's ridge ends in a small hip,
   because near a corner it stands above the main roof's side. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
   not redraw. The porch, garage, dining room and other low roofs keep their own
   slopes. `house.ridge` then moves the height marks and the camera.
+- Outside materials: `options.siding` draws the `brick` material as siding, with corner boards in
+  `dormerTrim`, and 'lapStone' adds an `ashlar` base up to `SKIRT`. Brick columns use `pier`, which stays brick.
+  `options.roofing` draws `shingle` (main roof) and `shingleLow` (low roofs) as shingles or metal; `roofing()`
+  adds the raised `seam`s. All follow the brick and shingle colors.
 - `gutters.js`: `sweep` runs an outline along a path with mitred corners. A gutter
   lies on the left of its path. Its inside is `trimShade`, because nothing casts shadows.
   `down` ends in a drain in the ground, or with `drain` false in a foot on a lower roof.

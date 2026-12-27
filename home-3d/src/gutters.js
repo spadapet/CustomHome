@@ -67,7 +67,7 @@ export function gutters(B, P, o) {
     const top = CEIL + HEEL, [sw, sh] = SMALL, under = top - 0.11 - sh, m = sw * 0.32;
     const run = (from, to, y) => {
       const s = from < to ? -1 : 1, path = [[from, y], [to, y]]; gutter(B, 'roofLow', SMALL, top - 0.11, path);
-      sweep(B, 'roofLow', path.map((p) => [...p, top]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingle');
+      sweep(B, 'roofLow', path.map((p) => [...p, top]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingleLow');
       B.box('roofLow', MAT, Math.min(from, to), Math.max(from, to), Math.min(y, y - s * 0.08), Math.max(y, y - s * 0.08), 8.8, CEIL);
     };
     run(56.35, 33.22, over.edge + 0.02); run(37.67, 56.35, -1.02); run(-0.35, 32.35 - d, dz - 5.82);

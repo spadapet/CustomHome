@@ -64,6 +64,7 @@ export const COLORS = {
     ['Light greige', '#c6c2b6', '#b3aea1', '#a6a194', '#bfbaad'],
     ['Mushroom', '#b3aa9e', '#8f8072', '#827365', '#9b8d80'],
     ['Light brown', '#bdb09f', '#957356', '#87664a', '#a18064'],
+    ['Rustic brown', '#c2b7aa', '#8d6d5c', '#7b5c4d', '#9d7e6c', '#6a4f43', '#ab9080'],
     ['Chestnut', GRAY, '#73503b', '#664533', '#805b45'],
     ['Dark brown', '#8d857c', '#4f3a2e', '#443127', '#5b4538'],
     ['Classic red', '#b9ae9f', '#8c4636', '#7e3c2e', '#985342'],
@@ -82,7 +83,7 @@ export const COLORS = {
     wood: list(['Natural wood', '#a1703f'], ['Chestnut', '#613c26'], ['Espresso', '#241a16'], ['Cherry', '#6e3325']),
   }),
   shingle: full({ grain: false, special: grouped('Shingles', list(
-    ['Charcoal brown', '#3f3c39'], ['Black', '#262627'], ['Charcoal', '#3b3d40'], ['Pewter gray', '#66686a'], ['Light gray', '#8d8e8e'], ['Silver birch', '#a9a8a3'], ['Slate blue', '#4a5765'], ['Weathered wood', '#625a4e'], ['Driftwood', '#786c5c'],
+    ['Charcoal brown', '#3f3c39'], ['Black', '#262627'], ['Charcoal', '#3b3d40'], ['Pewter gray', '#66686a'], ['Light gray', '#8d8e8e'], ['Silver birch', '#a9a8a3'], ['Slate blue', '#4a5765'], ['Blue gray', '#6b7c8c'], ['Weathered wood', '#625a4e'], ['Driftwood', '#786c5c'],
     ['Taupe', '#6d6359'], ['Barkwood', '#51453a'], ['Dark brown', '#3a2d25'], ['Hickory', '#5c4331'], ['Cedar', '#80583a'], ['Desert tan', '#9c8768'], ['Hunter green', '#36473c'], ['Sage gray', '#6c7365'], ['Terracotta', '#8f5038'], ['Brick red', '#6b352c'], ['Burgundy', '#48292a'],
   )) }),
   // Sherwin-Williams paints, with the colors from the maker's own data.
