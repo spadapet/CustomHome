@@ -154,6 +154,8 @@ anything under "Removed or rejected".
   unless a color is chosen, and with stone parts the color changes only the stone.
 - **Lights:** on the two middle columns and beside the garage doors. None
   between the garage doors. At the back, one like them by the patio door, on its handle side, as asked.
+  The owner found the first ones, 14" tall, too small, and asked for "bigger lights or something else". The default is now a tapered lantern about 25" tall, with other styles and the
+  small one in "Outside lights". The patio one is 16" tall, because only about a foot of wall is there. They grew upward, since a house number can be right below.
 - **Floodlights:** three, wired, each with two heads that swivel, as the owner asked: at the rear, beside the dining room window, because there is no room above it; on the left side under the stair window,
   between the two cameras; and over the garage's side door. He moved the side ones there from above the egress windows. His picture of the kind he wants did not come through, so the look was chosen
   here. No motion sensors drawn.

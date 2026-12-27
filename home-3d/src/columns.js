@@ -24,10 +24,10 @@ const LIGHT = 5.9, OUT = 0.02; // height of the lights, and how far their plates
 // How far out the foremost parts are just below the light, where that is not where the light is.
 const FRONT = { twin: 0.2, cluster: 0.46, frame: 0.4, taperBrick: 0.44, taperStone: 0.44 };
 
-// Draws the four porch columns, then a light on each of the middle two. `lantern(x, y, z)` hangs a light on a face at depth y.
+// Draws the four porch columns, then a light on each of the middle two. `lantern(x, y, z)` hangs a light of the style `light` on a face at depth y.
 // With `number`, the house number goes under the light on the right: `sign(x, y, face)`, where `face` is the front's distance from the middle.
-export function columns(B, style, size, lantern, number, sign) {
-  B.section('porch columns', [style, size, number], () => {
+export function columns(B, style, size, light, lantern, number, sign) {
+  B.section('porch columns', [style, size, light, number], () => {
     for (const x of PLACES) { const face = column(B, style, size, x); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); if (number && x === PLACES[2]) sign(x, Y, (FRONT[style] ?? face / size) * size); }
   });
 }
@@ -115,7 +115,7 @@ function column(B, style, size, x) {
     twin() {
       const z = pier('ashlar', 0.7, 2.9); part('column', -0.56, 0.56, -0.3, 0.3, z, z + 0.16 * size); part('column', -0.58, 0.58, -0.4, 0.4, TOP - 0.24, TOP);
       for (const s of [-1, 1]) part('column', s * 0.34 - 0.18, s * 0.34 + 0.18, -0.2, 0.2, z + 0.16 * size, TOP - 0.24);
-      for (const h of [3.7, LIGHT - 0.35, LIGHT + 0.25, 7.6]) part('column', -0.18, 0.18, -0.09, 0.09, h, h + 0.2); part('column', -0.17, 0.17, 0.05, 0.12, LIGHT - 0.55, LIGHT + 0.65); return 0.12;
+      for (const h of [3.7, LIGHT - 0.35, LIGHT + 0.25, 7.6]) part('column', -0.18, 0.18, -0.09, 0.09, h, h + 0.2); part('column', -0.17, 0.17, 0.05, 0.12, LIGHT - 0.55, LIGHT + 1.35); return 0.12;
     },
     squareStone() { const z = pier('ashlar', 0.68, 2.7); box('column', 0.47, z, z + 0.3 * size); box('column', 0.41, z + 0.3 * size, TOP - 0.36); cap(0.5); return 0.41; },
     squareBrick() { const z = pier('pier', 0.62, 2.5); paneled(0.38, z, TOP - 0.36, 0.1); cap(0.49); return 0.345; },
@@ -131,7 +131,7 @@ function column(B, style, size, x) {
     },
     cluster() {
       const d = 0.31, h = 0.15; for (const a of [-d, d]) for (const b of [-d, d]) { part('column', a - h, a + h, b - h, b + h, 0.3, TOP); shoe(h, a, b); }
-      for (const z of [2.2, LIGHT - 0.3, 7.7]) box('column', d + h - 0.06, z, z + 0.3); part('column', -d + h, d - h, d - 0.05, d + 0.09, LIGHT - 0.55, LIGHT + 0.65); return d + 0.09;
+      for (const z of [2.2, LIGHT - 0.3, 7.7]) box('column', d + h - 0.06, z, z + 0.3); part('column', -d + h, d - h, d - 0.05, d + 0.09, LIGHT - 0.55, LIGHT + 1.35); return d + 0.09;
     },
     brick() { box('pier', 0.56, 0.3, TOP - 0.42); box('pier', 0.62, LOW, 0.3); box('pier', 0.6, TOP - 0.42, TOP - 0.2); box('column', 0.66, TOP - 0.2, TOP); return 0.56; },
     bands() { box('pier', 0.54, 0.4, TOP - 0.3); box('stone', 0.62, LOW, 0.4); for (const z of [2.6, 7]) box('stone', 0.57, z, z + 0.24); box('stone', 0.6, TOP - 0.42, TOP - 0.18); box('column', 0.66, TOP - 0.18, TOP); return 0.54; },
@@ -139,7 +139,7 @@ function column(B, style, size, x) {
     steel() { const h = 0.17; box('column', h, LOW, TOP); box('column', 0.36, LOW, -0.22); box('column', 0.36, TOP - 0.09, TOP); for (const s of [-0.27, 0.27]) for (const t of [-0.27, 0.27]) part('metal', s - 0.03, s + 0.03, t - 0.03, t + 0.03, -0.22, -0.18); return h; },
     frame() {
       const h = 0.4, w = 0.075; for (const a of [-h, h - 2 * w]) for (const b of [-h, h - 2 * w]) part('column', a, a + 2 * w, b, b + 2 * w, LOW, TOP);
-      for (const z of [LOW, 2.75, LIGHT - 0.3, TOP - 0.15]) { around('column', -h + 2 * w, h - 2 * w, h - 2 * w, h, z, z + 0.15); } part('column', -0.16, 0.16, h - 0.1, h - 0.02, LIGHT - 0.35, LIGHT + 0.65); return h - 0.02;
+      for (const z of [LOW, 2.75, LIGHT - 0.3, TOP - 0.15]) { around('column', -h + 2 * w, h - 2 * w, h - 2 * w, h, z, z + 0.15); } part('column', -0.16, 0.16, h - 0.1, h - 0.02, LIGHT - 0.35, LIGHT + 1.35); return h - 0.02;
     },
     slats() {
       const h = 0.42, n = 5, w = 0.1; box('columnShade', h - 0.12, LOW, TOP); box('column', h + 0.02, LOW, 0.04); box('column', h + 0.02, TOP - 0.24, TOP);

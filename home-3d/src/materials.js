@@ -314,7 +314,7 @@ export function createMaterials(aniso, env) {
     glassShelf: std({ color: 0xdfeff0, roughness: 0.1, transparent: true, opacity: 0.35, depthWrite: false }), ovenWall: std({ color: 0x4a4d52, roughness: 0.55, metalness: 0.2 }),
     ceiling: std({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.4 }),
     unseen: new THREE.MeshBasicMaterial({ visible: false }), // stands in for something too thin to walk on
-    mirror: std({ color: 0xcfd6d8, roughness: 0.06, metalness: 0.9 }), showerGlass: std({ color: 0xdcebe8, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false }),
+    mirror: std({ color: 0xcfd6d8, roughness: 0.06, metalness: 0.9 }), lanternGlass: std({ color: 0xffe9c4, roughness: 0.1, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }), showerGlass: std({ color: 0xdcebe8, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false }),
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });
   M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off

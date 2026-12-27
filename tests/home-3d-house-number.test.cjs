@@ -30,3 +30,17 @@ test('The house number is drawn once at every place offered, and only digits are
   assert.equal(digitsOnly(' 12b-3 '), '123');
   assert.equal(digitsOnly('12345678'), '12345');
 });
+
+test('No outside light reaches the number under it, or the trim beside the patio door', options, async () => {
+  const { LIGHT_STYLES, lantern } = await load('lights.js');
+  for (const style of Object.keys(LIGHT_STYLES)) for (const [out, k, wide] of [[1, 1, 1], [-1, 0.65, 0.8]]) {
+    const at = [], B = {
+      box: (group, mat, x1, x2, y1, y2, z1, z2) => at.push([x1, z1], [x2, z2]), beam: (group, mat, p, q) => at.push([p[0], p[2]], [q[0], q[2]]),
+      place: (group, mat, geo, x, y, z) => { geo.computeBoundingBox(); const { min, max } = geo.boundingBox; at.push([x + min.x, z + min.y], [x + max.x, z + max.y]); },
+    };
+    lantern(B, 'f1', style, 20, 40, 6, out, k);
+    const [xs, zs] = [0, 1].map((i) => at.map((p) => p[i]));
+    assert.ok(Math.min(...zs) >= 5.4 && Math.max(...zs) <= 7.65, `${style} height`);
+    assert.ok(Math.min(...xs) > 20 - wide / 2 && Math.max(...xs) < 20 + wide / 2, `${style} width`);
+  }
+});
