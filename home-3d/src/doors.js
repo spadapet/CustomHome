@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR } from './plan.js';
+import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial } from './plan.js';
 import { CY, sides, sphere } from './builder.js';
 import { frontDoors } from './frontdoors.js';
 
@@ -8,8 +8,8 @@ import { frontDoors } from './frontdoors.js';
 export function doors(B, P, { doors: open, walk }) {
   if (walk) return moving(B, P);
   B.section('doors 0', [P.ext0, P.int0, open], () => P.int0.forEach((w) => inside(B, 'f0', w, FLOOR0, open)));
-  B.section('doors 1', [P.ext1, P.int1, open], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
-  B.section('doors 2', [P.ext2, P.int2, open], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); });
+  B.section('doors 1', [P.ext1, P.int1, open, B.grids], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
+  B.section('doors 2', [P.ext2, P.int2, open, B.grids], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); });
 }
 
 // The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move. The leaf that "Doors open" leaves closed is listed by itself, with its own middle as `shut`.
@@ -77,6 +77,7 @@ function outside(B, group, w, base, open) {
     if (kind === 'glassDoor') B.hang(at(far ? b : a, 0.02), along(far ? -1 : 1), away(1), 90, open, () => {
       const f = 0.17, k = far ? a + 0.085 : b - 0.085; for (const [p, q] of [[a, a + f], [b - f, b]]) put('frame', p, q, -0.22, 0.02, s, h);
       put('frame', a + f, b - f, -0.22, 0.02, h - f, h); put('frame', a + f, b - f, -0.22, 0.02, s, s + 0.7); put('glass', a + f, b - f, -0.13, -0.08, s + 0.7, h - f);
+      if (B.grids) { const [p, q, r, u] = [a + f, b - f, s + 0.7, h - f], [vs, hs] = colonial(q - p, u - r); for (const k of vs) put('frame', p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, -0.08, -0.05, r, u); for (const k of hs) put('frame', p, q, -0.08, -0.05, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
       for (const [p, q] of [[0.02, 0.14], [-0.34, -0.22]]) put('metal', k - 0.035, k + 0.035, p, q, s + 3, s + 3.6);
     });
     else if (kind === 'slabDoor') B.hang(at(b - 0.15, skin), along(-1), away(1), 90, open, () => {

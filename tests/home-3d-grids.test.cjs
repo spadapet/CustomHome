@@ -10,15 +10,20 @@ const load = file => import(pathToFileURL(path.join(src, file)).href);
 // The model needs its own packages: npm install in home-3d/src.
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
-test('The window grid option adds bars to the windows of every floor, and turning it off takes them away', options, async () => {
+test('The window grid option adds bars to the windows upstairs and downstairs and to the glass doors, but not to the basement or the short high windows', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  const size = grids => {
-    house.update({ ...defaults(), grids }, 54, 34);
-    return [0, 1, 2].map(n => house.groups[`f${n}`].children.filter(m => m.name.startsWith(`walls ${n}: `)).reduce((sum, m) => sum + m.geometry.attributes.position.count, 0));
+  // Points of the window frames and glass doors, by section, that lie within a box in plan.
+  const size = (grids, [x1, x2, y1, y2] = [-99, 99, -99, 99]) => {
+    house.update({ ...defaults(), deck: true, grids }, 54, 34);
+    return ['walls 0', 'walls 1', 'walls 2', 'doors 1', 'doors 2'].map(name => house.groups[`f${name.at(-1)}`].children.filter(m => m.name === `${name}: frame`).reduce((sum, m) => {
+      const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; if (x > x1 && x < x2 && y > y1 && y < y2) sum++; } return sum;
+    }, 0));
   };
   assert.equal(defaults().grids, false);
   const plain = size(false), grids = size(true);
-  grids.forEach((n, i) => assert.ok(n > plain[i], `floor ${i}`));
+  assert.ok(plain[0] > 0); assert.equal(grids[0], plain[0], 'basement'); grids.slice(1).forEach((n, i) => assert.ok(n > plain[i + 1], ['first floor', 'second floor', 'patio door', 'balcony door'][i]));
+  const garage = [55, 57, 8, 45], bedroom = [-1, 0.5, 2, 14]; assert.ok(size(false, garage)[1] > 0 && size(false, bedroom)[2] > 0);
+  assert.equal(size(true, garage)[1], size(false, garage)[1], 'garage'); assert.equal(size(true, bedroom)[2], size(false, bedroom)[2], 'high bedroom window');
   assert.deepEqual(size(false), plain);
 });

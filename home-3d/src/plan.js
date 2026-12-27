@@ -55,6 +55,11 @@ export const DINE = { min: 0, max: 36, start: 6 }; // how far the dining room mo
 
 const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, units, s: sill, h: head });
 
+// Bars of Andersen's Colonial pattern, as fractions of a pane's width and height: panes about 16 in wide and 17 in tall, the same in every window and glass door.
+const split = (n) => Array.from({ length: n - 1 }, (_, i) => (i + 1) / n);
+export const colonial = (wide, tall) => [split(Math.max(2, Math.round(wide / 1.35))), split(Math.max(1, Math.round(tall / 1.4)))];
+export const HIGH = 5; // windows with a sill this high or higher are short, and have no grids
+
 const picture = (a, b) => ({ kind: 'picture', units: 3, a, b, s: 0.25, h: 8 });
 const sash = (a, b, units, sill = 1.7) => ({ ...win(a, b, units, sill, 8), plain: true });
 const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 8 });

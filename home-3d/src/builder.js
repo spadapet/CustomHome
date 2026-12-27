@@ -189,7 +189,7 @@ export class Builder {
   // A door leaf, turned by `degrees` when `open`. While someone walks around, `leaves` is a list, and each leaf becomes a closed section of its own that `openDoor` can turn.
   hang(pin, from, to, degrees, open, draw) {
     if (!this.leaves) return this.swing(pin, from, to, open ? degrees : 0, draw);
-    const name = `${this.door} ${this.leaves.length}`; this.section(name, [pin, from, to, this.doorway], draw);
+    const name = `${this.door} ${this.leaves.length}`; this.section(name, [pin, from, to, this.doorway, this.grids], draw);
     this.leaves.push({ meshes: this.sections.get(name).meshes, pin: toWorld(pin[0], pin[1], 0), axis: hinge(from, to), turn: (degrees * Math.PI) / 180 });
   }
   // Reports a size to `measure.mjs`, which replaces this. The page itself ignores it.
