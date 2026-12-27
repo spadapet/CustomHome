@@ -64,7 +64,7 @@ let drawn = false, waiting = false, afterRebuild = null;
 const redraw = () => { drawn = false; };
 const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 
-const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Porch base, steps and walkway', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
+const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Porches, steps and walkways', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (c) => c.hex ?? average(c.tones);

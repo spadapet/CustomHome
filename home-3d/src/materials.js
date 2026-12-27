@@ -94,7 +94,8 @@ const pegs = (col) => canvas(384, 384, (g, w, h) => { g.fillStyle = col; g.fillR
 
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
 
-// Exposed aggregate concrete, 4 ft square: pebbles about 1/4" to 1/2" long. Those over an edge are drawn again on the other side, so it repeats cleanly.
+// Exposed aggregate concrete, 4 ft square: pebbles about 1/4" to 1/2" long, which `paint` tints from their average, `PEBBLE`. Those over an edge are drawn again on the other side, so it repeats cleanly.
+const PEBBLE = '#8c8b88';
 const pebbles = () => canvas(1024, 1024, (g, w) => {
   const tones = ['#9b9a97', '#8a8a88', '#adaba6', '#777879', '#a39b8e', '#c4c1ba', '#62656a', '#8f867a']; g.fillStyle = '#74736f'; g.fillRect(0, 0, w, w);
   for (let i = 0; i < 21000; i++) {
@@ -271,7 +272,7 @@ export function createMaterials(aniso, env) {
     plaster: std({}), riser: std({ color: 0xf1eee7 }), cap: std({ color: 0x3c4147 }), leaf: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.5 }),
     concrete: std({ map: tex(speckle('#a9a7a1', 0.08), [8, 8], aniso) }), concreteLight: std({ map: tex(speckle('#bcbab4', 0.06), [8, 8], aniso) }), drive: std({ map: tex(speckle('#a3a29d', 0.09), [9, 9], aniso) }),
     road: std({ map: tex(speckle('#808182', 0.08), [9, 9], aniso) }), lotLine: std({ map: tex(speckle('#48602c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
-    walk: std({}), paver: std({ map: tex(tile('#b9b2a5', 4), [6, 6], aniso) }), grass: std({ map: tex(speckle('#6f8a4c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
+    walk: std({}), grass: std({ map: tex(speckle('#6f8a4c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
     wood: std({ roughness: 0.6 }), tread: std({ roughness: 0.6 }), handrail: std({ roughness: 0.6 }), casing: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.6 }), casingShade: std({ color: new THREE.Color('#a9a59c').multiply(TINT) }), tile: std({ map: tex(tile('#cdd2d2'), [4, 4], aniso), roughness: 0.4 }), tileLight: std({ color: 0xe8ecec, roughness: 0.4 }),
     metal: std({ color: 0x2b2d2f, roughness: 0.4, metalness: 0.6 }), steel: std({ color: 0xb9bdc0, roughness: 0.35, metalness: 0.6 }), dark: std({ color: 0x1f2123, roughness: 0.5 }),
     cabinet: std({ color: 0xe9e6de, roughness: 0.6 }), counter: std({ color: 0x8d8f90, roughness: 0.3 }), ceramic: std({ color: 0xfbfbf9, roughness: 0.25 }), water: std({ color: 0xa9cfdc, roughness: 0.1 }),
@@ -329,7 +330,7 @@ export function createMaterials(aniso, env) {
   });
   M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off
   for (const [k, draw] of Object.entries(PRINTS)) M[k] = mapped('#ffffff', '#ffffff', canvas(512, k === 'chalk' ? 427 : 512, draw), [1, 1], { roughness: 0.9 });
-  const porch = tex(pebbles(), [4, 4], aniso); M.concretePebble = std({ map: porch, color: PAINT_TINT, roughness: 0.95 }); M.concreteCut = std({ map: porch, color: PAINT_TINT.clone().multiplyScalar(0.22), roughness: 1 }); // the front porch and the joints cut in it
+  const poured = tex(pebbles(), [4, 4], aniso); M.concretePebble = std({ map: poured, roughness: 0.95 }); M.concreteCut = std({ map: poured, roughness: 1 }); // the porches and the joints cut in them
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };
@@ -372,7 +373,7 @@ export function createMaterials(aniso, env) {
       for (const [k, metal] of [['shingle', c.metal === 'metal'], ['shingleLow', c.metal !== 'shingles']]) { if (metal) setMap(k, sheets(c.hex), [4, 4]); else setMap(k, shingle(c.hex), [6.5, 6.5]); M[k].roughness = metal ? 0.55 : 1; }
       M.seam.color.set(c.hex).multiply(TINT); M.seam.roughness = 0.55;
     }
-    else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); }
+    else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); setMap('ashlar', ashlar(c.base ?? c.hex), [7.5, 2.5]); flat('concretePebble', c.hex, PEBBLE); M.concreteCut.color.copy(M.concretePebble.color).multiplyScalar(0.22); }
     else if (part === 'floor') {
       const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows, c.grain), ft = [20, (rows * c.width) / 12];
       setMap('wood', art, ft); setMap('tread', treads(c.hex, c.grain), [10, 7.2]);

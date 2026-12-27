@@ -24,3 +24,24 @@ test('The flooring areas add up to the rooms, without the stairs, and follow the
   const wide = measure({ squareCorners: !measure().P.squareCorners }).flooring;
   assert.ok(wide.hardwood > flooring.hardwood && Math.abs(wide.bath - flooring.bath) < 0.01);
 });
+
+test('Aggregate covers the back patio and, with its option, all of the front porch and its steps, but not the paths', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  // The highest point of each paving material inside a part of the plan, in feet, for the yard and the patio.
+  const paving = (chosen, x1, x2, y1, y2) => {
+    house.update({ ...defaults(), ...chosen }, 54, 34); const top = {};
+    for (const g of ['site', 'base']) for (const m of house.groups[g].children) {
+      const [, mat] = /^(?:yard|patio|garden path): (walk|ashlar|concretePebble)$/.exec(m.name) ?? [], p = m.geometry.attributes.position;
+      if (mat) for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; if (x > x1 && x < x2 && y > y1 && y < y2) top[mat] = Math.max(top[mat] ?? -9, p.getY(i)); }
+    }
+    return top;
+  };
+  const porch = [0.05, 32.95, 52.1, 59.2]; // with its steps, up to the walk
+  assert.deepEqual(Object.keys(paving({}, ...porch)).sort(), ['ashlar', 'concretePebble', 'walk']);
+  for (const more of [{}, { insetSteps: true }, { insetSteps: true, wrapWalk: false }]) assert.deepEqual(Object.keys(paving({ pebblePorch: true, ...more }, 0.05, 32.95, 52.1, more.insetSteps ? 56.9 : 59.2)), ['concretePebble'], JSON.stringify(more));
+  for (const more of [{}, { lowPatio: true }, { lowPatio: true, yardSteps: true }]) {
+    assert.ok(!('walk' in paving(more, 0.1, 15, -11.7, -0.1)), 'pavers on the patio');
+    assert.ok(!('concretePebble' in paving(more, -9, -0.2, -11.7, 50)), 'aggregate on the side path');
+  }
+});

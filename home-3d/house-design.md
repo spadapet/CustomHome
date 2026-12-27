@@ -125,6 +125,7 @@ Switches in the panel:
 | `stairs` | Close the stair gap, 4'-6" treads | on |  |
 | `wrapWalk` | Walkway around the front porch | on |  |
 | `insetSteps` | Front steps set into the porch | off |  |
+| `pebblePorch` | Whole front porch and steps in aggregate | off |  |
 | `lowPatio` | Back patio at ground level, steps at the door | off |  |
 | `yardSteps` | Patio door steps toward the yard | off | `lowPatio` |
 | `noLanding` | No landing, steps start at the patio door | off | `yardSteps` |
@@ -149,6 +150,7 @@ What they do beyond the walls in section 9:
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`insetSteps`** cuts the front steps into the porch (to y 55.06) with 12" treads. Off, they stand in front of it.
+- **`pebblePorch`** makes the front porch's base and all its steps the same aggregate concrete as its top. The walks stay pavers.
 - **`lowPatio`** lowers the back porch from z -0.3 to the pavers (z -1.83) and puts the steps at the patio door:
   a landing (x 12.5 - d to 16.16 - d, back to the dining bump-out's rear wall) and two treads down to the left.
 - **`yardSteps`** turns those steps toward the yard. **`noLanding`** leaves out the landing: two treads of 1.1 ft
@@ -770,9 +772,9 @@ trim in the roof trim color. Section 20 lists the other walls and decorations.
 **Front porch:** a slab at z -0.04, x 0 to 33 and y 52 to 57.12, on a stone base, 1/2" below the front door's sill with a
 bronze threshold between.
 
-- The slab, 3" thick at its edge, is exposed aggregate concrete: small gray pebbles with a little tan and white, always
-  that color. Joints 3/8" wide are cut across it every 5.5 ft, one in the middle of the front door (x 16.585). The steps
-  and walks stay pavers and the base stone, in the `walk` color.
+- The slab, 3" thick at its edge, is exposed aggregate concrete: small pebbles in lighter and darker tones of the
+  `walk` color. Joints about 3/8" wide are cut across it every 5.5 ft, one in the middle of the front door (x 16.585). The
+  steps and walks are pavers and the base is stone, in the same color, unless `pebblePorch` is on.
 - Steps as wide as the front door (x 13.835 to 19.335), two treads out to y 59.4 and three risers of about 7 1/4".
 - Four columns at x 1.5, 12.385, 20.785 and 31.4, y 55.8, half as wide as 0.385 ft. The middle two frame the door.
 - Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall.
@@ -782,7 +784,8 @@ bronze threshold between.
 
 **Back porch:** in the corner behind the family room, x 0 to 15.16 and y -11.66 to 0, at z -0.3, covered back to the dining
 bump-out's roof line. No columns or railing. Steps (treads 1.2 ft) on the right at y -11.76 to -5, down to the walk. An electric
-heater 61" long is in the porch ceiling. Table, chairs, grill and shoe bench are in section 18.
+heater 61" long is in the porch ceiling. The floor and its steps are the same aggregate as the front porch, with joints at thirds of
+its width and in line with the dining bump-out's rear wall; the walks that meet it are pavers. Table, chairs, grill and shoe bench are in section 18.
 
 **Deck option:** over the garage, x 32.92 to 55.66 and y 33.17 to 45, concrete at z 10.17 with a curb to 10.77 and a 3 ft
 rail, empty. A glass door from the upstairs hall leads to it, at x 33.55 to 36.55 instead of the window there. With `shortEave` it is 4 ft less deep.
