@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial, turned } from './plan.js';
 import { CY, roundedBox } from './builder.js';
 import { frontDoors } from './frontdoors.js';
+import { steamDoor, STEAM_DOOR, STEAM_AT } from './steam.js';
 
 // Every hinged or sliding door in the house, closed or open. Each is drawn closed, then turned around its hinges or slid into its wall.
 // They are kept apart from the walls, so opening them all redraws only the doors.
@@ -9,7 +10,7 @@ export function doors(B, P, { doors: open, walk }) {
   if (walk) return moving(B, P);
   B.section('doors 0', [P.ext0, P.int0, open], () => P.int0.forEach((w) => inside(B, 'f0', w, FLOOR0, open)));
   B.section('doors 1', [P.ext1, P.int1, open, B.grids], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
-  B.section('doors 2', [P.ext2, P.int2, P.angled, open, B.grids], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); inside(B, 'f2', P.angled.wall, FLOOR2, open, P.angled); });
+  B.section('doors 2', [P.ext2, P.int2, P.angled, open, B.grids], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); inside(B, 'f2', P.angled.wall, FLOOR2, open, P.angled); steamDoor(B, open); });
 }
 
 // The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move. The leaf that "Doors open" leaves closed is listed by itself, with its own middle as `shut`.
@@ -19,7 +20,7 @@ function moving(B, P) {
     const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { const spot = [...at, base + op.s], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
-    if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); }
+    if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); add('steam', STEAM_DOOR, STEAM_AT, () => steamDoor(B, false)); }
   }
   return list;
 }

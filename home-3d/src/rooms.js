@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, STUD, PORCH, GARAGE_FLOOR, CUBBY } from './plan.js';
+import { FLOOR2, CEIL, STUD, PORCH, GARAGE_FLOOR, CUBBY, STEAM } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies } from './mudroom.js';
@@ -7,6 +7,7 @@ import { broom, broomClip, pantry } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { dice } from './shapes.js';
+import { steamShower } from './steam.js';
 import { patioFurniture } from './patio.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
@@ -202,14 +203,12 @@ function second(B, F, P, o) {
     F.bench(8.45, 7.6, RIGHT, 4); F.mediaConsole(16.92, 7.6, LEFT, 4.2, 55); F.tree(15.85, 2.1, 5.8);
     F.sofa(5.2, 21.5, REAR, { w: 6.6, d: 2.8, n: 2, m: 'couch', accents: ['moss', 'rust'] }); sideTable(F, spot(9.6, 20.6)); F.art(spot(5.2, 21.5, REAR), 'sea', 3.6, 2.4, 5.7);
 
-    F.shower(23.67, 27.67, 11.4, 18.35, { glass: [['N', 11.4, 15.89], 'E'], tiled: ['S', 'W'], head: [27.67, 14.2, LEFT], bench: [23.95, 27.64, 17.04, 18.32] }); tub(F, spot(0, 18.35, REAR), -23.67, -17.34);
-
     F.closet(32.585, 0.91, FRONT, [[2, 'baskets'], [2, 'baskets']], { d: WALK_IN, h: 3.62, seed: 52 }); { const s = spot(32.585, 0.91); for (const e of [-2.1875, 2.0625]) s.box('casing', e, e + PANEL, 0.005, WALK_IN, 3.62, CEIL - 0.02); } // baskets under the window, between the two corners
     F.closetCorner(28.09, 0.91, RIGHT, FRONT, [3.33, 2.3075], { d: WALK_IN, seed: 51 }); F.closetCorner(37.08, 0.91, LEFT, FRONT, [3.2, 2.3075], { d: WALK_IN, seed: 53 }); F.closetCorner(37.08, 15.3, REAR, LEFT, [3.1, 2.9], { d: WALK_IN, seed: 58 }); F.closetCorner(28.09, 15.3, RIGHT, REAR, [3.1, 3], { d: WALK_IN, seed: 59 });
     F.closet(37.08, 8.255, LEFT, [[2.5967, 'shelves'], [2.5967, 'dresses'], [2.5967, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 15.3, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.565, RIGHT, [[2.4, 'shelves']], { d: WALK_IN, seed: 56 });
     F.bench(32.585, 6.2, FRONT, 2.8, 'boucle', 1.8); { const s = spot(32.6, 0.91), z = 3.62; s.round('mantel', -0.9, 0.1, 0.5, 1.2, z, z + 0.05, 0.02); s.rod('amber', -0.62, 0.8, z + 0.05, z + 0.38, 0.09); s.rod('crystal', -0.3, 0.85, z + 0.05, z + 0.28, 0.08); F.vase(s, 0.95, 0.75, z, 0.5, 0.8, 4); }
     F.closet(30.82, 15.72, FRONT, [[2.5425, 'bins'], [2.5425, 'bins']], { d: 1.4, seed: 57 });
-    F.mirror(spot(28.09, 11.34, RIGHT), 0, 1.5, 0.45, 6.95); // full length, between the closet door and the hanging clothes
+    F.closet(28.09, 11.36, RIGHT, [[1.43, 'double']], { d: WALK_IN, seed: 60 }); // up to the trim of the bath door
   });
 
   B.section('loft', [], () => {
@@ -225,7 +224,8 @@ function second(B, F, P, o) {
   });
 
   B.section('master bath and bath 2', [o.hardware], () => {
-    F.vanity(17.34, 7.5, RIGHT, 7.19, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.rug(19.8, 21.9, 4.1, 10.9, 'cream', 'linen'); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.towel(spot(17.34, 15.05, RIGHT), 0, 1.3, 4.4);
+    F.vanity(17.34, 7.5, RIGHT, 7.19, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.rug(19.8, 21.9, 4.1, 10.9, 'cream', 'linen'); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.45, 6.95); // full length, on the toilet room's wall
+    steamShower(B, F); tub(F, spot(0, 18.35, REAR), -STEAM.x[0], -17.34); F.towelHook(spot(27.67, 10.93, LEFT), 0, 5.6);
     F.gavino(55.08, 13.6, LEFT); F.toilet(55.08, 16.5, LEFT); F.shower(50.08, 55.08, 17.95, 20.95, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.45, LEFT] }); F.rug(51.1, 53.1, 12.4, 14.9, 'cream', 'linen'); F.towel(spot(50.08, 16.4, RIGHT), 0, 1.5, 4.3);
   });
 
@@ -262,11 +262,12 @@ function second(B, F, P, o) {
 
 const sideTable = (F, s) => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); F.stack(s, 0.3, 0.42, 1.96, dice(29), 2, 0.55); });
 const coffeeTable = (s) => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); };
-// Built-in tub in a tiled alcove. `u1` is the shower end, where a tiled wall stands as tall as the shower glass. In an `alcove` that end is a wall of the room, with a hand shower on it.
-export function tub(F, s, u1, u2, { front = 2.46, alcove = false } = {}) {
-  const h = 1.78, t = 0.1, w = alcove ? 0 : 0.35, a = u1 + w, mid = (a + u2) / 2, half = (u2 - a) / 2 - 0.3, v1 = 0.42, v2 = front - 0.24, H = 7;
-  F.note('tub', { at: s.X(mid, front + 0.3), long: u2 - a, deep: front, rim: h, tile: H });
-  if (!alcove) { s.box('wallTile', u1, a, 0, front, 0, H); s.box('quartz', u1 - 0.02, a + 0.02, 0, front + 0.02, H, H + 0.08); }
+// Built-in tub in a tiled alcove. `u1` is the shower end. In an `alcove` that end is a wall of the room with a hand shower on it, and the tub is as long as the space.
+// Otherwise a tiled wall as tall as the room stands there, and the tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet and towels.
+export function tub(F, s, u1, u2, { front = 3, alcove = false } = {}) {
+  const t = 0.1, h = alcove ? 1.78 : 19 / 12 - t - 0.05, a = u1 + (alcove ? 0 : 0.35), half = alcove ? (u2 - a) / 2 - 0.3 : 2.43, mid = alcove ? (a + u2) / 2 : a + 2.6, [v1, v2] = alcove ? [0.42, front - 0.24] : [front / 2 - 1.263, front / 2 + 1.263], H = 7, rim = alcove ? 0.07 : 0.22;
+  F.note('tub', { at: s.X(mid, front + 0.3), ...(alcove ? { long: u2 - a, deep: front, rim: h } : { long: 5, deep: 32 / 12, rim: 19 / 12, product: 'Kohler Archer K-1123' }), tile: H });
+  if (!alcove) { s.box('wallTile', u1, a, 0, front, 0, CEIL); s.box('cap', u1, a, 0, front, CEIL, CEIL + 0.03); }
   else {
     const c = (v1 + v2) / 2, x = a + 0.13; s.box('wallTile', a, a + 0.03, 0.03, front, h, H); s.box('quartz', a, a + 0.05, 0, front, H, H + 0.05);
     s.beam('bronze', [x, c, 3.7], [x, c, 6], 0.045); for (const z of [3.8, 5.9]) s.beam('bronze', [a + 0.03, c, z], [x, c, z], 0.05); s.beam('bronze', [x, c, 5.45], [x + 0.2, c, 5.7], 0.07); s.beam('bronze', [x + 0.17, c, 5.76], [x + 0.24, c, 5.64], 0.26);
@@ -280,10 +281,14 @@ export function tub(F, s, u1, u2, { front = 2.46, alcove = false } = {}) {
   const ring = (m, shape, hole, z1, z2) => { shape.holes.push(hole); s.put(m, new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, z1, false); };
   const y1 = (v1 + v2) / 2 - front - 0.03, y2 = (v1 + v2) / 2, e = (u2 - a) / 2; // the shape's y points to the wall
   ring('quartz', new THREE.Shape([[-e, y1], [e, y1], [e, y2], [-e, y2]].map(([x, y]) => new THREE.Vector2(x, y))), oval(THREE.Path, 0, 0.45), h, h + t);
-  ring('porcelain', oval(THREE.Shape, -0.07, 0.5), oval(THREE.Path, 0.07, 0.4), h + t, h + t + 0.05); ring('porcelain', oval(THREE.Shape, 0.01, 0.44), oval(THREE.Path, 0.07, 0.4), 0.3, h + t);
-  s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('bronze', a + 0.95, (v1 + v2) / 2, 0.36, 0.38, 0.1);
-  F.faucet(s, a + 1.3, 0.2, h + t, 0.75, 0.62);
-  s.round('walnut', mid + 0.35, mid + 0.95, v1 - 0.2, v2 + 0.2, h + t + 0.05, h + t + 0.12, 0.02); s.rod('candle', mid + 0.65, v1 + 0.3, h + t + 0.12, h + t + 0.4, 0.1); F.folded(s, mid + 0.65, 1.55, h + t + 0.12, 0.5, 0.6, 2, dice(3), ['cream', 'linen']);
+  ring('porcelain', oval(THREE.Shape, -0.07, alcove ? 0.5 : 0.12), oval(THREE.Path, rim, 0.4), h + t, h + t + 0.05); ring('porcelain', oval(THREE.Shape, 0.01, 0.44), oval(THREE.Path, rim, 0.4), 0.3, h + t);
+  s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('bronze', alcove ? a + 0.95 : mid + 1.6, (v1 + v2) / 2, 0.36, 0.38, 0.1);
+  s.round('walnut', mid + 0.35, mid + 0.95, v1 - 0.2, v2 + 0.2, h + t + 0.05, h + t + 0.12, 0.02); s.rod('candle', mid + 0.65, v1 + 0.3, h + t + 0.12, h + t + 0.4, 0.1); const linens = (u, v, z, w, d, n) => F.folded(s, u, v, z, w, d, n, dice(3), ['cream', 'linen']);
+  if (alcove) { F.faucet(s, a + 1.3, 0.2, h + t, 0.75, 0.62); linens(mid + 0.65, 1.55, h + t + 0.12, 0.5, 0.6, 2); }
+  else { // the ledge, with a hand shower on one hook above it
+    const [x, y] = s.X(u2, 0), e = F.spot(x, y - front / 2, RIGHT), z = h + t; F.faucet(e, 0, 0.42, z, 0.75, 1); linens(u2 - 0.45, 0.45, z, 0.6, 0.7, 4);
+    e.rod('bronze', 0.8, 0.42, z, z + 0.04, 0.07); e.rod('bronze', 0.8, 0.42, z, z + 0.12, 0.035); F.hook(e, 0.95, 4.35); F.handShower(e, 0.95, 0.2, 4.2, [[0.95, 0.2, 3.6], [1.05, 0.22, 2.6], [0.95, 0.3, 2], [0.82, 0.42, 1.95], [0.8, 0.42, z + 0.1]]);
+  }
   // Shelf set into the back wall.
   s.box('quartz', mid - 0.75, mid + 0.75, 0.03, 0.06, 3.6, 4.7); s.box('slatBack', mid - 0.68, mid + 0.68, 0.05, 0.065, 3.67, 4.63); for (const [u, m, k] of [[-0.45, 'amber', 0.45], [-0.2, 'porcelain', 0.38], [0.35, 'moss', 0.42]]) s.rod(m, mid + u, 0.12, 3.67, 3.67 + k, 0.07);
 }

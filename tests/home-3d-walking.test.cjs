@@ -132,3 +132,22 @@ test('"Doors open" opens one office door flat against the wall, clear of the des
   assert.equal(far(open).length, far(shut).length); assert.ok(far(open).length > 0, 'the door by the elliptical moved');
   assert.ok(!near.some(([, y]) => y > 42.3), 'the way in is not clear');
 });
+
+test('The steam shower is closed all around, and its door opens out far enough to walk in', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { openDoor }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('doors.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update({ ...defaults(), walk: true }, 54, 34);
+  const solid = new Solid(), [x1] = STEAM.x, [y1] = STEAM.y, middle = (STEAM.door[0] + STEAM.door[1]) / 2; solid.build(house.groups);
+  for (let x = x1 - 2; x < x1 + 2; x += 0.1) assert.ok(solid.free(x, middle, solid.floor(x, middle, FLOOR2)), `the way in is blocked at ${x.toFixed(1)}`);
+
+  const door = house.moving.find(d => d.name === 'door 2-steam'), meshes = door.leaves.flatMap(l => l.meshes);
+  const bounds = () => { const box = new THREE.Box3(); for (const m of meshes) box.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return box; };
+  const shut = bounds(); assert.ok(shut.min.z + 26 < STEAM.door[0] + 0.03 && shut.max.z + 26 > STEAM.door[1] - 0.03, 'the closed door leaves a gap');
+  assert.ok(shut.max.y > FLOOR2 + STEAM.high - 0.15, 'the closed door stops short of the frame');
+  openDoor(door, 1); const open = bounds(); assert.ok(open.min.x + 28 < x1 - 2 && open.max.x + 28 < x1 + 0.1, 'the door does not open into the bath'); assert.ok(open.min.z + 26 > STEAM.door[1] - 0.3, 'the open door is in the way');
+
+  // Something closes the shower off above eye level, all along both glass sides.
+  const wall = (from, way, far) => solid.reach([...from, FLOOR2 + 7], way, far) < far;
+  assert.ok(wall([x1 + 1, y1 + 0.8], [0, -1, 0], 1.5) && wall([x1 + 1, y1 + 0.8], [-1, 0, 0], 1.5));
+});

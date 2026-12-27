@@ -157,6 +157,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   baths, washers, lamps, art, baskets, plants and rugs. `dice(seed)` gives
   repeatable variety. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end.
+- `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and its ceiling is in the group `lids`.
 - `mudroom.js`: `cubbies(s, side, F, P)` draws the whole mud room wall. `u` is the plan's y
   and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes, wire baskets and duffels are local.
 - `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.

@@ -29,7 +29,7 @@ anything under "Removed or rejected".
   `sideEgress` option), so that the garden can be larger: the room takes in the old walk-in closet, with the desk and love seat by the window and no
   bookcase, and has a walk-in closet 4'-8" deep across its front end, with one door near the right corner, where the owner drew it. Turned off, the window is at the back and
   the old closet returns. Both closets follow the closet rules below. The wall taken out may carry the floor above, so the engineer must check it. **Bath 5** has a tub instead of the shower, as the owner asked, 32" deep and
-  built in like the master bath's; the hand shower on its end wall was chosen here. It has a high window.
+  built into a stone deck along the whole wall; the hand shower on its end wall was chosen here. It has a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.
@@ -384,8 +384,16 @@ keeps choices not saved yet; a removed design can be brought back until the next
   kids' rooms are pocket doors, as drawn. The two front bump-outs grew 6" to 9" toward each other, with their windows centered in them.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
-- **Master suite:** queen bed under a high picture window; sofa by the stairs wall; tub built in with
-  tile next to the shower; full-length mirror in the closet beside its door.
+- **Master suite:** queen bed under a high picture window; sofa by the stairs wall.
+- **Master bath:** the owner found the old tub too long and asked for a standard size, a shower that is also a steam room, a seat that goes all the way
+  across, a pull-down shower at the seat, a shower door, one hook with the hand shower by the tub instead of a towel bar, and the long mirror out of the closet.
+  - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and towels. The hand shower's hook is over the ledge.
+  - **Steam shower** (`steam.js`, sizes in `STEAM` in `plan.js`): same footprint as before. Glass to 8 ft, tile everywhere else, and the wall by the tub goes to the ceiling. The tiled ceiling drops from 96" at the
+    glass to 92" at the closet wall, 1" per foot, so that drips run to the wall. It is seen only in a walk. The steam outlet is 9" up at the end away from the seat, with its control in reach of the seat.
+    The door is 27 1/2" wide and opens out, so that nobody is shut in by it.
+  - **Not drawn:** the steam generator. It needs 240 V, water, a drain and a way to reach it; the storage closet behind the shower wall is the likely place. The builder must size it for about 220 cu ft of tile and
+    glass, waterproof behind all the tile with a vapor barrier, and keep the bath's exhaust fan outside the shower.
+  - **Mirror:** full length, on the toilet room's outside wall beside the closet door. A 19" hanging section took its place in the closet. A towel hook is between the closet door and the shower.
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
   thick, fixed shelves to the ceiling, bronze rods and a low shoe shelf, with the
   wall as the back. No drawers, doors, base or wood finish. Drawers are the

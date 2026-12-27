@@ -7,6 +7,8 @@ import { frontDoor } from './frontdoors.js';
 
 export const FLOOR2 = (17 * 7.25) / 12;
 export const CEIL = 9;
+// The master bath's steam shower: its walls, where the wall beside the tub starts, its door, where the seat starts, the middle of the steam outlet, and the ceiling's height at the glass and at the far wall.
+export const STEAM = { x: [23.67, 27.67], y: [11.4, 18.35], tub: 15.35, door: [12.95, 15.25], seat: 17.04, outlet: 12.1, high: 8, low: 8 - 4 / 12 };
 export const PLATE2 = FLOOR2 + CEIL;
 export const FLOOR0 = -FLOOR2; // the basement stairs have as many steps as the ones going up
 export const CEIL0 = FLOOR0 + CEIL;
