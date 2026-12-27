@@ -867,7 +867,7 @@ covers the walls of the kitchen from counter to ceiling.
 - **Cubbies** in sage along the right wall: front x 43.64, back 45.64, y 11.09 to 17.67. Bench 1.6 ft high with one shoe row under it,
   shelves at 6.3 and 7.62 ft to the ceiling.
 - Four cubbies of the same width. Each has a jacket and a backpack on hooks on both
-  side walls (5.85 and 3.32 ft), none on the back.
+  side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
 - At the garage door end an 18" shelving tower with three chrome pull-out baskets for socks (1.62 ft), gloves (2.48) and hats (3.34).
 - A closet at the rear end, x 39.67 to 45.66 and y 8.58 to 10.67.
 - Garage steps: section 10.
@@ -885,10 +885,10 @@ These pieces are not in the tables of section 18.
   (3.72 in styles without a mantel). A wall lamp on each side, 4.27 ft from the middle and 5.5 ft up.
 - **Sectional,** 11'-3" by 7'-8", 3.66 ft deep, mushroom: its back at x 17.08, from y 5.24 to 16.5, facing the fire. The short side runs along
   y 5.24 to 8.9 toward the fireplace, to x 9.42.
-- **Two swivel chairs** across from the short side: rust at (4.75, 15.42), turned toward the rear and a bit to the right, and moss at (8.55, 15.42), toward the
+- **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.42), turned toward the rear and a bit to the right, and one at (8.55, 15.42), toward the
   rear and a bit to the left.
 - **Lamp table** at the couch's open end, (15.93, 17.35), 1.44 ft across.
-- **Rug** x 4.1 to 15.48, y 6.37 to 16.57. No coffee table. A felt bin with blankets at (1.72, 15.74).
+- **Rug** x 4.1 to 15.48, y 6.37 to 16.57. No coffee table.
 - **Christmas tree** with an angel, 7'-6", in the rear left corner at (2.78, 2.78).
 - **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86).
 
@@ -944,7 +944,7 @@ A stacked washer and dryer is also in the guest wing on the first floor.
 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
-- Fabric bins, never wicker. No benches or plants in any closet.
+- No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels.
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner.
 
@@ -975,7 +975,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Dining table, 6 ft x 3'-4", with a vase and a slim brass light over it | 21.09 to 27.08 | -1.79 to 1.55 | 0 to 9 | front |  |
+| Dining table, 6 ft x 3'-4", with a slim brass light over it | 21.09 to 27.08 | -1.79 to 1.55 | 0 to 9 | front |  |
 | Chair | 22.03 to 23.54 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
 | Chair | 24.63 to 26.14 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
 | Chair | 22.03 to 23.54 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
@@ -1039,12 +1039,12 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Bed | 24.77 to 31.95 | 43.43 to 48.77 | 0 to 4.3 | left | mattress 5'-0" x 6'-8"; cover cream, throw moss, pillows rust, linen, rust |
+| Bed | 24.77 to 31.95 | 43.44 to 48.76 | 0 to 4.3 | left | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 30.54 to 31.94 | 41.9 to 43.4 | 0 to 3.38 | left |  |
 | Nightstand | 30.54 to 31.94 | 48.8 to 50.3 | 0 to 3.38 | left |  |
 | Picture | 31.89 to 31.99 | 44.45 to 47.35 | 5.25 to 7.15 | left | hills, 2'-11" x 1'-11", middle 6'-2 1/2" up |
 | Media console with a TV | 20.04 to 21.47 | 43.7 to 47.9 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
-| Round swivel chair | 20.43 to 23 | 47.93 to 50.57 | 0.05 to 2.55 | rear right (122°) | rust |
+| Round swivel chair | 20.43 to 23 | 47.93 to 50.57 | 0.05 to 2.33 | rear right (122°) |  |
 
 **Guest room closet**
 
@@ -1069,7 +1069,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Picture | 6.45 to 9.45 | 38.09 to 38.19 | 4.75 to 6.65 | front | hills, 3'-0" x 1'-11", middle 5'-8 1/2" up |
 | Sit/stand desk | 0.99 to 3.49 | 44.91 to 50.91 | 0 to 3.97 | right | 72" x 30", three monitors |
 | Desk chair | 3.15 to 5.2 | 46.91 to 48.92 | 0 to 3.5 | left |  |
-| Love seat | 0.99 to 3.82 | 39.81 to 44.85 | 0 to 2.83 | right | 5'-0" x 2'-9 1/2", 2 seats, cream; pillows rust, moss |
+| Love seat | 0.99 to 3.82 | 39.81 to 44.85 | 0 to 2.83 | right | 5'-0" x 2'-9 1/2", 2 seats, cream |
 | Elliptical trainer | 7.82 to 12.92 | 49.1 to 50.8 | 0 to 5.37 | left |  |
 | Patterned rug | 5.7 to 10.3 | 42.9 to 47.2 | 0.02 to 0.05 |  |  |
 
@@ -1120,11 +1120,11 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Bed | 0.97 to 8.17 | 6.2 to 11.54 | 0 to 4.3 | right | mattress 5'-0" x 6'-8"; cover cream, throw rust, pillows moss, rust, moss |
+| Bed | 0.97 to 8.17 | 6.21 to 11.53 | 0 to 4.3 | right | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 0.98 to 2.38 | 4.17 to 5.97 | 0 to 3.38 | right |  |
 | Nightstand | 0.98 to 2.38 | 11.77 to 13.57 | 0 to 3.38 | right |  |
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
-| Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom; pillows moss, rust |
+| Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom |
 | Picture | 3.4 to 7 | 21.39 to 21.49 | 4.5 to 6.9 | rear | sea, 3'-7" x 2'-5", middle 5'-8 1/2" up |
 
 **Master bath**
@@ -1170,8 +1170,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Steam generator, with two shelves over it | 28.09 to 31.59 | 14.68 to 16.06 | 0 to 8.66 | front |  |
-| Closet shelving | 31.61 to 33.16 | 14.69 to 16.08 | 0 to 8.98 | front | in order from the left as you face it: 15 1/2" shelves for bins; 16 3/4" deep |
+| Steam generator, with two shelves over it | 28.09 to 31.59 | 14.68 to 16.06 | 0 to 8 | front |  |
+| Closet shelving | 31.61 to 33.16 | 14.69 to 16.08 | 0 to 8.98 | front | in order from the left as you face it: 15 1/2" open shelves; 16 3/4" deep |
 
 **Loft**
 
@@ -1181,9 +1181,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Media console with a TV | 21.55 to 27.65 | 17.96 to 19.39 | 0 to 6.11 | front | 6'-1" wide, 75" TV on the wall |
 | Love seat | 21.58 to 27.62 | 25.47 to 28.6 | 0 to 2.83 | rear | 6'-0" x 3'-1", 2 seats |
 | Coffee table | 23.1 to 26.1 | 22.85 to 24.65 | 0 to 1.35 | front |  |
-| Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0.05 to 2.55 | right (104°) | denim |
-| Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0.05 to 2.55 | left (256°) | denim |
-| Indoor tree in a pot | 17.8 to 19.48 | 18.56 to 20.27 | 0 to 6.21 |  | 6'-0" high |
+| Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0.05 to 2.33 | right (104°) |  |
+| Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0.05 to 2.33 | left (256°) |  |
 | Bookcase | 36.02 to 37.06 | 21.8 to 26 | 0 to 2.8 | left | 4'-2 1/2" wide, 2'-9 1/2" high, 2 rows |
 | Picture | 36.97 to 37.07 | 22.4 to 25.4 | 4.2 to 6.4 | left | hills, 3'-0" x 2'-2 1/2", middle 5'-3 1/2" up |
 
@@ -1191,13 +1190,13 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream, throw denim, pillows denim, rust |
+| Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
 | Picture | 37.51 to 37.61 | 22.1 to 24.1 | 4.7 to 6.7 | right | arches, 2'-0" x 2'-0", middle 5'-8 1/2" up |
 | Desk | 39.16 to 42.84 | 12.11 to 13.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 39.99 to 42 | 13.55 to 15.6 | 0 to 3.5 | rear | mushroom |
 | Picture | 39.7 to 42.3 | 12.08 to 12.18 | 5.15 to 7.05 | front | sea, 2'-7" x 1'-11", middle 6'-1" up |
-| Love seat | 43.38 to 47.82 | 12.07 to 14.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle; pillows denim, rust |
+| Love seat | 43.38 to 47.82 | 12.07 to 14.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle |
 
 **Bath 2**
 
@@ -1237,24 +1236,24 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen, throw moss, pillows moss, cream |
+| Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen |
 | Nightstand | 30.54 to 31.94 | 46 to 47.5 | 0 to 3.38 | left |  |
 | Picture | 31.89 to 31.99 | 48.48 to 50.28 | 4.6 to 6.8 | left | leaves, 1'-9 1/2" x 2'-2 1/2", middle 5'-8 1/2" up |
 | Desk | 19.54 to 21.3 | 42.51 to 46.18 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 21 to 23.05 | 43.35 to 45.36 | 0 to 3.5 | left | moss |
-| Love seat | 29.22 to 32 | 40.98 to 45.42 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle; pillows moss, rust |
+| Love seat | 29.22 to 32 | 40.98 to 45.42 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Picture | 19.51 to 19.61 | 43.05 to 45.65 | 4.95 to 6.85 | right | hills, 2'-7" x 1'-11", middle 5'-11" up |
 
 **Bedroom 4**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream, throw rust, pillows rust, denim |
+| Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 11.63 to 13.03 | 46 to 47.5 | 0 to 3.38 | left |  |
 | Picture | 12.98 to 13.08 | 48.38 to 50.38 | 4.7 to 6.7 | left | arches, 2'-0" x 2'-0", middle 5'-8 1/2" up |
 | Desk | 0.96 to 2.72 | 42.07 to 45.74 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 2.42 to 4.47 | 42.9 to 44.91 | 0 to 3.5 | left | rust |
-| Love seat | 0.92 to 3.7 | 45.98 to 50.42 | 0 to 2.83 | right | 4'-5" x 2'-9", 2 seats, cream boucle; pillows rust, denim |
+| Love seat | 0.92 to 3.7 | 45.98 to 50.42 | 0 to 2.83 | right | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Picture | 0.93 to 1.03 | 48.46 to 50.86 | 4.55 to 6.45 | right | sea, 2'-5" x 1'-11", middle 5'-6" up |
 
 **Bath 3**
@@ -1307,10 +1306,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Patterned rug | 4.2 to 14 | 6.47 to 15.27 | 0.02 to 0.05 |  |  |
 | Media console with a TV | 0.96 to 2.39 | 7.82 to 13.92 | 0 to 6.11 | right | 6'-1" wide, 75" TV on the wall |
-| Sofa | 11.92 to 15.2 | 6.6 to 15.14 | 0 to 2.83 | left | 8'-6" x 3'-3", 3 seats, mushroom; pillows denim, cream, rust |
-| Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0.05 to 2.55 | right (70°) | rust |
-| Indoor tree in a pot | 1.3 to 3.2 | 1.08 to 2.83 | 0 to 6.16 |  | 6'-0" high |
-| Coffee table | 7.45 to 9.35 | 9.12 to 12.62 | 0 to 1.65 | front |  |
+| Sofa | 11.92 to 15.2 | 6.6 to 15.14 | 0 to 2.83 | left | 8'-6" x 3'-3", 3 seats, mushroom |
+| Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0.05 to 2.33 | right (70°) |  |
+| Coffee table | 7.45 to 9.35 | 9.12 to 12.62 | 0 to 1.38 | front |  |
 | Side table with a lamp | 13.7 to 15.1 | 15.5 to 16.9 | 0 to 3.21 | front |  |
 | Picture | 31.89 to 31.99 | 7.3 to 9.9 | 4.35 to 6.25 | left | sea, 2'-7" x 1'-11", middle 5'-3 1/2" up |
 | Picture | 31.89 to 31.99 | 10.5 to 13.1 | 4.35 to 6.25 | left | hills, 2'-7" x 1'-11", middle 5'-3 1/2" up |
@@ -1344,7 +1342,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Rug | 33.6 to 43.9 | 12.2 to 19.2 | 0.02 to 0.05 |  | mushroom and charcoal |
-| Bed | 36.08 to 41.42 | 14.25 to 21.45 | 0 to 4.3 | rear | mattress 5'-0" x 6'-8"; cover cream, throw denim, pillows denim, rust, denim |
+| Bed | 36.09 to 41.41 | 14.25 to 21.45 | 0 to 4.3 | rear | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 34.55 to 36.05 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
 | Nightstand | 41.45 to 42.95 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
 | Picture | 37.3 to 40.2 | 21.39 to 21.49 | 5.25 to 7.15 | rear | sea, 2'-11" x 1'-11", middle 6'-2 1/2" up |
@@ -1352,8 +1350,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Desk | 32.45 to 34.21 | 7.57 to 11.23 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 33.91 to 35.96 | 8.4 to 10.41 | 0 to 3.5 | left | mushroom |
 | Picture | 32.42 to 32.52 | 8.4 to 10.4 | 4.3 to 6.3 | right | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
-| Love seat | 42.72 to 45.5 | 9.38 to 13.82 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle; pillows denim, rust |
-| Indoor tree in a pot | 32.42 to 34.32 | 19.44 to 21.2 | 0 to 5.54 |  | 5'-2 1/2" high |
+| Love seat | 42.72 to 45.5 | 9.38 to 13.82 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
 
 **Bedroom 5 closet**
 
@@ -1379,7 +1376,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 7.6 to 8.97 | 26.74 to 31.24 | 0 to 6.65 | right | in order from the left as you face it: 51" shelves for bins; 16" deep |
+| Closet shelving | 7.6 to 8.97 | 26.74 to 31.24 | 0 to 6.3 | right | in order from the left as you face it: 51" open shelves; 16" deep |
 
 **Storage and furnace room**
 
@@ -1430,16 +1427,15 @@ With `sideEgress` on:
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Rug | 35.4 to 45.2 | 3.6 to 10.6 | 0.02 to 0.05 |  | mushroom and charcoal |
-| Bed | 37.63 to 42.97 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream, throw denim, pillows denim, rust, denim |
+| Bed | 37.64 to 42.96 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 36.1 to 37.6 | 0.97 to 2.37 | 0 to 3.38 | front |  |
 | Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
 | Picture | 38.85 to 41.75 | 0.92 to 1.02 | 5.25 to 7.15 | front | sea, 2'-11" x 1'-11", middle 6'-2 1/2" up |
 | Bench | 38.3 to 42.3 | 7.85 to 9.25 | 0 to 1.6 | rear | 4'-0" wide |
-| Love seat | 47.38 to 51.82 | 6.22 to 9 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle; pillows denim, rust |
+| Love seat | 47.38 to 51.82 | 6.22 to 9 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
 | Picture | 48.6 to 50.6 | 0.92 to 1.02 | 4.3 to 6.3 | front | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
-| Indoor tree in a pot | 52.57 to 54.57 | 6.81 to 8.84 | 0 to 5.58 |  | 5'-2 1/2" high |
 
 **Bedroom 5 closet**
 
@@ -1735,7 +1731,7 @@ slab and the others its veins.
 
 Colors that are not a choice: hardware, faucets, rods, hinges and shower frames in bronze; lights, bath mirrors and decor in brass; mailbox, house
 number and stair bars black; appliances stainless or behind panels; sage cubbies; white trim, doors and closets; cream
-or mushroom fabric with rust, moss and denim accents.
+or mushroom fabric, with rust and moss on the kids' desk chairs.
 
 ## 22. Whole-house designs
 
@@ -1886,13 +1882,14 @@ and no notes, help text or badges.
 - Benches and seats keep clear of the patio door's steps, for shoes.
 - No window grids on basement windows and high short ones.
 - Never add wicker baskets anywhere.
+- No staging: no candles, vases, plants, table runners, throw pillows, blankets, baskets, bottles, fruit bowls, cutting boards or loose books on tables. What shows the use of a place stays, like the Christmas tree.
 - Color menus always have the full list of paints and wood grains.
 - Never write the street address or the real house number in the project.
-- Taste: mushroom, tan and oatmeal fabric, rust and olive accents, brass lights, woven wood shades, natural oak.
+- Taste: mushroom, tan and oatmeal fabric, brass lights, woven wood shades, natural oak.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker baskets anywhere; towel bars; pocket doors; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: fabric drapes; wicker baskets anywhere; staging decoration; towel bars; pocket doors; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;

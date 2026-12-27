@@ -16,7 +16,7 @@ export function kitchen(B, plan, o) {
   // The whole kitchen slides with the mud room wall, so it is drawn for one mud room width and moved into place.
   const slide = AT - plan.m, P = { m: AT, d: plan.d + slide, sink: plan.sink + slide };
   const k = 39.25 - P.m; // cooktop wall
-  const { box, round, lathe, rod, ball, plant, glow } = shapes(B, G);
+  const { box, round, lathe, rod, glow } = shapes(B, G);
 
   // Works on one cabinet face. `u` runs along the face, `d` is the distance out from it, and `dir` is the way it faces.
   const face = (dir, at, deep) => {
@@ -74,9 +74,6 @@ export function kitchen(B, plan, o) {
     const y1 = 1.18, soap = s - 0.55; essa({ put: (m, g, x, y, z) => B.place(G, m, g, x, y, z) }, s, y1, TOP); B.use({ kind: 'sink', at: [s, y1 + 0.772], z: TOP + 0.73, low: under ? 2.1 : 2.215, out: [0, 1] });
     soapPump({ rod, beam: (...p) => B.beam(G, ...p) }, soap, y1, TOP);
 
-    dishRack((b + dw) / 2 + 0.1, 1.95);
-    for (const [x, r] of [[s - 0.95, 0.1], [s + 1.05, 0.085]]) plant(x, 0.74, 3.52, r, x < s ? 'clay' : 'porcelain');
-
     // Fabric-shade lights on both sides of the window.
     for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
       const x = (p + q) / 2, z = 6.15, yy = back + 0.27, r = Math.min(0.19, (q - p) / 2 - 0.02);
@@ -121,21 +118,6 @@ export function kitchen(B, plan, o) {
     });
   }
 
-  function dishRack(x, y) {
-    const w = 0.62, d = 0.48, z = TOP;
-    round('crock', x - w - 0.04, x + w + 0.04, y - d - 0.04, y + d + 0.04, z, z + 0.05, 0.02);
-    for (const h of [0.12, 0.42]) {
-      for (const s of [-d, d]) B.beam(G, 'matteBlack', [x - w, y + s, z + h], [x + w, y + s, z + h], 0.018);
-      for (const s of [-w, w]) B.beam(G, 'matteBlack', [x + s, y - d, z + h], [x + s, y + d, z + h], 0.018);
-    }
-    for (let i = 0; i <= 5; i++) for (const s of [-d, d]) B.beam(G, 'matteBlack', [x - w + (i * w) / 2.5, y + s, z + 0.04], [x - w + (i * w) / 2.5, y + s, z + 0.42], 0.014);
-    for (let i = 0; i < 4; i++) {
-      const plate = new THREE.CylinderGeometry(0.36, 0.3, 0.035, 32); plate.rotateZ(Math.PI / 2 - 0.16);
-      B.place(G, 'porcelain', plate, x - 0.44 + i * 0.19, y, z + 0.44);
-    }
-    for (const s of [-0.2, 0.16]) lathe('porcelain', x + 0.42, y + s, z + 0.08, [[0.001, 0], [0.1, 0], [0.14, 0.34], [0.125, 0.34], [0.09, 0.03], [0.001, 0.03]]);
-  }
-
   function cooktopRun() {
     const wall = k - SLAB, at = k - 2.0, [a, b] = [6.42, 15.92], c = (a + b) / 2, w = (b - a) / 3, f = face('-x', at, wall - at);
     f.body(a, b, TOE, BASE); box('oakDark', at + 0.25, wall, a + 0.02, b - 0.02, 0, TOE); f.gap(a + 0.02, b - 0.02, TOE, BASE);
@@ -162,22 +144,6 @@ export function kitchen(B, plan, o) {
       glow('z', TOP + 0.004, [at - 0.1, wall], [a, b], [k - 0.75, m], 1.5, 1.9); glow('x', wall - 0.004, [a, b], [TOP, z1], [m, z1 - 0.2], 1.8, 1.7);
     }
     glow('x', wall - 0.004, [a, b], [TOP, low], [c, low - 0.9], 2.2, 2.1); glow('z', TOP + 0.004, [at - 0.1, wall], [a, b], [k - 1, c], 1.3, 2.4);
-
-    // Boards and utensils on one side, oils on the other.
-    for (const [yy, len, wide, m, d] of [[c - 2.05, 1.25, 0.72, 'walnut', 0.1], [c - 2.35, 0.95, 0.6, 'board', 0.2]]) {
-      const board = roundedBox(0.07, len, wide, 3, 0.03); board.rotateZ(-0.12); B.place(G, m, board, wall - d - len * 0.06, yy, TOP + len / 2);
-    }
-    const cx = k - 0.75, cy = c - 1.95;
-    lathe('crock', cx, cy, TOP, [[0.001, 0], [0.19, 0], [0.2, 0.05], [0.2, 0.52], [0.17, 0.52], [0.17, 0.1], [0.001, 0.1]]);
-    [[0.12, 0.03, 1.12], [-0.05, 0.12, 1.2], [-0.1, -0.08, 1.05], [0.04, -0.13, 1.16]].forEach(([dx, dy, len], i) => {
-      B.beam(G, i % 2 ? 'board' : 'walnut', [cx - dx * 0.4, cy - dy * 0.4, TOP + 0.12], [cx + dx, cy + dy, TOP + len - 0.12], 0.03);
-      const s = new THREE.SphereGeometry(0.075, 12, 8); s.scale(0.35, 1.45, 1); B.place(G, i % 2 ? 'board' : 'walnut', s, cx + dx * 1.08, cy + dy * 1.08, TOP + len - 0.06);
-    });
-    const ox = k - 0.85, oy = c + 2.0;
-    round('walnut', ox - 0.38, ox + 0.38, oy - 0.27, oy + 0.27, TOP, TOP + 0.05, 0.02);
-    const bottle = (m, x, yy, r, len) => lathe(m, x, yy, TOP + 0.05, [[0.001, 0], [r, 0], [r, len * 0.58], [r * 0.4, len * 0.74], [r * 0.4, len], [0.001, len]]);
-    bottle('bottle', ox + 0.12, oy - 0.1, 0.11, 0.85); bottle('amber', ox + 0.14, oy + 0.13, 0.09, 0.68);
-    for (const dy of [-0.09, 0.07]) { rod(dy < 0 ? 'porcelain' : 'walnut', ox - 0.18, oy + dy, TOP + 0.05, TOP + 0.33, 0.055); ball('steel', ox - 0.18, oy + dy, TOP + 0.34, 0.045); }
   }
 
   // Freezer and refrigerator behind oak panels, with the ovens between them or at the end by the cooktop wall.
@@ -244,10 +210,6 @@ export function kitchen(B, plan, o) {
     f.gap(y1 + t, y2 - t, TOE, TOP - 0.17); r.put('gap', y1 + t, y2 - t, 0, 0.004, TOE, TOP - 0.17);
     for (let i = 0; i < 3; i++) { const p = y1 + t + i * w; f.drawers(p, p + w, [TOE, 1.35, 2.33, TOP - 0.18]); r.front(p, p + w, TOE, TOP - 0.18); }
     for (const d of [-3, -1, 1, 3]) B.slim(() => stool(x1 + 0.18, (y1 + y2) / 2 + d * 0.95));
-
-    const [bx, by] = [(x1 + x2) / 2 + 0.2, y1 + 1.55];
-    lathe('porcelain', bx, by, TOP, [[0.001, 0], [0.26, 0], [0.3, 0.04], [0.52, 0.2], [0.62, 0.36], [0.59, 0.37], [0.48, 0.23], [0.26, 0.08], [0.001, 0.07]]);
-    for (const [m, dx, dy, h, q] of [['apple', -0.2, -0.14, 0.25, 0.15], ['orange', 0.17, -0.17, 0.25, 0.15], ['pear', -0.03, 0.2, 0.25, 0.15], ['lemon', 0.24, 0.12, 0.27, 0.12], ['apple', -0.25, 0.14, 0.27, 0.13], ['orange', 0, -0.01, 0.43, 0.14]]) ball(m, bx + dx, by + dy, TOP + h, q);
   }
 
   // Counter stool facing the island: leather seat, low curved-in back and a black frame.

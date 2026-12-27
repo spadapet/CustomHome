@@ -293,7 +293,7 @@ grids and the tall master bath window.
   Left corner, from the side wall: Breville Super Q blender (18" tall), Ninja AF101 air fryer
   (11" x 13.6" x 13.3" tall), Zojirushi NS-ZCC10 rice cooker (10.1" x 13" x 8.1"). Right corner:
   stand mixer against the side wall, facing the room, then the toaster (assumed 7" x 11.3" x 7.6").
-  No canisters or cutting boards. The owner named the blender; the other models are picks.
+  The owner named the blender; the other models are picks.
   The upper cabinets start 20" above the counter, not 18", because the blender is exactly 18" tall;
   that is a 36" cabinet with a 15" one above. The light bars under both runs are 19.4" above the
   counter, so the blender clears by 1.4", the mixer by 4.2", the air fryer by 6.1" and the
@@ -317,7 +317,7 @@ grids and the tall master bath window.
 ## Family room and stairs
 
 - L-shaped sectional, 11'-3" by 7'-8", centered on the fireplace, its back in
-  line with the dining room wall. Two swivel chairs, rust and moss; one leaves
+  line with the dining room wall. Two swivel chairs in cream; one leaves
   when the couch comes closer. One lamp table at the open end. No coffee table.
 - Gas fireplace 48" wide, its flames moving only during a walk, in a 7.5 ft surround with a 65" TV
   above and six styles. 3 ft windows beside it.
@@ -333,7 +333,9 @@ grids and the tall master bath window.
   Rev-A-Shelf's CB-182007CR (18" x 20" x 7") was listed for; confirm the fit with
   the product chosen. The four cubbies have the same width. Each cubby has a jacket and a backpack on hooks on both
   its left and right walls, none on the back, and one shoe row under the bench, with
-  no half shelf. The mud room closet's high shelves are out of reach, so they
+  no half shelf. The third cubby has no backpacks, because a very long coat (4 ft) hangs in it.
+  The owner had the helmets, balls, boxes, caps, folded clothes and duffels removed: above the cubbies
+  there are only a few shoes and boots, and the empty shelves stay empty. The mud room closet's high shelves are out of reach, so they
   stay empty. No wicker.
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
   Each has an
@@ -377,7 +379,7 @@ grids and the tall master bath window.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
 - **Master bath:** the owner found the old tub too long and asked for a standard size, a shower that is also a steam room, a seat that goes all the way
   across, a pull-down shower at the seat, a shower door, one hook with the hand shower by the tub instead of a towel bar, and the long mirror out of the closet.
-  - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and towels. The owner had the hand shower and its hook, the wood tray across the tub, and the bottle shelf in the wall over it removed. The basement bath has a shower.
+  - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and nothing else on it. The owner had the hand shower and its hook, the wood tray across the tub, and the bottle shelf in the wall over it removed. The basement bath has a shower.
   - **Steam shower** (`steam.js`, sizes in `STEAM` in `plan.js`): same footprint as before. The owner moved the seat to the glass end (it was at the end behind the tub). It is about 14 3/4" deep, against a tiled 42" half wall with the glass on top of it.
     The seat's hand shower, handle and steam control are on the closet wall beside it. The owner had the grab bar there removed. The main shower, its shelf and the steam outlet moved to the other end, behind the wall beside the tub, away from the seat and door. The owner later asked for glass instead of tile on that wall: it is now a 42" half wall like the one behind the seat, with glass to the ceiling, and the door hangs on a bronze post. The owner then had the head moved from the closet wall to the middle of the end wall; its handle stayed on the closet wall, across from the door, so that it can be turned on from outside the spray. Glass, door panel and tile all go up to the room's 9 ft ceiling; the owner turned down a lowered 8 ft one, since no bare wall may show. The tiled ceiling drops from 108" at the
     glass to 104" at the closet wall, 1" per foot, so that drips run to the wall. The owner asked for tile on the ceiling and all the way up: no drywall inside. Outside of a walk the ceiling shows only from below. The steam outlet is 9" up in the corner farthest from the seat.
@@ -398,7 +400,8 @@ grids and the tall master bath window.
   depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
   master closet has two stacks under its window, and the guest room and bedrooms
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
-- **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Storage closets have plain fabric bins.
+- **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and the mud room, so the storage closets have empty shelves.
+- **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, art, rugs, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
   on one wall only, and at least 11" of open front on each side of the corner.
@@ -423,7 +426,7 @@ grids and the tall master bath window.
   asked for shelves, then changed his mind.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
-- **Taste:** mushroom, tan and oatmeal fabric; rust and olive accents; brass lights, bronze hardware;
+- **Taste:** mushroom, tan and oatmeal fabric; brass lights, bronze hardware;
   woven wood shades.
 
 ## Walking around
@@ -440,15 +443,14 @@ grids and the tall master bath window.
   down in a bed, takes the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
   the controller's A, in both views; a white dot marks what it will use; walking
   gets him up; water stops when he leaves; everything is put back after the walk.
-  In bed he lies on the side he came from, on his back, shoes on; the small pillows
-  move down beside his legs. Toilets, desk drawers and nightstands do not respond.
+  In bed he lies on the side he came from, on his back, shoes on. Toilets, desk drawers and nightstands do not respond.
 - The person, as asked: a bald man with a 5 o'clock shadow, a short sleeve Visual
   Studio t-shirt and blue jeans. Chosen here: a charcoal shirt with the 2026 icon
   and name on the chest and, since the camera follows behind him, on the back.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, loft game table,
+Fabric drapes, wicker baskets, staging decoration, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

@@ -27,22 +27,17 @@ const pair = (s, u, v, z, m, sole = 'ivory', k = 0.9) => { for (const e of [-0.1
 const boots = (s, u, v, z, m, cuff = 'boucle', k = 0.95) => { for (const e of [-0.18, 0.18]) boot(s, u + e * k, v - e * 0.1, z, m, cuff, k); };
 
 function coat(s, u, v, z, m, long, k = 1) { // on a hook, zipped up
-  const r = 0.4 * k, deep = 0.42; s.lathe(m, u, v, z - long, [[0.001, 0.02], [r * 1.08, 0], [r * 1.1, 0.08], [r * 0.98, long * 0.5], [r, long - 0.42], [r * 0.82, long - 0.22], [r * 0.4, long - 0.06], [0.001, long - 0.02]], 18, deep);
+  const r = 0.4 * k, deep = 0.42, body = Math.min(long, 2.35); s.lathe(m, u, v, z - long, [[0.001, 0.02], [r * 1.08, 0], [r * 1.1, 0.08], [r * 0.98, long * 0.5], [r, long - 0.42], [r * 0.82, long - 0.22], [r * 0.4, long - 0.06], [0.001, long - 0.02]], 18, deep);
   s.put(m, egg(0.22 * k, 0.17 * k, 0.13), u, v + 0.02, z - 0.1); s.beam('matteBlack', [u, v + r * deep + 0.03, z - long + 0.06], [u, v + r * deep - 0.01, z - 0.42], 0.022);
-  for (const e of [-1, 1]) { const g = new THREE.CylinderGeometry(0.12 * k, 0.095 * k, long * 0.68, 10).rotateZ(e * 0.1); s.put(m, g, u + e * (r + 0.02), v + 0.03, z - 0.26 - long * 0.34); s.put(m, egg(0.14 * k, 0.125 * k, 0.13 * k), u + e * (r + 0.01 - long * 0.034), v + 0.03, z - 0.27); s.box('matteBlack', u + e * r * 0.55 - 0.012, u + e * r * 0.55 + 0.012, v + r * deep * 0.7, v + r * deep * 0.93, z - long * 0.72, z - long * 0.72 + 0.4 * k); }
+  for (const e of [-1, 1]) { const g = new THREE.CylinderGeometry(0.12 * k, 0.095 * k, body * 0.68, 10).rotateZ(e * 0.1); s.put(m, g, u + e * (r + 0.02), v + 0.03, z - 0.26 - body * 0.34); s.put(m, egg(0.14 * k, 0.125 * k, 0.13 * k), u + e * (r + 0.01 - body * 0.034), v + 0.03, z - 0.27); s.box('matteBlack', u + e * r * 0.55 - 0.012, u + e * r * 0.55 + 0.012, v + r * deep * 0.7, v + r * deep * 0.93, z - body * 0.72, z - body * 0.72 + 0.4 * k); }
 }
 function backpack(s, u, v, z, m, trim, k = 1) { // hanging by its loop from `z`
   const round = (m2, a, b, c, d, e, f, r) => s.round(m2, u + a * k, u + b * k, v + c * k, v + d * k, z + e * k, z + f * k, r * k), strap = (p, q, w, t) => s.beam(trim, [u + p[0] * k, v + p[1] * k, z + p[2] * k], [u + q[0] * k, v + q[1] * k, z + q[2] * k], w * k, t && t * k);
   round(m, -0.42, 0.42, 0, 0.44, -1.62, -0.2, 0.17); round(m, -0.33, 0.33, 0.36, 0.6, -1.52, -0.86, 0.1); strap([-0.29, 0.595, -0.98], [0.29, 0.595, -0.98], 0.025);
   strap([-0.33, 0.442, -0.62], [0.33, 0.442, -0.62], 0.025); for (const e of [-1, 1]) { strap([e * 0.09, 0.12, -0.24], [0, 0.2, 0.02], 0.04); strap([e * 0.36, 0.02, -0.3], [e * 0.42, 0.02, -1.5], 0.1, 0.03); }
 }
-function tote(s, u, v, z, m) { s.round(m, u - 0.42, u + 0.42, v, v + 0.34, z - 1.78, z - 0.78, 0.08); for (const e of [-0.28, 0.28]) s.beam(m, [u + e, v + 0.17, z - 0.83], [u + e * 0.4, v + 0.17, z], 0.05); }
 function beanie(s, u, v, z, m, cuff, pom) { s.lathe(m, u, v, z, [[0.26, 0.1], [0.255, 0.2], [0.2, 0.33], [0.1, 0.4], [0.001, 0.415]], 16); s.lathe(cuff, u, v, z, [[0.25, 0], [0.285, 0.02], [0.285, 0.12], [0.25, 0.145]], 16); if (pom) s.put('boucle', egg(0.09, 0.085, 0.09), u, v, z + 0.45); }
 function cap(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.27, 0], [0.27, 0.1], [0.23, 0.21], [0.12, 0.29], [0.001, 0.31]], 16); s.put(m, egg(0.2, 0.022, 0.25), u, v + 0.26, z + 0.035); }
-function helmet(s, u, v, z, m) { s.put(m, loft([[-0.42, 0.06, 0.12, 0.1], [-0.38, 0.2, 0.05, 0.3], [-0.22, 0.3, 0.02, 0.45], [0, 0.32, 0.02, 0.5], [0.22, 0.29, 0.05, 0.42], [0.38, 0.19, 0.1, 0.24], [0.43, 0.05, 0.14, 0.08]], 0.85, 12), u, v, z); for (const e of [-0.13, 0, 0.13]) { const y = 0.5 - Math.abs(e) * 0.35; s.beam('matteBlack', [u + e, v + 0.05, z + y + 0.015], [u + e * 0.9, v + 0.3, z + y - 0.13], 0.06, 0.03); } }
-function ball(s, u, v, z, r, m, seam) { s.ball(m, u, v, z + r, r); for (const [x, y] of [[0, 0], [0, Math.PI / 2], [Math.PI / 2, 0]]) s.put(seam, new THREE.TorusGeometry(r, 0.012, 3, 20).rotateY(y + 0.5).rotateX(x), u, v, z + r); }
-function shoeBox(s, u, v, z, m, lid, h = 0.4) { s.box(m, u - 0.52, u + 0.52, v - 0.38, v + 0.3, z, z + h); s.box(lid, u - 0.54, u + 0.54, v - 0.4, v + 0.32, z + h - 0.12, z + h + 0.01); }
-function duffel(s, u, v, z, m, trim) { s.round(m, u - 0.56, u + 0.56, v - 0.36, v + 0.36, z, z + 0.68, 0.26); for (const e of [-0.26, 0.26]) s.round(trim, u + e - 0.035, u + e + 0.035, v - 0.375, v + 0.375, z + 0.02, z + 0.7, 0.26); s.beam(trim, [u - 0.26, v + 0.34, z + 0.6], [u - 0.12, v + 0.42, z + 0.42], 0.05); s.beam(trim, [u - 0.13, v + 0.42, z + 0.42], [u + 0.13, v + 0.42, z + 0.42], 0.05); s.beam(trim, [u + 0.12, v + 0.42, z + 0.42], [u + 0.26, v + 0.34, z + 0.6], 0.05); }
 
 const HAND = (() => { // open glove, fingers up
   const p = [[-0.1, 0], [0.1, 0], [0.13, 0.16], [0.23, 0.3], [0.2, 0.36], [0.15, 0.33], [0.13, 0.28]]; [0.56, 0.63, 0.61, 0.52].forEach((tip, i) => { const x = 0.13 - i * 0.066; p.push([x, tip - 0.03], [x - 0.015, tip], [x - 0.04, tip], [x - 0.056, tip - 0.03], [x - 0.06, 0.34]); });
@@ -74,12 +69,12 @@ export function cubbies(s, side, F, P) {
   F.note('cubbies', { widths: edge.slice(1).map((e, i) => e - edge[i] - 0.07), long: end - start, deep: D, high: top, bench: 1.6, hang: H[0] - 0.08 - 1.6, shoes: 1.46 - 0.18, shelves: H, shelfDeep: UP, tower: WIRE[0] });
   const mid = edge.slice(1).map((e, i) => (edge[i] + e) / 2);
 
-  // Each side wall of a cubby has a jacket on a high hook and a backpack on a low one, so the two sides of a cubby can go to different people.
+  // Each side wall of a cubby has a jacket on a high hook and a backpack on a low one, so the two sides of a cubby can go to different people. The third cubby has no backpacks, for a very long coat.
   const hook = (q, z) => { q.round('bronze', -0.07, 0.07, 0, 0.025, z - 0.16, z + 0.12, 0.02); q.beam('bronze', [0, 0.02, z - 0.02], [0, 0.25, z], 0.045); q.ball('bronze', 0, 0.26, z + 0.02, 0.05); };
-  const wears = [['charcoal', 2.35, 1, 'moss', 'leather'], ['rust', 2.1, 0.94, 'denim', 'matteBlack'], ['denim', 2.2, 0.96, 'rust', 'cream'], ['cream', 2.3, 0.95, 'charcoal', 'leather'], ['moss', 2.05, 0.9, 'clay', 'matteBlack'], ['boucle', 2.2, 0.94, 'denim', 'leather'], ['leather', 2.25, 0.98, 'olive', 'matteBlack'], ['couch', 2, 0.88, 'apple', 'charcoal']];
+  const wears = [['charcoal', 2.35, 1, 'moss', 'leather'], ['rust', 2.1, 0.94, 'denim', 'matteBlack'], ['denim', 2.2, 0.96, 'rust', 'cream'], ['cream', 2.3, 0.95, 'charcoal', 'leather'], ['charcoal', 4.05, 1], ['boucle', 2.2, 0.94], ['leather', 2.25, 0.98, 'olive', 'matteBlack'], ['couch', 2, 0.88, 'apple', 'charcoal']];
   wears.forEach(([jacket, long, k, bag, trim], j) => {
     const i = j >> 1, e = j % 2 ? -1 : 1, wall = e > 0 ? edge[i] + (i ? 0.035 : 0.04) : edge[i + 1] - (i < 3 ? 0.035 : 0), q = side(wall, 0.78, e);
-    hook(q, 5.85); coat(q, 0, 0.2, 5.87, jacket, long, k); hook(q, 3.32); backpack(q, 0, 0.03, 3.3, bag, trim, 0.8);
+    hook(q, 5.85); coat(q, 0, 0.2, 5.87, jacket, long, k); if (bag) { hook(q, 3.32); backpack(q, 0, 0.03, 3.3, bag, trim, 0.8); }
   });
   // Shoes under the bench.
   const row = (i, z, v, list) => { const [a, b] = [i ? edge[i] : start + 0.1, edge[i + 1]], n = list.length; list.forEach(([m2, sole, k], j) => pair(s, a + ((b - a) * (j + 0.5)) / n, v, z, m2, sole, k)); };
@@ -87,18 +82,15 @@ export function cubbies(s, side, F, P) {
   boots(s, mid[1] - 0.31, 1.3, 0.18, 'leather', 'boucle', 0.92); pair(s, mid[1] + 0.33, 1.38, 0.18, 'apple', 'ivory', 0.88);
   row(2, 0.18, 1.35, [['ivory', 'denim', 0.88], ['matteBlack', 'ivory', 0.9]]);
   pair(s, mid[3] - 0.32, 1.38, 0.18, 'denim', 'ivory', 0.88); boots(s, mid[3] + 0.31, 1.3, 0.18, 'lemon', 'lemon', 0.88);
-  // Sports gear, spare shoes and blankets above.
-  helmet(s, edge[0] + 0.5, 0.85, H[0], 'denim'); helmet(s, edge[0] + 1.22, 0.9, H[0], 'ivory'); pair(s, edge[1] - 0.38, 0.88, H[0], 'leather', 'tire', 0.95);
-  shoeBox(s, mid[1], 0.95, H[0], 'clay', 'rust'); shoeBox(s, mid[1] + 0.02, 0.93, H[0] + 0.41, 'crock', 'crock', 0.36); pair(s, mid[2] - 0.31, 0.88, H[0], 'charcoal', 'ivory', 0.88); pair(s, mid[2] + 0.31, 0.88, H[0], 'cream', 'ivory', 0.88);
-  ball(s, mid[3] - 0.25, 0.85, H[0], 0.39, 'orange', 'matteBlack'); cap(s, mid[3] + 0.36, 0.8, H[0], 'moss');
-  for (const [e, n] of [[0.62, 5], [1.7, 4]]) F.folded(s, edge[0] + e, 0.78, H[1], 0.95, 0.95, n, r, ['cream', 'couch', 'linen', 'moss']);
-  duffel(s, mid[1], 0.88, H[1], 'charcoal', 'leather'); shoeBox(s, mid[2], 0.95, H[1], 'crock', 'cream'); shoeBox(s, mid[2] - 0.03, 0.94, H[1] + 0.41, 'denim', 'denim', 0.34); boots(s, mid[3] - 0.3, 0.85, H[1], 'charcoal', 'boucle', 0.9); boots(s, mid[3] + 0.32, 0.85, H[1], 'rust', 'boucle', 0.82);
+  // Spare shoes and boots above, with room left over.
+  pair(s, edge[1] - 0.38, 0.88, H[0], 'leather', 'tire', 0.95);
+  pair(s, mid[2] - 0.31, 0.88, H[0], 'charcoal', 'ivory', 0.88); pair(s, mid[2] + 0.31, 0.88, H[0], 'cream', 'ivory', 0.88);
+  boots(s, mid[3] - 0.3, 0.85, H[1], 'charcoal', 'boucle', 0.9); boots(s, mid[3] + 0.32, 0.85, H[1], 'rust', 'boucle', 0.82);
 
   // Floor-to-ceiling shelves with three wire pull-outs: hats, gloves, socks.
   const a = tall + t, z2 = end - t, c = (a + z2) / 2, shelf = (z) => s.box(m, a, z2, 0.05, D - 0.05, z - t, z); for (const u of [tall, z2]) s.box(m, u, u + t, 0, D - 0.02, 0, top);
   s.box(m, a, z2, 0, D - 0.12, 0, 0.3); s.box(m, a, z2, 0, D - 0.02, top - 0.22, top); for (const z of [0.36, 1.5, 4.25, 5.25, H[0], H[1]]) shelf(z);
   for (const [z, what] of [[1.62, 'socks'], [2.48, 'gloves'], [3.34, 'hats']]) F.wireBasket(s, c, D - 0.06, z, WIRE, FILL[what](s, r));
   boots(s, c - 0.36, 1.35, 0.36, 'charcoal', 'boucle', 1); boots(s, c + 0.36, 1.35, 0.36, 'moss', 'moss', 0.92);
-  pair(s, c - 0.36, 1.42, 4.25, 'ivory', 'rust', 0.95); pair(s, c + 0.35, 1.42, 4.25, 'leather', 'tire', 0.95); F.folded(s, c - 0.34, 1.4, 5.25, 0.62, 0.9, 5, r, ['rust', 'cream', 'moss', 'denim']); F.folded(s, c + 0.36, 1.4, 5.25, 0.6, 0.9, 3, r, ['cream', 'couch', 'denim']);
-  duffel(s, c, 1.35, H[0], 'denim', 'leather'); shoeBox(s, c, 1.5, H[1], 'cream', 'clay'); shoeBox(s, c + 0.03, 1.49, H[1] + 0.41, 'sage', 'ivory', 0.36);
+  pair(s, c - 0.36, 1.42, 4.25, 'ivory', 'rust', 0.95); pair(s, c + 0.35, 1.42, 4.25, 'leather', 'tire', 0.95);
 }

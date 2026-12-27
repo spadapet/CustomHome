@@ -86,11 +86,11 @@ function optionChanges(base) {
 // ---- Furniture ----
 // What the pieces drawn by hand are, in the order they are drawn. Null leaves out small things that stand on another piece.
 const SPOTS = {
-  'dining room': ['Dining table, 6 ft x 3\'-4", with a vase and a slim brass light over it'],
+  'dining room': ['Dining table, 6 ft x 3\'-4", with a slim brass light over it'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
   pantry: ['Pantry shelves in four bays'],
   'mud room': ['Cubbies, bench and shelving tower', ...Array(8).fill(null)],
-  'kids study': ['Blackboard', 'Round rug with a floor cushion', null],
+  'kids study': ['Blackboard', 'Round rug with a floor cushion'],
   library: ['Elliptical trainer'],
   foyer: ['Three wall frames', 'Two-tier drum light'],
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager'],
@@ -112,18 +112,18 @@ const SPOTS = {
   firewood: ['Firewood rack with a roof'],
 };
 const OTHER = 'Other piece';
-const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', bins: 'shelves for bins', linens: 'linen shelves' };
+const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
 const FABRIC = { boucle: 'cream boucle', couch: 'mushroom', board: 'white', casing: 'white', mantel: 'light oak', matteBlack: 'black' }, tint = (m) => FABRIC[m] ?? m;
 const SIDES = { N: 'left', S: 'right', E: 'rear', W: 'front' };
 const DETAILS = {
-  bed: ([, , , o]) => ['Bed', `mattress ${by(o.w, o.l ?? 6.25)}; cover ${tint(o.cover)}, throw ${tint(o.throwOver)}, pillows ${o.accents.map(tint).join(', ')}`],
+  bed: ([, , , o]) => ['Bed', `mattress ${by(o.w, o.l ?? 6.25)}; cover ${tint(o.cover)}`],
   nightstand: () => ['Nightstand', ''],
   bench: ([, , , w, m]) => ['Bench', `${feet(w)} wide${m ? `, ${tint(m)}` : ''}`],
   desk: ([, , , w, d, o]) => ['Desk', `${by(w, d)}${`, drawers on the ${(o?.drawers ?? 1) > 0 ? 'right' : 'left'} as you face it`}`],
   standingDesk: ([, , , n = 2]) => ['Sit/stand desk', n === 3 ? '72" x 30", three monitors' : '63" x 31 1/2", two monitors'],
   chair: ([, , , o]) => ['Chair', o?.m ? tint(o.m) : ''],
   deskChair: ([, , , m]) => ['Desk chair', m ? tint(m) : ''],
-  sofa: ([, , , o]) => [o.n === 2 ? 'Love seat' : 'Sofa', `${by(o.w, o.d)}, ${o.n} seats${o.m ? `, ${tint(o.m)}` : ''}${o.accents ? `; pillows ${o.accents.map(tint).join(', ')}` : ''}`],
+  sofa: ([, , , o]) => [o.n === 2 ? 'Love seat' : 'Sofa', `${by(o.w, o.d)}, ${o.n} seats${o.m ? `, ${tint(o.m)}` : ''}`],
   mediaConsole: ([, , , w, tv]) => ['Media console with a TV', `${feet(w)} wide, ${tv}" TV on the wall`],
   television: ([tv]) => ['TV on the wall', `${tv}"`],
   bookcase: ([, , , o]) => ['Bookcase', `${feet(o.w)} wide${o.h ? `, ${feet(o.h)} high` : ''}, ${o.rows} rows`],
@@ -136,15 +136,14 @@ const DETAILS = {
   washer: ([, , , o]) => [o.name.startsWith('dryer') ? 'Dryer' : 'Washer', o.z0 ? 'on top of the washer' : ''],
   rug: ([, , , , a, b]) => ['Rug', `${tint(a)} and ${tint(b)}`],
   patternRug: () => ['Patterned rug', ''],
-  tree: ([, , h]) => ['Indoor tree in a pot', `${feet(h)} high`],
-  swivel: ([, , , , m]) => ['Round swivel chair', tint(m)],
+  swivel: () => ['Round swivel chair', ''],
   art: ([k, w, h, z]) => ['Picture', `${k}, ${by(w, h)}, middle ${feet(z)} up`],
   mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
   sconce: ([, z]) => ['Wall lamp', `${feet(z)} up`],
   towelRing: ([, z]) => ['Towel ring', `${feet(z)} up`],
   towelHook: ([, z]) => ['Towel hook', `${feet(z)} up`],
 };
-const NO_FACE = ['rug', 'patternRug', 'tree', 'shower'], CLOSETS = ['closet', 'closetCorner'];
+const NO_FACE = ['rug', 'patternRug', 'shower'], CLOSETS = ['closet', 'closetCorner'];
 function named(furniture) {
   const seen = {}, out = [];
   for (const p of furniture) {
@@ -153,7 +152,7 @@ function named(furniture) {
     if (p.kind === 'spot') { const i = (seen[p.section] = (seen[p.section] ?? -1) + 1); name = p.section ? SPOTS[p.section]?.[i] : 'Broom, on a clip on the outside of the mud room closet'; if (name === null) continue; name ??= OTHER; }
     else [name, note] = DETAILS[p.kind](p.args);
     const turn = p.turn ?? (p.kind === 'swivel' ? Math.PI / 2 - p.args[3] : NO_FACE.includes(p.kind) ? null : p.args[2]);
-    out.push({ ...p, name, note, face: turn === null || turn === undefined || p.kind === 'tree' ? '' : faces(turn) });
+    out.push({ ...p, name, note, face: turn === null || turn === undefined ? '' : faces(turn) });
   }
   return out;
 }

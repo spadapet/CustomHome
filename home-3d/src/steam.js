@@ -32,7 +32,7 @@ export function steamShower(B, F) {
   // The main shower's head is in the middle of the end wall. Its handle and shelf are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
   const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, Y2 - 1.6, LEFT), v = 0.12;
   r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
-  s.box('quartz', 0.5, 1.4, 0.02, 0.06, 3.9, 5); s.box('slatBack', 0.56, 1.34, 0.05, 0.065, 3.96, 4.94); for (const [u, m, k] of [[0.73, 'amber', 0.5], [0.95, 'porcelain', 0.42], [1.17, 'moss', 0.46]]) s.rod(m, u, 0.12, 3.96, 3.96 + k, 0.07);
+  s.box('quartz', 0.5, 1.4, 0.02, 0.06, 3.9, 5); s.box('slatBack', 0.56, 1.34, 0.05, 0.065, 3.96, 4.94);
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
   const a = spot(X2, STEAM.seat - 0.6, LEFT), [low, top] = SEATED, at = 4.45;
   a.beam('bronze', [0, v, low], [0, v, top], 0.045); for (const k of [low + 0.1, top - 0.1]) a.beam('bronze', [0, 0.03, k], [0, v, k], 0.06); a.round('bronze', -0.05, 0.05, v - 0.04, v + 0.09, at - 0.06, at + 0.06, 0.02); valve(a, 0.6, 3.85);
@@ -74,7 +74,7 @@ export function steamVent(B, open, tall = STEAM.high) {
 }
 
 // The steam generator, on the wall of the storage closet behind the shower, 17" x 18" x 8" with 12" clear at both ends and above. Pipes go to the shower's wall on the left.
-export function steamGenerator({ spot, basket, note }) {
+export function steamGenerator({ spot, note }) {
   const s = spot(28.09, 14.67), W = 3.5, u = W / 2, w = 17 / 24, low = 4.3, top = low + 1.5, deep = 7.875 / 12;
   note('generator', { at: s.X(u, 0.4), w: w * 2, h: top - low, d: deep, side: u - w });
   s.box('board', u - 0.85, u + 0.85, 0.005, 0.05, low - 0.1, top + 0.1); s.round('stainless', u - w, u + w, 0.05, 0.05 + deep, low, top, 0.02); s.box('dark', u - 0.3, u + 0.3, 0.05 + deep, 0.055 + deep, top - 0.45, top - 0.2); s.box('moss', u + 0.42, u + 0.5, 0.05 + deep, 0.056 + deep, top - 0.36, top - 0.28);
@@ -82,6 +82,4 @@ export function steamGenerator({ spot, basket, note }) {
   pipe('copper', 0.07, [u - w, 0.3, top - 0.25], [0, 0.3, top - 0.29]); pipe('copper', 0.045, [u - w, 0.3, low + 0.45], [0.4, 0.3, low + 0.45], [0.4, 0.3, 0]); s.beam('bronze', [0.4, 0.3, low - 0.6], [0.4, 0.46, low - 0.6], 0.06); s.beam('bronze', [0.3, 0.46, low - 0.6], [0.5, 0.46, low - 0.6], 0.05);
   pipe('pearl', 0.08, [u - w, 0.3, low + 0.15], [0.7, 0.3, low + 0.15], [0.7, 0.3, 0]); pipe('metal', 0.07, [u + w, 0.3, low + 0.3], [u + w + 0.4, 0.3, low + 0.3], [u + w + 0.4, 0.06, low + 0.3]); s.round('bar', u + w + 0.25, u + w + 0.55, 0.005, 0.2, low + 0.1, low + 0.6, 0.02);
   for (const z of [7, 8]) s.box('casing', 0.005, W, 0.005, 1.385, z - 0.1, z);
-  for (const z of [7, 8]) for (const k of [0, 1, 2]) if (z === 7 || k !== 1) basket(s, 0.08 + k * 1.14, 1.12 + k * 1.14, 0.14, 1.28, z, 0.66, ['sage', 'charcoal', 'sage'][k]);
-  for (const k of [0, 1]) basket(s, 1.05 + k * 1.2, 2.15 + k * 1.2, 0.14, 1.28, 0, 0.85, ['charcoal', 'sage'][k]);
 }

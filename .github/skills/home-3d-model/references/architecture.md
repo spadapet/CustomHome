@@ -150,16 +150,16 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `oak`, `oakAcross`, `oakPanel` follow the cabinet color. Closets use `board`,
   which does not.
 - The ovens are laid out in the pixels of the maker's photo, 1000 across.
-- `spot(x, y, turn, z0)` gives `box, round, lathe, rod, ball, beam, soft, toss,
+- `spot(x, y, turn, z0)` gives `box, round, lathe, rod, ball, beam, soft,
   pic, cab, works`. u is across, v is out from the back, z is up. Turns come from
   `FACING`: FRONT, RIGHT, REAR, LEFT is the way the piece faces.
 - `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
-  baths, washers, lamps, art, baskets, plants and rugs. `dice(seed)` gives
+  baths, washers, lamps, art and rugs. `dice(seed)` gives
   repeatable variety. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end.
 - `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and its ceiling is in the group `lids`.
 - `mudroom.js`: `cubbies(s, side, F, P)` draws the whole mud room wall. `u` is the plan's y
-  and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes, wire baskets and duffels are local.
+  and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes and wire baskets are local.
 - `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.
 - `vehicles.js`: `body()` makes a car from curves by distance from the nose
   (`top`, `belt`, `plan`, `bow`) and mirrors it. Lights, grilles and seams are flat

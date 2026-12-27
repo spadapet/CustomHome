@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { roundedBox, sphere, lathed } from './builder.js';
 import { fronts } from './cabinets.js';
 import { CEIL } from './plan.js';
-import { shapes, cushion, pillow, dice } from './shapes.js';
+import { shapes, cushion, dice } from './shapes.js';
 import { appliance } from './appliances.js';
 
 const FRONT = 0, RIGHT = Math.PI / 2, REAR = Math.PI, LEFT = -Math.PI / 2;
@@ -52,7 +52,6 @@ export function pieces(B, G, base, style) {
     const beam = (m, p, q, w, t) => B.beam(G, m, [...X(p[0], p[1]), h + p[2]], [...X(q[0], q[1]), h + q[2]], w, t);
     const wire = (m, p, q, w) => B.wire(G, m, [...X(p[0], p[1]), h + p[2]], [...X(q[0], q[1]), h + q[2]], w);
     const soft = (m, u1, u2, v1, v2, z1, z2, r = 0.1, crown = 0.04, tilt = 0) => { const g = cushion(u2 - u1, z2 - z1, v2 - v1, r, crown, 6); if (tilt) g.rotateX(tilt); put(m, g, mid(u1, u2), mid(v1, v2), mid(z1, z2)); };
-    const toss = (m, u, v, z, size, lean = -0.3, spin = 0) => { const g = pillow(size, 0.45, 12); g.rotateY(-Math.PI / 2 + spin); g.rotateX(lean); put(m, g, u, v, z + size * 0.46); };
     // A picture that fills its frame.
     const pic = (m, u1, u2, v, z1, z2) => B.decal(G, m, [[u1, z1, 0, 0], [u2, z1, 1, 0], [u2, z2, 1, 1], [u1, z2, 0, 1]].map(([u, z, a, b]) => ({ p: [...X(u, v), h + z], uv: [a, b] })));
     const works = (v, open) => appliance(B, (a, d) => X(a, v + d), h, { put: Object.assign((m, u1, u2, d1, d2, z1, z2) => box(m, u1, u2, v + d1, v + d2, z1, z2), { group: G }), turn: (m, u, d, z, pts) => lathe(m, u, v + d, z, pts) }, open);
@@ -65,7 +64,7 @@ export function pieces(B, G, base, style) {
     const sit = (u, v, z, feet = [1.45, 0], lean = -0.12, lid = false) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean, lid }); // a seat that is also a `lid` opens instead when someone looks down at it
     // Marks the space of an appliance in `products.js`.
     const name = (id, u1, u2, v1, v2, z1, z2) => B.name(id, G, X(u1, v1), X(u2, v2), h + z1, h + z2);
-    return { sit, name, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, toss, pic, cab, works };
+    return { sit, name, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, pic, cab, works };
   };
 
   const legs = (s, m, w, v1, v2, z, r = 0.09) => { for (const u of [-w / 2, w / 2]) for (const v of [v1, v2]) s.beam(m, [u, v, z], [u, v, 0], r); };
@@ -78,12 +77,8 @@ export function pieces(B, G, base, style) {
   function books(s, u1, u2, v, z, tall, r, deep = 0.62) { // a standing row, with the spines at `v`
     for (let u = u1; u < u2 - 0.05;) { const w = Math.min(0.07 + r() * 0.11, u2 - u), h = tall * (0.72 + r() * 0.28); s.box(COVERS[Math.floor(r() * COVERS.length)], u + 0.004, u + w - 0.004, v - deep, v - r() * 0.06, z, z + h); u += w; }
   }
-  function stack(s, u, v, z, r, n = 3, k = 1) { for (let i = 0; i < n; i++) { const g = new THREE.BoxGeometry(0.72 * k, 0.09, 0.52 * k).rotateY((r() - 0.5) * 0.4); s.put(COVERS[Math.floor(r() * COVERS.length)], g, u, v, z + 0.045 + i * 0.092, false); } }
-  function basket(s, u1, u2, v1, v2, z, h, m = 'charcoal') { s.round(m, u1, u2, v1, v2, z, z + h, 0.07); s.round('slatBack', (u1 + u2) / 2 - 0.16, (u1 + u2) / 2 + 0.16, v2 - 0.01, v2 + 0.012, z + h * 0.68, z + h * 0.82, 0.01); }
   function folded(s, u, v, z, w, d, n, r, set = CLOTHES) { for (let i = 0; i < n; i++) s.round(set[Math.floor(r() * set.length)], u - w / 2, u + w / 2, v - d / 2, v + d / 2, z + i * 0.13, z + i * 0.13 + 0.125, 0.045); }
   function shoes(s, u, v, z, m) { for (const d of [-0.17, 0.17]) { s.round(m, u + d - 0.14, u + d + 0.14, v - 0.42, v + 0.42, z, z + 0.16, 0.05); s.round(m, u + d - 0.13, u + d + 0.13, v - 0.42, v - 0.02, z + 0.1, z + 0.34, 0.05); } }
-  function vase(s, u, v, z, k = 0.5, tall = 0.9, n = 4) { S.vase(...s.X(u, v), s.up(z), k, tall, n); }
-  function pot(s, u, v, z, r = 0.16, m = 'clay') { S.plant(...s.X(u, v), s.up(z), r, m); }
   function art(s, m, w, h, z, u = 0, frame = 'mantel') { // hung on the wall, with a cream mat
     s.round(frame, u - w / 2, u + w / 2, 0.01, 0.1, z - h / 2, z + h / 2, 0.015); s.box('pearl', u - w / 2 + 0.07, u + w / 2 - 0.07, 0.09, 0.105, z - h / 2 + 0.07, z + h / 2 - 0.07);
     const e = 0.07 + Math.min(w, h) * 0.12; s.pic(m, u - w / 2 + e, u + w / 2 - e, 0.11, z - h / 2 + e, z + h / 2 - e);
@@ -117,18 +112,10 @@ export function pieces(B, G, base, style) {
     S.box('rugEdge', x1, x2, y1, y2, base + 0.021, base + 0.04);
     const long = x2 - x1 > y2 - y1; B.decal(G, 'rug', [[x1, y2, 0, 0], [x2, y2, 1, 0], [x2, y1, 1, 1], [x1, y1, 0, 1]].map(([x, y, u, v]) => ({ p: [x, y, base + 0.045], uv: long ? [v, u] : [u, v] })));
   }
-  function tree(x, y, tall = 5.2, pots = 'charcoal') { // potted olive tree
-    const r = dice(Math.round(x * 7 + y * 3) + 5), s = spot(x, y); s.lathe(pots, 0, 0, 0, [[0.001, 0], [0.5, 0], [0.62, 0.35], [0.58, 1.05], [0.52, 1.05], [0.5, 0.9], [0.001, 0.9]]);
-    s.beam('walnut', [0, 0, 0.9], [0.05, 0.04, tall * 0.62], 0.09);
-    for (let i = 0; i < 9; i++) {
-      const a = i * 2.4, q = 0.4 + r() * 0.5, z = tall * (0.6 + 0.05 * i), end = [Math.cos(a) * q, Math.sin(a) * q, Math.min(tall, z + 0.3)]; s.beam('walnut', [0.04, 0.03, tall * (0.42 + i * 0.022)], end, 0.03);
-      for (let j = 0; j < 9; j++) { const g = new THREE.SphereGeometry(0.17, 4, 3).scale(0.45, 1, 0.16).rotateZ((r() - 0.5) * 2.6).rotateY(r() * 6), t = 0.45 + r() * 0.62; s.put('olive', g, end[0] * t + (r() - 0.5) * 0.4, end[1] * t + (r() - 0.5) * 0.4, tall * 0.55 + (end[2] - tall * 0.55) * t + (r() - 0.3) * 0.4); }
-    }
-  }
 
   // ---- Bedrooms ----
   // `v` = 0 is the wall behind the headboard. A twin is trimmed closer, to stand with one side against a wall.
-  function bed(x, y, turn, { w = 4.5, l = 6.25, cover = 'cream', throwOver = 'rust', accents = ['rust', 'moss'], head = 'couch' } = {}) {
+  function bed(x, y, turn, { w = 4.5, l = 6.25, cover = 'cream', head = 'couch' } = {}) {
     const s = spot(x, y, turn), h = w / 2, wood = head === 'mantel' || head === 'walnut', tall = wood ? 3.5 : 4.3, twin = w < 4, lip = twin ? 0 : 0.08, over = twin ? 0.05 : 0.12;
     if (wood) {
       for (const k of [-1, 1]) s.round(head, k * h - 0.1 + k * lip, k * h + 0.1 + k * lip, 0.06, 0.28, 0, tall, 0.04); s.round(head, -h - 0.1, h + 0.1, 0.05, 0.29, tall - 0.2, tall, 0.04);
@@ -138,19 +125,17 @@ export function pieces(B, G, base, style) {
     s.round(side, -h - 0.1, h + 0.1, v0 - 0.2, v1 + 0.1, 0.5, 1.02, 0.05); legs(s, 'walnut', w - 0.3, v0 + 0.2, v1 - 0.2, 0.52, 0.16);
     s.soft('linen', -h, h, v0, v1, 0.98, 1.72, 0.12, 0.02); // mattress
     s.soft(cover, -h - over, h + over, v0 + 1.9, v1 + 0.13, 0.92, 1.96, 0.15, 0.05); s.soft('linen', -h - over + 0.02, h + over - 0.02, v0 + 1.6, v0 + 2.5, 1.45, 2.02, 0.1, 0.03);
-    if (throwOver) s.soft(throwOver, -h - over - 0.05, h + over + 0.05, v1 - 1.65, v1 - 0.4, 0.88, 2.04, 0.13, 0.05);
-    // Someone lying down gets in from the nearest open side. The sleeping pillows go flat under the head, and the small ones move down beside the legs.
+    // Someone lying down gets in from the nearest open side. The pillows go flat under the head.
     const hips = v0 + 3.3, [X0, X1] = [s.X(0, 0), s.X(1, 0)], across = [X1[0] - X0[0], X1[1] - X0[1]], ahead = s.X(0, 1).map((n, i) => n - X0[i]), sides = twin ? [0] : [-1, 1], edge = h + over - 0.5, down = [0, 0, -1], toHead = [-ahead[0], -ahead[1], 0];
     const shift = (u, v, z) => [u * across[0] + v * ahead[0], u * across[1] + v * ahead[1], z];
     B.pair(() => {
       for (const k of sides) for (const [d, z, m] of [[0.55, 2.2, 'linen'], [0.95, 2.12, w > 5 ? cover : 'cream']]) { const low = d < 0.9, tilt = 0.95 - d * 0.2; B.leaf({ pin: [...s.X(k * h * 0.5, v0 + d), s.up(z)], from: toHead, to: down, degrees: tilt / (Math.PI / 180) - (low ? 0 : 6), tuck: shift(0, (low ? 0.72 : 0.8) - d, (low ? 1.9 : 2.2) - z), side: k }, false, () => s.soft(m, k * h * 0.5 - h * (twin ? 0.8 : 0.46), k * h * 0.5 + h * (twin ? 0.8 : 0.46), v0 + d - 0.65, v0 + d + 0.65, z - 0.23, z + 0.23, 0.2, 0.14, tilt)); }
-      accents.forEach((m, i) => { const u = (i - (accents.length - 1) / 2) * 1.25, v = v0 + 1.62 - (i % 2) * 0.08, draw = () => s.toss(m, u, v, 1.86, 1.25, -0.5); if (!twin && !u) draw(); else B.leaf({ pin: [...s.X(u, v), s.up(2.435)], from: [0, 0, 1], to: toHead, degrees: 61, tuck: shift((twin ? Math.sign(u) * 1.1 : 0) - u, v0 + 4.75 - v, -0.2), side: twin ? 0 : Math.sign(u) }, false, draw); });
     }, { kind: 'lie', at: s.X(0, hips), z: s.up(1.98), floor: s.up(0), face: ahead, ways: [...[-1, 1].map((k) => ({ at: s.X(k * edge, hips), out: across.map((n) => n * k), to: s.X(twin ? 0 : (k * w) / 4, hips), side: twin ? 0 : k })), ...sides.map((k) => ({ at: s.X((k * w) / 4, v1 - 0.37), out: ahead, to: s.X((k * w) / 4, hips), side: k }))] });
   }
-  function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5, reading = true } = {}) {
+  function nightstand(x, y, turn, { shade = 'clay', m = 'mantel', w = 1.5 } = {}) {
     const s = spot(x, y, turn), h = 2.05; s.round(m, -w / 2, w / 2, 0.06, 1.36, 0.62, h, 0.03); legs(s, m, w - 0.2, 0.18, 1.24, 0.64, 0.11);
     for (const [a, b] of [[0.72, 1.28], [1.34, 1.93]]) { s.box('slatBack', -w / 2 + 0.07, w / 2 - 0.07, 1.35, 1.366, a - 0.02, b + 0.02); s.round(m, -w / 2 + 0.09, w / 2 - 0.09, 1.35, 1.39, a, b, 0.01); s.ball('bronze', 0, 1.42, (a + b) / 2, 0.045); }
-    lamp(s, 0, 0.52, h, shade, 0.95); if (reading) stack(s, 0.24, 1.02, h, dice(Math.round(x * 11)), 2, 0.7);
+    lamp(s, 0, 0.52, h, shade, 0.95);
   }
   function bench(x, y, turn, w = 4, m = 'boucle', d = 1.4) { const s = spot(x, y, turn); for (const u of w > 3 ? [-w / 4, w / 4] : [0]) s.sit(u, d * 0.5, 1.55, [1.4, 0], -0.1); s.soft(m, -w / 2, w / 2, 0, d, 1.02, 1.55, 0.1, 0.05); s.round('walnut', -w / 2 + 0.06, w / 2 - 0.06, 0.06, d - 0.06, 0.92, 1.05, 0.02); legs(s, 'walnut', w - 0.36, 0.2, d - 0.2, 0.94, 0.11); }
 
@@ -160,9 +145,7 @@ export function pieces(B, G, base, style) {
     const s = spot(x, y, turn), h = 2.46, k = drawers; s.round(m, -w / 2, w / 2, 0.04, d, h - 0.13, h, 0.03);
     legs(s, leg, w - 0.22, 0.16, d - 0.14, h - 0.12, 0.14);
     if (k) { const a = k * (w / 2 - 0.2), b = k * (w / 2 - 1.45), [p, q] = [Math.min(a, b), Math.max(a, b)]; s.round(m, p, q, 0.14, d - 0.1, 0.55, h - 0.12, 0.02); for (const [z1, z2] of [[0.62, 1.36], [1.42, 1.86], [1.92, 2.28]]) { s.box('slatBack', p + 0.04, q - 0.04, d - 0.11, d - 0.094, z1 - 0.02, z2 + 0.02); s.round(m, p + 0.06, q - 0.06, d - 0.11, d - 0.07, z1, z2, 0.01); s.ball('bronze', (p + q) / 2, d - 0.04, (z1 + z2) / 2, 0.04); } }
-    lamp(s, -k * (w / 2 - 0.42), 0.45, h, 'brass', 0.78); const g = new THREE.BoxGeometry(0.72, 0.02, 0.92).rotateY(0.12); s.put('pearl', g, 0.05, 1.18, h + 0.012, false);
-    s.lathe('crock', k * (w / 2 - 0.35), 0.42, h, [[0.001, 0], [0.13, 0], [0.13, 0.32], [0.11, 0.32], [0.1, 0.05], [0.001, 0.05]], 14); for (let i = 0; i < 5; i++) s.beam(['rust', 'moss', 'brass', 'denim', 'walnut'][i], [k * (w / 2 - 0.35), 0.42, h + 0.05], [k * (w / 2 - 0.35) + Math.cos(i * 1.3) * 0.13, 0.42 + Math.sin(i * 1.3) * 0.1, h + 0.56], 0.028);
-    books(s, k * (w / 2 - 1.5), k * (w / 2 - 1.5) + 0.62, 0.62, h, 0.72, dice(Math.round(x * 5 + y)), 0.46);
+    lamp(s, -k * (w / 2 - 0.42), 0.45, h, 'brass', 0.78);
     return s;
   }
   // IKEA IDASEN sit/stand desk 892.810.11, brown on dark gray, 63" x 31 1/2", set for sitting (it goes from 24 3/4" to 50"). `v` = 0 is its back edge.
@@ -192,28 +175,27 @@ export function pieces(B, G, base, style) {
     s.rod('metal', 0, 0, 0.25, 1.4, 0.07); s.soft(m, -0.8, 0.8, -0.76, 0.8, 1.38, 1.7, 0.12, 0.05); s.soft(m, -0.74, 0.74, -0.92, -0.7, 1.82, 3.5, 0.1, 0.05, -0.1); s.beam('metal', [0, -0.6, 1.4], [0, -0.92, 2.3], 0.16, 0.05);
     for (const u of [-0.84, 0.84]) { s.beam('metal', [u, -0.1, 1.5], [u, -0.1, 2.16], 0.06); s.round('dark', u - 0.09, u + 0.09, -0.5, 0.36, 2.14, 2.24, 0.04); }
   }
-  function sofa(x, y, turn, { w = 7.5, d = 3.1, n = 3, m = 'couch', accents = ['rust', 'cream', 'moss'] } = {}) {
+  function sofa(x, y, turn, { w = 7.5, d = 3.1, n = 3, m = 'couch' } = {}) {
     const s = spot(x, y, turn), h = w / 2, arm = 0.52, a = -h + arm, k = (w - 2 * arm) / n; s.round(m, -h + 0.06, h - 0.06, 0.05, d - 0.08, 0.3, 1.02, 0.06); legs(s, 'walnut', w - 0.5, 0.3, d - 0.35, 0.32, 0.16);
     s.soft(m, -h, h, 0, 0.5, 0.35, 2.62, 0.14, 0); for (const e of [-1, 1]) s.soft(m, e * (h - arm / 2) - arm / 2, e * (h - arm / 2) + arm / 2, 0.04, d, 0.35, 2.05, 0.15, 0.02);
     for (let i = 0; i < n; i++) { const [p, q] = [a + i * k + 0.01, a + (i + 1) * k - 0.01]; s.sit((p + q) / 2, d - 1.35, 1.52, [1.6, 0], -0.2); s.soft(m, p, q, 0.45, d + 0.03, 1.0, 1.52, 0.12, 0.05); s.soft(m, p, q, 0.46, 1.02, 1.5, 2.82, 0.18, 0.1, -0.16); }
-    accents.forEach((c, i) => s.toss(c, [a + 0.6, -a - 0.62, a + 1.55][i], 1.22 + (i > 1 ? 0.16 : 0), 1.5, 1.35, -0.35, [0.12, -0.12, 0.2][i]));
     return s;
   }
   function television(s, inches) { const w = (inches * 0.8716) / 12, h = (inches * 0.4903) / 12, z = 3.05; s.round('matteBlack', -w / 2, w / 2, 0.04, 0.16, z, z + h, 0.02); s.box('screen', -w / 2 + 0.03, w / 2 - 0.03, 0.15, 0.166, z + 0.04, z + h - 0.03); } // hung on the wall
   function mediaConsole(x, y, turn, w = 6, tv = 65) { // walnut, with fluted doors
     const s = spot(x, y, turn), h = 1.95, d = 1.42, n = Math.round(w / 1.5); s.round('mantel', -w / 2, w / 2, 0.05, d, 0.42, h, 0.03); legs(s, 'mantel', w - 0.5, 0.25, d - 0.18, 0.44, 0.13);
     for (let i = 0; i < n; i++) { const a = -w / 2 + 0.06 + (i * (w - 0.12)) / n, b = a + (w - 0.12) / n; s.box('slatBack', a + 0.015, b - 0.015, d - 0.01, d + 0.006, 0.5, h - 0.09); const q = Math.round((b - a) / 0.12); for (let j = 0; j < q; j++) s.box('mantel', a + 0.03 + (j * (b - a - 0.06)) / q, a + 0.03 + ((j + 0.72) * (b - a - 0.06)) / q, d, d + 0.045, 0.52, h - 0.11); }
-    television(s, tv); vase(s, -w / 2 + 0.45, 0.72, h, 0.5, 0.95, 4); stack(s, w / 2 - 0.7, 0.75, h, dice(9), 3, 0.9); return s;
+    television(s, tv); return s;
   }
 
   // ---- Shelves and closets ----
-  // Open bookcase. Each shelf holds a mix of books, baskets and pottery.
-  function bookcase(x, y, turn, { w = 3, d = 1.05, h = 6.5, rows = 5, cols = 1, m = 'mantel', back = m, kids = false, z0 = 0, seed = 3 } = {}) {
+  // Open bookcase, with a row of books on each shelf.
+  function bookcase(x, y, turn, { w = 3, d = 1.05, h = 6.5, rows = 5, cols = 1, m = 'mantel', back = m, z0 = 0, seed = 3 } = {}) {
     const s = spot(x, y, turn, z0), r = dice(seed * 97 + 11), t = 0.08, H = (h - 0.25) / rows, W = (w - t) / cols; s.box(back, -w / 2 + 0.02, w / 2 - 0.02, 0.02, 0.06, 0.05, h - 0.02);
     for (let i = 0; i <= cols; i++) s.box(m, -w / 2 + i * W, -w / 2 + i * W + t, 0.02, d, 0, h); for (let i = 0; i <= rows; i++) s.box(m, -w / 2, w / 2, 0.02, d + 0.01, 0.17 + i * H, 0.25 + i * H); s.box(m, -w / 2, w / 2, d - 0.1, d - 0.03, 0, 0.2);
     for (let c = 0; c < cols; c++) for (let i = 0; i < rows; i++) {
-      const a = -w / 2 + c * W + t + 0.05, b = a + W - t - 0.1, z = 0.25 + i * H, tall = H - 0.2, k = r(), v = d - 0.12;
-      if (kids ? i === 0 : i === 0 && k < 0.6) { const n = Math.max(1, Math.round((b - a) / 1.1)); for (let j = 0; j < n; j++) basket(s, a + (j * (b - a)) / n + 0.03, a + ((j + 1) * (b - a)) / n - 0.03, 0.14, v, z, Math.min(tall, 0.85)); } else if (k < 0.62) { const cut = a + (b - a) * (0.55 + r() * 0.4); books(s, a, cut, v, z, Math.min(tall, 0.95), r); if (b - cut > 0.5) stack(s, (cut + b) / 2, v - 0.38, z, r, 2, Math.min(0.9, (b - cut) / 0.8)); } else if (k < 0.8) { books(s, a + (b - a) * 0.45, b, v, z, Math.min(tall, 0.9), r); s.lathe(kids ? 'rust' : 'crock', a + (b - a) * 0.2, v - 0.35, z, [[0.001, 0], [0.14, 0], [0.24, 0.2], [0.2, 0.42], [0.1, 0.52], [0.12, 0.6], [0.001, 0.58]], 16); } else { stack(s, a + (b - a) * 0.28, v - 0.35, z, r, 4, 0.9); if (tall > 0.8) pot(s, a + (b - a) * 0.75, v - 0.35, z, 0.13, 'porcelain'); }
+      const a = -w / 2 + c * W + t + 0.05, b = a + W - t - 0.1, z = 0.25 + i * H, cut = a + (b - a) * (0.5 + r() * 0.4);
+      books(s, a, cut, d - 0.12, z, Math.min(H - 0.2, 0.95), r);
     }
     return s;
   }
@@ -250,10 +232,10 @@ export function pieces(B, G, base, style) {
     for (const [w, kind] of sections) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(m, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
       const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
-      const bins = (z, tall) => { for (const [e, g] of split(1.35)) basket(s, e, g, 0.14, d - 0.12, z, tall, pick(['charcoal', 'sage'])); }, pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
+      const pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
       const pull = () => { const [bw, bd, bh] = BASKET, n = 3, step = (SHELF - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < 11.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, BASKET, (e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); }); };
       s.box(m, q, q + t, 0.005, d, 0, h);
-      if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind === 'bins') { bins(HIGH, 0.68); bins(HIGH + 1, 0.62); } else if (high && kind !== 'shoes' && r() < 0.45) piles(HIGH, 0.7, kind === 'linens'); }
+      if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes' && kind !== 'empty' && r() < 0.45) piles(HIGH, 0.7, kind === 'linens'); }
       if (reach && kind !== 'folded') { shelf(over); piles(over, 0.7); }
       if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, top, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); if (!reach) { shelf(SHOES); pairs(SHOES); } pairs(0); }
       if (kind === 'double') { hang(s, p, q, rod, ROD, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); }
@@ -261,7 +243,7 @@ export function pieces(B, G, base, style) {
       if (kind === 'baskets') pull();
       if (kind === 'folded') { const step = (over - SHELF) / 3; for (let i = 0; i < 4; i++) { shelf(SHELF + i * step); piles(SHELF + i * step, 0.68); } pull(); }
       if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
-      if (kind === 'shelves' || kind === 'linens' || kind === 'bins') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (kind === 'bins') bins(k, 0.85); else if (i) piles(k, 0.9, kind === 'linens'); }); }
+      if (kind === 'shelves' || kind === 'linens' || kind === 'empty') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (i && kind !== 'empty') piles(k, 0.9, kind === 'linens'); }); }
       a = q;
     }
     return s;
@@ -275,17 +257,12 @@ export function pieces(B, G, base, style) {
     const pile = (p, v, z, w, deep) => folded(s, k * p, v, z, w, deep, 3 + Math.floor(r() * 3), r, set), rod = (z, len) => hang(s, ...between(0.02, far), rodAt(d), z, len, r, set, kind === 'dresses'), open = side - d, mid = d + open / 2;
     if (end) box(far, long, 0.005, d, 0, h);
     shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(ROD, { long: 4.1, dresses: 4.85 }[kind] ?? 2.6);
-    if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); handbag(s, k * d * 0.5, mid, SHELF, Math.min(1.05, open - 0.15), pick(r, ['leather', 'rust', 'cream', 'moss'])); }
+    if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); }
     for (let p = d + 0.35; p < far - 0.3; p += 0.8) shoes(s, k * p, d * 0.52, 0, pick(r, ['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim']));
     for (let p = 0.75; p < far - 0.45; p += 1.25) pile(p, d * 0.52, HIGH, 1.05, 1);
     return s;
   }
   const pick = (r, list) => list[Math.floor(r() * list.length)];
-  // Handbag standing along the wall behind it, with `u` across its thickness.
-  function handbag(s, u, v, z, w, m) {
-    s.soft(m, u - 0.2, u + 0.2, v - w / 2, v + w / 2, z, z + w * 0.68, 0.1, 0.03);
-    for (const e of [-0.1, 0.1]) s.put(m, new THREE.TorusGeometry(w * 0.24, 0.022, 6, 12, Math.PI).rotateY(Math.PI / 2), u + e, v, z + w * 0.62);
-  }
 
   // ---- Baths ----
   function toilet(x, y, turn) {
@@ -318,24 +295,21 @@ export function pieces(B, G, base, style) {
   }
   // `boxes` are the standard cabinets from left to right, as ['sink' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
   // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side. The light is above the mirror in a narrow vanity.
-  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0, plant = true } = {}) {
+  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0 } = {}) {
     const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55, spare = w - boxes.reduce((n, [, i]) => n + i / 12, 0), sinks = [];
     if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h + (wall < 0 ? spare : wall ? 0 : spare / 2); if (at + h > 0.02) f.put('oak', -h, at, -0.06, 0.05, 0.36, z);
     boxes.forEach(([kind, inches], i) => {
       const a = at, b = (at += inches / 12), mid = (a + b) / 2, side = mid > 0.01 || (mid > -0.01 && i > boxes.length / 2) ? -1 : 1; // the hinges are at the outer end, so an open door is not in front of the middle drawers
       if (kind === 'drawers') return f.drawers(a, b, [0.36, 1.2, 2.02, z]);
-      f.doors(a, b, 0.36, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25), side]);
+      f.doors(a, b, 0.36, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25)]);
     });
     if (h - at > 0.02) f.put('oak', at, h, -0.06, 0.05, 0.36, z);
     B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: 3 * boxes.filter(([kind]) => kind === 'drawers').length });
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
-    for (const [u, bowl, side] of sinks) {
-      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
-      s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('bronze', soap, 0.38, z + 0.46, z + 0.58, 0.02);
+    for (const [u] of sinks) {
+      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0; faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
     }
-    if (w > 4 && plant) pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain');
-    if (w > 4) s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02);
     return s;
   }
   // Altair Gavino 36" vanity, 557036-LB-GW-NM: 36" x 22" x 34" with the sink in the middle, two doors, a small drawer over a deep one with two pulls, and a front below the sink that tips out.
@@ -357,7 +331,7 @@ export function pieces(B, G, base, style) {
     f.drawers(m2, b, [z1, z2 - 7.4 * i], 2); f.tip(a, b, z3, z4);
     B.note('vanity', { floor: G, at: s.X(0, d), product: 'Altair Gavino 36", light brown', w: 3, d: 22 * i, top: z + t, sinks: 1, middle: true, bin: true, drawers: 2 });
     const [bowl, deep] = [18.7 * i, 12.6 * i], v = 1; stoneTop(s, -1.5, 1.5, 0.005, 22 * i, z, [[0, v, bowl, deep]], { m: 'vanityStone', t }); s.box('vanityStone', -1.5, 1.5, 0.005, 0.07, z + t, z + t + 4 * i);
-    faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4); s.rod('amber', 1.08, 0.4, z + t, z + t + 0.33, 0.075); s.rod('bronze', 1.08, 0.4, z + t + 0.33, z + t + 0.45, 0.02);
+    faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4);
     return s;
   }
   // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to].
@@ -370,7 +344,7 @@ export function pieces(B, G, base, style) {
       for (const e of [a, b - 0.06]) S.box(...side[q](e, e + 0.06, 'bronze', 0.07), z + 0.26, z + h);
     }
     const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); s.round('bronze', -0.2, 0.2, 0.03, 0.06, 3.7, 4.1, 0.02); s.beam('bronze', [0, 0.05, 3.9], [0, 0.2, 3.9], 0.09); s.beam('bronze', [0, 0.18, 3.9], [0.2, 0.18, 3.9], 0.04);
-    s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04); for (const [u, m, k] of [[-1.12, 'amber', 0.5], [-0.9, 'porcelain', 0.42], [-0.68, 'moss', 0.46]]) s.rod(m, u, 0.12, 4.06, 4.06 + k, 0.07);
+    s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04);
   }
   function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45 } = {}) {
     const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; if (name) s.name(name, -e, e, 0, d + (open ? 1.8 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
@@ -385,5 +359,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towelRing, hook, towelHook, handShower, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, handShower, rug, patternRug, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
 }

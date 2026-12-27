@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { roundedBox, sphere, toWorld, lathed } from './builder.js';
+import { roundedBox, sphere, lathed } from './builder.js';
 import { CEIL, HEARTH } from './plan.js';
-import { shapes, cushion, pillow, dice } from './shapes.js';
+import { shapes, cushion, dice } from './shapes.js';
 
 const G = 'furn', WALL = 0.92, REAR = 0.91, HIGH = CEIL - 0.04; // inside faces of the left and rear walls, top of the fireplace
 
@@ -12,13 +12,13 @@ export const FIREPLACES = {
 export const FIREPLACE_VIEW = { id: 'fireplace', level: '1', at: [1.6, 11.6, 4], from: [16.6, 14.4, 6.6] };
 
 export function living(B, P, o) {
-  const { box, round, lathe, rod, plant, glow, vase, swivel, wovenShade } = shapes(B, G), c = HEARTH;
+  const { box, round, lathe, rod, glow, swivel, wovenShade } = shapes(B, G), c = HEARTH;
   const put = (m, geo, x, y, z, smooth) => B.place(G, m, geo, x, y, z, smooth);
   const face = 2.0; // front of the fireplace
   const back = 17.08; // back of the couch, in line with the dining room wall before it slides
   const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
 
-  B.section('fireplace', [o.fireplace], () => { fireplace(o.fireplace); blankets(); });
+  B.section('fireplace', [o.fireplace], () => fireplace(o.fireplace));
   B.section('sofa', [tip], () => B.slim(() => { couch(); lampTable(); }), -P.d);
   B.section('rug and chairs', [P.d], () => { rug(); chairs(); });
   B.section('living room shades', P.ext1.slice(0, 2), shades);
@@ -50,7 +50,6 @@ export function living(B, P, o) {
     }
     if (beam) {
       round('mantel', WALL, face + 0.62, c - w - 0.12, c + w + 0.12, 4.05, 4.5, 0.035); alongWall('mantel'); box('firebox', WALL, face + 0.5, c - w + 0.3, c + w - 0.3, 4.0, 4.05);
-      mantelDecor(4.5, w);
     }
 
     B.use({ kind: 'fire', at: [face, c], z: z1, out: [1, 0] });
@@ -121,15 +120,6 @@ export function living(B, P, o) {
     }
   }
 
-  function mantelDecor(z, w) {
-    const x = face + 0.26;
-    for (const [y, h, q] of [[c - w + 0.28, 0.75, 0.05], [c - w + 0.56, 0.5, 0.05], [c - w + 0.82, 0.32, 0.05]]) {
-      lathe('brass', x, y, z, [[0.001, 0], [0.12, 0], [0.12, 0.025], [0.03, 0.06], [0.022, h * 0.5], [0.035, h * 0.55], [0.022, h * 0.6], [0.022, h - 0.04], [0.07, h], [0.001, h]]);
-      rod('candle', x, y, z + h, z + h + 0.34, q * 0.72); const flame = new THREE.SphereGeometry(0.028, 10, 8); flame.scale(1, 2, 1); put('lamp', flame, x, y, z + h + 0.41);
-    }
-    vase(x, c + w - 0.45, z, 0.62, 1.15, 5);
-  }
-
   function rug() {
     const [x1, x2, y1, y2] = [Math.min(4.1, tip - P.d - 0.6), back - P.d - 1.6, c - 4.5, c + 5.7];
     box('rugEdge', x1, x2, y1, y2, 0.021, 0.04);
@@ -139,9 +129,9 @@ export function living(B, P, o) {
   // L-shaped sectional, 11'-3" along the back and 7'-8" down the side.
   function couch() {
     const m = 'couch', y0 = c - 5.63, y1 = c + 5.63, D = 3.66, x0 = back - D, arm = 0.62, bk = 0.42, seat = 1.02, top = 1.56;
-    const pad = (x1, x2, p, q, z1, z2, r = 0.13, crown = 0.05, tilt = 0, about = 'z', mat = m) => {
+    const pad = (x1, x2, p, q, z1, z2, r = 0.13, crown = 0.05, tilt = 0, about = 'z') => {
       const g = cushion(x2 - x1 - 0.02, z2 - z1, q - p - 0.02, r, crown); if (tilt) about === 'z' ? g.rotateZ(tilt) : g.rotateX(tilt);
-      put(mat, g, (x1 + x2) / 2, (p + q) / 2, (z1 + z2) / 2);
+      put(m, g, (x1 + x2) / 2, (p + q) / 2, (z1 + z2) / 2);
     };
     round(m, x0 + 0.1, back - 0.03, y0 + 0.03, y1 - 0.03, 0.26, seat, 0.06); round(m, tip + 0.03, x0 + 0.2, y0 + 0.03, y0 + D - 0.1, 0.26, seat, 0.06); // base
     for (const [x, y] of [[tip + 0.3, y0 + 0.3], [tip + 0.3, y0 + D - 0.35], [back - 0.3, y0 + 0.3], [back - 0.3, y1 - 0.3], [x0 + 0.4, y1 - 0.3], [x0 + 0.4, c]]) rod('walnut', x, y, 0, 0.28, 0.08);
@@ -155,28 +145,12 @@ export function living(B, P, o) {
     const cx = back - bk - 0.36, cy = y0 + bk + 0.36, up = [top - 0.04, 2.86];
     for (const [a, b] of [[y0 + bk + 0.72, y0 + D], ...main]) pad(cx - 0.33, cx + 0.33, a, b, ...up, 0.2, 0.1, -0.16);
     for (const [a, b] of [...side, [x0, back - bk]]) pad(a, b, cy - 0.33, cy + 0.33, ...up, 0.2, 0.1, -0.16, 'x');
-
-    // Pillows leaning on the back cushions, and a knit throw over the end of the side section.
-    const lean = (mat, x, y, size, turn, tilt = 0.3) => { 
-      const g = pillow(size, 0.52).rotateZ(-tilt).rotateY(turn), high = top + size * 0.48; put(mat, g, x, y, high);
-      const { uv, position } = B.last(G, mat), at = toWorld(x, y, high), v = new THREE.Vector3(), e = new THREE.Euler(0, -turn, tilt, 'ZYX'); // keeps the pattern straight on the curved cloth
-      for (let i = 0; i < position.length; i += 3) { v.fromArray(position, i).sub(at).applyEuler(e); uv[(i / 3) * 2] = v.z; uv[(i / 3) * 2 + 1] = v.y; }
-    };
-    const px = cx - 0.62, py = cy + 0.62;
-    lean('rust', px, y1 - arm - 0.72, 1.55, 0.12); lean('stripe', px - 0.28, y1 - arm - 1.5, 1.35, -0.1, 0.36); lean('stripe', px - 0.22, y0 + D + 0.3, 1.45, 0.08); lean('moss', px - 0.1, py + 0.35, 1.5, -0.7);
-    lean('rust', x0 - 0.5, py + 0.06, 1.5, -Math.PI / 2); lean('cream', tip + arm + 0.72, py, 1.45, -Math.PI / 2 - 0.12);
-    const [a, b] = [y0 + 1.75, y0 + 2.95];
-    pad(tip - 0.045, tip + arm + 0.045, a, b, 2.06, 2.14, 0.04, 0.012, 0, 'z', 'knit'); pad(tip - 0.06, tip + 0.02, a, b, 0.75, 2.12, 0.04, 0.01, 0, 'z', 'knit'); pad(tip + arm - 0.02, tip + arm + 0.05, a, b, top, 2.12, 0.03, 0.01, 0, 'z', 'knit');
-    for (let i = 0; i <= 14; i++) { const y = a + 0.06 + (i * (b - a - 0.12)) / 14; box('knit', tip - 0.03, tip - 0.01, y - 0.012, y + 0.012, 0.6, 0.78); }
   }
 
   // Round swivel chairs across from the side of the couch. The second one leaves when the couch comes closer.
   function chairs() {
     const y = c + 4.55, room = back - P.d - 3.66;
-    swivel(4.75, y, 0, -0.95, 'rust'); if (room > 10.4) swivel(8.55, y, 0, -2.0, 'moss');
-  }
-  function books(x, y, z, s) {
-    for (const [m, w, d, a] of [['rust', 0.62, 0.86, 0.1], ['cream', 0.56, 0.78, -0.12]]) { const g = roundedBox(w * s * 1.3, 0.085, d * s * 1.3, 2, 0.012); g.rotateY(a); put(m, g, x, y, z + 0.043); z += 0.087; }
+    swivel(4.75, y, 0, -0.95); if (room > 10.4) swivel(8.55, y, 0, -2.0);
   }
 
   // Small table and lamp at the open end of the couch.
@@ -187,7 +161,6 @@ export function living(B, P, o) {
     lathe('mantel', x, y, 0.62, [[0.001, 0], [0.46, 0], [0.46, 0.05], [0.001, 0.05]]);
     lathe('clay', x, y, h, [[0.001, 0], [0.17, 0], [0.19, 0.03], [0.3, 0.2], [0.33, 0.38], [0.27, 0.58], [0.12, 0.75], [0.07, 0.84], [0.07, 0.9], [0.001, 0.9]]); rod('brass', x, y, h + 0.88, h + 1.12, 0.025);
     lathe('shade', x, y, h + 1.0, [[0.55, 0], [0.42, 0.72], [0.41, 0.72], [0.54, 0]]); glow('z', h + 0.004, [x - 0.5, x + 0.5], [y - 0.5, y + 0.5], [x, y], 1.0);
-    books(x + 0.34, y - 0.36, h, 0.38);
   }
 
   // Woven wood shades, raised to the top of each window.
@@ -237,13 +210,6 @@ export function living(B, P, o) {
     }
   }
 
-  // Felt bin of blankets beside the fire.
-  function blankets() {
-    const bx = 1.72, by = c + 4.47 + (o.fireplace === 'plaster' ? 0.92 : 0.4);
-    lathe('charcoal', bx, by, 0, [[0.001, 0], [0.5, 0], [0.6, 0.25], [0.6, 0.95], [0.55, 0.98], [0.54, 0.3], [0.001, 0.28]]);
-    for (const [m, dy, z] of [['knit', -0.2, 0.62], ['rust', 0.05, 0.68], ['cream', 0.27, 0.6]]) { const g = cushion(0.78, 0.95, 0.24, 0.1, 0.03); g.rotateX(dy * 0.3); put(m, g, bx, by + dy, z + 0.1); }
-  }
-
   // Upright piano against the stair wall, facing the room.
   function piano() {
     const [x1, x2, y1, yb, y2] = [1.5, 6.5, 19.68, 20.71, 21.85], m = 'ebony', key = 2.36;
@@ -254,13 +220,11 @@ export function living(B, P, o) {
     for (let i = 0; i < 52; i++) { box('ivory', a + i * w + 0.004, a + (i + 1) * w - 0.004, y1 + 0.05, y1 + 0.6, 2.28, key); if (i && [0, 1, 3, 4, 6].includes((i - 1) % 7)) box('dark', a + i * w - w * 0.28, a + i * w + w * 0.28, y1 + 0.23, y1 + 0.6, key, key + 0.04); }
     box('rust', a, x2 - 0.24, y1 + 0.6, y1 + 0.62, 2.28, key + 0.03); round(m, x1 + 0.2, x2 - 0.2, y1 + 0.62, yb + 0.05, 2.25, 2.62, 0.04);
     const desk = roundedBox(2.6, 0.95, 0.05, 2, 0.02); desk.rotateX(-0.18); put(m, desk, 4, yb - 0.12, 3.12);
-    for (const dx of [-0.52, 0.02]) { const sheet = new THREE.BoxGeometry(0.5, 0.68, 0.01); sheet.rotateX(-0.18); put('porcelain', sheet, 4 + dx + 0.25, yb - 0.16, 3.08, false); }
     for (const dx of [-0.24, 0, 0.24]) round('brass', 4 + dx - 0.045, 4 + dx + 0.045, yb - 0.3, yb + 0.02, 0.16, 0.2, 0.015);
     B.use({ kind: 'sit', at: [4, 18.8], z: 1.65, floor: 0, face: [0, 1], feet: [1.35, 0], lean: 0 });
     B.slim(() => { // bench
       put('leather', cushion(3.3, 0.3, 1.08, 0.09, 0.04), 4, 18.86, 1.5); round(m, 2.42, 5.58, 18.37, 19.35, 1.18, 1.37, 0.02);
       for (const x of [2.55, 5.45]) for (const y of [18.5, 19.22]) B.beam(G, m, [x, y, 1.2], [x, y, 0], 0.13);
     });
-    vase(2.2, 21.3, 4.02, 0.5, 0.9, 4); plant(5.9, 21.3, 4.02, 0.16, 'clay');
   }
 }
