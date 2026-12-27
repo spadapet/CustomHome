@@ -61,7 +61,7 @@ export function kitchen(B, plan, o) {
     dishDrawers(f, b, dw, at, tub);
     if (last) f.door(dw, k, TOE, BASE, 2.45); else f.front(dw, k, TOE, BASE);
 
-    const lip = at + 0.11, rim = 1.42; B.note('counter', { name: 'Sink counter', long: k - x0, deep: lip - WALL, top: TOP }); B.note('dishwasher', { name: 'Dish drawers', w: dw - b, h: BASE - TOE }); B.note('sink', { name: under ? 'Undermount sink' : 'Apron sink', w: b - a });
+    const lip = at + 0.11, rim = 1.42; B.note('counter', { name: 'Sink counter', long: k - x0, deep: lip - WALL, top: TOP }); B.note('dishwasher', { name: 'Dish drawers', w: dw - b, h: BASE - TOE }); B.name('dishDrawers', G, [b, back], [dw, at + (open ? 1.9 : 0.16)], TOE, BASE); B.note('sink', { name: under ? 'Undermount sink' : 'Apron sink', w: b - a });
     if (under) undermount(s, back, lip, rim); else {
       round('quartz', x0 - 0.05, a, back, lip, BASE, TOP, 0.025); round('quartz', b, k - SLAB, back, lip, BASE, TOP, 0.025); box('quartz', a - 0.03, b + 0.03, back, rim, BASE, TOP);
       // Apron sink, one deep bowl.
@@ -144,7 +144,7 @@ export function kitchen(B, plan, o) {
 
     // Induction cooktop with six marked zones.
     const [p, q] = [k - 1.86, k - 0.24], z = TOP + 0.02;
-    round('blackGlass', p, q, c - 1.5, c + 1.5, TOP - 0.01, z, 0.012);
+    round('blackGlass', p, q, c - 1.5, c + 1.5, TOP - 0.01, z, 0.012); B.name('cooktop', G, [p, c - 1.5], [q, c + 1.5], TOP - 0.01, z);
     const ring = (x1, x2, y1, y2) => { const t = 0.012, h = z + 0.002; box('zone', x1, x2, y1, y1 + t, z - 0.005, h); box('zone', x1, x2, y2 - t, y2, z - 0.005, h); box('zone', x1, x1 + t, y1, y2, z - 0.005, h); box('zone', x2 - t, x2, y1, y2, z - 0.005, h); };
     for (let i = 0; i < 3; i++) for (const x of [p + 0.24, p + 0.9]) ring(x, x + 0.58, c - 1.36 + i * 0.94, c - 0.52 + i * 0.94);
     for (let i = 0; i < 9; i++) box('zone', p + 0.1, p + 0.13, c - 0.5 + i * 0.12, c - 0.46 + i * 0.12, z - 0.005, z + 0.002);
@@ -194,7 +194,7 @@ export function kitchen(B, plan, o) {
     for (const [x, hinge] of [[a + e, 1], [second, -1]]) {
       const door = () => { f.front(x, x + 3, TOE, split); f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, false, true); if (inside) works1.bins(x, x + 3, TOE, split, hinge > 0, 9 + hinge); };
       works1.side(hinge > 0 ? x + GAP : x + 3 - GAP, 0.07, hinge, door);
-      f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4);
+      f.doors(x, x + 3, split, HIGH - 0.1, split + 0.4); B.name(hinge > 0 ? 'freezer' : 'fridge', G, [x, back], [x + 3, at - (open ? 3.1 : 0.2)], TOE, split);
     }
     f.drawers(o1, o2, [TOE, low]);
     f.put('oak', o1, o1 + w, 0, 0.065, low, high); f.put('oak', o2 - w, o2, 0, 0.065, low, high);
@@ -202,6 +202,7 @@ export function kitchen(B, plan, o) {
     // Thermador Professional: MC30WP speed oven above the PODS301B steam oven, 1/4 in apart.
     oven(f, at, (o1 + o2) / 2, speed / 12, 19.625, 'speedView', [315, 555], [247, 753, 332, 508]);
     oven(f, at, (o1 + o2) / 2, steam / 12, 25.8125, 'steamView', [314, 782], [222, 778, 347, 716]);
+    for (const [id, top, tall] of [['speedOven', speed, 19.625], ['steamOven', steam, 25.8125]]) B.name(id, G, [o1 + w, back], [o2 - w, at - (open ? 2 : 0.4)], (top - tall) / 12, top / 12);
     f.doors(o1, o2, high, split, high + 0.42); f.doors(o1, o2, split, HIGH - 0.1, split + 0.4);
   }
 

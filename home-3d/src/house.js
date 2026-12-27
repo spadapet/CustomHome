@@ -516,7 +516,7 @@ export function createHouse(materials) {
       B.box('f2', board, 32.9, 56.06, 33.1, 33.24, 18.55, PLATE2 - 0.02);
     });
     B.end();
-    house.plan = P; house.uses = [...B.sections.values()].flatMap((s) => s.found);
+    house.plan = P; house.uses = [...B.sections.values()].flatMap((s) => s.found); house.appliances = B.appliances;
   };
   return house;
 }

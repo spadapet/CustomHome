@@ -61,7 +61,7 @@ function oats(s, a, b, z) { spread(a, b, 5).forEach((u) => { s.rod('cream', u, 0
 // ---- Cleaning ----
 // Upright wet mop vacuum, 46" tall, 12" wide and 10.5" deep, on its tray.
 function wetMop(s, u) {
-  const v = 0.5; s.round('charcoal', u - 0.5, u + 0.5, v - 0.42, v + 0.455, 0.01, 0.1, 0.03);
+  s.name('wetMop', u - 0.5, u + 0.5, 0.05, 0.97, 0, 3.84); const v = 0.5; s.round('charcoal', u - 0.5, u + 0.5, v - 0.42, v + 0.455, 0.01, 0.1, 0.03);
   s.round('casing', u - 0.46, u + 0.46, v - 0.36, v + 0.4, 0.1, 0.36, 0.08); s.round('blackGlass', u - 0.4, u + 0.4, v + 0.2, v + 0.43, 0.14, 0.32, 0.06); s.box('pear', u - 0.36, u + 0.36, v + 0.05, v + 0.12, 0.35, 0.368);
   s.round('charcoal', u - 0.14, u + 0.14, v - 0.22, v + 0.06, 0.3, 0.62, 0.05);
   s.round('casing', u - 0.27, u + 0.27, v - 0.32, v + 0.12, 0.55, 2.2, 0.1); s.round('smoke', u - 0.21, u + 0.21, v - 0.02, v + 0.26, 0.68, 1.42, 0.09); s.round('charcoal', u - 0.22, u + 0.22, v - 0.02, v + 0.27, 1.38, 1.52, 0.05); // dirty water tank
@@ -72,7 +72,7 @@ function wetMop(s, u) {
 // Shark Navigator Lift-Away, a corded upright vacuum: 11.4" wide, 15" deep and 45.5" tall.
 function upright(s, u) {
   const v = 0.42, tube = (m, pts, r, closed = false) => s.put(m, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), 28, r, 7, closed), u, 0, 0); // points are across, up and out from the wall
-  s.round('canBlue', u - 0.475, u + 0.475, 0.72, 1.29, 0.04, 0.3, 0.09); s.round('charcoal', u - 0.47, u + 0.47, 1.1, 1.307, 0.03, 0.14, 0.03); s.round('smoke', u - 0.3, u + 0.3, 0.86, 1.16, 0.26, 0.315, 0.03); for (const k of [-1, 1]) s.box('lamp', u + k * 0.3 - 0.07, u + k * 0.3 + 0.07, 1.27, 1.294, 0.17, 0.2);
+  s.name('vacuum', u - 0.48, u + 0.48, 0.05, 1.31, 0, 3.8); s.round('canBlue', u - 0.475, u + 0.475, 0.72, 1.29, 0.04, 0.3, 0.09); s.round('charcoal', u - 0.47, u + 0.47, 1.1, 1.307, 0.03, 0.14, 0.03); s.round('smoke', u - 0.3, u + 0.3, 0.86, 1.16, 0.26, 0.315, 0.03); for (const k of [-1, 1]) s.box('lamp', u + k * 0.3 - 0.07, u + k * 0.3 + 0.07, 1.27, 1.294, 0.17, 0.2);
   s.round('charcoal', u - 0.17, u + 0.17, 0.3, 0.85, 0.1, 0.32, 0.08); s.round('charcoal', u - 0.12, u + 0.12, 0.2, 0.5, 0.2, 0.5, 0.05); for (const k of [-1, 1]) { s.put('charcoal', new THREE.CylinderGeometry(0.17, 0.17, 0.08, 28).rotateZ(Math.PI / 2), u + k * 0.3, 0.32, 0.17); s.put('bar', new THREE.CylinderGeometry(0.08, 0.08, 0.09, 20).rotateZ(Math.PI / 2), u + k * 0.3, 0.32, 0.17); } s.beam('charcoal', [u - 0.3, 0.32, 0.17], [u + 0.3, 0.32, 0.17], 0.06);
   s.round('canBlue', u - 0.27, u + 0.27, v - 0.24, v + 0.25, 0.42, 1.0, 0.12); for (let i = 0; i < 5; i++) s.box('charcoal', u - 0.13, u + 0.13, v + 0.24, v + 0.254, 0.58 + i * 0.055, 0.605 + i * 0.055);
   s.rod('bar', u, v, 1.0, 1.72, 0.11, 24); s.rod('smoke', u, v, 0.99, 1.74, 0.23, 32); s.rod('charcoal', u, v, 1.72, 1.84, 0.24, 32); s.round('canBlue', u - 0.22, u + 0.22, v - 0.22, v + 0.2, 1.82, 2.08, 0.1);
@@ -86,7 +86,7 @@ function upright(s, u) {
 // Roborock Saros 20, a robot vacuum and mop: 14" across and 3.1" tall, parked in a dock 15" wide, 18.7" deep and 19.2" tall.
 function dock(s, u) {
   const h = 0.625, v1 = 0.05, v2 = v1 + 1.558, face = 1.12, up = 0.5, top = 1.601, r = 0.579, v = v2 - r - 0.03;
-  s.round('dark', u - h + 0.01, u + h - 0.01, v1, v2, 0, 0.035, 0.012); for (const k of [-1, 1]) for (let i = 0; i < 9; i++) s.box('bar', u + k * 0.49 - 0.09, u + k * 0.49 + 0.09, v2 - 0.36 + i * 0.036, v2 - 0.352 + i * 0.036, 0.034, 0.038);
+  s.name('robot', u - h, u + h, v1, v2, 0, top); s.round('dark', u - h + 0.01, u + h - 0.01, v1, v2, 0, 0.035, 0.012); for (const k of [-1, 1]) for (let i = 0; i < 9; i++) s.box('bar', u + k * 0.49 - 0.09, u + k * 0.49 + 0.09, v2 - 0.36 + i * 0.036, v2 - 0.352 + i * 0.036, 0.034, 0.038);
   s.box('dark', u - h + 0.04, u + h - 0.04, v1, v1 + 0.3, 0.02, up + 0.05); for (const k of [-1, 1]) s.box('dark', u + k * (h - 0.05) - 0.03, u + k * (h - 0.05) + 0.03, v1 + 0.05, face - 0.1, 0.02, up + 0.05);
   s.round('dark', u - h + 0.02, u + h - 0.02, v1, face - 0.03, up, top - 0.012, 0.07);
   const p = new THREE.Shape(), c = 0.09, [a, b] = [top - up, h]; p.moveTo(-b + c, 0); p.lineTo(b - c, 0); p.quadraticCurveTo(b, 0, b, c); p.lineTo(b, a - c); p.quadraticCurveTo(b, a, b - c, a); p.lineTo(-b + c, a); p.quadraticCurveTo(-b, a, -b, a - c); p.lineTo(-b, c); p.quadraticCurveTo(-b, 0, -b + c, 0);

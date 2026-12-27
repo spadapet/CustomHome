@@ -70,7 +70,7 @@ function first(B, F, P, o) {
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
     const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1, low = 3 + 20 / 12; // `u` is the plan's x, and the wall cabinets start 20" above the counter
     baseRun(B, F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
-    essa(s, 47.5, 0.28, 3.0); B.use({ kind: 'sink', at: s.X(47.5, 1.052), z: 3.73, low: 2.49, out: [0, 1] }); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0);
+    essa(s, 47.5, 0.28, 3.0); B.use({ kind: 'sink', at: s.X(47.5, 1.052), z: 3.73, low: 2.49, out: [0, 1] }); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0); s.name('waterTap', 48.14, 48.58, 0.16, 0.64, 3, 3.76); s.name('dishwasher', 49.1, 51.1, 0, o.appliances ? 4.5 : 2.16, 0.35, 2.87);
     for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     ceilingCabinets(s, L, 43.85, low, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, low, 2);
     counterRow(s, L, R, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
@@ -99,7 +99,7 @@ function first(B, F, P, o) {
 
   B.section('guest room', [o.appliances], () => {
     F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 29.25, FRONT] });
-    F.washer(20.02, 36.61, RIGHT, { open: o.appliances }); F.washer(20.02, 36.61, RIGHT, { z0: 3.22, open: o.appliances });
+    F.washer(20.02, 36.61, RIGHT, { open: o.appliances, name: 'washer' }); F.washer(20.02, 36.61, RIGHT, { z0: 3.22, open: o.appliances, name: 'dryer' });
     F.closet(30.865, 34.83, FRONT, [[2, 'combo']], { d: WALK_IN, seed: 21 }); F.closetCorner(27.5, 34.83, RIGHT, FRONT, [3.82, 2.24], { d: WALK_IN, kind: 'dresses', seed: 22, end: true });
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream', throwOver: 'moss', accents: ['rust', 'linen', 'rust'] }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
     F.art(spot(32, 45.9, LEFT), 'hills', 2.9, 1.9, 6.2); F.mediaConsole(20, 45.8, RIGHT, 4.2, 50); F.swivel(21.75, 49.25, 0, -0.55, 'rust');
@@ -231,7 +231,7 @@ function second(B, F, P, o) {
 
   B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
     const s = spot(0, 25.27); baseRun(B, F, s, 37.52, 44.5, 2.05, [[37.52, 40.2, 'sink'], [40.2, 42.35, 'drawers'], [42.35, 44.5, 'doors']], [[38.85, 1.12, 1.9, 1.3]]); F.faucet(s, 38.85, 0.28, 3, 1.05, 0.68);
-    for (const x of [45.89, 48.33]) F.washer(x, 25.44, FRONT, { open: o.appliances, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
+    for (const [x, name] of [[45.89, 'washer2'], [48.33, 'dryer2']]) F.washer(x, 25.44, FRONT, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
     s.box('quartz', 44.5, 44.61, 0.03, 2.56, 0.02, 3.44); s.box('quartz', 49.59, 49.65, 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, 44.46, 49.65, 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(47, 2), long: 5.19, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
     s.box('wallTile', 37.52, 49.64, 0, 0.03, 3, 4.75); wallCabinets(s, 37.52, 49.64, 4.75, 7.9, 5); F.folded(s, 45.4, 1.5, 3.57, 1.15, 0.95, 4, dice(5), ['cream', 'linen', 'couch']); F.folded(s, 46.8, 1.55, 3.57, 0.95, 0.85, 3, dice(9), ['denim', 'moss', 'rust']); s.rod('porcelain', 43.4, 0.6, 3, 3.6, 0.2); s.rod('board', 43.4, 0.6, 3.6, 3.67, 0.2); s.rod('amber', 40.45, 0.45, 3, 3.5, 0.11); F.basket(s, 48.1, 49.4, 0.7, 1.9, 3.57, 0.7);
     const x = (P.bay5[0] + P.bay5[1]) / 2, b = spot(x, 33.2, REAR); for (const u of [-1.6, 0, 1.6]) { F.basket(b, u - 0.68, u + 0.68, 0.15, 1.35, 0, 1.6); b.soft('linen', u - 0.6, u + 0.6, 0.22, 1.28, 1.3, 1.75, 0.15, 0.08); } F.rug(39.6, 47.6, 28.2, 30.6, 'couch', 'charcoal');

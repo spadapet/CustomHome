@@ -149,7 +149,7 @@ export class Builder {
       old.used = true; if (old.right !== right) { old.right = right; for (const m of old.meshes) { m.position.x = right; m.updateMatrix(); } }
       return;
     }
-    this.parts = new Map(); this.found = []; this.slims = []; this.asked = false; draw(); if (old) this.remove(old);
+    this.parts = new Map(); this.found = []; this.named = []; this.slims = []; this.asked = false; draw(); if (old) this.remove(old);
     // Parts of one kind in a group share a mesh, and `at` tells which one and where in it. Garage doors reshape their meshes as they roll, so theirs stay apart.
     const kinds = new Map(), at = new Map(), meshes = [];
     for (const [k, part] of this.parts) {
@@ -160,7 +160,7 @@ export class Builder {
       const [{ part, group, mat, blend }] = list, one = list.length === 1, m = new THREE.Mesh(one ? part.geometry() : blended(list), one ? this.materials[mat] : blend.mat);
       m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; this.groups[group].add(m); meshes.push(m); for (const e of list) at.set(e.k, [m, e.from]);
     }
-    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found }; this.sections.set(name, done); this.parts = null;
+    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found, named: this.named }; this.sections.set(name, done); this.parts = null;
     for (const { part, from, to } of this.slims) { const [m, n] = at.get(part); (m.userData.slim ??= []).push([from + n, to + n]); }
     for (const m of meshes) m.userData.slim?.sort((a, b) => a[0] - b[0]);
     for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { const [m, n] = at.get(s.part); s.mesh = m; s.from += n; s.to += n; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
@@ -196,6 +196,15 @@ export class Builder {
   note() {}
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
+  // Notes where an appliance from `products.js` stands, between two plan points and two heights.
+  name(id, group, [x1, y1], [x2, y2], z1, z2) { this.named.push({ id, group, x: [x1, x2], y: [y1, y2], z: [z1, z2] }); }
+  // Every appliance in the house, where it is now. `at` is the middle of its top.
+  get appliances() {
+    return [...this.sections.values()].flatMap((s) => s.named.map(({ id, group, x, y, z }) => {
+      const box = new THREE.Box3().setFromPoints([0, 1].map((i) => toWorld(x[i] + s.right, y[i], z[i]))), at = box.getCenter(new THREE.Vector3()); at.y = box.max.y;
+      return { id, floor: +(group.match(/\d/) ?? 1), box: box.expandByScalar(0.06), at };
+    }));
+  }
   // Draws something, and lists the corners it added to each part.
   spans(draw) {
     const before = new Map([...this.parts].map(([k, p]) => [k, p.n])); draw();

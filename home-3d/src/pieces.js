@@ -63,7 +63,9 @@ export function pieces(B, G, base, style) {
     });
     // A place to sit, with the hips at (u, v) on a seat `z` high. `feet` is how far in front of the hips the feet are, and their height.
     const sit = (u, v, z, feet = [1.45, 0], lean = -0.12, lid = false) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean, lid }); // a seat that is also a `lid` opens instead when someone looks down at it
-    return { sit, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, toss, pic, cab, works };
+    // Marks the space of an appliance in `products.js`.
+    const name = (id, u1, u2, v1, v2, z1, z2) => B.name(id, G, X(u1, v1), X(u2, v2), h + z1, h + z2);
+    return { sit, name, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, toss, pic, cab, works };
   };
 
   const legs = (s, m, w, v1, v2, z, r = 0.09) => { for (const u of [-w / 2, w / 2]) for (const v of [v1, v2]) s.beam(m, [u, v, z], [u, v, 0], r); };
@@ -339,8 +341,8 @@ export function pieces(B, G, base, style) {
     s.beam('brass', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('brass', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04); for (const [u, m, k] of [[-1.12, 'amber', 0.5], [-0.9, 'porcelain', 0.42], [-0.68, 'moss', 0.46]]) s.rod(m, u, 0.12, 4.06, 4.06 + k, 0.07);
     if (seat) S.box('quartz', ...seat, z + 0.05, z + 1.5);
   }
-  function washer(x, y, turn, { z0 = 0, m = 'casing', open, w = 2.24, h = 3.2, d = 2.45 } = {}) {
-    const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
+  function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45 } = {}) {
+    const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; if (name) s.name(name, -e, e, 0, d + (open ? 1.8 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
     if (inside) { // a box with a round hole, and a steel drum behind it
       const g = new THREE.Shape([[-e, 0.05], [e, 0.05], [e, h], [-e, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
       s.put(m, new THREE.ExtrudeGeometry(g, { depth: d - 0.05, bevelEnabled: false, curveSegments: 32 }), 0, 0.05, 0, false);

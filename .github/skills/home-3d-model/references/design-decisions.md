@@ -131,6 +131,9 @@ anything under "Removed or rejected".
   and 10% extra, to the nearest 100. The brick sizes and the 10% were chosen here. Siding takes the walls out.
 - **Flooring areas:** the owner asked for hardwood, bathroom tile and the basement's luxury vinyl. `flooring.js` measures the drawn floors between the walls, doorways included, so it follows the options.
   The tile in the mud room, laundry and mechanical room is on its own line. What is under cabinets, tubs and showers counts; stairs, wall tile and cutting waste do not. The powder room is drawn in hardwood.
+- **Appliance names:** the owner asked for the brand and model of each appliance, with a click going to its web site. `products.js` holds the ones he chose; `B.name()` marks where each one is.
+  An appliance with no chosen model has no name; do not make one up. He only said "GE front load" for upstairs, so those two models were picked here by their size.
+  The Ninja page is the maker's Canadian one, because its US page is gone. Names and clicks work on a chosen floor only, like the room names.
 - **Lot coverage:** the owner asked for it under House Stats. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
   The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.
   Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft, but count the rest of the garage roof's reach past the doors. That puts
