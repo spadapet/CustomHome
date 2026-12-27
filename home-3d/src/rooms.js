@@ -117,7 +117,7 @@ function first(B, F, P, o) {
 
   B.section('foyer', [o.hardware], () => {
     hall(F, spot(19.58, 46.73, LEFT), spot(16.58, 46.55)); F.bench(13.6, 40, RIGHT, 2.8, 'leather', 1.2); F.art(spot(13.58, 40, RIGHT), 'arches', 1.9, 2.4, 5.2);
-    F.toilet(2.7, 31.66, FRONT); F.vanity(5.64, 31.66, FRONT, 2.66, 1.65, [['sink', 18], ['drawers', 12]], { wall: 1 }); F.art(spot(2.7, 31.66), 'leaves', 1.5, 1.9, 5.1); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
+    F.toilet(2.7, 31.66, FRONT); F.vanity(5.595, 31.66, FRONT, 2.75, 1.65, [['sink over drawer', 30]], { lamps: true }); F.art(spot(2.7, 31.66), 'leaves', 1.5, 1.9, 5.1); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 

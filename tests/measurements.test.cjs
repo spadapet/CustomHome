@@ -49,10 +49,11 @@ test('Every bathroom vanity is made of standard cabinets, with drawers and a tra
   assert.equal(baths.length, 7);
   for (const { name, notes } of baths) {
     const boxes = notes.filter(({ kind, z2 }) => kind === 'cabinet' && z2 === 2.76), sinks = boxes.filter(({ sink }) => sink), [vanity] = notes.filter(({ kind }) => kind === 'vanity');
-    assert.ok(boxes.some(({ drawers }) => drawers), `${name} has no drawers`);
+    assert.ok(vanity.drawers, `${name} has no drawers`);
     assert.equal(sinks.length, vanity.sinks, name);
     assert.ok(sinks.every(({ bin }) => bin), `${name} has no trash can under a sink`);
     for (const { w } of boxes) assert.ok(Math.abs(w * 4 - Math.round(w * 4)) < 1e-6, `${name} has a cabinet ${w * 12} inches wide`);
+    if (name.startsWith('Powder')) assert.ok(Math.abs(sinks[0].at[0] - vanity.at[0]) < 1e-6, 'The powder room sink is not in the middle');
   }
 });
 

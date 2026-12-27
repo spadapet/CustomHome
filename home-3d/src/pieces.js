@@ -309,22 +309,23 @@ export function pieces(B, G, base, style) {
       s.rod('brass', u + e * 0.16, v, z + 0.26, z + 0.4, 0.0135);
     }
   }
-  // `boxes` are the standard cabinets from left to right, as ['sink' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
-  // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side.
-  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0 } = {}) {
+  // `boxes` are the standard cabinets from left to right, as ['sink', 'sink over drawer' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
+  // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side. The light is above the mirror in a narrow vanity, unless it has `lamps` beside it.
+  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0, lamps = w > 4 } = {}) {
     const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55, spare = w - boxes.reduce((n, [, i]) => n + i / 12, 0), sinks = [];
     if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h + (wall < 0 ? spare : wall ? 0 : spare / 2); if (at + h > 0.02) f.put('oak', -h, at, -0.06, 0.05, 0.36, z);
     boxes.forEach(([kind, inches], i) => {
       const a = at, b = (at += inches / 12), mid = (a + b) / 2, side = mid > 0.01 || (mid > -0.01 && i > boxes.length / 2) ? -1 : 1; // the hinges are at the outer end, so an open door is not in front of the middle drawers
       if (kind === 'drawers') return f.drawers(a, b, [0.36, 1.2, 2.02, z]);
-      f.doors(a, b, 0.36, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25), side]);
+      const low = kind === 'sink' ? 0.36 : 1; if (low === 1) f.drawers(a, b, [0.36, low]);
+      f.doors(a, b, low, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25), side]);
     });
     if (h - at > 0.02) f.put('oak', at, h, -0.06, 0.05, 0.36, z);
-    B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: 3 * (boxes.length - sinks.length) });
+    B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: boxes.reduce((n, [kind]) => n + ({ drawers: 3, 'sink over drawer': 1 }[kind] ?? 0), 0) });
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
     for (const [u, bowl, side] of sinks) {
-      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
+      const wide = w > 4, mw = wide ? 2.1 : lamps ? 1.5 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (lamps) for (const e of [-1, 1]) sconce(s, c + e * (wide ? mw / 2 + 0.27 : (mw / 2 + h) / 2), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
       s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('brass', soap, 0.38, z + 0.46, z + 0.58, 0.02);
     }
     if (w > 4) { pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain'); s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02); }

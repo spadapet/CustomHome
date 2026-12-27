@@ -320,7 +320,9 @@ keeps choices not saved yet; a removed design can be brought back until the next
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
   Each is made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls, and has an
   8 quart can on the inside of a sink door (after Rev-A-Shelf 4SOWC-8-1). It shows when the door is opened on a walk.
-  In the narrow ones the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
+  In the powder room the owner wants the sink in the middle and wall lamps beside the mirror, not a light above it. It is 33" wide, too narrow for
+  drawers on both sides, so it has a 30" sink base with a full-width drawer below the doors, a common size.
+  In the other narrow ones the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **Office:** two sit/stand desks, each against a different wall so they face different
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
