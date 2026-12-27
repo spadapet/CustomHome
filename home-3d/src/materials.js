@@ -272,11 +272,11 @@ export function createMaterials(aniso, env) {
     shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
   // Kitchen
-  const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), OAK = '#92765a', grain = oak(OAK), across = tex(grain, [4, 8], aniso);
+  const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), OAK = '#92765a', grain = oak(OAK), veined = quartzite('#d3c6ae'), across = tex(grain, [4, 8], aniso);
   across.rotation = Math.PI / 2;
   Object.assign(M, {
     deskTop: tinted('#5c4735', { roughness: 0.5 }), oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), board: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
-    quartz: std({ map: tex(quartzite('#d3c6ae'), [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
+    quartz: std({ map: tex(veined, [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
     crystal: std({ color: 0xe6f0f2, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.6 }),
     brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), brassShade: std({ color: 0x7a5c30, roughness: 0.5, metalness: 0.2 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.08, 1.12, 1.17), roughness: 0.25, metalness: 0.2 }), ovenGlass: std({ color: new THREE.Color('#7c7f80').multiplyScalar(1.5), roughness: 0.3 }), bezel: std({ color: 0xa9adb0, roughness: 0.4 }),
     speedView: std({ map: tex(ovenView(1012, 352, [0.38, 0.46], []), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }), steamView: std({ map: tex(ovenView(1112, 738, [0.46, 0.22], [0.44, 0.66, 0.85]), [1, 1], aniso), color: new THREE.Color().setRGB(2.1, 2.15, 2.2), roughness: 0.3 }),
@@ -310,6 +310,7 @@ export function createMaterials(aniso, env) {
   // Other rooms
   const fabric = (hex, p) => mapped(hex, '#d8d8d8', cloth, [2, 2], { roughness: 1, ...p });
   Object.assign(M, {
+    vanityWood: wooden('#c39c70'), vanityAcross: std({ map: across, color: over(new THREE.Color('#c39c70'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.55 }), vanityGap: tinted('#5a4129'), vanityStone: mapped('#efedea', '#d3c6ae', veined, [6, 6], { roughness: 0.3 }), // the bought bathroom vanity
     linen: fabric('#e4dac8'), denim: fabric('#66757f'), charcoal: fabric('#45423f'), sage: tinted('#a9b094', { roughness: 0.6 }),
     glassShelf: std({ color: 0xdfeff0, roughness: 0.1, transparent: true, opacity: 0.35, depthWrite: false }), ovenWall: std({ color: 0x4a4d52, roughness: 0.55, metalness: 0.2 }),
     ceiling: std({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: 0.4 }),

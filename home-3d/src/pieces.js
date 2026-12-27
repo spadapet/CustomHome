@@ -57,9 +57,9 @@ export function pieces(B, G, base, style) {
     const pic = (m, u1, u2, v, z1, z2) => B.decal(G, m, [[u1, z1, 0, 0], [u2, z1, 1, 0], [u2, z2, 1, 1], [u1, z2, 0, 1]].map(([u, z, a, b]) => ({ p: [...X(u, v), h + z], uv: [a, b] })));
     const works = (v, open) => appliance(B, (a, d) => X(a, v + d), h, { put: Object.assign((m, u1, u2, d1, d2, z1, z2) => box(m, u1, u2, v + d1, v + d2, z1, z2), { group: G }), turn: (m, u, d, z, pts) => lathe(m, u, v + d, z, pts) }, open);
     // Cabinet fronts standing at depth `at`, matching the kitchen.
-    const cab = (at, { deep = at - 0.02, fill } = {}) => fronts(B, G, style, {
+    const cab = (at, { deep = at - 0.02, fill, finish, pulls = style } = {}) => fronts(B, G, pulls, {
       put: (m, u1, u2, d1, d2, z1, z2, shape = box, r) => shape(m, u1, u2, at + d1, at + d2, z1, z2, r),
-      mount: (m, geo, u, d, z, smooth) => put(m, geo, u, at + d, z, smooth), round, fine: false, at: (u, d) => X(u, at + d), deep, fill,
+      mount: (m, geo, u, d, z, smooth) => put(m, geo, u, at + d, z, smooth), round, fine: false, at: (u, d) => X(u, at + d), up: h, deep, fill, finish,
     });
     // A place to sit, with the hips at (u, v) on a seat `z` high. `feet` is how far in front of the hips the feet are, and their height.
     const sit = (u, v, z, feet = [1.45, 0], lean = -0.12, lid = false) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean, lid }); // a seat that is also a `lid` opens instead when someone looks down at it
@@ -284,13 +284,13 @@ export function pieces(B, G, base, style) {
     s.lathe('casing', 0, 1.38, 1.26, [[0.001, 0], [0.61, 0], [0.63, 0.04], [0.6, 0.1], [0.001, 0.12]], 24, 1.3); s.round('casing', -0.5, 0.5, 0.58, 0.8, 1.26, 1.38, 0.04);
   }
   // Stone top with sinks cut in. Each sink is [u, v, width, depth].
-  function stoneTop(s, u1, u2, v1, v2, z, sinks = []) {
-    const t = 0.13, deep = 0.42; let at = u1;
+  function stoneTop(s, u1, u2, v1, v2, z, sinks = [], { m = 'quartz', t = 0.13, deep = 0.42 } = {}) {
+    let at = u1;
     for (const [u, v, w, d] of sinks) {
-      const [a, b, c, e] = [u - w / 2, u + w / 2, v - d / 2, v + d / 2], k = 0.05; s.box('quartz', at, a, v1, v2, z, z + t); s.box('quartz', a, b, v1, c, z, z + t); s.box('quartz', a, b, e, v2, z, z + t); at = b;
+      const [a, b, c, e] = [u - w / 2, u + w / 2, v - d / 2, v + d / 2], k = 0.05; s.box(m, at, a, v1, v2, z, z + t); s.box(m, a, b, v1, c, z, z + t); s.box(m, a, b, e, v2, z, z + t); at = b;
       s.box('porcelain', a - k, a, c - k, e + k, z - deep, z); s.box('porcelain', b, b + k, c - k, e + k, z - deep, z); s.box('porcelain', a, b, c - k, c, z - deep, z); s.box('porcelain', a, b, e, e + k, z - deep, z); s.box('porcelain', a, b, c, e, z - deep - 0.03, z - deep + 0.02); s.rod('brass', u, v, z - deep + 0.02, z - deep + 0.035, 0.08);
     }
-    s.box('quartz', at, u2, v1, v2, z, z + t);
+    s.box(m, at, u2, v1, v2, z, z + t);
   }
   function faucet(s, u, v, z, h = 0.72, reach = 0.5) { // on a stone top with a sink cut in
     const [a, b] = [s.X(0, 0), s.X(0, 1)]; B.use({ kind: 'sink', at: s.X(u, v + reach - 0.04), z: s.up(z + h - 0.18), low: s.up(z - 0.515), out: [b[0] - a[0], b[1] - a[1]] });
@@ -306,26 +306,47 @@ export function pieces(B, G, base, style) {
       s.rod('brass', u + e * 0.16, v, z + 0.26, z + 0.4, 0.0135);
     }
   }
-  // `boxes` are the standard cabinets from left to right, as ['sink', 'sink over drawer' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
-  // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side. The light is above the mirror in a narrow vanity, unless it has `lamps` beside it.
-  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0, lamps = w > 4 } = {}) {
+  // `boxes` are the standard cabinets from left to right, as ['sink' or 'drawers', inches]. What is left of `w` is filler, at the end that meets a wall (`wall` -1 or 1) or split between both.
+  // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side. The light is above the mirror in a narrow vanity.
+  function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0 } = {}) {
     const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55, spare = w - boxes.reduce((n, [, i]) => n + i / 12, 0), sinks = [];
     if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h + (wall < 0 ? spare : wall ? 0 : spare / 2); if (at + h > 0.02) f.put('oak', -h, at, -0.06, 0.05, 0.36, z);
     boxes.forEach(([kind, inches], i) => {
       const a = at, b = (at += inches / 12), mid = (a + b) / 2, side = mid > 0.01 || (mid > -0.01 && i > boxes.length / 2) ? -1 : 1; // the hinges are at the outer end, so an open door is not in front of the middle drawers
       if (kind === 'drawers') return f.drawers(a, b, [0.36, 1.2, 2.02, z]);
-      const low = kind === 'sink' ? 0.36 : 1; if (low === 1) f.drawers(a, b, [0.36, low]);
-      f.doors(a, b, low, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25), side]);
+      f.doors(a, b, 0.36, z, 2.3, inches < 24 ? 1 : 2, box + 0.04, side); sinks.push([mid, Math.min(1.45, b - a - 0.25), side]);
     });
     if (h - at > 0.02) f.put('oak', at, h, -0.06, 0.05, 0.36, z);
-    B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: boxes.reduce((n, [kind]) => n + ({ drawers: 3, 'sink over drawer': 1 }[kind] ?? 0), 0) });
+    B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: 3 * boxes.filter(([kind]) => kind === 'drawers').length });
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
     for (const [u, bowl, side] of sinks) {
-      const wide = w > 4, mw = wide ? 2.1 : lamps ? 1.5 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (lamps) for (const e of [-1, 1]) sconce(s, c + e * (wide ? mw / 2 + 0.27 : (mw / 2 + h) / 2), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
+      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0, soap = u + side * (bowl / 2 + 0.135); faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
       s.rod('amber', soap, 0.38, z + 0.13, z + 0.46, 0.075); s.rod('brass', soap, 0.38, z + 0.46, z + 0.58, 0.02);
     }
     if (w > 4) { pot(s, sinks.length > 1 ? 0 : h - 0.45, 0.45, z + 0.13, 0.14, 'porcelain'); s.round('mantel', (sinks.length > 1 ? 0.22 : -h + 0.2), (sinks.length > 1 ? 0.8 : -h + 1.0), 0.3, 0.8, z + 0.13, z + 0.17, 0.02); }
+    return s;
+  }
+  // Altair Gavino 36" vanity, 557036-LB-GW-NM: 36" x 22" x 34" with the sink in the middle, two doors, a small drawer over a deep one with two pulls, and a front below the sink that tips out.
+  // It is light brown with black pulls, whatever the other cabinets look like. The trash can is on the left door.
+  const LIGHT = { oak: 'vanityWood', oakPanel: 'vanityWood', oakAcross: 'vanityAcross', gap: 'vanityGap', brass: 'matteBlack' };
+  function gavino(x, y, turn) {
+    const s = spot(x, y, turn), i = 1 / 12, h = 17.6 * i, d = 21.625 * i, z = 33.125 * i, t = 0.8 * i, f = s.cab(d - 0.065, { finish: LIGHT, pulls: 'square' }), box = z - 0.6, low = 1.6 * i, wood = 'vanityWood', across = 'vanityAcross';
+    if (!B.walk) s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.065, low, box); else s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.07, low, low + 0.05);
+    f.gap(0.05 - h, h - 0.05, low, z); if (!B.walk) s.box('vanityGap', 0.05 - h, h - 0.05, d - 0.075, d - 0.064, box, z);
+    s.box(wood, 0.08 - h, h - 0.08, 0.02, d - 0.1, 0, low);
+    const a = 2 * i - h, b = h - 2 * i, m1 = a + 21 * i, m2 = m1 + i, z1 = 3.6 * i, z2 = 24.7 * i, z3 = z2 + i, z4 = z - 0.8 * i, back = d - 0.13;
+    for (const k of [-1, 1]) { // the sides, each a frame around a panel
+      const side = (m, p, q, v1, v2, e, g) => s.box(m, Math.min(k * p, k * q), Math.max(k * p, k * q), v1, v2, e, g);
+      side(wood, h - 0.06, h - 0.02, 0.02, d - 0.07, low, z); side(wood, h - 0.06, h, 0.02, 0.19, low, z); side(wood, h - 0.06, h, d - 0.2, back, low, z); side(wood, h - 0.06, h, 0.19, d - 0.2, low, z1); side(wood, h - 0.06, h, 0.19, d - 0.2, z4 - 0.1, z);
+      side(wood, h - 2 * i, h, back, d, low, z);
+    }
+    s.box(across, a, b, back, d, low, z1); s.box(across, a, b, back, d, z2, z3); s.box(across, a, b, back, d, z4, z); s.box(wood, m1, m2, back, d, z1, z2); s.box(across, m2, b, back, d, z2 - 7.4 * i, z2 - 6.4 * i);
+    f.doors(a, m1, z1, z2, z2 - 0.42, 2, box, 1); f.drawers(m2, b, [z2 - 6.4 * i, z2]);
+    f.drawers(m2, b, [z1, z2 - 7.4 * i], 2); f.tip(a, b, z3, z4);
+    B.note('vanity', { floor: G, at: s.X(0, d), product: 'Altair Gavino 36", light brown', w: 3, d: 22 * i, top: z + t, sinks: 1, middle: true, bin: true, drawers: 2 });
+    const [bowl, deep] = [18.7 * i, 12.6 * i], v = 1; stoneTop(s, -1.5, 1.5, 0.005, 22 * i, z, [[0, v, bowl, deep]], { m: 'vanityStone', t }); s.box('vanityStone', -1.5, 1.5, 0.005, 0.07, z + t, z + t + 4 * i);
+    faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4); s.rod('amber', 1.08, 0.4, z + t, z + t + 0.33, 0.075); s.rod('brass', 1.08, 0.4, z + t + 0.33, z + t + 0.45, 0.02);
     return s;
   }
   // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to].
@@ -354,5 +375,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, towelRing, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, shower, washer };
+  return { ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, stack, basket, folded, shoes, vase, pot, art, mirror, sconce, towel, towelRing, rug, patternRug, tree, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer };
 }

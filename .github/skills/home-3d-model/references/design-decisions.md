@@ -338,11 +338,15 @@ keeps choices not saved yet; a removed design can be brought back until the next
   no half shelf. The mud room closet's high shelves are out of reach, so they
   stay empty. No wicker.
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
-  Each is made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls, and has an
+  Each has an
   8 quart can on the inside of a sink door (after Rev-A-Shelf 4SOWC-8-1). It shows when the door is opened on a walk.
-  In the powder room the owner wants the sink in the middle and wall lamps beside the mirror, not a light above it. It is 33" wide, too narrow for
-  drawers on both sides, so it has a 30" sink base with a full-width drawer below the doors, a common size.
-  In the other narrow ones the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
+  The powder room and Baths 2, 3 and 4 have the one the owner chose, a 36" Altair Gavino
+  (https://www.fergusonhome.com/altair-557036-gw-nm/s1959461): 36" x 22" x 34", with the sink in the middle. `gavino` in `pieces.js` follows the maker's photos:
+  two doors on the left, a small drawer over a deep one with two pulls, and a front below the sink that tips out.
+  The color is not confirmed; it is drawn in Light Brown with black pulls (557036-LB-GW-NM), the page's own title. It also comes in blue, white, and natural ash with gold pulls.
+  Faucet and mirror are sold separately, so they stay brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them.
+  The others are made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls.
+  In the basement bath the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **Office:** two sit/stand desks, each against a different wall so they face different
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three

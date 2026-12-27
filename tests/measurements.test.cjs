@@ -43,17 +43,18 @@ test('Bedroom walk-in closets are 16 inches deep with corners left open', option
   }
 });
 
-test('Every bathroom vanity is made of standard cabinets, with drawers and a trash can under each sink', options, async () => {
+test('Every bathroom vanity is the one the owner chose or made of standard cabinets, with drawers and a trash can under each sink', options, async () => {
   const { measure } = await load('measure.mjs');
   const baths = measure().rooms.filter(({ notes }) => notes.some(({ kind }) => kind === 'vanity'));
   assert.equal(baths.length, 7);
   for (const { name, notes } of baths) {
     const boxes = notes.filter(({ kind, z2 }) => kind === 'cabinet' && z2 === 2.76), sinks = boxes.filter(({ sink }) => sink), [vanity] = notes.filter(({ kind }) => kind === 'vanity');
     assert.ok(vanity.drawers, `${name} has no drawers`);
+    assert.equal(!!vanity.product, /^Powder|^Bath [234]/i.test(name), name);
+    if (vanity.product) { assert.ok(vanity.w === 3 && vanity.middle && vanity.bin, name); continue; }
     assert.equal(sinks.length, vanity.sinks, name);
     assert.ok(sinks.every(({ bin }) => bin), `${name} has no trash can under a sink`);
     for (const { w } of boxes) assert.ok(Math.abs(w * 4 - Math.round(w * 4)) < 1e-6, `${name} has a cabinet ${w * 12} inches wide`);
-    if (name.startsWith('Powder')) assert.ok(Math.abs(sinks[0].at[0] - vanity.at[0]) < 1e-6, 'The powder room sink is not in the middle');
   }
 });
 

@@ -117,7 +117,7 @@ function first(B, F, P, o) {
 
   B.section('foyer', [o.hardware], () => {
     hall(F, spot(19.58, 46.73, LEFT), spot(16.58, 46.55)); F.bench(13.6, 40, RIGHT, 2.8, 'leather', 1.2); F.art(spot(13.58, 40, RIGHT), 'arches', 1.9, 2.4, 5.2);
-    F.toilet(2.7, 31.66, FRONT); F.vanity(5.595, 31.66, FRONT, 2.75, 1.65, [['sink over drawer', 30]], { lamps: true }); F.art(spot(2.7, 31.66), 'leaves', 1.5, 1.9, 5.1); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
+    F.toilet(2.7, 31.66, FRONT); F.gavino(5.48, 31.66, FRONT); F.art(spot(2.7, 31.66), 'leaves', 1.5, 1.9, 5.1); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
@@ -226,7 +226,7 @@ function second(B, F, P, o) {
 
   B.section('master bath and bath 2', [o.hardware], () => {
     F.vanity(17.34, 4.93, RIGHT, 7.94, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 21], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.rug(19.8, 21.9, 1.9, 8, 'cream', 'linen'); linenCabinet(spot(24.25, 2.02, LEFT)); F.toilet(26.2, 0.91, FRONT); F.towel(spot(17.34, 9.95, RIGHT), 0, 1.5, 4.4);
-    F.vanity(55.08, 13.85, LEFT, 3.5, 1.75, [['drawers', 18], ['sink', 24]]); F.toilet(55.08, 17, LEFT); F.shower(50.08, 55.08, 18.41, 21.41, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.9, LEFT] }); F.rug(51.1, 53.1, 12.6, 15.1, 'cream', 'linen'); F.towel(spot(50.08, 16.7, RIGHT), 0, 1.5, 4.3);
+    F.gavino(55.08, 13.85, LEFT); F.toilet(55.08, 17, LEFT); F.shower(50.08, 55.08, 18.41, 21.41, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.9, LEFT] }); F.rug(51.1, 53.1, 12.6, 15.1, 'cream', 'linen'); F.towel(spot(50.08, 16.7, RIGHT), 0, 1.5, 4.3);
   });
 
   B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
@@ -252,8 +252,8 @@ function second(B, F, P, o) {
 
   B.section('front shades and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
     for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 52.3, (a + b) / 2 + k * 2.72 + 0.07, (a + b) / 2 + (k + 1) * 2.72 - 0.07, up + 8);
-    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.vanity(30.4, 32.66, FRONT, 3.16, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); F.towel(spot(27.1, 37.66, REAR), 0, 1.6, 4.3); F.rug(28.9, 31.6, 34.8, 36.5, 'cream', 'linen');
-    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.vanity(2.69, 31.66, FRONT, 3.5, 1.75, [['drawers', 18], ['sink', 24]]); F.towel(spot(5.6, 36.66, REAR), 0, 1.6, 4.3); F.rug(1.4, 4, 33.8, 35.5, 'cream', 'linen');
+    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towel(spot(27.1, 37.66, REAR), 0, 1.6, 4.3); F.rug(28.9, 31.6, 34.8, 36.5, 'cream', 'linen');
+    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towel(spot(5.6, 36.66, REAR), 0, 1.6, 4.3); F.rug(1.4, 4, 33.8, 35.5, 'cream', 'linen');
   });
 }
 

@@ -97,7 +97,7 @@ function extras(room, all) {
   if (room.name === 'Foyer and hall') {
     const s = one('stairs'); rows.push(['Stairs', `${feet(s.wide)} wide, ${s.risers} steps up`], ['Each step', `${inch(s.rise)} rise, ${inch(s.run)} run`], ['Stair landing', `after ${s.landing} steps, ${inch(s.landing * s.rise)} up`]);
   }
-  for (const v of get('vanity')) rows.push(['Vanity', `${inch(v.w)} wide, ${inch(v.d)} deep, ${inch(v.top)} high`], ['Sinks', v.sinks], ['Vanity drawers', v.drawers], ['Trash can', `inside the sink door${v.sinks > 1 ? 's' : ''}, 8 quarts`]);
+  for (const v of get('vanity')) rows.push(['Vanity', `${v.product ? `${v.product}: ` : ''}${inch(v.w)} wide, ${inch(v.d)} deep, ${inch(v.top)} high`], ['Sinks', v.sinks], ['Vanity drawers', v.drawers], ['Trash can', `inside the sink door${v.sinks > 1 ? 's' : ''}, 8 quarts`]);
   for (const s of get('shower')) rows.push(['Shower', `${by(s.w, s.d)}${s.seat ? ', with a bench' : ''}`], ['Shower glass', `${inch(s.glass)} high`], ['Shower head', `${inch(s.head)} from the floor`]);
   for (const t of get('tub')) rows.push(['Tub', `${by(t.long, t.deep)}, rim ${inch(t.rim)} high`], ['Tile around the tub', `${inch(t.tile)} high`]);
   const [w] = get('washer'); if (w) rows.push(['Washer and dryer', `${inch(w.w)} wide, ${inch(w.d)} deep, ${inch(w.h)} high each${room.name.startsWith('Guest') ? ', stacked' : ''}`]);

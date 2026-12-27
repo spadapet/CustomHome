@@ -8,13 +8,16 @@ const T = 0.05, FACE = 0.065; // thickness of the sides, and of the doors
 
 // Shaker doors and drawers with the chosen hardware. `put` and `mount` place boxes and shapes on one cabinet face, and `at` gives the plan point for (u, d).
 // Cabinets are solid until someone walks around. Then they are hollow, `deep` feet deep, and their doors and drawers can be opened.
-export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 'dishes' }) {
+// `finish` gives a bought piece its own colors, by the name of the material each takes the place of. Its drawers are plain boards, and its boxes are not reported as cabinets.
+export function fronts(B, G, style, { put: draw, mount: set, round, fine, at, up = 0, deep, fill = 'dishes', finish }) {
+  const own = (m) => finish?.[m] ?? m, put = (m, ...a) => draw(own(m), ...a), mount = (m, ...a) => set(own(m), ...a);
   const fit = hardware(style, { mount, put, round, fine });
   const o = at(0, 0), along = [at(1, 0)[0] - o[0], at(1, 0)[1] - o[1]], out = [at(0, 1)[0] - o[0], at(0, 1)[1] - o[1]];
   // Shaker front: a slim frame around a recessed panel, with the grain moved so no two panels match.
-  const front = (u1, u2, z1, z2) => {
+  const front = (u1, u2, z1, z2, flat = false) => {
+    if (flat) return put('oakAcross', u1 + GAP, u2 - GAP, 0, FACE, z1 + GAP, z2 - GAP);
     const g = GAP, w = Math.min(0.17, (z2 - z1) * 0.24), [a, b, c, d] = [u1 + g, u2 - g, z1 + g, z2 - g];
-    put('oakPanel', a + w, b - w, 0, 0.03, c + w, d - w); B.shiftGrain(G, 'oakPanel', u1 * 1.7 + z1 * 0.9, u1 * 2.3 + z1);
+    put('oakPanel', a + w, b - w, 0, 0.03, c + w, d - w); B.shiftGrain(G, own('oakPanel'), u1 * 1.7 + z1 * 0.9, u1 * 2.3 + z1);
     put('oak', a, a + w, 0, 0.065, c, d); put('oak', b - w, b, 0, 0.065, c, d);
     put('oakAcross', a + w, b - w, 0, 0.065, c, c + w); put('oakAcross', a + w, b - w, 0, 0.065, d - w, d);
   };
@@ -42,7 +45,7 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
   // One door from `u1` to `u2`. `way` is 1 when its hinges are at `u1` and -1 when they are at `u2`.
   const door = (u1, u2, z1, z2, hang, way, bin = false, base = hang > (z1 + z2) / 2) => B.leaf({ pin: at(way > 0 ? u1 + GAP : u2 - GAP, FACE), from: along.map((v) => v * way), to: out, degrees: 90, tuck: out.map((v) => v * -0.055) }, false, () => { front(u1, u2, z1, z2); fit.door(way > 0 ? u2 - GAP : u1 + GAP, -way, hang, base); if (bin && B.walk) trashCan((way > 0 ? u1 : u2) + way * Math.min((u2 - u1) / 2, 0.6), z1 + 0.12); });
   // One cabinet box, for the measurements page.
-  const note = (u1, u2, z1, z2, more) => B.note('cabinet', { floor: G, at: at((u1 + u2) / 2, 0), w: u2 - u1, z1, z2, deep: deep + FACE, ...more });
+  const note = (u1, u2, z1, z2, more) => finish || B.note('cabinet', { floor: G, at: at((u1 + u2) / 2, 0), w: u2 - u1, z1, z2, deep: deep + FACE, ...more });
   return {
     put, front, pull: fit.door, hollow,
     // The cabinet box behind the fronts.
@@ -62,13 +65,22 @@ export function fronts(B, G, style, { put, mount, round, fine, at, deep, fill = 
       }
       B.pair(() => { if (n === 1) return door(u1, u2, z1, z2, hang, bin || 1, !!bin); door(u1, u1 + w, z1, z2, hang, 1, bin === 1); door(u1 + w, u2, z1, z2, hang, -1, bin === -1); });
     },
+    // A front that tips out from its bottom edge, with a narrow tray behind it.
+    tip(u1, u2, z1, z2) {
+      if (B.walk) put('gap', u1, u2, -0.15, -0.135, z1, z2);
+      B.leaf({ pin: [...at(0, FACE), up + z1 + GAP], from: [0, 0, 1], to: out, degrees: 32 }, false, () => {
+        front(u1, u2, z1, z2, true); fit.drawer((u1 + u2) / 2 - 0.55, (u1 + u2) / 2 + 0.55, z1, z2); if (!B.walk) return;
+        const [a, b] = [u1 + 0.12, u2 - 0.12], z = z1 + 0.08; put('board', a, b, -0.12, -0.001, z, z + 0.02); put('board', a, b, -0.12, -0.1, z, z + 0.22); for (const e of [a, b - 0.02]) put('board', e, e + 0.02, -0.12, -0.001, z, z + 0.22);
+      });
+    },
     // One door with its hinges on the far side.
     door(u1, u2, z1, z2, hang) { note(u1, u2, z1, z2, { doors: 1 }); if (B.walk) hollow(u1, u2, z1, z2); door(u1, u2, z1, z2, hang, -1); },
-    drawers(u1, u2, zs) {
+    // `pulls` is how many each front has, one above the other.
+    drawers(u1, u2, zs, pulls = 1) {
       note(u1, u2, zs[0], zs.at(-1), { drawers: zs.length - 1 });
       if (B.walk) { hollow(u1, u2, zs[0], zs.at(-1)); for (const z of zs.slice(1, -1)) put('gap', u1 + T, u2 - T, -0.004, 0.004, z - T / 2, z + T / 2); }
       for (let i = 0; i < zs.length - 1; i++) B.leaf({ move: out.map((v) => v * Math.min(1.5, deep * 0.8)) }, false, () => {
-        front(u1, u2, zs[i], zs[i + 1]); fit.drawer(u1, u2, zs[i] + GAP, zs[i + 1] - GAP); if (!B.walk) return;
+        front(u1, u2, zs[i], zs[i + 1], !!finish); const low = zs[i] + GAP, step = (zs[i + 1] - GAP - low) / pulls; for (let k = 0; k < pulls; k++) { fit.drawer(u1, u2, low + k * step, low + (k + 1) * step); if (k) put('gap', u1 + GAP, u2 - GAP, FACE, FACE + 0.001, low + k * step - 0.004, low + k * step + 0.004); } if (!B.walk) return;
         const a = u1 + 0.09, b = u2 - 0.09, z = zs[i] + 0.08, h = zs[i + 1] - 0.14, back = 0.08 - deep; put('oak', a, b, back, -0.001, z, z + 0.03); put('oak', a, b, back, back + 0.04, z, h); for (const e of [a, b - 0.04]) put('oak', e, e + 0.04, back, -0.001, z, h);
       });
     },
