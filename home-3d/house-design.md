@@ -770,6 +770,9 @@ trim in the roof trim color. Section 20 lists the other walls and decorations.
 **Front porch:** a slab at z -0.04, x 0 to 33 and y 52 to 57.12, on a stone base, 1/2" below the front door's sill with a
 bronze threshold between.
 
+- The slab, 3" thick at its edge, is exposed aggregate concrete: small gray pebbles with a little tan and white, always
+  that color. Joints 3/8" wide are cut across it every 5.5 ft, one in the middle of the front door (x 16.585). The steps
+  and walks stay pavers and the base stone, in the `walk` color.
 - Steps as wide as the front door (x 13.835 to 19.335), two treads out to y 59.4 and three risers of about 7 1/4".
 - Four columns at x 1.5, 12.385, 20.785 and 31.4, y 55.8, half as wide as 0.385 ft. The middle two frame the door.
 - Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall.

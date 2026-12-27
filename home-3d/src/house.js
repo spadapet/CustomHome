@@ -366,6 +366,7 @@ function shrub(B, x, y, r) {
 const notch = (size) => [2.3, 55.8 - 0.85 * size]; // the porch's side steps are cut this far in, and forward to the corner column
 const TREADS = [1, 2].map((k) => PORCH - ((PORCH - PAVER) * k) / 3); // the steps up to the porch have three equal risers
 const ENTRY = { a: 13.835, b: 19.335, y: 55.06 }; // the front steps' ends, as wide as the front door, and how far back `inset` cuts them into the porch, which leaves 3 ft in front of the door
+const CUTS = [-2, -1, 0, 1, 2].map((k) => (ENTRY.a + ENTRY.b) / 2 + 5.5 * k); // joints cut across the porch's concrete, one in the middle of the front door
 // Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. With `inset`, the front steps are cut into the porch.
 function yard(B, P, wrap, inset, size) {
   const [cut, side] = notch(size), [upper, lower] = TREADS, under = PORCH - 0.25;
@@ -381,10 +382,14 @@ function yard(B, P, wrap, inset, size) {
   for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The drawings show no entry steps, so those are left out of the flat elevations, unless they are cut into the porch, where they would leave a hole.
-  const base = (x1, x2, y2 = 57) => B.box('site', 'ashlar', x1, x2, 52, y2, GRADE - 0.3, under), slab = (x1, x2, y2 = 57.12) => B.box('site', 'walk', x1, x2, 52, y2, under, PORCH), step = (y1, y2, z) => B.box(inset ? 'site' : 'base', 'walk', ENTRY.a, ENTRY.b, y1, y2, GRADE - 0.3, z);
+  const base = (x1, x2, y2 = 57) => B.box('site', 'ashlar', x1, x2, 52, y2, GRADE - 0.3, under), step = (y1, y2, z) => B.box(inset ? 'site' : 'base', 'walk', ENTRY.a, ENTRY.b, y1, y2, GRADE - 0.3, z);
+  const slab = (x1, x2, y2 = 57.12, y1 = 52) => {
+    const cuts = CUTS.filter((x) => x > x1 && x < x2), r = 0.014; [x1, ...cuts].forEach((x, i) => B.box('site', 'concretePebble', x + (i && r), i < cuts.length ? cuts[i] - r : x2, y1, y2, under, PORCH));
+    for (const x of cuts) B.box('site', 'concreteCut', x - r, x + r, y1, y2 - 0.008, under, PORCH - 0.008);
+  };
   const front = (x, edge) => { if (!inset) { base(x, 32.91); slab(edge, 33.03); return; } const { a, b, y } = ENTRY; base(x, a); base(a, b, y - 0.06); base(b, 32.91); slab(edge, a + 0.06); slab(a + 0.06, b - 0.06, y); slab(b - 0.06, 33.03); };
   if (wrap) front(0, -0.12); else {
-    front(cut, cut - 0.06); B.box('site', 'ashlar', 0, cut, side, 57, GRADE - 0.3, under); B.box('site', 'walk', -0.12, cut - 0.06, side - 0.06, 57.12, under, PORCH);
+    front(cut, cut - 0.06); B.box('site', 'ashlar', 0, cut, side, 57, GRADE - 0.3, under); slab(-0.12, cut - 0.06, 57.12, side - 0.06);
     B.box('site', 'walk', cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, upper); B.box('site', 'walk', 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, lower); // side steps, set into the porch between the house and the corner column
   }
   B.box('f1', 'bronze', a, b, 51.6, 52.12, PORCH - 0.01, 0.006); // threshold, from the porch up to the front door's sill

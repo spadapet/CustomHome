@@ -94,6 +94,15 @@ const pegs = (col) => canvas(384, 384, (g, w, h) => { g.fillStyle = col; g.fillR
 
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
 
+// Exposed aggregate concrete, 4 ft square: pebbles about 1/4" to 1/2" long. Those over an edge are drawn again on the other side, so it repeats cleanly.
+const pebbles = () => canvas(1024, 1024, (g, w) => {
+  const tones = ['#9b9a97', '#8a8a88', '#adaba6', '#777879', '#a39b8e', '#c4c1ba', '#62656a', '#8f867a']; g.fillStyle = '#74736f'; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 21000; i++) {
+    const x = rnd() * w, y = rnd() * w, r = 2.4 + rnd() * 2.8, flat = 0.6 + rnd() * 0.35, turn = rnd() * 3.14; g.fillStyle = shade(tones[Math.floor(rnd() * tones.length)], 0.88 + rnd() * 0.24);
+    for (const a of x < 6 ? [x, x + w] : x > w - 6 ? [x, x - w] : [x]) for (const b of y < 6 ? [y, y + w] : y > w - 6 ? [y, y - w] : [y]) { g.beginPath(); g.ellipse(a, b, r, r * flat, turn, 0, 7); g.fill(); }
+  }
+});
+
 // Straight-grained oak, 4 ft wide and 8 ft along the grain. Everything is drawn twice across the edges, so it repeats cleanly.
 const oak = (col) => canvas(1024, 2048, (g, w, h) => {
   g.fillStyle = col; g.fillRect(0, 0, w, h);
@@ -320,6 +329,7 @@ export function createMaterials(aniso, env) {
   });
   M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off
   for (const [k, draw] of Object.entries(PRINTS)) M[k] = mapped('#ffffff', '#ffffff', canvas(512, k === 'chalk' ? 427 : 512, draw), [1, 1], { roughness: 0.9 });
+  const porch = tex(pebbles(), [4, 4], aniso); M.concretePebble = std({ map: porch, color: PAINT_TINT, roughness: 0.95 }); M.concreteCut = std({ map: porch, color: PAINT_TINT.clone().multiplyScalar(0.22), roughness: 1 }); // the front porch and the joints cut in it
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };

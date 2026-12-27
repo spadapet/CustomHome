@@ -114,6 +114,8 @@ anything under "Removed or rejected".
 - **Front steps:** as wide as the front door, 5 1/2 ft, and so is the walk to them; the owner drew them narrower than the first 8 ft. They come out from the porch's edge. The `insetSteps` option, off by default, asked for by the owner, sets them into the porch instead, between the middle columns, with the
   bottom tread flush with the porch's front. The porch is only 5 ft deep, so the two treads are 12" instead of 14", to leave just under 37" of porch in front of the door; the IRC wants 36". The porch is 1/2" below the front door's sill, with a metal threshold in between:
   the owner called the first sill, 3 1/2" up, a trip hazard. Keep it flush. The three risers are equal, about 7 1/4".
+- **Front porch floor:** exposed aggregate concrete, gray pebbles with cut joints, as in the owner's photo of a driveway. He asked for it only on top of the
+  porch, so the steps, walks and stone base keep the paver color setting. The joints are 5 1/2 ft apart, one in the middle of the front door (`CUTS` in `house.js`).
 - **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
   door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
   (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
