@@ -64,7 +64,7 @@ const SKIRT = 0.9; // top of a stone base, above the first floor
 function exterior(B, group, w, base, z1, z2) {
   const along = w.side === 'N' || w.side === 'S' ? 'y' : 'x';
   const out = w.side === 'N' || w.side === 'E' ? -1 : 1;
-  const skin = w.skin === 'trimLap' && B.sided ? 'brick' : w.skin ?? 'brick'; // with siding all around, the walls without brick are like the others
+  const skin = w.skin ?? 'brick';
   const t = w.thick ?? { brick: BRICK, concrete: 0.29 }[skin] ?? STUCCO; // basement walls stay just inside the foundation above them
   const span = (p, q) => [Math.min(w.f + out * p, w.f + out * q), Math.max(w.f + out * p, w.f + out * q)];
   let cut = false; // set for a window that carries on into the other floor's wall
@@ -341,11 +341,11 @@ export function createHouse(materials) {
     B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch, P.lowPatio], () => yard(B, P, o.wrapWalk, o.insetSteps, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, roofAngle, maxHeight);
-    B.section('porch', [o.roofing, o.siding, size, P.blank], () => {
+    B.section('porch', [o.roofing, o.siding, size], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.
       B.box('f1', 'brick', -0.17, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.24, 0.1, HEARTH - 3.07, HEARTH + 3.07, 8.2, 8.36); if (B.skirt) B.box('f1', 'ashlar', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT);
-      hipped(B, [P.blank && !B.sided ? 37.72 : 37.97, 56.47], 11.5, -1, 0.178, [0, 0.178], [0, 56, 0]);
+      hipped(B, [37.97, 56.47], 11.5, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
     B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';
     columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch, [REAR.x, REAR.y + P.dz, P.porch0]);

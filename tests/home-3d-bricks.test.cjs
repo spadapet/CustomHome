@@ -37,8 +37,6 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
   near(long.area, all.area, 1, 'long brick area'); assert.ok(long.count < all.count && long.count > plain.count);
   assert.ok(count({}, { walls: 'brick' }, 45).area < all.area, 'a flatter roof has smaller gables');
 
-  const blank = count({ allBrick: true }); assert.ok(blank.area > plain.area + 500, 'brick also on the walls the drawings leave blank');
-
   // Stone covers what brick would, and each kind has its own line.
   const wall = all.area - plain.area, cut = count({}, { walls: 'cut' }), mixed = count({}, { walls: 'ledge', gable: 'slabs' });
   assert.deepEqual(plain.stone, []); assert.equal(cut.area, plain.area); assert.equal(cut.stone.length, 1); near(cut.stone[0].area, wall, 1, 'stone area'); near(cut.stone[0].count, wall * 1.1, 6, 'stones');

@@ -56,8 +56,8 @@ anything under "Removed or rejected".
   them. Downspouts stay tight to a wall: the garage's runs down the house corner
   beside the driveway. At the ground each goes into a buried drain pipe, never out over the grass. Most main downspouts
   end on the lower roofs, and only those have a turned-out foot. The drawings show no gutters.
-- **Walls:** brick to start; lap siding and board and batten, each also on a stone base, are choices. The elevations leave some walls between and beside
-  the upper windows blank, without the brick pattern, so those are white lap siding by default. That reading was chosen here; the drawings have no legend for it. `allBrick` makes them brick.
+- **Walls:** brick to start; lap siding and board and batten, each also on a stone base, are choices. The elevations leave some upper walls
+  blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, brick with a louver vent near the top, as drawn. The owner asked for this look by name. Their walls stand out
   2" from the brick (1" at the laundry), read from the plans. Windows are centered in them.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower

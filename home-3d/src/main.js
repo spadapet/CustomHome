@@ -81,7 +81,7 @@ function paint(part, i) {
   if (part === 'brick') $('#brick-row span').textContent = state.options.siding === 'brick' ? 'Brick' : 'Siding'; if (part === 'shingle') $('#shingle-row span').textContent = state.options.roofing === 'shingles' ? 'Roof shingles' : 'Roof color';
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
   if (part === 'brick') { paintDormers(); paint('windowTrim', state.colors.windowTrim ?? 0); }
-  if (part === 'roofTrim') { materials.siding(swatch(c)); paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
+  if (part === 'roofTrim') { paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
 }
 
 // Dormer colors are kept by name for each kind of material, so a color comes back when its material does.

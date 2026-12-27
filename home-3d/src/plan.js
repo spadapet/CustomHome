@@ -40,7 +40,6 @@ export const feet = (v, half = false) => { const h = half ? Math.round(Math.abs(
 // `at` and `from` are [x, y, z] for the Show button. `level` is the floor view it opens. One with `needs` can only be chosen while that other option is on.
 export const OPTIONS = [
   { id: 'grids', level: 'all', title: 'Grids in the windows', on: true, at: [24, 0, 6], from: [6, -34, 11] },
-  { id: 'allBrick', level: 'all', title: 'Brick on the walls drawn without it', at: [44, 12, 18], from: [66, -26, 26] },
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairWindow', level: 'all', title: 'Lower stair window, across both floors', at: [0, 26.5, 10], from: [-34, 34, 13] },
   { id: 'bathWindow', level: '2', title: 'Master bath window as tall as the bedroom\'s', at: [21.6, 0, 15], from: [21.6, 13, 17] },
@@ -118,7 +117,6 @@ export function buildPlan(o) {
   const closet = { x: [west, 45.66], y: [8.58, 10.67] }; // inside faces; it widens with the mud room
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
   const landing = win(23.52, 29.52, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
-  const blank = o.allBrick ? {} : { skin: 'trimLap' }; // walls the elevations leave without brick
   const patioDoors = { kind: 'glassDoors', units: 4, a: Math.max(1.4, 2.42 - d), b: 14.75 - d, s: 0, h: 8 }; // they slide with the dining room, then narrow
 
   const ext1 = [
@@ -168,8 +166,8 @@ export function buildPlan(o) {
   const ext2 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(4.87, 12.87, 1, 6.16), opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), opens(win(33.69, 36.35, 1, 3.75)), win(40.08, 48.08, 1, 6.16)] },
     { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), { ...opens(win(20.07, 23.07, 1, o.bathWindow ? 3.16 : 3.75)), frosted: true }, opens(win(24.88, 27.56, 1, 3.75)), win(30.5, 33.5, 1, 3.75)] },
-    { side: 'S', f: 37.67, a: 0.33, b: 12.07, e0: 0.34, e1: -0.58, ops: [], ...blank },
-    { side: 'E', f: 11.49, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16))], ...blank },
+    { side: 'S', f: 37.67, a: 0.33, b: 12.07, e0: 0.34, e1: -0.58, ops: [] },
+    { side: 'E', f: 11.49, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16))] },
     { side: 'S', f: 55.66, a: 11.49, b: 32.83, ops: [] },
     { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : opens(sash(34.1, 36.95, 1, 3.6))] },
     { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: [sash(51.95, 54.8, 1, 3.6)] },
@@ -247,5 +245,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, blank: blank.skin, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { over, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

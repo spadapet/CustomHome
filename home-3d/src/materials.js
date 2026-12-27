@@ -292,7 +292,6 @@ export function createMaterials(aniso, env) {
     headlamp: std({ color: 0xf2f6f8, emissive: 0xdfeaf2, emissiveIntensity: 0.45, roughness: 0.2 }), taillamp: std({ color: 0xa81812, emissive: 0x8a0d08, emissiveIntensity: 0.4, roughness: 0.25 }), caliper: std({ color: 0x1f5fae, roughness: 0.4 }), led: std({ color: 0x4fd08a, emissive: 0x38c878, emissiveIntensity: 1 }),
     shrub: std({ color: 0x4d6b38, roughness: 1 }),
   };
-  { const [picture, ft] = siding('lap', null, 'paint'); M.trimLap = std({ map: tex(picture, ft, aniso), roughness: 0.9, side: THREE.DoubleSide }); }
   // Kitchen
   const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), OAK = '#92765a', grain = oak(OAK), veined = quartzite('#d3c6ae'), across = tex(grain, [4, 8], aniso);
   across.rotation = Math.PI / 2;
@@ -403,7 +402,6 @@ export function createMaterials(aniso, env) {
       M.plaster.map = map; flat('plaster', c.hex, map ? BASE : '#ffffff');
     } else paintable([part], '', 0, c);
   };
-  M.siding = (hex) => M.trimLap.color.copy(over(new THREE.Color(hex), new THREE.Color(BASE)).multiply(TINT)); // of the walls that the blueprint shows without brick
   M.tone = (part, c) => { paintable([part], part + 'Shade', 0.4, c); if (c.roof) M[part].color.copy(M.trim.color); };
   // Covers the dormer walls ('clad', 'cladLeft', 'cladMiddle') or gables ('gable') with a drawn material, in an entry from its color list.
   const drawn = new Map(), COVERED = ['clad', 'cladLeft', 'cladMiddle', 'gable'];

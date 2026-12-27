@@ -228,10 +228,7 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   const corners = (group, name, axis, shift) => house.groups[group].children.filter((m) => m.name === name).flatMap((m) => [...m.geometry.attributes.position.array].filter((_, i) => i % 3 === axis).map((v) => v + shift));
   const [x, y, x2, y2] = [['f1', 'walls 1: brick', 0, 28], ['f1', 'walls 1: brick', 2, 26], ['f2', 'walls 2: brick', 0, 28], ['f2', 'walls 2: brick', 2, 26]].map((a) => () => corners(...a));
   const stands = (points, wall) => { const set = wall(); for (const q of points) assert.ok(set.some((v) => Math.abs(v - q) < 0.05), `no wall at ${q}`); };
-  for (const allBrick of [false, true]) {
-    sizes({ allBrick });
-    const { front, rear, right } = dimensions(house);
-    stands([...front.below[0].at.slice(1, -1), ...rear.below[0].at], x); stands(right.below[0].at.slice(0, -1), y); stands(rear.above[0].at, x2);
-    stands(right.above[0].at.filter((_, i) => allBrick || i !== 1), y2); // siding there otherwise
-  }
+  sizes({});
+  const { front, rear, right } = dimensions(house);
+  stands([...front.below[0].at.slice(1, -1), ...rear.below[0].at], x); stands(right.below[0].at.slice(0, -1), y); stands(rear.above[0].at, x2); stands(right.above[0].at, y2);
 });
