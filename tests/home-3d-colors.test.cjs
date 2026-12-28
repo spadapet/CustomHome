@@ -29,17 +29,6 @@ test('No color dropdown shares an id with another part of the page', options, as
   assert.deepEqual(Object.keys(COLORS).filter(key => ids.includes(key)), []);
 });
 
-test('The outside of the fireplace stands out from every house brick', options, async () => {
-  const { COLORS, fireBrick } = await load('colors.js');
-  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-  const mean = tones => [0, 1, 2].map(i => tones.reduce((n, hex) => n + rgb(hex)[i], 0) / tones.length);
-  const light = ({ hex, tones = [hex] }) => mean(tones).reduce((n, v) => n + v, 0) / 765;
-  for (const house of COLORS.brick) {
-    const fire = fireBrick(house);
-    assert.ok(COLORS.brick.includes(fire) && Math.abs(light(fire) - light(house)) > 0.12, `${house.name} gets ${fire?.name}`);
-  }
-});
-
 test('The inside window color stays behind the glass', options, async () => {
   const [THREE, { createHouse, defaults }, { PANE }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'plan.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

@@ -17,7 +17,7 @@ import { bricks, stones } from './bricks.js';
 import { flooring } from './flooring.js';
 import { dimensions } from './dimensions.js';
 import { createMaterials } from './materials.js';
-import { COLORS, DORMER_COLORS, fireBrick } from './colors.js';
+import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 import { createWalk } from './walk.js';
 import { createCard } from './card.js';
@@ -64,7 +64,7 @@ let drawn = false, waiting = false, afterRebuild = null;
 const redraw = () => { drawn = false; };
 const rebuildSoon = (then = null) => { waiting = true; afterRebuild = then; };
 
-const PAINTS = { brick: 'Brick', brickFire: 'Outside fireplace brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', frameIn: 'Windows inside', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Porches, steps and walkways', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
+const PAINTS = { brick: 'Brick', entry: 'Front door color', garage: 'Garage door color', frame: 'Windows', frameIn: 'Windows inside', windowTrim: 'Outside window trim color', shingle: 'Roof shingles', roofTrim: 'Roof trim and gutters', walk: 'Porches, steps and walkways', columns: 'Porch column color', walls: 'Inside walls', cabinets: 'Kitchen cabinets', floor: 'Hardwood floor' };
 const BOARD_WIDTHS = [[2.25, '2¼'], [3.25, '3¼'], [4, '4'], [5, '5'], [6, '6'], [6.5, '6½'], [7, '7'], [7.5, '7½'], [8, '8'], [9, '9'], [10, '10'], [12, '12']];
 const average = (tones) => `#${tones.reduce((s, h) => s.add(new THREE.Color(h)), new THREE.Color(0)).multiplyScalar(1 / tones.length).getHexString()}`;
 const swatch = (c) => c.hex ?? average(c.tones);
@@ -74,18 +74,14 @@ const colorOptions = (all, value = (c) => all.indexOf(c)) => {
 };
 const tint = (name, c) => $('#panel').style.setProperty(`--${name}`, swatch(c)); // colors in the section headings
 const roofed = (c, s = state) => (c.roof && s.colors.roofTrim ? { ...c, hex: COLORS.roofTrim[s.colors.roofTrim].hex } : c); // what follows the roof trim
-let lastFire = '';
 function paint(part, i) {
   redraw(); state.colors[part] = i; let c = COLORS[part][i]; const house = COLORS.brick[state.colors.brick], bricks = allBrick(state.options.windowTrim), trim = part === 'windowTrim';
-  const skin = (e) => (state.options.siding === 'brick' ? e : { ...e, siding: state.options.siding.replace('Stone', ''), hex: swatch(e) });
-  if (part === 'brickFire') c = c.suits ? fireBrick(house) : c.house ? skin(house) : c;
   if (c.suits) { const name = trim ? trimColor(state.options.windowTrim) : COLUMN_COLORS[state.options.columnStyle]; c = trim && bricks ? house : COLORS[part].find((e) => e.name === name) ?? COLORS[part].find((e) => e.roof); }
   if (part === 'frameIn') { const on = state.options.twoTone; $('#frameIn-row').hidden = $('#now-frameIn').hidden = !on; if (!on) c = COLORS.frame[state.colors.frame]; }
-  c = roofed(c); const fire = part === 'brickFire' && JSON.stringify(c), same = fire && fire === lastFire; if (fire) lastFire = fire; // most brick changes leave the fireplace as it is
-  if (!same) materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : part === 'brick' ? skin(c) : part === 'shingle' ? { ...c, metal: state.options.roofing } : c);
+  c = roofed(c); materials.paint(part, part === 'floor' ? { ...c, width: state.floorWidth } : trim ? { ...c, house, bricks } : part === 'brick' && state.options.siding !== 'brick' ? { ...c, siding: state.options.siding.replace('Stone', ''), hex: swatch(c) } : part === 'shingle' ? { ...c, metal: state.options.roofing } : c);
   if (part === 'brick') $('#brick-row span').textContent = state.options.siding === 'brick' ? 'Brick' : 'Siding'; if (part === 'shingle') $('#shingle-row span').textContent = state.options.roofing === 'shingles' ? 'Roof shingles' : 'Roof color';
   $(`#${part}`).value = i; $(`#${part}-swatch`).style.background = swatch(c); tint(part, c);
-  if (part === 'brick') { paintDormers(); paint('brickFire', state.colors.brickFire ?? 0); paint('windowTrim', state.colors.windowTrim ?? 0); }
+  if (part === 'brick') { paintDormers(); paint('windowTrim', state.colors.windowTrim ?? 0); }
   if (part === 'frame') { $('#frame-row span').textContent = state.options.twoTone ? 'Windows outside' : PAINTS.frame; paint('frameIn', state.colors.frameIn ?? 0); }
   if (part === 'roofTrim') { paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
 }
@@ -282,16 +278,13 @@ function drawLabels() {
   for (const s of old.values()) { s.removeFromParent(); s.material.map.dispose(); s.material.dispose(); }
 }
 
-function countBricks() {
-  const wall = bricks(house, state.options, !COLORS.brickFire[state.colors.brickFire].house); $('#bricks').innerHTML = `<tr><th scope="row">Estimate</th><td>${Math.round(wall.area).toLocaleString('en-US')} sq ft</td><td>${wall.count.toLocaleString('en-US')}</td></tr>`;
-}
 function rebuild() {
   waiting = false; house.update({ ...state.options, walk: walk.on }, state.roofAngle, state.maxHeight);
   refresh(); drawMarks();
   const { cellar } = house.plan, area = [...house.plan.living, cellar.living].map(Math.round), windows = [...house.plan.windows, cellar.windows], sum = (list) => list.reduce((n, v) => n + v, 0);
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['First + second', area[0] + area[1], windows[0] + windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
-  countBricks();
+  const wall = bricks(house, state.options); $('#bricks').innerHTML = `<tr><th scope="row">Estimate</th><td>${Math.round(wall.area).toLocaleString('en-US')} sq ft</td><td>${wall.count.toLocaleString('en-US')}</td></tr>`;
   const stone = stones(house, state.options); $('#stones').parentNode.hidden = !stone.length; $('#stones').innerHTML = stone.map(({ style, area: a, count }) => `<tr><th scope="row">${STYLES[style].name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td><td>${count.toLocaleString('en-US')}</td></tr>`).join('');
   const laid = flooring(house); $('#floors').innerHTML = [['Hardwood', laid.hardwood], ['Bathroom tile', laid.bath], ['Other tile', laid.tile], ['Basement vinyl', laid.vinyl]].map(([name, a]) => `<tr><th scope="row">${name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td></tr>`).join('');
   const { roof, buildings, hard, front } = coverage(house);
@@ -478,7 +471,7 @@ function ui() {
     const t = e.target; if (t.id === 'designName') return; removed = null;
     if (t.id === 'design') pickDesign(t.selectedOptions[0].design);
     if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
-    if (t.dataset.paint) paint(t.dataset.paint, +t.value); if (t.id === 'brickFire') countBricks();
+    if (t.dataset.paint) paint(t.dataset.paint, +t.value);
     if (t.dataset.dormer) setDormer(t.dataset.dormer, t.value);
     if (t.dataset.dormerColor) { setDormerColor(t.dataset.dormerColor, t.value); paintDormers(); }
     if (t.id === 'dormer-look' && t.value) setLook(t.value);
@@ -553,6 +546,6 @@ function stopWalk() {
 const shared = settings.shared(location.hash); if (shared) history.replaceState(null, '', location.pathname + location.search); // so a refresh keeps what is changed next
 addEventListener('hashchange', () => { if (settings.shared(location.hash)) location.reload(); }); // a link pasted into an open page
 ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
-for (const p of Object.keys(PAINTS)) if (!['windowTrim', 'brickFire', 'frameIn'].includes(p)) paint(p, state.colors[p]); // the brick and the windows paint these
+for (const p of Object.keys(PAINTS)) if (!['windowTrim', 'frameIn'].includes(p)) paint(p, state.colors[p]); // the brick and the windows paint these
 designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
 window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, house };

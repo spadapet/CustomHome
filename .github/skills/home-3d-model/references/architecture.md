@@ -299,7 +299,6 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 
 - Window and patio door frames are `frame` outside and `frameIn` inside, split at the middle of the glass (`PANE` in `plan.js`), with grid bars on both
   sides (`BARS`). `paint('frame')` paints both the same unless `twoTone` is on, so switching it needs no rebuild.
-- The fireplace bump-out is `brickFire` (`fireBrick` is the fireplace inside). `paint('brick')` repaints it, and `fireBrick()` in `colors.js` picks its color.
 
 ## Page (`main.js`, `template.html`)
 

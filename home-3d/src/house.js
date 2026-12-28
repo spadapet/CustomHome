@@ -344,7 +344,7 @@ export function createHouse(materials) {
     B.section('porch', [o.roofing, o.siding, size], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.
-      B.box('f1', 'brickFire', -0.17, 0.1, HEARTH - 3, HEARTH + 3, B.skirt ? SKIRT - 0.1 : GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.24, 0.1, HEARTH - 3.07, HEARTH + 3.07, 8.2, 8.36); if (B.skirt) B.box('f1', 'ashlar', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT);
+      B.box('f1', 'brick', -0.17, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.24, 0.1, HEARTH - 3.07, HEARTH + 3.07, 8.2, 8.36); if (B.skirt) B.box('f1', 'ashlar', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT);
       hipped(B, [37.97, 56.47], 11.5, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
     B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';

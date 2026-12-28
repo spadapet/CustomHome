@@ -239,10 +239,6 @@ All of them share the same 47 paints and 29 woods, after any colors made for tha
 such as real brick blends or Sherwin-Williams wall paints. Brick, stone, slate, shingles and the
 porch and walkway take a wood's color without grain ("Wood colors"), and so does stucco.
 
-Outside fireplace brick: the owner wanted the bump-out on the left wall in a different brick, with its own color. "Suits the house" picks one
-that stands out: Rustic brown on Sand, Tan on red, Charcoal on white and light gray, Medium gray on charcoal. It is brick on a house
-with siding too, and the brick estimate counts it there. "Same as the house" is the old look.
-
 Design list, as asked: above all the sections, one choice sets everything; a large set such
 as a talented designer would pick; the owner saves the present choices under a name and
 removes only his own. Chosen here: 52 in 8 groups, the first one, Blueprint, being the
@@ -450,7 +446,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, loft game table,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
