@@ -15,7 +15,7 @@ import { HARDWARE } from './hardware.js';
 import { LIGHT_STYLES } from './lights.js';
 import { NUMBER_PLACES } from './housenumber.js';
 import { DRESSING, LOOKS, STYLES } from './dormers.js';
-import { DESIGNS, OPENING } from './designs.js';
+import { DESIGNS, OPENING, opening as chosen } from './designs.js';
 import { parse } from './arrange.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { PRODUCTS } from './products.js';
@@ -176,11 +176,17 @@ const shared = COLORS.entry, isShared = (c) => shared.some((s) => s.name === c.n
 const own = (lists) => table(['List', 'First color, the default', 'Colors of its own, besides the shared ones'], Object.entries(lists).map(([k, all]) => [k, all[0].name, all.filter((c) => !isShared(c)).map(shade).join('; ') || 'none']));
 
 const setting = ([k, v]) => `${k} = ${v}`;
+// The house with every option at its default beside the owner's own choices: amounts, and the rooms whose size is not the same.
+function compare(drawn, own) {
+  const sq = (v) => `${Math.round(v).toLocaleString('en-US')} sq ft`, part = (c) => `${num(c.share * 100)}% (limit ${num(c.limit * 100)}%)`, up = ({ P }) => P.living.reduce((n, v) => n + v, 0), size = (r) => r?.plan || 'none';
+  const rows = [['First and second floor living area', (m) => sq(up(m))], ['Finished basement', (m) => sq(m.P.cellar.living)], ['Lot covered by buildings', (m) => part(m.cover.buildings)], ['Lot covered by roofs and paving', (m) => part(m.cover.hard)], ['Front yard paved', (m) => part(m.cover.front)]];
+  return table(['What', 'Every option at its default', 'Custom home'], [...rows.map(([name, of]) => [name, of(drawn), of(own)]), ...drawn.rooms.map((r) => [r.name, size(r), size(own.rooms.find((q) => q.name === r.name))]).filter(([, a, b]) => a !== b)]);
+}
 const RANGES = [['mud', [72, 78, 84, 96]], ['dine', [0, 6, 18, 36]]];
 
 // Every table by its name in house-design.md.
 function tables() {
-  const m = measure(), { P } = m, choices = defaults();
+  const m = measure(), { P } = m, choices = defaults(), custom = measure(chosen(defaults()));
   const box = ({ min, max }) => [span(min.x + 28, max.x + 28), span(min.z + 26, max.z + 26), span(min.y, max.y)];
   const share = (c) => [num(c.share * 100), num(c.limit * 100)];
   return {
@@ -195,6 +201,7 @@ function tables() {
       ['First floor living area', `${Math.round(P.living[0])} sq ft`], ['Second floor living area', `${Math.round(P.living[1])} sq ft`], ['Finished basement', `${Math.round(P.cellar.living)} sq ft`], ['Unfinished basement', `${Math.round(P.cellar.unfinished)} sq ft`],
       ['Windows on the first floor, second floor and in the basement', [...P.windows, P.cellar.windows].join(', ')], ['Hardwood', `${Math.round(m.flooring.hardwood)} sq ft`], ['Bathroom tile', `${Math.round(m.flooring.bath)} sq ft`], ['Other tile', `${Math.round(m.flooring.tile)} sq ft`], ['Luxury vinyl in the basement', `${Math.round(m.flooring.vinyl)} sq ft`],
     ]),
+    custom: compare(m, custom),
     coverage: table(['Share of the lot', 'Now, %', 'Limit, %'], [['Buildings', ...share(m.cover.buildings)], ['Roofs and paving (impervious)', ...share(m.cover.hard)], ['Paving in the front yard', ...share(m.cover.front)]]),
     rooms: [1, 2, 0].map((n) => `### ${FLOORS[n]}\n\n${table(['Room', 'Name on the plan', 'A point in it (x, y)', 'Clear width (x)', 'Clear depth (y)', 'Area', 'Printed size'], m.rooms.filter((r) => r.floor === n).map((r) => { const same = (q) => q.floor === n && q.label === r.label && q.plan === r.plan, l = P[`rooms${n}`].filter((q) => q[0] === r.label && q[3] === r.plan)[m.rooms.filter(same).indexOf(r)]; return [r.name, r.label, l ? `${num(l[1])}, ${num(l[2])}` : '', feet(r.wide), feet(r.long), `${Math.round(r.area)} sq ft`, r.plan && l ? r.plan : 'none']; }))}`).join('\n\n'),
     walls: [0, 1, 2].map((n) => `### ${FLOORS[n]}\n\n${table(['Wall', 'x', 'y', 'Notes'], wallsOf(P, n).map(([id, w]) => wallRow(id, w)))}`).join('\n\n'),

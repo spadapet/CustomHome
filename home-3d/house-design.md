@@ -1,8 +1,9 @@
 # House design
 
 Everything needed to build this house's 3D model again from nothing: walls, openings, roof, stairs, cabinets,
-furniture positions, site, options, styles, colors and the owner's rules. It describes the house as drawn, and what
-every option changes. The page opens with the owner's own choices, "Custom home" in section 22.
+furniture positions, site, options, styles, colors and the owner's rules. The tables describe the house with every option at
+its default, which is the architect's drawing with the changes in section 3, and what every option changes. The owner's own
+choice, "Custom home", is at the end of section 3. His comments for the architect are in section 27.
 
 This is a design study, not construction drawings. An architect, engineer and builder still have to confirm the
 structure, clearances and code.
@@ -35,6 +36,7 @@ structure, clearances and code.
 24. [The owner's rules](#24-the-owners-rules)
 25. [Removed or rejected](#25-removed-or-rejected)
 26. [Not settled](#26-not-settled)
+27. [The comments for the architect](#27-the-comments-for-the-architect)
 
 ## 1. How to use this file
 
@@ -46,6 +48,9 @@ structure, clearances and code.
   roof (11), porches and garage (12), built-ins (14 to 17), furniture (18), then options, styles and colors
   (4, 9, 20 to 22).
 - Furniture is given as the space it fills and the way it faces. Any reasonable 3D model of that size will do.
+- Other files about this house: `src/` makes the model, `index.html` is the finished page, `../measurements.html` lists the sizes with the
+  owner's choices, and `../architect-comments.html` has his comments on the drawings (section 27). Why things are as they are is in
+  `../.github/skills/home-3d-model/references/design-decisions.md`. The older viewer, `../floor-plan-3d.html`, shows an earlier house.
 
 ## 2. Coordinates and levels
 
@@ -84,8 +89,7 @@ floors have 9 ft ceilings.
 ## 3. The house in short
 
 The model follows the architect's drawings of 12.27.26: three floor plans and four elevations. With every option at its
-default, and in the design named "Blueprint", it is the house as drawn, except that the
-owner had the wide window on the left side of the library removed.
+default, and in the design named "Blueprint", it is the house as drawn, apart from the owner's changes listed below.
 
 A two-story brick house with a finished basement, an attached two-car garage on the right with rooms above it, a
 7:12 roof whose ridges run from side to side with a gable at each end, three brick front gables with a louver vent, a
@@ -117,6 +121,55 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 
 Windows side by side count separately. The first floor's area is the architect's printed 1994 sq ft and the second
 floor's 1983 sq ft, with the options' changes added.
+
+**Changes from the drawings that are always there,** whatever the options:
+
+- **Garage, pantry and mud room:** the garage's rear wall is one straight line with the wall behind the pantry shelves, 13" farther back than drawn.
+  The pantry shelves span the whole pantry. The mud room has no closet, only a stack of shelves and a rod for jackets. The right side window of the
+  prep kitchen moved about 8" toward the rear to fit, and the basement wall below moved with the garage's.
+- **Library:** no window on the left side.
+- **Guest rooms:** the laundry closet is 3 ft x 3 ft (drawn 3'-4" x 3'-10") with louvered doors, the walk-in closet is 5 ft deep (drawn 3'-10"),
+  the bedroom's door is 10" nearer the laundry, the toilet room has a pocket door, and the shower a built-in stool.
+- **Basement:** the two small windows on the left are high and short, 10 1/2" tall and all above the ground, without wells. The front is one large storage
+  and furnace room. The drawn posts are not shown.
+- **Outside:** front steps, which the architect does not draw, and gutters.
+
+**The owner's own choice, "Custom home".** The page opens with it, and it comes from the design he saved as "LilaFav1". The exact settings are in
+section 22, and his furniture moves below them. In words:
+
+- **Rooms:** mud room 6" wider (78"), which pushes the kitchen left, and the dining room another 6" left, so 1 ft in all. Bedroom 2 and its closet are 1 ft deeper, with a 9 ft
+  bath. The upstairs laundry is on its rear wall, with a small mechanical room and a large closet for Bedroom 2. Guest rooms as in the list above.
+- **Kitchen:** refrigerator and freezer side by side, ovens at the mud room's end, apron sink.
+- **Basement:** Bedroom 5's window on the garage side, its closet across the front of the room, no window to climb out of in the rec room.
+- **Rear:** patio at ground level with one glass door, a three-part window beside it and no post under the roof.
+- **Front:** porch level with the front door, steps set into it, porch and steps in one aggregate, walk around the porch.
+- **Dormers:** 54°, the right one 45°, faced with smooth stone blocks in Almond, with a vent and Craftsman windows. No part of the roof is over 38 ft above the grass.
+- **Outside colors:** White oak brick, Charcoal brown shingles, Warm white roof trim, Dark bronze window frames inside and out, stone porch columns, Warm gray walks, a Navy
+  arched front door and Ivory plank garage doors. Grids in the windows, and gutters without downspouts.
+- **Inside:** Accessible Beige SW 7036 walls, Natural oak cabinets with fluted pulls, Golden oak floor in 7.5" boards, fireplace in honey stacked stone with an oak mantel.
+- **Off:** deeper dining room, lower stair window, deck above the garage, undermount sink, both other guest layouts, rec room egress window.
+
+<!-- data:custom -->
+
+| What | Every option at its default | Custom home |
+| --- | --- | --- |
+| First and second floor living area | 3,977 sq ft | 3,995 sq ft |
+| Finished basement | 1,532 sq ft | 1,532 sq ft |
+| Lot covered by buildings | 29.47% (limit 30%) | 29.47% (limit 30%) |
+| Lot covered by roofs and paving | 63.34% (limit 60%) | 62.22% (limit 60%) |
+| Front yard paved | 41.47% (limit 35%) | 41.47% (limit 35%) |
+| Family room | 16'-2" x 21'-0" | 15'-2" x 21'-0" |
+| Kitchen | 12'-1" x 20'-11" | 12'-7" x 20'-11" |
+| Prep kitchen and pantry | 15'-5" x 7'-3" | 15'-11" x 7'-3" |
+| Mud room | 6'-0" x 13'-3" | 6'-6" x 13'-3" |
+| Bedroom 2 | 12'-2" x 12'-9" | 12'-2" x 13'-9" |
+| Bath 2 | 5'-0" x 8'-10" | 5'-0" x 9'-0" |
+| Bedroom 2 closet | 5'-0" x 4'-4" | 5'-0" x 7'-4" |
+| Mechanical room | 5'-0" x 6'-2" | 5'-0" x 4'-0" |
+| Bedroom 5 | 13'-1" x 20'-7" | 13'-1" x 15'-6" |
+| Bedroom 5 closet | 9'-2" x 7'-0" | 13'-1" x 4'-8" |
+
+<!-- /data -->
 
 ## 4. Options and sliders
 
@@ -215,7 +268,7 @@ number is a stand-in; the real one is typed in the page and never saved in the p
 
 **Mud room width** (`mud`, 72 to 96 inches) and **dining room moved toward the fireplace** (`dine`, 0 to 36 inches):
 
-- `m = (mud - 72) / 12`, `d = m + dine / 12`, `sink = m + dine / 24`, all in feet. By default all three are 0, as drawn.
+- `m = (mud - 72) / 12`, `d = m + dine / 12`, `sink = m + dine / 24`, all in feet. By default all three are 0, as drawn. In "Custom home" they are 0.5, 1 and 0.75.
 - The wall between kitchen and mud room is at x 39.25 - m to 39.67 - m. The kitchen's island, cooktop and tall
   cabinets move with it. The prep kitchen, its pantry shelves and the mud room get wider by m, and so does the rod for jackets.
 - The dining bump-out is at x 16.5 - d to 31.67 - d. The family room loses that width, and its rear window moves
@@ -2003,7 +2056,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: the mud room's closet, and rugs in the mud room and prep kitchen; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
@@ -2024,11 +2077,14 @@ For the owner:
 - A wall handrail on the upper stairs.
 - The laundry's place on the outside wall. `flipLaundry` moves it to the rear wall, which it shares with Bedroom 2.
 - With `flipLaundry`, whether the heating equipment and the room to service it fit a mechanical room 3'-9" deep, and the dryer vent's longer way out.
+- Cubbies: his comment asks for 16" or wider and ideally five. The model has four of about 14". Wider ones reach closer to the jackets hanging behind them.
+- Where his comments and "Custom home" say different things: see section 27.
 
 For the architect, engineer, builder or city:
 
 - Zone, height limit, setbacks and side yards. Lot coverage is slightly over the limits as drawn (section 13).
-- Basement posts and beams.
+- Basement posts and beams, and what carries the ceiling at the two high windows, which stand in raised pockets of it.
+- The straight wall between garage and pantry: the foundation follows it, which makes Bedroom 5's corner of the basement 13" shorter than drawn.
 - The rear low roofs' slope (about 2:12) needs special care under shingles.
 - A concrete deck over the garage needs its own structure, waterproofing and drainage.
 - Window wells and ways out of the basement. Which door of the front pair is the required exit.
@@ -2040,3 +2096,38 @@ For the architect, engineer, builder or city:
 - Where the drawings disagree, for the architect to settle: the side views draw shingles where the front view and the floor plan show the
   garage's and front porch's roofs with square ends; some window and garage door positions differ between plan and elevation; the
   fireplace bump-out is on the plan but not on the left elevation.
+
+## 27. The comments for the architect
+
+`architect-comments.html`, beside the `home-3d` folder, has the owner's 24 comments on the 12.27.26 drawings, each with its piece of the drawing, and 7 views of the
+model. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
+`architect-comments-save.js`; while those are empty the checkboxes stay hidden. Never write the key anywhere else.
+
+The numbers are the ones on the page. "Custom home" is the owner's own choice in section 3.
+
+| # | What he asks | In the model |
+| --- | --- | --- |
+| 1 | Basement bedroom's egress window on the right side, closet rearranged | Yes, `sideEgress` in Custom home |
+| 2 | Another basement window on the left (north) wall, between the drawn one and the stairs | **No.** The rec room has only the drawn one |
+| 3 | One door to the back porch with windows to the right of it, steps down to a patio at yard level | Yes, `lowPatio` in Custom home. The window is to the door's right as seen from the yard |
+| 4 | Smallest possible back porch post | Custom home has no post there. An engineer has to say whether that works |
+| 5 | Dining room 1 ft to the left, the sink counter stretching with it | Yes: `mud` 78 and `dine` 6 in Custom home |
+| 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, `fridgePair` in Custom home |
+| 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, `mud` 78 in Custom home |
+| 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | **Differs.** It is `guestSuite`, which is off in Custom home |
+| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet, 21" shelves. The wall is 13" farther back, from his later sketch. Four cubbies of about 14" |
+| 10 | Hardwood in all bedrooms, no carpet | Yes upstairs and in the guest room. Bedroom 5 in the basement has vinyl that looks like it |
+| 11 | Should the plan show stone at Bedroom 4's front? | A question about the drawing. The model's dormers are faced with stone in Custom home |
+| 12 | Front steps out from the porch and wider, overlapping the columns | **Differs.** In Custom home they are cut into the porch (`insetSteps`), and always as wide as the front door, 5'-6", between the columns |
+| 13 | Stone instead of brick on the dormers | Yes in Custom home |
+| 14 | Arched front doors without a separate window, to be chosen later | Yes, `arched` in Custom home |
+| 15 | Stone base all the way around the house | **No.** Only the two sidings with a stone base have one, not brick |
+| 16 | Office window at normal height, for desks | **Differs.** The library's side window is gone altogether |
+| 17 | Family room's side window nearest the back porch centered on its piece of wall | **No.** It is where the plan draws it, about 1 ft too close to the fireplace |
+| 18 | Dormers at 16:12, which is 53° | Nearly: 54° in Custom home, with the right one at 45° |
+| 19 | Closets of Bedrooms 3 and 4 the same size | **No.** As drawn, 5'-6" and 4'-7" deep |
+| 20 | Bedroom 2's rear wall out 1 ft, its bath 9 ft | Yes, `deepBed2` in Custom home |
+| 21 | A window in Bedroom 2's bath | **No** |
+| 22 | No high window in Bedroom 4 | **No.** It is still there, as drawn |
+| 23 | No high window above the master bed | **No.** It is still there, as drawn |
+| 24 | Laundry on the inside wall, small mechanical room, largest closet for Bedroom 2 | Yes, `flipLaundry` in Custom home |
