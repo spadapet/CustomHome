@@ -15,7 +15,7 @@ test('The security cameras see a person almost anywhere on the lot, except besid
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const half = angle => Math.tan((angle * Math.PI) / 360), dot = (a, b) => a.reduce((n, v, i) => n + v * b[i], 0);
   for (const choice of [{}, { lowPatio: true }]) {
-    house.update({ ...defaults(), ...choice }, 30, 38);
+    house.update({ ...defaults(), ...choice }, 45, 38);
     // A camera does not block its own view.
     for (const g of Object.values(house.groups)) g.remove(...g.children.filter(m => m.name.startsWith('cameras')));
     const solid = new Solid(), { d, dz } = house.plan;

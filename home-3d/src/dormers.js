@@ -271,7 +271,7 @@ function pediment(p) {
   p.both((s) => p.bar(TRIM, [s * a, z + w / 2], [0, z + rise + w / 2], w, -0.02, 0.4));
 }
 
-// Gable ornament. Sizes follow the gable, which gets shorter with the roof angle.
+// Gable ornament. Sizes follow the gable, which gets shorter with the dormer angle.
 function decorate(p, { W, slope, apex, tall, F }, out, d, i) { // F: just behind the front edge boards
   const reach = (z) => (apex - z) / slope, k = Math.min(1, tall / 9.7), z0 = Z2 + tall * 0.38, face = out + 0.02;
   if (d.decor === 'truss' || d.decor === 'arch') {

@@ -31,7 +31,7 @@ test('The stairs lead from the first floor to the basement and back', options, a
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { FLOOR0 }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  house.update({ ...defaults(), walk: true }, 30, 38);
+  house.update({ ...defaults(), walk: true }, 45, 38);
   const solid = new Solid();
   solid.build(house.groups);
   const walk = (points, z) => {
@@ -54,7 +54,7 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
   // From each place to the foot of the right pair of glass doors. The table and chairs stand against the left pair.
   const starts = [[26, -7.4, 13, -7.4], [8, -18, 11.7, -9.5], [-5, -8, 11.7, -9.5]];
   const climbs = (lowPatio) => {
-    house.update({ ...defaults(), walk: true, lowPatio }, 30, 38);
+    house.update({ ...defaults(), walk: true, lowPatio }, 45, 38);
     const solid = new Solid();
     solid.build(house.groups);
     return starts.map(([x, y, u1, v1]) => {
@@ -67,7 +67,7 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
 
   // Nothing stands where the working doors swing, however far the dining room is moved over.
   for (const [mud, dine, near] of [[72, 0, true], [78, 6, true], [96, 0, true], [96, 36, false]]) {
-    house.update({ ...defaults(), mud, dine }, 30, 38);
+    house.update({ ...defaults(), mud, dine }, 45, 38);
     const { ops: [{ a, b, set }] } = house.plan.ext1[1], from = set == null ? a : (a + b) / 2, leaf = (b - a) / 4 + 0.1, box = new THREE.Box3();
     assert.equal(set != null, near, `mud room ${mud}, dining room ${dine}`);
     for (const m of house.groups.furn.children.filter(({ name }) => /^(patio furniture|shoe bench)/.test(name))) {
@@ -84,7 +84,7 @@ test('The front steps lead to the door, on the porch\'s edge or set into it, wit
   assert.equal(PORCHES, -0.5); assert.ok(FLUSH < 0 && FLUSH > -0.05, 'the porch is not level with the front door');
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   for (const chosen of [{}, { flushPorch: true }, { insetSteps: true }, { flushPorch: true, insetSteps: true }, { insetSteps: true, wrapWalk: false }, { columnStyle: 'taperStone', columnSize: 'grand' }, { columnStyle: 'taperStone', columnSize: 'grand', insetSteps: true, wrapWalk: false }]) {
-    house.update({ ...defaults(), walk: true, ...chosen }, 30, 38);
+    house.update({ ...defaults(), walk: true, ...chosen }, 45, 38);
     const solid = new Solid(), porch = chosen.flushPorch ? FLUSH : PORCHES;
     solid.build(house.groups);
     for (const x of [14.6, 16.6, 18.6]) {
@@ -130,7 +130,7 @@ test('"Doors open" opens one office door flat against the wall, clear of the des
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // Corners of the door leaves in the office, in plan feet. The wall's face is at x = 13.17, and the opening is y = 41.91 to 47.25.
   const corners = doors => {
-    house.update({ ...defaults(), doors }, 30, 38); const found = [];
+    house.update({ ...defaults(), doors }, 45, 38); const found = [];
     for (const m of house.groups.f1.children) if (m.name.startsWith('doors 1')) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; if (x > 9 && x < 13.6 && y > 38.1 && y < 51) found.push([x, y]); } }
     return found;
   };
@@ -146,7 +146,7 @@ test('The steam shower is closed all around, and its door opens out far enough t
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { openDoor }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('doors.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  house.update({ ...defaults(), walk: true }, 30, 38);
+  house.update({ ...defaults(), walk: true }, 45, 38);
   const solid = new Solid(), [x1] = STEAM.x, [y1] = STEAM.y, middle = (STEAM.door[0] + STEAM.door[1]) / 2; solid.build(house.groups);
   for (let x = x1 - 2; x < x1 + 2; x += 0.1) assert.ok(solid.free(x, middle, solid.floor(x, middle, FLOOR2)), `the way in is blocked at ${x.toFixed(1)}`);
 
@@ -160,7 +160,7 @@ test('The steam shower is closed all around, and its door opens out far enough t
   const ray = new THREE.Raycaster(), hit = (x, y, z, way) => { ray.set(new THREE.Vector3(x - 28, FLOOR2 + z, y - 26), new THREE.Vector3(0, way, 0)); return ray.intersectObjects(['furn2', 'lids'].map(g => house.groups[g])).map(h => h.object.name.split(': ')[1]); };
   for (const walk of [true, false]) {
     const top = STEAM.high - (walk ? 0.35 : 0); // the ceilings of a walk hang a little lower
-    house.update({ ...defaults(), walk }, 30, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
+    house.update({ ...defaults(), walk }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
     for (let z = STEAM.doorTop + 0.05; z < top - 0.05; z += 0.05) { ray.set(new THREE.Vector3(x1 + 1 - 28, FLOOR2 + z, middle - 26), new THREE.Vector3(-1, 0, 0)); assert.ok(ray.intersectObject(house.groups.f2).concat(ray.intersectObject(house.groups.furn2)).some(h => h.distance < 1.05), `steam gets out over the door at ${z.toFixed(2)}`); }
     for (const x of [x1 + 0.1, STEAM.x[1] - 0.1]) for (const y of [y1 + 0.1, STEAM.y[1] - 0.1]) assert.equal(hit(x, y, 7.2, 1)[0], 'wallTile', `no tile overhead at ${x}, ${y}`);
     // Tile and glass go all the way up to it, with no bare wall.

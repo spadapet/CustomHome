@@ -74,9 +74,9 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   <table class="more" hidden><thead><tr><th scope="col">Dormer stone</th><th scope="col">Wall area</th><th scope="col">With 10% extra</th></tr></thead><tbody id="stones"></tbody></table>
   <table id="lot" class="more"><thead><tr><th scope="col">Lot coverage</th><th scope="col">Area</th><th scope="col">Share</th><th scope="col">Limit</th></tr></thead><tbody id="cover"></tbody></table>
   </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path id="roofIcon" style="fill:var(--shingle)"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
-  <label class="field"><span>Roof angle <output id="angleOut"></output></span><input type="range" id="roofAngle" min="20" max="60" step="1" value="30"></label>
-  <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="45" step="1" value="38"></label>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path style="fill:var(--shingle)" d="M4 16l8-4.7 8 4.7z"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
+  <label class="field"><span>Dormer angle <output id="angleOut"></output></span><input type="range" id="dormerAngle" min="20" max="60" step="1" value="45"></label>
+  <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="38"></label>
   <button data-reset="roof" aria-label="Reset roof">Reset</button>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--gable)" d="M3 12l9-9 9 9z"/><path style="fill:var(--dormer)" d="M5 12h14v9H5z"/><path style="fill:var(--frame)" d="M9 14.5h6V19H9z"/></svg><h2>Dormers</h2><span class="now" id="now-dormers"></span></summary><div id="dormers"></div></details>

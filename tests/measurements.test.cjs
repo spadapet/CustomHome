@@ -137,7 +137,7 @@ test('The house, porch and fence stay on the lot, and the driveway reaches the s
   assert.deepEqual([LOT.right - LOT.left, LOT.front - LOT.back], [75, 130]);
   assert.ok(STRIP.outer.left > LOT.left && STRIP.outer.right < LOT.right && STRIP.outer.back > LOT.back);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  house.update({ ...defaults() }, 30, 38);
+  house.update({ ...defaults() }, 45, 38);
   const box = new THREE.Box3(), named = (part) => house.groups.base.children.filter((m) => m.name.startsWith(part));
   for (const m of named('yard')) box.expandByObject(m);
   assert.ok(Math.abs(box.max.z + 26 - STREET.walk[0]) < 0.01, 'the driveway ends at the sidewalk');
@@ -158,7 +158,7 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
 });
 
-test('The roof is 7 in 12 to the drawn height, and a steeper one keeps its angle up to a gentle top under the height limit', options, async () => {
+test('The dormer angle changes only the three front gables, and the main roof stays 7 in 12 with a gentle top under the height limit', options, async () => {
   const [{ GRADE }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();
   const build = (angle, limit) => {
@@ -166,30 +166,33 @@ test('The roof is 7 in 12 to the drawn height, and a steeper one keeps its angle
     const mesh = house.groups.roof.children.find((m) => m.name === 'roof: shingle'); mesh.updateMatrixWorld(true);
     const height = (x, y) => { ray.set(new THREE.Vector3(x - 28, 99, y - 26), new THREE.Vector3(0, -1, 0)); return 99 - ray.intersectObject(mesh)[0].distance; };
     const slope = (x, y) => (Math.atan(height(x, y + 1) - height(x, y)) * 180) / Math.PI; // of the back, which has no gables
-    return { top: house.ridge - GRADE, main: [slope(16, 0), slope(16, 22)], wing: [slope(48, 12), slope(48, 18)], height };
+    return { top: house.ridge - GRADE, main: [slope(16, 0), slope(16, 22)], wing: [slope(54, 12), slope(54, 18)], height,
+      gables: [[6.955, 52], [26.21, 52], [44.46, 33]].map(([x, y]) => (Math.atan(height(x - 1, y) - height(x - 2, y)) * 180) / Math.PI) };
   };
-  const drawn = build(30, 38), pitch = (Math.atan(7 / 12) * 180) / Math.PI;
+  const drawn = build(45, 38), pitch = (Math.atan(7 / 12) * 180) / Math.PI;
   assert.ok(Math.abs(drawn.top - 37.58) < 0.1, `ridge ${drawn.top}`);
   for (const a of [...drawn.main, ...drawn.wing]) assert.ok(Math.abs(a - pitch) < 0.1, `slope ${a}`);
   // Three ridges, each lower than the one to its left, with one plane behind the first two.
   const ridges = [[10, 26.085], [36, 16.415], [54.5, 22.165]].map(([x, y]) => drawn.height(x, y));
   assert.ok(ridges[0] - ridges[1] > 5 && ridges[1] - ridges[2] > 3, `ridges ${ridges}`);
   assert.ok(Math.abs(drawn.height(30, 8) - drawn.height(36, 8)) < 0.01);
-  for (const [angle, limit] of [[54, 34], [60, 34], [54, 38]]) {
-    const { top, main, wing } = build(angle, limit);
-    assert.ok(Math.abs(top - limit) < 0.01 && Math.abs(main[0] - angle) < 0.1 && Math.abs(main[1] - 14.04) < 0.1, `main roof ${main} at ${angle}`);
-    assert.ok(Math.abs(wing[0] - angle) < 0.1 && wing[1] <= angle + 0.1, `wing ${wing}`);
+  for (const angle of [20, 30, 45, 60]) {
+    const { top, main, wing, gables } = build(angle, 38);
+    assert.deepEqual([top, main, wing], [drawn.top, drawn.main, drawn.wing], `main roof at ${angle}`);
+    for (const a of gables) assert.ok(Math.abs(a - angle) < 0.1, `gables ${gables} at ${angle}`);
   }
+  const low = build(45, 34);
+  assert.ok(Math.abs(low.top - 34) < 0.01 && Math.abs(low.main[0] - pitch) < 0.1 && Math.abs(low.main[1] - 14.04) < 0.1, `main roof ${low.main} under 34 ft`);
 });
 
 test('The front gables run into the roof behind them with no opening beside them, at any slope', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), ray = new THREE.Raycaster(); // faces show from one side only, as in the page
-  for (const [angle, limit] of [[30, 38], [45, 38], [54, 34], [60, 38]]) {
+  for (const [angle, limit] of [[20, 38], [45, 38], [54, 34], [60, 30], [60, 38]]) {
     house.update(defaults(), angle, limit);
     const meshes = house.groups.roof.children.filter((m) => m.name === 'roof: shingle'); for (const m of meshes) m.updateMatrixWorld(true);
     const open = [];
-    for (const [x1, x2, front] of [[-0.3, 33.2, 53], [37.8, 56.3, 33.6]]) for (let x = x1; x < x2; x += 0.25) for (let y = front - 6; y < front; y += 0.25) { ray.set(new THREE.Vector3(x - 28, 60, y - 26), new THREE.Vector3(0, -1, 0)); if (!ray.intersectObjects(meshes).length) open.push([x, y]); }
+    for (const [x1, x2, front] of [[-0.3, 33.2, 53], [37.8, 56.3, 33.6]]) for (let x = x1; x < x2; x += 0.25) for (let y = front - 14; y < front; y += 0.25) { ray.set(new THREE.Vector3(x - 28, 60, y - 26), new THREE.Vector3(0, -1, 0)); if (!ray.intersectObjects(meshes).length) open.push([x, y]); }
     assert.deepEqual(open, [], `open roof at ${angle} degrees`);
   }
 });
@@ -201,7 +204,7 @@ test('Everything flat outdoors is counted as paving or known not to be', options
   const other = /^((street|lot line|fence|gates|cans|firewood|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|yard: ashlar(Joint|Stone)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
   const flat = ({ geometry }) => { const p = geometry.attributes.position.array; let sum = 0; for (let i = 0; i < p.length; i += 9) sum += Math.max(0, (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2])) / 2; return sum; };
   for (const chosen of [{}, { lowPatio: true, sideEgress: true, recEgress: true, dining: true }]) {
-    house.update({ ...defaults(), ...chosen }, 30, 38);
+    house.update({ ...defaults(), ...chosen }, 45, 38);
     const names = [...house.groups.base.children, ...house.groups.site.children].filter((m) => m.geometry && flat(m) > 2).map((m) => m.name);
     assert.ok(names.filter((name) => PAVING.test(name)).length >= 6);
     assert.deepEqual(names.filter((name) => !PAVING.test(name) && !other.test(name)), [], 'not in the impervious coverage');
@@ -212,7 +215,7 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   const [{ dimensions }, { feet }, THREE, { createHouse, defaults }] = await Promise.all([load('dimensions.js'), load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const sizes = (chosen) => {
-    house.update({ ...defaults(), ...chosen }, 30, 38);
+    house.update({ ...defaults(), ...chosen }, 45, 38);
     return Object.fromEntries(Object.entries(dimensions(house)).map(([view, { below }]) => [view, below.map(({ at, half }) => at.slice(1).map((q, i) => feet(q - at[i], half)).join(' '))]));
   };
   const plain = sizes({});

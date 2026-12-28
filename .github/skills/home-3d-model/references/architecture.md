@@ -93,11 +93,12 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   undermount, fridgePair, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
-- Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They rise at the chosen angle from both eaves. When that would pass
+- Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass
   the height limit they bend at `knee`, and a 3:12 top goes on to the ridge at the limit. The wing over the garage has its own lower ridge. `frontGable` draws
   the three front ones and their valleys.
 - Low roofs: `porch`, `shed` (garage), `hipped` (rear and `diningRoof`) and `deck`.
-- A front gable rises 12:12, or at the chosen slope if that is steeper, but no more than lets its ridge meet the roof behind it. An angle or height change
+- `dormerAngle` is the slope of the three front gables only, up to the top of the main roof. Past 45 degrees the laundry one tops the wing's ridge and
+  ends there in a hip. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
   not redraw. The porch, garage, dining room and other low roofs keep their own
@@ -302,7 +303,7 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 
 ## Page (`main.js`, `template.html`)
 
-- `state` holds options, colors, dormer colors, level, view, roofAngle,
+- `state` holds options, colors, dormer colors, level, view, dormerAngle,
   maxHeight, floorWidth, labels, furniture and grid. `settings.js` saves what differs from
   the defaults in `localStorage` (`home3d`) after every click and change, house colors by
   name. The camera angle, open sections and a walk are not saved. A new default does not

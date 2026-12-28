@@ -15,7 +15,7 @@ test('The window grid option adds bars to the windows upstairs and downstairs an
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // Points of the window frames and glass doors, by section, that lie within a box in plan.
   const size = (grids, [x1, x2, y1, y2] = [-99, 99, -99, 99]) => {
-    house.update({ ...defaults(), deck: true, grids }, 30, 38);
+    house.update({ ...defaults(), deck: true, grids }, 45, 38);
     return ['walls 0', 'walls 1', 'walls 2', 'doors 1', 'doors 2'].map(name => house.groups[`f${name.at(-1)}`].children.filter(m => m.name === `${name}: frame`).reduce((sum, m) => {
       const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; if (x > x1 && x < x2 && y > y1 && y < y2) sum++; } return sum;
     }, 0));
@@ -31,7 +31,7 @@ test('Only the lower half of the master bath window is frosted, as drawn or tall
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   for (const [bathWindow, high] of [[false, 4.25], [true, 4.84]]) {
-    house.update({ ...defaults(), bathWindow }, 30, 38);
+    house.update({ ...defaults(), bathWindow }, 45, 38);
     const spans = name => house.groups.f2.children.filter(m => m.name === name).map(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; });
     const [box, ...more] = spans('walls 2: frosted');
     assert.equal(more.length, 0);

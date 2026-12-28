@@ -45,9 +45,11 @@ anything under "Removed or rejected".
 
 ## Outside
 
-- **Roof:** as drawn: 7:12 (30 degrees on the slider), ridges from side to side with a gable at each end, 37'-7" to the top, and a lower ridge over
-  the garage side. Sliders: 20 to 60 degrees and 30 to 38 ft. Shingles to start; metal everywhere or only on the low roofs is
-  a choice. Where a steeper choice would pass the height limit, the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
+- **Roof:** as drawn: 7:12 (30 degrees), ridges from side to side with a gable at each end, 37'-7" to the top, and a lower ridge over
+  the garage side. Its angle is fixed: the owner wants the angle slider
+  to change the front gables (he calls them dormers) and never the main roof, in the ready-made designs too. Sliders: dormers 20 to 60 degrees, from the
+  drawn 45, and 30 to 38 ft. Shingles to start; metal everywhere or only on the low roofs is
+  a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
   have one slope. The dining room and back porch share one roof, held by a column at the porch's corner.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and

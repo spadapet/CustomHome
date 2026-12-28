@@ -4,7 +4,7 @@
 // SHOTS is an array, or - to read it from standard input. Every field except `at` and `from` is optional,
 // and options, colors and dormer choices carry over to the shots after them:
 //   { "at": [x,y,z], "from": [x,y,z], "fov": 45, "near": 0.2, "level": "all" | "0" | "1" | "2",
-//     "opt": { "deck": true }, "set": { "roofAngle": 60 }, "look": "tudor", "dormer": { "walls": "ledge" },
+//     "opt": { "deck": true }, "set": { "dormerAngle": 60 }, "look": "tudor", "dormer": { "walls": "ledge" },
 //     "colors": { "walls": "Sage" }, "paint": { "brick": 3, "walls": "Sea Salt" }, "design": "Red barn", "name": "caption" }
 // A shot taken while walking has `walk` instead of `at` and `from`:
 //   { "walk": [x,y,z,heading,pitch], "third": true, "keys": ["KeyW"], "ticks": 40 }, plus `at` and `from` to see the person from elsewhere, or `beside` ([x,y,z] from the person's feet)

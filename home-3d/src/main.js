@@ -26,7 +26,7 @@ import { createSettings, stored, store } from './settings.js';
 import { DESIGNS } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', roofAngle: 30, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 45, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -140,7 +140,7 @@ function dormerPanel() {
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
-  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['roofAngle', 'maxHeight'],
+  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   options: ['mud', 'dine', 'fireplace', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
@@ -164,7 +164,7 @@ function apply(paths, saved) {
   const changed = settings.write(paths, saved); showSettings(changed);
   for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', frame: 'options.twoTone', windowTrim: 'options.windowTrim', columns: 'options.columnStyle', brick: 'options.siding', shingle: 'options.roofing' }[p])) paint(p, state.colors[p]);
   if (changed.some((path) => /^(options\.)?dormer/.test(path))) paintDormers();
-  if (changed.length) rebuildSoon(changed.includes('roofAngle') || changed.includes('maxHeight') ? reframe : null);
+  if (changed.length) rebuildSoon(changed.includes('maxHeight') ? reframe : null);
   return changed;
 }
 function reset(section) {
@@ -279,7 +279,7 @@ function drawLabels() {
 }
 
 function rebuild() {
-  waiting = false; house.update({ ...state.options, walk: walk.on }, state.roofAngle, state.maxHeight);
+  waiting = false; house.update({ ...state.options, walk: walk.on }, state.dormerAngle, state.maxHeight);
   refresh(); drawMarks();
   const { cellar } = house.plan, area = [...house.plan.living, cellar.living].map(Math.round), windows = [...house.plan.windows, cellar.windows], sum = (list) => list.reduce((n, v) => n + v, 0);
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['First + second', area[0] + area[1], windows[0] + windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
@@ -291,12 +291,11 @@ function rebuild() {
   $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
   for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
-  const pitch = `${+(Math.tan((state.roofAngle * Math.PI) / 180) * 12).toFixed(1)}:12`;
-  $('#roofAngle').value = state.roofAngle; $('#roofAngle').setAttribute('aria-valuetext', `${state.roofAngle} degrees`);
-  $('#angleOut').textContent = `${state.roofAngle}\u00b0 (${pitch} pitch)`;
+  const pitch = `${+(Math.tan((state.dormerAngle * Math.PI) / 180) * 12).toFixed(1)}:12`;
+  $('#dormerAngle').value = state.dormerAngle; $('#dormerAngle').setAttribute('aria-valuetext', `${state.dormerAngle} degrees`);
+  $('#angleOut').textContent = `${state.dormerAngle}\u00b0 (${pitch} pitch)`;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
-  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.roofAngle}\u00b0, ${state.maxHeight} ft`;
-  $('#roofIcon').setAttribute('d', `M4 16L12 ${(16 - Math.tan((state.roofAngle * Math.PI) / 180) * 8).toFixed(1)}L20 16z`);
+  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.dormerAngle}\u00b0 dormers, ${state.maxHeight} ft`;
 }
 
 function refresh() {
@@ -495,9 +494,9 @@ function ui() {
     let i = t.selectedIndex + step; if (t.options[i]?.hidden) i += step;
     if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
   });
-  for (const id of ['roofAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
+  for (const id of ['dormerAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
     state[id] = +e.target.value;
-    rebuildSoon(reframe);
+    rebuildSoon(id === 'maxHeight' ? reframe : null);
   });
 }
 // Where labels would cover each other, the smaller room's label waits until you zoom in.
