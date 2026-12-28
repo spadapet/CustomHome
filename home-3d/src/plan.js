@@ -153,8 +153,8 @@ export function buildPlan(o) {
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
     ['y', 28.58, 29.0, 29.25, 34.42, [cased(31.75, 34.25)]],
-    ['x', 34.42, 34.83, 20, 32, [door(24.08, 26.75, 'a', 1)]],
-    ['y', 23.0, 23.42, 34.83, 38.26, [cased(35.17, 37.5)]], // the guest laundry, 3 ft x 3 ft
+    ['x', 34.42, 34.83, 20, 32, [door(24.08, 26.75, 'b', 1)]], // opens away from the laundry
+    ['y', 23.0, 23.42, 34.83, 38.26, [{ ...pair(35.17, 37.5, 1), louvers: true }]], // the guest laundry, 3 ft x 3 ft
     ['x', 37.83, 38.26, 20, 23.42],
     ['y', 27.08, 27.5, 34.83, 40.26],
     ['x', 39.83, 40.26, 27.08, 32, [door(27.8, 30.3, 'b', 1)]], // the guest closet, 5 ft deep; its open door stands just clear of the nightstand

@@ -35,13 +35,14 @@ export function openDoor({ leaves }, t) {
   }
 }
 
-// Frame and flat panels of a door, `len` wide. `put` takes a span along the door, a depth from its front, and heights.
-function panels(put, len, z, h, glass) {
-  const w = glass ? 0.25 : Math.min(0.38, len * 0.17), rails = glass ? [[z, z + 0.6], [h - 0.3, h]] : [[z, z + 0.7], [h - 0.42, h]];
+// Frame and flat panels of a door, `len` wide. `put` takes a span along the door, a depth from its front, and heights. `louvers` are slats instead, which let air through to a washer and dryer.
+function panels(put, len, z, h, glass, louvers) {
+  const w = glass ? 0.25 : Math.min(0.38, len * 0.17), rails = glass ? [[z, z + 0.6], [h - 0.3, h]] : louvers ? [[z, z + 0.4], [z + 2.92, z + 3.26], [h - 0.35, h]] : [[z, z + 0.7], [h - 0.42, h]];
   for (const [p, q] of [[0, w], [len - w, len]]) put('leaf', p, q, -0.12, 0, z, h);
   for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);
   for (let i = 1; i < rails.length; i++) {
     const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
+    if (louvers) { const n = Math.round((t - s) / 0.15), p = (t - s) / n; for (let j = 0; j < n; j++) for (const [d, e] of [[0, 0], [0.032, 0.42]]) put('leaf', w, len - w, -0.1 + d, -0.052 + d, s + p * (j + 0.42 - e), Math.min(t, s + p * (j + 1.04 - e))); continue; } // each slat is in two steps, lower in front
     put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
   }
   return w;
@@ -76,7 +77,7 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.hang(place(point(0, flat ? 0.07 : 0)), heading(along.map((v) => v * e)), heading(away), flat ? 175 : 90, open && (flat || !o.only), slant(() => {
-        const w = panels(put, len, z, h, o.glass), k = len - w * 0.5, y = base + HANDLE; hinges(B, group, point, z, h, 0.12);
+        const w = panels(put, len, z, h, o.glass, o.louvers), k = len - w * 0.5, y = base + HANDLE; hinges(B, group, point, z, h, 0.12);
         if (o.pulls) { // square pulls
           for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('bronze', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
           return;

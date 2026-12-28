@@ -494,8 +494,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1i11 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
 | 1i11 | door | y 39.41 to 42.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 1i15 | open doorway | y 31.75 to 34.25 | 2'-6" | 0 | 8 |  |
-| 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
-| 1i17 | open doorway | y 35.17 to 37.5 | 2'-4" | 0 | 8 |  |
+| 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
+| 1i17 | double door | y 35.17 to 37.5 | 2'-4" | 0 | 8 | opens toward the right |
 | 1i20 | door | x 27.8 to 30.3 | 2'-6" | 0 | 8 | hinge at the right end; opens toward the front |
 | 1i22 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i23 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
@@ -939,8 +939,8 @@ The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hoo
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the front wall from the left (15" drawers, 33" and 36" cabinets), then a raised
 folding counter over the two front loaders under the window, wall cabinets beside it. The machines keep their fronts clear and nothing stands on the folding counter. A robot vacuum and mop, the
 same as the pantry's, is docked on the floor at the rear wall, x 45.6. The furnace is in the mechanical room next to it.
-A stacked washer and dryer is also in the guest wing on the first floor, in a 3 ft x 3 ft closet with a 28" wide opening and no door. They stand 3" from the wall for the hoses.
-Bosch asks for at least 24 1/2" of width and 28" of depth for this pair.
+A stacked washer and dryer is also in the guest wing on the first floor, in a 3 ft x 3 ft closet behind a pair of louvered doors in a 28" wide opening. They stand 3" from the wall for the hoses.
+Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for openings at the top and bottom of a closet door. The guest bath's door is hinged on the right, so it opens away from them.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.
 

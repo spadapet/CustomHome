@@ -346,7 +346,7 @@ export function pieces(B, G, base, style) {
     const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); s.round('bronze', -0.2, 0.2, 0.03, 0.06, 3.7, 4.1, 0.02); s.beam('bronze', [0, 0.05, 3.9], [0, 0.2, 3.9], 0.09); s.beam('bronze', [0, 0.18, 3.9], [0.2, 0.18, 3.9], 0.04);
     s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04);
   }
-  function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45 } = {}) {
+  function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45, swing = 100 } = {}) {
     const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; if (name) s.name(name, -e, e, 0, d + (open ? 1.8 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
     if (inside) { // a box with a round hole, and a steel drum behind it
       const g = new THREE.Shape([[-e, 0.05], [e, 0.05], [e, h], [-e, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
@@ -355,7 +355,7 @@ export function pieces(B, G, base, style) {
       s.soft('denim', -0.35, 0.2, 1.1, 2.1, 0.86, 1.15, 0.12, 0.05); s.soft('cream', -0.1, 0.4, 1.3, 2.2, 0.9, 1.2, 0.12, 0.05);
     } else s.round(m, -e, e, 0.05, d, 0.05, h, 0.05);
     s.box('charcoal', 0.07 - e, e - 0.07, d - 0.01, d + 0.012, h - 0.5, h - 0.1); s.box('screen', 0.1, 0.8, d, d + 0.018, h - 0.42, h - 0.18);
-    const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (inside) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; s.works(d, open).side(-0.88, 0.1, 1, door, 100); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
+    const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (inside) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; s.works(d, open).side(-0.88, 0.1, 1, door, swing); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
