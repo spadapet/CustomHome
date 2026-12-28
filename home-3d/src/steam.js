@@ -32,7 +32,7 @@ export function steamShower(B, F) {
   // The main shower's head is in the middle of the end wall. Its handle and shelf are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
   const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, Y2 - 1.6, LEFT);
   r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
-  s.box('quartz', 0.5, 1.4, 0.02, 0.06, 3.9, 5); s.box('slatBack', 0.56, 1.34, 0.05, 0.065, 3.96, 4.94);
+  F.bottleShelf(s, 0.95, 3.9);
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
   const a = spot(X2, STEAM.seat - 0.6, LEFT);
   F.seatShower(a, ...SEATED, 4.45); valve(a, 0.6, 3.85);

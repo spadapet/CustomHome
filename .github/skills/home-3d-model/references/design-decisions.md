@@ -288,6 +288,8 @@ grids and the tall master bath window.
   above the floor, speed oven 42.6" to 62.2". The open microwave door is
   about 43" up; go higher only if the owner asks. Freezer and
   refrigerator are behind oak panels, with the ovens between them as drawn. The owner's `fridgePair` option puts them together.
+- **Dining lights** (`chandeliers.js`): the owner asked for a choice of chandeliers and wants hers high, so the bottom of every style is 6'-6" from the floor, 4 ft over the table. The brass bar with shades is still the default. She also asked for a wall lamp on each side of
+  the big window; they match the ones beside the fireplace.
 - Dining table 6 ft: two chairs on each long side and one at each end, half
   tucked in, set toward the back wall. Side windows centered.
 - Prep kitchen has no microwave; the owner removed it. A 24" three-drawer base
@@ -363,7 +365,8 @@ grids and the tall master bath window.
 - **Guest bath:** the owner asked for a place to sit and a door for the toilet, a pocket door if possible. The wall beside the toilet room is just long enough for a 2'-4" one, which slides to the rear behind the vanity's end, so nothing
   heavy or deep-screwed can go on that wall. The seat was a chair at first, then a built-in stool in the front left corner, which was
   removed. He marked where he wants it: a bench all the way across the rear end, but not a big one, so it is 12" deep. The handle and the hand shower are on the left wall beside it, where he circled,
-  in reach from the bench. The shower head and the bottle shelf stayed on the front wall.
+  in reach from the bench. The shower head stayed on the front wall. She then had the bottle shelf moved from there to the long left wall, between the handle and the head.
+- **Shower bottles** (`bottleShelf` in `pieces.js`): the owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. Every shower has the same slim stone shelf with a rail, and a hook under it.
 - **Wall tile:** in every shower and at the master tub it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.

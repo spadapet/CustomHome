@@ -4,6 +4,7 @@ import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
+import { chandelier, diningLamps } from './chandeliers.js';
 import { snowBlower, sportsRack, washShelves } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
@@ -66,10 +67,9 @@ function first(B, F, P, o) {
       s.beam('mantel', [-1.75, 0, 0.62], [1.75, 0, 0.62], 0.2);
     }));
     for (const [u, v, turn] of chairs) F.chair(tx + u, 1.38 + ty + v, turn); // half of each seat is under the table
-    // Slim brass light over the table.
-    s.round('brass', -0.75, 0.75, -0.14, 0.14, CEIL - 0.08, CEIL, 0.02); for (const u of [-0.6, 0.6]) s.rod('brass', u, 0, 5.62, CEIL - 0.05, 0.022, 8); s.beam('brass', [-2.05, 0, 5.6], [2.05, 0, 5.6], 0.08);
-    for (let i = 0; i < 6; i++) { const u = -1.9 + i * 0.76; s.rod('brass', u, 0, 5.6, 5.76, 0.09); s.lathe('shade', u, 0, 5.74, [[0.24, 0], [0.16, 0.42], [0.155, 0.42], [0.235, 0]]); }
   }, -d);
+  B.section('dining light', [dz, o.chandelier], () => chandelier(spot(24.085, dz - 0.12), o.chandelier), -d);
+  B.section('dining wall lamps', P.ext1.slice(2, 5), () => diningLamps(B, F, P.ext1.slice(2, 5)));
 
   B.section('dining room shades', P.ext1.slice(2, 5), () => {
     const [, , left, rear, right] = P.ext1, [a, b] = [left.ops[0], right.ops[0]], w = rear.ops[0], unit = (w.b - w.a) / w.units, wall = rear.f + 0.58;
@@ -105,7 +105,7 @@ function first(B, F, P, o) {
 
   B.section('guest room', [o.appliances, o.guestSuite, o.guestLong], () => {
     const long = o.guestLong && !o.guestSuite;
-    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.42, REAR, 0.8], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle and hand shower are on the left wall beside it
+    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.42, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
     for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.33, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open through the closet's doorway
     if (o.guestSuite) { // on the right and front walls, clear of the pocket doors
       F.closetCorner(32, 38.83, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.58, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.83, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });

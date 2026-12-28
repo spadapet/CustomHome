@@ -109,8 +109,8 @@ test('The air conditioners have room to breathe and stay clear of the way out of
   for (const { ac } of [side, rear]) assert.ok(ac.wall >= 1 && ac.apart >= 2);
   assert.ok(rear.ac.at[0] - BED_WELL.b >= 1);
   assert.ok(rear.beds.length === 2 && rear.beds.every((wide) => wide > 3));
-  assert.ok(54.6 - rear.beds[1] - rear.ac.end >= 1 - 1e-6);
-  assert.ok(side.ac.at[0] - side.wall >= 1 && 54.6 - side.beds[0] - side.ac.end >= 1 - 1e-6);
+  assert.ok(56 - rear.beds[1] - rear.ac.end >= 1 - 1e-6);
+  assert.ok(side.ac.at[0] - side.wall >= 1 && 56 - side.beds[0] - side.ac.end >= 1 - 1e-6);
   assert.ok(side.beds.length === 1 && side.beds[0] > rear.beds[0] + rear.beds[1] && side.deep > rear.deep + 1);
   assert.ok(side.path >= 3, 'the walkway passes in front of the deeper bed');
 });
@@ -254,7 +254,7 @@ test('Everything flat outdoors is counted as paving or known not to be', options
   const [{ PAVING }, THREE, { createHouse, defaults }] = await Promise.all([load('coverage.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // Off the lot, or standing on ground that is counted by itself, or planted. Add new paving to PAVING in coverage.js, and anything else here.
-  const other = /^((street|lot line|fence|gates|cans|firewood|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|yard: ashlar(Joint|Stone)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
+  const other = /^((street|lot line|fence|gates|cans|firewood|ball locker|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|yard: ashlar(Joint|Stone)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
   const flat = ({ geometry }) => { const p = geometry.attributes.position.array; let sum = 0; for (let i = 0; i < p.length; i += 9) sum += Math.max(0, (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2])) / 2; return sum; };
   for (const chosen of [{}, { lowPatio: true, sideEgress: true, recEgress: true, dining: true }]) {
     house.update({ ...defaults(), ...chosen }, 45, 38);
@@ -295,7 +295,8 @@ test('The guest shower has a slim bench across its rear end, clear of the glass,
   const points = mat => house.groups.furn.children.filter(({ name }) => name === `guest room: ${mat}`).flatMap(({ geometry: { attributes: { position: p } }, position: o }) => Array.from({ length: p.count }, (_, i) => [p.getX(i) + o.x + CX, p.getZ(i) + o.z + CY, p.getY(i) + o.y])).filter(([x, y]) => x > 19.9 && x < 23.1 && y > 29.2 && y < 34.5);
   const top = points('quartz').filter(([, , z]) => z > 1.4 && z < 1.55), reach = k => [Math.min(...top.map(p => p[k])), Math.max(...top.map(p => p[k]))];
   assert.ok(top.length && reach(0)[0] < 20.01 && reach(0)[1] > 22.99, 'all the way across'); assert.ok(reach(1)[0] < 29.26 && reach(1)[1] > 30.2 && reach(1)[1] < 30.5, 'about a foot deep, behind the tiled part of the right side');
-  const controls = points('bronze').filter(([x, , z]) => x < 20.5 && z > 2 && z < 6); assert.ok(controls.length && controls.every(([, y]) => y < 31), 'on the left wall, within reach of the bench');
+  const controls = points('bronze').filter(([x, , z]) => x < 20.5 && z > 2 && z < 6); assert.ok(controls.length && controls.every(([, y]) => y < 31 || (y > 31.4 && y < 32.6)), 'on the left wall, within reach of the bench, and the bottle shelf past them');
+  for (const bottle of ['amber', 'pearl', 'sage']) assert.ok(points(bottle).some(([x, y]) => x < 20.4 && Math.abs(y - 32) < 0.6), `no ${bottle} bottle on the left wall`);
   assert.ok(!points('bronze').some(([, y, z]) => y > 34 && z > 2 && z < 6.5), 'nothing is left under the head');
 });
 

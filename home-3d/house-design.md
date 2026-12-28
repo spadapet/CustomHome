@@ -155,7 +155,7 @@ section 22, and his furniture moves below them. In words:
 | First and second floor living area | 3,977 sq ft | 3,995 sq ft |
 | Finished basement | 1,532 sq ft | 1,532 sq ft |
 | Lot covered by buildings | 29.47% (limit 30%) | 29.47% (limit 30%) |
-| Lot covered by roofs and paving | 63.34% (limit 60%) | 62.22% (limit 60%) |
+| Lot covered by roofs and paving | 63.29% (limit 60%) | 62.15% (limit 60%) |
 | Front yard paved | 41.47% (limit 35%) | 41.47% (limit 35%) |
 | Family room | 16'-2" x 21'-0" | 15'-2" x 21'-0" |
 | Kitchen | 12'-1" x 20'-11" | 12'-7" x 20'-11" |
@@ -255,6 +255,7 @@ Settings with a value:
 | `numberPlace` | door |
 | `houseNumber` | 123 |
 | `fireplace` | ledge |
+| `chandelier` | shades |
 | `roofing` | shingles |
 | `siding` | brick |
 
@@ -894,7 +895,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 | Gate | x -4.55 to -0.55, y 38.5, single |
 | Air conditioners | x 42.5 to 45.25 and 47.25 to 50, 2'-9" square |
 | Window well | rear wall, x 36 to 41.5, 3'-5" out, ladder |
-| Garden | 3'-7 1/2" x 4'-9" and 3'-7" x 4'-9", with a path 4'-9" wide in front |
+| Garden | 3'-7 1/2" x 4'-9" and 5'-0" x 4'-9", with a path 4'-9" wide in front |
 | Firewood rack | 8'-2" x 1'-6", 4'-3" high |
 | Porch columns, middles | x 1, 12.58, 20.58, 31.92 |
 | Hose bib, right | 56, 33.7, -0.4 |
@@ -917,7 +918,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - **Garden:** two beds 3'-7" by 4'-9" along the rear wall, one next to the dining bump-out and one at the corner, with a low limestone
   curb and dark soil. Cucumbers, green beans and snap peas climb cedar trellises at y -1.1 (4.85 ft high); zucchini,
   peppers, basil, carrots and lettuce grow in front. With `sideEgress` on it is one bed from 1 ft past the air conditioners to
-  x 54.6, out to y -6.5.
+  x 56, in line with the corner of the house, out to y -6.5.
 - **Window wells:** at the rear x 36 to 41.5, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The two
   high short windows on the left have none: they are in the concrete between the pavers and the brick, 10 1/2" tall.
 - **Meters** on the left wall: electric at y 49.4, 3'-6" up; gas at y 45.
@@ -952,7 +953,7 @@ How much of the lot is covered, with the city's limits as read from its ordinanc
 | Share of the lot | Now, % | Limit, % |
 | --- | --- | --- |
 | Buildings | 29.47 | 30 |
-| Roofs and paving (impervious) | 63.34 | 60 |
+| Roofs and paving (impervious) | 63.29 | 60 |
 | Paving in the front yard | 41.47 | 35 |
 
 <!-- /data -->
@@ -1065,7 +1066,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
   room's outside wall. No towel bar or hook by the shower.
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
-guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The shower head and the bottle shelf are on the front wall, across from it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
+guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The shelf for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. Every shower has a slim stone shelf, 12" x 4", with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
@@ -1112,13 +1113,16 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Dining table, 6 ft x 3'-4", with a slim brass light over it | 21.09 to 27.08 | -1.79 to 1.55 | 0 to 9 | front |  |
+| Dining table, 6 ft x 3'-4" | 21.09 to 27.08 | -1.79 to 1.55 | 0 to 2.5 | front |  |
 | Chair | 22.03 to 23.54 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
 | Chair | 24.63 to 26.14 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
 | Chair | 22.03 to 23.54 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
 | Chair | 24.63 to 26.14 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
 | Chair | 20.17 to 21.83 | -0.88 to 0.64 | -0.01 to 3.02 | right |  |
 | Chair | 26.34 to 28 | -0.88 to 0.64 | -0.01 to 3.02 | left |  |
+| Light over the dining table | 21.95 to 26.23 | -0.36 to 0.12 | 6.46 to 9 | front |  |
+| Wall lamp beside the big window | 17.93 to 18.39 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
+| Wall lamp beside the big window | 29.78 to 30.24 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 
 **Prep kitchen and pantry**
 
@@ -1153,7 +1157,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 9 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.42; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it |
+| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 9 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.42; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle shelf at 20, 32 |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel ring | 27.31 to 28.09 | 34.14 to 34.42 | 2.9 to 4.59 | rear | 4'-6" up |
 
@@ -1261,7 +1265,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Vanity | 17.35 to 19.29 | 3.99 to 11.13 | 0 to 7 | right | 7'-1" x 1'-10"; in order from the left as you face it: 12" drawers, 24" sink, 12" drawers, 24" sink, 12" drawers |
 | Mirror | 24.86 to 27.06 | 7.34 to 7.43 | 0.45 to 6.95 | front | 2'-2 1/2" wide, from 0'-5 1/2" to 6'-11 1/2" up |
 | Main shower head, on the end wall | 25.31 to 26.03 | 16.14 to 17.47 | 6.57 to 6.87 | rear |  |
-| Shower handle and bottle shelf | 27.47 to 27.65 | 14.7 to 17.3 | 3.7 to 5 | left |  |
+| Shower handle and bottle shelf | 27.29 to 27.65 | 14.7 to 17.35 | 3.09 to 4.68 | left |  |
 | Hand shower on a slide bar, beside the seat | 27.23 to 27.64 | 11.73 to 12.8 | 2.14 to 5.9 | left |  |
 | Steam outlet | 24.13 to 24.47 | 17.4 to 17.47 | 0.62 to 0.88 | rear |  |
 | Steam control | 27.61 to 27.64 | 12.47 to 12.73 | 4.5 to 4.95 | left |  |
@@ -1611,6 +1615,7 @@ Other products the owner chose or that the sizes come from:
 | Roofing (`roofing`) | `shingles` Shingles, `metal` Standing seam metal, `low` Shingles, metal on the low roofs |
 | Walls (`siding`) | `brick` Brick, `brickStone` Brick on a stone base, `lap` Lap siding, `lapStone` Lap siding on a stone base, `batten` Board and batten, `battenStone` Board and batten on a stone base |
 | Fireplace (`fireplace`) | `ledge` Honey stacked stone, oak mantel, `brown` Dark brown stone, oak mantel, `plaster` Cream plaster, long stone hearth, `slab` Quartzite slab and oak slats, `brick` Warm red brick, oak mantel, `travertine` Travertine blocks, bronze trim |
+| Dining room chandelier (`chandelier`) | `shades` Brass bar with shades, `globes` Brass bar with glass globes, `domes` Three brass domes, `drum` Fabric drum, `candles` Bronze candle ring, `lantern` Bronze lantern box, `beads` Beaded basket, `branches` Brass branches with glass balls, `rings` Two slim light rings |
 | Outside lights (`lightStyle`) | `lantern` Large lantern, `square` Large square lantern, `tube` Shines up and down, `barn` Barn light, `small` Small lantern |
 | House number (`numberPlace`) | `none` None, `door` Above the front door, `beside` Beside the front door, `arch` On the porch arch, `column` On a porch column, `garage` Above the garage doors, `between` Between the garage doors, `light` Under the garage light, `post` Stone post by the walk |
 | Column size (`columnSize`) | `regular` Regular (x1), `large` Large (x1.25), `grand` Grand (x1.5) |

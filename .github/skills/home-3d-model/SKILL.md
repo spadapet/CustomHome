@@ -117,6 +117,7 @@ commit so the next session starts with the truth.
 | `kitchen.js`, `cabinets.js`, `hardware.js` | Main kitchen; Shaker fronts; pulls and knobs |
 | `appliances.js` | Insides of open appliances, and the ways they open |
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
+| `chandeliers.js` | Styles of the light over the dining table, and the wall lamps beside the window |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
 | `mudroom.js` | Mud room cubbies, and the baskets, closet shelves and jacket rod around its rear |
 | `counter.js` | Prep kitchen counter appliances and under-cabinet lights |

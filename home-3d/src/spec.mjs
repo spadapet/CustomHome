@@ -7,6 +7,7 @@ import * as plan from './plan.js';
 import { inside, outside } from './flooring.js';
 import { defaults, HOUSE_WALLS, ROOFINGS } from './house.js';
 import { FIREPLACES } from './living.js';
+import { CHANDELIERS } from './chandeliers.js';
 import { FRONT_DOORS } from './frontdoors.js';
 import { GARAGE_DOORS } from './garage.js';
 import { COLUMN_SIZES, COLUMNS, PLACES } from './columns.js';
@@ -88,7 +89,7 @@ function optionChanges(base) {
 // ---- Furniture ----
 // What the pieces drawn by hand are, in the order they are drawn. Null leaves out small things that stand on another piece.
 const SPOTS = {
-  'dining room': ['Dining table, 6 ft x 3\'-4", with a slim brass light over it'],
+  'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
   pantry: ['Pantry shelves along the whole wall, in seven bays'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
@@ -134,7 +135,7 @@ const DETAILS = {
   vanity: ([, , , w, d, all]) => ['Vanity', `${by(w, d)}; in order from the left as you face it: ${all.map(([k, n]) => `${n}" ${k}`).join(', ')}`],
   gavino: () => ['Vanity, Altair Gavino 36"', '36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right'],
   toilet: () => ['Toilet', ''],
-  shower: ([x1, x2, y1, y2, o]) => { const side = (s) => (Array.isArray(s) ? `${SIDES[s[0]]} (${span(s[1], s[2])})` : SIDES[s]); return ['Shower', `${by(x2 - x1, y2 - y1)}; glass: ${o.glass.map(side).join(', ')}; tile: ${o.tiled.map(side).join(', ')}; head at ${num(o.head[0])}, ${num(o.head[1])}${o.seat ? `; built-in bench ${by(o.seat[1] - o.seat[0], o.seat[3] - o.seat[2])}, 1'-6" high, at ${span(o.seat[0], o.seat[1])}, y ${span(o.seat[2], o.seat[3])}` : ''}${o.controls ? `; hand shower on a slide bar at ${num(o.controls[0])}, ${num(o.controls[1])}, with the handle beside it` : ''}`]; },
+  shower: ([x1, x2, y1, y2, o]) => { const side = (s) => (Array.isArray(s) ? `${SIDES[s[0]]} (${span(s[1], s[2])})` : SIDES[s]); return ['Shower', `${by(x2 - x1, y2 - y1)}; glass: ${o.glass.map(side).join(', ')}; tile: ${o.tiled.map(side).join(', ')}; head at ${num(o.head[0])}, ${num(o.head[1])}${o.seat ? `; built-in bench ${by(o.seat[1] - o.seat[0], o.seat[3] - o.seat[2])}, 1'-6" high, at ${span(o.seat[0], o.seat[1])}, y ${span(o.seat[2], o.seat[3])}` : ''}${o.controls ? `; hand shower on a slide bar at ${num(o.controls[0])}, ${num(o.controls[1])}, with the handle beside it` : ''}${o.bottles ? `; bottle shelf at ${num(o.bottles[0])}, ${num(o.bottles[1])}` : ''}`]; },
   washer: ([, , , o]) => [o.name.startsWith('dryer') ? 'Dryer' : 'Washer', o.z0 ? 'on top of the washer' : ''],
   swivel: () => ['Round swivel chair', ''],
   mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
@@ -216,7 +217,7 @@ function tables() {
       ...hoseBibs(P).map((h) => [`Hose bib, ${h.id}`, h.at.map(num).join(', ')]),
     ]),
     cameras: table(['Camera', 'x, y, z', 'Turned from the right toward the street', 'Tilted down'], cameras(P).map((c) => [c.id, c.at.map(num).join(', '), `${num(c.turn)}°`, `${num(c.down)}°`])),
-    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': titled(FIREPLACES), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
+    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': titled(FIREPLACES), 'Dining room chandelier (`chandelier`)': titled(CHANDELIERS), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
     frontDoors: byGroup(FRONT_DOORS), garageDoors: byGroup(GARAGE_DOORS), columns: byGroup(COLUMNS), windowTrims: byGroup(WINDOW_TRIMS), hardware: byGroup(HARDWARE),
     dormerWalls: table(['Group', '`id` name'], [...new Set(Object.values(STYLES).map((s) => s.group))].map((g) => [g, small(Object.entries(STYLES).filter(([, s]) => s.group === g).map(([k, s]) => [k, s.name]))])),
     dressing: table(['Part', 'Name', 'Choices'], Object.entries(DRESSING).map(([k, [title, all]]) => [`\`${k}\``, title, small(Object.entries(all))])),
