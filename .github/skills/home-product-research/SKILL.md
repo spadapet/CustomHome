@@ -10,7 +10,7 @@ permission to move openings, substitute products or rebuild the model.
 
 ## Define the current requirement
 
-Read the affected room page, [plan reference](../../../floor-plan-reference.md)
+Read the affected room notes, [plan reference](../../../floor-plan-reference.md)
 and [design context](../../../design-context.md). Identify the newest explicit
 owner requirement and any superseded alternatives. Preserve standard cabinet
 boxes, owner reach and fixed openings while evaluating candidates.
@@ -33,8 +33,8 @@ Separate four categories throughout the work:
    values or invent a compatible SKU.
 3. For jurisdictional claims, confirm the applicable municipality, rule and
    effective date using official sources. Consult the existing
-   [Birmingham zoning study](../../../birmingham-zoning.html) and
-   [lot notes](../../../the-lot.html), but do not treat them as current legal
+   [Birmingham zoning study](../../../docs/page-notes/birmingham-zoning.md) and
+   [lot notes](../../../docs/page-notes/the-lot.md), but do not treat them as current legal
    approval. Storage placement does not establish a safe operating location.
 4. Do not send private owner photos, plans, code or credentials to external
    services. Use generic product identifiers and public requirements for search.
@@ -52,25 +52,16 @@ Separate four categories throughout the work:
 | Outdoor storage/firepit | Separate cold storage from operation; verify manufacturer and local clearance rules, never infer permission from a model gap |
 | Assets | Source, actual license, attribution, local dependencies and scale; inspiration images are not automatically licensed textures |
 
-For downloaded model changes, preserve the
-[asset source and license records](../../../assets/models/README.md) and
-manifest. Run the existing validator rather than inventing a second inventory:
-
-```powershell
-node .\scripts\check-home-assets.cjs
-```
-
-Exterior texture provenance belongs in the
-[texture source notes](../../../assets/textures/exterior/README.md). The model
-validator above checks the model manifest, not every exterior texture license.
+The downloaded model and texture library was removed with the older viewer.
+Required credits for models still seen in the walkthrough video and room pictures
+are in [model credits](../../../docs/model-credits.md); keep them.
 
 ## Deliver or implement
 
 For research-only work, return a concise comparison with sources, access dates,
 fit limitations and a recommendation; do not edit the design.
-If implementation was requested, follow
-[model editing](../home-model-editing/SKILL.md) and
-[verification](../home-model-verification/SKILL.md), coordinate all affected
+If implementation was requested, follow the
+[home-3d-model skill](../home-3d-model/SKILL.md), coordinate all affected
 floors/elevations, and update the affected room notes plus both design references.
 Keep active summaries consistent; label retained alternatives as historical.
 Never describe a concept, seller claim or measured gap as construction approval.

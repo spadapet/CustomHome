@@ -8,14 +8,13 @@ description: "Use when designing floor plans, furnishing rooms, comparing furnit
 Adopted from Roomsmith's interior-design workflow and design-author,
 design-strategist and design-critic instructions under the [MIT license](./LICENSE).
 Use this workflow for design reasoning, then the existing
-[model-editing skill](../home-model-editing/SKILL.md) for implementation, or the
-[home-3d-model skill](../home-3d-model/SKILL.md) when the room is in `home-3d`.
+[home-3d-model skill](../home-3d-model/SKILL.md) for implementation.
 Instructions alone do not repair existing placements or prove a layout works.
 
 ## 1. Establish the room, not a camera impression
 
 Read the [current plan](../../../floor-plan-reference.md),
-[design context](../../../design-context.md) and affected room page. Inspect
+[design context](../../../design-context.md) and affected room notes. Inspect
 the current model before proposing a layout.
 
 - Inventory room bounds and finished floor height; every door, window, fixed
@@ -96,7 +95,7 @@ items, move a fixed opening or hide a conflict to make the image look successful
 
 ## 4. Critique one implemented direction before repeating it
 
-Use the [verification workflow](../home-model-verification/SKILL.md) to inspect
+Use the [checking guide](../home-3d-model/references/testing.md) to inspect
 world-space geometry and the actual rendered room. Review relevant top,
 eye-level and reverse views; inspect all views used to support acceptance.
 The same agent can perform this checklist; a team of agents is not required.
@@ -117,7 +116,7 @@ Check in this order:
    around the perimeter. Do not add unwanted rugs, plants or clutter to
    satisfy a generic styling checklist.
 6. **Agreement:** top view, interior views, source geometry and current notes
-   describe the same room. Check floor/view and lighting restoration as relevant.
+   describe the same room. Check floor and view restoration as relevant.
 
 For each defect, name what is wrong, the evidence and where its root cause
 lives: shared room geometry, a placement tuple, furniture dimensions, camera,

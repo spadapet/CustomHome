@@ -1,10 +1,12 @@
-# Current model captures
+# Earlier model captures
+
+The viewer these were taken from was removed December 28, 2026.
 
 Indoor pictures refreshed December 2, 2026 after ceiling lights and island
 pendants were removed; unchanged exterior captures are from November 30.
 All use Night mode and default door poses. These are screenshots of this repository's
 model, not product photos, construction drawings or installation approvals.
-Model asset credits remain in [the model sources](../../models/README.md).
+Model asset credits remain in [the model sources](../../../docs/model-credits.md).
 
 Each PNG starts from its filename's viewer camera key:
 `floor-plan-3d.html?view=<filename-without-extension>`.

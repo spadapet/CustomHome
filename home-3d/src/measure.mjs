@@ -1,4 +1,4 @@
-// Measures the 3D home at the choices it opens with, or with other `choices`. `build.mjs` turns the result into measurements.html.
+// Measures the 3D home at the choices it opens with, or with other `choices`. `spec.mjs` turns the result into the tables of house-design.md.
 import * as THREE from 'three';
 import { Builder } from './builder.js';
 import { createHouse, defaults } from './house.js';

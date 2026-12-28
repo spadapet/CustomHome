@@ -1,4 +1,4 @@
-[Page](../../front-entry.html) · Full owner requirements and source notes; current summary is on the page.
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 <a id="front-entry"></a>
 
@@ -16,9 +16,9 @@ Powder stays x=0-7.1, z=35.1-41 ft, with toilet and vanity on the north wall fac
 
 Door pivots offset 3.755 inches toward the swing side to clear the modeled casing and leaf thickness with a 1/8-inch reserve. Full-size leaves clear walls/casing through sampled 0/90 sweeps. Keep powder drawers closed during door movement; actual jambs, stops, hinges and occupied coat retrieval remain unverified.
 
-The double front entry is nominally 60 × 96 inches at the updated front-wall datum z=54.679 ft, 5.75 inches forward of its prior location; the porch remains 7 ft deep. It has two closed oak/glass leaves and no sidelights or transom. Click/tap a modeled leaf to toggle it to the 180-degree conceptual swing and back; both start closed. The powder door also has a 96-inch head, matching the house-wide [eight-foot door requirement](../../doors.html#door-height). Preserve the front door's existing width, handing, lock selection and display pose. Actual stops and egress clearance are unverified.
+The double front entry is nominally 60 × 96 inches at the updated front-wall datum z=54.679 ft, 5.75 inches forward of its prior location; the porch remains 7 ft deep. It has two closed oak/glass leaves and no sidelights or transom. Click/tap a modeled leaf to toggle it to the 180-degree conceptual swing and back; both start closed. The powder door also has a 96-inch head, matching the house-wide [eight-foot door requirement](doors.md#door-height). Preserve the front door's existing width, handing, lock selection and display pose. Actual stops and egress clearance are unverified.
 
-The powder room remains 7.1 × 5.9 ft with its separate 5.1 × 2 ft 5 in guest coat closet and open entry alcove. The door is nominally 30 × 96 inches; the closet has a nominal 48 × 96-inch French pair. Keep the powder room and coat closet as separate spaces, and guests do not pass through the bathroom to reach coats. See the [powder-room view](../../floor-plan-3d.html?view=powder) and [bathroom details](../../bathrooms.html#ground-floor-powder-room).
+The powder room remains 7.1 × 5.9 ft with its separate 5.1 × 2 ft 5 in guest coat closet and open entry alcove. The door is nominally 30 × 96 inches; the closet has a nominal 48 × 96-inch French pair. Keep the powder room and coat closet as separate spaces, and guests do not pass through the bathroom to reach coats. See the powder-room view and [bathroom details](bathrooms.md#ground-floor-powder-room).
 
 <a id="exterior-step-contrast"></a>
 
@@ -32,15 +32,15 @@ The existing front beds now have five spaced evergreen mounds and seven low sage
 
 **Historical porch-material study, superseded November 15:** stone lower walls/bases, pale coping and the curved framed header are not current. Retain the current square cream supports, full ivory brick and entrance-only cast stone described above. Roof skins do not establish structural depth or capacity.
 
-[Inspect the rectangular entry detail](../../floor-plan-3d.html?view=exterior-entry) using the existing exterior camera menu. Select Day lighting for materials and relief, Night for the lantern study.
+ Select Day lighting for materials and relief, Night for the lantern study.
 
-**Current porch/garage connection:** retain the existing straight metal porch plane and garage front gable/roof returns, coordinated by warm cream trim and charcoal roofing, without a fake pitch change. The former separate garage brow/return is removed. Inspect [Roof plan](../../floor-plan-3d.html?view=exterior-roof). Roof support, headers, collectors and waterproofing remain unapproved.
+**Current porch/garage connection:** retain the existing straight metal porch plane and garage front gable/roof returns, coordinated by warm cream trim and charcoal roofing, without a fake pitch change. The former separate garage brow/return is removed. Roof support, headers, collectors and waterproofing remain unapproved.
 
 **Adopted two-tread entry:** retain 10 ft9.6 in width, with two 12-inch goings and three equal 5.4-inch rises to the porch. Treads start after the retained 1.8-inch landing nose; matching paving connects the bottom tread at y=-1.35 ft to the existing front path. Flush nosings remain. Patio stairs are unchanged. Surveyed grades, paving slip/frost resistance, drainage, handrails/guards and structural base require review; this is not approval of a two-riser stair.
 
-**Entry lighting:** two warm ceiling fixtures sit at x = 4.2/26.5, z = 58.5 under the straight standing-seam porch roof, with the wall downlight above the door and retained column lanterns. Front-step markers provide soft tread washes. Existing Night/Day controls all exterior sources and lens glow. No uplights or extra controls are added. Verify mounting, glare/spill, outdoor ratings, wiring and required illumination; see [the lighting schedule](../../electrical.html#outdoor-camera-lighting-plan).
+**Entry lighting:** two warm ceiling fixtures sit at x = 4.2/26.5, z = 58.5 under the straight standing-seam porch roof, with the wall downlight above the door and retained column lanterns. Front-step markers provide soft tread washes. Existing Night/Day controls all exterior sources and lens glow. No uplights or extra controls are added. Verify mounting, glare/spill, outdoor ratings, wiring and required illumination; see [the lighting schedule](electrical.md#outdoor-camera-lighting-plan).
 
-The [front elevation study](../../floor-plan-3d.html?view=exterior-front) uses matching stone front treads with contrasting flush nosings and warm markers. Dimensions are provisional, not surveyed or accessible-entry approval. Patio stairs and terrace are unchanged.
+The front elevation study uses matching stone front treads with contrasting flush nosings and warm markers. Dimensions are provisional, not surveyed or accessible-entry approval. Patio stairs and terrace are unchanged.
 
 **Entry approach:** use the garage/driveway and the remaining porch-side paver connection to reach the steps. Remove the separate straight walkway from the porch crossing toward the street/front lot boundary; leave lawn there. The driveway stays continuous without a separate paver apron across it.
 

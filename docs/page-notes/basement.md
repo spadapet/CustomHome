@@ -1,4 +1,4 @@
-[Page](../../basement.html) · Full owner requirements and source notes; current summary is on the page.
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 <a id="basement"></a>
 
@@ -8,7 +8,7 @@
 
 ### Needs
 
-The [3D concept](../../floor-plan-3d.html) adds a U-shaped basement stair beneath the existing hall staircase, entered from the hall under the upper arrival landing. Select **Basement stairs** for a cutaway that temporarily hides the surrounding shell and upstairs stair geometry; Whole floor restores them. The concept includes a real ground-floor opening, oak treads, light closed risers, dark guards, a turning landing, and a basement arrival landing; it does not model the basement rooms.
+The 3D concept adds a U-shaped basement stair beneath the existing hall staircase, entered from the hall under the upper arrival landing. Select **Basement stairs** for a cutaway that temporarily hides the surrounding shell and upstairs stair geometry; Whole floor restores them. The concept includes a real ground-floor opening, oak treads, light closed risers, dark guards, a turning landing, and a basement arrival landing; it does not model the basement rooms.
 
 **October 27 owner/builder decision:** all four ground-floor recessed stair bookcases, shelves, books and carcasses are removed, replaced by a continuous painted enclosure to the existing lower-flight/landing soffits with flat base trim. No doors/storage are added. Photo-matched follow-up: omit only the basement descending entry flight's wall-side oak cap, eight black bars and three posts (world z=34.52 ft); retain its stringer, center-gap guard, both return-flight guards, retaining walls, treads and landings. The basement wall ends 5.58 inches below ground floor; the powder wall above is offset. Continuous entrance protection and any required graspable wall handrail need professional review, as do framing, structural support, underside protection and fire separation. A closed model surface is not a rated assembly.
 

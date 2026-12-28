@@ -48,9 +48,8 @@ structure, clearances and code.
   roof (11), porches and garage (12), built-ins (14 to 17), furniture (18), then options, styles and colors
   (4, 9, 20 to 22).
 - Furniture is given as the space it fills and the way it faces. Any reasonable 3D model of that size will do.
-- Other files about this house: `src/` makes the model, `index.html` is the finished page, `../measurements.html` lists the sizes with the
-  owner's choices, and `../architect-comments.html` has his comments on the drawings (section 27). Why things are as they are is in
-  `../.github/skills/home-3d-model/references/design-decisions.md`. The older viewer, `../floor-plan-3d.html`, shows an earlier house.
+- Other files about this house: `src/` makes the model, `index.html` is the finished page, and `../architect-comments.html` has his comments on the drawings (section 27). Why things are as they are is in
+  `../.github/skills/home-3d-model/references/design-decisions.md`.
 
 ## 2. Coordinates and levels
 

@@ -4,17 +4,10 @@
 
 # Spada Custom Home
 
-## Home gallery - November 30
-
-The link under the home page title and its two exterior pictures open the
-[interactive 3D elevation and floor plan](../../home-3d/index.html), added
-December 23. The ten indoor pictures below still show the earlier model.
-
-The home page is curated to 12 large pictures: two exterior angles, and in Night mode
-both floor overviews and key-room highlights. Duplicate angles and bedrooms,
-closets, corridors, toilets and mostly empty spaces are omitted. Each indoor
-picture links to its corresponding 3D preset. Camera framing is screenshot-only; geometry, finishes, layouts and
-door poses are unchanged. [Capture provenance](../../assets/images/home/README.md).
+The home page holds only the link to the
+[interactive 3D elevation and floor plan](../../home-3d/index.html) and one front
+elevation picture from that model. The owner had the gallery, text and most other
+pages removed December 28, 2026.
 
 <a id="vision"></a>
 

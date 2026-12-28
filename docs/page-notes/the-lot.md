@@ -1,4 +1,4 @@
-[Page](../../the-lot.html) · Full owner requirements and source notes; current summary is on the page.
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 <a id="the-lot"></a>
 
@@ -10,11 +10,11 @@
 
 ## Current 3D house placement
 
-**October 30 upstairs:** ground footprint, lot and fence stay fixed. Revised upper east wall centerline x=55.75 ft projects 3 inches beyond ground east; finished masonry face x=55.975 ft leaves 5 ft 9 in to the inner fence rail at x=61.725 ft, before trim/eaves. The six-foot ground-wall clearance below does not apply to this upper projection. Recheck survey, zoning/easements, roof projections and support; this remains a support-required concept, not an approved setback or cantilever. See [upstairs assumptions and holds](../../upstairs.html#model-study).
+**October 30 upstairs:** ground footprint, lot and fence stay fixed. Revised upper east wall centerline x=55.75 ft projects 3 inches beyond ground east; finished masonry face x=55.975 ft leaves 5 ft 9 in to the inner fence rail at x=61.725 ft, before trim/eaves. The six-foot ground-wall clearance below does not apply to this upper projection. Recheck survey, zoning/easements, roof projections and support; this remains a support-required concept, not an approved setback or cantilever. See [upstairs assumptions and holds](upstairs.md#model-study).
 
 **East side-yard paving:** the owner photo request covers the complete six-foot strip from finished wall x=55.725 to inner fence rail x=61.725, along z=7–52.5 ft. Total strip union 273 sq ft; net new paving 85.4835 sq ft after existing walks, connections and storage pads. Matching pavers stay at y=-1.35 ft, not house-floor level; the separate rack pad is replaced by the continuous surface. No lawn gaps inside this strip. Front driveway and rear path transitions remain; west path, patio and rear garden are unchanged. Detail isolation joints, edge restraint, frost base, permeability, drainage away from masonry and downspout discharge with the site designer; this is not structural, zoning, code or accessible-route approval.
 
-[Open the lot plan](../../floor-plan-3d.html?view=exterior-site). The lot remains 75 × 130 ft, with boundaries x = -12.605 / 62.395 and z = -32.325 / 97.675. Keep exactly 6 ft from the finished east garage wall to the nearest inside fence rail face. November 8: the dining rear wall moves 2 ft toward the room; its masonry face is now z = 1.675, giving a 34 ft modeled rear-boundary gap instead of 32 ft. The former stepped rear projection is superseded. Fences, patio/garden, steps and other house positions remain fixed. These distances are not surveyed or approved zoning setbacks.
+ The lot remains 75 × 130 ft, with boundaries x = -12.605 / 62.395 and z = -32.325 / 97.675. Keep exactly 6 ft from the finished east garage wall to the nearest inside fence rail face. November 8: the dining rear wall moves 2 ft toward the room; its masonry face is now z = 1.675, giving a 34 ft modeled rear-boundary gap instead of 32 ft. The former stepped rear projection is superseded. Fences, patio/garden, steps and other house positions remain fixed. These distances are not surveyed or approved zoning setbacks.
 
 **Modeled maximum plan bounds:** approximately 56 ft wide (measured 55 ft 11 3/8 in) and 64 ft deep (about 64 ft 0.05 in from z=-2.325 to z=61.67917 ft) from the stepped rear projection to the extended front porch slab edge. The October 30 front extension moves the office/guest-bedroom wall, porch, entry and front steps forward 5.75 inches; house and lot boundaries remain fixed. This bounding rectangle spans a stepped plan with projections; it is not a rectangular footprint or the legal/buildable envelope.
 
@@ -30,7 +30,7 @@
 
 - The driveway extends to the front lot boundary. Remove the separate straight entry walk to that boundary; use the garage/driveway and porch-side paver connection for front-door access. A public sidewalk, curb, and street right-of-way are not modeled.
 
-The site retains the [29 × 9.1 ft outdoor patio limit](../../patio.html#covered-patio-study), rear/side fence and gates, and a [3 ft 6 in fence-edge walkway](../../landscaping.html#modeled-hardscape) with connectors to the patio and gates. The front yard stays open. [Camera/light placements](../../electrical.html#outdoor-camera-lighting-plan), site rules, and covered-patio/fence setbacks remain to verify.
+The site retains the [29 × 9.1 ft outdoor patio limit](patio.md#covered-patio-study), rear/side fence and gates, and a [3 ft 6 in fence-edge walkway](landscaping.md#modeled-hardscape) with connectors to the patio and gates. The front yard stays open. [Camera/light placements](electrical.md#outdoor-camera-lighting-plan), site rules, and covered-patio/fence setbacks remain to verify.
 
 The October 30 front extension carries the final entry tread and front crosswalk to z=64.97917 ft. The west porch-side paver pocket translates with them to z=54.67917-64.97917 ft, retaining its 7.63 × 10.3 ft area; the existing west approach connects to it. Grades, drainage and occupied access remain unverified.
 

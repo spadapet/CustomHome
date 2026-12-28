@@ -262,15 +262,14 @@ piece drawn by hand needs a name there, or the test finds "Other piece". The kit
 family room's furniture are described by hand in the file. So are the owner's choices in section 3 and what the model does
 about each comment for the architect in section 27: change those with `OPENING` in `designs.js` and `architect-comments.html`.
 
-## Measurements page
+## Measurements
 
-`measurements.html` is generated: change the model or `measurements.mjs`, never the page.
+The site no longer has a measurements page; the owner had it removed.
 `measure.mjs` draws the house in Node with stand-in materials and the opening choices
 (`opening()` in `designs.js`); `house-design.md` starts from the house as drawn (`defaults()` in
 `house.js`). Pieces report their sizes with `B.note(kind, sizes)`, which does
 nothing in the browser. Rooms are filled outward from the plan's labels on a grid, so a new
-room without a label needs a line in `MORE`, and an open boundary one in `partsOf`. A new kind
-of note needs a line in `extras()`. The menus and footer come from `doors.html`.
+room without a label needs a line in `MORE`, and an open boundary one in `partsOf`.
 
 ## Exterior styles
 

@@ -11,8 +11,8 @@ applyTo: "assets/images/plans/**/*.svg"
 - For a new image-based revision, create the next version file and preserve
   previous versions unchanged unless the owner explicitly requests an in-place
   edit. Do not overwrite an earlier study to make it agree with the latest model.
-- SVG review is not permission to adopt a layout into 3D. Leave model scripts
-  and saved layout JSON unchanged until the owner explicitly approves adoption.
+- SVG review is not permission to adopt a layout into 3D. Leave the model
+  unchanged until the owner explicitly approves adoption.
   State the SVG-only boundary in the diagram and related notes.
 - Keep plans as editable vector geometry. Record the image calibration and
   units; use the same feet-to-SVG scale for both floors when comparing them.
@@ -25,8 +25,8 @@ applyTo: "assets/images/plans/**/*.svg"
   geometry or shared area helpers, union overlaps and state wall-face basis
   and exclusions. Label image-derived area estimates approximate, not certified.
   Test the arithmetic, stair deduction and visible totals whenever the plan changes.
-- When asked to match an SVG floor to the current 3D model, use its shared
-  geometry helpers for walls, openings and floor strips, including stepped or
+- When asked to match an SVG floor to the current 3D model, measure its
+  walls, openings and floors, including stepped or
   L-shaped rooms. Do not copy superseded alternatives from an older SVG.
   Identify view-left/right separately from north-up page order.
 - Do not invent unpictured furniture, fixtures, openings or access repairs in

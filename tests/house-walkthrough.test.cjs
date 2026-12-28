@@ -109,7 +109,7 @@ test('captions span the complete movie without gaps and cover both floors, servi
 });
 
 test('video is discoverable, accessible, responsive and does not autoplay or preload the movie', () => {
-  const page = require('./page-content.cjs')('floor-plan-design.html');
+  const page = require('./page-content.cjs')('docs/page-notes/floor-plan-design.md');
   const player = page.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
   assert.ok(player);
   assert.match(player, /\bcontrols\b/);
@@ -122,11 +122,10 @@ test('video is discoverable, accessible, responsive and does not autoplay or pre
   assert.match(page, /whole-house-walkthrough\.mp4" download/);
   assert.match(page, /id="house-walkthrough-description"/);
   assert.match(page, /static snapshot/);
-  assert.match(page, /assets\/models\/README\.md/);
+  assert.match(page, /model-credits\.md/);
   assert.doesNotMatch(page, /silent tour|no narration or music|only a concept/i);
   assert.match(page, /original soft instrumental music/);
   assert.doesNotMatch(page.slice(page.indexOf('id="house-walkthrough"'), page.indexOf('<video')), /<p>/);
-  assert.doesNotMatch(read('floor-plan-3d.html'), /href="floor-plan-design\.html#house-walkthrough"/, 'Video shortcut is removed from the live viewer');
   assert.match(read('assets/css/style.css'), /\.house-walkthrough-video\{[^}]*width:100%;height:auto;aspect-ratio:16\/9/);
   const poster = fs.readFileSync(path.join(root, 'assets', 'videos', 'whole-house-walkthrough.jpg'));
   assert.equal(poster.readUInt16BE(0), 0xffd8);

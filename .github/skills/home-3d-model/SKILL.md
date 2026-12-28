@@ -7,11 +7,9 @@ description: "Use when changing, checking or explaining the 3D home in home-3d (
 
 `home-3d/index.html` is one self-contained page: a three.js model of the whole
 house, inside and out, with a side panel of options. It is built from
-`home-3d/src`. It is separate from the older viewer (`floor-plan-3d.html` and
-`assets/js/floor-plan-*.js`), which has its own skill,
-[home-model-editing](../home-model-editing/SKILL.md). The two share no code and
-do not match each other. When the owner says "the 3D model" and mentions the
-panel, porch, colors, dormers, garage doors or the roof angle, they mean this one.
+`home-3d/src`. It is the only 3D model. The older viewer, `floor-plan-3d.html`, was
+removed December 28, 2026; the room notes and design references still describe it, and
+it does not match this one.
 
 Read what the task needs:
 
@@ -30,7 +28,7 @@ Read what the task needs:
 
 - Never push, rebase or amend. Add a new local commit for each request, then
   stop so the owner can review.
-- Keep model changes inside `home-3d`. Do not update the room pages, plan
+- Keep model changes inside `home-3d`. Do not update the room notes, plan
   reference or `design-context.md` for them unless asked.
 - No explanatory notes, help text or badges in the page. Say it in the reply.
 - Options are simple, with short labels. A new look is a dropdown with many
@@ -48,7 +46,7 @@ Read what the task needs:
    ```powershell
    cd home-3d\src
    npm install      # only when node_modules is missing
-   node build.mjs   # writes home-3d\index.html, home-3d\house-design.md and measurements.html, all committed
+   node build.mjs   # writes home-3d\index.html and home-3d\house-design.md, both committed
    ```
 
    To see it yourself, open `home-3d\index.html` straight from disk.
@@ -73,7 +71,7 @@ Read what the task needs:
    rerun just the suite that failed. Pages the change does not touch need no tests.
 
    ```powershell
-   node .github\skills\home-model-editing\scripts\check-model.cjs measurements home-3d-walking home-3d-designs home-3d-settings home-3d-colors home-3d-cameras
+   node scripts\check-model.cjs measurements home-3d-walking home-3d-designs home-3d-settings home-3d-colors home-3d-cameras
    git diff --check
    ```
 
@@ -131,7 +129,7 @@ commit so the next session starts with the truth.
 | `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |
-| `measure.mjs`, `measurements.mjs` | Rooms, windows, doors and sizes read from the model; the site's `measurements.html` made from them |
+| `measure.mjs` | Rooms, windows, doors and sizes read from the model, for `house-design.md` and the tests |
 | `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
 | `bricks.js` | Estimate of the bricks and dormer stone the choices need |
 | `flooring.js` | Floor area of the hardwood, tile and vinyl |

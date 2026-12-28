@@ -1,5 +1,12 @@
 # Ground-floor plan reference
 
+**December 28:** the site keeps only Home, Appliances and Elevations. Links
+here to other rooms and topics open their notes in [docs/page-notes](docs/page-notes/).
+The furnished viewer, its source files and saved layouts, and the standalone Kitchen,
+Prep Kitchen and Mudroom viewers described below were removed. Coordinates and
+dimensions here belong to that earlier model; the current one is described in
+[house-design.md](home-3d/house-design.md).
+
 ## Current standalone Kitchen - December 6
 
 Speed oven MC30WP is below steam PODS301B in the standard 30-inch tower:
@@ -28,12 +35,12 @@ cabinet dimensions; this current section takes precedence.
 
 ## Kitchen standalone 2D/3D concept — December 6, 2026
 
-[Kitchen](kitchen.html): three standard 30 × 24 × 34.5-inch island drawer
+[Kitchen](docs/page-notes/kitchen.md): three standard 30 × 24 × 34.5-inch island drawer
 bases under the unchanged 96 × 42-inch top. The left-hand refrigeration-bank
 wall is shortened 3 inches to 105 inches using 36/30/36-inch bays and four shared
 3/4-inch panels, with no wall-side filler/tolerance allowance; wall thickness remains 7 inches.
 Both passages and four seats stay fixed. The separate
-[Kitchen 3D concept](kitchen.html?mode=3d) shares this plan and replaces the former
+[Kitchen 3D concept](docs/page-notes/kitchen.md) shares this plan and replaces the former
 Kitchen page; Kitchen2 is removed. Whole-house geometry is unchanged.
 The short return beside the 18-inch sink-run base is omitted; the window wall
 stays, and structural review is pending.
@@ -167,7 +174,7 @@ Existing8-inch base runs now terminate at casing edges:
 z25.5–29.5 and66.5–74; other runs unchanged. Both2D and3D coordinated,
 room189 unchanged, no exterior floor extension. Framing/fabrication review pending.
 
-This local [Prep Kitchen study](prep-kitchen.html) does not change the
+This local [Prep Kitchen study](docs/page-notes/prep-kitchen.md) does not change the
 whole-house geometry or saved layouts below. Dimensions are inches.
 
 | Element | Current nominal study geometry |
@@ -225,7 +232,7 @@ compatibility, circuits and GFCI await electrician review. Whole-house unchanged
 
 ## Mudroom-only 3D / 2D study - December 3
 
-The [standalone mudroom](mud-room.html) opens coordinated v31 3D and readable
+The [standalone mudroom](docs/page-notes/mud-room.md) opens coordinated v31 3D and readable
 [v31 plan/elevations](assets/images/plans/mud-room-study-v31.svg). Room-only
 geometry is independent of whole-house plans and saved layouts.
 
@@ -358,7 +365,7 @@ AB1/D10 remains a held 2D assembly, not new 3D geometry.
 Catchments, capacity, installed falls, overflow, ice/freeze,
 attachments and lawful below-grade connections remain unverified.
 Roof and room geometry, windows, doors and saved layouts are unchanged.
-See [gutters](gutters.html) and the [plan](artifacts/coordinated-roof-sketch.html#gutter-plan-study).
+See [gutters](docs/page-notes/gutters.md) and the plan.
 
 ## Previous sketch roof and sloped loft - November 15 (superseded)
 
@@ -936,7 +943,7 @@ of ceiling-can display; products, wet listing/GFCI/circuit/control approval
 remain unresolved. Loft doorway has a flush 2.7-inch modeled walking threshold;
 real support, conditioning, headroom eligibility, garage separation and
 electrical approval remain required reviews. See current bedroom/bath and
-[upstairs notes](upstairs.html#model-study) for placements and operating limits.
+[upstairs notes](docs/page-notes/upstairs.md#model-study) for placements and operating limits.
 Latest downstairs shifts, z18 fireplace/seating, kitchen/prep and straight
 kids wall/piano bay are preserved. Saved layout JSON and I SVG remain intact.
 
@@ -1125,7 +1132,7 @@ the implemented model, not H's SVG-only enlarged stack niche/right partition.
 Facing south, freezer remains left and fridge right; north-up page order is
 fridge/oven/freezer. Current 90-degree-stop and installation holds still apply.
 All 3D scripts and saved layouts stay unchanged; the upstairs model still
-uses Version H. See [upstairs review notes](upstairs.html).
+uses Version H. See [upstairs review notes](docs/page-notes/upstairs.md).
 
 ## Current refrigeration - Sub-Zero Designer, November 8
 
@@ -1954,7 +1961,7 @@ retrieval and wall-head enclosure are not approved by this geometry check.
 
 This records the restored powder-room, entry-alcove and guest coat-closet
 arrangement. The Revision 2 shower option was not adopted; see the
-[floor-plan archive](floor-plan-design.html#revision-2) for the historical study.
+[floor-plan archive](docs/page-notes/floor-plan-design.md#revision-2) for the historical study.
 
 The circled wall is ground-floor **Powder north's alcove extension**,
 z=35.1 ft, not an upstairs partition or the under-stair infill.
@@ -2590,7 +2597,7 @@ remain unverified. Existing saved JSON is preserved.
 
 Replace production brick/stone placeholders with bundled CC0 Poly Haven
 color, OpenGL normal and roughness maps; see
-[sources and grading](assets/textures/exterior/README.md).
+
 Original scans stay unchanged. Runtime brick grading reduces contrast and
 removes the scan's red cast, retaining the warm taupe study; five bricks
 across/fourteen courses use the nominal queen module, not measured products.
@@ -3163,7 +3170,7 @@ four porch/garage lanterns; keep path-post/bollard lights removed.
 There are 17 downlights, four lanterns and five step markers with actual
 soft tread washes. Wall backplates meet exterior faces, and front porch
 fixtures mount to the sloping canopy underside. See the
-[placement and controls](electrical.html#outdoor-camera-lighting-plan).
+[placement and controls](docs/page-notes/electrical.md#outdoor-camera-lighting-plan).
 The existing Night/Day button gates every exterior light and emissive lens,
 including retained lanterns/markers; switching floors disables/restores them.
 Actual motion/dusk/timer controls are not simulated. Product/photometry,
@@ -3185,7 +3192,7 @@ rear-yard pad; update the firepit camera. It remains fully extinguished
 cold storage only: operating separation from the roof/house and cedar
 side fence is less than the required 15 ft. Birmingham's official page
 was rechecked October 25, 2026; actual product/manual is still unselected.
-See [firepit limits](patio.html#portable-firepit). Earlier furniture and
+See [firepit limits](docs/page-notes/patio.md#portable-firepit). Earlier furniture and
 rear firepit locations below are superseded; patio/roof/steps/garden stay.
 
 Latest fence-side extension closes the remaining lawn gap to the west
@@ -3440,7 +3447,7 @@ it changes no layout or door pose.
   foreground cooking run, preserving drawer poses. Other views restore them;
   its control is in optional notes.
 
-See the [storage allocation and unresolved needs](kitchen.html#storage-inventory).
+See the [storage allocation and unresolved needs](docs/page-notes/kitchen.md#storage-inventory).
 Leave spare high-cupboard capacity and under-sink service space rather than
 claiming unselected products fit. Confirm actual inventory, bins/slides, loaded
 capacity, cooktop services, wet-area systems, reach and occupied retrieval.
@@ -3525,7 +3532,7 @@ approval; close fronts for circulation and verify real products separately.
 Provide one door-mounted, full-extension base-cabinet organizer in the main
 kitchen with wooden vertical slots for cutting boards, baking sheets,
 muffin tins and serving trays. See the [owner's reference](assets/images/interiors/kitchen-tray-divider-reference.png)
-and [kitchen requirement](kitchen.html#tray-divider-pullout). Match the existing
+and [kitchen requirement](docs/page-notes/kitchen.md#tray-divider-pullout). Match the existing
 white-oak Shaker cabinetry and satin-gold pull, not the photo's painted finish.
 Approved location: far-right sink-wall base bay, immediately right of the
 dishwasher facing the windows, center x = 36.4 ft, z = 8.2 ft.
@@ -3733,7 +3740,7 @@ Fireplace/TV, windows, built-ins, stairs, dining and hallway tree stay fixed.
 | Circulation | 36 in-wide obstacle-free strip x = 13.25-16.25, z = 10.5-25.5. The 12 in tour avatar reaches all five seat approaches from the hall. Furniture envelopes do not overlap; the 16 in ottoman gap is not the main route |
 
 The rug, ottoman and lamp are design concepts, not purchased products.
-See [designer sources and finish requirements](foyer/living-room.html#designer-basis).
+See [designer sources and finish requirements](docs/page-notes/living-room.md#designer-basis).
 Actual comfort, upholstery performance, sofa-bed opening, occupied use,
 slip resistance, window/cabinet operation and fireplace heat clearances remain
 unverified. The still Cycles render predates this furniture arrangement.
@@ -3768,7 +3775,7 @@ Both keep the textured armchairs at their existing centers and angles.
 This is product-based visualization, not manufacturer CAD, verified comfort,
 current product availability or sofa-bed/occupied-use approval.
 Attribution and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-are shown in the [viewer](floor-plan-3d.html) and [room notes](foyer/living-room.html#living-room-layout).
+are shown in the viewer and [room notes](docs/page-notes/living-room.md#living-room-layout).
 Older F-default descriptions below are superseded; the static Cycles image
 predates these furniture replacements.
 
@@ -3872,7 +3879,7 @@ bikes, equipment, door operation and fire separation.
 
 ## Living-room rendered study
 
-The [living-room page](foyer/living-room.html#cycles-render) includes a
+The [living-room page](docs/page-notes/living-room.md#cycles-render) includes a
 [1600 x 1000 Cycles image](assets/images/interiors/living-room-cycles.png) of the October 24,
 2026 furnished model. It preserves the exported geometry and adds render-only
 daylight, microtexture and a nominal 9 ft ceiling. It is a static visualization,
@@ -3882,7 +3889,7 @@ for the rendering basis.
 
 ## Viewing saved layouts
 
-The [whole-house walkthrough video](floor-plan-design.html#house-walkthrough)
+The [whole-house walkthrough video](docs/page-notes/floor-plan-design.md#house-walkthrough)
 provides a 4:03 alternative to manual navigation with original soft instrumental
 music. It is a downloadable 1280 x 720, 24 fps MP4 recorded October 25, 2026, with small room labels, gentle
 camera movement, captions and edited floor changes. It covers the exterior,
@@ -3909,29 +3916,27 @@ The viewer's **2D floor plan** button shows the current floor as a north-up
 orthographic furnished plan. Drag to pan and scroll/pinch to zoom; the optional
 one-foot grid remains available. Whole floor and Upstairs restore 3D views.
 This is a projection of the current model, not a dimensioned construction drawing.
-Use [2D with every room dimension](floor-plan-3d.html?view=top&dimensions=1)
-or [upstairs with dimensions](floor-plan-3d.html?view=upstairs-top&dimensions=1)
-for room-centered labels and a full readable list below the plan. The
-**Room dimensions (2D)** checkbox toggles both. Values follow current room
+
+The**Room dimensions (2D)** checkbox toggles both. Values follow current room
 bounds, including saved overrides, and round to the nearest inch. Width is
 east-west; depth is north-south. Irregular-room values are nominal envelope
 extents, not finished clear dimensions or construction approval.
 
-The [viewer](floor-plan-3d.html?view=upstairs) no longer includes either floor designer. Camera views, tours, visibility controls and the one-foot grid remain.
+The viewer no longer includes either floor designer. Camera views, tours, visibility controls and the one-foot grid remain.
 
-Serve over HTTP to read the existing [upstairs](assets/data/upstairs-layout.json) and [ground-floor](assets/data/ground-layout.json) saved layout data; removing the designers does not erase it. Empty overrides retain the furnished baseline. Saved ground edits still display structure only, with a warning; saved upstairs edits retain coordination warnings. The page no longer edits or automatically saves layouts. [Viewing guide](upstairs.html#model-study). Written schedules remain baseline context and require reconciliation after geometry changes.
+Serve over HTTP to read the existing upstairs and ground-floor saved layout data; removing the designers does not erase it. Empty overrides retain the furnished baseline. Saved ground edits still display structure only, with a warning; saved upstairs edits retain coordination warnings. The page no longer edits or automatically saves layouts. [Viewing guide](docs/page-notes/upstairs.md#model-study). Written schedules remain baseline context and require reconciliation after geometry changes.
 
-Every bathroom and powder room on every floor requires built-in warm, dim night lighting independent of the main lights. A switch-integrated night light is one option; product and controls remain undecided. See [electrical requirements](electrical.html#bathroom-night-lighting).
+Every bathroom and powder room on every floor requires built-in warm, dim night lighting independent of the main lights. A switch-integrated night light is one option; product and controls remain undecided. See [electrical requirements](docs/page-notes/electrical.md#bathroom-night-lighting).
 
-No firepit or firewood remains in front. The closed firepit at rear (40, -15), on a 4 ft-square pad, is fully cold storage only; the checked rear arrangement does not meet Birmingham's 15 ft portable-unit operating separation. The requested 8 ft-long x 16 in-deep covered wood rack is beside the garage wall north of the waste bins, center (56.65, 22), cover z = 17.9-26.1. It leaves about 33 in of existing paving / 40 in to the fence locally, not a new narrower pinch than the carts. Close house separation needs fire/pest/moisture and local review; neither storage approval nor permission to light is implied. See [storage limits](patio.html#portable-firepit).
+No firepit or firewood remains in front. The closed firepit at rear (40, -15), on a 4 ft-square pad, is fully cold storage only; the checked rear arrangement does not meet Birmingham's 15 ft portable-unit operating separation. The requested 8 ft-long x 16 in-deep covered wood rack is beside the garage wall north of the waste bins, center (56.65, 22), cover z = 17.9-26.1. It leaves about 33 in of existing paving / 40 in to the fence locally, not a new narrower pinch than the carts. Close house separation needs fire/pest/moisture and local review; neither storage approval nor permission to light is implied. See [storage limits](docs/page-notes/patio.md#portable-firepit).
 
 The selected Sub-Zero Designer refrigerator/freezer start closed. Click either stainless panel to toggle its 90-degree stopped swing; the factory range is 105 degrees, but the calibrated unrestricted swing reaches the adjacent walls near 98 degrees. Verify the actual hinge linkage, accessory part numbers, stopped shelf/drawer withdrawal and occupied circulation separately.
 
-Current model audit: October 21, 2026. This is the consolidated reference for the [interactive floor plan](floor-plan-3d.html), checked against [model geometry](assets/js/floor-plan-3d.js). Update it, [design context](design-context.md), and affected room requirements whenever the design changes.
+Current model audit: October 21, 2026. This is the consolidated reference for the interactive floor plan, checked against model geometry. Update it, [design context](design-context.md), and affected room requirements whenever the design changes.
 
 ## Scope and measurement rules
 
-- The model follows the separately supplied [dimensioned stepped-footprint plan](assets/images/plans/ground-floor-3d-source.png), not the [October 4 drawings](floor-plan-design.html#latest-plans). Those images and older preview renders are not updated when the model changes.
+- The model follows the separately supplied [dimensioned stepped-footprint plan](assets/images/plans/ground-floor-3d-source.png), not the [October 4 drawings](docs/page-notes/floor-plan-design.md#latest-plans). Those images and older preview renders are not updated when the model changes.
 - Dimensions are design-study measurements, not surveyed dimensions, certified clearances, rough openings, manufacturer CAD, or construction instructions. Product references do not mean a purchase or installation is approved.
 - Coordinates below are feet: **x increases right/east, z increases down/toward the front porch, y increases upward**. The compass points north toward decreasing z. `(x, z)` locates a plan center unless an extent is stated.
 - Room sizes follow the model's nominal floor envelopes, mostly to wall centerlines; subtract wall/finish thickness where relevant. Most walls are modeled 0.35 ft (4.2 in) thick. Window meshes are sometimes inset 0.1 ft from the opening plane.
@@ -3981,7 +3986,7 @@ The [ground-floor source drawing](assets/images/plans/ground-floor-3d-source.png
 
 Adding the [upstairs source image's](assets/images/plans/upstairs-dimensioned-reference.png) 1,808.5 sq ft label gives `1,828.9 + 1,808.5 = 3,637.4 sq ft`, consistent with an estimate of about 3,600. The upstairs label's measurement rules and treatment of the depicted above-garage area are unverified, so this is not a certified current-design total. The model exceeds these source figures by 98.01 sq ft downstairs and 238.63 sq ft upstairs. Adaptations and measurement bases differ; the known 29 sq ft kitchen/prep extension does not explain the full discrepancy. Do not attribute the entire difference to wall thickness or revise geometry merely to match a label.
 
-Historical basis: the then-current default [ground-floor geometry](assets/js/floor-plan-3d.js) and [upstairs geometry](assets/js/floor-plan-upstairs.js), not the older drawing labels or browser-saved upstairs layout edits. Each story's nominal enclosed plan envelope included interior partitions, circulation, and full stair/landing footprints on each level. These older mostly wall-centerline measurements were a conceptual planning estimate, not certified exterior-face gross area, net usable area, appraised living area, or a zoning calculation.
+Historical basis: the then-current default ground-floor geometry and upstairs geometry, not the older drawing labels or browser-saved upstairs layout edits. Each story's nominal enclosed plan envelope included interior partitions, circulation, and full stair/landing footprints on each level. These older mostly wall-centerline measurements were a conceptual planning estimate, not certified exterior-face gross area, net usable area, appraised living area, or a zoning calculation.
 
 The first-floor model takeoff consists of these non-overlapping rectangles. Coordinates and dimensions are feet:
 
@@ -4001,19 +4006,19 @@ Cross-check: the union of each model's floor rectangles plus its stairwell/arriv
 
 ## Exterior elevation study
 
-Garage door finish update: two warm cream doors (#E6D7B9) replace the previous near-white ivory appearance. Each has a contrasting warm-taupe surround (#A18D70): 6 in side boards, 8 in header, 3 in main depth, and projecting cap, all outside the nominal 9 x 8 ft opening. Cream panel detail, four glazing panes, and two dark handles per door remain. Garage massing, lanterns, and driveway stay unchanged. Screen colors and profiles require physical sample and installation review; see [garage notes](garage.html#working-layout).
+Garage door finish update: two warm cream doors (#E6D7B9) replace the previous near-white ivory appearance. Each has a contrasting warm-taupe surround (#A18D70): 6 in side boards, 8 in header, 3 in main depth, and projecting cap, all outside the nominal 9 x 8 ft opening. Cream panel detail, four glazing panes, and two dark handles per door remain. Garage massing, lanterns, and driveway stay unchanged. Screen colors and profiles require physical sample and installation review; see [garage notes](docs/page-notes/garage.md#working-layout).
 
-Select Exterior in the [3D viewer](floor-plan-3d.html?view=exterior). Front, Rear, West side, and East side use orthographic projections; 3D exterior restores perspective orbit. Indoor touring and appliance controls are unavailable in exterior mode; ground-floor and upstairs views retain their furnished geometry.
+Select Exterior in the 3D viewer. Front, Rear, West side, and East side use orthographic projections; 3D exterior restores perspective orbit. Indoor touring and appliance controls are unavailable in exterior mode; ground-floor and upstairs views retain their furnished geometry.
 
 The cream limestone shell follows the stepped house/garage envelopes, with medium-brown shingle roofs and black exterior window trim; interior trim stays white. Remove the separate full-height entry arch and its extra posts. One inner pair at x = 11.9 / 19.3, z = 60.5 supports a straight header beneath the small gable; two outer porch columns remain. Entry shafts are 7.8 in square, 8 ft high, with one 11.4 in-wide stone foot each; clear shaft gap 6 ft 9 in. Header is 8.2 ft wide, 6 in high, underside 8 ft. Lanterns follow the inner pair at (11.9 / 19.3, 5.8, 60.95). Doors, steps, mulch, and plants stay fixed. All support dimensions require structural coordination. Upper-floor datum remains 10 ft, eaves 19 ft, tallest nominal ridge 29 ft; garage has no upper room and retains 9 ft eaves / 15 ft ridge. Roof projections remain conceptual.
 
-Lot plan — owner correction October 27: keep the house fixed and the property 75 x 130 ft; both side boundaries move 1 ft east from the preceding 5 ft study. Lot center x = 24.895, x boundaries -12.605 / 62.395, z boundaries -32.325 / 97.675. Finished east garage wall face x = 55.725 is exactly 6 ft from the nearest inside fence rail face x = 61.725 (fence center x = 61.895). Modeled property-line clearances are 6.67 ft east / 12.38 ft west, not legally verified setbacks. Reference rear wall z = -0.325 retains 32 ft; stepped rear projection z = -2.325 retains 30 ft. Front porch clearance remains 36.48 ft. The west path and its 3 ft patio grade transition move east 1 ft together, preserving their flush join; terrace area reduces 12.1 sq ft to about 251.7 sq ft. East garden connector lengthens 1 ft; roofs, seating, steps, rear boundary and rear path stay fixed. Only the driveway reaches the front boundary; retain the porch-side paver connection. See [lot assumptions](the-lot.html#modeled-placement); survey, roof projections, grades, drainage and zoning approval remain unresolved.
+Lot plan — owner correction October 27: keep the house fixed and the property 75 x 130 ft; both side boundaries move 1 ft east from the preceding 5 ft study. Lot center x = 24.895, x boundaries -12.605 / 62.395, z boundaries -32.325 / 97.675. Finished east garage wall face x = 55.725 is exactly 6 ft from the nearest inside fence rail face x = 61.725 (fence center x = 61.895). Modeled property-line clearances are 6.67 ft east / 12.38 ft west, not legally verified setbacks. Reference rear wall z = -0.325 retains 32 ft; stepped rear projection z = -2.325 retains 30 ft. Front porch clearance remains 36.48 ft. The west path and its 3 ft patio grade transition move east 1 ft together, preserving their flush join; terrace area reduces 12.1 sq ft to about 251.7 sq ft. East garden connector lengthens 1 ft; roofs, seating, steps, rear boundary and rear path stay fixed. Only the driveway reaches the front boundary; retain the porch-side paver connection. See [lot assumptions](docs/page-notes/the-lot.md#modeled-placement); survey, roof projections, grades, drainage and zoning approval remain unresolved.
 
 Roof intersections/supports, site grades, porch details, and facade window styling are provisional. The above-garage room and upper window are removed, not merely hidden or reserved as unfinished space. This appearance study does not approve building height, setbacks, drainage, structure, or egress. See [elevation notes](elevations.html#modeled-exterior).
 
 ## Exterior patio, hardscape, and camera study
 
-Covered patio and Cameras + lighting are additional exterior views; neither changes the furnished floors. See the [patio requirements](patio.html#covered-patio-study), [hardscape plan](landscaping.html#modeled-hardscape), and [camera/lighting schedule](electrical.html#outdoor-camera-lighting-plan).
+Covered patio and Cameras + lighting are additional exterior views; neither changes the furnished floors. See the [patio requirements](docs/page-notes/patio.md#covered-patio-study), [hardscape plan](docs/page-notes/landscaping.md#modeled-hardscape), and [camera/lighting schedule](docs/page-notes/electrical.md#outdoor-camera-lighting-plan).
 
 | Element | Modeled placement |
 |---|---|
@@ -4089,7 +4094,7 @@ The kitchen/prep sink-window wall remains at its original z = 7 position across 
 
 ## Main kitchen
 
-See [kitchen requirements](kitchen.html), [sink candidate and dispensers](kitchen.html#sink-and-dispensers), and [appliance package](appliances.html).
+See [kitchen requirements](docs/page-notes/kitchen.md), [sink candidate and dispensers](docs/page-notes/kitchen.md#sink-and-dispensers), and [appliance package](appliances.html).
 
 | Element | Current dimensions / placement | Context |
 |---|---|---|
@@ -4193,7 +4198,7 @@ sits forward of the backsplash. Main-kitchen combi/steam oven is lowered
 confirmation; selected-product cutouts, ventilation and services remain unverified.
 Use common vendor cabinet sizes and separate fillers for future changes.
 
-Mudroom details, coordinated with [family-entry requirements](mud-room.html):
+Mudroom details, coordinated with [family-entry requirements](docs/page-notes/mud-room.md):
 
 - Five-cubby bench stays (43.6583, 22.85), 90 x 18 in, seat 18 in, z = 19.1-26.6. Upper dividers/shelves use the full 18 in depth and align with the bench/return front, without enlarging the footprint. Keep solid painted backs, ten side-panel gold hooks, three upper shelves per cubby and floor-level shoe openings approximately 17.1 W x 17.25 D x 15.7 H in, with no lip/intermediate shelf. Daily shoe allowance 14 x 16 x 14 in; verify actual footwear.
 - Enclosed coat closet centered at (41.1167,16.4), x = 39.6167-42.6167, still 36 x 24 x 105 in. Same transverse rod, illustrated coats, shelves and nominal 32 in closed bifold. Full front retains 36 in-deep clear approach; product/operation unselected.
@@ -4207,7 +4212,7 @@ Mudroom details, coordinated with [family-entry requirements](mud-room.html):
 
 The October 28 owner measurements now govern the selectable upper-floor study;
 see [current measured dimensions](#current-measured-upstairs--october-28-2026)
-and [the upstairs schedule](upstairs.html#model-study). Finished floor remains
+and [the upstairs schedule](docs/page-notes/upstairs.md#model-study). Finished floor remains
 provisionally +10 ft with 9 ft walls, four bedrooms, primary suite, three
 additional baths, closets, loft, laundry, linen and mechanical reservations.
 The ground stair connection and saved layouts remain fixed. No above-garage
@@ -4259,7 +4264,7 @@ Tree branches nominally clear both finished dining-corner walls by about 4.5 in.
 
 Four matching ivory fabric-shade/brass sconces remain, two each in living/dining at their current modeled locations, y = 6.3 ft. Both sink-wall sconces remain removed; the former sink-upper strips/task beams are also removed with those cabinets. No fireplace sconces or dining pendant/chandelier.
 
-The [living-room requirements](foyer/living-room.html) and [viewer reference notes](viewer-reference-notes.md) retain earlier layouts as comparisons, not separate current plans; the viewer shows only J. All options omit the lamp/rectangular table and keep the tree in dining. Confirm seating comfort, cabinet swings and fireplace/TV heat limits with actual products.
+The [living-room requirements](docs/page-notes/living-room.md) and [viewer reference notes](viewer-reference-notes.md) retain earlier layouts as comparisons, not separate current plans; the viewer shows only J. All options omit the lamp/rectangular table and keep the tree in dining. Confirm seating comfort, cabinet swings and fireplace/TV heat limits with actual products.
 
 ## Stairs and painted under-stair enclosure
 
@@ -4285,7 +4290,7 @@ Oak treads/stringers, light closed risers and hollow soffits remain. The continu
 
 The living-facing full-height wall at z = 25.7 is removed, not the under-stair enclosure. A separate 42-inch-high oak-capped guard follows x = 0.175-10.008333, center z = 26.675, just outside the north opening edge. Dark vertical balusters have clear gaps at most 3.75 inches; bottom clearance is 1.38 inches. Keep the east hall access open. Wall-removal support, guard anchorage/loads and code compliance remain unverified.
 
-Basement retaining walls follow the opening, stop beneath the ground-floor slab and leave entry clear. Ground/site meshes are cut around them and the lowered garage. Platform dimensions are not certified clear dimensions between handrails. Verify actual elevations, structure, fire protection, headroom and entry circulation before using this geometry for construction. See [basement notes](basement.html).
+Basement retaining walls follow the opening, stop beneath the ground-floor slab and leave entry clear. Ground/site meshes are cut around them and the lowered garage. Platform dimensions are not certified clear dimensions between handrails. Verify actual elevations, structure, fire protection, headroom and entry circulation before using this geometry for construction. See [basement notes](docs/page-notes/basement.md).
 
 ## Kids' room, office, bedroom and bathrooms
 
@@ -4314,7 +4319,7 @@ not the current entry geometry. Layout choice is not installation approval.
 | Guest bathroom fixtures | West built-in wall-to-wall 36 ×53.4 clear shower; north-center48 ×18 vanity(25.1,34.027067); toilet(29.525,34.252067) in east36 ×55.8 clear WC | Shower30-inch east entry beside fixed northeast glass; pan and south tile meet the south paint face (former 5.4-inch strip and south glass removed November 14). Inward30 ×96 WC door has flush jambs and an offset pivot. Sampled east/south gaps 4.83/1.26 inches; west knob enters the opening past the wall face without hitting jambs or casing. Toilet front/south paint32.424 inches. Close vanity fronts; wet/occupied/acoustic/product details unapproved |
 | Porch | Two 60 x 20.4 in benches at (5, 55.4) / (26.2, 55.4) | No entry runner indoors; no sidelights/transom around the front doors |
 
-Room requirements: [kids/living](foyer/living-room.html#connected-kids-room), [office](office.html), [bedroom/closet](bedrooms.html), [bathrooms](bathrooms.html), [front entry](front-entry.html). Check furniture anchorage, cordless shades, window fall protection/egress, rug grip, safety glazing, electrical services, door swings and sanitary clearances. Accessible fixture shutoffs and timed bathroom fans are requirements, not demonstrated by the simplified model.
+Room requirements: [kids/living](docs/page-notes/living-room.md#connected-kids-room), [office](docs/page-notes/office.md), [bedroom/closet](docs/page-notes/bedrooms.md), [bathrooms](docs/page-notes/bathrooms.md), [front entry](docs/page-notes/front-entry.md). Check furniture anchorage, cordless shades, window fall protection/egress, rug grip, safety glazing, electrical services, door swings and sanitary clearances. Accessible fixture shutoffs and timed bathroom fans are requirements, not demonstrated by the simplified model.
 
 ## Window schedule
 
@@ -4394,14 +4399,14 @@ All house doors and doorless cased passages have nominal **8 ft / 96 in heads** 
 | Kitchen to mudroom | 30 in finished clear, nominal 96 in head; x = 37.5, z = 21.675-24.175 | Doorless; fixed world position, symmetric about z = 16.95; framing allowance separate |
 | Former hall to kids | x19, z27–31.5 now solid wall | Assumed numbered location1; no leaves, hardware, casing or doorway metadata; hall panels/base continuous |
 | Kitchen to kids | Nominal60 ×96-inch cased opening x20.875–25.875,z24.766667 | Assumed location2; no leaves/hinges/handles now; future30+30 double leaves require supplier frame/rough-opening/finished-passage approval |
-| Hall to office | Nominal 60 x 96 in envelope, x = 12.2, z = 42.75-47.75 | Two nominal 30 in white French leaves, each 2 columns x 5 rows of clear lites, white muntins, gold round knobs and dark hinges; white casing. Both start fully open inward at 90 degrees into the office, perpendicular to the opening. Click/tap toggles closed or to the 90-degree study stop, superseding 180 degrees to clear the east desk. Unit/jamb/rough opening, true/simulated divisions, safety glazing, handing, stop hardware and occupied use unapproved; see [office doors](office.html#doors) |
+| Hall to office | Nominal 60 x 96 in envelope, x = 12.2, z = 42.75-47.75 | Two nominal 30 in white French leaves, each 2 columns x 5 rows of clear lites, white muntins, gold round knobs and dark hinges; white casing. Both start fully open inward at 90 degrees into the office, perpendicular to the opening. Click/tap toggles closed or to the 90-degree study stop, superseding 180 degrees to clear the east desk. Unit/jamb/rough opening, true/simulated divisions, safety glazing, handing, stop hardware and occupied use unapproved; see [office doors](docs/page-notes/office.md#doors) |
 | Hall to guest bedroom | 36 x 96 in opening, west wall x19, z44.8-47.8 | White single-panel leaf, closed default; modeled south-jamb inward swing into bedroom. Confirm actual handing and operation |
 | Guest bedroom to walk-through closet | 30 × 96-inch opening x23.55–26.05, z43.279167 | Pocket leaf retracts east into wall cavity x26.05–28.95; default closed, recessed pulls, no exposed track; framing/hardware unselected |
 | Guest bathroom entry | 30 × 96-inch opening x23.55–26.05, z37.977067 | Pocket leaf retracts west into cavity x20.65–23.55; real 3-inch void/skins, flush/retractable edge pulls, default closed. Wet-side framing/hardware unselected |
 | Guest private WC | 30 ×96 opening on west partitionx27.85,z35.127067–37.627067 | Opening/south hinge move4.2 inches north, same inward handing. Nineteen five-degree fixture/hardware/paint sweep samples through90; sound rating, actual casing/occupied use unapproved |
 | Guest shower | Built-in, wall to wall (north to south paint faces, 38.4 × 55.8 in outside); 36 × 53.4-inch curb-interior, west side; 30-inch east entry | Tiled west/north/south walls, fixed northeast glass, step-over curb, not accessible; glazing, containment and tight piano-return junction require review |
 | Front entry | 60 x 96 in, z = 54.679, x = 13.1-18.1 | Two oak/glass leaves shown closed; click/tap either leaf to the modeled 180-degree endpoint; no sidelights/transom; final door unit unselected |
-| Front entry lock | Wyze brand selected; exact model/finish unconfirmed | One schematic interior smart-lock body above the existing pull, positive-x leaf provisionally active; exterior keypad/reader and product dimensions not assumed. Verify stile/glazing, bore/backset, latch/strike, inactive leaf, and egress with supplier; see [lock notes](front-entry.html#smart-lock) |
+| Front entry lock | Wyze brand selected; exact model/finish unconfirmed | One schematic interior smart-lock body above the existing pull, positive-x leaf provisionally active; exterior keypad/reader and product dimensions not assumed. Verify stile/glazing, bore/backset, latch/strike, inactive leaf, and egress with supplier; see [lock notes](docs/page-notes/front-entry.md#smart-lock) |
 | Dining patio | 72 x 96 in combined assembly, x = 26.5, z = 0-6 | Higher-z nominal 36 in inward-hinged door stays closed by default; click/tap toggles to a 180-degree display, with the dining-view button also available; other half stacked casements; dining end chairs removed, so the modeled sweep clears the six side chairs |
 | Mudroom to garage | 36 x 96 in, z = 26.9, x = 39.5-42.5 | Solid leaf, west hinge, 90-degree inward open default; click/tap 0/90. Sampled sweep clears storage; rated/self-closing/latching assembly, landing and occupied operation unverified |
 | Garage side pedestrian opening | 36 x 96 in, x = 55.5, z = 44-47 | Click/tap the modeled pedestrian leaf to toggle its conceptual 180-degree swing; opening rises from garage datum, not house datum |
@@ -4410,12 +4415,12 @@ All house doors and doorless cased passages have nominal **8 ft / 96 in heads** 
 | Guest coat closet | Nominal 48 x 96 in, z = 37.5, x = 7.65-11.65 | Paired solid white-oak Shaker French doors, nominal 24 in per leaf; closed leaves are recessed within the wall, with separated satin-gold pulls. Offset pivots retain individual 90-degree swings; one-degree model checks clear the walls, casing, closet contents and opposite closed leaf. The closet view is orthographic. Actual hinges, stops and occupied circulation remain unverified |
 | Mudroom coat closet | Nominal 48 x 96 in solid French pair, centered x = 40.3875, z = 16.4 | Two nominal 24-inch single recessed panel leaves, cabinet off-white #E6DECE, brass knobs; independently clickable 0/90, closed default; conceptual 50 x 98 assembly reserve within 61.5-inch enclosure; no bifold or basket bay; selected assembly and occupied access need review |
 
-Doorless openings do not provide acoustic separation. Simplified trim does not establish finished clear width or egress/accessibility compliance. See [door requirements](doors.html).
+Doorless openings do not provide acoustic separation. Simplified trim does not establish finished clear width or egress/accessibility compliance. See [door requirements](docs/page-notes/doors.md).
 
 ## Garage, bikes and equipment
 
 Three high east-wall picture openings are 72 x 18 in each, sill/head
-90/108 in above the garage slab; see the [daylight schedule](windows.html#garage-clerestory-windows).
+90/108 in above the garage slab; see the [daylight schedule](docs/page-notes/windows.md#garage-clerestory-windows).
 The 30 in garden-tool rail at (37.75, 27.115) holds the rake, broom and
 dustpan beside the house entry instead of behind the mower, plus four spare
 hooks. Its wall envelope is x = 36.5-39 ft; all tools remain off the floor.
@@ -4434,7 +4439,7 @@ Diffusers, glare, wiring, driver access, controls and actual
 illumination remain subject to electrician verification; stair geometry
 and safety approvals remain unchanged.
 
-See [garage working layout](garage.html#working-layout). Vehicles are closed-object spatial stand-ins, not manufacturer CAD; model year/trim and door sweeps are unconfirmed.
+See [garage working layout](docs/page-notes/garage.md#working-layout). Vehicles are closed-object spatial stand-ins, not manufacturer CAD; model year/trim and door sweeps are unconfirmed.
 
 | Item | Current model |
 |---|---|
@@ -4475,7 +4480,7 @@ Exterior garage approaches are only provisional lowered pads, not driveway gradi
 | Upholstery | Warm tan/light-brown living seating, brown stool cushions, black dining leather; office loveseat retains its light model finish; sage/clay/blue in kids' room |
 | Lighting | Ambient/overhead studio lighting, four warm living/dining sconces, kitchen task beams and illustrative glowing fixtures; no sunlight/sky/cast-shadow or photometric design |
 
-Physical samples must confirm stain, sheen, upholstery durability, quartz color, stone color and hardware finish. Future electrical circuits, sconce boxes, dimming, fixture mounting and hood exhaust/service routes remain design work. See [flooring](flooring.html), [windows/trim](windows.html), [electrical](electrical.html), and room requirements.
+Physical samples must confirm stain, sheen, upholstery durability, quartz color, stone color and hardware finish. Future electrical circuits, sconce boxes, dimming, fixture mounting and hood exhaust/service routes remain design work. See [flooring](docs/page-notes/flooring.md), [windows/trim](docs/page-notes/windows.md), [electrical](docs/page-notes/electrical.md), and room requirements.
 
 ## Preview behavior and future edits
 
@@ -4593,7 +4598,7 @@ loft/garage transition roof remains; no lower setback skin crosses rooms.
 Veneer, finish soffits and roof surfaces establish no viable cantilever or
 bearing. Resolve structure/support/foundations, roof section, guards/handrails/
 headroom, garage separation, MEP, egress, waterproofing and drainage/freeze/
-lawful outlet professionally. See [upstairs notes](upstairs.html#model-study).
+lawful outlet professionally. See [upstairs notes](docs/page-notes/upstairs.md#model-study).
 
 ### Historical upstairs arrival-gallery redesign — October 27, 2026
 
@@ -4630,7 +4635,7 @@ not an occupied passing route. Verify actual doors, simultaneous use,
 occupied furniture/storage access, sanitary and equipment service zones,
 stair guards/headroom, structure, MEP/exhaust/dryer venting, waterproofing and
 egress professionally. This remains a local concept, not construction approval.
-See [current upstairs notes](upstairs.html#model-study).
+See [current upstairs notes](docs/page-notes/upstairs.md#model-study).
 
 Front entries have slimmer 2.5-inch side casing; projecting caps clear the
 perpendicular wall returns. Regression checks sample every 3 degrees over
@@ -4668,7 +4673,7 @@ clear; no walls, openings, saved layout data or door display poses change.
 Bedroom 2's toilet is moved north away from its vanity; the west bath vanity
 is offset from the wall trim. Mechanical equipment remains a reservation.
 Product selection, occupied retrieval, door operation, sanitary clearances,
-supports and code approval remain unresolved. See [upstairs notes](upstairs.html#model-study).
+supports and code approval remain unresolved. See [upstairs notes](docs/page-notes/upstairs.md#model-study).
 
 1. **Guest-entry plan:** the powder-room hall opening, relocated vanity and separate guest coat closet are modeled; final circulation, sanitary clearances and installation still need professional review.
 2. **Patio circulation:** inward handing and closed display remain current. The rotated dining set moves 6 in west for swing clearance; actual occupied passage and manufacturer door/chair envelopes still need confirmation.

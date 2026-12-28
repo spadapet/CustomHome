@@ -488,7 +488,7 @@ the separate vertical wood trim checkbox.
 ## Not settled
 
 - Suggested to the owner, no answer: a wall handrail on
-  the upper stairs, updating the room pages to match these appliances, evening
+  the upper stairs, updating the room notes to match these appliances, evening
   out light on the shaded sides.
 - `docs/page-notes/flooring.md` says 7" boards; the model uses 7.5".
 - For the architect or builder: the rear low roofs are about 2:12, the least that is usual for shingles. A concrete deck needs structural design,
@@ -497,5 +497,5 @@ the separate vertical wood trim checkbox.
 - Both porches are 6" below their doors, as drawn.
 - Faint horizontal lines beside the laundry's front window were never explained.
   They may come from software drawing; compare with `--gpu`.
-- The home page pictures `home-3d-front.png` and `home-3d-rear.png` are the
-  owner's own captures and are older than many of these changes.
+- The home page shows only the link to this model and `front-elevation.png`, taken from it on December 28, 2026.
+  Take a new one when the front changes.

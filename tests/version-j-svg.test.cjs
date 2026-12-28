@@ -114,7 +114,7 @@ test('Version J room tiles, stair deduction and two-floor area chart reconcile t
   assert.match(svg, /1,982\.77/);
   assert.match(svg, /3,907\.10/);
 
-  for (const filename of ['floor-plan-reference.md', 'design-context.md', 'upstairs.html']) {
+  for (const filename of ['floor-plan-reference.md', 'design-context.md', 'docs/page-notes/upstairs.md']) {
     const notes = require('./page-content.cjs')(filename);
     assert.match(notes, /version-j\.svg/);
     assert.match(notes, /Version H remains|active Version H|Version H remains the active/i);

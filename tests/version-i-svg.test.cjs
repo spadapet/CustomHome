@@ -5,14 +5,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const ground = require('../assets/js/floor-plan-ground.js');
 const root = path.join(__dirname, '..');
 const directory = path.join(root, 'assets', 'images', 'plans', 'upstairs-2000');
 const svg = fs.readFileSync(path.join(directory, 'version-i.svg'), 'utf8');
 // Version I is a preserved comparison, not the active November 14 guest/kids
-// arrangement. Keep all geometry/chart assertions against its recorded plan;
-// annotated-guest-kids and ground-layout exercise the current shared geometry.
+// arrangement. Keep all geometry/chart assertions against its recorded plan.
 const plan = require('./fixtures/version-i-ground.json');
+const groundArea = 1924.3327083333; // square feet, stairs included
 
 function attributes(tag) {
   return Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
@@ -106,7 +105,7 @@ test('per-floor and combined areas are visible estimates with the stairway count
   const gross = shoelace + perimeter * halfWall + 4 * halfWall * halfWall;
   const stair = upstairsFloors.find(floor => floor['data-room'] === 'Stairs');
   const deduction = Number(stair.width) * Number(stair.height);
-  const downstairs = ground.getLivableFloorArea(plan, { includeStairs: true });
+  const downstairs = groundArea;
   const upstairs = gross - deduction;
   near(element('upstairs-area')['data-stair-deduction'], deduction);
   near(element('ground-area')['data-square-feet'], downstairs);
@@ -156,7 +155,7 @@ test('bottom area chart lists every counted room and reconciles stairs, wall all
   const groundSubtotal = [...groundRooms.values()].reduce((sum, area) => sum + area, 0);
   const upstairsSubtotal = [...upperRooms.values()].reduce((sum, area) => sum + area, 0);
   const stairs = plan.stairs.width * plan.stairs.depth - (plan.stairs.voids ?? []).reduce((sum, cut) => sum + cut.w * cut.d, 0);
-  const lowerTotal = ground.getLivableFloorArea(plan, { includeStairs: true });
+  const lowerTotal = groundArea;
   const upperTotal = Number(element('upstairs-area')['data-square-feet']);
   const lowerWalls = lowerTotal - groundSubtotal - stairs;
   const upperWalls = upperTotal - upstairsSubtotal;
@@ -218,7 +217,6 @@ test('every preserved downstairs floor strip and kids area match the Version I r
   });
   const kids = floors.filter(floor => floor['data-room'] === 'Kids room');
   near(kids.reduce((sum, floor) => sum + Number(floor.width) * Number(floor.height), 0), 125.66, .00001);
-  near(ground.getLivableFloorArea(plan, { includeStairs: true }), 1924.3327083333);
   for (const [a, b] of [['x', 'x'], ['y', 'z'], ['width', 'width'], ['height', 'depth']]) near(element('ground-stairs')[a], plan.stairs[b]);
 });
 
@@ -244,11 +242,7 @@ test('every preserved downstairs wall and window opening matches Version I refer
   });
 });
 
-test('Designer pair, retained oven/tower and separate fillers use current model envelopes', () => {
-  const layout = ground.getKitchenRefrigerationLayout();
-  near(element('ground-refrigeration')['data-run-left'], layout.runLeft);
-  near(element('ground-refrigeration')['data-run-right'], layout.runRight);
-  near((layout.runRight - layout.runLeft) * 12, 112.35);
+test('Designer pair, retained oven/tower and separate fillers keep their recorded envelopes', () => {
   for (const [id, x, model] of [['fridge', 28.322917, 'DEC3650R/R'], ['freezer', 33.947917, 'DEC3650FI/L']]) {
     const unit = element(id);
     near(unit.x, x); near(Number(unit.width) * 12, 35.75, .00001);
@@ -407,7 +401,7 @@ test('the inset south hallway and west-open loft stay connected rather than clos
       assert.ok(upstairsFloors.some(floor => ['Hallway', 'Loft'].includes(floor['data-room']) && x >= Number(floor.x) && x <= Number(floor.x) + Number(floor.width) && y >= Number(floor.y) && y <= Number(floor.y) + Number(floor.height)), `${x},${y}`);
     }
   }
-  for (const filename of ['upstairs.html', 'floor-plan-reference.md', 'design-context.md']) {
+  for (const filename of ['docs/page-notes/upstairs.md', 'floor-plan-reference.md', 'design-context.md']) {
     const notes = require('./page-content.cjs')(filename);
     assert.match(notes, /version-i\.svg/);
     assert.match(notes, /Version I/);

@@ -1,4 +1,4 @@
-[Page](../../foyer.html) · Full owner requirements and source notes; current summary is on the page.
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 <a id="foyer"></a>
 
@@ -54,4 +54,4 @@ Front door color sample:
 
 ![](../../assets/images/references/3cb98a31034380bb8de7eacaec5c3f9c.webp)
 
-[Living Room](../../foyer/living-room.html)
+[Living Room](living-room.md)

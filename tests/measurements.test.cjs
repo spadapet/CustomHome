@@ -11,13 +11,6 @@ const load = file => import(pathToFileURL(path.join(root, 'home-3d', 'src', file
 const options = { skip: !fs.existsSync(path.join(root, 'home-3d', 'src', 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 const lines = text => text.replace(/\r\n/g, '\n').trim();
 
-test('The measurements page is up to date with the 3D model', options, async () => {
-  const { page } = await load('measurements.mjs');
-  const saved = fs.readFileSync(path.join(root, 'measurements.html'), 'utf8');
-  assert.equal(lines(saved), lines(page()), 'run node build.mjs in home-3d/src');
-  assert.doesNotMatch(saved, /NaN|undefined|Infinity/);
-});
-
 test('The design file is up to date with the 3D model and names every piece of furniture', options, async () => {
   const { page } = await load('spec.mjs');
   const saved = fs.readFileSync(path.join(root, 'home-3d', 'house-design.md'), 'utf8');
@@ -27,13 +20,16 @@ test('The design file is up to date with the 3D model and names every piece of f
 
 test('Every window and door belongs to a room, and counters sit 20 inches below the cabinets', options, async () => {
   const { measure } = await load('measure.mjs');
-  const { rooms, windows, doors } = measure();
+  const { rooms, windows, doors, notes: all } = measure();
   const listed = key => new Set(rooms.flatMap(room => room[key]));
   assert.equal(listed('windows').size, windows.length);
   assert.equal(listed('doors').size, doors.length);
-  const page = fs.readFileSync(path.join(root, 'measurements.html'), 'utf8');
-  for (const name of ['Cooktop counter to cabinets above', 'Counter to cabinets above']) {
-    assert.match(page, new RegExp(`${name}</th><td>20(?:"|&quot;)`));
+  for (const name of ['Kitchen', 'Prep kitchen and pantry']) {
+    const { notes } = rooms.find(room => room.name === name);
+    const wall = notes.filter(note => note.kind === 'cabinet' && !note.joined && note.z1 >= 0.6 && note.z2 <= 8.8);
+    const counters = (name === 'Kitchen' ? all.filter(note => !note.at) : notes).filter(note => note.kind === 'counter' && note.name !== 'Sink counter');
+    assert.ok(wall.length && counters.length, name);
+    for (const counter of counters) assert.equal(Math.round((Math.min(...wall.map(note => note.z1)) - counter.top) * 12), 20, `${name}: ${counter.name}`);
   }
 });
 

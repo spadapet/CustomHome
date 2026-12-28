@@ -1,4 +1,4 @@
-[Page](../../prep-kitchen.html)
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 # Prep Kitchen
 

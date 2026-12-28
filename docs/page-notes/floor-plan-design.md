@@ -1,4 +1,4 @@
-[Page](../../floor-plan-design.html) · Full owner requirements and source notes; current summary is on the page.
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 <a id="floor-plan-design"></a>
 
@@ -8,7 +8,7 @@ Saved floor-plan revisions are shown below. Select a plan image to open a larger
 
 [Revision 1](#revision-1)
 [Revision 2](#revision-2)
-[Open the current 3D model](../../floor-plan-3d.html)
+[Open the current 3D model](../../home-3d/index.html)
 [Earlier plans and notes](#plan-archive)
 
 <a id="revision-1"></a>
@@ -53,7 +53,7 @@ Earlier plans, video and design notes
 Your browser does not support embedded video. <a href="../../assets/videos/whole-house-walkthrough.mp4">Open the MP4 walkthrough</a>.
 </video>
 
-<a href="../../assets/videos/whole-house-walkthrough.mp4" download>Download the MP4 to share</a> · [3D asset sources and credits](../../assets/models/README.md)
+<a href="../../assets/videos/whole-house-walkthrough.mp4" download>Download the MP4 to share</a> · [3D asset sources and credits](../model-credits.md)
 
 <a id="house-walkthrough-description"></a>
 
@@ -65,7 +65,7 @@ After the staircase and a basement-stair cutaway, the video switches to the upst
 
 Recorded from the local model on October 25, 2026. This is a static snapshot: later model edits do not update the video automatically. The rear firepit is cold storage only, not an approved burn location. The 4:03 tour includes original soft instrumental music, no narration, small room labels and optional captions. Use the video controls to mute or adjust the volume.
 
-Music is an original synthesized arrangement generated with [the soundtrack script](../../scripts/generate-walkthrough-music.py); no third-party recording is used. Model credits: Bicycle by Poly by Google / [Poly Pizza](https://poly.pizza/m/19VoUuA2pcN), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), scaled and placed. Materials Variants Shoe by Shopify (2021) / [KhronosGroup](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified, scaled and cloned. Additional assets: Poly Haven (CC0). Full sources are in the [asset notes](../../assets/models/README.md).
+Music is an original synthesized arrangement generated with [the soundtrack script](../../scripts/generate-walkthrough-music.py); no third-party recording is used. Model credits: Bicycle by Poly by Google / [Poly Pizza](https://poly.pizza/m/19VoUuA2pcN), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), scaled and placed. Materials Variants Shoe by Shopify (2021) / [KhronosGroup](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified, scaled and cloned. Additional assets: Poly Haven (CC0). Full sources are in the [asset notes](../model-credits.md).
 
 <a id="latest-plans"></a>
 
@@ -77,11 +77,9 @@ Music is an original synthesized arrangement generated with [the soundtrack scri
 
 ## Plans — October 4, 2026
 
-[Explore the complete furnished ground-floor concept](../../floor-plan-3d.html)
-
 [Current modeled floor-plan reference — October 18, 2026](../../floor-plan-reference.md): room and furniture dimensions, coordinates, windows and openings, kitchen/prep cabinetry, stairs, garage levels, measured clearances, finishes, and unresolved decisions. This describes the live 3D study, not the unchanged October 4 drawings below. Measurements are conceptual, not approved construction dimensions.
 
-**3D layout:** stacked upstairs/basement stairs occupy the west-side former playroom, turned toward the hall. The kids room occupies the former central stair area and now widens east to align with the bathroom wall: an L-shaped 115.57 sq ft envelope, 10 ft wide north and 12.2 ft south, about 9 ft 10 in deep. It gains 16.94 sq ft from the garage; south desks/chairs shift east 26.4 inches. Kitchen's shared cooking wall remains x = 37.5; both doorless prep/mudroom openings provide 36-inch finished clear widths in the live [2D floor plan](../../floor-plan-3d.html?view=top) and [3D rendering](../../floor-plan-3d.html?view=cooktop). The cooking counter remains 94.15 inches, with a centered 36-inch base and two 6-inch pull-outs with 21-inch side drawer bases. See [dimensions and approval limits](../../kitchen.html#widened-kitchen-passages). Exterior footprint and upstairs stay fixed. Garage fire separation, structure and occupied access require review. Reference images and previously recorded video are snapshots, not automatically regenerated drawings.
+**3D layout:** stacked upstairs/basement stairs occupy the west-side former playroom, turned toward the hall. The kids room occupies the former central stair area and now widens east to align with the bathroom wall: an L-shaped 115.57 sq ft envelope, 10 ft wide north and 12.2 ft south, about 9 ft 10 in deep. It gains 16.94 sq ft from the garage; south desks/chairs shift east 26.4 inches. Kitchen's shared cooking wall remains x = 37.5; both doorless prep/mudroom openings provide 36-inch finished clear widths in the live 2D floor plan and 3D rendering. The cooking counter remains 94.15 inches, with a centered 36-inch base and two 6-inch pull-outs with 21-inch side drawer bases. See [dimensions and approval limits](kitchen.md#widened-kitchen-passages). Exterior footprint and upstairs stay fixed. Garage fire separation, structure and occupied access require review. Reference images and previously recorded video are snapshots, not automatically regenerated drawings.
 
 An interactive model based on the separately supplied dimensioned plan, with on-demand room information, 7-inch-wide hardwood planks, furnished family and private rooms, prep kitchen, mudroom, and garage parking for a GMC Sierra EV and BMW i4. The latest 3D study moves the main-kitchen/prep window wall one foot outward and extends both rooms; the source-plan images below are unchanged. Real furniture photo references accompany the conceptual built-ins.
 

@@ -5,7 +5,7 @@ description: 'Publish verified CustomHome model and documentation changes. Use w
 
 # Publish the completed design
 
-For `home-3d`, first rebuild and check it as the
+For the 3D home, first rebuild and check it as the
 [home-3d-model skill](../home-3d-model/SKILL.md) describes. Its requests normally end
 with a local commit; publish only when the owner asks for it.
 
@@ -17,21 +17,18 @@ with a local commit; publish only when the owner asks for it.
 3. Fetch the target and check incoming commits. Preserve other people's work.
    If integration is required, resolve against the common ancestor rather
    than replacing entire files with one side.
-4. Follow [model verification](../home-model-editing/SKILL.md). Before
-   publication, run the full suite:
+4. Check the model as its [testing guide](../home-3d-model/references/testing.md)
+   describes. Before publication, run the full suite:
 
    ```powershell
-   node .\.github\skills\home-model-editing\scripts\check-model.cjs
+   node .\scripts\check-model.cjs
    git diff --check
    ```
 
-   Verify the production browser still loads, with temporary instrumentation
-   removed. Check current room notes for stale dimensions and safety labels.
+   Verify the built page still loads. Check current room notes for stale dimensions and safety labels.
    Keep the viewer minimal and model-first: publish only UI needed for the
    owner's request. Do not restore unrequested banners, slogans, badges,
-   explanatory panels, duplicate menus or links. Verify the removed top
-   slogan, concept badge and visible garage-door explanation banner stay
-   absent; retain necessary errors, safety warnings and accessible feedback.
+   explanatory panels, duplicate menus or links; retain necessary errors, safety warnings and accessible feedback.
 5. Stage intended paths explicitly. Inspect `git diff --cached --stat` and the
    staged file list before committing. Keep a separate customization commit
    when model work and reusable workflows are both being published.

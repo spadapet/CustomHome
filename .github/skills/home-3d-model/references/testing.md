@@ -87,8 +87,7 @@ walls, furniture or `solid.js`, flood fill from the driveway with `H.walk.step` 
 
 `page-notes`, `site-assets` and `preview-server` cover the page and its place on
 the site. `agent-customization` covers these documents: names, frontmatter, scopes
-and links. `mudroom-plan.test.cjs` belongs to the older viewer and already failed
-2 of 9 before this model existed, so a full run stops there.
+and links.
 
 `preview-server.cjs` serves exact files only; open `/home-3d/index.html`. The page
 also works opened straight from disk.

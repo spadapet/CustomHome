@@ -16,12 +16,11 @@ never represent a model as construction drawings or certified compliance.
 
 - Read [project guidance](../copilot-instructions.md),
   [design context](../../design-context.md),
-  [plan reference](../../floor-plan-reference.md) and affected room pages.
+  [plan reference](../../floor-plan-reference.md) and affected room notes.
   Prefer the newest explicit owner decision over superseded notes.
-- Inspect the current model and working tree. Preserve unrelated pending work
-  and saved layout JSON. Do not use conversation history to revive old layouts.
-- Use [model editing](../skills/home-model-editing/SKILL.md) for model changes
-  (the [home-3d-model skill](../skills/home-3d-model/SKILL.md) for `home-3d`)
+- Inspect the current model and working tree. Preserve unrelated pending work.
+  Do not use conversation history to revive old layouts.
+- Use the [home-3d-model skill](../skills/home-3d-model/SKILL.md) for model changes
   and [publishing](../skills/home-model-publishing/SKILL.md) only when asked
   to commit, push or publish.
 - For floor plans, room furnishing and awkward placements, load
@@ -58,13 +57,8 @@ For each change, inspect its affected surfaces and update them together:
 
 | Design surface | Source |
 |---|---|
-| Ground walls, rooms, openings, floor areas | `assets/js/floor-plan-ground.js` |
-| Furniture, fixtures, trim, lighting, cameras and tours | `assets/js/floor-plan-3d.js` |
-| Upper floor and shared stairs | `assets/js/floor-plan-upstairs.js`, `assets/js/upstairs-layout.js` |
-| All elevations, roof edges, soffits, fascia, paths and site | `assets/js/floor-plan-exterior.js` |
-| Shared roof envelopes | `assets/js/floor-plan-roof.js` |
-| The separate `home-3d` model, inside and out | `home-3d/src/`, with the [home-3d-model skill](../skills/home-3d-model/SKILL.md) |
-| Owner notes and schedules | Affected HTML pages, plan reference and design context |
+| The 3D model, inside and out | `home-3d/src/`, with the [home-3d-model skill](../skills/home-3d-model/SKILL.md) |
+| Owner notes and schedules | Affected room notes, plan reference and design context |
 
 - Review front, rear and both side elevations, not just the requested camera.
   Check window alignment/rhythm, header/sill datums, wall returns, roof
@@ -78,7 +72,7 @@ For each change, inspect its affected surfaces and update them together:
 - Check furniture composition, actual room centering, occupied routes,
   cabinet access, doors through their sweeps, window reach and product
   projections. A non-overlapping static layout is not an operating approval.
-- Preserve the minimal, model-first viewer. Use existing optional notes and
+- Preserve the minimal, model-first viewer. Use existing
   controls; do not add decorative banners, automatic panels or duplicate UI.
 
 ## Evidence before completion
@@ -86,17 +80,17 @@ For each change, inspect its affected surfaces and update them together:
 1. Reuse shared helpers and data; check coordinate conventions and floor datums.
 2. Test the actual changed behavior, not a string or metadata proxy alone.
    Measure Three.js world-space constituent geometry after matrix updates.
-   Verify layout placement tuples, visibility restoration and floor changes.
+   Verify placements, visibility restoration and floor changes.
 3. Use relevant existing Node suites, adding focused regression coverage.
-   Follow the editing skill's runner; run the full suite before publishing.
-4. Preview the actual HTTP-served model in relevant interior and elevation
-   views. Check Day/Night for lights. Inspect screenshots, runtime errors and
+   Use `scripts/check-model.cjs`; run the full suite before publishing.
+4. Look at the actual built model in relevant interior and elevation
+   views. Inspect screenshots, runtime errors and
    controls; a canvas existing does not prove a feature looks correct.
 5. If browser/tools are unavailable, report the limitation explicitly.
    Never claim visual verification or construction safety from unit tests.
    Remove temporary instrumentation before finishing.
 6. Update current room notes, plan reference and design context together.
-   Replace stale active viewer summaries instead of piling contradictory
+   Replace stale active summaries instead of piling contradictory
    "latest" paragraphs on top. Preserve older alternatives only as clearly
    labeled historical studies.
 
@@ -119,7 +113,7 @@ For each change, inspect its affected surfaces and update them together:
   product inspiration; do not download manufacturer photography as textures.
 - Roof lighting: verify wet-location listing, CCT, driver access, cutout,
   insulation/ventilation and mounting depth. Measure actual sloping soffits;
-  test emissive and real lights through Day/Night and floor restoration.
+  check that lights show and hide with their floor.
 - Drainage: trace gutter-to-outlet geometry at perimeter returns, including
   lower roofs and support offsets. Separate modeled routes from hydraulic,
   freeze, flashing and lawful-discharge approvals. Never infer capacity.
@@ -130,14 +124,14 @@ Separate measured model dimensions, seller claims, assumptions and unresolved
 approvals. Check authoritative sources when making specific local-code or
 product claims; do not invent dimensions, certifications or load capacities.
 Use [product research](../skills/home-product-research/SKILL.md) for the sourced
-workflow and [model verification](../skills/home-model-verification/SKILL.md)
+workflow and the [checking guide](../skills/home-3d-model/references/testing.md)
 for detailed browser evidence. For substantial separate-context work, the
 [research agent](home-product-research.agent.md) can return sourced findings
 without editing; the [review agent](home-design-review.agent.md) can inspect a
 bounded change without implementing it. Handle simple lookups directly.
 Structural loads/connections, guards, headroom, fire separation, egress,
 waterproofing and electrical certification require appropriate professional
-review. Put actionable safety limits in existing viewer notes as well as docs.
+review. Put actionable safety limits in the room notes.
 Keep firepit cold-storage restrictions unless operating clearance is verified.
 
 ## Finish

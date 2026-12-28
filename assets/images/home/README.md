@@ -1,8 +1,13 @@
 # Home gallery captures
 
+The home page now shows only `front-elevation.png`, captured December 28, 2026 from
+[the 3D elevation model](../../../home-3d/index.html) with its opening design, straight on
+from the street at 2400 x 1350. Its house number is a stand-in. The other pictures here
+are no longer on the home page; the text below describes the earlier gallery.
+
 Captured November 30, 2026 from the local furnished Three.js viewer in Night
 mode. These are actual model screenshots, not generated room pictures or
-construction approvals. Asset credits remain in [the model sources](../../models/README.md).
+construction approvals. Asset credits remain in [the model sources](../../../docs/model-credits.md).
 
 Active indoor home-page pictures were refreshed December 2 after ceiling
 lights and island pendants were removed. Unused captures retained from the

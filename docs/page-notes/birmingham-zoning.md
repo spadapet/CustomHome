@@ -1,4 +1,4 @@
-[Page](../../birmingham-zoning.html) · Full owner requirements and source notes; current summary is on the page.
+Owner requirements and source notes. The site page and the older 3D viewer mentioned below were removed December 28, 2026.
 
 <a id="birmingham-zoning"></a>
 

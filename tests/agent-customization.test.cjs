@@ -49,7 +49,7 @@ test('house design agent is discoverable and links to current project workflows'
 test('project skills have matching names, valid simple frontmatter and resolvable local links', () => {
   const directory = path.join(root, '.github', 'skills');
   const names = fs.readdirSync(directory, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
-  for (const required of ['home-3d-model', 'home-model-editing', 'home-model-publishing', 'home-model-verification', 'home-product-research', 'home-space-planning']) {
+  for (const required of ['home-3d-model', 'home-model-publishing', 'home-product-research', 'home-space-planning']) {
     assert.ok(names.includes(required), `Required skill: ${required}`);
   }
   for (const name of names) {
@@ -85,7 +85,7 @@ test('all agents have discoverable metadata and research/review roles are read-o
   }
 });
 
-test('adopted space planning retains attribution and is wired into design, editing and review', () => {
+test('adopted space planning retains attribution and is wired into design and review', () => {
   const directory = path.join(root, '.github', 'skills', 'home-space-planning');
   const { text } = readCustomization(path.join(directory, 'SKILL.md'));
   assert.match(text, /Adapted from Roomsmith/);
@@ -105,7 +105,6 @@ test('adopted space planning retains attribution and is wired into design, editi
   for (const relative of [
     '.github/agents/house-design.agent.md',
     '.github/agents/home-design-review.agent.md',
-    '.github/skills/home-model-editing/SKILL.md',
     '.github/copilot-instructions.md',
     'README.md'
   ]) {
@@ -127,8 +126,6 @@ test('file instructions are scoped, linked and cover the intended repository sur
   const directory = path.join(root, '.github', 'instructions');
   const expected = new Map([
     ['home-3d.instructions.md', 'home-3d/src/**'],
-    ['model-geometry.instructions.md', 'assets/js/floor-plan-ground.js'],
-    ['viewer-behavior.instructions.md', 'assets/js/floor-plan-3d.js'],
     ['model-tests.instructions.md', 'tests/**/*.cjs'],
     ['design-documentation.instructions.md', '**/*.html'],
     ['svg-plan.instructions.md', 'assets/images/plans/**/*.svg']
@@ -155,65 +152,41 @@ test('project instructions and README link to existing guidance and the bundled 
     const text = fs.readFileSync(file, 'utf8');
     checkLocalLinks(file, text);
   }
-  assert.ok(fs.existsSync(path.join(root, '.github', 'skills', 'home-model-editing', 'scripts', 'check-model.cjs')));
+  assert.ok(fs.existsSync(path.join(root, 'scripts', 'check-model.cjs')));
 });
 
-test('viewer guidance preserves the compact model-first preference and current defaults', () => {
+test('project and publishing guidance preserve the minimal viewer requirement', () => {
   const project = fs.readFileSync(path.join(root, '.github', 'copilot-instructions.md'), 'utf8');
-  const viewer = fs.readFileSync(path.join(root, '.github', 'instructions', 'viewer-behavior.instructions.md'), 'utf8');
   assert.match(project, /one-word UI labels/);
-  assert.match(project, /Windows, Area and Size compact and visible/);
-  assert.match(viewer, /live\s+window count visible/);
-  assert.match(viewer, /tooltips or closed\s+optional details/);
-  assert.match(viewer, /Night with Night checked/);
-  const editing = fs.readFileSync(path.join(root, '.github', 'skills', 'home-model-editing', 'SKILL.md'), 'utf8');
-  assert.match(editing, /short, preferably one-word labels/);
-  assert.match(editing, /Area, 1st, 2nd and Size visible in the compact footer/);
-  assert.match(viewer, /labeled 1st\s+and 2nd with sq ft units/);
-});
-
-test('project instructions and both skills preserve the minimal viewer requirement', () => {
-  for (const relative of [
-    path.join('.github', 'copilot-instructions.md'),
-    path.join('.github', 'skills', 'home-model-editing', 'SKILL.md'),
-    path.join('.github', 'skills', 'home-model-publishing', 'SKILL.md')
-  ]) {
-    const text = fs.readFileSync(path.join(root, relative), 'utf8');
+  for (const text of [project, fs.readFileSync(path.join(root, '.github', 'skills', 'home-model-publishing', 'SKILL.md'), 'utf8')]) {
     assert.match(text, /minimal and model-first/);
     assert.match(text, /unrequested banners, slogans, badges/);
     assert.match(text, /duplicate menus or links/);
-    assert.match(text, /visible garage-door explanation banner/);
   }
 });
 
-test('specialist workflows distinguish browser evidence and sourced facts from approval', () => {
-  const verification = readCustomization(path.join(root, '.github', 'skills', 'home-model-verification', 'SKILL.md')).text;
-  assert.match(verification, /Update scene world matrices/);
-  assert.match(verification, /Sample door\/drawer motion through its range/);
-  assert.match(verification, /reload the unmodified served script/);
-  assert.match(verification, /not visual verification/);
+test('product research separates sourced facts from approval', () => {
   const research = readCustomization(path.join(root, '.github', 'skills', 'home-product-research', 'SKILL.md')).text;
   assert.match(research, /retrieval date/);
   assert.match(research, /Do not send private owner photos, plans, code or credentials/);
   assert.match(research, /do not edit the design/);
-  assert.match(research, /not every exterior texture license/);
 });
 
 test('model validator rejects an unknown suite instead of reporting an empty success', () => {
-  const runner = path.join(root, '.github', 'skills', 'home-model-editing', 'scripts', 'check-model.cjs');
+  const runner = path.join(root, 'scripts', 'check-model.cjs');
   const result = spawnSync(process.execPath, [runner, 'not-an-existing-suite'], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Unknown test suite/);
 });
 
 test('model validator reports test counts independently of the parent reporter selection', () => {
-  const runner = path.join(root, '.github', 'skills', 'home-model-editing', 'scripts', 'check-model.cjs');
-  const result = spawnSync(process.execPath, ['--test-reporter=spec', runner, 'floor-grid'], {
+  const runner = path.join(root, 'scripts', 'check-model.cjs');
+  const result = spawnSync(process.execPath, ['--test-reporter=spec', runner, 'version-h-svg'], {
     cwd: root,
     encoding: 'utf8'
   });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /floor-grid\.test\.cjs: [1-9]\d* passed/);
+  assert.match(result.stdout, /version-h-svg\.test\.cjs: [1-9]\d* passed/);
   assert.match(result.stdout, /Total: [1-9]\d* tests passed in 1 suites\./);
 });

@@ -14,5 +14,5 @@ applyTo: "home-3d/src/**,home-3d/index.html"
   uses in `inputs`. Keep sections small so controls update quickly.
 - Add no explanatory text to the page. Keep labels short.
 - Look at pictures of the result from several angles before calling it done.
-- Do not change room pages or design references for this model unless asked.
+- Do not change room notes or design references for this model unless asked.
 - Commit locally on top. Never push, rebase or amend.
