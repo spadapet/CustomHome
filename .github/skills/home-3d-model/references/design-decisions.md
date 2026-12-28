@@ -382,10 +382,10 @@ grids and the tall master bath window.
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
   to the mud room door clear. Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. Asked for later: high shelves above them, three 16"
-  deep and 8 ft long on the back wall, the lowest 5 ft up, with helmets, balls, camping
-  gear and bins. EV charger on the inside of the
+  deep and 8 ft long on the back wall, the lowest 5 ft up, with balls, camping
+  gear and bins. The owner did not want the helmets on a shelf: the five hang by their straps from hooks on a rail under the lowest one, clear of the handlebars. EV charger on the inside of the
   pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
-  pegboards and two 16" shelves above them, with saws, drills and other tools.
+  pegboards and two 16" shelves above them. The owner wants one of each tool and no duplicates, but the pegboard as long as it is, so the tools are spread out along it. Only the clamps are two, because they work in pairs, and the screwdrivers, a flat one and a Phillips. The square, tape and tape measure are over the workbench.
   Its floor stays clear for the car door.
 - **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), white 2026
   GMC Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the

@@ -871,7 +871,8 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
   in, about 1 ft inside the doors.
 - Workbench in the rear left corner, then mower and shop vac, yard tools hung above. Five bikes on the floor of the
   storage area with three high shelves over them (8 ft long, 16" deep, at 5.1, 6.7 and 8.3 ft).
-- Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. The floor there stays clear.
+- Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. One of each tool, spread out along the boards. The floor there stays clear.
+- Bike helmets: five, on hooks on an 8 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
 - EV charger inside, on the pillar between the garage doors.
 
 ## 13. Site
@@ -1234,7 +1235,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bike, teenager | 50.16 to 51.64 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
 | Bike, teenager | 49.06 to 50.54 | 9.22 to 14.38 | -1.91 to 0.94 | rear |  |
 | Five pegboards with two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.36 | right |  |
-| Three high shelves over the bikes | 46.25 to 54.25 | 8.75 to 10.11 | 2.35 to 7.99 | front |  |
+| Three high shelves over the bikes, with a rail of helmet hooks | 46.25 to 54.25 | 8.75 to 10.11 | 1.9 to 7.99 | front |  |
 
 ### Second floor
 

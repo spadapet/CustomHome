@@ -54,30 +54,33 @@ export function toolWall(s) {
   for (let i = 0; i < n; i++) { const u = at(i), a = u - panel / 2 + 0.01, b = u + panel / 2 - 0.01; s.box('pegboard', a, b, 0.05, 0.07, low, high); for (const e of [a + 0.05, b - 0.13]) s.box('slatBack', e, e + 0.08, 0.005, 0.05, low + 0.04, high - 0.04); }
   for (const z of shelves) shelf(s, wide, deep, z, panel);
 
-  // Pegboard, from the garage door to the workbench. The top 6" stays clear for the shelf brackets.
-  const top = high - 0.65; let u = at(0);
-  coil(s, u - 1.25, v, top, 0.5, 'orange', 6); coil(s, u + 0.05, v, top, 0.42, 'matteBlack'); earmuffs(s, u + 1.2, v - 0.04, top - 0.05);
-  s.beam('metal', [u - 1.5, v, low + 1.1], [u + 1.5, v, low + 1.1], 0.05); for (const [i, m] of ['bar', 'lemon', 'denim', 'matteBlack', 'pearl'].entries()) { s.put(m, ring(0.17, 0.06).scale(1, 1, 1.4), u - 1.2 + i * 0.6, v + 0.09, low + 0.98); }
-  u = at(1); for (let i = 0; i < 6; i++) clamp(s, u - 1.55 + i * 0.36, v, top, i < 3 ? 2.6 : 1.8);
-  for (const e of [0.85, 1.5]) { s.beam('bar', [u + e, 0.06, top - 0.9], [u + e, 0.36, top - 0.9], 0.03); } drill(s, u + 1.2, 0.28, top - 0.85); drill(s, u + 1.2, 0.28, top - 2.15, 'denim'); for (const z of [top - 0.86, top - 2.16]) s.box('metal', u + 0.8, u + 1.65, 0.06, 0.46, z - 0.03, z);
-  u = at(2); handSaw(s, u - 0.75, v, top); handSaw(s, u - 0.75, v, top - 0.75); square(s, u + 0.95, v, top); s.beam('apple', [u - 1.6, v + 0.03, low + 1.25], [u + 1.6, v + 0.03, low + 1.25], 0.08, 0.2); for (const e of [-1.1, 0, 1.1]) s.round('pearl', u + e - 0.12, u + e + 0.12, v + 0.06, v + 0.078, low + 1.2, low + 1.3, 0.005);
-  s.beam('lemon', [u - 1.6, v + 0.02, low + 0.65], [u + 0.4, v + 0.02, low + 0.65], 0.06, 0.14); for (const e of [0.85, 1.3]) { s.put('lemon', disc(0.15, 0.13), u + e, v + 0.06, low + 0.7); s.put('matteBlack', disc(0.09, 0.14), u + e, v + 0.06, low + 0.7); }
-  u = at(3); for (let i = 0; i < 11; i++) wrench(s, u - 1.6 + i * 0.32, v, top, 1.35 - i * 0.08); for (let i = 0; i < 6; i++) pliers(s, u - 1.45 + i * 0.58, v, top - 1.6, ['apple', 'denim', 'lemon', 'matteBlack', 'apple', 'orange'][i]);
-  u = at(4); for (let i = 0; i < 5; i++) hammer(s, u - 1.4 + i * 0.7, v, top, ['orange', 'matteBlack', 'denim', 'walnut', 'apple'][i]); for (let i = 0; i < 10; i++) driver(s, u - 1.55 + i * 0.34, v, top - 1.55, ['apple', 'lemon', 'denim', 'orange', 'matteBlack'][i % 5], 0.35 + (i % 4) * 0.12);
-  for (let i = 0; i < 5; i++) { const x = at(3) - 1.2 + i * 0.6; s.round(['denim', 'apple', 'lemon'][i % 3], x - 0.24, x + 0.24, 0.07, 0.5, low + 0.25, low + 0.6, 0.03); s.box('gap', x - 0.2, x + 0.2, 0.12, 0.46, low + 0.55, low + 0.605); } // small parts bins
+  // One of each tool, spread out from the garage door to the workbench. The top 6" stays clear for the shelf brackets.
+  const top = high - 0.65;
+  coil(s, -8.9, v, top, 0.5, 'orange', 6); earmuffs(s, -7.3, v - 0.04, top - 0.05);
+  for (const u of [-5.7, -5.3]) clamp(s, u, v, top, 2.4); // clamps work in pairs
+  const d = -3.4; for (const e of [-0.35, 0.3]) s.beam('bar', [d + e, 0.06, top - 0.9], [d + e, 0.36, top - 0.9], 0.03); s.box('metal', d - 0.4, d + 0.45, 0.06, 0.46, top - 0.89, top - 0.86); drill(s, d, 0.28, top - 0.85);
+  handSaw(s, -0.3, v, top - 0.1); s.beam('apple', [-1.6, v + 0.03, low + 1.25], [1.6, v + 0.03, low + 1.25], 0.08, 0.2); for (const e of [-1.1, 0, 1.1]) s.round('pearl', e - 0.12, e + 0.12, v + 0.06, v + 0.078, low + 1.2, low + 1.3, 0.005);
+  wrench(s, 3.4, v, top, 1.2); pliers(s, 5, v, top, 'apple'); hammer(s, 6.8, v, top, 'orange'); driver(s, 8.3, v, top, 'lemon', 0.6); driver(s, 8.8, v, top, 'denim', 0.45); // a flat one and a Phillips
+  for (let i = 0; i < 5; i++) { const x = 4.8 + i * 0.6; s.round(['denim', 'apple', 'lemon'][i % 3], x - 0.24, x + 0.24, 0.07, 0.5, low + 0.25, low + 0.6, 0.03); s.box('gap', x - 0.2, x + 0.2, 0.12, 0.46, low + 0.55, low + 0.605); } // small parts bins
 
-  // Shelves: the everyday saws and drills within reach, cases and bins at the top.
+  // Shelves: the power tools within reach, cases and bins at the top.
   const [low1, top1] = shelves, mid = 0.72;
-  miterSaw(s, -8.8, mid, low1); circularSaw(s, -6.9, mid, low1); circularSaw(s, -5.6, mid, low1, 'denim'); drill(s, -4.3, mid, low1); drill(s, -3.35, mid, low1); jigsaw(s, -2.45, mid, low1); sander(s, -1.65, mid, low1); toolCase(s, -0.35, mid, low1, 1.5, 0.5, 'lemon'); toolCase(s, -0.35, mid, low1 + 0.51, 1.4, 0.42, 'matteBlack');
+  miterSaw(s, -8.8, mid, low1); circularSaw(s, -6.7, mid, low1); jigsaw(s, -4.8, mid, low1); sander(s, -3.2, mid, low1); toolCase(s, -0.35, mid, low1, 1.5, 0.5, 'lemon'); toolCase(s, -0.35, mid, low1 + 0.51, 1.4, 0.42, 'matteBlack');
   compressor(s, 1.35, mid, low1); toolCase(s, 2.95, mid, low1, 1.5, 0.95, 'apple'); for (const [i, m] of ['pearl', 'sage', 'denim', 'clay'].entries()) paint(s, 4.25 + i * 0.62, mid, low1, m); for (const [i, m] of ['apple', 'matteBlack', 'pearl', 'orange', 'denim', 'lemon'].entries()) spray(s, 6.75 + (i % 3) * 0.26, mid - 0.15 + (i > 2 ? 0.3 : 0), low1, m); bin(s, 8.55, mid, low1, 1.7, 'crock');
   for (const [u2, w, m, lid] of [[-8.9, 1.8, 'denim', 'matteBlack'], [-6.95, 1.8, 'denim', 'matteBlack'], [-5, 1.8, 'crock', 'apple'], [-3.05, 1.8, 'crock', 'apple'], [2.1, 1.8, 'moss', 'matteBlack'], [4.05, 1.8, 'moss', 'matteBlack'], [6, 1.8, 'denim', 'matteBlack'], [8.6, 1.8, 'crock', 'apple']]) bin(s, u2, mid, top1, w, m, lid, 1.05);
   toolCase(s, -0.9, mid, top1, 1.7, 0.6, 'matteBlack'); toolCase(s, -0.9, mid, top1 + 0.61, 1.5, 0.45, 'lemon'); toolCase(s, 0.55, mid, top1, 0.95, 1, 'denim'); s.put('orange', ring(0.4, 0.09), 7.32, mid - 0.2, top1 + 0.49);
 }
 
+// Over the workbench: what is used for measuring and marking there.
+export function benchTools(s) { const v = 0.12, z = 6.15; square(s, -2.3, v, z); for (const [u, m] of [[0, 'pearl'], [1.6, 'lemon']]) s.beam('bar', [u, 0.06, z - 0.1], [u, 0.34, z - 0.1], 0.04); s.put('pearl', ring(0.17, 0.06).scale(1, 1, 1.4), 0, v + 0.09, z - 0.25); s.put('lemon', disc(0.15, 0.13), 1.6, v + 0.08, z - 0.27); s.put('matteBlack', disc(0.09, 0.14), 1.6, v + 0.08, z - 0.27); }
+
 // ---- Above the bikes ----
-function helmet(s, u, v, z, m) { // faces the room
-  s.put(m, new THREE.SphereGeometry(1, 16, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.29, 0.42, 0.4), u, v, z + 0.09); s.put('matteBlack', new THREE.CylinderGeometry(1, 0.94, 0.09, 20).scale(0.285, 1, 0.395), u, v, z + 0.045);
-  for (const e of [-0.14, 0, 0.14]) s.put('matteBlack', new THREE.TorusGeometry(1, 0.055, 4, 9, Math.PI * 0.64).rotateZ(Math.PI * 0.18).rotateY(Math.PI / 2).scale(0.4, 0.42 * Math.sqrt(1 - (e / 0.29) ** 2), 0.4 * Math.sqrt(1 - (e / 0.29) ** 2)), u + e, v, z + 0.085);
+// Hangs by its strap from a hook with its tip at `z`, with its top toward the room.
+function helmet(s, u, v, z, m) {
+  const low = z - 0.52, out = (g) => g.rotateX(Math.PI / 2);
+  s.beam('bar', [u, v, z - 0.05], [u, v + 0.24, z - 0.05], 0.045); s.beam('bar', [u, v + 0.24, z - 0.06], [u, v + 0.27, z + 0.04], 0.045); for (const e of [-1, 1]) s.beam('matteBlack', [u + e * 0.02, v + 0.17, z - 0.03], [u + e * 0.24, v + 0.05, low + 0.12], 0.035, 0.015);
+  s.put(m, out(new THREE.SphereGeometry(1, 16, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.29, 0.42, 0.4)), u, v + 0.11, low); s.put('matteBlack', out(new THREE.CylinderGeometry(1, 0.94, 0.09, 20).scale(0.285, 1, 0.395)), u, v + 0.065, low);
+  for (const e of [-0.14, 0, 0.14]) s.put('matteBlack', out(new THREE.TorusGeometry(1, 0.055, 4, 9, Math.PI * 0.64).rotateZ(Math.PI * 0.18).rotateY(Math.PI / 2).scale(0.4, 0.42 * Math.sqrt(1 - (e / 0.29) ** 2), 0.4 * Math.sqrt(1 - (e / 0.29) ** 2))), u + e, v + 0.105, low);
 }
 function basketball(s, u, v, z) { const r = 0.39; s.ball('orange', u, v, z + r, r); for (const turn of [0, Math.PI / 2]) s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 3, 24).rotateY(turn + 0.5), u, v, z + r); s.put('matteBlack', new THREE.TorusGeometry(r, 0.01, 3, 24).rotateX(Math.PI / 2 + 0.2), u, v, z + r); }
 function soccerBall(s, u, v, z) { const r = 0.36, p = new THREE.IcosahedronGeometry(1, 0).rotateX(0.3).rotateY(0.4).attributes.position, seen = new Set(); s.ball('porcelain', u, v, z + r, r); for (let i = 0; i < p.count; i++) { const d = new THREE.Vector3().fromBufferAttribute(p, i), key = d.toArray().map((n) => n.toFixed(2)).join(); if (seen.has(key)) continue; seen.add(key); d.multiplyScalar(0.175); s.put('matteBlack', new THREE.SphereGeometry(0.2, 8, 5), u + d.x, v + d.z, z + r + d.y); } }
@@ -90,7 +93,8 @@ export function suitcase(s, u, v, z, w, h, m) { s.round(m, u - w / 2, u + w / 2,
 export const BIKE_SHELVES = { wide: 8, deep: 4 / 3, shelves: [5.1, 6.7, 8.3] };
 export function bikeShelves(s) {
   const { wide, deep, shelves } = BIKE_SHELVES, [z1, z2, z3] = shelves, mid = 0.72; for (const z of shelves) shelf(s, wide, deep, z, wide / 3);
-  for (const [i, m] of ['charcoal', 'pearl', 'apple', 'sage', 'denim'].entries()) helmet(s, -3.55 + i * 0.74, mid, z1, m); basketball(s, 0.35, mid, z1); soccerBall(s, 1.25, mid, z1); bin(s, 2.85, mid, z1, 1.9, 'denim', 'matteBlack', 0.95);
+  const rail = z1 - 0.38; s.box('board', -3.9, 3.9, 0.046, 0.11, rail - 0.13, rail + 0.13); for (const [i, m] of ['charcoal', 'pearl', 'apple', 'sage', 'denim'].entries()) helmet(s, [-2.95, -2.2, -0.75, 0, 0.75][i], 0.11, rail, m); // between the brackets
+  basketball(s, -3.3, mid, z1); soccerBall(s, -2.35, mid, z1); bin(s, 2.85, mid, z1, 1.9, 'denim', 'matteBlack', 0.95);
   cooler(s, -2.95, mid, z2, 'apple'); lantern(s, -1.65, mid - 0.1, z2, 'moss'); lantern(s, -1.05, mid + 0.1, z2, 'orange'); roll(s, 0.35, mid, z2, 0.42, 1.7, 'denim', 'matteBlack'); roll(s, 2.55, mid - 0.24, z2, 0.33, 2.3, 'moss', 'matteBlack'); roll(s, 2.55, mid + 0.34, z2, 0.24, 1.9, 'orange', 'matteBlack');
   bin(s, -3, mid, z3, 1.85, 'crock', 'apple', 1.05); bin(s, -1.05, mid, z3, 1.85, 'crock', 'apple', 1.05); suitcase(s, 0.95, mid, z3, 1.4, 1.5, 'charcoal'); bin(s, 2.9, mid, z3, 1.85, 'moss', 'matteBlack', 1.05);
 }
