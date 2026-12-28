@@ -445,8 +445,8 @@ grids and the tall master bath window.
 - **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it
   stops short of the machine fronts so the controls show. From the owner's picture. He had the floor baskets and the basket and clothes on
-  the folding counter removed, and a second Roborock, the same as the pantry's, put at the rear wall. The wall cabinets stay: he
-  asked for shelves, then changed his mind.
+  the folding counter removed, and a second Roborock, the same as the pantry's, put in the room. The wall cabinets stay: he
+  asked for shelves, then changed his mind. Later he moved the sink over to the wall, raised the wall cabinets to the ceiling, and had the 36" base cabinet removed so that the robot's dock and a rolling hamper stand under the counter.
 - **Upstairs mechanical room:** furnace only. It is the steel box with a duct
   to the ceiling in the 'laundry' section, not a refrigerator.
 - **Taste:** mushroom, tan and oatmeal fabric; brass lights, bronze hardware;

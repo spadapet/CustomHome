@@ -191,6 +191,17 @@ test('The laundry can stand on its rear wall, with both doors clear of it and th
   }
 });
 
+test('The laundry sink is by the wall, its wall cabinets reach the ceiling, and a 3 ft space for the robot vacuum and hamper is open under the counter', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const flipLaundry of [false, true]) {
+    const { notes } = measure({ flipLaundry }).rooms.find(r => r.name === 'Laundry'), cabinets = notes.filter(n => n.kind === 'cabinet');
+    const base = cabinets.filter(n => n.z1 < 1).map(n => [n.at[0] - n.w / 2, n.at[0] + n.w / 2, n.sink]).sort((a, b) => a[0] - b[0]), washer = Math.min(...notes.filter(n => n.kind === 'washer').map(n => n.at[0] - n.w / 2));
+    assert.deepEqual(base.map(([, , sink]) => !!sink), [true, false]);
+    assert.ok(base[0][0] - 37.5 < 0.1 && washer - base[1][1] >= 3, `${base[0][0]}, ${washer - base[1][1]}`);
+    for (const { z1, z2 } of cabinets.filter(n => n.z1 > 1)) assert.ok(Math.abs(z2 - z1 - 3.5) < 0.01 && z2 > 8.8 && z2 < 9, `${z1} to ${z2}`);
+  }
+});
+
 test('The dormer angle changes only the three front gables, and the main roof stays 7 in 12 with a gentle top under the height limit', options, async () => {
   const [{ GRADE }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();

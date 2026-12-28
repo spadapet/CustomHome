@@ -158,8 +158,8 @@ What they do beyond the walls in section 9:
 - **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath keeps its size and moves back with the wall, which makes
   the walk-in closet 5'-0" x 5'-4". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
 - **`flipLaundry`** puts the upstairs laundry's machines, sink and counter on its rear wall, facing the front window. Both of the room's doors move to the front, y 28.86 to 31.86, and open against the front wall. The wall between Bedroom 2's
-  closet and the mechanical room moves 2'-5" toward the front: the closet becomes 5'-0" x 6'-9" (5'-0" x 7'-9" with `deepBed2`) and the mechanical room 5'-0" x 3'-9". Wall cabinets fill the whole rear wall, since no window is in the way, and
-  the robot's dock is under the front window. The outside and the living area stay the same.
+  closet and the mechanical room moves 2'-5" toward the front: the closet becomes 5'-0" x 6'-9" (5'-0" x 7'-9" with `deepBed2`) and the mechanical room 5'-0" x 3'-9". Wall cabinets fill the whole rear wall, since no window is in the way.
+  The outside and the living area stay the same.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
@@ -1016,9 +1016,10 @@ guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's 
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
-**Laundry** (upstairs, x 37.5 to 49.67): sink counter along the front wall from the left (15" drawers, 33" and 36" cabinets), then a raised
-folding counter over the two front loaders under the window, wall cabinets beside it. The machines keep their fronts clear and nothing stands on the folding counter. A robot vacuum and mop, the
-same as the pantry's, is docked on the floor at the rear wall, x 45.6. The furnace is in the mechanical room next to it.
+**Laundry** (upstairs, x 37.5 to 49.67): sink counter along the front wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
+folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
+The wall cabinets beside the window are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
+the same as the pantry's. The furnace is in the mechanical room next to it.
 A stacked washer and dryer is also in the guest wing on the first floor, in a 3 ft x 3 ft closet behind a pair of louvered doors in a 28" wide opening, or a single door as wide with `guestLong`. They stand 3" from the wall for the hoses.
 Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for openings at the top and bottom of a closet door. A hinged guest bath door has its hinges on the right, so it opens away from them.
 
@@ -1306,10 +1307,11 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Sink counter, folding counter over the machines, wall cabinets | 37.5 to 49.67 | 29.63 to 32.25 | 0 to 8.04 | rear |  |
+| Sink counter, folding counter over the machines, wall cabinets | 37.5 to 49.67 | 29.63 to 32.25 | 0 to 8.96 | rear |  |
 | Washer | 44.77 to 47.1 | 29.29 to 32.03 | 0.05 to 3.31 | rear |  |
 | Dryer | 47.15 to 49.48 | 29.29 to 32.03 | 0.05 to 3.31 | rear |  |
-| Robot vacuum and mop in its dock | 44.98 to 46.23 | 25.3 to 26.86 | 0 to 1.6 | front |  |
+| Robot vacuum and mop in its dock | 41.7 to 42.95 | 30.64 to 32.2 | 0 to 1.6 | rear |  |
+| Laundry hamper on wheels | 43.05 to 44.51 | 30.39 to 32 | 0 to 2.42 | rear |  |
 | Rug | 40.2 to 46.4 | 27.1 to 29.3 | 0.02 to 0.05 |  | mushroom and charcoal |
 
 **Mechanical room**
@@ -1560,7 +1562,7 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 20.19 to 22.9 | 35.15 to 37.51 | 3.21 to 6.48 |
 | `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.72 to 47.16 | 29.21 to 32.14 | 10.26 to 13.64 |
 | `dryer2` | GE GFD65ESSVWW Dryer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW | 47.08 to 49.53 | 29.21 to 32.14 | 10.26 to 13.64 |
-| `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 44.92 to 46.28 | 25.24 to 26.92 | 10.21 to 11.93 |
+| `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 41.64 to 43.02 | 30.58 to 32.26 | 10.21 to 11.93 |
 
 <!-- /data -->
 
