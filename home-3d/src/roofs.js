@@ -180,11 +180,12 @@ export function porch(B, size) {
   for (const x of [first, last]) B.box('roofLow', 'trim', x - 0.35 * size, x + 0.35 * size, yB, y1 + 0.1, 8.5, top - 0.02);
 }
 
-// Roof over the dining room and the back porch beside it, with the porch's ceiling and the beams that its corner column carries.
+// Roof over the dining room and the back porch beside it, with the porch's ceiling and the beams that its corner column carries. With `lowPatio` there is no column, and what holds the corner is inside the roof.
 export const REAR = { x: 1, y: -4.24 }; // the column
-export function diningRoof(B, { d, dz }, size) {
+export function diningRoof(B, { d, dz, lowPatio }, size) {
   const side = 16.16 - d, wall = -5 + dz, y = REAR.y + dz, w = 0.4 * size, g = 'roofLow';
   hipped(B, [-1.03, 32.98 - d], 0, -6 + dz, 0.178, [0.25, 0.25], [0, 32.01 - d, wall]);
   B.box(g, 'trim', -0.93, side, wall, 0, CEIL - 0.04, CEIL - 0.015);
+  if (lowPatio) return;
   B.box(g, 'trim', REAR.x - w, side, y - w, y + w, 8.5, CEIL - 0.03); B.box(g, 'trim', REAR.x - w, REAR.x + w, y + w, 0, 8.5, CEIL - 0.03);
 }

@@ -51,7 +51,7 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GRADE, PAVER, PORCHES }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  // From each place to the foot of the right pair of glass doors. The table and chairs stand against the left pair.
+  // From each place to the foot of the right pair of glass doors, or up the steps of the low patio's one door and in. The table and chairs stand to the left.
   const starts = [[26, -7.4, 13, -7.4], [8, -18, 11.7, -9.5], [-5, -8, 11.7, -9.5]];
   const climbs = (lowPatio) => {
     house.update({ ...defaults(), walk: true, lowPatio }, 45, 38);
@@ -60,7 +60,7 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
     return starts.map(([x, y, u1, v1]) => {
       let z = GRADE;
       const to = (u, v, high) => { for (let k = 1, a = x, b = y; k <= 200; k++) { x = a + ((u - a) * k) / 200; y = b + ((v - b) * k) / 200; if (!solid.free(x, y, z)) return false; z = solid.floor(x, y, z); } return Math.abs(z - high) < 0.05; };
-      return to(u1, v1, lowPatio && v1 < -7 ? PAVER : PORCHES) && to(u1, -1.2, PORCHES);
+      return lowPatio ? to(14.3, v1, PAVER) && to(14.3, -2.4, PAVER) && to(14.3, 1.5, 0) : to(u1, v1, PORCHES) && to(u1, -1.2, PORCHES);
     });
   };
   for (const lowPatio of [false, true]) assert.deepEqual(climbs(lowPatio), [true, true, true]);
@@ -76,6 +76,25 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
     }
     assert.ok(box.min.x > 0 && box.max.z < 0, 'the furniture is on the patio, clear of the wall');
   }
+});
+
+test('The low patio has one door with steps toward the yard, a window, and no post, landing or bench', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { PAVER, STOOP }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  const points = (group, name) => house.groups[group].children.filter((m) => name.test(m.name)).flatMap((m) => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i)]); });
+  const post = () => points('site', /^porch columns/).some(([, y]) => y < 0);
+  for (const [mud, dine] of [[72, 0], [78, 6], [96, 0], [96, 36]]) {
+    house.update({ ...defaults(), mud, dine, lowPatio: true }, 45, 38);
+    const { d, ext1: [, { ops: [window, door, ...more] }] } = house.plan, steps = STOOP.x - d, at = `mud room ${mud}, dining room ${dine}`;
+    assert.deepEqual([window.kind, window.units, door.kind, more.length], ['window', 3, 'glassDoor', 0], at);
+    assert.ok(window.b < door.a - 0.5, at); assert.ok(!post(), `post, ${at}`);
+    for (const [x, y, z] of points('site', /^patio:/)) assert.ok(z < PAVER + 0.01 || (x > steps - 0.01 && y > -2 * STOOP.tread - 0.01), `raised at ${x}, ${y}`);
+    assert.equal(points('furn', /^shoe bench/).length, 0, at);
+    const table = points('furn', /^patio furniture/).filter(([, y]) => y > -5); assert.ok(table.length && table.every(([x, y]) => x > 0 && x < steps - 0.5 && y < 0), `table, ${at}`);
+  }
+  house.update(defaults(), 45, 38);
+  assert.deepEqual(house.plan.ext1[1].ops.map((o) => o.kind), ['glassDoors']); assert.ok(post()); assert.ok(points('furn', /^shoe bench/).length);
 });
 
 test('The front steps lead to the door, on the porch\'s edge or set into it, with 3 ft in front of the door, 6 inches below it as drawn or level with it', options, async () => {

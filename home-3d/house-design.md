@@ -134,7 +134,7 @@ Switches in the panel:
 | `flushPorch` | Front porch level with the front door | off |  |
 | `insetSteps` | Front steps set into the porch | off |  |
 | `pebblePorch` | Whole front porch and steps in aggregate | off |  |
-| `lowPatio` | Back patio at ground level past the roof | off |  |
+| `lowPatio` | Back patio at ground level, with one door | off |  |
 | `deck` | Deck above the garage | off |  |
 | `undermount` | Undermount kitchen sink | off |  |
 | `fridgePair` | Fridge and freezer together, ovens on the left | off |  |
@@ -158,8 +158,9 @@ What they do beyond the walls in section 9:
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
 - **`insetSteps`** cuts the front steps into the porch (to y 55.06) with 12" treads. Off, they stand in front of it.
 - **`pebblePorch`** makes the front porch's base and all its steps the same aggregate concrete as its top. The walks stay pavers.
-- **`lowPatio`** lowers the back porch from z -0.5 to the pavers (z -1.93). Only a landing by the patio doors stays up, back to
-  y -5, with steps down to about y -7.
+- **`lowPatio`** brings back the patio from before the architect's drawings. All of it is level with the pavers (z -1.93). One 3 ft glass door, x 12.95 - d to 15.95 - d,
+  opens out against the dining room's wall, and two 12" steps go straight toward the yard. Beside it is a three-part window, x 2.85 to 11.85 less up to 1.5 ft of d, with sides that crank open.
+  The roof stays but has no column or beams under it, and the shoe bench goes. The table and chairs stand under the window.
 - **`deck`** puts a concrete deck above the garage (section 12).
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.
@@ -559,8 +560,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
   under a brick header by default. Inside is white 3 1/2" casing, with a header and cap above and a sill board below.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
-  `max(1, round(height / 1.4))` for each unit. Also on the balcony door. Never on the
-  patio doors, in the basement, on windows with a sill at 5 ft or higher, or on the front door.
+  `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the single patio door of `lowPatio`. Never on the
+  drawn patio doors, in the basement, on windows with a sill at 5 ft or higher, or on the front door.
 
 **Doors**
 
@@ -570,7 +571,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - Closet doors open out of the closet, except as drawn at Bedrooms 3, 4 and 5 and from the loft into the master closet. The one
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
-- The patio doors are two pairs of glass doors side by side that swing out, four panes in all, x 2.42 to 14.75.
+- The patio doors are two pairs of glass doors side by side that swing out, four panes in all, x 2.42 to 14.75. `lowPatio` has one door instead.
 - Handles are bronze levers with a square plate. The library doors have square pulls.
 - **Front door:** an opening from x 13.835 to 19.335 (5'-6"), centered on the hall. Shapes by style: arched pair (straight up to
   7.35, top of the arch 8.08), square pair, single 3 ft door with a window on each side, or a shorter pair with an
@@ -615,6 +616,12 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower half frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.16 to 8 (1 unit; cranks open: 1; lower half frosted)
+
+**`lowPatio` turned on**
+
+- Out: First floor, glass doors that swing out, outside at x 2.42 to 14.75 in the wall at y 0.33 to 0.91, z 0 to 8
+- In: First floor, window at x 2.85 to 11.85 in the wall at y 0.33 to 0.91, z 1.67 to 8 (3 side by side; cranks open: 1 and 3)
+- In: First floor, glass door, outside at x 12.95 to 15.95 in the wall at y 0.33 to 0.91, z 0 to 8 (hinge at the right end)
 
 **`deck` turned on**
 
@@ -734,7 +741,7 @@ top, as drawn. Section 20 lists the other walls and decorations.
 - Garage: x 32.9 to 56.51, from the second floor's front wall at y 33.17 down to y 48, rising 3.72 ft, with square ends. With
   `deck` it starts at y 41.
 - Dining bump-out and back porch share one roof: x -1.03 to 32.98 - d, out to y -6 (-7 with `dining`), rising 0.178 per foot, with a
-  hip at both ends. A stone column at (1, -4.24) holds its left corner. The porch ceiling is at about z 9.
+  hip at both ends. A stone column at (1, -4.24) holds its left corner, except with `lowPatio`. The porch ceiling is at about z 9.
 - The fireplace makes a brick bump-out on the left wall, y 7.87 to 13.87, 2" deep, up to z 8.2 with a stone cap to 8.36.
 
 **Gutters** in the roof trim color: 6" on the main roof and 5" on the low ones, none on the front porch. On the front they stop at the
@@ -1978,6 +1985,7 @@ For the owner:
 - Tub wall tile stops at 7 ft; it could go to the ceiling like the shower.
 - Glass doors for the other walk-in showers.
 - The patio doors and the front door have a 6" step down to their porches, as drawn.
+- With `lowPatio`, how the roof's corner is held without its column (an engineer has to say), and whether the town accepts steps without a landing under a door that opens out.
 - The front pair is 6'-8" as drawn, against the rule of 8 ft doors. The other front door styles are 8 ft.
 - The stair window is drawn far above the landing. `stairWindow` lowers it.
 - Towel rings by the sinks, like the powder room's, in the upstairs and basement baths.

@@ -51,7 +51,7 @@ anything under "Removed or rejected".
   drawn 45, and 30 to 38 ft. Shingles to start; metal everywhere or only on the low roofs is
   a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
-  have one slope. The dining room and back porch share one roof, held by a column at the porch's corner.
+  have one slope. The dining room and back porch share one roof, held by a column at the porch's corner, except with `lowPatio`.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
   5" on the low ones, with 3 by 4" downspouts. They stop at the front gables, and the
   front porch has none. They hang just below the shingles, which lap over
@@ -196,8 +196,9 @@ anything under "Removed or rejected".
   garage side door to the front driveway. No trees outside.
 - **Back porch:** as drawn: 16'-2" wide and 13'-8" deep, 6" below the doors, covered to 6 ft from the house, a stone column at the roof's corner and two
   steps all around. Its doors are four glass panels that swing out over the patio, two from each side of a post (note 9 on the plan).
-- **Low patio:** the `lowPatio` option, off by default, puts the open part of the patio at the height of the walkway instead, which the owner likes for the yard. A landing by the doors stays up, with steps down
-  to it. He does not want a small landing: it is where shoes come off.
+- **Low patio:** the `lowPatio` option, off by default, is the patio as it was before the architect's drawings, which the owner asked for when the option had only lowered the part past the roof: all of it at the
+  height of the walkway, one door by the dining room with two steps straight toward the yard and no landing, a three-part window, and no post. He crossed out the shoe bench there too. The roof stays, as it did before; without
+  its post an engineer has to find how to hold the corner, and a door that opens out over steps may not be allowed without a landing.
 - **Shoe bench:** the owner had one removed, then asked for five pairs of sandals outside the door, then for a little container for them against the wall, and last for a storage seat to throw shoes into, because the open crate looked like it would fall off. It is a cedar box, 16" deep and 18" high, with a seat that lifts up; the sandals are inside, and are drawn only while someone walks around, who can sit on it, or open it by looking down at it. Sitting down shuts the lid.
   It is 23" long, with its back to the dining room's wall, beside the doors.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
@@ -208,7 +209,7 @@ anything under "Removed or rejected".
 - Windows are fixed glass unless they should open. Those have a crank at the
   bottom middle. Of two units side by side only one has a crank. Triple windows
   with a fixed middle keep a crank on each outer unit.
-- **Andersen 100 grids:** the `grids` option, on by default because the elevations draw them, and asked for by the owner before that: Andersen's Colonial pattern with 3/4" bars and even panes of about 16" by 17", on the first and second floors. The balcony door has them; the patio doors are drawn without. The owner took out the basement
+- **Andersen 100 grids:** the `grids` option, on by default because the elevations draw them, and asked for by the owner before that: Andersen's Colonial pattern with 3/4" bars and even panes of about 16" by 17", on the first and second floors. The balcony door and the single patio door of `lowPatio` have them; the patio doors are drawn without. The owner took out the basement
   and the short, high windows (`HIGH`). The front door keeps its own style.
   Andersen lists 100 Series casements up to 3 ft wide and 6 ft high. The crank windows of the kitchen, prep kitchen and Bedroom 2 are 3'-2" to 3'-4" wide, and the front gables' are 6.3 ft tall, so those need other sizes or another series. Not resized; the supplier should confirm.
 - The windows are the drawn ones. The garage's three high windows, the guest room's side window and Bath 2's rear window were the owner's or the old plan's and are not on the new

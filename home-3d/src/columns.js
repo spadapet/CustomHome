@@ -24,11 +24,11 @@ const LIGHT = 5.9, OUT = 0.02; // height of the lights, and how far their plates
 // How far out the foremost parts are just below the light, where that is not where the light is.
 const FRONT = { twin: 0.2, cluster: 0.46, frame: 0.4, taperBrick: 0.44, taperStone: 0.44 };
 
-// Draws the four porch columns and the one at the back porch, `rear` as [x, y, floor], then a light on each of the middle two. `lantern(x, y, z)` hangs a light of the style `light` on a face at depth y.
+// Draws the four porch columns and the one at the back porch, `rear` as [x, y, floor] or null, then a light on each of the middle two. `lantern(x, y, z)` hangs a light of the style `light` on a face at depth y.
 // With `number`, the house number goes under the light on the right: `sign(x, y, face)`, where `face` is the front's distance from the middle.
 export function columns(B, style, size, light, lantern, number, sign, porch, rear) {
   B.section('porch columns', [style, size, light, number, porch, rear], () => {
-    column(B, style, size, ...rear); for (const x of PLACES) { const face = column(B, style, size, x, Y, porch); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); if (number && x === PLACES[2]) sign(x, Y, (FRONT[style] ?? face / size) * size); }
+    if (rear) column(B, style, size, ...rear); for (const x of PLACES) { const face = column(B, style, size, x, Y, porch); if (x > 5 && x < 28) lantern(x, Y + face - OUT, LIGHT); if (number && x === PLACES[2]) sign(x, Y, (FRONT[style] ?? face / size) * size); }
   });
 }
 

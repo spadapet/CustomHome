@@ -276,14 +276,14 @@ function yard(B, P, wrap, inset, size, whole) {
   shrub(B, -6.4, 45, 1.47);
 }
 
-// Back porch, half a foot below the doors, with steps all around it. With `lowPatio` only the part by the doors is that high, and the rest is level with the walks. All of it is aggregate, up to the pavers of the walks, with joints in line with the back of the dining room and at thirds.
+// Back porch, half a foot below the doors, with steps all around it. With `lowPatio` it is level with the walks, and two steps lead from its one door straight toward the yard. All of it is aggregate, up to the pavers of the walks, with joints in line with the back of the dining room and at thirds.
 function patio(B, P) {
   const px = PATIO.x - P.d, back = PATIO.y - 0.1, side = -5 + P.dz, low = P.lowPatio, box = (x1, x2, y1, y2, z, ...cuts) => poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, z, ...cuts);
-  const right = px + (low ? 0 : 0.34), rear = low ? STOOP.y + P.dz : back, t = STOOP.tread, joints = [[px / 3, (px * 2) / 3], [side]];
-  if (low) box(0, px + 0.34, back, rear, PAVER, ...joints);
-  box(0, px, rear, 0, P.porch0, ...joints); if (!low) box(px, right, rear, side, P.porch0);
+  const right = px + 0.34, t = STOOP.tread, joints = [[px / 3, (px * 2) / 3], [side]];
+  box(0, px, back, 0, low ? PAVER : P.porch0, ...joints); box(px, right, back, side, low ? PAVER : P.porch0);
+  if (low) { for (const k of [1, 2]) box(STOOP.x - P.d, px, -k * t, (1 - k) * t, (PAVER * k) / 3); return; } // three equal risers from the door's floor to the patio
   for (const k of [2, 1]) { // from the lower step up. On the left they reach a foot past the corner of the house, and on the right they end at the dining room
-    const z = P.porch0 - 0.5 * k, on = low ? 0 : k * t; box(-k * t, right + on, rear - k * t, rear - (k - 1) * t, z); box(-k * t, (1 - k) * t, rear - (k - 1) * t, 1, z); if (!low) box(right + (k - 1) * t, right + k * t, rear - (k - 1) * t, side, z);
+    const z = P.porch0 - 0.5 * k; box(-k * t, right + k * t, back - k * t, back - (k - 1) * t, z); box(-k * t, (1 - k) * t, back - (k - 1) * t, 1, z); box(right + (k - 1) * t, right + k * t, back - (k - 1) * t, side, z);
   }
 }
 
@@ -348,13 +348,13 @@ export function createHouse(materials) {
       hipped(B, [37.97, 56.47], 11.5, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
     B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';
-    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch, [REAR.x, REAR.y + P.dz, P.porch0]);
+    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch, P.lowPatio ? null : [REAR.x, REAR.y + P.dz, P.porch0]);
     B.section('garage roof', [o.roofing, o.deck, o.lightStyle, P.garage.doors], () => {
       // The garage roof reaches a foot past the garage doors, like the other low roofs.
       shed(B, [32.9, 56.51], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B, P.over.back);
       const [[a1], [, b2]] = P.garage.doors; for (const x of [(32.92 + a1 - 0.2) / 2, (b2 + 0.2 + 56) / 2]) lantern(B, 'f1', o.lightStyle, x, 47, GARAGE_FLOOR + 6.3);
     });
-    B.section('dining roof', [o.roofing, P.d, P.dz, size], () => diningRoof(B, P, size));
+    B.section('dining roof', [o.roofing, P.d, P.dz, P.lowPatio, size], () => diningRoof(B, P, size));
     gutters(B, P, o); rearLights(B, P, o.lightStyle); house.cameras = cameras(P); securityCameras(B, house.cameras); drawHoseBibs(B, P); meters(B);
     // Frieze boards under the garage and wing eaves.
     B.section('frieze', [B.sided], () => {
