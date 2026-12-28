@@ -6,7 +6,7 @@ import { LOT } from './plan.js';
 // open space at least 40%, so roofs and paving 60%; and at least 65% of the front yard planted.
 const LIMITS = { buildings: 0.3, hard: 0.6, front: 0.35 }, FRONT = 52, STEP = 0.1;
 export const PAVING = /^(yard|patio|garden path|garden|air conditioners): (drive|walk|ashlar|stone|concrete\w*)$/;
-const INDOORS = /^(stairs: |(floors|walls [12]): (brick|wood|tile|plaster|concrete\w*)$)/;
+const INDOORS = /^(stairs: |(floors|walls [12]): (brick|wood|tile\w*|plaster|concrete\w*)$)/;
 
 // Area that `meshes` cover between the plan lines x1, x2, y1 and y2. Each thin strip across the lot adds up the stretches under any triangle.
 function covered(meshes, { x1 = LOT.left, x2 = LOT.right, y1 = LOT.back, y2 = LOT.front } = {}) {

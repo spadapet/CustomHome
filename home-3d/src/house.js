@@ -18,6 +18,7 @@ import { cameras, securityCameras } from './cameras.js';
 import { drawHoseBibs } from './hosebibs.js';
 import { meters } from './meters.js';
 import { firewood } from './firewood.js';
+import { TILE_ROOMS } from './floortile.js';
 import { ballLocker } from './gear.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { lawn, lotLine, street } from './lot.js';
@@ -313,8 +314,8 @@ function floors(B, o, P) {
 
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, sill = 45.66 - P.inset;
-  lay('f1', 0, 'tile', [[20, 29.25, 32, 34.42], [mud, BACK + 0.41, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
-  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07 - P.push, 55.08, P.bath2], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, P.mech, 55.08, 32.25]]);
+  lay('f1', 0, 'tileGuest', [[20, 29.25, 32, 34.42]]); lay('f1', 0, 'tileMud', [[mud, BACK + 0.41, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
+  for (const [m, ...list] of [['tileMaster', [17.34, 0.91, 27.67, 17.5]], ['tileBath2', [50.08, 12.07 - P.push, 55.08, P.bath2]], ['tileBath4', [0.92, 31.66, 10.42, 36.67]], ['tileBath3', [22.5, 32.66, 32, 37.67]], ['tileLaundry', [37.5, 25.25, 49.67, 32.25], [50.08, P.mech, 55.08, 32.25]]]) lay('f2', FLOOR2, m, list); // the mechanical room's goes with the laundry's
 }
 
 // Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.
@@ -327,7 +328,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', brickStone: 'Brick on a stone base', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', chandelier: 'shades', twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);

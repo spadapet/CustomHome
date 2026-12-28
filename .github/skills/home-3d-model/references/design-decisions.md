@@ -366,6 +366,7 @@ grids and the tall master bath window.
   heavy or deep-screwed can go on that wall. The seat was a chair at first, then a built-in stool in the front left corner, which was
   removed. He marked where he wants it: a bench all the way across the rear end, but not a big one, so it is 12" deep. The handle and the hand shower are on the left wall beside it, where he circled,
   in reach from the bench. The shower head stayed on the front wall. She then had the bottle shelf moved from there to the long left wall, between the handle and the head.
+- **Floor tile** (`floortile.js`): the owner asked for various tiles to choose from wherever the floor isn't hardwood. One dropdown sets every tiled floor, and each room can have its own. Light gray squares are still the default. Shower floors, wall tile, the basement's vinyl and the garage's concrete are not part of it.
 - **Shower bottles** (`bottleShelf` in `pieces.js`): the owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. Every shower has the same slim stone shelf with a rail, and a hook under it.
 - **Wall tile:** in every shower and at the master tub it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
@@ -381,15 +382,16 @@ grids and the tall master bath window.
   hall runs straight through). The hardwood floor stays: the owner does not
   want the photo's tiles. Leather bench; no picture, mirror, rug, basket, table or lamp.
   The beams keep their own wood when the front door color changes.
+- **Storage boxes:** the garage had about 15, and the owner said that is far too many. There are four, all clear with white lids: two on the bike shelves and two over the tools. Don't add more.
 - **Garage:** workbench in the left corner in front of the BMW, with nothing else along that wall: the owner found it too busy to work there. The lawn mower, with the
   rakes and snow shovel hung above it, the leaf blower and a 24" snow blower are along the left wall of the back storage. Keep the way
-  to the mud room door clear. On the right wall, a rack before the side door has rackets, a bat, two mitts and baskets of tennis balls and baseballs, and two shelves after it have
-  the car washing things, over the shop vac and near the hose outside. All of these were asked for, and the places were chosen here (`gear.js`). Five bikes on the floor of the back storage, two
+  to the mud room door clear. The shop vac is by the side door. The rackets, bat, two mitts and baskets of tennis balls and baseballs, and the car
+  washing things, were on the wall around that door, and the owner had them moved to the pegboard (`gear.js`). Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. Asked for later: high shelves above them, three 16"
   deep and 8 ft long on the back wall, the lowest 5 ft up, with camping
-  gear and bins. The owner did not want the helmets on a shelf: the five hang by their straps from hooks on a rail under the lowest one, clear of the handlebars. EV charger on the inside of the
+  gear. The owner did not want the helmets on a shelf: the five hang by their straps from hooks on a rail under the lowest one, clear of the handlebars. EV charger on the inside of the
   pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
-  pegboards and two 16" shelves above them. The owner wants one of each tool and no duplicates, but the pegboard as long as it is, so the tools are spread out along it. Only the clamps are two, because they work in pairs, and the screwdrivers, a flat one and a Phillips. The square, tape and tape measure are over the workbench.
+  pegboards and two 16" shelves above them. The owner wants one of each tool and no duplicates, but the pegboard as long as it is, so the tools are spread out along the half nearest the workbench. The sports things are next, and the car washing things nearest the garage door. Only the clamps are two, because they work in pairs, and the screwdrivers, a flat one and a Phillips. The square, tape and tape measure are over the workbench.
   Its floor stays clear for the car door.
 - **Ball locker** (`ballLocker` in `gear.js`): the owner wanted covered storage for balls, easy to get them in and out of, in the back right corner outside. It is cedar with a roof, 23" wide, 20" deep and 4'-5" high, and its front is
   elastic cords, so there is no lid or door to open. It is not a product. It stands between the corner and the bedroom's window well; never let it or anything else cover that grate, which is the way out.

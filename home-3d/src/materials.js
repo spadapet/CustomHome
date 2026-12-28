@@ -3,6 +3,7 @@ import { FLOOR0, FLOOR2, GARAGE_FLOOR } from './plan.js';
 import { canvas, rnd, reseed, shade } from './art.js';
 import { siding, BASE } from './siding.js';
 import { mosaic } from './stonework.js';
+import { floorTile, TILE_ROOMS } from './floortile.js';
 
 const over = (a, b) => new THREE.Color().setRGB(a.r / b.r, a.g / b.g, a.b / b.b);
 
@@ -320,7 +321,15 @@ export function createMaterials(aniso, env) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.02, 0.03, 0.05), 0.7 * max(gridLine.x, gridLine.y));
       }`);
   };
-  for (const k of ['wood', 'tile', 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
+  M.clearBox = std({ color: 0xe6f0f2, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false });
+  for (const k of Object.keys(TILE_ROOMS)) M[k] = std({ map: M.tile.map, color: TINT });
+  for (const k of ['wood', ...Object.keys(TILE_ROOMS), 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
+  // Lays the tile in every room. `styles` has the style of each. Rooms with the same tile share one picture.
+  const laid = new Map();
+  M.layTile = (styles) => {
+    for (const [room, style] of Object.entries(styles)) { if (!laid.has(style)) { const { picture, ft, rough } = floorTile(style); laid.set(style, { map: tex(picture, ft, aniso), rough }); } const { map, rough } = laid.get(style); M[room].map = map; M[room].roughness = rough; }
+    for (const [style, { map }] of laid) if (!Object.values(styles).includes(style)) { map.dispose(); laid.delete(style); }
+  };
   const setMap = (part, c, ft) => { const m = M[part], old = m.map; m.map = tex(c, ft, aniso); m.color.copy(TINT); if (old) old.dispose(); else m.needsUpdate = true; };
   const flat = (part, hex, map = '#ffffff') => M[part].color.copy(over(new THREE.Color(hex), new THREE.Color(map))).multiply(TINT);
   const CABINET = ['oak', 'oakAcross', 'oakPanel'], grains = CABINET.map((k) => M[k].map), TOEKICK = over(new THREE.Color('#4a3622'), new THREE.Color(OAK)), SEAM = over(new THREE.Color('#2c2016'), new THREE.Color(OAK));

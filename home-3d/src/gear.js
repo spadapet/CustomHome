@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GRADE, PAVER } from './plan.js';
 import { FACING, pieces } from './pieces.js';
-import { basketball, shelf, soccerBall } from './tools.js';
+import { basketball, soccerBall } from './tools.js';
 
 // Things kept in the garage besides tools, and the ball locker outside.
 const across = (r, t, n = 18) => new THREE.CylinderGeometry(r, r, t, n).rotateZ(Math.PI / 2); // lying along `u`
@@ -18,7 +18,7 @@ export function snowBlower(s) {
   s.round('matteBlack', -0.62, 0.62, -1.72, -1.4, 2.72, 2.92, 0.04); for (const u of [-0.25, 0.1]) s.beam('orange', [u, -1.55, 2.9], [u, -1.62, 3.15], 0.05);
 }
 
-// ---- Bats, rackets, mitts and small balls, on the wall by the side door ----
+// ---- Bats, rackets, mitts and small balls, on the pegboard ----
 function racket(s, u, v, z, m) { // stands on two pegs at `z`, with its head up
   s.put(m, new THREE.TorusGeometry(1, 0.07, 6, 30).scale(0.4, 0.53, 0.6), u, v, z + 0.8); for (const e of [-1, 1]) s.beam(m, [u + e * 0.22, v, z + 0.36], [u, v, z - 0.06], 0.045);
   for (let i = -4; i <= 4; i++) { const a = i / 5, h = 0.51 * Math.sqrt(1 - a * a), w = 0.38 * Math.sqrt(1 - a * a); s.wire('pearl', [u + a * 0.38, v, z + 0.8 - h], [u + a * 0.38, v, z + 0.8 + h], 0.012); s.wire('pearl', [u - w, v, z + 0.8 + a * 0.51], [u + w, v, z + 0.8 + a * 0.51], 0.012); }
@@ -34,22 +34,24 @@ function ballBasket(s, u, z, m, r) { // wire basket on the wall, open at the top
   for (let i = 0; i <= 8; i++) { const x = u - w + (i * w) / 4; s.wire('metal', [x, d, z], [x, d, z + h], 0.016); s.wire('metal', [x, 0.05, z], [x, d, z], 0.016); }
   for (let k = 0; k < 2; k++) for (let i = 0; i < 5 - k; i++) for (let j = 0; j < 2; j++) small(s, m, u - 0.46 + i * 0.23 + k * 0.115, 0.2 + j * 0.25 + k * 0.03, z + r + 0.02 + k * r * 1.6, r);
 }
-export function sportsRack(s) {
-  s.box('board', -1.5, 1.5, 0.01, 0.09, 5.35, 5.7); const pegs = (u, half) => { for (const e of [-half, half]) s.beam('metal', [u + e, 0.08, 5.52], [u + e, 0.36, 5.55], 0.035); };
-  for (const [u, m] of [[-1.02, 'denim'], [-0.1, 'apple']]) { pegs(u, 0.1); racket(s, u, 0.24, 5.62, m); }
-  pegs(0.56, 0.085); s.lathe('board', 0.56, 0.24, 2.95, [[0.001, 0], [0.09, 0.02], [0.11, 0.25], [0.11, 0.9], [0.06, 1.7], [0.045, 2.3], [0.045, 2.62], [0.09, 2.66], [0.09, 2.73], [0.001, 2.75]], 14);
-  mitt(s, 1.12, 0.22, 5.5); s.box('board', 0.85, 1.4, 0.01, 0.09, 4.2, 4.45); mitt(s, 1.12, 0.22, 4.32);
-  ballBasket(s, -0.75, 2.3, 'lemon', 0.108); ballBasket(s, 0.75, 2.3, 'pearl', 0.12);
+// Both of these go on the tool wall, with their middle at `c`. Their hooks stay clear of the brackets of the shelves above.
+export function sportsBoard(s, c) {
+  const pegs = (u, half, z) => { for (const e of [-half, half]) s.beam('metal', [u + e, 0.06, z - 0.03], [u + e, 0.36, z], 0.035); };
+  for (const [u, m] of [[-1.15, 'denim'], [-0.2, 'apple']]) { pegs(c + u, 0.1, 4.33); racket(s, c + u, 0.24, 4.4, m); }
+  pegs(c + 0.5, 0.085, 5.58); s.lathe('board', c + 0.5, 0.24, 2.98, [[0.001, 0], [0.09, 0.02], [0.11, 0.25], [0.11, 0.9], [0.06, 1.7], [0.045, 2.3], [0.045, 2.62], [0.09, 2.66], [0.09, 2.73], [0.001, 2.75]], 14);
+  mitt(s, c + 1.2, 0.22, 5.55); mitt(s, c + 1.2, 0.22, 4.4); ballBasket(s, c - 0.9, 2.35, 'lemon', 0.108); ballBasket(s, c + 0.9, 2.35, 'pearl', 0.12);
 }
 
-// ---- Car washing, on two shelves over the shop vac ----
+// ---- Car washing, on the pegboard by the garage door ----
 function bucket(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.001, 0], [0.38, 0], [0.47, 1.12], [0.5, 1.12], [0.5, 1.2], [0.44, 1.2], [0.36, 0.06], [0.001, 0.06]], 24); s.put('metal', new THREE.TorusGeometry(0.47, 0.012, 4, 20, Math.PI).rotateX(1.15), u, v, z + 1.12); }
 function bottle(s, u, v, z, m, trigger) { s.rod(m, u, v, z, z + 0.55, 0.13, 14); s.lathe(m, u, v, z + 0.55, [[0.13, 0], [0.05, 0.12], [0.001, 0.12]], 14); s.rod('matteBlack', u, v, z + 0.65, z + 0.78, 0.055, 10); if (trigger) { s.beam('matteBlack', [u, v - 0.06, z + 0.8], [u, v + 0.17, z + 0.8], 0.08); s.beam('matteBlack', [u, v + 0.08, z + 0.78], [u, v + 0.13, z + 0.62], 0.03); } }
-export function washShelves(s) {
-  const wide = 2.8, deep = 4 / 3, [low, top] = [3.65, 5.2], mid = 0.72; for (const z of [low, top]) shelf(s, wide, deep, z, wide);
-  bucket(s, -0.55, mid, low, 'denim'); bucket(s, 0.55, mid, low, 'apple'); s.beam('board', [0.5, mid + 0.1, low + 0.2], [0.85, mid + 0.2, low + 1.4], 0.07); s.beam('pearl', [0.42, mid + 0.08, low + 0.1], [0.52, mid + 0.1, low + 0.4], 0.2); // a wheel brush
-  for (const [i, [m, spray]] of [['denim', 0], ['lemon', 0], ['apple', 1], ['pearl', 1], ['orange', 1]].entries()) bottle(s, -1.15 + i * 0.33, mid, top, m, spray);
-  for (const [i, m] of ['lemon', 'denim', 'lemon', 'denim'].entries()) s.soft(m, 0.52, 1.24, mid - 0.4, mid + 0.36, top + i * 0.11, top + 0.12 + i * 0.11, 0.05, 0.01); // drying towels
+export function washBoard(s, c) {
+  const z = 4.75, mid = 0.3; s.box('board', c - 1.3, c + 1.3, 0.07, 0.56, z - 0.06, z); s.box('board', c - 1.3, c + 1.3, 0.53, 0.56, z, z + 0.1); for (const e of [-1.1, 1.1]) s.beam('metal', [c + e, 0.08, z - 0.4], [c + e, 0.5, z - 0.08], 0.05);
+  for (const [i, [m, spray]] of [['denim', 0], ['lemon', 0], ['apple', 1], ['pearl', 1], ['orange', 1]].entries()) bottle(s, c - 1.1 + i * 0.3, mid, z, m, spray);
+  for (const [i, m] of ['lemon', 'denim', 'lemon', 'denim'].entries()) s.soft(m, c + 0.4, c + 1.2, 0.09, 0.52, z + i * 0.11, z + 0.12 + i * 0.11, 0.05, 0.01); // drying towels
+  // One bucket inside the other on a hook, and a wheel brush.
+  const b = c - 0.45; s.beam('metal', [b, 0.06, 4.28], [b, 0.66, 4.28], 0.05); s.beam('metal', [b, 0.65, 4.26], [b, 0.65, 4.38], 0.05); bucket(s, b, 0.6, 2.62, 'denim'); bucket(s, b, 0.6, 2.8, 'apple');
+  const w = c + 0.8; s.beam('metal', [w, 0.06, 4.2], [w, 0.24, 4.2], 0.04); s.beam('board', [w, 0.2, 4.24], [w, 0.2, 3.1], 0.07); s.round('pearl', w - 0.13, w + 0.13, 0.12, 0.3, 2.6, 3.15, 0.06);
 }
 
 // ---- Outside: cedar ball locker in the back right corner of the house, beside the egress well ----

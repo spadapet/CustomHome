@@ -45,3 +45,14 @@ test('Aggregate covers the back patio and, with its option, all of the front por
   const { STRIP: { inner: { left } } } = await load('fence.js'), beside = [left - 0.01, -0.1, -13.7, -0.1];
   assert.deepEqual(Object.keys(paving({ lowPatio: true }, ...beside)), ['concretePebble']); assert.deepEqual(Object.keys(paving({ lowPatio: true }, left - 1.9, left - 0.1, -13.7, -0.1)), []);
 });
+
+test('Every tiled floor has its own material, every tile style can be drawn, and a room follows the choice for all until it has its own', options, async () => {
+  const [{ FLOOR_TILES, TILE_ROOMS, floorTile, tileFor }, THREE, { createHouse, defaults }] = await Promise.all(['floortile.js', 'node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 45, 38);
+  const drawn = Object.values(house.groups).flatMap(g => g.children).map(({ name }) => /floors: (tile(?!Light)\w*)$/.exec(name)?.[1]).filter(Boolean);
+  assert.deepEqual([...new Set(drawn)].sort(), Object.keys(TILE_ROOMS).sort());
+  const pen = new Proxy({}, { get: (t, k) => t[k] ?? (k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}), set: (t, k, v) => { t[k] = v; return true; } }), before = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+  try { for (const [id] of Object.values(FLOOR_TILES).flat()) { const { ft, rough, picture } = floorTile(id); assert.ok(ft.every(n => n > 1) && rough > 0 && picture.width && picture.height, id); } } finally { globalThis.document = before; }
+  assert.equal(tileFor({ ...defaults(), floorTile: 'slate' }, 'tileMud'), 'slate'); assert.equal(tileFor({ ...defaults(), floorTile: 'slate', tileMud: 'brick' }, 'tileMud'), 'brick');
+});

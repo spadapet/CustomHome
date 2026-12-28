@@ -39,6 +39,11 @@ function miterSaw(s, u, v, z, m = 'lemon') {
 function compressor(s, u, v, z) { s.lathe('apple', u, v, z + 0.08, [[0.001, 0], [0.4, 0], [0.53, 0.1], [0.53, 0.24], [0.4, 0.35], [0.001, 0.35]], 26); s.round('matteBlack', u - 0.36, u + 0.36, v - 0.3, v + 0.3, z + 0.42, z + 0.8, 0.1); for (const e of [-0.3, 0.3]) s.rod('tire', u + e, v + 0.2, z, z + 0.1, 0.06, 10); s.beam('metal', [u - 0.36, v, z + 0.78], [u - 0.3, v, z + 1], 0.05); s.beam('metal', [u + 0.36, v, z + 0.78], [u + 0.3, v, z + 1], 0.05); s.beam('metal', [u - 0.3, v, z + 1], [u + 0.3, v, z + 1], 0.06); for (const e of [-0.14, 0.1]) { s.put('bar', disc(0.075, 0.05, 16), u + e, v + 0.32, z + 0.64); s.put('porcelain', disc(0.058, 0.056, 16), u + e, v + 0.32, z + 0.64); } }
 export function toolCase(s, u, v, z, w, h, m) { s.round(m, u - w / 2, u + w / 2, v - 0.26, v + 0.26, z, z + h, 0.05); s.box('gap', u - w / 2 + 0.02, u + w / 2 - 0.02, v + 0.255, v + 0.263, z + h * 0.6, z + h * 0.6 + 0.015); for (const e of [-0.3, 0.3]) s.box('bar', u + e * w - 0.05, u + e * w + 0.05, v + 0.25, v + 0.285, z + h * 0.5, z + h * 0.72); for (const e of [-0.17, 0.17]) s.beam('matteBlack', [u + e, v + 0.25, z + h * 0.82], [u + e, v + 0.35, z + h * 0.82], 0.05); s.beam('matteBlack', [u - 0.19, v + 0.35, z + h * 0.82], [u + 0.19, v + 0.35, z + h * 0.82], 0.06); }
 export function bin(s, u, v, z, w, m, lid = 'matteBlack', h = 0.82) { s.round(m, u - w / 2 + 0.03, u + w / 2 - 0.03, v - 0.5, v + 0.48, z, z + h, 0.05); s.round(lid, u - w / 2, u + w / 2, v - 0.54, v + 0.52, z + h - 0.06, z + h + 0.06, 0.03); for (const e of [-1, 1]) s.beam(m, [u + e * w * 0.28, v + 0.485, z + 0.06], [u + e * w * 0.28, v + 0.485, z + h - 0.1], 0.05, 0.03); s.round('pearl', u - 0.2, u + 0.2, v + 0.47, v + 0.49, z + h * 0.35, z + h * 0.62, 0.005); }
+// Clear storage box with a white lid. `inside` has the colors of what is in it.
+export function clearBox(s, u, v, z, w, inside, h = 0.95) {
+  inside.forEach((m, i) => s.soft(m, u - w / 2 + 0.12, u + w / 2 - 0.12 - (i % 2) * w * 0.18, v - 0.4, v + 0.38, z + 0.04 + i * 0.22, z + 0.27 + i * 0.22, 0.08, 0.02));
+  s.round('clearBox', u - w / 2 + 0.03, u + w / 2 - 0.03, v - 0.5, v + 0.48, z, z + h, 0.05); s.round('pearl', u - w / 2, u + w / 2, v - 0.54, v + 0.52, z + h - 0.04, z + h + 0.06, 0.03); for (const e of [-1, 1]) s.box('pearl', u + e * w * 0.3 - 0.09, u + e * w * 0.3 + 0.09, v + 0.49, v + 0.53, z + h - 0.18, z + h);
+}
 export function paint(s, u, v, z, m) { s.rod('bar', u, v, z, z + 0.62, 0.27, 22); s.rod(m, u, v, z + 0.07, z + 0.53, 0.274, 22); s.lathe('bar', u, v, z + 0.6, [[0.2, 0], [0.275, 0], [0.275, 0.035], [0.2, 0.035]], 22); s.put('bar', ring(0.27, 0.01, Math.PI, Math.PI).rotateX(-0.25), u, v + 0.1, z + 0.52); }
 function spray(s, u, v, z, m) { s.rod(m, u, v, z, z + 0.55, 0.1, 14); s.lathe('bar', u, v, z + 0.55, [[0.1, 0], [0.05, 0.06], [0.001, 0.06]], 14); s.rod(m, u, v, z + 0.58, z + 0.72, 0.075, 12); }
 
@@ -54,21 +59,20 @@ export function toolWall(s) {
   for (let i = 0; i < n; i++) { const u = at(i), a = u - panel / 2 + 0.01, b = u + panel / 2 - 0.01; s.box('pegboard', a, b, 0.05, 0.07, low, high); for (const e of [a + 0.05, b - 0.13]) s.box('slatBack', e, e + 0.08, 0.005, 0.05, low + 0.04, high - 0.04); }
   for (const z of shelves) shelf(s, wide, deep, z, panel);
 
-  // One of each tool, spread out from the garage door to the workbench. The top 6" stays clear for the shelf brackets.
+  // One of each tool, on the boards nearest the workbench. The car washing and sports things in `gear.js` hang on the others. The top 6" stays clear for the shelf brackets.
   const top = high - 0.65;
-  coil(s, -8.9, v, top, 0.5, 'orange', 6); earmuffs(s, -7.3, v - 0.04, top - 0.05);
-  for (const u of [-5.7, -5.3]) clamp(s, u, v, top, 2.4); // clamps work in pairs
-  const d = -3.4; for (const e of [-0.35, 0.3]) s.beam('bar', [d + e, 0.06, top - 0.9], [d + e, 0.36, top - 0.9], 0.03); s.box('metal', d - 0.4, d + 0.45, 0.06, 0.46, top - 0.89, top - 0.86); drill(s, d, 0.28, top - 0.85);
-  handSaw(s, -0.3, v, top - 0.1); s.beam('apple', [-1.6, v + 0.03, low + 1.25], [1.6, v + 0.03, low + 1.25], 0.08, 0.2); for (const e of [-1.1, 0, 1.1]) s.round('pearl', e - 0.12, e + 0.12, v + 0.06, v + 0.078, low + 1.2, low + 1.3, 0.005);
-  wrench(s, 3.4, v, top, 1.2); pliers(s, 5, v, top, 'apple'); hammer(s, 6.8, v, top, 'orange'); driver(s, 8.3, v, top, 'lemon', 0.6); driver(s, 8.8, v, top, 'denim', 0.45); // a flat one and a Phillips
+  coil(s, -1.4, v, top, 0.5, 'orange', 6); earmuffs(s, -0.25, v - 0.04, top - 0.05);
+  for (const u of [0.75, 1.15]) clamp(s, u, v, top, 2.4); // clamps work in pairs
+  const d = 2.75; for (const e of [-0.35, 0.3]) s.beam('bar', [d + e, 0.06, top - 0.9], [d + e, 0.36, top - 0.9], 0.03); s.box('metal', d - 0.4, d + 0.45, 0.06, 0.46, top - 0.89, top - 0.86); drill(s, d, 0.28, top - 0.85);
+  handSaw(s, 4.55, v, top - 0.1); s.beam('apple', [3.6, v + 0.03, low + 1.25], [6.8, v + 0.03, low + 1.25], 0.08, 0.2); for (const e of [4.1, 5.2, 6.3]) s.round('pearl', e - 0.12, e + 0.12, v + 0.06, v + 0.078, low + 1.2, low + 1.3, 0.005);
+  wrench(s, 6.35, v, top, 1.2); pliers(s, 7.1, v, top, 'apple'); hammer(s, 7.95, v, top, 'orange'); driver(s, 8.75, v, top, 'lemon', 0.6); driver(s, 9.2, v, top, 'denim', 0.45); // a flat one and a Phillips
   for (let i = 0; i < 5; i++) { const x = 4.8 + i * 0.6; s.round(['denim', 'apple', 'lemon'][i % 3], x - 0.24, x + 0.24, 0.07, 0.5, low + 0.25, low + 0.6, 0.03); s.box('gap', x - 0.2, x + 0.2, 0.12, 0.46, low + 0.55, low + 0.605); } // small parts bins
 
-  // Shelves: the power tools within reach, cases and bins at the top.
+  // Shelves: the power tools within reach, two boxes at the top.
   const [low1, top1] = shelves, mid = 0.72;
-  miterSaw(s, -8.8, mid, low1); circularSaw(s, -6.7, mid, low1); jigsaw(s, -4.8, mid, low1); sander(s, -3.2, mid, low1); toolCase(s, -0.35, mid, low1, 1.5, 0.5, 'lemon'); toolCase(s, -0.35, mid, low1 + 0.51, 1.4, 0.42, 'matteBlack');
-  compressor(s, 1.35, mid, low1); toolCase(s, 2.95, mid, low1, 1.5, 0.95, 'apple'); for (const [i, m] of ['pearl', 'sage', 'denim', 'clay'].entries()) paint(s, 4.25 + i * 0.62, mid, low1, m); for (const [i, m] of ['apple', 'matteBlack', 'pearl', 'orange', 'denim', 'lemon'].entries()) spray(s, 6.75 + (i % 3) * 0.26, mid - 0.15 + (i > 2 ? 0.3 : 0), low1, m); bin(s, 8.55, mid, low1, 1.7, 'crock');
-  for (const [u2, w, m, lid] of [[-8.9, 1.8, 'denim', 'matteBlack'], [-6.95, 1.8, 'denim', 'matteBlack'], [-5, 1.8, 'crock', 'apple'], [-3.05, 1.8, 'crock', 'apple'], [2.1, 1.8, 'moss', 'matteBlack'], [4.05, 1.8, 'moss', 'matteBlack'], [6, 1.8, 'denim', 'matteBlack'], [8.6, 1.8, 'crock', 'apple']]) bin(s, u2, mid, top1, w, m, lid, 1.05);
-  toolCase(s, -0.9, mid, top1, 1.7, 0.6, 'matteBlack'); toolCase(s, -0.9, mid, top1 + 0.61, 1.5, 0.45, 'lemon'); toolCase(s, 0.55, mid, top1, 0.95, 1, 'denim'); s.put('orange', ring(0.4, 0.09), 7.32, mid - 0.2, top1 + 0.49);
+  miterSaw(s, -8.8, mid, low1); circularSaw(s, -6.7, mid, low1); jigsaw(s, -4.8, mid, low1); sander(s, -3.2, mid, low1); toolCase(s, -0.35, mid, low1, 1.5, 0.5, 'lemon');
+  compressor(s, 1.35, mid, low1); toolCase(s, 2.95, mid, low1, 1.5, 0.95, 'apple'); for (const [i, m] of ['pearl', 'sage', 'denim', 'clay'].entries()) paint(s, 4.25 + i * 0.62, mid, low1, m); for (const [i, m] of ['apple', 'matteBlack', 'pearl', 'orange', 'denim', 'lemon'].entries()) spray(s, 6.75 + (i % 3) * 0.26, mid - 0.15 + (i > 2 ? 0.3 : 0), low1, m);
+  clearBox(s, -0.95, mid, top1, 1.75, ['denim', 'orange', 'linen']); clearBox(s, 0.95, mid, top1, 1.75, ['charcoal', 'moss']); s.put('orange', ring(0.4, 0.09), 7.32, mid - 0.2, top1 + 0.49); // the owner keeps only a few boxes, and clear ones
 }
 
 // Over the workbench: what is used for measuring and marking there.
@@ -94,7 +98,7 @@ export const BIKE_SHELVES = { wide: 8, deep: 4 / 3, shelves: [5.1, 6.7, 8.3] };
 export function bikeShelves(s) {
   const { wide, deep, shelves } = BIKE_SHELVES, [z1, z2, z3] = shelves, mid = 0.72; for (const z of shelves) shelf(s, wide, deep, z, wide / 3);
   const rail = z1 - 0.38; s.box('board', -3.9, 3.9, 0.046, 0.11, rail - 0.13, rail + 0.13); for (const [i, m] of ['charcoal', 'pearl', 'apple', 'sage', 'denim'].entries()) helmet(s, [-2.95, -2.2, -0.75, 0, 0.75][i], 0.11, rail, m); // between the brackets
-  bin(s, 2.85, mid, z1, 1.9, 'denim', 'matteBlack', 0.95);
+  clearBox(s, -1.05, mid, z1, 1.8, ['apple', 'cream', 'denim']); clearBox(s, 1.05, mid, z1, 1.8, ['lemon', 'sage']);
   cooler(s, -2.95, mid, z2, 'apple'); lantern(s, -1.65, mid - 0.1, z2, 'moss'); lantern(s, -1.05, mid + 0.1, z2, 'orange'); roll(s, 0.35, mid, z2, 0.42, 1.7, 'denim', 'matteBlack'); roll(s, 2.55, mid - 0.24, z2, 0.33, 2.3, 'moss', 'matteBlack'); roll(s, 2.55, mid + 0.34, z2, 0.24, 1.9, 'orange', 'matteBlack');
-  bin(s, -3, mid, z3, 1.85, 'crock', 'apple', 1.05); bin(s, -1.05, mid, z3, 1.85, 'crock', 'apple', 1.05); suitcase(s, 0.95, mid, z3, 1.4, 1.5, 'charcoal'); bin(s, 2.9, mid, z3, 1.85, 'moss', 'matteBlack', 1.05);
+  suitcase(s, 0, mid, z3, 1.4, 1.5, 'charcoal');
 }

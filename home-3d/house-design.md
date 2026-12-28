@@ -256,6 +256,15 @@ Settings with a value:
 | `houseNumber` | 123 |
 | `fireplace` | ledge |
 | `chandelier` | shades |
+| `floorTile` | square |
+| `tileGuest` | same |
+| `tileMud` | same |
+| `tileMaster` | same |
+| `tileBath2` | same |
+| `tileBath3` | same |
+| `tileBath4` | same |
+| `tileLaundry` | same |
+| `tileBasement` | same |
 | `roofing` | shingles |
 | `siding` | brick |
 
@@ -766,6 +775,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **Floors**
 
 - Golden oak in 7.5" boards, running from front to back, on both floors. The powder room too.
+- Tile is light gray 12" squares. The Floor tile section of the panel changes it everywhere or in one room.
 - Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.42; the whole mud room.
 - Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 12.07, 55.08, 20.92; Bath 4
   0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 26.08,
@@ -870,9 +880,10 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
   in, about 1 ft inside the doors.
-- Workbench alone in the rear left corner. Along the left wall of the back storage: the mower with yard tools hung above, leaf blower, snow blower. On the right wall: sports rack, side door, car washing shelves over the shop vac. Five bikes on the floor of the
+- Only four storage boxes, clear with white lids: two on the bike shelves and two over the tools.
+- Workbench alone in the rear left corner. Along the left wall of the back storage: the mower with yard tools hung above, leaf blower, snow blower. On the right wall: the side door and the shop vac. Five bikes on the floor of the
   storage area with three high shelves over them (8 ft long, 16" deep, at 5.1, 6.7 and 8.3 ft).
-- Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. One of each tool, spread out along the boards. The floor there stays clear.
+- Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. From the garage door: car washing bottles, towels, buckets and brush; rackets, bat, mitts, tennis balls and baseballs; then one of each tool. The floor there stays clear.
 - Bike helmets: five, on hooks on an 8 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
 - EV charger inside, on the pillar between the garage doors.
 
@@ -1240,9 +1251,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bike, teenager | 50.16 to 51.64 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
 | Bike, teenager | 49.06 to 50.54 | 9.22 to 14.38 | -1.91 to 0.94 | rear |  |
 | Snow blower | 46.43 to 48.57 | 8.91 to 13.26 | -1.9 to 1.36 | rear |  |
-| Rack with rackets, a bat, mitts and small balls | 54.45 to 55.07 | 14.95 to 17.96 | 0.39 to 5.08 | left |  |
-| Two shelves for car washing | 53.75 to 55.08 | 22.05 to 24.85 | 0.9 to 4.14 | left |  |
-| Five pegboards with two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.36 | right |  |
+| Five pegboards with tools, sports and car washing things, and two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.26 | right |  |
 | Three high shelves over the bikes, with a rail of helmet hooks | 46.25 to 54.25 | 8.75 to 10.11 | 1.9 to 7.99 | front |  |
 
 ### Second floor
@@ -1616,6 +1625,8 @@ Other products the owner chose or that the sizes come from:
 | Walls (`siding`) | `brick` Brick, `brickStone` Brick on a stone base, `lap` Lap siding, `lapStone` Lap siding on a stone base, `batten` Board and batten, `battenStone` Board and batten on a stone base |
 | Fireplace (`fireplace`) | `ledge` Honey stacked stone, oak mantel, `brown` Dark brown stone, oak mantel, `plaster` Cream plaster, long stone hearth, `slab` Quartzite slab and oak slats, `brick` Warm red brick, oak mantel, `travertine` Travertine blocks, bronze trim |
 | Dining room chandelier (`chandelier`) | `shades` Brass bar with shades, `globes` Brass bar with glass globes, `domes` Three brass domes, `drum` Fabric drum, `candles` Bronze candle ring, `lantern` Bronze lantern box, `beads` Beaded basket, `branches` Brass branches with glass balls, `rings` Two slim light rings |
+| Floor tile (`floorTile`, for every tiled floor) | `square` Light gray squares, `marble` White marble, large, `limestone` Warm limestone, large, `travertine` Travertine, 12" x 24", `slate` Charcoal slate, 12" x 24", `terrazzo` Terrazzo, `checker` Black and white checkerboard, `checkerSoft` Taupe and cream checkerboard, `herringbone` White marble herringbone, `basket` Marble basketweave, `octagon` White octagons, black dots, `cementBlue` Patterned cement, blue, `cementGray` Patterned cement, gray, `hexSmall` Small white hexagons, `hexLarge` Large gray hexagons, `penny` White penny rounds, `green` Handmade green squares, `wood` Wood look planks, `terracotta` Terracotta squares, `terracottaHex` Terracotta hexagons, `brick` Brick herringbone |
+| Tiled rooms (each is `same`, or has a floor tile of its own) | `tileGuest` Guest bath, `tileMud` Mud room, `tileMaster` Master bath, `tileBath2` Bath 2, `tileBath3` Bath 3, `tileBath4` Bath 4, `tileLaundry` Laundry, `tileBasement` Bath 5 |
 | Outside lights (`lightStyle`) | `lantern` Large lantern, `square` Large square lantern, `tube` Shines up and down, `barn` Barn light, `small` Small lantern |
 | House number (`numberPlace`) | `none` None, `door` Above the front door, `beside` Beside the front door, `arch` On the porch arch, `column` On a porch column, `garage` Above the garage doors, `between` Between the garage doors, `light` Under the garage light, `post` Stone post by the walk |
 | Column size (`columnSize`) | `regular` Regular (x1), `large` Large (x1.25), `grand` Grand (x1.5) |

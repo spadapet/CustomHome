@@ -8,6 +8,7 @@ import { COLUMNS, COLUMN_COLORS, COLUMN_SIZES, COLUMN_VIEW } from './columns.js'
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { LIGHT_STYLES, LIGHT_VIEW } from './lights.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
+import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
 import { CHANDELIERS, CHANDELIER_VIEW } from './chandeliers.js';
 import { NUMBER_PLACES, numberView, digitsOnly } from './housenumber.js';
 import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
@@ -88,6 +89,10 @@ function paint(part, i) {
   if (part === 'roofTrim') { paintDormers(); for (const p of ['windowTrim', 'columns']) paint(p, state.colors[p] ?? 0); }
 }
 
+// The tiled floors. A room follows the choice for all of them unless it has its own.
+const TILE_NAMES = Object.fromEntries(Object.values(FLOOR_TILES).flat());
+function layTile() { redraw(); const styles = Object.fromEntries(Object.keys(TILE_ROOMS).map((room) => [room, tileFor(state.options, room)])), used = [...new Set(Object.values(styles))]; materials.layTile(styles); $('#now-tile').textContent = used.length === 1 ? TILE_NAMES[used[0]] : `${used.length} kinds`; }
+
 // Dormer colors are kept by name for each kind of material, so a color comes back when its material does.
 const DORMER_PARTS = { walls: 'Wall color', gable: 'Gable color', left: 'Left dormer color', middle: 'Middle dormer color', trim: 'Trim color', shutters: 'Shutter color' };
 const dormerList = (part, s = state) => DORMER_COLORS[STYLES[s.options.dormer[part]]?.colors ?? part];
@@ -145,7 +150,7 @@ const settings = createSettings(state, {
   view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
-  layout: ['layout'], options: ['mud', 'dine', 'fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], options: ['mud', 'dine', 'fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -165,6 +170,7 @@ function showSettings(paths) { for (const path of paths) if (!/^(view|level|layo
 function apply(paths, saved) {
   const changed = settings.write(paths, saved); showSettings(changed);
   for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', frame: 'options.twoTone', windowTrim: 'options.windowTrim', columns: 'options.columnStyle', brick: 'options.siding', shingle: 'options.roofing' }[p])) paint(p, state.colors[p]);
+  if (changed.some((path) => settings.sections.tile.includes(path))) layTile();
   if (changed.some((path) => /^(options\.)?dormer/.test(path))) paintDormers();
   if (changed.length) rebuildSoon(changed.includes('maxHeight') ? reframe : null);
   return changed;
@@ -177,7 +183,7 @@ function reset(section) {
 
 // The Design list holds the ready-made designs, the owner's own, and Custom: the last choices that are in no design, so trying a design never loses them.
 // A design covers the house itself, and not how it is being looked at. The house number stays the same in every design.
-const HOUSE = ['roof', 'dormers', 'colors', 'options'].flatMap((k) => settings.sections[k]).filter((path) => path !== NUMBER), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
+const HOUSE = ['roof', 'dormers', 'colors', 'tile', 'options'].flatMap((k) => settings.sections[k]).filter((path) => path !== NUMBER), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
 const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.settings === 'object';
 const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
 let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
@@ -469,6 +475,7 @@ function ui() {
     <div class="field"><span><label for="lightStyle">Outside lights</label><button data-look="lightStyle" aria-label="Show: Outside lights">Show</button></span><select id="lightStyle">${Object.entries(LIGHT_STYLES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></div>`);
   for (const [row, id, name, all] of [['brick', 'siding', 'House walls', HOUSE_WALLS], ['shingle', 'roofing', 'Roofing', ROOFINGS]]) $(`#${row}-row`).insertAdjacentHTML('beforebegin', `<label class="field"><span>${name}</span><select id="${id}" data-skin="${row}">${Object.entries(all).map(([v, label]) => `<option value="${v}">${label}</option>`).join('')}</select></label>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
+  $('#tiles').innerHTML = [['floorTile', 'All tiled floors'], ...Object.entries(TILE_ROOMS).map(([id, [name]]) => [id, name])].map(([id, name], i) => `<div class="field"><span><label for="${id}">${name}</label><button data-look="${id}" aria-label="Show: ${name}">Show</button></span><select id="${id}" data-tile>${i ? '<option value="same">Same as all</option>' : ''}${grouped(FLOOR_TILES)}</select></div>`).join('');
   $('#chandelier').innerHTML = Object.entries(CHANDELIERS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#numberPlace').innerHTML = Object.entries(NUMBER_PLACES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#houseNumber').addEventListener('input', ({ target: t }) => { const v = digitsOnly(t.value); if (t.value !== v) t.value = v; state.options.houseNumber = v; rebuildSoon(); settings.save(); });
@@ -483,7 +490,7 @@ function ui() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, CHANDELIER_VIEW, DORMER_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, CHANDELIER_VIEW, ...TILE_VIEWS, DORMER_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
     else if (b.id === 'edit') editFurniture(); else if (b.dataset.reset) reset(b.dataset.reset); else if (b.dataset.design) designButton(b.dataset.design);
     else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
     settings.save(); showDesign();
@@ -498,6 +505,7 @@ function ui() {
     if (t.id === 'dormer-look' && t.value) setLook(t.value);
     if (t.id === 'dormer-boxes') setDormer('boxes', t.checked);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
+    if ('tile' in t.dataset) { state.options[t.id] = t.value; layTile(); }
     if (['hardware', 'fireplace', 'chandelier', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize', 'lightStyle', 'numberPlace'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
@@ -509,7 +517,7 @@ function ui() {
     settings.save(); showDesign();
   });
   // Styled dropdowns open on an arrow key, so step the choice here. Alt+Down still opens the list.
-  for (const box of ['#designs', '#paints', '#dormers']) $(box).addEventListener('keydown', (e) => {
+  for (const box of ['#designs', '#paints', '#tiles', '#dormers']) $(box).addEventListener('keydown', (e) => {
     const t = e.target, step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step || t.tagName !== 'SELECT' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
@@ -574,5 +582,5 @@ const shared = settings.shared(location.hash), own = settings.saved()?.layout; i
 addEventListener('hashchange', () => { if (settings.shared(location.hash)) location.reload(); }); // a link pasted into an open page
 ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (!['windowTrim', 'frameIn'].includes(p)) paint(p, state.colors[p]); // the brick and the windows paint these
-designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); arrange.load(state.layout, shared && own); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, arrange, house };
+layTile(); designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); arrange.load(state.layout, shared && own); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
+window.home3d = { state, setView, setLevel, rebuild, look, paint, layTile, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, arrange, house };

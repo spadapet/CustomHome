@@ -123,7 +123,7 @@ commit so the next session starts with the truth.
 | `counter.js` | Prep kitchen counter appliances and under-cabinet lights |
 | `pantry.js` | Pantry shelves and food, broom, vacuum, wet mop and robot vacuum |
 | `tools.js` | Garage pegboards, shelves and tools |
-| `gear.js` | Snow blower, sports rack, car washing shelves and the ball locker outside |
+| `gear.js` | Snow blower, the sports and car washing things on the pegboard, and the ball locker outside |
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
 | `use.js` | The use button: opens cabinets and appliances, sits, lies down, takes the broom, runs water, lights the fire |
@@ -134,6 +134,7 @@ commit so the next session starts with the truth.
 | `measure.mjs` | Rooms, windows, doors and sizes read from the model, for `house-design.md` and the tests |
 | `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
 | `bricks.js` | Estimate of the bricks and dormer stone the choices need |
+| `floortile.js` | Styles of the tile on the floors that aren't hardwood, and the rooms that have it |
 | `flooring.js` | Floor area of the hardwood, tile and vinyl |
 | `products.js`, `card.js` | Brand, model and page of each chosen appliance; the card that a click on one opens |
 | `arrange.js` | Editing the furniture: picking, dragging, turning and deleting a piece, undo, and the layout's text |
@@ -177,6 +178,7 @@ commit so the next session starts with the truth.
   `main.js`, so it is saved between visits, reset with the section and, outside View and
   Look inside, part of every design. `control(path)` must find it. Consider using it in
   some of the ready-made designs, with a field in `settings()` in `designs.js`.
+- **Floor tile style:** add `[id, name]` to a group in `floortile.js` and its picture to `DRAWN` under that id, drawn in feet on a sheet that repeats.
 - **Ready-made design:** add a line to a group in `designs.js`, naming colors and styles as
   the lists do. An unknown name is skipped without an error, so run the
   `home-3d-designs` tests. Look at the street view, the kitchen and the living room, and

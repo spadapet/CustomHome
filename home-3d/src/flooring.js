@@ -13,10 +13,10 @@ export const strips = ({ pin, degrees, wall: [, c1, c2, a, b, ops] }, gaps) => {
 // The basement's stairs, which stand where its vinyl is drawn. The other floors are open there.
 const STEPS = [[0.9, 11.58, 21.91, 26.41], [0.9, 7.6, 26.41, 31.25]];
 
-// Tops of the boxes in a mesh, as plan rectangles.
-function tops(group, name) {
+// Tops of the boxes in the meshes with these names, as plan rectangles.
+function tops(group, test) {
   const found = new Map();
-  for (const m of group.children.filter((c) => c.name === name)) {
+  for (const m of group.children.filter((c) => test.test(c.name))) {
     const p = m.geometry.attributes.position.array;
     for (let i = 0; i < p.length; i += 9) {
       const xs = [0, 3, 6].map((j) => p[i + j] + CX + m.position.x), ys = [2, 5, 8].map((j) => p[i + j] + CY);
@@ -31,7 +31,7 @@ function tops(group, name) {
 export function flooring({ plan: P, groups }) {
   const sum = { hardwood: 0, bath: 0, tile: 0, vinyl: 0 };
   for (const [n, section] of [[0, 'basement floors'], [1, 'floors'], [2, 'floors']]) {
-    const wood = tops(groups[`f${n}`], `${section}: wood`), tile = tops(groups[`f${n}`], `${section}: tile`), baths = P[`rooms${n}`].filter(([name]) => name.includes('BATH'));
+    const wood = tops(groups[`f${n}`], new RegExp(`^${section}: wood$`)), tile = tops(groups[`f${n}`], new RegExp(`^${section}: tile`)), baths = P[`rooms${n}`].filter(([name]) => name.includes('BATH'));
     const walls = [...P[`ext${n}`].map((w) => outside(w)), ...P[`int${n}`].flatMap((w) => {
       const [axis, c1, c2, a, b, ops = []] = w, doors = [...ops].sort((p, q) => p.a - q.a); // the stretches between its doorways
       return [a, ...doors.map((d) => d.b)].map((from, i) => inside([axis, c1, c2, from, doors[i]?.a ?? b]));
