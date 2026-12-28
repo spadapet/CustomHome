@@ -251,29 +251,26 @@ arrange.ended = () => refresh();
 addEventListener('keydown', (e) => { if (!arrange.key(e) && e.key === 'Escape') card.open(null); });
 scene.add(...Object.values(house.groups), labels, marks);
 
-// `text` may have a second line, drawn smaller.
 function textSprite(text, height, { bg = 'rgba(255,255,255,.88)', fg = '#20262b', align = 0.5, round = 14 } = {}) {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), [top, sub] = text.split('\n'), fonts = [600, 400].map((w, i) => `${w} ${i ? 40 : 44}px "Segoe UI", system-ui, sans-serif`);
-  const width = (s, i) => { g.font = fonts[i]; return g.measureText(s).width; }, w0 = width(top, 0), w1 = sub ? width(sub, 1) : 0;
-  c.width = Math.ceil(Math.max(w0, w1)) + 36; c.height = sub ? 116 : 68;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 44px "Segoe UI", system-ui, sans-serif';
+  g.font = font; c.width = Math.ceil(g.measureText(text).width) + 36; c.height = 68;
   if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, c.width, c.height, round); g.fill(); }
-  g.fillStyle = fg; g.textBaseline = 'middle'; g.font = fonts[0]; g.fillText(top, (c.width - w0) / 2, 36);
-  if (sub) { g.font = fonts[1]; g.fillText(sub, (c.width - w1) / 2, 84); }
+  g.fillStyle = fg; g.textBaseline = 'middle'; g.font = font; g.fillText(text, 18, 36);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, fog: false, toneMapped: false }));
-  s.userData = { aspect: c.width / c.height, lines: c.height / 68 };
+  s.userData = { aspect: c.width / c.height };
   s.scale.set((height * c.width) / c.height, height, 1); s.center.set(align, 0.5); s.renderOrder = 10;
   return s;
 }
 const disposeGroup = (g) => { g.traverse((o) => { o.geometry?.dispose(); if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } }); g.clear(); };
 
-// Room labels are made the first time they are shown, and again only when a room's size changes.
+// Room sizes, without names, are made the first time they are shown, and again only when a room's size changes.
 function drawLabels() {
   const old = new Map(labels.children.map((s) => [s.userData.key, s]));
-  for (const [n, list, z] of [[0, house.plan.rooms0, CEIL0 + 0.6], [1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) list.forEach(([text, x, y, size], i) => {
-    const key = [n, i, text, size].join('|'); let s = old.get(key); old.delete(key);
+  for (const [n, list, z] of [[0, house.plan.rooms0, CEIL0 + 0.6], [1, house.plan.rooms1, CEIL + 0.6], [2, house.plan.rooms2, FLOOR2 + CEIL + 0.6]]) list.forEach(([, x, y, size], i) => {
+    const key = [n, i, size].join('|'); let s = old.get(key); old.delete(key);
     if (!s) {
-      s = textSprite(`${text}\n${size}`, 1.25); s.material.sizeAttenuation = false; labels.add(s);
+      s = textSprite(size, 1.25); s.material.sizeAttenuation = false; labels.add(s);
       Object.assign(s.userData, { key, floor: n, area: size.split('x').reduce((t, d) => t * (parseFloat(d) || 1), size.includes('x') ? 1 : 10) });
     }
     s.position.copy(toWorld(x, y, z));
@@ -316,7 +313,7 @@ function refresh() {
   if (labels.visible) drawLabels();
   labels.children.forEach((s) => {
     s.visible = String(s.userData.floor) === L;
-    const h = (state.view === '3d' ? 0.0165 : 1.55) * s.userData.lines; s.scale.set(h * s.userData.aspect, h, 1);
+    const h = state.view === '3d' ? 0.0165 : 1.55; s.scale.set(h * s.userData.aspect, h, 1);
   });
   const open = state.furniture && L !== 'all' && !elev; arrange.show(L, open); card.show(L, open && !arrange.on); $('#edit').setAttribute('aria-pressed', arrange.on);
   marks.visible = elev;

@@ -263,7 +263,7 @@ Settings with a value:
 
 Also in the panel, with their defaults: dormer angle 45° (20 to 60, 45° is the drawn 12:12), the same angle for the right dormer unless
 "Right dormer at its own angle" is on, which gives it a slider of its own (45°; checking the box in the page starts it at the angle of the others), greatest height 38 ft above the grass
-(30 to 38), floor board width 7.5", furniture shown, room labels and the 1 ft grid off, doors and appliances closed. The house
+(30 to 38), floor board width 7.5", furniture shown, room sizes and the 1 ft grid off, doors and appliances closed. The house
 number is a stand-in; the real one is typed in the page and never saved in the project.
 
 **Mud room width** (`mud`, 72 to 96 inches) and **dining room moved toward the fireplace** (`dine`, 0 to 36 inches):
@@ -2021,7 +2021,7 @@ and no notes, help text or badges.
 - **Design:** the list of designs, save as, share link, delete.
 - **View:** 3D, front, rear, left, right, top and walk around. The flat views show sizes of the house on the outside of the brick, heights at the
   left, and at the front the distance to the property line.
-- **Look inside:** exterior, second floor, first floor, basement; room names and sizes, furniture, doors open, appliances open, 1 ft grid. Upper floors and
+- **Look inside:** exterior, second floor, first floor, basement; room sizes, furniture, doors open, appliances open, 1 ft grid. Upper floors and
   ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor be dragged, turned by 45°, deleted and put back,
   with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
   and goes along in a share link.
