@@ -307,7 +307,7 @@ function floors(B, o, P) {
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, sill = 45.66 - P.inset;
   lay('f1', 0, 'tile', [[20, 29.25, 32, 34.42], [mud, P.closet.y[0], P.closet.x[1], RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
-  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07 - P.push, 55.08, 20.92 - P.push], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, 26.08, 55.08, 32.25]]);
+  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07 - P.push, 55.08, 20.92 - P.push], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, P.mech, 55.08, 32.25]]);
 }
 
 // Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.
@@ -333,7 +333,7 @@ export function createHouse(materials) {
     B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
     B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
-    B.section('floors', [P.m, P.d, P.dz, P.push], () => floors(B, o, P));
+    B.section('floors', [P.m, P.d, P.dz, P.push, P.mech], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [o.sideEgress, o.recEgress], () => wells(B, P));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];

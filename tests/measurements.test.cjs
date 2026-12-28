@@ -173,6 +173,24 @@ test('Bedroom 2 and its closet can be 1 ft deeper, over the low roof, with the b
   for (const part of ['roof', 'buildings', 'hard', 'front']) assert.ok(Math.abs(deep.cover[part].area - drawn.cover[part].area) < 1, `${part} coverage`);
 });
 
+test('The laundry can stand on its rear wall, with both doors clear of it and the mechanical room\'s space in the closet of bedroom 2', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const near = (a, b, what) => assert.ok(Math.abs(a - b) < 0.02, `${what}: ${a}, not ${b}`), room = (m, name) => m.rooms.find(r => r.name === name);
+  for (const other of [{}, { deepBed2: true }]) {
+    const drawn = measure(other), flipped = measure({ ...other, flipLaundry: true });
+    for (const [name, more] of [['Bedroom 2 closet', 2.42], ['Bedroom 2', 0], ['Bath 2', 0], ['Laundry', 0]]) {
+      const [a, b] = [drawn, flipped].map(m => room(m, name));
+      near(b.wide, a.wide, `${name} width`); near(b.long, a.long + more, `${name} length`);
+    }
+    assert.deepEqual(flipped.P.living, drawn.P.living);
+    // Both doors, with their trim, fit between the front of the machines and the front wall's face at y 32.
+    const machines = room(flipped, 'Laundry').notes.filter(n => n.kind === 'washer').map(n => n.at[1]);
+    const doors = flipped.P.int2.filter(w => w[0] === 'y' && [37.08, 49.67].includes(w[1])).flatMap(w => w[5] ?? []).filter(d => Math.abs(d.b - d.a - 3) < 0.01);
+    assert.equal(machines.length, 2); assert.equal(doors.length, 2);
+    for (const { a, b } of doors) assert.ok(a - 0.35 > Math.max(flipped.P.mech, ...machines) - 0.01 && b < 32, `door from ${a} to ${b}`);
+  }
+});
+
 test('The dormer angle changes only the three front gables, and the main roof stays 7 in 12 with a gentle top under the height limit', options, async () => {
   const [{ GRADE }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();

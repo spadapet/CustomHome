@@ -216,11 +216,11 @@ function second(B, F, P, o) {
   });
 
   const loveSeat = { w: 4.4, d: 2.75, n: 2, m: 'boucle' }; // one in each kids' bedroom
-  const { push } = P, rear = 12.07 - push; // bedroom 2's rear wall
-  B.section('bedroom 2', [push], () => {
+  const { push, flip } = P, rear = 12.07 - push, more = P.mech - 26.08; // bedroom 2's rear wall, and how much its closet gains from the mechanical room
+  B.section('bedroom 2', [push, more], () => {
     F.bed(37.5, 23.1, RIGHT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(37.5, 20.45, RIGHT); F.art(spot(37.5, 23.1, RIGHT), 'arches', 2, 2, 5.7); F.wovenShade('x', rear - 0.28, 45.54, 48.78, up + 8);
     F.desk(41, rear, FRONT, 3.67, 1.8); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.art(spot(41, rear), 'sea', 2.6, 1.9, 6.1); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
-    F.closet(55.08, 22.37 - push / 2, LEFT, [[1.75 + push, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67, REAR, [[2, 'folded']], { d: WALK_IN, seed: 62, reach: REACH });
+    F.closet(55.08, 22.37 + (more - push) / 2, LEFT, more ? [[more + push - 0.375, 'dresses'], [2, 'folded']] : [[1.75 + push, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'folded']], { d: WALK_IN, seed: 62, reach: REACH });
   });
 
   B.section('master bath and bath 2', [o.hardware, push], () => {
@@ -229,16 +229,17 @@ function second(B, F, P, o) {
     F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, 17.92 - push, 20.92 - push, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.42 - push, LEFT] }); F.rug(51.1, 53.1, 12.4 - push, 14.9 - push, 'cream', 'linen'); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 
-  // The counter and machines stand along the front wall, under its window.
-  B.section('laundry', [P.bay5, o.hardware, o.appliances], () => {
-    const [x1, x2] = [37.5, 49.67], wall = 32.25, s = spot(x1, wall, REAR), u = (x) => x1 - x, a = x1 + 1.33, m = a + 2.75, c = m + 3; // 15", 33" and 36" cabinets, from the left wall to the machines
+  // The counter and machines stand along the front wall, under its window, or with `flip` along the rear wall. `r` turns a span of the house into one along that wall.
+  B.section('laundry', [P.bay5, flip, o.hardware, o.appliances], () => {
+    const [x1, x2] = [37.5, 49.67], [wall, turn, k] = flip ? [25.25, FRONT, 1] : [32.25, REAR, -1], s = spot(x1, wall, turn), u = (x) => k * (x - x1), r = (p, q) => (flip ? [u(p), u(q)] : [u(q), u(p)]), a = x1 + 1.33, m = a + 2.75, c = m + 3; // 15", 33" and 36" cabinets, from the left wall to the machines
     const cased = (P.bay5[0] + P.bay5[1]) / 2 - 3.43; // tile ends here, at the window's trim
-    baseRun(B, F, s, u(c), u(x1), 2.05, [[u(c), u(m), 'doors'], [u(m), u(a), 'sink'], [u(a), u(a - 1.25), 'drawers']], [[u(a + 1.375), 1.12, 1.9, 1.3]]); F.faucet(s, u(a + 1.375), 0.28, 3, 1.05, 0.68);
-    for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, wall - 0.17, REAR, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
-    s.box('quartz', u(c + 0.11), u(c), 0.03, 2.56, 0.02, 3.44); s.box('quartz', u(x2 - 0.01), u(x2 - 0.05), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, u(x2 - 0.01), u(c - 0.04), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
-    for (const [p, q, n] of [[x1 + 0.02, x1 + 3.52, 2], [x2 - 1.77, x2 - 0.02, 1]]) wallCabinets(s, u(q), u(p), 4.75, 7.9, n); s.box('wallTile', u(cased), u(x1), 0, 0.03, 3, 4.75); s.box('wallTile', u(c), u(cased), 0, 0.03, 3, 3.3); s.box('wallTile', u(x2), u(x2 - 1.78), 0, 0.03, 3.57, 4.75);
-    dock(spot(45.6, 25.25), 0, 'robot2'); F.rug(40.2, 46.4, 27.1, 29.3, 'couch', 'charcoal');
-    const f = spot(55.06, 31.1, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
+    baseRun(B, F, s, ...r(x1, c), 2.05, [[...r(m, c), 'doors'], [...r(a, m), 'sink'], [...r(a - 1.25, a), 'drawers']], [[u(a + 1.375), 1.12, 1.9, 1.3]]); F.faucet(s, u(a + 1.375), 0.28, 3, 1.05, 0.68);
+    for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, wall + k * 0.17, turn, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
+    s.box('quartz', ...r(c, c + 0.11), 0.03, 2.56, 0.02, 3.44); s.box('quartz', ...r(x2 - 0.05, x2 - 0.01), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, ...r(c - 0.04, x2 - 0.01), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
+    for (const [p, q, n] of flip ? [[x1 + 0.085, x2 - 0.085, 4]] : [[x1 + 0.02, x1 + 3.52, 2], [x2 - 1.77, x2 - 0.02, 1]]) wallCabinets(s, ...r(p, q), 4.75, 7.9, n); // four 36" ones where no window is in the way
+    for (const [p, q, z1, z2] of flip ? [[x1, c, 3, 4.75], [c, x2, 3.57, 4.75]] : [[x1, cased, 3, 4.75], [cased, c, 3, 3.3], [x2 - 1.78, x2, 3.57, 4.75]]) s.box('wallTile', ...r(p, q), 0, 0.03, z1, z2);
+    dock(flip ? spot(43.6, 32.25, REAR) : spot(45.6, 25.25), 0, 'robot2'); F.rug(...(flip ? [40.9, 46.3, 28.3, 30.4] : [40.2, 46.4, 27.1, 29.3]), 'couch', 'charcoal');
+    const f = spot(55.06, flip ? 29.6 : 31.1, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });
 
   B.section('bedrooms 3 and 4', [], () => {

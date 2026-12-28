@@ -131,6 +131,7 @@ Switches in the panel:
 | `stairWindow` | Lower stair window, across both floors | off |  |
 | `bathWindow` | Master bath window as tall as the bedroom's | off |  |
 | `deepBed2` | Bedroom 2 and its closet 1 ft deeper | off |  |
+| `flipLaundry` | Laundry on the rear wall, bedroom 2 closet larger | off |  |
 | `wrapWalk` | Walkway around the front porch | on |  |
 | `flushPorch` | Front porch level with the front door | off |  |
 | `insetSteps` | Front steps set into the porch | off |  |
@@ -156,6 +157,9 @@ What they do beyond the walls in section 9:
   lower half is frosted either way.
 - **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath keeps its size and moves back with the wall, which makes
   the walk-in closet 5'-0" x 5'-4". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
+- **`flipLaundry`** puts the upstairs laundry's machines, sink and counter on its rear wall, facing the front window. Both of the room's doors move to the front, y 28.86 to 31.86, and open against the front wall. The wall between Bedroom 2's
+  closet and the mechanical room moves 2'-5" toward the front: the closet becomes 5'-0" x 6'-9" (5'-0" x 7'-9" with `deepBed2`) and the mechanical room 5'-0" x 3'-9". Wall cabinets fill the whole rear wall, since no window is in the way, and
+  the robot's dock is under the front window. The outside and the living area stay the same.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
@@ -638,6 +642,15 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: Second floor, inner wall x 49.67 to 50.08, y 11.07 to 32.25
 - In: Second floor, door at y 11.41 to 14.08 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the right)
 - In: Second floor, inner wall x 50.08 to 55.08, y 19.92 to 20.33
+
+**`flipLaundry` turned on**
+
+- Out: Second floor, door at y 26.58 to 29.58 in the wall at x 37.08 to 37.5, z 0 to 8 (hinge at the rear end; opens toward the right)
+- Out: Second floor, door at y 26.41 to 29.41 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the left)
+- Out: Second floor, inner wall x 50.08 to 55.08, y 25.67 to 26.08
+- In: Second floor, door at y 28.86 to 31.86 in the wall at x 37.08 to 37.5, z 0 to 8 (hinge at the front end; opens toward the right)
+- In: Second floor, door at y 28.86 to 31.86 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the front end; opens toward the left)
+- In: Second floor, inner wall x 50.08 to 55.08, y 28.09 to 28.5
 
 **`lowPatio` turned on**
 
@@ -2013,7 +2026,8 @@ For the owner:
 - Towel rings by the sinks, like the powder room's, in the upstairs and basement baths.
 - Whether lights and mirrors should turn from brass to bronze.
 - A wall handrail on the upper stairs.
-- The laundry's place on the outside wall.
+- The laundry's place on the outside wall. `flipLaundry` moves it to the rear wall, which it shares with Bedroom 2.
+- With `flipLaundry`, whether the heating equipment and the room to service it fit a mechanical room 3'-9" deep, and the dryer vent's longer way out.
 
 For the architect, engineer, builder or city:
 

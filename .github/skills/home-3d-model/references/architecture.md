@@ -12,7 +12,8 @@ Check the source when a number matters; it wins over this page.
   `bay3, bay4, bay5` (front gables), `porch` and `porch0`, `garage`, `closet`, `living`, `windows` and
   offsets: `m` is how far the mud room wall moved, `d` the dining room, `sink`
   the kitchen sink, `dz` is -1 when the dining room is deeper, `push` is 1 when
-  bedroom 2's rear wall is moved back (`deepBed2`).
+  bedroom 2's rear wall is moved back (`deepBed2`), `flip` is true with the
+  laundry on its rear wall (`flipLaundry`) and `mech` is the upstairs mechanical room's rear wall.
 - Outside wall: `{ side: N left | S right | E rear | W front, f, a, b, e0, e1,
   skin, bottom, ops }`. `f` is the outer stud face; the stud part goes inward.
 - Inside wall: `[axis, c1, c2, a, b, ops]`. Axis 'x' runs along x from a to b,
@@ -91,7 +92,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, deepBed2, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
+- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, deepBed2, flipLaundry, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
   undermount, fridgePair, guestSuite, guestLong, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
