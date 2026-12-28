@@ -88,7 +88,7 @@ const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
-export const BRICKS = -0.9; // where the brick starts, on the concrete
+export const BRICKS = -0.9, SKIRT = 0.9; // where the brick starts, on the concrete, and the top of a stone base
 // Short high windows on the left, in the concrete between the pavers and the brick: one in the rec room, unless it has an egress window, and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
 const slits = (o) => [...(o.recEgress ? [] : [4.665]), 35.325].map(slit);

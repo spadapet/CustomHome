@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, HEARTH, DRIVE, STREET } from './plan.js';
+import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
@@ -59,7 +59,6 @@ function casing(put, { a, b, s, h }, jamb, floor, { sill = false, posts = [], ra
   for (const y of rails) put(a, b, -jamb, d, y - w / 2, y + w / 2);
 }
 
-const SKIRT = 0.9; // top of a stone base, above the first floor
 // Plastered stud wall with an outside skin, plus its windows and doors.
 function exterior(B, group, w, base, z1, z2) {
   const along = w.side === 'N' || w.side === 'S' ? 'y' : 'x';
@@ -151,7 +150,7 @@ function exterior(B, group, w, base, z1, z2) {
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
     else if (o.kind === 'slabDoor') {
-      put('frame', a, a + 0.15, -0.3, 0.05, s, h); put('frame', b - 0.15, b, -0.3, 0.05, s, h); put('frame', a, b, -0.3, 0.05, h - 0.15, h);
+      put('casing', a, a + 0.15, -0.3, 0.05, s, h); put('casing', b - 0.15, b, -0.3, 0.05, s, h); put('casing', a, b, -0.3, 0.05, h - 0.15, h);
     } else if (o.kind === 'garage') {
       put('trim', a, a + 0.12, -0.2, t, s, h); put('trim', b - 0.12, b, -0.2, t, s, h); put('trim', a, b, -0.2, t, h - 0.12, h);
     }
@@ -325,7 +324,7 @@ function ceilings(B, P) {
   for (const [a, b, c, d] of [[x1 - 0.03, 11.78, y0, y1], [0.92, x1, y0 - 0.12, y0 + 0.08], [x0 - 0.11, x0 + 0.09, y1 - 0.06, 31.24], [x0, 11.78, y1 - 0.06, y1 + 0.14]]) B.box('lids', 'ceiling', a, b, c, d, CEIL - 0.02, FLOOR2 + 0.03); // edge of the stair opening
 }
 
-export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
+export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', brickStone: 'Brick on a stone base', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
 // The choices the page opens with, which the measurements page describes.
 export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
@@ -335,7 +334,7 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1];
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.skirt = o.siding.endsWith('Stone'); B.start();
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = !o.siding.startsWith('brick'); B.grids = o.grids; B.skirt = o.siding.endsWith('Stone'); B.start();
     B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
     B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });

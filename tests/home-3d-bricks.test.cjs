@@ -29,6 +29,7 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
   near(plain.area, drawn + gable - 160, 25, 'area');
   near(plain.count, plain.area * 6.86 * 1.1, 50, 'count');
 
+  const based = count({ siding: 'brickStone' }).area; assert.ok(plain.area - based > 200 && plain.area - based < 400, 'a stone base takes the place of the lowest bricks all around');
   assert.deepEqual(count({ siding: 'lap' }), { area: 0, count: 0, stone: [] });
   const columns = count({ siding: 'lapStone', columnStyle: 'brick' }).area; assert.ok(columns > 60 && columns < 200, 'brick columns stay with siding');
   assert.ok(count({ columnStyle: 'brick', columnSize: 'grand' }).area > count({ columnStyle: 'brick' }).area);

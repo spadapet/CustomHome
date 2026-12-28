@@ -122,8 +122,10 @@ function outside(B, group, w, base, open) {
     });
     if (kind === 'glassDoor') glazed(a, b, far, B.grids);
     if (kind === 'glassDoors') { const m = (a + b) / 2, e = 0.04, g = 0.012; for (const [p, q] of [[a, m - e], [m + e, b]]) { const c = (p + q) / 2, stay = p === a && o.set != null; glazed(p, c - g, false, false, stay); glazed(c + g, q, true, false, stay); } } // two pairs beside a post
+    // The garage's side door is like the inside doors, as the one to the mud room is.
     else if (kind === 'slabDoor') B.hang(at(b - 0.15, skin), along(-1), away(1), 90, open, () => {
-      put('door', a + 0.15, b - 0.15, -0.22, -0.08, s, h - 0.15); handles(a + 0.38, 1, -0.08, -0.22, s + HANDLE); hinges(B, group, (u, d) => at(b - 0.15 - u, d - 0.08), s, h - 0.15, 0.14);
+      const len = b - a - 0.3, w = panels((m, u1, u2, d1, d2, z1, z2) => put(m, b - 0.15 - u2, b - 0.15 - u1, d1 - 0.08, d2 - 0.08, z1, z2), len, s, h - 0.15);
+      handles(a + 0.15 + w / 2, 1, -0.08, -0.2, s + HANDLE); hinges(B, group, (u, d) => at(b - 0.15 - u, d - 0.08), s, h - 0.15, 0.12);
     });
     else if (o.kind === 'entry') frontDoors(B, w, o, open);
   }

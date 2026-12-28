@@ -61,7 +61,8 @@ anything under "Removed or rejected".
   beside the driveway. At the ground each goes into a buried drain pipe, never out over the grass. Most main downspouts
   end on the lower roofs, and only those have a turned-out foot. The drawings show no gutters.
   The owner asked for an option without downspouts that keeps the gutters: `noSpouts`, off as drawn and on in "Custom home". Their drains at the ground go too.
-- **Walls:** brick to start; lap siding and board and batten, each also on a stone base, are choices. The elevations leave some upper walls
+- **Walls:** brick to start; lap siding and board and batten are choices, and all three can stand on a stone base. The owner asked for stone
+  around the whole house, so "Custom home" has brick on a stone base (`brickStone`): it goes up to 0.9 ft above the first floor, on every side and behind the front porch, in the color of the porch columns' stone. The elevations leave some upper walls
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, brick with a louver vent near the top, as drawn. The owner asked for this look by name. Their walls stand out
   6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own brick, which the owner found missing there. Windows are centered in them.
@@ -133,7 +134,7 @@ anything under "Removed or rejected".
   `bricks.js` counts the outside brick with openings and the strips behind the lower roofs taken out, plus brick dormers and columns, at 6.86 standard bricks per sq ft (3.75 long thin ones)
   and 10% extra, to the nearest 100. The brick sizes and the 10% were chosen here. Siding takes the walls out.
 - **Dormer stone estimate:** the owner asked for the square footage and count of stone when the dormers have it. `stones()` in `bricks.js` gives a line for each kind of stone, and the table is hidden without any.
-  Stones are counted at the sizes drawn: about 1 per sq ft for cut stone and fieldstone, 3.4 for ledgestone, and one 32" x 18" block per 4 sq ft. Stone trim, corner blocks, columns and the stone base of siding are not in it.
+  Stones are counted at the sizes drawn: about 1 per sq ft for cut stone and fieldstone, 3.4 for ledgestone, and one 32" x 18" block per 4 sq ft. Stone trim, corner blocks, columns and the stone base of the walls are not in it. The base is taken out of the bricks.
 - **Flooring areas:** the owner asked for hardwood, bathroom tile and the basement's luxury vinyl. `flooring.js` measures the drawn floors between the walls, doorways included, so it follows the options.
   The tile in the mud room, laundry and mechanical room is on its own line. What is under cabinets, tubs and showers counts; stairs, wall tile and cutting waste do not. The powder room is drawn in hardwood.
 - **Room sizes:** the checkbox in Look inside shows only each room's size. The owner had the room names removed from it.
@@ -192,7 +193,7 @@ anything under "Removed or rejected".
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **House number:** the owner asked for an option for where to put it: eight places, or None, above the front
-  door to start with. The number is typed in the panel. The "123" in the source is a stand-in; never replace it
+  door to start with. In "Custom home" it is above the garage doors, where the owner moved it. The number is typed in the panel. The "123" in the source is a stand-in; never replace it
   with the real one. Light digits on a black plate stand out on every wall. They are 4" to 8" tall, and Michigan's code
   (R319.1) asks for at least 4", strokes 1/2" wide, contrast, and a place seen from the street. Beside the door
   and on a column, the porch can hide it from some angles.
@@ -225,7 +226,7 @@ anything under "Removed or rejected".
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
   of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the guest toilet's, the guest bath's with `guestLong` and the `guestSuite` option's two.
-- Inside doors have one tall recessed panel, not two.
+- Inside doors have one tall recessed panel, not two. The garage's side door to the outside is the same white door as the one from the garage to the mud room, with a white frame, as the owner asked; it was plain navy.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
   the way against the wall. The one near the elliptical stays closed, as the owner asked.
