@@ -50,11 +50,11 @@ function glove(s, u, v, z, m, spin) {
 }
 
 // What is in the pull-out baskets, from the bottom one up.
-const HATS = [[['rust', 'cream', true], ['denim'], ['charcoal', 'cream', true]], [['moss', 'moss'], ['cream', 'denim', true], ['charcoal']]];
+const HATS = [[['rust', 'cream', true], ['charcoal', 'cream', true], ['denim']], [['moss', 'moss'], ['cream', 'denim', true], ['charcoal', 'charcoal'], ['rust', 'cream', true]]];
 const FILL = {
-  socks: (s, r) => (a, b, c, d, z) => { const set = ['ivory', 'charcoal', 'denim', 'rust', 'cream', 'moss', 'clay']; for (let k = 0; k < 2; k++) for (let i = 0; i < 6 - k; i++) for (let j = 0; j < 4 - k; j++) { const p = (i + 0.5 + k / 2) / 6, q = (j + 0.5 + k / 2) / 4; s.put(set[Math.floor(r() * set.length)], egg(0.13, 0.105, 0.16).rotateY(r() * 1.4 - 0.7), a + (b - a) * p, c + (d - c) * q, z + 0.11 + k * 0.17); } },
-  gloves: (s, r) => (a, b, c, d, z) => { const set = ['denim', 'rust', 'leather', 'moss', 'cream', 'apple']; for (let k = 0; k < 4; k++) for (let i = 0; i < 4; i++) for (const e of [0, 1]) { const m = set[(k * 2 + i + e) % set.length]; glove(s, a + 0.24 + ((b - a - 0.48) * i) / 3, c + 0.36 + e * (d - c - 0.72), z + k * 0.075, m, (r() - 0.5) * 0.7 + (e ? 0 : Math.PI)); } },
-  hats: (s, r, list) => (a, b, c, d, z) => list.forEach(([m, cuff, pom], i) => { const u = a + 0.31 + ((b - a - 0.62) * i) / 2, v = (c + d) / 2; if (cuff) beanie(s, u, v, z, m, cuff, pom); else cap(s, u, v - 0.18, z, m); }),
+  socks: (s, r) => (a, b, c, d, z) => { const set = ['ivory', 'charcoal', 'denim', 'rust', 'cream', 'moss', 'clay']; for (let k = 0; k < 3; k++) for (let i = 0; i < 5 - (k % 2); i++) for (let j = 0; j < 4 - (k % 2); j++) { const p = (i + 0.5 + (k % 2) / 2) / 5, q = (j + 0.5 + (k % 2) / 2) / 4; s.put(set[Math.floor(r() * set.length)], egg(0.13, 0.105, 0.16).rotateY(r() * 1.4 - 0.7), a + (b - a) * p, c + (d - c) * q, z + 0.11 + k * 0.17); } },
+  gloves: (s, r) => (a, b, c, d, z) => { const set = ['denim', 'rust', 'leather', 'moss', 'cream', 'apple']; for (let k = 0; k < 6; k++) for (let i = 0; i < 3; i++) for (const e of [0, 1]) glove(s, a + 0.24 + ((b - a - 0.48) * i) / 2, c + 0.36 + e * (d - c - 0.72), z + k * 0.075, set[(k * 2 + i + e) % set.length], (r() - 0.5) * 0.5 + (e ? 0 : Math.PI));  },
+  hats: (s, r, list) => (a, b, c, d, z) => list.forEach(([m, cuff, pom], i) => { const u = a + 0.33 + (b - a - 0.66) * Math.floor(i / 2), v = cuff ? c + 0.31 + (d - c - 0.62) * (i % 2) : (c + d) / 2; if (cuff) beanie(s, u, v, z, m, cuff, pom); else cap(s, u, v - 0.18, z, m); }),
 };
 const BASKETS = ['socks', 'gloves', 'gloves', 'hats', 'hats'];
 
@@ -97,6 +97,6 @@ export function cubbies(s, side, F) {
 // then one high rod for jackets, long ones too, along the rear wall, and the open corner, whose shelves run on to the side of the cubbies.
 const JACKETS = ['charcoal', 'denim', 'rust', 'moss', 'couch', 'leather', 'cream'];
 export function wrap(F, west, east, back, d) {
-  const wide = 2 + 2 * PANEL, look = { d, m: 'sage', set: JACKETS, high: false };
-  F.closet(west + wide / 2, back, FACING.FRONT, [[2, 'small']], { ...look, fill: (i, s, r) => FILL[BASKETS[i]](s, r, HATS[i % 2]) }); F.closetCorner(east, back, FACING.FRONT, FACING.LEFT, [east - west - wide, CORNER - 0.03 - back], { ...look, kind: 'long', seed: 67 });
+  const wide = 18 / 12 + 2 * PANEL, look = { d, m: 'sage', set: JACKETS, high: false };
+  F.closet(west + wide / 2, back, FACING.FRONT, [[18 / 12, 'narrow']], { ...look, d: d + 1 / 12, fill: (i, s, r) => FILL[BASKETS[i]](s, r, HATS[i % 2]) }); F.closetCorner(east, back, FACING.FRONT, FACING.LEFT, [east - west - wide, CORNER - 0.03 - back], { ...look, kind: 'long', seed: 67 });
 }

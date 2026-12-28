@@ -63,7 +63,7 @@ function cabinets(room) {
 const standard = (w) => inch(Math.floor((w + 0.02) / STANDARD) * STANDARD);
 
 // ---- Closets ----
-const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', small: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
+const INSIDE = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', narrow: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
 const LONG = (kind) => kind === 'long' || kind === 'dresses';
 const inside = (c) => c.sections.map(([w, kind]) => (c.corner ? `Corner, ${c.corner.map(inch).join(' x ')} along the walls, ${INSIDE[kind]}; ${inch(c.corner[1] - c.deep)} open beside the rods` : `${inch(w)} ${INSIDE[kind]}${LONG(kind) ? `, ${inch(c.rods[0] - c.below)} from rod to ${c.below ? 'shoe shelf' : 'floor'}` : ''}`)).join('<br>');
 const rods = (c) => sum(c.sections, ([w, kind]) => w * ({ long: 1, dresses: 1, combo: 1, double: 2 }[kind] ?? 0));

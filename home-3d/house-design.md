@@ -1000,8 +1000,8 @@ cleaning at the kitchen's end. The wall behind them is one straight line, y 8.17
 - The walls between the cubbies, and the end wall at the closet shelves, are 17" deep above the bench and full depth below it. The end at the garage door is full depth.
 - Five cubbies of the same width, 16" inside. Each has a jacket and a backpack on hooks on both
   side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
-- No closet with a door. Built-ins wrap around the rear like in the walk-in closets (section 16), 16" deep and in the cubbies' sage. They start in the rear left corner, against the kitchen's wall, with five chrome wire pull-out baskets (socks, gloves, gloves, hats, hats from the bottom up) and four empty shelves over them, 24" wide inside. The baskets are 24" wide, 14" deep and 7" high; the first shelf over them is at 4.6 ft.
-- From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 3'-9" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
+- No closet with a door. Built-ins wrap around the rear like in the walk-in closets (section 16), 16" deep and in the cubbies' sage. They start in the rear left corner, against the kitchen's wall, with five chrome wire pull-out baskets (socks, gloves, gloves, hats, hats from the bottom up) and four empty shelves over them, 18" wide inside and 17" deep, 1" deeper than the rest. The baskets are 18" wide, 16" deep and 11" high, and each needs 11 1/2" of height. The rim of the top one is about 5 ft up; the shelves over them are at 5.15, 6.08, 7 and 8 ft.
+- From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 4'-3" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
@@ -1079,7 +1079,7 @@ Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
-- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The mud room has five that are 7" high.
+- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
@@ -1132,8 +1132,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Cubbies and bench | 43.61 to 45.64 | 10.54 to 17.67 | 0 to 8.98 | left |  |
 | Picture | 39.68 to 39.78 | 13.85 to 15.55 | 4.2 to 6.4 | right | leaves, 1'-8 1/2" x 2'-2 1/2", middle 5'-3 1/2" up |
-| Closet shelving | 39.67 to 41.92 | 8.58 to 9.91 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 5 pull-out baskets; 16" deep |
-| Closet corner, open L shape | 41.92 to 45.66 | 8.58 to 10.55 | 0 to 8.98 | front | shelves 45" along its own wall and 23 3/4" along the next; long hanging; 16" deep |
+| Closet shelving | 39.67 to 41.42 | 8.58 to 10 | 0 to 8.98 | front | in order from the left as you face it: 18" 4 shelves over 5 pull-out baskets; 17" deep |
+| Closet corner, open L shape | 41.42 to 45.66 | 8.58 to 10.55 | 0 to 8.98 | front | shelves 51" along its own wall and 23 3/4" along the next; long hanging; 16" deep |
 
 **Kids study**
 
@@ -1622,7 +1622,7 @@ Other products the owner chose or that the sizes come from:
 | Vanity, powder room and Baths 2 to 4 | Altair Gavino 36", 557036-LB-GW-NM |
 | Door levers | Kwikset Halifax, square plate, Venetian Bronze |
 | Closet baskets | Rev-A-Shelf CB-241411CR, 24" x 14" x 11" |
-| Mud room baskets | five Rev-A-Shelf CB-241407CR, 24" x 14" x 7" |
+| Mud room baskets | five Rev-A-Shelf CB-181611CR-1, 18" x 16" x 11" |
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |
 | Master tub | Kohler Archer K-1123 size, 60" x 32" x 19" |
@@ -2116,7 +2116,7 @@ The numbers are the ones on the page. "Custom home" is the owner's own choice in
 | 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, `fridgePair` in Custom home |
 | 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, `mud` 78 in Custom home |
 | 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | **Differs.** It is `guestSuite`, which is off in Custom home |
-| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet. The shelves are 24" inside, not 21", to fit the wire baskets he asked for later. The wall is 13" farther back, from his later sketch. Five cubbies of 16" |
+| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet. The shelves are 18" inside, not 21", to fit the wire baskets he chose later. The wall is 13" farther back, from his later sketch. Five cubbies of 16" |
 | 10 | Hardwood in all bedrooms, no carpet | Yes upstairs and in the guest room. Bedroom 5 in the basement has vinyl that looks like it |
 | 11 | Should the plan show stone at Bedroom 4's front? | A question about the drawing. The model's dormers are faced with stone in Custom home |
 | 12 | Front steps out from the porch and wider, overlapping the columns | **Differs.** In Custom home they are cut into the porch (`insetSteps`), and always as wide as the front door, 5'-6", between the columns |
