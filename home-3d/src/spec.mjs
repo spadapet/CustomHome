@@ -43,7 +43,7 @@ const faces = (turn) => { const d = ((Math.round((turn * 180) / Math.PI) % 360) 
 
 // ---- Walls and openings ----
 const rect = (w) => (Array.isArray(w) ? inside(w) : outside(w));
-const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', glassDoors: 'glass doors that swing out, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', cased: 'open doorway' };
+const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', glassDoors: 'glass doors that swing out, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', pocket: 'pocket door', cased: 'open doorway' };
 const axisOf = (w) => ((Array.isArray(w) ? w[0] === 'y' : w.side === 'N' || w.side === 'S') ? 'y' : 'x');
 const opsOf = (w) => (Array.isArray(w) ? w[5] : w.ops) ?? [];
 const TOWARD = { x: { 1: 'front', '-1': 'rear' }, y: { 1: 'right', '-1': 'left' } }, ALONG = { x: ['left', 'right'], y: ['rear', 'front'] };
@@ -52,6 +52,7 @@ function opening(w, o) {
   if (o.kind === 'window') notes.push(`${o.units} side by side`.replace(/^1 side by side/, '1 unit'), o.opens ? `cranks open: ${o.opens.map((i) => `${i + 1}`).join(' and ')}` : 'fixed');
   if (o.kind === 'picture') notes.push('3 panes, fixed'); if (o.bar) notes.push('doors 6\'-8" high, arched window above');
   if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
+  if (o.slide) notes.push(`slides into the wall toward the ${ALONG[axis][o.slide < 0 ? 0 : 1]} end`);
   if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}`);
   if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('high short window with a shallow well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
   if (o.style) notes.push(`style ${o.style}`);

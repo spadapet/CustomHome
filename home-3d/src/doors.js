@@ -28,9 +28,10 @@ function moving(B, P) {
 // Opens a door part way, from 0 (closed) to 1.
 const turn = new THREE.Matrix4(), back = new THREE.Matrix4();
 export function openDoor({ leaves }, t) {
-  for (const { meshes, pin, axis, turn: angle, roll } of leaves) {
+  for (const { meshes, pin, axis, turn: angle, roll, move } of leaves) {
     if (roll) { meshes.forEach((m) => rollUp(m, roll, t)); continue; }
-    turn.makeRotationAxis(axis, angle * t).setPosition(pin).multiply(back.makeTranslation(-pin.x, -pin.y, -pin.z));
+    if (move) turn.makeTranslation(move.x * t, move.y * t, move.z * t);
+    else turn.makeRotationAxis(axis, angle * t).setPosition(pin).multiply(back.makeTranslation(-pin.x, -pin.y, -pin.z));
     for (const m of meshes) { m.matrix.copy(turn); m.matrixWorldNeedsUpdate = true; }
   }
 }
@@ -64,10 +65,20 @@ function hinges(B, group, at, z, h, thick) {
   }
 }
 
+// A pocket door runs in the middle of its wall. Open, its edge still shows by half an inch.
+function sliding(B, group, axis, c1, c2, { a, b, h, slide }, base, open) {
+  const mid = (c1 + c2) / 2 + 0.06, far = slide * (b - a - 0.04), len = b - a, put = (m, u1, u2, d1, d2, s, t) => (axis === 'x' ? B.box(group, m, a + u1, a + u2, mid + d1, mid + d2, s, t) : B.box(group, m, mid + d1, mid + d2, a + u1, a + u2, s, t));
+  B.glide(axis === 'x' ? [far, 0, 0] : [0, far, 0], open, () => {
+    const w = panels(put, len, base + 0.03, base + h - 0.025), k = slide > 0 ? w / 2 : len - w / 2, y = base + HANDLE;
+    for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('bronze', k - 0.075, k + 0.075, d1, d2, y - 0.2, y + 0.2); // flush pulls
+  });
+}
+
 // `angled` tells how a wall that isn't square with the others is turned.
 function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
   const place = (p) => (angled ? turned(angled, p) : p), heading = (v) => (angled ? turned({ degrees: angled.degrees }, v) : v), slant = (draw) => (angled ? () => B.swing(angled.pin, [1, 0], [0, -1], angled.degrees, draw) : draw);
   for (const o of ops) {
+    if (o.kind === 'pocket') sliding(B, group, axis, c1, c2, o, base, open);
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
     const face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
     // One door, `len` wide, hung at `at` and reaching toward `e`. `u` is measured from the hinge, and `d` from the wall face on the side it opens to.

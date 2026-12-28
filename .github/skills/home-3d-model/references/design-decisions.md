@@ -217,7 +217,7 @@ anything under "Removed or rejected".
   The dark bronze is Andersen's now, a little lighter than the one guessed before.
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
-  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. There are no pocket doors now.
+  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the `guestSuite` option's two.
 - Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
@@ -378,6 +378,9 @@ grids and the tall master bath window.
 - **Guest room door:** as close to the laundry as its trim allows, 10" nearer than drawn, because the owner wants more room when walking in. It opens flat along the laundry's wall.
 - **Guest closet:** 5 ft deep, as the owner asked (it was 3'-10"), with the depth taken from the guest room, so the hall and the bath door stay as they are. Its door is 2'-6" wide
   at the left end of the wall, so that it opens out, as the owner wants for all closets, 3" clear of the nightstand. The shelves are on the back and right walls.
+- **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath. The hall between them becomes part of the room,
+  so the bedroom and its door stay as they are. The two doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. Shelves and rods are as long as before, but on
+  the front and right walls, because nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.

@@ -57,6 +57,7 @@ These have their own coordinates. Check them after moving a wall:
 - `leaf({ pin, from, to, degrees, move, tuck }, open, draw)` is either of those for
   something the walker can open. Asking `B.walk` in a section's drawing makes it
   redraw when a walk starts or ends.
+- `hang(...)` is a room door on hinges and `glide(move, open, draw)` a pocket door. In a walk each leaf is its own section, which `openDoor` in `doors.js` moves.
 - Texture positions are in feet, from each face's own plane. `wood` runs front
   to back on level faces.
 
@@ -90,7 +91,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
 - `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
-  undermount, fridgePair, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
+  undermount, fridgePair, guestSuite, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass
