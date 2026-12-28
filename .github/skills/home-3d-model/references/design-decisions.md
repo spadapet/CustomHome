@@ -369,7 +369,7 @@ grids and the tall master bath window.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
-  monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical, loveseat and rug. No plant. The owner wants the couch next to a desk: it is on the left wall,
+  monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical and loveseat. No plant. The owner wants the couch next to a desk: it is on the left wall,
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
 - **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
   brass and ribbed glass light, and white
@@ -435,7 +435,8 @@ grids and the tall master bath window.
   master closet has two stacks under its window, and the guest room and bedrooms
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
 - **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and mud room, so the storage closets have empty shelves.
-- **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, art, rugs, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
+- **No rugs:** the owner had every rug and mat removed from the model, in every room. The floors stay bare.
+- **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, art, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
   on one wall only, and at least 11" of open front on each side of the corner.
@@ -484,8 +485,8 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs in the mud room and prep kitchen, loft game table,
-water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs in any room, loft game table,
+water heater upstairs, coffee tables (except the loft's), dressers, bookcases in bedrooms, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
 the separate vertical wood trim checkbox.

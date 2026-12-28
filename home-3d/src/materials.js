@@ -168,26 +168,6 @@ const clock = () => canvas(384, 108, (g, w, h) => {
 });
 const pool = () => canvas(128, 128, (g, w) => { const f = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); for (const [t, v] of [[0, 255], [0.2, 190], [0.45, 90], [0.7, 28], [1, 0]]) f.addColorStop(t, `rgb(${v},${v},${v})`); g.fillStyle = f; g.fillRect(0, 0, w, w); });
 
-// Vintage-style rug with a faded medallion, 1 x 1 for the whole rug.
-const vintageRug = () => canvas(1024, 1024, (g, w) => {
-  const RUST = '#8a5f49', TAN = '#a8957c', CREAM = '#bfad93', BROWN = '#6b5747', SLATE = '#7b776d';
-  g.fillStyle = BROWN; g.fillRect(0, 0, w, w);
-  const frame = (i, c) => { g.fillStyle = c; g.fillRect(i, i, w - 2 * i, w - 2 * i); };
-  frame(14, CREAM); frame(26, RUST); frame(118, CREAM); frame(130, BROWN); frame(146, TAN);
-  const flower = (x, y, r, a, b, n = 8) => {
-    for (let i = 0; i < n; i++) { g.save(); g.translate(x, y); g.rotate((i * Math.PI * 2) / n); g.fillStyle = i % 2 ? a : b; g.beginPath(); g.ellipse(0, -r * 0.6, r * 0.2, r * 0.42, 0, 0, 7); g.fill(); g.restore(); }
-    g.fillStyle = CREAM; g.beginPath(); g.arc(x, y, r * 0.2, 0, 7); g.fill();
-  };
-  for (let i = 0; i < 12; i++) for (const [x, y] of [[72, 0], [w - 72, 0], [0, 72], [0, w - 72]]) { const t = 72 + (i * (w - 144)) / 11; flower(x || t, y || t, i % 2 ? 26 : 38, CREAM, i % 2 ? SLATE : TAN); }
-  g.strokeStyle = BROWN; g.lineWidth = 3;
-  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const x = 146 + 46 + i * 91.5, y = 146 + 46 + j * 91.5; g.beginPath(); g.moveTo(x, y - 45); g.lineTo(x + 45, y); g.lineTo(x, y + 45); g.lineTo(x - 45, y); g.closePath(); g.stroke(); flower(x, y, 27, (i + j) % 2 ? RUST : SLATE, CREAM); }
-  const diamond = (r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2, q = r * (0.86 + 0.14 * Math.cos(a * 8)) * (0.8 + 0.2 * Math.abs(Math.cos(a * 2))); g.lineTo(w / 2 + Math.cos(a) * q, w / 2 + Math.sin(a) * q); } g.fill(); };
-  diamond(300, CREAM); diamond(286, RUST); diamond(205, BROWN); diamond(195, TAN); flower(w / 2, w / 2, 165, RUST, SLATE, 16); flower(w / 2, w / 2, 80, CREAM, BROWN, 12);
-  for (const [x, y] of [[215, 215], [w - 215, 215], [215, w - 215], [w - 215, w - 215]]) { g.fillStyle = RUST; g.beginPath(); g.arc(x, y, 64, 0, 7); g.fill(); flower(x, y, 60, CREAM, SLATE, 12); }
-  g.globalAlpha = 0.24; frame(26, '#a18d76');
-  for (let i = 0; i < 90000; i++) { g.globalAlpha = 0.1 + rnd() * 0.3; g.fillStyle = rnd() < 0.62 ? '#b7a48a' : '#4c3b30'; g.fillRect(rnd() * w, rnd() * w, 1 + rnd() * 5, 1.5); } // worn pile
-  for (let i = 0; i < 60; i++) { const x = rnd() * w, y = rnd() * w, r = 50 + rnd() * 150, f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, '#b8a58c55'); f.addColorStop(1, '#b8a58c00'); g.globalAlpha = 1; g.fillStyle = f; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
-});
 // Woven strips: `rows` reeds high, held by `cols` strings.
 const weave = (col, rows, cols, string) => canvas(256, 256, (g, w) => {
   const k = w / rows; for (let r = 0; r < rows; r++) { g.fillStyle = shade(col, 0.72 + rnd() * 0.5); g.fillRect(0, r * k, w, k); g.fillStyle = shade(col, 0.35); g.fillRect(0, (r + 1) * k - Math.max(1, k * 0.16), w, Math.max(1, k * 0.16)); }
@@ -322,7 +302,6 @@ export function createMaterials(aniso, env) {
     firebox: std({ color: 0x1b1613, roughness: 0.9 }), char: std({ color: 0x2c2521, roughness: 1 }), driftwood: tinted('#7c6550', { roughness: 1 }), ember: std({ color: 0xff6a1c, emissive: 0xff5a12, emissiveIntensity: 1.3 }), flame: flames(M.fire = { time: { value: 0 }, power: { value: 1 } }),
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),
-    knit: mapped('#d9c9ab', '#d8d8d8', loops, [1, 1], { roughness: 1 }), rug: mapped('#ffffff', '#ffffff', vintageRug(), [1, 1], { roughness: 1 }), rugEdge: tinted('#4f3e32', { roughness: 1 }),
     woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
     pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
     beamWood: std({ map: across, color: over(new THREE.Color('#b8946a'), new THREE.Color(OAK)).multiply(TINT), roughness: 0.6 }), ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),

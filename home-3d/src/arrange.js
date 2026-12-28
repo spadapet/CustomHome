@@ -31,7 +31,7 @@ function sample(p, from, to, step, mark) {
 }
 
 // What stands where on a floor: 2 inch squares, each with a bit for every 3 inches of height.
-const K = 6, X0 = -14, Y0 = -38, NX = 84 * K, NY = 116 * K, STEP = 0.14, LOW = 0.3, PULL = 0.36, MOST = 20; // rugs are lower than LOW. PULL: how far a piece can go into another before it counts, like a bench at a bed. MOST: points that can touch
+const K = 6, X0 = -14, Y0 = -38, NX = 84 * K, NY = 116 * K, STEP = 0.14, LOW = 0.3, PULL = 0.36, MOST = 20; // what is lower than LOW is never in the way. PULL: how far a piece can go into another before it counts, like a bench at a bed. MOST: points that can touch
 const cell = (x, y) => { const i = Math.floor((x - X0) * K), j = Math.floor((y - Y0) * K); return i < 0 || j < 0 || i >= NX || j >= NY ? -1 : j * NX + i; };
 const bit = (h) => (h < 0 || h >= 8 ? 0 : 1 << Math.floor(h * 4));
 

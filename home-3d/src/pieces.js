@@ -114,11 +114,6 @@ export function pieces(B, G, base, style) {
     const v = 0.12; s.beam('bronze', [0, v, low], [0, v, top], 0.045); for (const k of [low + 0.1, top - 0.1]) s.beam('bronze', [0, 0.03, k], [0, v, k], 0.06); s.round('bronze', -0.05, 0.05, v - 0.04, v + 0.09, at - 0.06, at + 0.06, 0.02);
     handShower(s, 0, v + 0.1, at, [[0, v + 0.12, at - 0.35], [0.08, v + 0.1, 3.3], [0.1, v + 0.06, 2.4], [0, 0.12, 2.15], [-0.2, 0.05, 2.4]]); s.round('bronze', -0.27, -0.13, 0.03, 0.06, 2.33, 2.47, 0.02);
   }
-  function rug(x1, x2, y1, y2, m, edge = 'rugEdge') { S.box(edge, x1, x2, y1, y2, base + 0.021, base + 0.04); S.box(m, x1 + 0.16, x2 - 0.16, y1 + 0.16, y2 - 0.16, base + 0.03, base + 0.055); }
-  function patternRug(x1, x2, y1, y2) {
-    S.box('rugEdge', x1, x2, y1, y2, base + 0.021, base + 0.04);
-    const long = x2 - x1 > y2 - y1; B.decal(G, 'rug', [[x1, y2, 0, 0], [x2, y2, 1, 0], [x2, y1, 1, 1], [x1, y1, 0, 1]].map(([x, y, u, v]) => ({ p: [x, y, base + 0.045], uv: long ? [v, u] : [u, v] })));
-  }
 
   // ---- Bedrooms ----
   // `v` = 0 is the wall behind the headboard. A twin is trimmed closer, to stand with one side against a wall.
@@ -369,5 +364,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, rug, patternRug, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
 }

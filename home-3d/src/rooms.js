@@ -100,7 +100,7 @@ function first(B, F, P, o) {
     F.art(spot(24.85, 28.84, REAR), 'hills', 2, 2, 5.3); F.art(spot(28.95, 28.84, REAR), 'arches', 2, 2, 5.3);
     F.bookcase(32, 23.9, LEFT, { w: 2.5, d: 1, h: 6, rows: 5, m: 'board', back: 'casing', seed: 4 });
     const b = spot(20, 27.2, RIGHT); b.round('board', -1.5, 1.5, 0.01, 0.1, 2, 4.5, 0.02); b.pic('chalk', -1.4, 1.4, 0.105, 2.1, 4.4); b.box('board', -1.4, 1.4, 0.08, 0.3, 2.0, 2.06); for (const [u, m2] of [[-0.6, 'pearl'], [-0.3, 'rust'], [0.1, 'pearl']]) b.beam(m2, [u, 0.2, 2.085], [u + 0.22, 0.2, 2.085], 0.04);
-    const r = spot(26.6 - m / 2, 23.75); B.item('rug', () => { r.rod('rugEdge', 0, 0, 0.021, 0.04, 2.05, 48); r.rod('knit', 0, 0, 0.03, 0.055, 1.95, 48); }); B.item('beanbag', () => B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24)));
+    const r = spot(26.6 - m / 2, 23.75); B.item('beanbag', () => B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24)));
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
 
@@ -117,13 +117,13 @@ function first(B, F, P, o) {
   });
 
   B.section('guest bath', [o.hardware], () => {
-    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towelRing(spot(27.7, 34.42, REAR), 0, 4.5); F.rug(24.3, 27.7, 31.5, 33.2, 'cream', 'linen');
+    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towelRing(spot(27.7, 34.42, REAR), 0, 4.5);
   });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
     F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR); F.art(spot(7.95, 38.08), 'hills', 3, 1.9, 5.7);
     F.standingDesk(0.99, 47.91, RIGHT, 3); F.deskChair(4.2, 47.91, LEFT); F.sofa(0.99, 42.33, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream' }); // front wall, desk, couch, with no gaps
-    B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT))); F.patternRug(5.7, 10.3, 42.9, 47.2);
+    B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT)));
   });
 
   B.section('foyer', [o.hardware], () => {
@@ -220,7 +220,7 @@ function second(B, F, P, o) {
   });
 
   B.section('loft', [], () => {
-    F.patternRug(20.1, 29.1, 19.8, 27.3); F.mediaConsole(24.6, 17.92, FRONT, 6.1, 75); F.sofa(24.6, 28.6, REAR, { w: 6, d: 3.1, n: 2 }); for (const x of [20.75, 28.45]) sideTable(F, spot(x, 27.3)); coffeeTable(F, spot(24.6, 22.85)); F.swivel(20.3, 23.5, up, -0.25); F.swivel(28.9, 23.5, up, -2.9);
+    F.mediaConsole(24.6, 17.92, FRONT, 6.1, 75); F.sofa(24.6, 28.6, REAR, { w: 6, d: 3.1, n: 2 }); for (const x of [20.75, 28.45]) sideTable(F, spot(x, 27.3)); coffeeTable(F, spot(24.6, 22.85)); F.swivel(20.3, 23.5, up, -0.25); F.swivel(28.9, 23.5, up, -2.9);
     F.bookcase(37.08, 23.9, LEFT, { w: 4.2, h: 2.8, rows: 2, cols: 2, seed: 12 }); F.art(spot(37.08, 23.9, LEFT), 'hills', 3, 2.2, 5.3);
   });
 
@@ -235,7 +235,7 @@ function second(B, F, P, o) {
   B.section('master bath and bath 2', [o.hardware, push], () => {
     F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.45, 6.95); // full length, on the toilet room's wall
     steamShower(B, F); tub(F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
-    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT] }); F.rug(51.1, 53.1, 12.4 - push, 14.9 - push, 'cream', 'linen'); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
+    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 
   // The counter and machines stand along the front wall, under its window, or with `flip` along the rear wall. `r` turns a span of the house into one along that wall.
@@ -248,7 +248,6 @@ function second(B, F, P, o) {
     for (const [p, q, n] of flip ? [[x1 + 0.085, x2 - 0.085, 4]] : [[x1 + 0.02, x1 + 3.52, 2], [x2 - 1.77, x2 - 0.02, 1]]) wallCabinets(s, ...r(p, q), n); // four 36" ones where no window is in the way
     for (const [p, q, z1, z2] of flip ? [[x1, c, 3, UPPER], [c, x2, 3.57, UPPER]] : [[x1, cased, 3, UPPER], [cased, c, 3, 3.3], [x2 - 1.78, x2, 3.57, UPPER]]) s.box('wallTile', ...r(p, q), 0, 0.03, z1, z2);
     dock(spot(m + 0.75, wall, turn), 0, 'robot2'); hamper(spot(c - 0.8, wall, turn)); // both roll out from under the counter
-    F.rug(...(flip ? [40.9, 46.3, 28.3, 30.4] : [40.2, 46.4, 27.1, 29.3]), 'couch', 'charcoal');
     const f = spot(55.06, flip ? 29.6 : 31.1, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });
 
@@ -266,8 +265,8 @@ function second(B, F, P, o) {
 
   B.section('front shades and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
     for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 51.36, (a + b) / 2 + k * 2.96 + 0.07, (a + b) / 2 + (k + 1) * 2.96 - 0.07, up + 8);
-    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5); F.rug(28.9, 31.6, 34.8, 36.5, 'cream', 'linen');
-    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5); F.rug(1.4, 4, 33.8, 35.5, 'cream', 'linen');
+    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5);
+    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5);
   });
 }
 

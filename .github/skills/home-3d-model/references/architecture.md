@@ -158,7 +158,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   pic, cab, works`. u is across, v is out from the back, z is up. Turns come from
   `FACING`: FRONT, RIGHT, REAR, LEFT is the way the piece faces.
 - `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
-  baths, washers, lamps, art and rugs. `dice(seed)` gives
+  baths, washers, lamps and art. `dice(seed)` gives
   repeatable variety. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end. Both take the color as `m`.
 - `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and its ceiling is in the group `lids`.

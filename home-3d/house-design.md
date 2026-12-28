@@ -273,7 +273,7 @@ number is a stand-in; the real one is typed in the page and never saved in the p
 - The dining bump-out is at x 16.5 - d to 31.67 - d. The family room loses that width, and its rear window moves
   left with it by up to 1.5 ft, then gets narrower. The patio doors move with the bump-out.
 - The kitchen sink and its window stay centered on their counter, so they move by `sink`.
-- The sectional, its rug and the lamp table move by d. When the couch is too close, one swivel chair leaves.
+- The sectional and the lamp table move by d. When the couch is too close, one swivel chair leaves.
 
 Room sizes that change:
 
@@ -1020,7 +1020,7 @@ These pieces are not in the tables of section 18.
 - **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.42), turned toward the rear and a bit to the right, and one at (8.55, 15.42), toward the
   rear and a bit to the left.
 - **Lamp table** at the couch's open end, (15.93, 17.35), 1.44 ft across.
-- **Rug** x 4.1 to 15.48, y 6.37 to 16.57. No coffee table.
+- No rug here or in any other room, and no coffee table.
 - **Christmas tree** with an angel, 7'-6", in the rear left corner at (2.78, 2.78).
 - **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86).
 
@@ -1147,7 +1147,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Picture | 27.95 to 29.95 | 28.73 to 28.83 | 4.3 to 6.3 | rear | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Blackboard | 20.01 to 20.3 | 25.7 to 28.7 | 2 to 4.5 | right |  |
-| Round rug with a floor cushion | 24.55 to 28.65 | 21.7 to 25.8 | 0.02 to 1.03 | front |  |
+| Floor cushion | 26.74 to 28.46 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
 | Bookcase | 28.75 to 29.79 | 19.85 to 22.15 | 0 to 2.6 | left | 2'-3 1/2" wide, 2'-7" high, 2 rows |
 
 **Guest bath**
@@ -1157,7 +1157,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Shower | 20 to 23 | 29.25 to 34.42 | 0 to 9 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.42; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel ring | 27.31 to 28.09 | 34.14 to 34.42 | 2.9 to 4.59 | rear | 4'-6" up |
-| Rug | 24.3 to 27.7 | 31.5 to 33.2 | 0.02 to 0.05 |  | cream and linen |
 
 **Guest toilet room**
 
@@ -1203,7 +1202,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Desk chair | 3.15 to 5.2 | 46.91 to 48.92 | 0 to 3.5 | left |  |
 | Love seat | 0.99 to 3.82 | 39.81 to 44.85 | 0 to 2.83 | right | 5'-0" x 2'-9 1/2", 2 seats, cream |
 | Elliptical trainer | 7.82 to 12.92 | 49.1 to 50.8 | 0 to 5.37 | left |  |
-| Patterned rug | 5.7 to 10.3 | 42.9 to 47.2 | 0.02 to 0.05 |  |  |
 
 **Foyer and hall**
 
@@ -1310,7 +1308,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Patterned rug | 20.1 to 29.1 | 19.8 to 27.3 | 0.02 to 0.04 |  |  |
 | Media console with a TV | 21.55 to 27.65 | 17.96 to 19.39 | 0 to 6.11 | front | 6'-1" wide, 75" TV on the wall |
 | Love seat | 21.58 to 27.62 | 25.47 to 28.6 | 0 to 2.83 | rear | 6'-0" x 3'-1", 2 seats |
 | Side table with a lamp | 19.95 to 21.55 | 26.5 to 28.1 | 0 to 3.22 | front |  |
@@ -1340,7 +1337,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Vanity, Altair Gavino 36" | 53.16 to 55.08 | 12.1 to 15.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Toilet | 52.88 to 55.06 | 15.74 to 17.26 | 0 to 2.56 | left |  |
 | Shower | 50.08 to 55.08 | 17.92 to 20.92 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.42 |
-| Rug | 51.1 to 53.1 | 12.4 to 14.9 | 0.02 to 0.05 |  | cream and linen |
 | Towel hook | 50.08 to 50.3 | 16.05 to 16.75 | 2.54 to 5.08 | right | 5'-0" up |
 
 **Bedroom 2 closet**
@@ -1360,7 +1356,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Dryer | 47.15 to 49.48 | 29.29 to 32.03 | 0.05 to 3.31 | rear |  |
 | Robot vacuum and mop in its dock | 41.7 to 42.95 | 30.64 to 32.2 | 0 to 1.6 | rear |  |
 | Laundry hamper on wheels | 43.05 to 44.51 | 30.39 to 32 | 0 to 2.42 | rear |  |
-| Rug | 40.2 to 46.4 | 27.1 to 29.3 | 0.02 to 0.05 |  | mushroom and charcoal |
 
 **Mechanical room**
 
@@ -1400,7 +1395,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
-| Rug | 28.9 to 31.6 | 34.8 to 36.5 | 0.02 to 0.05 |  | cream and linen |
 
 **Bath 4**
 
@@ -1410,7 +1404,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
-| Rug | 1.4 to 4 | 33.8 to 35.5 | 0.02 to 0.05 |  | cream and linen |
 
 **Linen closet**
 
@@ -1440,7 +1433,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Patterned rug | 4.2 to 14 | 6.47 to 15.27 | 0.02 to 0.05 |  |  |
 | Media console with a TV | 0.96 to 2.39 | 7.82 to 13.92 | 0 to 6.11 | right | 6'-1" wide, 75" TV on the wall |
 | Sofa | 11.92 to 15.2 | 6.6 to 15.14 | 0 to 2.83 | left | 8'-6" x 3'-3", 3 seats, mushroom |
 | Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0.05 to 2.33 | right (70°) |  |
@@ -1465,7 +1457,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Round card table with a light over it | 22.08 to 26.12 | -3.27 to 0.77 | 0 to 9 | front |  |
-| Rug | 19.2 to 29 | -3.5 to 1.2 | 0.02 to 0.05 |  | charcoal and linen |
 | Chair | 24.74 to 26.88 | -0.61 to 1.53 | -0.01 to 3.02 | rear left | leather |
 | Chair | 24.74 to 26.88 | -4.03 to -1.89 | -0.01 to 3.02 | front left | leather |
 | Chair | 21.32 to 23.46 | -4.03 to -1.89 | -0.01 to 3.02 | front right | leather |
@@ -1477,7 +1468,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Rug | 33.6 to 43.9 | 12.2 to 19.2 | 0.02 to 0.05 |  | mushroom and charcoal |
 | Bed | 36.09 to 41.41 | 14.25 to 21.45 | 0 to 4.3 | rear | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 34.55 to 36.05 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
 | Nightstand | 41.45 to 42.95 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
@@ -1506,7 +1496,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
 | Shower | 0.92 to 7.1 | 37.1 to 40.05 | 0 to 9 |  | 6'-2" x 2'-11 1/2"; glass: rear; tile: left, right, front; head at 7.1, 38.58 |
 | Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
-| Rug | 4 to 6.7 | 33.9 to 35.5 | 0.02 to 0.05 |  | cream and linen |
 
 **Closet under the stairs**
 
@@ -1560,7 +1549,6 @@ With `sideEgress` on:
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Rug | 35.4 to 45.2 | 3.6 to 10.6 | 0.02 to 0.05 |  | mushroom and charcoal |
 | Bed | 37.64 to 42.96 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 36.1 to 37.6 | 0.97 to 2.37 | 0 to 3.38 | front |  |
 | Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
@@ -2005,7 +1993,6 @@ From the spots in the furniture tables of this file, with the options of "Custom
 | kids study/beanbag1 | removed |  |  |
 | kids study/bookcase1 | -32.5" | -34.1" |  |
 | kids study/bookcase2 | removed |  |  |
-| kids study/rug1 | removed |  |  |
 | library/deskChair1 | -58" | -2" |  |
 | library/sofa1 | 77" | -33.3" | 90° |
 | library/standingDesk1 | -52.1" | 0.6" |  |
@@ -2058,9 +2045,9 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), its low jacket rod, and rugs in the mud room and prep kitchen; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
-dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
+dressers; bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
 the hipped roof of the earlier plan and other roof tops (flat, gambrel-like, one gentler slope); a lowered shower ceiling; appliance names on the model; shadows; notes in the page.
 

@@ -20,7 +20,7 @@ export function living(B, P, o) {
 
   B.section('fireplace', [o.fireplace], () => fireplace(o.fireplace));
   B.section('sofa', [tip], () => B.slim(() => { B.item('sofa', couch); B.item('side', lampTable); }), -P.d);
-  B.section('rug and chairs', [P.d], () => { B.item('rug', rug); chairs(); });
+  B.section('rug and chairs', [P.d], chairs); // the rug is gone; saved furniture layouts find the chairs by this name
   B.section('living room shades', P.ext1.slice(0, 2), shades);
   B.section('tree and piano', [], () => { B.item('tree', tree); B.item('piano', piano); });
 
@@ -118,12 +118,6 @@ export function living(B, P, o) {
       const cuts = i === 1 ? [[c - w, c - f], [c + f, c + w]] : (i % 2 ? [-w, -w / 3, w / 3, w] : [-w, -w / 1.6, 0, w / 1.6, w]).map((v) => c + v).flatMap((v, n, all) => (n ? [[all[n - 1], v]] : []));
       for (const [a, b] of cuts) { box('travertine', WALL, face, a + gap, b - gap, rows[i] + gap, rows[i + 1] - gap); B.shiftGrain(G, 'travertine', r() * 8, r() * 8); }
     }
-  }
-
-  function rug() {
-    const [x1, x2, y1, y2] = [Math.min(4.1, tip - P.d - 0.6), back - P.d - 1.6, c - 4.5, c + 5.7];
-    box('rugEdge', x1, x2, y1, y2, 0.021, 0.04);
-    B.decal(G, 'rug', [[x1, y2, 0, 0], [x2, y2, 1, 0], [x2, y1, 1, 1], [x1, y1, 0, 1]].map(([x, y, u, v]) => ({ p: [x, y, 0.045], uv: [u, v] })));
   }
 
   // L-shaped sectional, 11'-3" along the back and 7'-8" down the side.

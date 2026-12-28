@@ -92,7 +92,7 @@ const SPOTS = {
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
   pantry: ['Pantry shelves along the whole wall, in seven bays'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
-  'kids study': ['Blackboard', 'Round rug with a floor cushion'],
+  'kids study': ['Blackboard', 'Floor cushion'],
   library: ['Elliptical trainer'],
   foyer: ['Three wall frames', 'Two-tier drum light'],
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager'],
@@ -136,8 +136,6 @@ const DETAILS = {
   toilet: () => ['Toilet', ''],
   shower: ([x1, x2, y1, y2, o]) => { const side = (s) => (Array.isArray(s) ? `${SIDES[s[0]]} (${span(s[1], s[2])})` : SIDES[s]); return ['Shower', `${by(x2 - x1, y2 - y1)}; glass: ${o.glass.map(side).join(', ')}; tile: ${o.tiled.map(side).join(', ')}; head at ${num(o.head[0])}, ${num(o.head[1])}${o.seat ? `; built-in bench ${by(o.seat[1] - o.seat[0], o.seat[3] - o.seat[2])}, 1'-6" high, at ${span(o.seat[0], o.seat[1])}, y ${span(o.seat[2], o.seat[3])}` : ''}${o.controls ? `; hand shower on a slide bar at ${num(o.controls[0])}, ${num(o.controls[1])}, with the handle beside it` : ''}`]; },
   washer: ([, , , o]) => [o.name.startsWith('dryer') ? 'Dryer' : 'Washer', o.z0 ? 'on top of the washer' : ''],
-  rug: ([, , , , a, b]) => ['Rug', `${tint(a)} and ${tint(b)}`],
-  patternRug: () => ['Patterned rug', ''],
   swivel: () => ['Round swivel chair', ''],
   art: ([k, w, h, z]) => ['Picture', `${k}, ${by(w, h)}, middle ${feet(z)} up`],
   mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
@@ -145,7 +143,7 @@ const DETAILS = {
   towelRing: ([, z]) => ['Towel ring', `${feet(z)} up`],
   towelHook: ([, z]) => ['Towel hook', `${feet(z)} up`],
 };
-const NO_FACE = ['rug', 'patternRug', 'shower'], CLOSETS = ['closet', 'closetCorner'];
+const NO_FACE = ['shower'], CLOSETS = ['closet', 'closetCorner'];
 function named(furniture) {
   const seen = {}, out = [];
   for (const p of furniture) {
