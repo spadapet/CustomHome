@@ -208,7 +208,8 @@ Settings with a value:
 
 <!-- /data -->
 
-Also in the panel, with their defaults: dormer angle 45° (20 to 60, 45° is the drawn 12:12), greatest height 38 ft above the grass
+Also in the panel, with their defaults: dormer angle 45° (20 to 60, 45° is the drawn 12:12), the same angle for the right dormer unless
+"Right dormer at its own angle" is on, which gives it a slider of its own that starts at the angle of the others, greatest height 38 ft above the grass
 (30 to 38), floor board width 7.5", furniture shown, room labels and the 1 ft grid off, doors and appliances closed. The house
 number is a stand-in; the real one is typed in the page and never saved in the project.
 
@@ -763,7 +764,8 @@ each end. The sizes are those of the roof's edges:
 | Middle, Bedroom 3 | 21.25 to 31.17 | y 52.51 |
 | Garage, laundry | 38.65 to 50.27 | y 33.595 |
 
-They rise 12:12, or at the angle chosen in the panel, which changes these three and not the main roof. Past 45° the garage one
+They rise 12:12, or at the angle chosen in the panel, which changes these three and not the main roof. The garage one can have
+an angle of its own. Past 45° the garage one
 rises above the ridge behind it and slopes down to it at the back. Eaves reach out 1 ft.
 Each has two windows side by side, centered. By default the walls are the house's brick, with a louver vent near the
 top, as drawn. Section 20 lists the other walls and decorations.

@@ -27,7 +27,7 @@ import { createSettings, stored, store } from './settings.js';
 import { DESIGNS, OPENING } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 45, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '' };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 45, rightDormer: false, rightAngle: 45, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '' };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -141,7 +141,7 @@ function dormerPanel() {
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
-  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'maxHeight'],
+  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   layout: ['layout'], options: ['mud', 'dine', 'fireplace', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
@@ -181,7 +181,7 @@ const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.
 const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
 let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
 // Two sets of choices that give the same house have the same `key`. Colors of parts that are not there do not count.
-const stateKey = (s) => JSON.stringify([...HOUSE.filter((path) => !path.startsWith('dormerColors')).map((path) => (path === 'colors.frameIn' && !s.options.twoTone ? null : settings.get(path, s))), ...Object.keys(DORMER_PARTS).filter((p) => hasDormer(p, s.options.dormer)).map((p) => dormerColor(p, s).name)]);
+const stateKey = (s) => JSON.stringify([...HOUSE.filter((path) => !path.startsWith('dormerColors')).map((path) => ((path === 'colors.frameIn' && !s.options.twoTone) || (path === 'rightAngle' && !s.rightDormer) ? null : settings.get(path, s))), ...Object.keys(DORMER_PARTS).filter((p) => hasDormer(p, s.options.dormer)).map((p) => dormerColor(p, s).name)]);
 function designOption({ name, settings: saved }, o = document.createElement('option')) {
   const s = structuredClone(state); settings.write(HOUSE, saved, s);
   const colors = [COLORS.shingle[s.colors.shingle], real(dormerColor('walls', s), s), COLORS.brick[s.colors.brick], COLORS.entry[s.colors.entry], COLORS.cabinets[s.colors.cabinets]];
@@ -282,7 +282,7 @@ function drawLabels() {
 }
 
 function rebuild() {
-  waiting = false; house.update({ ...state.options, walk: walk.on }, state.dormerAngle, state.maxHeight);
+  waiting = false; house.update({ ...state.options, walk: walk.on }, state.dormerAngle, state.maxHeight, state.rightDormer ? state.rightAngle : state.dormerAngle);
   refresh(); drawMarks();
   const { cellar } = house.plan, area = [...house.plan.living, cellar.living].map(Math.round), windows = [...house.plan.windows, cellar.windows], sum = (list) => list.reduce((n, v) => n + v, 0);
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['First + second', area[0] + area[1], windows[0] + windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
@@ -294,11 +294,13 @@ function rebuild() {
   $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
   for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
-  const pitch = `${+(Math.tan((state.dormerAngle * Math.PI) / 180) * 12).toFixed(1)}:12`;
-  $('#dormerAngle').value = state.dormerAngle; $('#dormerAngle').setAttribute('aria-valuetext', `${state.dormerAngle} degrees`);
-  $('#angleOut').textContent = `${state.dormerAngle}\u00b0 (${pitch} pitch)`;
+  for (const [id, out] of [['dormerAngle', 'angleOut'], ['rightAngle', 'rightOut']]) {
+    const v = state[id]; $('#' + id).value = v; $('#' + id).setAttribute('aria-valuetext', `${v} degrees`);
+    $('#' + out).textContent = `${v}\u00b0 (${+(Math.tan((v * Math.PI) / 180) * 12).toFixed(1)}:12 pitch)`;
+  }
+  $('#rightDormer').checked = state.rightDormer; $('#rightRow').hidden = !state.rightDormer;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
-  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.dormerAngle}\u00b0 dormers, ${state.maxHeight} ft`;
+  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.dormerAngle}\u00b0${state.rightDormer ? `/${state.rightAngle}\u00b0` : ''} dormers, ${state.maxHeight} ft`;
 }
 
 function refresh() {
@@ -503,7 +505,13 @@ function ui() {
     let i = t.selectedIndex + step; if (t.options[i]?.hidden) i += step;
     if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
   });
-  for (const id of ['dormerAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
+  let kept = null; // the right dormer's angle when it was last turned off. It starts at the angle of the others.
+  $('#rightDormer').addEventListener('change', (e) => {
+    state.rightDormer = e.target.checked;
+    if (state.rightDormer) state.rightAngle = kept ?? state.dormerAngle; else kept = state.rightAngle;
+    rebuildSoon();
+  });
+  for (const id of ['dormerAngle', 'rightAngle', 'maxHeight']) $('#' + id).addEventListener('input', (e) => {
     state[id] = +e.target.value;
     rebuildSoon(id === 'maxHeight' ? reframe : null);
   });

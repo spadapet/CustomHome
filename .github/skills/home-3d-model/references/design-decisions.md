@@ -48,7 +48,7 @@ anything under "Removed or rejected".
 - **Roof:** as drawn: 7:12 (30 degrees), ridges from side to side with a gable at each end, 37'-7" to the top, and a lower ridge over
   the garage side. Its angle is fixed: the owner wants the angle slider
   to change the front gables (he calls them dormers) and never the main roof, in the ready-made designs too. Sliders: dormers 20 to 60 degrees, from the
-  drawn 45, and 30 to 38 ft. Shingles to start; metal everywhere or only on the low roofs is
+  drawn 45, and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: a checkbox, off, with its own slider, which starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
   a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
   have one slope. The dining room and back porch share one roof, held by a column at the porch's corner, except with `lowPatio`.

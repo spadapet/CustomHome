@@ -100,7 +100,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   the height limit they bend at `knee`, and a 3:12 top goes on to the ridge at the limit. The wing over the garage has its own lower ridge. `frontGable` draws
   the three front ones and their valleys.
 - Low roofs: `porch`, `shed` (garage), `hipped` (rear and `diningRoof`) and `deck`.
-- `dormerAngle` is the slope of the three front gables only, up to the top of the main roof. Past 45 degrees the laundry one tops the wing's ridge and
+- `dormerAngle` is the slope of the three front gables only, up to the top of the main roof. With `rightDormer` on, the laundry one has `rightAngle` instead. Past 45 degrees the laundry one tops the wing's ridge and
   ends there in a hip. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
@@ -324,7 +324,7 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 ## Page (`main.js`, `template.html`)
 
 - `state` holds options, colors, dormer colors, level, view, dormerAngle,
-  maxHeight, floorWidth, labels, furniture and grid. It starts as the house as drawn, which is
+  rightDormer, rightAngle, maxHeight, floorWidth, labels, furniture and grid. It starts as the house as drawn, which is
   what `defaults()`, the tests and a design's missing settings mean. The page then opens with
   `OPENING` in `designs.js`: the owner's "Custom home" and his furniture layout. Reset goes back to that.
 - `settings.js` saves what differs from the opening house in `localStorage` (`home3d-2`) after

@@ -208,8 +208,8 @@ test('The laundry sink is by the wall, its wall cabinets reach the ceiling, and 
 test('The dormer angle changes only the three front gables, and the main roof stays 7 in 12 with a gentle top under the height limit', options, async () => {
   const [{ GRADE }, THREE, { createHouse, defaults }] = await Promise.all([load('plan.js'), load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();
-  const build = (angle, limit) => {
-    house.update(defaults(), angle, limit);
+  const build = (angle, limit, right) => {
+    house.update(defaults(), angle, limit, right);
     const mesh = house.groups.roof.children.find((m) => m.name === 'roof: shingle'); mesh.updateMatrixWorld(true);
     const height = (x, y) => { ray.set(new THREE.Vector3(x - 28, 99, y - 26), new THREE.Vector3(0, -1, 0)); return 99 - ray.intersectObject(mesh)[0].distance; };
     const slope = (x, y) => (Math.atan(height(x, y + 1) - height(x, y)) * 180) / Math.PI; // of the back, which has no gables
@@ -228,6 +228,11 @@ test('The dormer angle changes only the three front gables, and the main roof st
     assert.deepEqual([top, main, wing], [drawn.top, drawn.main, drawn.wing], `main roof at ${angle}`);
     for (const a of gables) assert.ok(Math.abs(a - angle) < 0.1, `gables ${gables} at ${angle}`);
   }
+  for (const right of [25, 60, 45]) {
+    const { top, main, wing, gables } = build(45, 38, right);
+    assert.deepEqual([top, main, wing], [drawn.top, drawn.main, drawn.wing], `main roof with the right one at ${right}`);
+    [45, 45, right].forEach((angle, i) => assert.ok(Math.abs(gables[i] - angle) < 0.1, `gables ${gables} with the right one at ${right}`));
+  }
   const low = build(45, 34);
   assert.ok(Math.abs(low.top - 34) < 0.01 && Math.abs(low.main[0] - pitch) < 0.1 && Math.abs(low.main[1] - 14.04) < 0.1, `main roof ${low.main} under 34 ft`);
 });
@@ -235,8 +240,8 @@ test('The dormer angle changes only the three front gables, and the main roof st
 test('The front gables run into the roof behind them with no opening beside them, at any slope', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), ray = new THREE.Raycaster(); // faces show from one side only, as in the page
-  for (const [angle, limit] of [[20, 38], [45, 38], [54, 34], [60, 30], [60, 38]]) {
-    house.update(defaults(), angle, limit);
+  for (const [angle, limit, right] of [[20, 38], [45, 38], [54, 34], [60, 30], [60, 38], [54, 38, 20], [20, 38, 60]]) {
+    house.update(defaults(), angle, limit, right);
     const meshes = house.groups.roof.children.filter((m) => m.name === 'roof: shingle'); for (const m of meshes) m.updateMatrixWorld(true);
     const open = [];
     for (const [x1, x2, front] of [[-0.3, 33.2, 53], [37.8, 56.3, 33.6]]) for (let x = x1; x < x2; x += 0.25) for (let y = front - 14; y < front; y += 0.25) { ray.set(new THREE.Vector3(x - 28, 60, y - 26), new THREE.Vector3(0, -1, 0)); if (!ray.intersectObjects(meshes).length) open.push([x, y]); }

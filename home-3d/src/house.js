@@ -325,8 +325,8 @@ export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id,
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
   const house = { groups };
-  // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade.
-  house.update = (o, dormerAngle, maxHeight) => {
+  // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
+  house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1];
     B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.skirt = o.siding.endsWith('Stone'); B.start();
     B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
@@ -341,7 +341,7 @@ export function createHouse(materials) {
     vehicles(B, P.garage);
     B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch, P.lowPatio], () => yard(B, P, o.wrapWalk, o.insetSteps, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
-    house.ridge = roof(B, P, o, dormerAngle, maxHeight);
+    house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.
