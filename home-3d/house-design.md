@@ -108,7 +108,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Finished basement | 1543 sq ft |
 | Unfinished basement | 343 sq ft |
 | Windows on the first floor, second floor and in the basement | 23, 23, 4 |
-| Hardwood | 3168 sq ft |
+| Hardwood | 3169 sq ft |
 | Bathroom tile | 419 sq ft |
 | Other tile | 187 sq ft |
 | Luxury vinyl in the basement | 1487 sq ft |
@@ -243,9 +243,9 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 | Kids study | KIDS STUDY | 26, 25 | 12'-0" | 9'-1" | 103 sq ft | 12'-0" x 9'-1" |
 | Guest bath | BATH | 26, 32.2 | 8'-7" | 5'-2" | 44 sq ft | 12'-0" x 5'-4" |
 | Guest toilet room | Guest toilet room |  | 3'-0" | 5'-2" | 16 sq ft | none |
-| Guest room | GUEST ROOM | 26, 45 | 12'-0" | 12'-0" | 158 sq ft | 12'-0" x 12'-0" |
+| Guest room | GUEST ROOM | 26, 45 | 12'-0" | 12'-0" | 162 sq ft | 12'-0" x 12'-0" |
 | Guest room closet | WIC | 29.8, 37 | 4'-6" | 3'-10" | 17 sq ft | 4'-6" x 3'-8" |
-| Guest washer and dryer | W/D | 21.7, 36.6 | 3'-4" | 3'-10" | 13 sq ft | 3'-4" x 3'-10" |
+| Guest washer and dryer | W/D | 21.5, 36.3 | 3'-0" | 3'-0" | 9 sq ft | 3'-0" x 3'-0" |
 | Library | LIBRARY | 6.6, 44.5 | 12'-3" | 13'-0" | 159 sq ft | 12'-3" x 13'-0" |
 | Foyer and hall | FOYER | 16.6, 46.5 | 6'-0" | 29'-3" | 320 sq ft | 6'-0" wide |
 | Powder room | PWDR | 3.9, 35.6 | 6'-1" | 6'-0" | 37 sq ft | 6'-1" x 6'-0" |
@@ -370,8 +370,8 @@ above it, and each floor's wall has its part of the hole.
 | 1i14 | 23 to 23.42 | 29.25 to 31 |  |
 | 1i15 | 28.58 to 29 | 29.25 to 34.42 |  |
 | 1i16 | 20 to 32 | 34.42 to 34.83 |  |
-| 1i17 | 23.34 to 23.75 | 34.83 to 39.09 |  |
-| 1i18 | 20 to 23.75 | 38.66 to 39.09 |  |
+| 1i17 | 23 to 23.42 | 34.83 to 38.26 |  |
+| 1i18 | 20 to 23.42 | 37.83 to 38.26 |  |
 | 1i19 | 27.08 to 27.5 | 34.83 to 39.09 |  |
 | 1i20 | 27.08 to 32 | 38.66 to 39.09 |  |
 | 1i21 | 0.92 to 13.92 | 31.25 to 31.66 |  |
@@ -495,7 +495,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1i11 | door | y 39.41 to 42.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 1i15 | open doorway | y 31.75 to 34.25 | 2'-6" | 0 | 8 |  |
 | 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
-| 1i17 | open doorway | y 35.17 to 38.17 | 3'-0" | 0 | 8 |  |
+| 1i17 | open doorway | y 35.17 to 37.5 | 2'-4" | 0 | 8 |  |
 | 1i20 | door | x 29 to 31.67 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
 | 1i22 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i23 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
@@ -939,7 +939,8 @@ The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hoo
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the front wall from the left (15" drawers, 33" and 36" cabinets), then a raised
 folding counter over the two front loaders under the window, wall cabinets beside it. The machines keep their fronts clear and nothing stands on the folding counter. A robot vacuum and mop, the
 same as the pantry's, is docked on the floor at the rear wall, x 45.6. The furnace is in the mechanical room next to it.
-A stacked washer and dryer is also in the guest wing on the first floor.
+A stacked washer and dryer is also in the guest wing on the first floor, in a 3 ft x 3 ft closet with a 28" wide opening and no door. They stand 3" from the wall for the hoses.
+Bosch asks for at least 24 1/2" of width and 28" of depth for this pair.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.
 
@@ -1058,8 +1059,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Washer | 20.07 to 22.59 | 35.49 to 37.73 | 0.05 to 3.2 | right |  |
-| Dryer | 20.07 to 22.59 | 35.49 to 37.73 | 3.27 to 6.42 | right | on top of the washer |
+| Washer | 20.3 to 22.82 | 35.21 to 37.45 | 0.05 to 3.2 | right |  |
+| Dryer | 20.3 to 22.82 | 35.21 to 37.45 | 3.27 to 6.42 | right | on top of the washer |
 
 **Library**
 
@@ -1471,8 +1472,8 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `robot` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 53.26 to 54.63 | 7.58 to 9.26 | -0.06 to 1.66 |
 | `vacuum` | Shark Navigator Lift-Away Vacuum | https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html | 47.15 to 48.23 | 7.88 to 9.26 | -0.06 to 3.86 |
 | `wetMop` | Bissell CrossWave Wet mop vacuum | https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html | 46.55 to 47.67 | 8.22 to 9.26 | -0.06 to 3.9 |
-| `washer` | Bosch WGB24600UC Washer | https://www.bosch-home.com/us/en/product/WGB24600UC | 19.96 to 22.67 | 35.43 to 37.79 | -0.01 to 3.26 |
-| `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 19.96 to 22.67 | 35.43 to 37.79 | 3.21 to 6.48 |
+| `washer` | Bosch WGB24600UC Washer | https://www.bosch-home.com/us/en/product/WGB24600UC | 20.19 to 22.9 | 35.15 to 37.51 | -0.01 to 3.26 |
+| `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 20.19 to 22.9 | 35.15 to 37.51 | 3.21 to 6.48 |
 | `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.72 to 47.16 | 29.21 to 32.14 | 10.26 to 13.64 |
 | `dryer2` | GE GFD65ESSVWW Dryer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW | 47.08 to 49.53 | 29.21 to 32.14 | 10.26 to 13.64 |
 | `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 44.92 to 46.28 | 25.24 to 26.92 | 10.21 to 11.93 |

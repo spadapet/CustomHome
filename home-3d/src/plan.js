@@ -154,8 +154,8 @@ export function buildPlan(o) {
     ['y', 23.0, 23.42, 29.25, 31.0],
     ['y', 28.58, 29.0, 29.25, 34.42, [cased(31.75, 34.25)]],
     ['x', 34.42, 34.83, 20, 32, [door(24.08, 26.75, 'a', 1)]],
-    ['y', 23.34, 23.75, 34.83, 39.09, [cased(35.17, 38.17)]],
-    ['x', 38.66, 39.09, 20, 23.75],
+    ['y', 23.0, 23.42, 34.83, 38.26, [cased(35.17, 37.5)]], // the guest laundry, 3 ft x 3 ft
+    ['x', 37.83, 38.26, 20, 23.42],
     ['y', 27.08, 27.5, 34.83, 39.09],
     ['x', 38.66, 39.09, 27.08, 32, [door(29.0, 31.67, 'b', 1)]],
     ['x', 31.25, 31.66, 0.92, 13.92],
@@ -230,7 +230,7 @@ export function buildPlan(o) {
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 1 / 12 + stretch)} x 20'-11"`],
     ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-4"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x ${feet(21.84 - closet.y[1] - 0.41)}`], ['CLOSET', (closet.x[0] + closet.x[1]) / 2, 9.6, `${feet(closet.x[1] - closet.x[0])} x ${feet(closet.y[1] - closet.y[0])}`],
     ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-4"`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ['WIC', 29.8, 37, `4'-6" x 3'-8"`],
-    ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`], ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
+    ['W/D', 21.5, 36.3, `3'-0" x 3'-0"`], ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
   ];
   // The low roof in front of the garage, or of the deck above it. Its top stays below the windows, or meets the deck's curb.
