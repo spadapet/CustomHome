@@ -127,7 +127,9 @@ anything under "Removed or rejected".
 - **Lot:** 75 by 130 ft, as the owner said and the county's parcel map shows. He asked for the lot line around it and the sidewalk in front. The line is a strip of darker grass, as he asked, instead of red, and stops at the driveway.
   The model has the lot centered on the fence, which leaves about 43 ft from the front wall to the front line. The boards stand on the line and
   the posts reach 2 to 3" over it. The sidewalk (5 ft wide, 1 ft outside the line), grass, curbs and road come from the county's map and aerial photo, and the driveway
-  runs out to the road. Do not write the address in the project. Setbacks have not been checked.
+  runs out to the road. Do not write the address in the project. The Top view shows the lot's size and the setbacks as modeled (below), but they have not been checked against the city's rules.
+- **Sizes of the lot:** asked for on the Top view, in feet: the lot's width and depth, and the front, rear, left and right setbacks (`lotSizes` in `dimensions.js`). They go from the property line to the brick, not to the eaves or the stone base.
+  The rear one is to the dining room, the nearest wall, with the main wall beside it; the front one is to the front wall, with the porch beside it. They show only with the whole house, not on a chosen floor.
 - **Sizes on the elevations:** the owner wants the house's own sizes there, not the patio or pavers. `dimensions.js` gives them, on the outside of the brick:
   below, the parts, the house and the house with its porch, and on the front, as he asked, the distance to the property line on each side; above, the upstairs walls and the roof edges; at the left, the heights.
 - **Brick estimate and floor area:** the owner asked for both under House Stats (he renamed it from House size): how many bricks the selection needs, and the area of the first and second floor without the basement.

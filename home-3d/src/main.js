@@ -15,7 +15,7 @@ import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
 import { bricks, stones } from './bricks.js';
 import { flooring } from './flooring.js';
-import { dimensions } from './dimensions.js';
+import { dimensions, lotSizes } from './dimensions.js';
 import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
@@ -316,7 +316,7 @@ function refresh() {
     const h = state.view === '3d' ? 0.0165 : 1.55; s.scale.set(h * s.userData.aspect, h, 1);
   });
   const open = state.furniture && L !== 'all' && !elev; arrange.show(L, open); card.show(L, open && !arrange.on); $('#edit').setAttribute('aria-pressed', arrange.on);
-  marks.visible = elev;
+  marks.visible = elev || (state.view === 'top' && L === 'all');
   // Elevations are lit from over the viewer's shoulder so every side reads clearly.
   const d = elev ? VIEWS[state.view].dir : null;
   sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
@@ -334,9 +334,10 @@ const VIEWS = {
 };
 
 function drawMarks() {
-  const v = VIEWS[state.view], rows = v && dimensions(house)[state.view], key = JSON.stringify([state.view, state.level, house.ridge, rows]); if (drawMarks.key === key) return;
+  const v = VIEWS[state.view], lot = state.view === 'top' && state.level === 'all', rows = lot ? lotSizes(house) : v && dimensions(house)[state.view], key = JSON.stringify([state.view, state.level, house.ridge, rows]); if (drawMarks.key === key) return;
   drawMarks.key = key; disposeGroup(marks);
   $('#title').textContent = v ? v.name : ''; $('#title').hidden = !v;
+  if (lot) return drawLot(rows);
   if (!v || state.level !== 'all') return;
   const mat = drawMarks.mat ??= new THREE.LineBasicMaterial({ color: 0x3f4a54, fog: false, depthTest: false });
   const side = v.dir[0] !== 0, sgn = side ? -v.dir[0] : v.dir[2], off = 100;
@@ -367,6 +368,17 @@ function drawMarks() {
   rows.above.forEach((r, i) => draw(r, house.ridge + 2.6 + i * 3.2));
 }
 
+// The sizes of the lot, seen from above. Each line has a pale edge, so it shows on grass, paving and roofs.
+function drawLot(sizes) {
+  const [dark, pale] = drawLot.mats ??= [0x20262b, 0xf5f4f0].map((color) => new THREE.MeshBasicMaterial({ color, fog: false, depthTest: false, transparent: true, toneMapped: false }));
+  const bar = (x1, y1, x2, y2) => { for (const [mat, w, order] of [[pale, 0.42, 8], [dark, 0.17, 9]]) { const g = new THREE.PlaneGeometry(Math.abs(x2 - x1) + 2 * w, Math.abs(y2 - y1) + 2 * w).rotateX(-Math.PI / 2), m = new THREE.Mesh(g, mat); m.position.copy(toWorld((x1 + x2) / 2, (y1 + y2) / 2, 50)); m.renderOrder = order; marks.add(m); } };
+  const write = (text, high, x, y, turn) => { const s = textSprite(text, high, { bg: '#f5f4f0', round: 0 }); s.material.rotation = turn; s.position.copy(toWorld(x, y, 50)); marks.add(s); };
+  for (const { name, a, b, at: [x, y], up, size } of sizes) {
+    const across = a[1] === b[1], t = 1.3; bar(...a, ...b); for (const [p, q] of [a, b]) across ? bar(p, q - t, p, q + t) : bar(p - t, q, p + t, q);
+    write(feet(size, true), 4.4, x, y, up ? Math.PI / 2 : 0); up ? write(name, 3.2, x + 3.75, y, Math.PI / 2) : write(name, 3.2, x, y + 3.75, 0);
+  }
+}
+
 // Starts building the graphics programs, so they are ready by the time the house is drawn.
 function buildPrograms() {
   const g = new THREE.BufferGeometry(), all = new THREE.Scene(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(9), n));
@@ -393,10 +405,10 @@ function setView(name, instant) {
   const v = VIEWS[name], w = innerWidth, h = innerHeight - panelHeight(), pad = panelWidth();
   if (v || name === 'top') {
     flight = null; useCamera(ortho);
-    const site = !v && state.level === 'all', deep = STREET.curb[1] - LOT.back + 8, halfW = v ? (v.dir[0] ? 56 : 53) : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : site ? deep : 88) / h, // from the top, the whole lot and the sidewalk
+    const site = !v && state.level === 'all', deep = STREET.curb[1] - LOT.back + 14, halfW = v ? (v.dir[0] ? 56 : 53) : site ? 48 : 44, need = (halfW * 2) / (w - pad), needH = (v ? 72 : site ? deep : 88) / h, // from the top, the whole lot and the sidewalk
       k = Math.max(need, needH);
     ortho.zoom = 1; ortho.userData.k = k; frame();
-    const t = new THREE.Vector3(0, v ? 23 : 0, site ? (STREET.curb[1] + LOT.back) / 2 - 26 : 0);
+    const t = new THREE.Vector3(0, v ? 23 : 0, site ? (STREET.curb[1] + LOT.back) / 2 - 29 : 0); // with room for the lot's width behind it
     if (v) { const r = new THREE.Vector3(-v.dir[2] * -1, 0, v.dir[0] * -1); t.addScaledVector(r, 6); }
     controls.target.copy(t); ortho.position.copy(t).addScaledVector(v ? new THREE.Vector3(...v.dir) : new THREE.Vector3(0, 1, 0.0001), 200);
     ortho.up.set(0, 1, 0); controls.enableRotate = false; controls.maxPolarAngle = Math.PI / 2;
@@ -417,7 +429,7 @@ function reframe() { if (framed && state.view === '3d' && state.level === 'all')
 const panelHeight = () => (!document.body.classList.contains('closed') && innerWidth < 760 ? innerHeight * 0.46 : 0);
 const panelWidth = () => (document.body.classList.contains('closed') || innerWidth < 760 ? 0 : 340);
 
-function setLevel(l) { const walked = stopWalk(), still = framed; state.level = l; framed = true; if (walked) return setView('3d', true); if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else if (still) setView('top'); else refresh(); }
+function setLevel(l) { const walked = stopWalk(), still = framed; state.level = l; framed = true; if (walked) return setView('3d', true); if (state.view !== '3d' && state.view !== 'top') { if (l === 'all') { refresh(); drawMarks(); } else setView('3d'); } else if (state.view === '3d') { refresh(); fly(home().pos, home().target); } else if (still) setView('top'); else { refresh(); drawMarks(); } }
 
 // The panel covers the left edge (the bottom on narrow screens), so the picture is centered in the space left over.
 function frame() {

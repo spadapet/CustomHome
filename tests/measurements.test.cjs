@@ -289,6 +289,16 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   stands([...front.below[0].at.slice(1, -1), ...rear.below[0].at], x); stands(right.below[0].at.slice(0, -1), y); stands(rear.above[0].at, x2); stands(right.above[0].at, y2);
 });
 
+test('The Top view shows the size of the lot and the distance from each property line to the brick', options, async () => {
+  const [THREE, { createHouse, defaults }, { lotSizes }, { feet }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'dimensions.js', 'plan.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  const sizes = (choices) => { house.update({ ...defaults(), ...choices }, 45, 38); return Object.fromEntries(lotSizes(house).map(({ name, size }) => [name, feet(size, true)])); };
+  const drawn = { 'Lot width': `75'-0"`, 'Lot depth': `130'-0"`, 'Front setback': `42'-11 1/2"`, 'To porch': `37'-11 1/2"`, 'Rear setback': `30'-0 1/2"`, 'To main wall': `35'-0 1/2"`, 'Left setback': `9'-10 1/2"`, 'Right setback': `9'-1 1/2"` };
+  assert.deepEqual(sizes({}), drawn);
+  assert.deepEqual(sizes({ siding: 'brickStone' }), drawn, 'measured to the brick, not to the stone base');
+  assert.deepEqual(sizes({ dining: true }), { ...drawn, 'Rear setback': `29'-0 1/2"` });
+});
+
 test('The pantry shelves span the whole straight wall, the cleaning things fit beside each other, and the mud room is built like a walk-in closet', options, async () => {
   const [{ measure }, { buildPlan, BACK }, { tools }] = await Promise.all([load('measure.mjs'), load('plan.js'), load('pantry.js')]);
   for (const mud of [72, 78, 96]) {
