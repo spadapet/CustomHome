@@ -157,6 +157,16 @@ test('With the guest laundry and closet as one room, two pocket doors slide clea
   assert.ok(rods(true) > rods(false) - 0.51, 'the closet lost storage'); assert.equal(measure({ guestSuite: true }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'washer').length, 2);
 });
 
+test("The guest toilet's pocket door closes its doorway and slides clear of it, inside its wall", options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js'), load('doors.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true }, 45, 38);
+  const [, c1, c2, from, , [{ a, b }]] = house.plan.int1.find(([axis, c]) => axis === 'y' && c === 28.58), door = house.moving.find(({ at }) => Math.abs(at[0] - (c1 + c2) / 2) < 0.01 && Math.abs(at[1] - (a + b) / 2) < 0.01); assert.ok(door);
+  const box = () => { const v = new THREE.Box3(); for (const m of door.leaves.flatMap((l) => l.meshes)) v.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return v; };
+  openDoor(door, 0); const shut = box(); assert.ok(shut.min.z + 26 < a + 0.03 && shut.max.z + 26 > b - 0.03, 'the closed door leaves a gap');
+  openDoor(door, 1); const open = box(); assert.ok(open.max.z + 26 < a + 0.05, 'the open door is in the way'); assert.ok(open.min.z + 26 > from && open.min.x + 28 > c1 && open.max.x + 28 < c2, 'the door does not fit in its wall');
+});
+
 test('The steam shower is closed all around, and its door opens out far enough to walk in', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { openDoor }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('doors.js'), load('plan.js')]);

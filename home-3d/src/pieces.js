@@ -346,6 +346,18 @@ export function pieces(B, G, base, style) {
     const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); s.round('bronze', -0.2, 0.2, 0.03, 0.06, 3.7, 4.1, 0.02); s.beam('bronze', [0, 0.05, 3.9], [0, 0.2, 3.9], 0.09); s.beam('bronze', [0, 0.18, 3.9], [0.2, 0.18, 3.9], 0.04);
     s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', -1.35, -0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', -1.29, -0.51, 0.05, 0.065, 4.06, 5.04);
   }
+  // A teak chair that can stay in the shower: slats with gaps, so that water runs off.
+  function showerChair(x, y, turn) {
+    const s = spot(x, y, turn), m = 'mantel', w = 0.79, seat = 1.5, [back, front] = [0.12, 1.42];
+    for (const k of [-1, 1]) {
+      const u = k * (w - 0.07); s.beam(m, [u, front - 0.07, 0.08], [u, front - 0.07, 2.2], 0.13); s.beam(m, [u, back + 0.07, 0.08], [u, back + 0.07, 2.95], 0.13);
+      s.box(m, u - 0.05, u + 0.05, back + 0.1, front - 0.1, seat - 0.2, seat - 0.06); s.round(m, u - 0.1, u + 0.1, back + 0.1, front + 0.02, 2.17, 2.25, 0.02);
+    }
+    for (const v of [back + 0.07, front - 0.07]) s.box(m, 0.1 - w, w - 0.1, v - 0.04, v + 0.04, seat - 0.2, seat - 0.06);
+    for (let i = 0; i < 6; i++) s.round(m, 0.02 - w, w - 0.02, back + 0.02 + i * 0.215, back + 0.19 + i * 0.215, seat - 0.06, seat, 0.015);
+    for (let i = 0; i < 4; i++) s.box(m, 0.1 - w, w - 0.1, back + 0.05, back + 0.1, 1.86 + i * 0.27, 2.06 + i * 0.27);
+    return s;
+  }
   function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45, swing = 100 } = {}) {
     const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; if (name) s.name(name, -e, e, 0, d + (open ? 1.8 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
     if (inside) { // a box with a round hole, and a steel drum behind it
@@ -359,5 +371,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, handShower, rug, patternRug, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, handShower, rug, patternRug, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, showerChair, washer }, G, base);
 }

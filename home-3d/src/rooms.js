@@ -106,7 +106,7 @@ function first(B, F, P, o) {
   });
 
   B.section('guest bath', [o.hardware], () => {
-    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towelRing(spot(27.7, 34.42, REAR), 0, 4.5); F.rug(24.3, 27.7, 31.5, 33.2, 'cream', 'linen');
+    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.art(spot(30.4, 29.25), 'sea', 1.5, 1.9, 5.1); F.towelRing(spot(27.7, 34.42, REAR), 0, 4.5); F.rug(24.3, 27.7, 31.5, 33.2, 'cream', 'linen'); F.showerChair(21.38, 34.38, REAR); // across from the shower head; anywhere else a chair would block a door
   });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way

@@ -217,7 +217,7 @@ anything under "Removed or rejected".
   The dark bronze is Andersen's now, a little lighter than the one guessed before.
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
-  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the `guestSuite` option's two.
+  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the guest toilet's and the `guestSuite` option's two.
 - Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
@@ -345,6 +345,8 @@ grids and the tall master bath window.
   Faucet and mirror are sold separately, so the faucet is bronze and the mirror brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them.
   The others are made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls.
   In the basement bath the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
+- **Guest bath:** the owner asked for a chair and a door for the toilet, a pocket door if possible. The wall beside the toilet room is just long enough for a 2'-4" one, which slides to the rear behind the vanity's end, so nothing
+  heavy or deep-screwed can go on that wall. The chair is teak and stands in the shower, across from the shower head and clear of the way in, because anywhere else in the bath it would block a door.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different

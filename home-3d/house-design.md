@@ -497,7 +497,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1i10 | open doorway | x 23 to 26.84 | 3'-10" | 0 | 8 |  |
 | 1i11 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
 | 1i11 | door | y 38.59 to 41.26 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
-| 1i15 | open doorway | y 31.75 to 34.25 | 2'-6" | 0 | 8 |  |
+| 1i15 | pocket door | y 31.8 to 34.13 | 2'-4" | 0 | 8 | slides into the wall toward the rear end |
 | 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
 | 1i17 | double door | y 35.17 to 37.5 | 2'-4" | 0 | 8 | opens toward the right |
 | 1i20 | door | x 27.8 to 30.3 | 2'-6" | 0 | 8 | hinge at the right end; opens toward the front |
@@ -562,7 +562,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 - All are 8 ft tall, except the front pair, drawn 6'-8" under an arched window. Bedrooms, Baths 2 to 4 and the master closet have
   2'-8" doors, the laundry and mechanical room 3 ft, the storage closet, the guest closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
-  doors are white with one tall recessed panel, all on hinges. The only pocket doors are the two that `guestSuite` adds.
+  doors are white with one tall recessed panel, all on hinges. The only pocket doors are the guest toilet's, 2'-4" wide, and the two that `guestSuite` adds.
 - Closet doors open out of the closet, except as drawn at Bedrooms 3, 4 and 5 and from the loft into the master closet. The one
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
@@ -951,7 +951,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
   room's outside wall. No towel bar or hook by the shower.
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
-guest bath and Bath 5 have vanities made of standard cabinets. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
+guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a teak chair across from the shower head. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
@@ -1048,6 +1048,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel ring | 27.31 to 28.09 | 34.14 to 34.42 | 2.9 to 4.59 | rear | 4'-6" up |
 | Rug | 24.3 to 27.7 | 31.5 to 33.2 | 0.02 to 0.05 |  | cream and linen |
+| Teak shower chair | 20.56 to 22.2 | 32.94 to 34.26 | 0.08 to 2.95 | rear | with a back and arms, 19" wide, seat 18" up |
 
 **Guest toilet room**
 
@@ -1908,7 +1909,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;

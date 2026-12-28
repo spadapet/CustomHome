@@ -138,6 +138,7 @@ const DETAILS = {
   rug: ([, , , , a, b]) => ['Rug', `${tint(a)} and ${tint(b)}`],
   patternRug: () => ['Patterned rug', ''],
   swivel: () => ['Round swivel chair', ''],
+  showerChair: () => ['Teak shower chair', 'with a back and arms, 19" wide, seat 18" up'],
   art: ([k, w, h, z]) => ['Picture', `${k}, ${by(w, h)}, middle ${feet(z)} up`],
   mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
   sconce: ([, z]) => ['Wall lamp', `${feet(z)} up`],

@@ -155,7 +155,7 @@ export function buildPlan(o) {
     ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
-    ['y', 28.58, 29.0, 29.25, 34.42, [cased(31.75, 34.25)]],
+    ['y', 28.58, 29.0, 29.25, 34.42, [pocket(31.8, 34.13, -1)]], // the toilet's door slides behind the vanity's end; the wall is just long enough
     ['x', 34.42, 34.83, 20, 32, [o.guestSuite ? pocket(24.08, 26.75, 1) : door(24.08, 26.75, 'b', 1)]], // opens away from the laundry
     ...(o.guestSuite ? [
       ['x', 38.83, 39.26, 20, 32, [pocket(24.08, 26.75, -1)]], // one room for laundry and clothes, 12 ft x 4 ft, with its doors straight across from each other
