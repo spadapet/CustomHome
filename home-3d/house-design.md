@@ -155,10 +155,10 @@ What they do beyond the walls in section 9:
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window as tall as the bedroom's, with its sill at 3.16 ft instead of 3.75. The
   lower half is frosted either way.
-- **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath keeps its size and moves back with the wall, which makes
-  the walk-in closet 5'-0" x 5'-4". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
+- **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath moves back with the wall and becomes 5'-0" x 9'-0", which makes
+  the walk-in closet 5'-0" x 5'-2". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
 - **`flipLaundry`** puts the upstairs laundry's machines, sink and counter on its rear wall, facing the front window. Both of the room's doors move to the front, y 28.86 to 31.86, and open against the front wall. The wall between Bedroom 2's
-  closet and the mechanical room moves 2'-5" toward the front: the closet becomes 5'-0" x 6'-9" (5'-0" x 7'-9" with `deepBed2`) and the mechanical room 5'-0" x 3'-9". Wall cabinets fill the whole rear wall, since no window is in the way.
+  closet and the mechanical room moves 2'-5" toward the front: the closet becomes 5'-0" x 6'-9" and the mechanical room 5'-0" x 3'-9". With `deepBed2` that wall moves 3" less, so the closet is 5'-0" x 7'-4" and the mechanical room 5'-0" x 4'-0". Wall cabinets fill the whole rear wall, since no window is in the way.
   The outside and the living area stay the same.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
@@ -641,7 +641,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: Second floor, inner wall x 37.08 to 37.5, y 11.07 to 14.67
 - In: Second floor, inner wall x 49.67 to 50.08, y 11.07 to 32.25
 - In: Second floor, door at y 11.41 to 14.08 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the right)
-- In: Second floor, inner wall x 50.08 to 55.08, y 19.92 to 20.33
+- In: Second floor, inner wall x 50.08 to 55.08, y 20.07 to 20.48
 
 **`flipLaundry` turned on**
 

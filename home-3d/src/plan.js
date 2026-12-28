@@ -185,10 +185,10 @@ export function buildPlan(o) {
     ['y', 13.17, 13.58, 37.67, 51.08, [{ ...pair(41.91, 47.25, -1, true), pulls: true, only: 'a' }]],
   ];
 
-  // Bedroom 2's rear wall can move back. Its bath moves along, and its closet gains the space.
-  const push = o.deepBed2 ? 1 : 0, rear2 = 11.49 - push;
-  // The laundry's machines can stand on its rear wall instead. Both of its doors then go to the front, clear of them, so the mechanical room can be shallower and bedroom 2's closet gets the rest. `mech` is the mechanical room's rear wall.
-  const flip = !!o.flipLaundry, mech = flip ? 28.5 : 26.08, BY_FRONT = [28.86, 31.86, 'b'];
+  // Bedroom 2's rear wall can move back. Its bath moves along and becomes 9 ft long, and its closet gains the rest. `bath2` is the bath's front wall.
+  const push = o.deepBed2 ? 1 : 0, rear2 = 11.49 - push, bath2 = push ? rear2 + STUD + 9 : 20.92;
+  // The laundry's machines can stand on its rear wall instead. Both of its doors then go to the front, clear of them, so the mechanical room can be shallower and bedroom 2's closet gets the rest. `mech` is the mechanical room's rear wall, for a room 4 ft long when bedroom 2 is also deeper.
+  const flip = !!o.flipLaundry, mech = flip ? (push ? 28.25 : 28.5) : 26.08, BY_FRONT = [28.86, 31.86, 'b'];
 
   // The front has two gables, on the same wall as everything beside them but standing out from its brick, and a third one over the laundry room.
   const bay4 = [2, 11.91], bay3 = [21.25, 31.17], bay5 = [38.65, 50.27];
@@ -223,7 +223,7 @@ export function buildPlan(o) {
     ['y', 37.08, 37.5, 17.5, 32.25, [flip ? door(...BY_FRONT, 1) : door(26.58, 29.58, 'a', 1)]],
     ['x', 24.83, 25.25, 37.5, 49.67],
     ['y', 49.67, 50.08, rear2 + STUD, 32.25, [door(12.41 - push, 15.08 - push, 'a', 1), door(21.67, 24.17, 'b', -1), flip ? door(...BY_FRONT, -1) : door(26.41, 29.41, 'a', -1)]],
-    ['x', 20.92 - push, 21.33 - push, 50.08, 55.08],
+    ['x', bath2, bath2 + 0.41, 50.08, 55.08],
     ['x', mech - 0.41, mech, 50.08, 55.08],
     ['x', 31.24, 31.66, 0.92, 13.25],
     ['y', 10.42, 10.84, 31.66, 36.67],
@@ -261,7 +261,7 @@ export function buildPlan(o) {
   const over = { back: o.deck ? DECK.y[1] : DECK.y[0], edge: 48 }; over.pitch = (o.deck ? 1.26 : 3.72) / (over.edge - over.back);
   const rooms2 = [
     ['MASTER BEDROOM', 11.5, 8, `16'-0" x 20'-7"`], ['MASTER BATH', 21.6, 12.6, `10'-4" x 16'-7"`], ['MASTER WIC', 32.6, 7.8, `9'-0" x 13'-4"`], ['CLOSET', 30.6, 16.1, `5'-1" x 2'-10"`],
-    ['LOFT', 26, 21.6, `19'-9" x 14'-4"`], ['BEDROOM 2', 44.5, 18.4, `12'-2" x ${feet(12.75 + push)}`], ['BATH 2', 52.6, 19.4 - push, `5'-0" x 8'-10"`], ['WIC', 52.2, 23.4 + (mech - 26.08 - push) / 2, `5'-0" x ${feet(mech - 0.41 - 21.33 + push)}`],
+    ['LOFT', 26, 21.6, `19'-9" x 14'-4"`], ['BEDROOM 2', 44.5, 18.4, `12'-2" x ${feet(12.75 + push)}`], ['BATH 2', 52.6, 19.4 - push, `5'-0" x ${feet(bath2 - rear2 - STUD)}`], ['WIC', 52.2, 23.4 + (mech - 26.08 - push) / 2, `5'-0" x ${feet(mech - bath2 - 0.82)}`],
     ['LAUNDRY', 43.6, flip ? 29.6 : 27.6, `12'-2" x 7'-0"`], ['MECH', ...(flip ? [51.4, 30.4] : [52.8, 28.4]), `5'-0" x ${feet(32.25 - mech)}`], ['BEDROOM 3', 26, 43.8, `12'-6" x 13'-0"`], ['BEDROOM 4', 7.6, 42.4, `12'-2" x 14'-0"`],
     ['BATH 3', 27.4, 35.6, `9'-6" x 5'-0"`], ['BATH 4', 5.2, 35, `9'-6" x 5'-0"`], ['CLOSET', 11.6, 34, `2'-0" x 5'-0"`], ['WIC', 16.3, 42.8, `5'-7" x 4'-7"`], ['WIC', 16.3, 48.3, `5'-7" x 5'-6"`],
     ...(o.deck ? [['DECK', 44.3, (DECK.y[0] + over.back) / 2 + 0.4, `22'-7" x ${feet(over.back - DECK.y[0] - 0.25)}`]] : []),
@@ -274,5 +274,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 8.09, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, guestSuite: o.guestSuite, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, patioSet, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, flip, mech, sink, inset, closet, garage, rooms1, rooms2, living, windows };
+  return { over, guestSuite: o.guestSuite, sideEgress: o.sideEgress, recEgress: o.recEgress, lowPatio: o.lowPatio, patioSet, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, flip, mech, sink, inset, closet, garage, rooms1, rooms2, living, windows };
 }

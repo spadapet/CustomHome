@@ -226,17 +226,17 @@ function second(B, F, P, o) {
   });
 
   const loveSeat = { w: 4.4, d: 2.75, n: 2, m: 'boucle' }; // one in each kids' bedroom
-  const { push, flip } = P, rear = 12.07 - push, more = P.mech - 26.08; // bedroom 2's rear wall, and how much its closet gains from the mechanical room
+  const { push, bath2, flip } = P, rear = 12.07 - push, gain = 20.92 - bath2, more = P.mech - 26.08; // bedroom 2's rear wall, and how much its closet gains from the bath's side and from the mechanical room
   B.section('bedroom 2', [push, more], () => {
     F.bed(37.5, 23.1, RIGHT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(37.5, 20.45, RIGHT); F.art(spot(37.5, 23.1, RIGHT), 'arches', 2, 2, 5.7); F.wovenShade('x', rear - 0.28, 45.54, 48.78, up + 8);
     F.desk(41, rear, FRONT, 3.67, 1.8); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.art(spot(41, rear), 'sea', 2.6, 1.9, 6.1); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
-    F.closet(55.08, 22.37 + (more - push) / 2, LEFT, more ? [[more + push - 0.375, 'dresses'], [2, 'folded']] : [[1.75 + push, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'folded']], { d: WALK_IN, seed: 62, reach: REACH });
+    F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain - 0.375, 'dresses'], [2, 'folded']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'folded']], { d: WALK_IN, seed: 62, reach: REACH });
   });
 
   B.section('master bath and bath 2', [o.hardware, push], () => {
     F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.45, 6.95); // full length, on the toilet room's wall
     steamShower(B, F); tub(F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
-    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, 17.92 - push, 20.92 - push, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, 19.42 - push, LEFT] }); F.rug(51.1, 53.1, 12.4 - push, 14.9 - push, 'cream', 'linen'); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
+    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT] }); F.rug(51.1, 53.1, 12.4 - push, 14.9 - push, 'cream', 'linen'); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 
   // The counter and machines stand along the front wall, under its window, or with `flip` along the rear wall. `r` turns a span of the house into one along that wall.

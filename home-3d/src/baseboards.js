@@ -5,9 +5,9 @@ const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landi
 
 // Tiled showers and the tub, which have no baseboard. Match these to rooms.js and basement.js.
 const CELLAR = [[0.92, 7.1, 37.1, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement shower and the unfinished room
-const TILED = ({ push }) => [
+const TILED = ({ bath2 }) => [
   [[20, 23, 29.25, 34.42]],
-  [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 17.92 - push, 20.92 - push]],
+  [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, bath2 - 3, bath2]],
 ];
 
 // Inside faces of a floor's walls, found on a grid made from the walls' own edges, so any change to the plan is followed.

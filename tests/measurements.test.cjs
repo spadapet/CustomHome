@@ -160,13 +160,15 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
 });
 
-test('Bedroom 2 and its closet can be 1 ft deeper, over the low roof, with the bath the same size and under 4,000 sq ft', options, async () => {
+test('Bedroom 2 can be 1 ft deeper, over the low roof, with a bath exactly 9 ft long, the rest in the closet and under 4,000 sq ft', options, async () => {
   const { measure } = await load('measure.mjs');
   const drawn = measure(), deep = measure({ deepBed2: true }), close = (a, b, what) => assert.ok(Math.abs(a - b) < 0.02, `${what}: ${a}, not ${b}`);
-  for (const [name, more] of [['Bedroom 2', 1], ['Bedroom 2 closet', 1], ['Bath 2', 0]]) {
+  for (const [name, more] of [['Bedroom 2', 1], ['Bedroom 2 closet', 0.85], ['Bath 2', 0.15]]) {
     const [a, b] = [drawn, deep].map(m => m.rooms.find(r => r.name === name));
     close(b.wide, a.wide, `${name} width`); close(b.long, a.long + more, `${name} length`);
   }
+  const bath = deep.rooms.find(r => r.name === 'Bath 2'), shower = bath.notes.find(n => n.kind === 'shower');
+  assert.ok(Math.abs(bath.long - 9) < 0.001, `${bath.long}`); close(shower.d, 3, 'shower depth');
   const total = deep.P.living[0] + deep.P.living[1];
   assert.ok(total > 3990 && total < 4000, `${total} sq ft`);
   assert.equal(deep.ridge, drawn.ridge);
@@ -176,12 +178,13 @@ test('Bedroom 2 and its closet can be 1 ft deeper, over the low roof, with the b
 test('The laundry can stand on its rear wall, with both doors clear of it and the mechanical room\'s space in the closet of bedroom 2', options, async () => {
   const { measure } = await load('measure.mjs');
   const near = (a, b, what) => assert.ok(Math.abs(a - b) < 0.02, `${what}: ${a}, not ${b}`), room = (m, name) => m.rooms.find(r => r.name === name);
-  for (const other of [{}, { deepBed2: true }]) {
+  for (const [other, more2, mech] of [[{}, 2.42, 3.75], [{ deepBed2: true }, 2.17, 4]]) {
     const drawn = measure(other), flipped = measure({ ...other, flipLaundry: true });
-    for (const [name, more] of [['Bedroom 2 closet', 2.42], ['Bedroom 2', 0], ['Bath 2', 0], ['Laundry', 0]]) {
+    for (const [name, more] of [['Bedroom 2 closet', more2], ['Bedroom 2', 0], ['Bath 2', 0], ['Laundry', 0]]) {
       const [a, b] = [drawn, flipped].map(m => room(m, name));
       near(b.wide, a.wide, `${name} width`); near(b.long, a.long + more, `${name} length`);
     }
+    assert.ok(Math.abs(room(flipped, 'Mechanical room').long - mech) < 0.001);
     assert.deepEqual(flipped.P.living, drawn.P.living);
     // Both doors, with their trim, fit between the front of the machines and the front wall's face at y 32.
     const machines = room(flipped, 'Laundry').notes.filter(n => n.kind === 'washer').map(n => n.at[1]);

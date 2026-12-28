@@ -307,7 +307,7 @@ function floors(B, o, P) {
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, sill = 45.66 - P.inset;
   lay('f1', 0, 'tile', [[20, 29.25, 32, 34.42], [mud, P.closet.y[0], P.closet.x[1], RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
-  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07 - P.push, 55.08, 20.92 - P.push], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, P.mech, 55.08, 32.25]]);
+  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07 - P.push, 55.08, P.bath2], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, P.mech, 55.08, 32.25]]);
 }
 
 // Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.
