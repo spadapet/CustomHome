@@ -79,10 +79,6 @@ export function pieces(B, G, base, style) {
   }
   function folded(s, u, v, z, w, d, n, r, set = CLOTHES) { for (let i = 0; i < n; i++) s.round(set[Math.floor(r() * set.length)], u - w / 2, u + w / 2, v - d / 2, v + d / 2, z + i * 0.13, z + i * 0.13 + 0.125, 0.045); }
   function shoes(s, u, v, z, m) { for (const d of [-0.17, 0.17]) { s.round(m, u + d - 0.14, u + d + 0.14, v - 0.42, v + 0.42, z, z + 0.16, 0.05); s.round(m, u + d - 0.13, u + d + 0.13, v - 0.42, v - 0.02, z + 0.1, z + 0.34, 0.05); } }
-  function art(s, m, w, h, z, u = 0, frame = 'mantel') { // hung on the wall, with a cream mat
-    s.round(frame, u - w / 2, u + w / 2, 0.01, 0.1, z - h / 2, z + h / 2, 0.015); s.box('pearl', u - w / 2 + 0.07, u + w / 2 - 0.07, 0.09, 0.105, z - h / 2 + 0.07, z + h / 2 - 0.07);
-    const e = 0.07 + Math.min(w, h) * 0.12; s.pic(m, u - w / 2 + e, u + w / 2 - e, 0.11, z - h / 2 + e, z + h / 2 - e);
-  }
   function mirror(s, u, w, z1, z2, frame = 'brass') { s.round(frame, u - w / 2, u + w / 2, 0.01, 0.09, z1, z2, 0.04); s.box('mirror', u - w / 2 + 0.06, u + w / 2 - 0.06, 0.08, 0.1, z1 + 0.06, z2 - 0.06); }
   function sconce(s, u, z) { s.round('brass', u - 0.08, u + 0.08, 0.01, 0.05, z - 0.3, z + 0.3, 0.02); s.beam('brass', [u, 0.03, z - 0.12], [u, 0.3, z - 0.12], 0.035); s.lathe('shade', u, 0.3, z - 0.14, [[0.17, 0], [0.12, 0.42], [0.115, 0.42], [0.165, 0]]); }
   // A hand towel pulled through a closed ring, so that it cannot slide off. `z` is the top of the ring.
@@ -364,5 +360,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
 }

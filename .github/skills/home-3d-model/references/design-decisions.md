@@ -376,7 +376,7 @@ grids and the tall master bath window.
   glass library doors with square bronze pulls, in white trim like every other door (the owner
   dropped the dark trim, dark door frames, dark beams and the opening at the back, so the
   hall runs straight through). The hardwood floor stays: the owner does not
-  want the photo's tiles. Leather bench and one picture; no mirror, rug, basket, table or lamp.
+  want the photo's tiles. Leather bench; no picture, mirror, rug, basket, table or lamp.
   The beams keep their own wood when the front door color changes.
 - **Garage:** workbench in the left corner in front of the BMW, then lawn mower
   and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
@@ -436,7 +436,8 @@ grids and the tall master bath window.
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
 - **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and mud room, so the storage closets have empty shelves.
 - **No rugs:** the owner had every rug and mat removed from the model, in every room. The floors stay bare.
-- **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, art, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
+- **No pictures on the walls:** the owner had every framed picture removed, in every room. Mirrors, televisions and the kids' blackboard stay.
+- **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
   on one wall only, and at least 11" of open front on each side of the corner.
@@ -485,7 +486,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs in any room, loft game table,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs and framed pictures in any room, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bookcases in bedrooms, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

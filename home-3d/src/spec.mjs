@@ -137,7 +137,6 @@ const DETAILS = {
   shower: ([x1, x2, y1, y2, o]) => { const side = (s) => (Array.isArray(s) ? `${SIDES[s[0]]} (${span(s[1], s[2])})` : SIDES[s]); return ['Shower', `${by(x2 - x1, y2 - y1)}; glass: ${o.glass.map(side).join(', ')}; tile: ${o.tiled.map(side).join(', ')}; head at ${num(o.head[0])}, ${num(o.head[1])}${o.seat ? `; built-in bench ${by(o.seat[1] - o.seat[0], o.seat[3] - o.seat[2])}, 1'-6" high, at ${span(o.seat[0], o.seat[1])}, y ${span(o.seat[2], o.seat[3])}` : ''}${o.controls ? `; hand shower on a slide bar at ${num(o.controls[0])}, ${num(o.controls[1])}, with the handle beside it` : ''}`]; },
   washer: ([, , , o]) => [o.name.startsWith('dryer') ? 'Dryer' : 'Washer', o.z0 ? 'on top of the washer' : ''],
   swivel: () => ['Round swivel chair', ''],
-  art: ([k, w, h, z]) => ['Picture', `${k}, ${by(w, h)}, middle ${feet(z)} up`],
   mirror: ([, w, a, b]) => ['Mirror', `${feet(w)} wide, from ${feet(a)} to ${feet(b)} up`],
   sconce: ([, z]) => ['Wall lamp', `${feet(z)} up`],
   towelRing: ([, z]) => ['Towel ring', `${feet(z)} up`],

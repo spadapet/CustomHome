@@ -223,30 +223,13 @@ const wallTile = (col, grout) => canvas(1024, 1024, (g, w, h) => {
   for (let r = 0; r < 20; r++) for (let c = 0; c < 6; c++) { g.fillStyle = shade(col, 0.9 + rnd() * 0.14); g.fillRect(c * cw + 1.5, r * rh + 1.5, cw - 3, rh - 3); }
 });
 const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back; g.fillRect(0, 0, w, h); g.fillStyle = '#f3f3f0'; g.font = `600 ${h * 0.42}px "Segoe UI", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2, w * 0.94); });
-// Framed prints, kept to the colors used in the rooms.
-const PRINTS = {
-  hills: (g, w, h) => { // layered hills under a low sun
-    g.fillStyle = '#ead9bc'; g.fillRect(0, 0, w, h); g.fillStyle = '#c98a55'; g.beginPath(); g.arc(w * 0.66, h * 0.36, w * 0.1, 0, 7); g.fill();
-    ['#c9b08a', '#a98e68', '#8a8862', '#5f6549', '#3f4735'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, h * (0.46 + i * 0.11) + Math.sin(x * (0.006 + i * 0.002) + i * 2.1) * h * 0.06 + Math.sin(x * 0.017 + i) * h * 0.015); g.lineTo(w, h); g.fill(); });
-  },
-  arches: (g, w, h) => { // nested arches
-    g.fillStyle = '#efe4cf'; g.fillRect(0, 0, w, h); const s = Math.min(w, h);
-    [['#8f5a40', 0.4], ['#efe4cf', 0.335], ['#c08a5c', 0.31], ['#efe4cf', 0.245], ['#68674c', 0.22], ['#efe4cf', 0.155], ['#d2b48c', 0.13]].forEach(([c, r]) => { g.fillStyle = c; g.beginPath(); g.arc(w / 2, h * 0.52, s * r, Math.PI, 0); g.lineTo(w / 2 + s * r, h * 0.84); g.lineTo(w / 2 - s * r, h * 0.84); g.fill(); });
-  },
-  leaves: (g, w, h) => { // one botanical stem
-    g.fillStyle = '#f1e9d8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#5f6549'; g.lineWidth = w * 0.012; g.beginPath(); g.moveTo(w * 0.47, h * 0.93); g.quadraticCurveTo(w * 0.56, h * 0.5, w * 0.5, h * 0.1); g.stroke();
-    for (let i = 0; i < 9; i++) { const t = i / 9, y = h * (0.82 - t * 0.7), x = w * (0.49 + Math.sin(t * 3) * 0.035), k = i % 2 ? 1 : -1; g.save(); g.translate(x, y); g.rotate(k * (0.95 - t * 0.3)); g.fillStyle = i % 3 ? '#7c8361' : '#596147'; g.beginPath(); g.ellipse(0, -h * 0.095, w * 0.045, h * 0.1 * (1 - t * 0.35), 0, 0, 7); g.fill(); g.restore(); }
-  },
-  sea: (g, w, h) => { // quiet abstract, in wide bands
-    ['#dfd3bd', '#cfc3ac', '#a9b0a6', '#7d8d90', '#5e7076', '#c4ab86', '#d9c7a6'].forEach((c, i, all) => { g.fillStyle = c; g.beginPath(); const y = (h * i) / all.length; g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, y + (i ? Math.sin(x * 0.009 + i * 1.7) * h * 0.022 : 0)); g.lineTo(w, h); g.fill(); });
-  },
-  chalk: (g, w, h) => {
-    g.fillStyle = '#2b302d'; g.fillRect(0, 0, w, h); g.globalAlpha = 0.06; g.fillStyle = '#ffffff'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(rnd() * w, rnd() * h, w * 0.2, h * 0.07, rnd(), 0, 7); g.fill(); }
-    g.globalAlpha = 0.85; g.lineWidth = w * 0.009; g.lineCap = 'round'; const line = (c, ...p) => { g.strokeStyle = c; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x * w, y * h)); g.stroke(); };
-    const c = '#f3efe2', y = '#eacb7a'; line(c, [0.14, 0.86], [0.14, 0.55], [0.42, 0.55], [0.42, 0.86], [0.14, 0.86]); line('#d99a80', [0.09, 0.57], [0.28, 0.33], [0.47, 0.57]); line(c, [0.24, 0.86], [0.24, 0.68], [0.32, 0.68], [0.32, 0.86]); line('#a9c08d', [0.04, 0.87], [0.95, 0.87]);
-    g.strokeStyle = y; g.beginPath(); g.arc(w * 0.8, h * 0.24, w * 0.06, 0, 7); g.stroke(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r = w / h; line(y, [0.8 + Math.cos(a) * 0.08, 0.24 + Math.sin(a) * 0.08 * r], [0.8 + Math.cos(a) * 0.115, 0.24 + Math.sin(a) * 0.115 * r]); }
-    g.fillStyle = c; g.font = `${h * 0.2}px "Segoe Print", "Comic Sans MS", cursive`; g.fillText('a b c', w * 0.53, h * 0.68);
-  },
+// The kids' blackboard.
+const chalk = (g, w, h) => {
+  g.fillStyle = '#2b302d'; g.fillRect(0, 0, w, h); g.globalAlpha = 0.06; g.fillStyle = '#ffffff'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(rnd() * w, rnd() * h, w * 0.2, h * 0.07, rnd(), 0, 7); g.fill(); }
+  g.globalAlpha = 0.85; g.lineWidth = w * 0.009; g.lineCap = 'round'; const line = (c, ...p) => { g.strokeStyle = c; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x * w, y * h)); g.stroke(); };
+  const c = '#f3efe2', y = '#eacb7a'; line(c, [0.14, 0.86], [0.14, 0.55], [0.42, 0.55], [0.42, 0.86], [0.14, 0.86]); line('#d99a80', [0.09, 0.57], [0.28, 0.33], [0.47, 0.57]); line(c, [0.24, 0.86], [0.24, 0.68], [0.32, 0.68], [0.32, 0.86]); line('#a9c08d', [0.04, 0.87], [0.95, 0.87]);
+  g.strokeStyle = y; g.beginPath(); g.arc(w * 0.8, h * 0.24, w * 0.06, 0, 7); g.stroke(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r = w / h; line(y, [0.8 + Math.cos(a) * 0.08, 0.24 + Math.sin(a) * 0.08 * r], [0.8 + Math.cos(a) * 0.115, 0.24 + Math.sin(a) * 0.115 * r]); }
+  g.fillStyle = c; g.font = `${h * 0.2}px "Segoe Print", "Comic Sans MS", cursive`; g.fillText('a b c', w * 0.53, h * 0.68);
 };
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
@@ -318,7 +301,7 @@ export function createMaterials(aniso, env) {
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });
   M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off
-  for (const [k, draw] of Object.entries(PRINTS)) M[k] = mapped('#ffffff', '#ffffff', canvas(512, k === 'chalk' ? 427 : 512, draw), [1, 1], { roughness: 0.9 });
+  M.chalk = mapped('#ffffff', '#ffffff', canvas(512, 427, chalk), [1, 1], { roughness: 0.9 });
   const poured = tex(pebbles(), [4, 4], aniso); M.concretePebble = std({ map: poured, roughness: 0.95 }); M.concreteCut = std({ map: poured, roughness: 1 }); // the porches and the joints cut in them
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.

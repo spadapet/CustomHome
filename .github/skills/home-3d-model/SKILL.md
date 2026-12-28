@@ -137,7 +137,7 @@ commit so the next session starts with the truth.
 | `arrange.js` | Editing the furniture: picking, dragging, turning and deleting a piece, undo, and the layout's text |
 | `dimensions.js` | The sizes drawn around the front, rear and side views |
 | `builder.js` | Collects shapes into meshes, section by section |
-| `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |
+| `materials.js`, `colors.js`, `art.js` | Materials and drawn textures; color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
 | `settings.js` | Saves the panel's choices between visits and in shared links; reads and sets groups of them |
 | `designs.js` | The ready-made designs in the Design list |

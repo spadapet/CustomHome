@@ -1031,7 +1031,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - Two light oak beams across the ceiling at y 44.2 and 48.9, 6" wide and about 5" deep.
 - Three tall white wall frames on the right wall, across from the library: 2.24 ft wide, 1.2 to 8.05 ft high, 2.78 ft apart.
 - A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55.
-- White glass library doors on the left. A leather bench with one picture near the powder room.
+- White glass library doors on the left. A leather bench near the powder room.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
@@ -1131,7 +1131,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Cubbies and bench | 43.61 to 45.64 | 10.54 to 17.67 | 0 to 8.98 | left |  |
-| Picture | 39.68 to 39.78 | 13.85 to 15.55 | 4.2 to 6.4 | right | leaves, 1'-8 1/2" x 2'-2 1/2", middle 5'-3 1/2" up |
 | Closet shelving | 39.67 to 41.42 | 8.58 to 10 | 0 to 8.98 | front | in order from the left as you face it: 18" 4 shelves over 5 pull-out baskets; 17" deep |
 | Closet corner, open L shape | 41.42 to 45.66 | 8.58 to 10.55 | 0 to 8.98 | front | shelves 51" along its own wall and 23 3/4" along the next; long hanging; 16" deep |
 
@@ -1143,8 +1142,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Desk chair | 23.85 to 25.86 | 25.05 to 27.1 | 0 to 3.5 | front | rust |
 | Desk | 26.98 to 30.92 | 26.74 to 28.8 | 0 to 3.55 | rear | 3'-11 1/2" x 2'-1", drawers on the left as you face it |
 | Desk chair | 27.95 to 29.96 | 25.05 to 27.1 | 0 to 3.5 | front | moss |
-| Picture | 23.85 to 25.85 | 28.73 to 28.83 | 4.3 to 6.3 | rear | hills, 2'-0" x 2'-0", middle 5'-3 1/2" up |
-| Picture | 27.95 to 29.95 | 28.73 to 28.83 | 4.3 to 6.3 | rear | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Blackboard | 20.01 to 20.3 | 25.7 to 28.7 | 2 to 4.5 | right |  |
 | Floor cushion | 26.74 to 28.46 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
@@ -1163,7 +1160,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 29.64 to 31.16 | 29.27 to 31.45 | 0 to 2.56 | front |  |
-| Picture | 29.65 to 31.15 | 29.26 to 29.36 | 4.15 to 6.05 | front | sea, 1'-6" x 1'-11", middle 5'-1" up |
 
 **Guest room**
 
@@ -1172,7 +1168,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bed | 24.77 to 31.95 | 43.44 to 48.76 | 0 to 4.3 | left | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 30.54 to 31.94 | 41.9 to 43.4 | 0 to 3.38 | left |  |
 | Nightstand | 30.54 to 31.94 | 48.8 to 50.3 | 0 to 3.38 | left |  |
-| Picture | 31.89 to 31.99 | 44.45 to 47.35 | 5.25 to 7.15 | left | hills, 2'-11" x 1'-11", middle 6'-2 1/2" up |
 | Media console with a TV | 20.04 to 21.47 | 43.7 to 47.9 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
 | Round swivel chair | 20.43 to 23 | 47.93 to 50.57 | 0.05 to 2.33 | rear right (122°) |  |
 
@@ -1197,7 +1192,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Sit/stand desk | 5.33 to 10.58 | 38.09 to 40.72 | 0 to 3.97 | front | 63" x 31 1/2", two monitors |
 | Desk chair | 6.94 to 8.95 | 40.25 to 42.3 | 0 to 3.5 | rear |  |
-| Picture | 6.45 to 9.45 | 38.09 to 38.19 | 4.75 to 6.65 | front | hills, 3'-0" x 1'-11", middle 5'-8 1/2" up |
 | Sit/stand desk | 0.99 to 3.49 | 44.91 to 50.91 | 0 to 3.97 | right | 72" x 30", three monitors |
 | Desk chair | 3.15 to 5.2 | 46.91 to 48.92 | 0 to 3.5 | left |  |
 | Love seat | 0.99 to 3.82 | 39.81 to 44.85 | 0 to 2.83 | right | 5'-0" x 2'-9 1/2", 2 seats, cream |
@@ -1210,7 +1204,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |
 | Bench | 13.6 to 14.8 | 38.6 to 41.4 | 0 to 1.6 | right | 2'-9 1/2" wide, leather |
-| Picture | 13.59 to 13.69 | 39.05 to 40.95 | 4 to 6.4 | right | arches, 1'-11" x 2'-5", middle 5'-2 1/2" up |
 
 **Powder room**
 
@@ -1218,7 +1211,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 1.94 to 3.46 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 3.98 to 6.98 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
-| Picture | 1.95 to 3.45 | 31.67 to 31.77 | 4.15 to 6.05 | front | leaves, 1'-6" x 1'-11", middle 5'-1" up |
 | Towel ring | 3.21 to 3.99 | 37.39 to 37.67 | 2.9 to 4.59 | rear | 4'-6" up |
 
 **Coat closet**
@@ -1256,7 +1248,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
 | Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom |
 | Side table with a lamp | 8.8 to 10.4 | 19.8 to 21.4 | 0 to 3.22 | front |  |
-| Picture | 3.4 to 7 | 21.39 to 21.49 | 4.5 to 6.9 | rear | sea, 3'-7" x 2'-5", middle 5'-8 1/2" up |
 
 **Master bath**
 
@@ -1316,7 +1307,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0.05 to 2.33 | right (104°) |  |
 | Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0.05 to 2.33 | left (256°) |  |
 | Bookcase | 36.02 to 37.06 | 21.8 to 26 | 0 to 2.8 | left | 4'-2 1/2" wide, 2'-9 1/2" high, 2 rows |
-| Picture | 36.97 to 37.07 | 22.4 to 25.4 | 4.2 to 6.4 | left | hills, 3'-0" x 2'-2 1/2", middle 5'-3 1/2" up |
 
 **Bedroom 2**
 
@@ -1324,10 +1314,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
-| Picture | 37.51 to 37.61 | 22.1 to 24.1 | 4.7 to 6.7 | right | arches, 2'-0" x 2'-0", middle 5'-8 1/2" up |
 | Desk | 39.16 to 42.84 | 12.11 to 13.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 39.99 to 42 | 13.55 to 15.6 | 0 to 3.5 | rear | mushroom |
-| Picture | 39.7 to 42.3 | 12.08 to 12.18 | 5.15 to 7.05 | front | sea, 2'-7" x 1'-11", middle 6'-1" up |
 | Love seat | 43.38 to 47.82 | 12.07 to 14.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle |
 
 **Bath 2**
@@ -1369,11 +1357,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen |
 | Nightstand | 30.54 to 31.94 | 46 to 47.5 | 0 to 3.38 | left |  |
-| Picture | 31.89 to 31.99 | 48.48 to 50.28 | 4.6 to 6.8 | left | leaves, 1'-9 1/2" x 2'-2 1/2", middle 5'-8 1/2" up |
 | Desk | 19.54 to 21.3 | 42.51 to 46.18 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 21 to 23.05 | 43.35 to 45.36 | 0 to 3.5 | left | moss |
 | Love seat | 29.22 to 32 | 40.98 to 45.42 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
-| Picture | 19.51 to 19.61 | 43.05 to 45.65 | 4.95 to 6.85 | right | hills, 2'-7" x 1'-11", middle 5'-11" up |
 
 **Bedroom 4**
 
@@ -1381,11 +1367,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 11.63 to 13.03 | 46 to 47.5 | 0 to 3.38 | left |  |
-| Picture | 12.98 to 13.08 | 48.38 to 50.38 | 4.7 to 6.7 | left | arches, 2'-0" x 2'-0", middle 5'-8 1/2" up |
 | Desk | 0.96 to 2.72 | 42.07 to 45.74 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 2.42 to 4.47 | 42.9 to 44.91 | 0 to 3.5 | left | rust |
 | Love seat | 0.92 to 3.7 | 45.98 to 50.42 | 0 to 2.83 | right | 4'-5" x 2'-9", 2 seats, cream boucle |
-| Picture | 0.93 to 1.03 | 48.46 to 50.86 | 4.55 to 6.45 | right | sea, 2'-5" x 1'-11", middle 5'-6" up |
 
 **Bath 3**
 
@@ -1438,8 +1422,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0.05 to 2.33 | right (70°) |  |
 | Coffee table | 7.45 to 9.35 | 9.12 to 12.62 | 0 to 1.38 | front |  |
 | Side table with a lamp | 13.7 to 15.1 | 15.5 to 16.9 | 0 to 3.21 | front |  |
-| Picture | 31.89 to 31.99 | 7.3 to 9.9 | 4.35 to 6.25 | left | sea, 2'-7" x 1'-11", middle 5'-3 1/2" up |
-| Picture | 31.89 to 31.99 | 10.5 to 13.1 | 4.35 to 6.25 | left | hills, 2'-7" x 1'-11", middle 5'-3 1/2" up |
 | Foosball table | 22.78 to 26.42 | 9.8 to 14.6 | 0 to 3.04 | right |  |
 | Sewing table with a pegboard | 30 to 32 | 35.82 to 39.95 | 0 to 6.78 | left |  |
 | Desk chair | 28.05 to 30.1 | 36.44 to 38.45 | 0 to 3.5 | right | cream boucle |
@@ -1450,7 +1432,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp | 31.53 to 31.99 | 31.48 to 31.82 | 5.2 to 5.8 | left | 5'-6" up |
 | Barber chair | 27.3 to 30.5 | 28.05 to 31.95 | 0 to 4.16 | right |  |
 | Bench | 13.6 to 17.6 | 38.65 to 40.05 | 0 to 1.6 | rear | 4'-0" wide, leather |
-| Picture | 14.1 to 17.1 | 39.94 to 40.04 | 4.4 to 6.4 | rear | hills, 3'-0" x 2'-0", middle 5'-5" up |
 
 **Game area**
 
@@ -1462,7 +1443,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Chair | 21.32 to 23.46 | -4.03 to -1.89 | -0.01 to 3.02 | front right | leather |
 | Chair | 21.32 to 23.46 | -0.61 to 1.53 | -0.01 to 3.02 | rear right | leather |
 | Bookcase | 17.1 to 18.14 | -3.4 to 0.2 | 0 to 6.5 | right | 3'-7" wide, 6'-6" high, 5 rows |
-| Picture | 22.4 to 25.8 | -4.08 to -3.98 | 4.05 to 6.35 | front | sea, 3'-5" x 2'-3 1/2", middle 5'-2 1/2" up |
 
 **Bedroom 5**
 
@@ -1471,11 +1451,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bed | 36.09 to 41.41 | 14.25 to 21.45 | 0 to 4.3 | rear | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 34.55 to 36.05 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
 | Nightstand | 41.45 to 42.95 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
-| Picture | 37.3 to 40.2 | 21.39 to 21.49 | 5.25 to 7.15 | rear | sea, 2'-11" x 1'-11", middle 6'-2 1/2" up |
 | Bench | 36.75 to 40.75 | 12.8 to 14.2 | 0 to 1.6 | rear | 4'-0" wide |
 | Desk | 32.45 to 34.21 | 7.57 to 11.23 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 33.91 to 35.96 | 8.4 to 10.41 | 0 to 3.5 | left | mushroom |
-| Picture | 32.42 to 32.52 | 8.4 to 10.4 | 4.3 to 6.3 | right | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
 | Love seat | 42.72 to 45.5 | 9.38 to 13.82 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
 
 **Bedroom 5 closet**
@@ -1552,12 +1530,10 @@ With `sideEgress` on:
 | Bed | 37.64 to 42.96 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 36.1 to 37.6 | 0.97 to 2.37 | 0 to 3.38 | front |  |
 | Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
-| Picture | 38.85 to 41.75 | 0.92 to 1.02 | 5.25 to 7.15 | front | sea, 2'-11" x 1'-11", middle 6'-2 1/2" up |
 | Bench | 38.3 to 42.3 | 7.85 to 9.25 | 0 to 1.6 | rear | 4'-0" wide |
 | Love seat | 47.38 to 51.82 | 5.14 to 7.92 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
-| Picture | 48.6 to 50.6 | 0.92 to 1.02 | 4.3 to 6.3 | front | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
 
 **Bedroom 5 closet**
 
@@ -2045,7 +2021,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
