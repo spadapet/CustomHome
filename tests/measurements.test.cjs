@@ -303,7 +303,7 @@ test('The pantry shelves span the whole straight wall, the cleaning things fit b
     const mudRoom = rooms.find(({ name }) => name === 'Mud room'), [stack, corner, ...others] = mudRoom.notes.filter(({ kind }) => kind === 'closet'), cubbies = notes.find(({ kind }) => kind === 'cubbies');
     assert.deepEqual([stack.sections, corner.rods.length, others], [[[1.75, 'empty']], 2, []]);
     assert.ok(Math.abs(stack.long + corner.long - (45.66 - left)) < 0.01 && Math.abs(BACK + 0.41 + corner.corner[1] + cubbies.long - 17.67) < 0.05, 'the built-ins do not reach from the kitchen wall to the garage door');
-    assert.ok(corner.corner[1] - corner.deep >= 1.5 && Math.min(...cubbies.widths) >= 16 / 12);
+    assert.ok(cubbies.widths.length === 5 && Math.min(...cubbies.widths) >= 16 / 12 && corner.corner[1] - corner.deep >= 7.5 / 12);
     assert.ok(!rooms.some(({ name }) => name === 'Mud room closet'));
   }
   const [upright, mop, broom] = tools(10);

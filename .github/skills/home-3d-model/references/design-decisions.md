@@ -335,12 +335,12 @@ grids and the tall master bath window.
 ## Other rooms
 
 - **Mud room:** sage cubbies with open shelves above them to the ceiling. He crossed out
-  the shelving tower with wire baskets that stood at the garage door end. The four cubbies have the same width. Each cubby has a jacket and a backpack on hooks on both
+  the shelving tower with wire baskets that stood at the garage door end. The five cubbies have the same width. Each cubby has a jacket and a backpack on hooks on both
   its left and right walls, none on the back, and one shoe row under the bench, with
   no half shelf. The third cubby has no backpacks, because a very long coat (4 ft) hangs in it.
   The owner had the helmets, balls, boxes, caps, folded clothes and duffels removed: above the cubbies
   there are only a few shoes and boots, and the empty shelves stay empty. No wicker.
-  The cubbies are about 17 3/4" wide inside, since the tower's room went to them and to the corner. His PDF comment asks for 16" or more and ideally five; a fifth would leave too little room to reach the jackets behind them.
+  They are 16" wide inside, the least his PDF comment asks for. He wanted five and let the last one's wall move toward the closet shelves, so only about 7 1/2" is open beside that corner, less than the 11" of the other closets, and the last 2 ft of its rods are behind the cubbies. `COUNT` and `CORNER` in `mudroom.js` set this.
 - **Mud room without a closet** (`BACK` in `plan.js`, `wrap` in `mudroom.js`): the owner drew it on a picture of the plan. The garage's rear wall moved back 13", in line with the wall of the old closet, so the pantry's wall is straight and its
   shelves span the whole pantry. The closet, its door and its front wall are gone, and the mud room is 13'-3" long. He first wanted only a stack of shelves and a rod in the back corner, then a room "like a walk-in closet for now": his red line runs from the stack along the rear wall and around the corner to the cubbies. So a `closetCorner` with two rods for jackets
   joins the stack to the cubbies, by the walk-in closets' rules, in the cubbies' sage. The cubbies stayed, since he crossed out only the tower. The stack's shelves are 21" wide inside, from his PDF comment, for drawers

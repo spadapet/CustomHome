@@ -995,12 +995,12 @@ cleaning at the kitchen's end. The wall behind them is one straight line, y 8.17
 
 **Mud room** (72" wide)
 
-- **Cubbies** in sage along the right wall: front x 43.64, back 45.64, y 11.42 to 17.67. Bench 1.6 ft high with one shoe row under it,
+- **Cubbies** in sage along the right wall: front x 43.64, back 45.64, y 10.55 to 17.67. Bench 1.6 ft high with one shoe row under it,
   shelves at 6.3 and 7.62 ft to the ceiling.
-- Four cubbies of the same width, about 17 3/4" inside. Each has a jacket and a backpack on hooks on both
+- Five cubbies of the same width, 16" inside. Each has a jacket and a backpack on hooks on both
   side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
 - No closet with a door. Built-ins wrap around the rear like in the walk-in closets (section 16), 16" deep and in the cubbies' sage. They start in the rear left corner, against the kitchen's wall, with a stack of fixed shelves to the ceiling, 21" wide inside, for drawers the owner will add.
-- From there two bronze rods for jackets, one over the other, run along the rear wall to the right wall, 4 ft long. The shelves over them turn the corner and run along the right wall to the side of the cubbies, which leaves 18" of open front between the rods' shelves and the cubbies. The top shelves are empty. No rugs here or in the prep kitchen.
+- From there two bronze rods for jackets, one over the other, run along the rear wall to the right wall, 4 ft long. The shelves over them turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the rods' shelves and the cubbies. So the last 2 ft of the rods are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
@@ -1080,7 +1080,7 @@ Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
-- Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner.
+- Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
 ## 17. Basement
 
@@ -1129,10 +1129,10 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Cubbies and bench | 43.61 to 45.64 | 11.42 to 17.67 | 0 to 8.98 | left |  |
+| Cubbies and bench | 43.61 to 45.64 | 10.55 to 17.67 | 0 to 8.98 | left |  |
 | Picture | 39.68 to 39.78 | 13.85 to 15.55 | 4.2 to 6.4 | right | leaves, 1'-8 1/2" x 2'-2 1/2", middle 5'-3 1/2" up |
 | Closet shelving | 39.67 to 41.67 | 8.58 to 9.91 | 0 to 8.98 | front | in order from the left as you face it: 21" open shelves; 16" deep |
-| Closet corner, open L shape | 41.67 to 45.66 | 8.58 to 11.42 | 0 to 8.98 | front | shelves 48" along its own wall and 34" along the next; double hanging; 16" deep |
+| Closet corner, open L shape | 41.67 to 45.66 | 8.58 to 10.55 | 0 to 8.98 | front | shelves 48" along its own wall and 23 3/4" along the next; double hanging; 16" deep |
 
 **Kids study**
 
@@ -2076,7 +2076,7 @@ For the owner:
 - A wall handrail on the upper stairs.
 - The laundry's place on the outside wall. `flipLaundry` moves it to the rear wall, which it shares with Bedroom 2.
 - With `flipLaundry`, whether the heating equipment and the room to service it fit a mechanical room 3'-9" deep, and the dryer vent's longer way out.
-- Cubbies: his comment asks for 16" or wider and ideally five. The model has four of about 17 3/4". Five of 16" would leave only about 8" to reach the jackets behind them.
+- Cubbies: five of 16", as his comment asks. That leaves about 7 1/2" beside the jacket rods' corner, so the last 2 ft of the rods are reached by sliding the jackets. Four cubbies of 17 3/4" would leave 18".
 - Where his comments and "Custom home" say different things: see section 27.
 
 For the architect, engineer, builder or city:
@@ -2114,7 +2114,7 @@ The numbers are the ones on the page. "Custom home" is the owner's own choice in
 | 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, `fridgePair` in Custom home |
 | 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, `mud` 78 in Custom home |
 | 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | **Differs.** It is `guestSuite`, which is off in Custom home |
-| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet, 21" shelves. The wall is 13" farther back, from his later sketch. Four cubbies of about 17 3/4" |
+| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet, 21" shelves. The wall is 13" farther back, from his later sketch. Five cubbies of 16" |
 | 10 | Hardwood in all bedrooms, no carpet | Yes upstairs and in the guest room. Bedroom 5 in the basement has vinyl that looks like it |
 | 11 | Should the plan show stone at Bedroom 4's front? | A question about the drawing. The model's dormers are faced with stone in Custom home |
 | 12 | Front steps out from the porch and wider, overlapping the columns | **Differs.** In Custom home they are cut into the porch (`insetSteps`), and always as wide as the front door, 5'-6", between the columns |

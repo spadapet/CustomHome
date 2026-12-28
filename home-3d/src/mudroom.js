@@ -37,12 +37,12 @@ function backpack(s, u, v, z, m, trim, k = 1) { // hanging by its loop from `z`
   round(m, -0.42, 0.42, 0, 0.44, -1.62, -0.2, 0.17); round(m, -0.33, 0.33, 0.36, 0.6, -1.52, -0.86, 0.1); strap([-0.29, 0.595, -0.98], [0.29, 0.595, -0.98], 0.025);
   strap([-0.33, 0.442, -0.62], [0.33, 0.442, -0.62], 0.025); for (const e of [-1, 1]) { strap([e * 0.09, 0.12, -0.24], [0, 0.2, 0.02], 0.04); strap([e * 0.36, 0.02, -0.3], [e * 0.42, 0.02, -1.5], 0.1, 0.03); }
 }
-const CORNER = 11.45; // where the cubbies start, which leaves 18" to step up to the corner beside them
+const COUNT = 5, CORNER = 10.58; // how many cubbies, and where they start, so that each is 16" wide inside
 
 // The storage wall. `s` looks along it, so `u` is the plan's y, from the corner to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1).
 export function cubbies(s, side, F) {
-  const start = CORNER, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, tall = end - t, w = (tall - start) / 4;
-  const edge = [0, 1, 2, 3, 4].map((i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'sage';
+  const start = CORNER, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, tall = end - t, w = (tall - start) / COUNT;
+  const edge = Array.from({ length: COUNT + 1 }, (_, i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'sage';
   s.box(m, start, end, 0, 0.05, 0, top); s.box(m, tall, end, 0, D - 0.01, 0, top); s.box(m, start - 0.03, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
   s.round('board', start, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', start, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
@@ -53,17 +53,18 @@ export function cubbies(s, side, F) {
 
   // Each side wall of a cubby has a jacket on a high hook and a backpack on a low one, so the two sides of a cubby can go to different people. The third cubby has no backpacks, for a very long coat.
   const hook = (q, z) => { q.round('bronze', -0.07, 0.07, 0, 0.025, z - 0.16, z + 0.12, 0.02); q.beam('bronze', [0, 0.02, z - 0.02], [0, 0.25, z], 0.045); q.ball('bronze', 0, 0.26, z + 0.02, 0.05); };
-  const wears = [['charcoal', 2.35, 1, 'moss', 'leather'], ['rust', 2.1, 0.94, 'denim', 'matteBlack'], ['denim', 2.2, 0.96, 'rust', 'cream'], ['cream', 2.3, 0.95, 'charcoal', 'leather'], ['charcoal', 4.05, 1], ['boucle', 2.2, 0.94], ['leather', 2.25, 0.98, 'olive', 'matteBlack'], ['couch', 2, 0.88, 'apple', 'charcoal']];
+  const wears = [['charcoal', 2.35, 1, 'moss', 'leather'], ['rust', 2.1, 0.94, 'denim', 'matteBlack'], ['denim', 2.2, 0.96, 'rust', 'cream'], ['cream', 2.3, 0.95, 'charcoal', 'leather'], ['charcoal', 4.05, 1], ['boucle', 2.2, 0.94], ['leather', 2.25, 0.98, 'olive', 'matteBlack'], ['couch', 2, 0.88, 'apple', 'charcoal'], ['moss', 2.2, 0.96, 'charcoal', 'leather'], ['denim', 1.95, 0.88, 'lemon', 'charcoal']];
   wears.forEach(([jacket, long, k, bag, trim], j) => {
-    const i = j >> 1, e = j % 2 ? -1 : 1, wall = e > 0 ? edge[i] + (i ? 0.035 : 0.04) : edge[i + 1] - (i < 3 ? 0.035 : 0), q = side(wall, 0.78, e);
+    const i = j >> 1, e = j % 2 ? -1 : 1, wall = e > 0 ? edge[i] + (i ? 0.035 : 0.04) : edge[i + 1] - (i < COUNT - 1 ? 0.035 : 0), q = side(wall, 0.78, e);
     hook(q, 5.85); coat(q, 0, 0.2, 5.87, jacket, long, k); if (bag) { hook(q, 3.32); backpack(q, 0, 0.03, 3.3, bag, trim, 0.8); }
   });
   // Shoes under the bench.
   const row = (i, z, v, list) => { const [a, b] = [i ? edge[i] : start + 0.1, edge[i + 1]], n = list.length; list.forEach(([m2, sole, k], j) => pair(s, a + ((b - a) * (j + 0.5)) / n, v, z, m2, sole, k)); };
-  row(0, 0.18, 1.35, [['charcoal', 'ivory', 0.98], ['leather', 'tire', 1], ['denim', 'ivory', 0.92]]);
+  row(0, 0.18, 1.35, [['charcoal', 'ivory', 0.98], ['leather', 'tire', 1]]);
   boots(s, mid[1] - 0.31, 1.3, 0.18, 'leather', 'boucle', 0.92); pair(s, mid[1] + 0.33, 1.38, 0.18, 'apple', 'ivory', 0.88);
   row(2, 0.18, 1.35, [['ivory', 'denim', 0.88], ['matteBlack', 'ivory', 0.9]]);
   pair(s, mid[3] - 0.32, 1.38, 0.18, 'denim', 'ivory', 0.88); boots(s, mid[3] + 0.31, 1.3, 0.18, 'lemon', 'lemon', 0.88);
+  row(4, 0.18, 1.35, [['denim', 'ivory', 0.92], ['cream', 'ivory', 0.86]]);
   // Spare shoes and boots above, with room left over.
   pair(s, edge[1] - 0.38, 0.88, H[0], 'leather', 'tire', 0.95);
   pair(s, mid[2] - 0.31, 0.88, H[0], 'charcoal', 'ivory', 0.88); pair(s, mid[2] + 0.31, 0.88, H[0], 'cream', 'ivory', 0.88);

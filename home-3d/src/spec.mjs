@@ -91,7 +91,7 @@ const SPOTS = {
   'dining room': ['Dining table, 6 ft x 3\'-4", with a slim brass light over it'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
   pantry: ['Pantry shelves along the whole wall, in seven bays'],
-  'mud room': ['Cubbies and bench', ...Array(8).fill(null)],
+  'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
   'kids study': ['Blackboard', 'Round rug with a floor cushion'],
   library: ['Elliptical trainer'],
   foyer: ['Three wall frames', 'Two-tier drum light'],
