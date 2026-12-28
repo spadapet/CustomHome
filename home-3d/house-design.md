@@ -164,9 +164,9 @@ What they do beyond the walls in section 9:
 - **`undermount`** changes the apron sink to an undermount one.
 - **`fridgePair`** puts freezer and refrigerator side by side with the ovens at the end nearest the cooktop. Off, as drawn,
   the order is freezer, ovens, refrigerator.
-- **`guestSuite`** makes one room of the guest laundry, its hall and the guest closet: 12 ft wide and 3 ft deep, with a part 4'-6" wide on the right that is 5 ft deep. A 2'-8" pocket door leads there from the bedroom, sliding left behind the
-  machines, and another one straight across from it leads to the bath, sliding right. The washer and dryer stay on the left wall, without doors of their own. The shelves and rods are as long as before, but on the front and right walls,
-  clear of the pocket doors. The bedroom and its door do not change. Off, laundry and closet have their own doors.
+- **`guestSuite`** makes one room, 12 ft wide and 4 ft deep, of the guest laundry, its hall and the guest closet. A 2'-8" pocket door leads there from the bedroom, sliding left behind the machines, and another one straight across
+  from it leads to the bath, sliding right. The washer and dryer stay on the left wall, without doors of their own. The shelves and rods are on the right and front walls, clear of the pocket doors, with 6" less of rod than before.
+  The bedroom becomes a plain rectangle, 11'-10" deep, and its door moves 1 ft toward the front with the wall. Off, laundry and closet have their own doors.
 - **`sideEgress`** puts Bedroom 5's window on the garage side, with a closet across its front. The air conditioners move
   beside the dining bump-out and the garden becomes one deep bed. Off, as drawn, the window is at the rear and the closet at the right.
 - **`recEgress`** gives the rec room a window to climb out of, with a well. Off, as drawn, it has a high short window in a
@@ -619,16 +619,18 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 **`guestSuite` turned on**
 
+- Out: First floor, door at y 38.59 to 41.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the rear end; opens toward the right)
 - Out: First floor, door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the right end; opens toward the front)
 - Out: First floor, inner wall x 23 to 23.42, y 34.83 to 38.26
 - Out: First floor, double door at y 35.17 to 37.5 in the wall at x 23 to 23.42, z 0 to 8 (opens toward the right)
 - Out: First floor, inner wall x 20 to 23.42, y 37.83 to 38.26
 - Out: First floor, inner wall x 27.08 to 27.5, y 34.83 to 40.26
+- Out: First floor, inner wall x 27.08 to 32, y 39.83 to 40.26
 - Out: First floor, door at x 27.8 to 30.3 in the wall at y 39.83 to 40.26, z 0 to 8 (hinge at the right end; opens toward the front)
+- In: First floor, door at y 39.59 to 42.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the rear end; opens toward the right)
 - In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (slides into the wall toward the right end)
-- In: First floor, inner wall x 20 to 27.5, y 37.83 to 38.26
-- In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 37.83 to 38.26, z 0 to 8 (slides into the wall toward the left end)
-- In: First floor, inner wall x 27.08 to 27.5, y 38.26 to 40.26
+- In: First floor, inner wall x 20 to 32, y 38.83 to 39.26
+- In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 38.83 to 39.26, z 0 to 8 (slides into the wall toward the left end)
 
 **`sideEgress` turned on**
 

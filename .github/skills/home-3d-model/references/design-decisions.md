@@ -378,9 +378,9 @@ grids and the tall master bath window.
 - **Guest room door:** as close to the laundry as its trim allows, 10" nearer than drawn, because the owner wants more room when walking in. It opens flat along the laundry's wall.
 - **Guest closet:** 5 ft deep, as the owner asked (it was 3'-10"), with the depth taken from the guest room, so the hall and the bath door stay as they are. Its door is 2'-6" wide
   at the left end of the wall, so that it opens out, as the owner wants for all closets, 3" clear of the nightstand. The shelves are on the back and right walls.
-- **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath. The hall between them becomes part of the room,
-  so the bedroom and its door stay as they are. The two doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. Shelves and rods are as long as before, but on
-  the front and right walls, because nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
+- **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath, and then for the room to be 12 ft x 4 ft. The wall to the bedroom is
+  straight, so the bedroom's door moves 1 ft with it. The two pocket doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. The rods are on the right wall and the baskets on the
+  front wall, which leaves the corner between them open; nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.

@@ -52,7 +52,7 @@ export const OPTIONS = [
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
   { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', at: [34.75, 19.5, 3.9], from: [33.1, 6, 7.4] },
-  { id: 'guestSuite', level: '1', title: 'Guest laundry and closet as one room, with pocket doors', at: [25.8, 37.6, 0], from: [26.4, 42, 21] },
+  { id: 'guestSuite', level: '1', title: 'Guest laundry and closet as one room, with pocket doors', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
   { id: 'sideEgress', level: '0', title: 'Basement bedroom window on the side', at: [43.5, 9.5, -8], from: [36, 27, 18] },
   { id: 'recEgress', level: '0', title: 'Egress window in the basement living area', at: [2, 10.5, -7.5], from: [21, 17, 5] },
 ];
@@ -139,6 +139,7 @@ export function buildPlan(o) {
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor), picture(22.59, 30.17)] },
   ];
 
+  const entry = o.guestSuite ? 1 : 0; // how far the guest room's door moves with the wall beside it
   const int1 = [
     ['y', 39.25 - m, 39.67 - m, 0.91, 21.84, [cased(3.33, 6.0), cased(16.33, 19.0)]],
     ['x', 9.25, 9.83, 46.25, 55.08],
@@ -150,16 +151,14 @@ export function buildPlan(o) {
     ['x', 21.84, 22.42, 29.83 - m, 46.25],
     ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
     ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
-    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(38.59, 41.26, 'a', 1)]], // the guest room's door opens flat along the laundry's wall
+    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(38.59 + entry, 41.26 + entry, 'a', 1)]], // the guest room's door opens flat along the laundry's wall
     ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
     ['y', 28.58, 29.0, 29.25, 34.42, [cased(31.75, 34.25)]],
     ['x', 34.42, 34.83, 20, 32, [o.guestSuite ? pocket(24.08, 26.75, 1) : door(24.08, 26.75, 'b', 1)]], // opens away from the laundry
     ...(o.guestSuite ? [
-      ['x', 37.83, 38.26, 20, 27.5, [pocket(24.08, 26.75, -1)]], // closes off the hall, so the laundry, hall and closet are one room; straight across from the bath's door
-      ['y', 27.08, 27.5, 38.26, 40.26],
-      ['x', 39.83, 40.26, 27.08, 32],
+      ['x', 38.83, 39.26, 20, 32, [pocket(24.08, 26.75, -1)]], // one room for laundry and clothes, 12 ft x 4 ft, with its doors straight across from each other
     ] : [
       ['y', 23.0, 23.42, 34.83, 38.26, [{ ...pair(35.17, 37.5, 1), louvers: true }]], // the guest laundry, 3 ft x 3 ft
       ['x', 37.83, 38.26, 20, 23.42],
@@ -237,7 +236,7 @@ export function buildPlan(o) {
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 1 / 12 + stretch)} x 20'-11"`],
     ['PANTRY / PREP', 47 - m / 2, 5.5, `${feet(15 + 5 / 12 + m)} x 8'-4"`], ['MUD ROOM', 42.6 - m / 2, 14.5, `${feet(6 + m)} x ${feet(21.84 - closet.y[1] - 0.41)}`], ['CLOSET', (closet.x[0] + closet.x[1]) / 2, 9.6, `${feet(closet.x[1] - closet.x[0])} x ${feet(closet.y[1] - closet.y[0])}`],
-    ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-4"`], ['GUEST ROOM', 26, 45, `12'-0" x 10'-10"`], ...(o.guestSuite ? [['WIC / W/D', 25.4, 36.3, `12'-0" x 5'-0"`]] : [['WIC', 29.8, 37.3, `4'-6" x 5'-0"`], ['W/D', 21.5, 36.3, `3'-0" x 3'-0"`]]),
+    ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-4"`], ['GUEST ROOM', 26, 45, `12'-0" x ${o.guestSuite ? `11'-10"` : `10'-10"`}`], ...(o.guestSuite ? [['WIC / W/D', 25.4, 36.8, `12'-0" x 4'-0"`]] : [['WIC', 29.8, 37.3, `4'-6" x 5'-0"`], ['W/D', 21.5, 36.3, `3'-0" x 3'-0"`]]),
     ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
   ];
