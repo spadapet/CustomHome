@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CEIL, CUBBY, RECESS } from './plan.js';
 import { dice } from './shapes.js';
+import { FACING, PANEL } from './pieces.js';
 
 // Skin over a row of arches, each [v, half width, bottom, height]. A smaller `square` gives squarer shoulders.
 export function loft(rows, square = 0.75, n = 8) {
@@ -56,12 +57,12 @@ const FILL = {
   hats: (s) => (a, b, c, d, z) => { const l = a + 0.33, q = b - 0.33, m = (a + b) / 2; beanie(s, l, d - 0.32, z, 'rust', 'cream', true); cap(s, q, d - 0.58, z, 'denim'); beanie(s, l + 0.03, d - 0.94, z, 'moss', 'moss'); beanie(s, q, c + 0.32, z, 'charcoal', 'cream', true); beanie(s, m - 0.05, c + 0.3, z + 0.02, 'cream', 'denim'); },
 };
 
-// The storage wall. `s` looks along it, so `u` is the plan's y, from the closet to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1).
-export function cubbies(s, side, F, P) {
-  const start = P.closet.y[1] + 0.42, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, r = dice(41);
+// The storage wall. `s` looks along it, so `u` is the plan's y, from the rear nook to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1).
+export function cubbies(s, side, F) {
+  const start = 11.09, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, r = dice(41);
   const tall = end - WIRE[0] - 2 * t, w = (tall - start) / 4; // shelving at the garage end has an 18" opening
   const edge = [0, 1, 2, 3, 4].map((i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'sage';
-  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, start, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
+  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, start - 0.03, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
   s.round('board', start, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', start, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
   for (const z of H) s.box(m, start, tall, 0, UP, z - 0.08, z); s.box(m, start, tall, 0, UP + 0.02, top - 0.22, top);
@@ -93,4 +94,12 @@ export function cubbies(s, side, F, P) {
   for (const [z, what] of [[1.62, 'socks'], [2.48, 'gloves'], [3.34, 'hats']]) F.wireBasket(s, c, D - 0.06, z, WIRE, FILL[what](s, r));
   boots(s, c - 0.36, 1.35, 0.36, 'charcoal', 'boucle', 1); boots(s, c + 0.36, 1.35, 0.36, 'moss', 'moss', 0.92);
   pair(s, c - 0.36, 1.42, 4.25, 'ivory', 'rust', 0.95); pair(s, c + 0.35, 1.42, 4.25, 'leather', 'tire', 0.95);
+}
+
+// The rear corner, with no closet around it: a stack of shelves against the kitchen's wall, 21" wide inside for drawers the owner will add, and a rod for jackets from it to the other wall.
+const DRAWER = 21 / 12, RAIL = 68 / 12;
+export function nook(F, west, east, back) {
+  const wide = DRAWER + 2 * PANEL, a = west + wide, b = east; F.closet(west + wide / 2, back, FACING.FRONT, [[DRAWER, 'empty']], { d: 16 / 12 });
+  const s = F.spot(0, back, FACING.FRONT); for (const [x, k] of [[a, 1], [b, -1]]) s.put('bronze', new THREE.CylinderGeometry(0.1, 0.1, 0.04, 20).rotateZ(Math.PI / 2), x + k * 0.02, 0.75, RAIL);
+  F.hang(s, a, b, 0.75, RAIL, 2.9, dice(67), ['charcoal', 'denim', 'rust', 'moss', 'couch', 'leather', 'cream']); F.note('jackets', { long: b - a, high: RAIL });
 }

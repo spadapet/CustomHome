@@ -7,7 +7,7 @@ anything under "Removed or rejected".
 
 - **The architect's set dated 12.27.26 decides everything:** five sheets with the basement, first and second floor plans and four
   elevations. The owner asked for the plan, the house design and the roof to match it exactly, and for a design option
-  that is exactly the blueprint: that is "Blueprint", and it equals `defaults()`. One thing drawn is left out: the owner had the wide window on the left side of the library (his office) removed. The set replaces the 12.18.26 "Plan B" PDFs,
+  that is exactly the blueprint: that is "Blueprint", and it equals `defaults()`. One thing drawn is left out: the owner had the wide window on the left side of the library (his office) removed. The wall behind the pantry is changed too, in Blueprint as well (see Mud room). The set replaces the 12.18.26 "Plan B" PDFs,
   the old front elevation and the basement scan. It is not in this repository, and its file name has the address in it, so never copy it here.
 - It was measured from the vector lines with pdf.js. Walls and most openings are where the plans draw them. Heights, and the widths of
   the windows seen from the street and the sides, are the elevations'.
@@ -307,19 +307,19 @@ grids and the tall master bath window.
   rice cooker and toaster by more than 11". These are parked spots: Ninja asks for 6" around the air
   fryer in use, and heat and steam rise from the toaster and rice cooker, so pull them forward to cook.
 - Pantry shelves (`pantry.js`) are painted white MDF, not wood grain. They hold food, with no
-  wicker baskets. A corn broom hangs on the closet's outside wall beside them.
-- The pantry bay next to the mud room closet has no shelves below 5.35 ft: a 26" wide, 63.4" tall
-  opening for a Shark Navigator Lift-Away upright (45.5" tall, 11.4" x 15"; sticks out about 2.5")
-  and a Bissell CrossWave wet mop (46" tall, 12" x 10.5"). The owner asked for a "real" vacuum
+  wicker baskets. They run along the whole wall, as the owner drew, in six equal bays and a wider one for cleaning.
+- The cleaning bay (`CLEANING`, 3.4 ft) is at the kitchen's end and has no shelves below 5.22 ft. In it are
+  a Shark Navigator Lift-Away upright (45.5" tall, 11.4" x 15"; sticks out about 2.5"),
+  a Bissell CrossWave wet mop (46" tall, 12" x 10.5") and the corn broom on a clip. The owner asked for a "real" vacuum
   beside the wet mop; the model is a pick. The owner also wants room to lift them out, so keep
-  the 17" or so above them clear.
+  the 16" or so above them clear. `tools` spaces the three evenly.
 - The pantry bay at the outside wall holds the Roborock robot vacuum and mop, which the owner
   wants away from the wet mop. The owner asked for Roborock, not iRobot; the Saros 20 is drawn.
   Its dock is 15" wide, 18.7" deep and 19.2" tall, so its pad sticks out 6" past the shelves. The
   shelf above it and the board at the floor are out, so the next shelf is 16.6" above the
   dock; Roborock asks for 0.4 m (15.7") to lift the tanks out. It also asks for 1.2 m in front,
   which fits, and 0.5 m on each side, which does not: there is about 5". Both bays need an outlet.
-- Mud room 72" wide as drawn (72 to 96), with its closet at the rear end. Dining room where it is drawn (0 to 36" left).
+- Mud room 72" wide as drawn (72 to 96). Dining room where it is drawn (0 to 36" left).
 
 ## Family room and stairs
 
@@ -342,8 +342,12 @@ grids and the tall master bath window.
   its left and right walls, none on the back, and one shoe row under the bench, with
   no half shelf. The third cubby has no backpacks, because a very long coat (4 ft) hangs in it.
   The owner had the helmets, balls, boxes, caps, folded clothes and duffels removed: above the cubbies
-  there are only a few shoes and boots, and the empty shelves stay empty. The mud room closet's high shelves are out of reach, so they
-  stay empty. No wicker.
+  there are only a few shoes and boots, and the empty shelves stay empty. No wicker.
+  The cubbies are about 14" wide inside. His PDF comment asks for 16" or more and ideally five of them; not done, since wider ones leave too little room to reach the jackets behind them.
+- **Mud room without a closet** (`BACK` in `plan.js`, `nook` in `mudroom.js`): the owner drew it on a picture of the plan. The garage's rear wall moved back 13", in line with the wall of the old closet, so the pantry's wall is straight and its
+  shelves span the whole pantry. The closet, its door and its front wall are gone, and the mud room is 13'-3" long. In the back corner is only a stack of shelves and a rod for jackets. The shelves are 21" wide inside, from his PDF comment, for drawers
+  he will add, and are drawn empty. He crossed out the rugs in the mud room and the prep kitchen. The prep kitchen's side window moved 8" to the rear to clear the longer shelves. The basement wall below moved with the garage's wall, so Bedroom 5's closet, or its alcove with `sideEgress`, is 13" shorter;
+  the architect has to confirm that. His PDF comment said 6" for this wall; the drawing is newer.
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
   Each has an
   8 quart can on the inside of a sink door (after Rev-A-Shelf 4SOWC-8-1). It shows when the door is opened on a walk.
@@ -476,7 +480,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, loft game table,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet, rugs in the mud room and prep kitchen, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

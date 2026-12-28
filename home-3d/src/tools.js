@@ -86,7 +86,7 @@ export function roll(s, u, v, z, r, long, m, strap) { s.put(m, across(r, long, 2
 function lantern(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.001, 0], [0.24, 0], [0.24, 0.16], [0.17, 0.24], [0.001, 0.24]], 18); s.rod('amber', u, v, z + 0.24, z + 0.6, 0.15, 16); s.lathe(m, u, v, z + 0.6, [[0.2, 0], [0.2, 0.05], [0.1, 0.17], [0.001, 0.17]], 18); for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2 + 0.6; s.rod('bar', u + Math.cos(a) * 0.17, v + Math.sin(a) * 0.17, z + 0.2, z + 0.62, 0.012, 6); } s.put('bar', ring(0.19, 0.013, Math.PI), u, v, z + 0.64); }
 export function suitcase(s, u, v, z, w, h, m) { s.round(m, u - w / 2, u + w / 2, v - 0.38, v + 0.38, z + 0.05, z + h, 0.1); for (let i = -2; i <= 2; i++) s.round(m, u + i * w * 0.17 - 0.03, u + i * w * 0.17 + 0.03, v + 0.34, v + 0.4, z + 0.18, z + h - 0.14, 0.02); s.beam('matteBlack', [u - 0.22, v, z + h + 0.06], [u + 0.22, v, z + h + 0.06], 0.06); for (const e of [-1, 1]) { s.beam('matteBlack', [u + e * 0.22, v, z + h - 0.02], [u + e * 0.22, v, z + h + 0.08], 0.05); s.round('matteBlack', u + e * w * 0.36 - 0.07, u + e * w * 0.36 + 0.07, v - 0.3, v + 0.3, z, z + 0.08, 0.02); } }
 
-// Three shelves on the back wall, 8 ft long. The bottom one is 2 ft above the handlebars, and the ends stop short of the high window on the side wall. `z` is up from the garage floor.
+// Three shelves on the back wall, 8 ft long. The bottom one is 2 ft above the handlebars. `z` is up from the garage floor.
 export const BIKE_SHELVES = { wide: 8, deep: 4 / 3, shelves: [5.1, 6.7, 8.3] };
 export function bikeShelves(s) {
   const { wide, deep, shelves } = BIKE_SHELVES, [z1, z2, z3] = shelves, mid = 0.72; for (const z of shelves) shelf(s, wide, deep, z, wide / 3);

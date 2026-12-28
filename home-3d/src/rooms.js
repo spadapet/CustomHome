@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, CUBBY, STEAM } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, STUD } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
-import { cubbies } from './mudroom.js';
-import { broom, broomClip, dock, pantry } from './pantry.js';
+import { cubbies, nook } from './mudroom.js';
+import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { steamShower, steamGenerator } from './steam.js';
@@ -83,17 +83,16 @@ function first(B, F, P, o) {
     for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     ceilingCabinets(s, L, 43.85, low, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, low, 2);
     counterRow(s, L, R, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
-    F.box('couch', 43.2, 51.2, 4.3, 6.6, 0.021, 0.05);
   });
 
-  const onCloset = spot(CUBBY - 0.75, P.closet.y[0] - 0.42, REAR); // the broom's place, on the closet's outside wall
-  B.section('pantry', [], () => { pantry(F, spot(0, 9.25, REAR), -55.06, -46.27); broomClip(onCloset); });
-  B.section('broom', [P.closet.y[0]], () => { broom(onCloset); B.use({ kind: 'broom', at: onCloset.X(0, 0.2), z: 0.74, out: [0, -1] }); });
+  const shelves = m - 39.69, hung = spot(-tools(shelves)[2], BACK - 0.04, REAR); // the kitchen end of the pantry shelves, and the broom's place there
+  B.section('pantry', [m], () => { pantry(F, spot(0, BACK, REAR), -55.06, shelves); broomClip(hung); });
+  B.section('broom', [m], () => { broom(hung); B.use({ kind: 'broom', at: hung.X(0, 0.2), z: BROOM, out: [0, -1] }); });
 
-  B.section('mud room', [m, P.closet], () => {
-    cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F, P); F.box('couch', 40.3 - m / 2, 42.9 - m / 2, 12, 17, 0.021, 0.05);
+  B.section('mud room', [m], () => {
+    cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F);
     const west = 39.67 - m; F.art(spot(west, 14.7, RIGHT), 'leaves', 1.7, 2.2, 5.3);
-    const [a, b] = P.closet.x; F.closet((a + b) / 2, P.closet.y[0], FRONT, [[b - a - 2 * PANEL - 0.01, 'long']], { d: 1.65, seed: 11, high: false });
+    nook(F, west, 45.66, BACK + 0.41);
   });
 
   B.section('kids study', [m], () => {
@@ -133,7 +132,7 @@ function first(B, F, P, o) {
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
-  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR))); B.section('bike shelves', [], () => bikeShelves(spot(50.25, 9.83, FRONT, GARAGE_FLOOR)));
+  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => toolWall(spot(32.58, 34.62, RIGHT, GARAGE_FLOOR))); B.section('bike shelves', [], () => bikeShelves(spot(50.25, BACK + STUD, FRONT, GARAGE_FLOOR)));
 }
 
 function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall behind `s`
@@ -155,7 +154,7 @@ function garage(F, spot) {
   }
   mower(spot(40.75, 23.75, RIGHT, g)); shopVac(spot(43.25, 23.45, FRONT, g)); yardTools(spot(40.6, 22.42, FRONT, g)); leafBlower(spot(43.6, 22.42, FRONT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
-  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i * 1.1, 12.88, i % 2 ? FRONT : REAR, g), k, c));
+  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i * 1.1, 11.8, i % 2 ? FRONT : REAR, g), k, c));
 }
 
 // Points are [across, along, up from the tires], for a bike 5'-9" long.

@@ -6,23 +6,24 @@ const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; /
 
 // Painted white shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
 // The first bay, at the outside wall, starts at 3.05 ft so the robot vacuum's dock fits under it and its water tanks can lift out.
-// The last bay has no shelves below 5.35 ft, which leaves room to lift out the vacuum and the wet mop.
+// The last bay, at the kitchen's wall, is wider and has no shelves below 5.35 ft, which leaves room to lift out the vacuum, the wet mop and the broom.
 export function pantry(F, s, u1, u2) {
-  const r = dice(53), n = 4, w = (u2 - u1) / n, open = u2 - w; s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1 + w, open, 0, D - 0.08, 0, 0.16);
-  for (let i = 0; i <= n; i++) { const u = Math.min(u2 - 0.04, Math.max(u1 + 0.04, u1 + i * w)); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
+  const r = dice(53), n = 7, open = u2 - CLEANING, w = (open - u1) / (n - 1), [up, mop] = tools(u2); s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1 + w, open, 0, D - 0.08, 0, 0.16);
+  for (let i = 0; i <= n; i++) { const u = i === n ? u2 - 0.04 : Math.max(u1 + 0.04, u1 + i * w); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
   H.forEach((z, j) => s.box('casing', j < 2 ? u1 + w : u1, j < 4 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
-  F.note('pantry', { long: u2 - u1, bay: w - 0.08, bays: n, deep: D, high: HIGH, shelves: H, robot: H[2] - 0.07, vacuum: H[4] - 0.07 });
+  s.box('casing', open, u2, D - 0.05, D + 0.01, H[4] - 0.13, H[4] - 0.07); // stiffens the long shelf
+  F.note('pantry', { long: u2 - u1, bay: w - 0.08, bays: n - 1, cleaning: CLEANING - 0.12, deep: D, high: HIGH, shelves: H, robot: H[2] - 0.07, vacuum: H[4] - 0.13 });
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
-  const low = [null, sacks, bottles], high = [cereal, chips, oats, pasta];
+  const low = [null, sacks, bottles, produce, null, bottles], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
-    const a = u1 + i * w + 0.12, b = a + w - 0.24, z = H[j], tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
-    if (i === 0 && j === 2) produce(s, a, b, z); else if (j === 0 || j === 5) (j ? high : low)[i](s, a, b, z);
+    const a = u1 + i * w + 0.12, b = (i === n - 1 ? u2 : u1 + (i + 1) * w) - 0.12, z = H[j], food = i === 0 && j === 2 ? produce : j === 0 ? low[i] : j === 5 ? high[i % 4] : null, tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
+    if (food) food(s, a, b, z);
     else if (kind === 'jars') for (let u = a + 0.24; u < b - 0.15; u += 0.45) jar(u, z, 0.5 + Math.floor(r() * 3) * 0.12);
     else if (kind === 'cans') for (let u = a + 0.16; u < b - 0.1; u += 0.3) for (let k = 0; k < (r() > 0.35 ? 2 : 1); k++) { s.rod(['rust', 'moss', 'cream', 'denim'][Math.floor(r() * 4)], u, D * 0.6, z + k * 0.37 + 0.03, z + k * 0.37 + 0.33, 0.128, 14); s.rod('bar', u, D * 0.6, z + k * 0.37, z + k * 0.37 + 0.36, 0.125, 14); }
     else if (kind === 'boxes') for (let u = a; u < b - 0.2;) { const t = 0.2 + r() * 0.35, h = Math.min(tall, 0.6 + r() * 0.4); s.box(['rust', 'cream', 'moss', 'boucle', 'denim', 'leather'][Math.floor(r() * 6)], u, Math.min(b, u + t), 0.25, D - 0.12, z, z + h); u += t + 0.03; }
     else for (const u of [a + 0.45, b - 0.5]) for (let k = 0; k < 6; k++) s.rod(k % 2 ? 'porcelain' : 'crock', u, D * 0.52, z + k * 0.07, z + k * 0.07 + 0.055, 0.4, 24);
   }
-  dock(s, u1 + 0.02 + w / 2); upright(s, open + 0.04 + 0.26 + 0.475); wetMop(s, u2 - 0.08 - 0.26 - 0.5);
+  dock(s, u1 + 0.02 + w / 2); upright(s, up); wetMop(s, mop);
 }
 
 // ---- Food, each kind filling one shelf from `a` to `b` ----
@@ -59,6 +60,9 @@ function chips(s, a, b, z) { spread(a, b, 4).forEach((u, i) => { for (const [v, 
 function oats(s, a, b, z) { spread(a, b, 5).forEach((u) => { s.rod('cream', u, 0.72, z, z + 0.7, 0.21, 24); s.rod('apple', u, 0.72, z + 0.7, z + 0.77, 0.218, 24); label(s, 'Oats', u, 0.16, 0.935, z + 0.34); }); }
 
 // ---- Cleaning ----
+// The last bay's width, and the middles of the upright vacuum, the wet mop and the broom in it, evenly spaced.
+const CLEANING = 3.4, WIDTHS = [0.95, 1, 0.9];
+export function tools(u2) { let u = u2 - CLEANING + 0.04; const gap = (CLEANING - 0.12 - WIDTHS.reduce((a, b) => a + b)) / 4; return WIDTHS.map((w) => { const c = u + gap + w / 2; u += gap + w; return c; }); }
 // Upright wet mop vacuum, 46" tall, 12" wide and 10.5" deep, on its tray.
 function wetMop(s, u) {
   s.name('wetMop', u - 0.5, u + 0.5, 0.05, 0.97, 0, 3.84); const v = 0.5; s.round('charcoal', u - 0.5, u + 0.5, v - 0.42, v + 0.455, 0.01, 0.1, 0.03);
@@ -95,13 +99,14 @@ export function dock(s, u, name = 'robot') {
   s.lathe('dark', u, v, 0.05, [[0.001, 0], [r - 0.04, 0], [r, 0.03], [r, 0.15], [r - 0.02, 0.175], [0.001, 0.175]], 48); s.lathe('blackGlass', u, v, 0.225, [[0.001, 0], [r - 0.03, 0], [r - 0.035, 0.026], [r - 0.07, 0.036], [0.001, 0.036]], 48);
   for (const k of [0, 1]) s.rod('bar', u, v + 0.28 + k * 0.06, 0.258, 0.2635, 0.017, 16); s.round('blackGlass', u - 0.13, u + 0.13, v + r - 0.08, v + r + 0.006, 0.1, 0.18, 0.012); s.box('bar', u - 0.1, u - 0.05, v + r, v + r + 0.009, 0.125, 0.145);
 }
-// Corn broom, hanging with its bristles just above the baseboard.
+// Corn broom, hanging from its clip with its bristles at `BROOM`.
+export const BROOM = 0.5;
 export function broom(s) {
-  const v = 0.2, z = 0.74; s.lathe('straw', 0, v, z, [[0.001, 0], [0.45, 0], [0.4, 0.45], [0.34, 0.75], [0.2, 0.98], [0.07, 1.12], [0.001, 1.12]], 28, 0.36);
+  const v = 0.2, z = BROOM; s.lathe('straw', 0, v, z, [[0.001, 0], [0.45, 0], [0.4, 0.45], [0.34, 0.75], [0.2, 0.98], [0.07, 1.12], [0.001, 1.12]], 28, 0.36);
   for (let i = -5; i <= 5; i++) { const k = i / 5, d = (r) => v + 0.36 * r * Math.sqrt(1 - (k * 0.94) ** 2) + 0.002; s.beam('slat', [k * 0.94 * 0.45, d(0.45), z], [k * 0.94 * 0.34, d(0.34), z + 0.75], 0.012); }
   for (const [y, r] of [[0.55, 0.386], [0.68, 0.36]]) s.lathe('apple', 0, v, z + y, [[r - 0.02, 0], [r + 0.008, 0], [r + 0.002, 0.03], [r - 0.02, 0.03]], 28, 0.37); s.rod('apple', 0, v, z + 1.06, z + 1.2, 0.062, 14);
   s.rod('walnut', 0, v, z + 1.1, z + 4.55, 0.042, 12); s.ball('walnut', 0, v, z + 4.55, 0.043);
 }
 export function broomClip(s) {
-  s.round('bronze', -0.13, 0.13, 0, 0.04, 4.82, 5.06, 0.02); for (const k of [-1, 1]) s.beam('bronze', [k * 0.065, 0.03, 4.94], [k * 0.065, 0.25, 4.94], 0.035);
+  s.round('bronze', -0.13, 0.13, 0, 0.04, BROOM + 4.08, BROOM + 4.32, 0.02); for (const k of [-1, 1]) s.beam('bronze', [k * 0.065, 0.03, BROOM + 4.2], [k * 0.065, 0.25, BROOM + 4.2], 0.035);
 }

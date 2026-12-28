@@ -105,13 +105,13 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | --- | --- |
 | First floor living area | 1994 sq ft |
 | Second floor living area | 1983 sq ft |
-| Finished basement | 1543 sq ft |
+| Finished basement | 1532 sq ft |
 | Unfinished basement | 343 sq ft |
 | Windows on the first floor, second floor and in the basement | 23, 23, 4 |
-| Hardwood | 3168 sq ft |
+| Hardwood | 3158 sq ft |
 | Bathroom tile | 419 sq ft |
-| Other tile | 187 sq ft |
-| Luxury vinyl in the basement | 1487 sq ft |
+| Other tile | 188 sq ft |
+| Luxury vinyl in the basement | 1477 sq ft |
 
 <!-- /data -->
 
@@ -217,7 +217,7 @@ number is a stand-in; the real one is typed in the page and never saved in the p
 
 - `m = (mud - 72) / 12`, `d = m + dine / 12`, `sink = m + dine / 24`, all in feet. By default all three are 0, as drawn.
 - The wall between kitchen and mud room is at x 39.25 - m to 39.67 - m. The kitchen's island, cooktop and tall
-  cabinets move with it. The prep kitchen and the mud room get wider by m, the mud room closet too.
+  cabinets move with it. The prep kitchen, its pantry shelves and the mud room get wider by m, and so does the rod for jackets.
 - The dining bump-out is at x 16.5 - d to 31.67 - d. The family room loses that width, and its rear window moves
   left with it by up to 1.5 ft, then gets narrower. The patio doors move with the bump-out.
 - The kitchen sink and its window stay centered on their counter, so they move by `sink`.
@@ -230,9 +230,8 @@ Room sizes that change:
 | `mud` in inches | 72 | 78 | 84 | 96 |
 | --- | --- | --- | --- | --- |
 | FAMILY ROOM | 16'-2" x 21'-0" | 15'-8" x 21'-0" | 15'-2" x 21'-0" | 14'-2" x 21'-0" |
-| PANTRY / PREP | 15'-5" x 8'-4" | 15'-11" x 8'-4" | 16'-5" x 8'-4" | 17'-5" x 8'-4" |
-| MUD ROOM | 6'-0" x 10'-9" | 6'-6" x 10'-9" | 7'-0" x 10'-9" | 8'-0" x 10'-9" |
-| CLOSET | 6'-0" x 2'-1" | 6'-6" x 2'-1" | 7'-0" x 2'-1" | 8'-0" x 2'-1" |
+| PANTRY / PREP | 15'-5" x 7'-3" | 15'-11" x 7'-3" | 16'-5" x 7'-3" | 17'-5" x 7'-3" |
+| MUD ROOM | 6'-0" x 13'-3" | 6'-6" x 13'-3" | 7'-0" x 13'-3" | 8'-0" x 13'-3" |
 
 | `dine` in inches | 0 | 6 | 18 | 36 |
 | --- | --- | --- | --- | --- |
@@ -255,9 +254,8 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 | Family room | FAMILY ROOM | 8, 12.5 | 16'-2" | 20'-11" | 338 sq ft | 16'-2" x 21'-0" |
 | Dining area | DINING | 24, 1.4 | 14'-0" | 23'-5" | 256 sq ft | 14'-0" wide |
 | Kitchen | KITCHEN | 34, 11 | 12'-1" | 20'-11" | 245 sq ft | 12'-1" x 20'-11" |
-| Prep kitchen and pantry | PANTRY / PREP | 47, 5.5 | 15'-5" | 8'-4" | 121 sq ft | 15'-5" x 8'-4" |
-| Mud room | MUD ROOM | 42.6, 14.5 | 6'-0" | 10'-9" | 56 sq ft | 6'-0" x 10'-9" |
-| Mud room closet | CLOSET | 42.66, 9.6 | 6'-0" | 2'-1" | 13 sq ft | 6'-0" x 2'-1" |
+| Prep kitchen and pantry | PANTRY / PREP | 47, 5 | 15'-5" | 7'-3" | 112 sq ft | 15'-5" x 7'-3" |
+| Mud room | MUD ROOM | 42.6, 14.5 | 6'-0" | 13'-3" | 71 sq ft | 6'-0" x 13'-3" |
 | Kids study | KIDS STUDY | 26, 25 | 12'-0" | 9'-1" | 103 sq ft | 12'-0" x 9'-1" |
 | Guest bath | BATH | 26, 32.2 | 8'-7" | 5'-2" | 44 sq ft | 12'-0" x 5'-4" |
 | Guest toilet room | Guest toilet room |  | 3'-0" | 5'-2" | 16 sq ft | none |
@@ -268,7 +266,7 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 | Foyer and hall | FOYER | 16.6, 46.5 | 6'-0" | 29'-3" | 320 sq ft | 6'-0" wide |
 | Powder room | PWDR | 3.9, 35.6 | 6'-1" | 6'-0" | 37 sq ft | 6'-1" x 6'-0" |
 | Coat closet | CLOSET | 10.6, 32.3 | 6'-1" | 2'-3" | 14 sq ft | 6'-1" x 2'-3" |
-| Garage | GARAGE | 44, 31 | 22'-6" | 23'-7 1/2" | 651 sq ft | 22'-6" x 23'-8" |
+| Garage | GARAGE | 44, 31 | 22'-6" | 23'-7 1/2" | 661 sq ft | 22'-6" x 23'-8" |
 
 ### Second floor
 
@@ -302,7 +300,7 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 | Rec room | REC ROOM | 23, 13 | 31'-1" | 39'-1 1/2" | 1048 sq ft | 31'-1" x 39'-2" |
 | Game area | GAME AREA | 24, 0.6 | 13'-11 1/2" | 5'-0" | 70 sq ft | 14'-0" wide |
 | Bedroom 5 | BEDROOM 5 | 38.9, 11 | 13'-1" | 20'-7" | 270 sq ft | 13'-1" x 20'-7" |
-| Bedroom 5 closet | WIC | 50.5, 5 | 9'-2" | 8'-1" | 74 sq ft | 9'-2" x 8'-1" |
+| Bedroom 5 closet | WIC | 50.5, 4.5 | 9'-2" | 7'-0" | 64 sq ft | 9'-2" x 7'-0" |
 | Bath 5 | BATH 5 | 4, 35.8 | 6'-2" | 8'-4 1/2" | 52 sq ft | 6'-2" x 8'-5" |
 | Closet under the stairs | CLOSET | 9.8, 29 | 11'-2" | 4'-6" | 100 sq ft | 4'-6" x 4'-6" |
 | Storage and furnace room | STORAGE / FURNACE | 18, 46 | 31'-1" | 10'-7 1/2" | 330 sq ft | 31'-1" x 10'-7" |
@@ -343,14 +341,14 @@ above it, and each floor's wall has its part of the hole.
 | 0E4 | 16.5 to 31.67 | -4.67 to -4.09 | outer, faces the rear; concrete, no brick |
 | 0S5 | 31.09 to 31.67 | -4.67 to 0.91 | outer, faces right; concrete, no brick; e1 -0.91 |
 | 0E6 | 31.09 to 55.66 | 0.33 to 0.91 | outer, faces the rear; concrete, no brick; e0 -0.92 |
-| 0S7 | 55.08 to 55.66 | 0.33 to 9.58 | outer, faces right; concrete, no brick |
-| 0W8 | 45.5 to 55.66 | 9 to 9.58 | outer, faces the front; concrete, no brick; e0 -0.58 |
-| 0S9 | 45.5 to 46.08 | 9 to 22.08 | outer, faces right; concrete, no brick; e0 -0.58 |
+| 0S7 | 55.08 to 55.66 | 0.33 to 8.5 | outer, faces right; concrete, no brick |
+| 0W8 | 45.5 to 55.66 | 7.92 to 8.5 | outer, faces the front; concrete, no brick; e0 -0.58 |
+| 0S9 | 45.5 to 46.08 | 7.92 to 22.08 | outer, faces right; concrete, no brick; e0 -0.58 |
 | 0W10 | 32 to 46.08 | 21.5 to 22.08 | outer, faces the front; concrete, no brick; e0 -0.58 |
 | 0S11 | 32 to 32.58 | 21.5 to 51.66 | outer, faces right; concrete, no brick; e0 -0.58 |
 | 0W12 | 0.34 to 32.58 | 51.08 to 51.66 | outer, faces the front; concrete, no brick |
 | 0i1 | 32 to 32.41 | 0.91 to 21.5 |  |
-| 0i2 | 45.5 to 45.92 | 0.91 to 9 |  |
+| 0i2 | 45.5 to 45.92 | 0.91 to 7.92 |  |
 | 0i3 | 0.92 to 11.58 | 21.5 to 21.91 |  |
 | 0i4 | 4.91 to 12.5 | 26.41 to 26.74 |  |
 | 0i5 | 12.1 to 12.5 | 26.74 to 31.25 |  |
@@ -373,31 +371,30 @@ above it, and each floor's wall has its part of the hole.
 | 1S9 | 32 to 32.58 | 46.66 to 51.66 | outer, faces right; brick or siding; e0 -0.34 |
 | 1W10 | 0.34 to 32.58 | 51.08 to 51.66 | outer, faces the front; brick or siding |
 | 1i1 | 39.25 to 39.67 | 0.91 to 21.84 |  |
-| 1i2 | 46.25 to 55.08 | 9.25 to 9.83 |  |
+| 1i2 | 46.25 to 55.08 | 8.17 to 8.75 |  |
 | 1i3 | 39.67 to 46.25 | 8.17 to 8.58 |  |
-| 1i4 | 39.67 to 45.66 | 10.67 to 11.08 |  |
-| 1i5 | 45.66 to 46.25 | 8.17 to 18.17 |  |
-| 1i6 | 43.66 to 46.25 | 17.75 to 18.17 |  |
-| 1i7 | 43.66 to 44.08 | 18.17 to 22.42 |  |
-| 1i8 | 29.83 to 46.25 | 21.84 to 22.42 |  |
-| 1i9 | 29.83 to 30.25 | 19.34 to 22.25 |  |
-| 1i10 | 19.58 to 30.25 | 19.34 to 19.75 |  |
-| 1i11 | 19.58 to 20 | 19.34 to 51.08 |  |
-| 1i12 | 32 to 32.58 | 21.84 to 46.66 |  |
-| 1i13 | 20 to 32 | 28.84 to 29.25 |  |
-| 1i14 | 23 to 23.42 | 29.25 to 31 |  |
-| 1i15 | 28.58 to 29 | 29.25 to 34.42 |  |
-| 1i16 | 20 to 32 | 34.42 to 34.83 |  |
-| 1i17 | 23 to 23.42 | 34.83 to 38.26 |  |
-| 1i18 | 20 to 23.42 | 37.83 to 38.26 |  |
-| 1i19 | 27.08 to 27.5 | 34.83 to 40.26 |  |
-| 1i20 | 27.08 to 32 | 39.83 to 40.26 |  |
-| 1i21 | 0.92 to 13.92 | 31.25 to 31.66 |  |
-| 1i22 | 7 to 7.42 | 31.66 to 37.67 |  |
-| 1i23 | 7.42 to 13.92 | 33.91 to 34.34 |  |
-| 1i24 | 13.5 to 13.92 | 31.25 to 34.34 |  |
-| 1i25 | 0.92 to 13.58 | 37.67 to 38.08 |  |
-| 1i26 | 13.17 to 13.58 | 37.67 to 51.08 |  |
+| 1i4 | 45.66 to 46.25 | 8.17 to 18.17 |  |
+| 1i5 | 43.66 to 46.25 | 17.75 to 18.17 |  |
+| 1i6 | 43.66 to 44.08 | 18.17 to 22.42 |  |
+| 1i7 | 29.83 to 46.25 | 21.84 to 22.42 |  |
+| 1i8 | 29.83 to 30.25 | 19.34 to 22.25 |  |
+| 1i9 | 19.58 to 30.25 | 19.34 to 19.75 |  |
+| 1i10 | 19.58 to 20 | 19.34 to 51.08 |  |
+| 1i11 | 32 to 32.58 | 21.84 to 46.66 |  |
+| 1i12 | 20 to 32 | 28.84 to 29.25 |  |
+| 1i13 | 23 to 23.42 | 29.25 to 31 |  |
+| 1i14 | 28.58 to 29 | 29.25 to 34.42 |  |
+| 1i15 | 20 to 32 | 34.42 to 34.83 |  |
+| 1i16 | 23 to 23.42 | 34.83 to 38.26 |  |
+| 1i17 | 20 to 23.42 | 37.83 to 38.26 |  |
+| 1i18 | 27.08 to 27.5 | 34.83 to 40.26 |  |
+| 1i19 | 27.08 to 32 | 39.83 to 40.26 |  |
+| 1i20 | 0.92 to 13.92 | 31.25 to 31.66 |  |
+| 1i21 | 7 to 7.42 | 31.66 to 37.67 |  |
+| 1i22 | 7.42 to 13.92 | 33.91 to 34.34 |  |
+| 1i23 | 13.5 to 13.92 | 31.25 to 34.34 |  |
+| 1i24 | 0.92 to 13.58 | 37.67 to 38.08 |  |
+| 1i25 | 13.17 to 13.58 | 37.67 to 51.08 |  |
 
 ### Second floor
 
@@ -497,7 +494,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1E6 | window | x 32.21 to 38.54 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
 | 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
-| 1S7 | window | y 4.15 to 7.15 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
+| 1S7 | window | y 3.45 to 6.45 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 45 to 54 | 9'-0" | -1.9 | 6.1 |  |
@@ -506,18 +503,17 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 panes, fixed |
 | 1i1 | open doorway | y 3.33 to 6 | 2'-8" | 0 | 8 |  |
 | 1i1 | open doorway | y 16.33 to 19 | 2'-8" | 0 | 8 |  |
-| 1i4 | door | x 40 to 42.66 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
-| 1i7 | door | y 18.5 to 21.5 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the left |
-| 1i10 | open doorway | x 23 to 26.84 | 3'-10" | 0 | 8 |  |
-| 1i11 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
-| 1i11 | door | y 38.59 to 41.26 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
-| 1i15 | pocket door | y 31.8 to 34.13 | 2'-4" | 0 | 8 | slides into the wall toward the rear end |
-| 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
-| 1i17 | double door | y 35.17 to 37.5 | 2'-4" | 0 | 8 | opens toward the right |
-| 1i20 | door | x 27.8 to 30.3 | 2'-6" | 0 | 8 | hinge at the right end; opens toward the front |
-| 1i22 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
-| 1i23 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
-| 1i26 | double door | y 41.91 to 47.25 | 5'-4" | 0 | 8 | opens toward the left; glass |
+| 1i6 | door | y 18.5 to 21.5 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the left |
+| 1i9 | open doorway | x 23 to 26.84 | 3'-10" | 0 | 8 |  |
+| 1i10 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
+| 1i10 | door | y 38.59 to 41.26 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
+| 1i14 | pocket door | y 31.8 to 34.13 | 2'-4" | 0 | 8 | slides into the wall toward the rear end |
+| 1i15 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
+| 1i16 | double door | y 35.17 to 37.5 | 2'-4" | 0 | 8 | opens toward the right |
+| 1i19 | door | x 27.8 to 30.3 | 2'-6" | 0 | 8 | hinge at the right end; opens toward the front |
+| 1i21 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
+| 1i22 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
+| 1i25 | double door | y 41.91 to 47.25 | 5'-4" | 0 | 8 | opens toward the left; glass |
 
 ### Second floor
 
@@ -698,7 +694,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **`sideEgress` turned on**
 
 - Out: Basement, window at x 36.7 to 40.8 in the wall at y 0.33 to 0.91, z 3.5 to 8 (2 side by side; cranks open: 1 and 2)
-- Out: Basement, inner wall x 45.5 to 45.92, y 0.91 to 9
+- Out: Basement, inner wall x 45.5 to 45.92, y 0.91 to 7.92
 - Out: Basement, door at y 3.8 to 6.47 in the wall at x 45.5 to 45.92, z 0 to 8 (hinge at the rear end; opens toward the right)
 - In: Basement, window at y 2.9 to 7 in the wall at x 55.08 to 55.66, z 3.5 to 8 (2 side by side; cranks open: 1 and 2)
 - In: Basement, inner wall x 32.41 to 45.5, y 16.4 to 16.82
@@ -716,7 +712,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **Floors**
 
 - Golden oak in 7.5" boards, running from front to back, on both floors. The powder room too.
-- Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.42; mud room and its closet.
+- Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.42; the whole mud room.
 - Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 12.07, 55.08, 20.92; Bath 4
   0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 26.08,
   55.08, 32.25.
@@ -815,7 +811,7 @@ thirds of its width and at y -5; the walks that meet it are pavers. Table, chair
 **Deck option:** over the garage, x 32.92 to 55.66 and y 33.17 to 41, concrete at z 10.17 with a curb to 10.77 and a 3 ft
 rail, empty. A glass door from the upstairs hall leads to it, at x 33.55 to 36.55 instead of the window there.
 
-**Garage:** floor at z -1.9, with a storage area behind it (x 46.25 to 55.08, from y 9.83). The doors are at x 34.91 to 43.92 and 45 to 54,
+**Garage:** floor at z -1.9, with a storage area behind it (x 46.25 to 55.08, from y 8.75). The doors are at x 34.91 to 43.92 and 45 to 54,
 in the front wall at y 46.66 to 47. No windows, as drawn.
 
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
@@ -937,12 +933,12 @@ covers the walls of the kitchen from counter to ceiling.
 - Sink with the same faucet as the kitchen, soap pump at its left and a hot and cold drinking water tap at its right.
 - On the counter, close to the wall: left corner blender, air fryer, rice cooker; right corner stand mixer, then toaster.
 
-**Pantry:** white shelves 1.1 ft deep on the wall across from the counter, x 46.27 to 55.06, in four bays of about 26".
+**Pantry:** white shelves 1.1 ft deep along the whole wall across from the counter, x 39.69 to 55.06, in six equal bays of about 24" and a wider one for
+cleaning at the kitchen's end. The wall behind them is one straight line, y 8.17, shared with the garage and the mud room.
 
 - Shelves at 0.2, 1.75, 3.05, 4.2, 5.35, 6.5 and 7.5 ft; the highest stays empty.
 - The bay at the outside wall is open below 3.05 ft for the robot vacuum's dock (15" x 18.7" x 19.2").
-- The bay beside the mud room closet is open below 5.35 ft for an upright vacuum and a wet mop, with room to lift them out.
-- A corn broom hangs on the closet's outside wall.
+- The last bay, 3.4 ft wide, is open below 5.22 ft for an upright vacuum, a wet mop and a corn broom on a clip, side by side with about 1 1/4" between them and room to lift them out.
 
 **Mud room** (72" wide)
 
@@ -951,7 +947,8 @@ covers the walls of the kitchen from counter to ceiling.
 - Four cubbies of the same width. Each has a jacket and a backpack on hooks on both
   side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
 - At the garage door end an 18" shelving tower with three chrome pull-out baskets for socks (1.62 ft), gloves (2.48) and hats (3.34).
-- A closet at the rear end, x 39.67 to 45.66 and y 8.58 to 10.67.
+- No closet. In the rear left corner, against the kitchen's wall, a stack of fixed white shelves to the ceiling, 21" wide inside and 16" deep, for drawers the owner will add.
+- Beside it, along the rear wall, a bronze rod for jackets 68" up and 9" from the wall, 4 ft long, up to the other wall. The cubbies' end is about 2.5 ft in front of the wall. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
@@ -1038,7 +1035,7 @@ Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for
   The middle stays open. The card table is in the game area under the dining bump-out.
 - **Sewing table** 4.1 by 2 ft at y 37.9, with a pegboard above, a chair and a dress form. **Haircut station** at y 30: mirror 2.5 ft wide, a
   shelf 3.9 ft wide under it, two lamps, barber chair 3 ft from the wall.
-- **Bedroom 5:** queen bed, desk, love seat, closet x 45.92 to 55.08 and y 0.91 to 9 in the rear right corner.
+- **Bedroom 5:** queen bed, desk, love seat, closet x 45.92 to 55.08 and y 0.91 to 7.92 in the rear right corner.
 - **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, shower, vanity with the sink off to one side.
 - **Storage and furnace room:** concrete, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
   outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
@@ -1072,8 +1069,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Counter along the rear wall, with cabinets under and over it | 39.69 to 55.06 | 0.93 to 3.14 | 0 to 8.96 | front |  |
-| Broom, on a clip on the outside of the mud room closet | 42.44 to 43.34 | 7.79 to 8.16 | 0.74 to 5.33 | rear |  |
-| Pantry shelves in four bays | 46.27 to 55.06 | 7.64 to 9.25 | 0 to 8.96 | rear |  |
+| Broom, on a clip in the pantry shelves | 39.88 to 40.78 | 7.76 to 8.13 | 0.5 to 5.09 | rear |  |
+| Pantry shelves along the whole wall, in seven bays | 39.69 to 55.11 | 6.56 to 8.17 | 0 to 8.96 | rear |  |
 
 **Mud room**
 
@@ -1081,12 +1078,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Cubbies, bench and shelving tower | 43.61 to 45.64 | 11.05 to 17.67 | 0 to 8.98 | left |  |
 | Picture | 39.68 to 39.78 | 13.85 to 15.55 | 4.2 to 6.4 | right | leaves, 1'-8 1/2" x 2'-2 1/2", middle 5'-3 1/2" up |
-
-**Mud room closet**
-
-| Piece | x | y | Height above the floor | Faces | Details |
-| --- | --- | --- | --- | --- | --- |
-| Closet shelving | 39.68 to 45.66 | 8.58 to 10.23 | 0 to 8.98 | front | in order from the left as you face it: 68 3/4" long hanging; 19 3/4" deep |
+| Closet shelving | 39.67 to 41.67 | 8.58 to 9.91 | 0 to 8.98 | front | in order from the left as you face it: 21" open shelves; 16" deep |
+| Rod with jackets | 41.67 to 45.66 | 8.63 to 10.03 | 2.76 to 5.77 | front |  |
 
 **Kids study**
 
@@ -1191,13 +1184,13 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Shop vac | 42.55 to 44.27 | 22.73 to 24.61 | -1.9 to 0.55 | front |  |
 | Hanging rail with rakes and a snow shovel | 38.74 to 42.51 | 22.43 to 22.92 | -0.4 to 5.62 | front |  |
 | Leaf blower, hung up | 43.25 to 43.95 | 22.43 to 23.32 | 0.7 to 4 | front |  |
-| Bike, adult | 53.38 to 55.02 | 10.01 to 15.75 | -1.91 to 1.25 | rear |  |
-| Bike, teenager | 52.36 to 53.84 | 10.3 to 15.46 | -1.91 to 0.94 | front |  |
-| Bike, adult | 51.18 to 52.82 | 10.01 to 15.75 | -1.91 to 1.25 | rear |  |
-| Bike, teenager | 50.16 to 51.64 | 10.3 to 15.46 | -1.91 to 0.94 | front |  |
-| Bike, teenager | 49.06 to 50.54 | 10.3 to 15.46 | -1.91 to 0.94 | rear |  |
+| Bike, adult | 53.38 to 55.02 | 8.93 to 14.67 | -1.91 to 1.25 | rear |  |
+| Bike, teenager | 52.36 to 53.84 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
+| Bike, adult | 51.18 to 52.82 | 8.93 to 14.67 | -1.91 to 1.25 | rear |  |
+| Bike, teenager | 50.16 to 51.64 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
+| Bike, teenager | 49.06 to 50.54 | 9.22 to 14.38 | -1.91 to 0.94 | rear |  |
 | Five pegboards with two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.36 | right |  |
-| Three high shelves over the bikes | 46.25 to 54.25 | 9.83 to 11.19 | 2.35 to 7.99 | front |  |
+| Three high shelves over the bikes | 46.25 to 54.25 | 8.75 to 10.11 | 2.35 to 7.99 | front |  |
 
 ### Second floor
 
@@ -1447,9 +1440,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Closet shelving | 45.92 to 50.8 | 0.92 to 2.36 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets, 30" long hanging for dresses; 16" deep, rod at 68" |
 | Closet corner, open L shape | 50.8 to 55.08 | 0.92 to 3.51 | 0 to 8.98 | front | shelves 51 1/4" along its own wall and 31 1/4" along the next; double hanging; 16" deep |
-| Closet shelving | 53.63 to 55.08 | 3.51 to 6.4 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" long hanging for dresses; 16" deep, rod at 68" |
-| Closet corner, open L shape | 50.77 to 55.08 | 6.4 to 9 | 0 to 8.98 | rear | shelves 51 1/4" along its own wall and 31 1/4" along the next; double hanging; 16" deep |
-| Closet shelving | 48.3 to 50.8 | 7.67 to 9 | 0 to 8.98 | rear | in order from the left as you face it: 27" shoe shelves; 16" deep |
+| Closet shelving | 53.67 to 55.08 | 3.51 to 5.32 | 0 to 8.98 | left | in order from the left as you face it: 18 3/4" long hanging for dresses; 16" deep, rod at 68" |
+| Closet corner, open L shape | 50.77 to 55.08 | 5.32 to 7.92 | 0 to 8.98 | rear | shelves 51 1/4" along its own wall and 31 1/4" along the next; double hanging; 16" deep |
+| Closet shelving | 48.3 to 50.8 | 6.59 to 7.92 | 0 to 8.98 | rear | in order from the left as you face it: 27" shoe shelves; 16" deep |
 
 **Bath 5**
 
@@ -1519,7 +1512,7 @@ With `sideEgress` on:
 | Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
 | Picture | 38.85 to 41.75 | 0.92 to 1.02 | 5.25 to 7.15 | front | sea, 2'-11" x 1'-11", middle 6'-2 1/2" up |
 | Bench | 38.3 to 42.3 | 7.85 to 9.25 | 0 to 1.6 | rear | 4'-0" wide |
-| Love seat | 47.38 to 51.82 | 6.22 to 9 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
+| Love seat | 47.38 to 51.82 | 5.14 to 7.92 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
 | Picture | 48.6 to 50.6 | 0.92 to 1.02 | 4.3 to 6.3 | front | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
@@ -1556,9 +1549,9 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `blender` | Breville Super Q Blender | https://www.breville.com/en-us/product/bbl920 | 39.67 to 40.47 | 0.92 to 1.91 | 2.94 to 4.56 |
 | `airFryer` | Ninja AF101 Air fryer | https://www.sharkninja.ca/ninja-air-fryer/AF101C.html | 40.49 to 41.53 | 0.92 to 2.17 | 2.94 to 4.17 |
 | `riceCooker` | Zojirushi NS-ZCC10 Rice cooker | https://store.zojirushi.com/products/nszcc | 41.54 to 42.5 | 0.92 to 2.13 | 2.94 to 3.74 |
-| `robot` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 53.26 to 54.63 | 7.58 to 9.26 | -0.06 to 1.66 |
-| `vacuum` | Shark Navigator Lift-Away Vacuum | https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html | 47.15 to 48.23 | 7.88 to 9.26 | -0.06 to 3.86 |
-| `wetMop` | Bissell CrossWave Wet mop vacuum | https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html | 46.55 to 47.67 | 8.22 to 9.26 | -0.06 to 3.9 |
+| `robot` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 53.36 to 54.73 | 6.5 to 8.18 | -0.06 to 1.66 |
+| `vacuum` | Shark Navigator Lift-Away Vacuum | https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html | 41.93 to 43.01 | 6.8 to 8.18 | -0.06 to 3.86 |
+| `wetMop` | Bissell CrossWave Wet mop vacuum | https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html | 40.82 to 41.95 | 7.14 to 8.18 | -0.06 to 3.9 |
 | `washer` | Bosch WGB24600UC Washer | https://www.bosch-home.com/us/en/product/WGB24600UC | 20.19 to 22.9 | 35.15 to 37.51 | -0.01 to 3.26 |
 | `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 20.19 to 22.9 | 35.15 to 37.51 | 3.21 to 6.48 |
 | `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.72 to 47.16 | 29.21 to 32.14 | 10.26 to 13.64 |

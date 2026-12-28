@@ -7,9 +7,9 @@ Check the source when a number matters; it wins over this page.
 - Constants: `FLOOR2` about 10.27, `CEIL` 9, `PLATE2` about 19.27, `GRADE` -2,
   `GARAGE_FLOOR` -1.9, `PORCHES` -0.5 and `FLUSH` -0.04 (tops of the porches), `HEEL` 0.51 (roof edge above the wall), `BAYS` (how far
   the front gables stand out), `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
-  to 56, front wall y 52, garage front y 47, porch to y 57.
+  to 56, front wall y 52, garage front y 47, porch to y 57. `BACK` is the pantry's side of the wall it shares with the garage and mud room; the basement wall below follows it.
 - `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
-  `bay3, bay4, bay5` (front gables), `porch` and `porch0`, `garage`, `closet`, `living`, `windows` and
+  `bay3, bay4, bay5` (front gables), `porch` and `porch0`, `garage`, `living`, `windows` and
   offsets: `m` is how far the mud room wall moved, `d` the dining room, `sink`
   the kitchen sink, `dz` is -1 when the dining room is deeper, `push` is 1 when
   bedroom 2's rear wall is moved back (`deepBed2`), `bath2` is the front wall of its bath, `flip` is true with the
@@ -162,7 +162,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   repeatable variety. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end.
 - `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and its ceiling is in the group `lids`.
-- `mudroom.js`: `cubbies(s, side, F, P)` draws the whole mud room wall. `u` is the plan's y
+- `mudroom.js`: `nook(F, west, east, back)` draws the shelves and the rod for jackets, and `cubbies(s, side, F)` the whole cubby wall. `u` is the plan's y
   and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes and wire baskets are local.
 - `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.
 - `vehicles.js`: `body()` makes a car from curves by distance from the nose

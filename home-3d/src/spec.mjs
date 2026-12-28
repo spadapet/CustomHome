@@ -90,8 +90,8 @@ function optionChanges(base) {
 const SPOTS = {
   'dining room': ['Dining table, 6 ft x 3\'-4", with a slim brass light over it'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
-  pantry: ['Pantry shelves in four bays'],
-  'mud room': ['Cubbies, bench and shelving tower', ...Array(8).fill(null)],
+  pantry: ['Pantry shelves along the whole wall, in seven bays'],
+  'mud room': ['Cubbies, bench and shelving tower', ...Array(8).fill(null), 'Rod with jackets'],
   'kids study': ['Blackboard', 'Round rug with a floor cushion'],
   library: ['Elliptical trainer'],
   foyer: ['Three wall frames', 'Two-tier drum light'],
@@ -151,7 +151,7 @@ function named(furniture) {
   for (const p of furniture) {
     if (p.kind === 'wovenShade') continue; // on most windows, described in the text
     let name, note = '';
-    if (p.kind === 'spot') { const i = (seen[p.section] = (seen[p.section] ?? -1) + 1); name = p.section ? SPOTS[p.section]?.[i] : 'Broom, on a clip on the outside of the mud room closet'; if (name === null) continue; name ??= OTHER; }
+    if (p.kind === 'spot') { const i = (seen[p.section] = (seen[p.section] ?? -1) + 1); name = p.section ? SPOTS[p.section]?.[i] : 'Broom, on a clip in the pantry shelves'; if (name === null) continue; name ??= OTHER; }
     else [name, note] = DETAILS[p.kind](p.args);
     const turn = p.turn ?? (p.kind === 'swivel' ? Math.PI / 2 - p.args[3] : NO_FACE.includes(p.kind) ? null : p.args[2]);
     out.push({ ...p, name, note, face: turn === null || turn === undefined ? '' : faces(turn) });
