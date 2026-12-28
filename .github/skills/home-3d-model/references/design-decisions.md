@@ -373,6 +373,8 @@ grids and the tall master bath window.
 - **Second floor layout:** as in the 12.27.26 plan: angled master bedroom door, square front corners in Bedrooms 3 and 4, a rectangular laundry with its machines
   under the front window. Bedroom doors are 2'-8" wide; only the laundry and mechanical room have 3 ft doors.
 - **Guest laundry:** 3 ft x 3 ft inside, as the owner asked (the plan draws 3'-4" x 3'-10"). The left and bath walls stayed, and the opening is 28" so its trim fits.
+- **Guest closet:** 5 ft deep, as the owner asked (it was 3'-10"), with the depth taken from the guest room, so the hall and the bath door stay as they are. Its door is 2'-6" wide
+  at the left end of the wall, so that it opens out, as the owner wants for all closets, 3" clear of the nightstand. The shelves are on the back and right walls.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.

@@ -108,7 +108,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Finished basement | 1543 sq ft |
 | Unfinished basement | 343 sq ft |
 | Windows on the first floor, second floor and in the basement | 23, 23, 4 |
-| Hardwood | 3169 sq ft |
+| Hardwood | 3168 sq ft |
 | Bathroom tile | 419 sq ft |
 | Other tile | 187 sq ft |
 | Luxury vinyl in the basement | 1487 sq ft |
@@ -243,8 +243,8 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 | Kids study | KIDS STUDY | 26, 25 | 12'-0" | 9'-1" | 103 sq ft | 12'-0" x 9'-1" |
 | Guest bath | BATH | 26, 32.2 | 8'-7" | 5'-2" | 44 sq ft | 12'-0" x 5'-4" |
 | Guest toilet room | Guest toilet room |  | 3'-0" | 5'-2" | 16 sq ft | none |
-| Guest room | GUEST ROOM | 26, 45 | 12'-0" | 12'-0" | 162 sq ft | 12'-0" x 12'-0" |
-| Guest room closet | WIC | 29.8, 37 | 4'-6" | 3'-10" | 17 sq ft | 4'-6" x 3'-8" |
+| Guest room | GUEST ROOM | 26, 45 | 12'-0" | 10'-10" | 156 sq ft | 12'-0" x 10'-10" |
+| Guest room closet | WIC | 29.8, 37.3 | 4'-6" | 5'-0" | 23 sq ft | 4'-6" x 5'-0" |
 | Guest washer and dryer | W/D | 21.5, 36.3 | 3'-0" | 3'-0" | 9 sq ft | 3'-0" x 3'-0" |
 | Library | LIBRARY | 6.6, 44.5 | 12'-3" | 13'-0" | 159 sq ft | 12'-3" x 13'-0" |
 | Foyer and hall | FOYER | 16.6, 46.5 | 6'-0" | 29'-3" | 320 sq ft | 6'-0" wide |
@@ -372,8 +372,8 @@ above it, and each floor's wall has its part of the hole.
 | 1i16 | 20 to 32 | 34.42 to 34.83 |  |
 | 1i17 | 23 to 23.42 | 34.83 to 38.26 |  |
 | 1i18 | 20 to 23.42 | 37.83 to 38.26 |  |
-| 1i19 | 27.08 to 27.5 | 34.83 to 39.09 |  |
-| 1i20 | 27.08 to 32 | 38.66 to 39.09 |  |
+| 1i19 | 27.08 to 27.5 | 34.83 to 40.26 |  |
+| 1i20 | 27.08 to 32 | 39.83 to 40.26 |  |
 | 1i21 | 0.92 to 13.92 | 31.25 to 31.66 |  |
 | 1i22 | 7 to 7.42 | 31.66 to 37.67 |  |
 | 1i23 | 7.42 to 13.92 | 33.91 to 34.34 |  |
@@ -496,7 +496,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1i15 | open doorway | y 31.75 to 34.25 | 2'-6" | 0 | 8 |  |
 | 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
 | 1i17 | open doorway | y 35.17 to 37.5 | 2'-4" | 0 | 8 |  |
-| 1i20 | door | x 29 to 31.67 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
+| 1i20 | door | x 27.8 to 30.3 | 2'-6" | 0 | 8 | hinge at the right end; opens toward the front |
 | 1i22 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i23 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
 | 1i26 | double door | y 41.91 to 47.25 | 5'-4" | 0 | 8 | opens toward the left; glass |
@@ -557,7 +557,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 **Doors**
 
 - All are 8 ft tall, except the front pair, drawn 6'-8" under an arched window. Bedrooms, Baths 2 to 4 and the master closet have
-  2'-8" doors, the laundry and mechanical room 3 ft, the storage closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
+  2'-8" doors, the laundry and mechanical room 3 ft, the storage closet, the guest closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
   doors are white with one tall recessed panel, all on hinges. There are no pocket doors.
 - Closet doors open out of the closet, except as drawn at Bedrooms 3, 4 and 5 and from the loft into the master closet. The one
   between bath and master closet opens into the bath.
@@ -1052,8 +1052,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 29.74 to 31.99 | 34.84 to 36.28 | 0 to 8.98 | front | in order from the left as you face it: 24" hanging over 3 baskets; 16" deep |
-| Closet corner, open L shape | 27.5 to 29.74 | 34.84 to 38.65 | 0 to 8.98 | right | shelves 45 3/4" along its own wall and 27" along the next; long hanging for dresses; 16" deep |
+| Closet corner, open L shape | 29.48 to 32 | 34.84 to 37.57 | 0 to 8.98 | front | shelves 30" along its own wall and 33" along the next; long hanging for dresses; 16" deep |
+| Closet shelving | 27.51 to 29.5 | 34.84 to 36.28 | 0 to 8.98 | front | in order from the left as you face it: 21" long hanging; 16" deep |
+| Closet shelving | 30.55 to 32 | 37.57 to 39.82 | 0 to 8.98 | left | in order from the left as you face it: 24" hanging over 3 baskets; 16" deep |
 
 **Guest washer and dryer**
 
