@@ -38,10 +38,11 @@ export class Solid {
     for (const m of this.meshes(groups)) { const c = this.cells(m); this.put(isGround(m) ? this.all : this.loose, c); if (c.slim) this.put(this.slim, c.slim); }
   }
   // Works out meshes ahead of time, until `enough()`. Returns true when all are done.
-  prepare(groups, enough) { for (const m of this.meshes(groups)) if (this.known.get(m)?.x !== m.position.x) { if (enough()) return false; this.cells(m); } return true; }
+  prepare(groups, enough) { for (const m of this.meshes(groups)) if (!this.fresh(m)) { if (enough()) return false; this.cells(m); } return true; }
   *meshes(groups) { for (const [name, g] of Object.entries(groups)) if (g.visible && name !== 'roof') for (const m of g.children) if (!MOVING.test(m.name) && !SOFT.test(m.name)) yield m; }
-  cells(m) { let c = this.known.get(m); if (c?.x !== m.position.x) {
-    const n = m.geometry.attributes.position.count, spans = m.userData.slim ?? [], ground = isGround(m); let at = 0; for (const [from, to] of spans) { this.mesh(m, ground, at, from); at = to; } this.mesh(m, ground, at, n); this.known.set(m, (c = this.take())); c.x = m.position.x;
+  fresh(m) { const c = this.known.get(m); return c?.x === m.position.x && c.moved === m.userData.moved; }
+  cells(m) { let c = this.known.get(m); if (!this.fresh(m)) {
+    const n = m.geometry.attributes.position.count, spans = m.userData.slim ?? [], ground = isGround(m); let at = 0; for (const [from, to] of spans) { this.mesh(m, ground, at, from); at = to; } this.mesh(m, ground, at, n); this.known.set(m, (c = this.take())); c.x = m.position.x; c.moved = m.userData.moved;
     if (spans.length) { for (const [from, to] of spans) this.mesh(m, ground, from, to); c.slim = this.take(); }
   } return c; }
   // Moves what was marked on the sheet into a list, and leaves the sheet empty.

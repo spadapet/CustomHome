@@ -50,21 +50,21 @@ function recRoom(B, F, { d, dz, int0 }, o) {
   B.section('rec room', [o.recEgress], () => {
     const tv = o.recEgress ? 10.95 : HEARTH; // in the middle between the two high windows
     F.patternRug(4.2, 14, tv - 4.4, tv + 4.4); F.mediaConsole(0.92, tv, RIGHT, 6.1, 75); F.sofa(15.2, tv, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch' }); F.swivel(8.2, 4.6, FLOOR0, 0.35);
-    B.slim(() => { const s = spot(8.4, tv); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); });
-    B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); });
+    B.item('table', () => B.slim(() => { const s = spot(8.4, tv); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); }));
+    B.item('side', () => B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); }));
     F.art(spot(32, 8.6, LEFT), 'sea', 2.6, 1.9, 5.3); F.art(spot(32, 11.8, LEFT), 'hills', 2.6, 1.9, 5.3);
-    foosball(B, F, spot(24.6, 12.2, RIGHT)); stations(B, F);
+    B.item('foosball', () => foosball(B, F, spot(24.6, 12.2, RIGHT))); stations(B, F);
     F.bench(15.6, 40.05, REAR, 4, 'leather'); F.art(spot(15.6, 40.05, REAR), 'hills', 3, 2, 5.4);
   });
   B.section('game table', [dz], () => {
-    const s = spot(23.1, dz - 1.7); F.rug(18.2, 28, dz - 3.9, dz + 0.8, 'charcoal', 'linen');
-    B.slim(() => {
+    const s = spot(23.1, dz - 1.25); F.rug(18.2, 28, dz - 3.5, dz + 1.2, 'charcoal', 'linen');
+    B.item('table', () => B.slim(() => {
       s.lathe('walnut', 0, 0, 0, [[0.001, 0], [1.05, 0], [1.05, 0.12], [0.3, 0.32], [0.22, 2.1], [0.9, 2.25], [0.001, 2.25]], 28); s.lathe('walnut', 0, 0, 2.25, [[0.001, 0], [1.95, 0], [2.02, 0.08], [2.02, 0.2], [1.75, 0.22], [0.001, 0.2]], 40); s.rod('moss', 0, 0, 2.44, 2.46, 1.72, 40);
       const r = dice(37); for (const [u, v, m] of [[-0.5, 0.2, 'apple'], [-0.32, 0.36, 'denim'], [-0.62, 0.4, 'pearl'], [0.4, -0.5, 'matteBlack'], [0.58, -0.36, 'apple']]) s.rod(m, u, v, 2.46, 2.5 + r() * 0.12, 0.075, 14);
       for (let i = 0; i < 4; i++) { const t = (i * Math.PI) / 2 + 0.7; for (const k of [-0.09, 0, 0.09]) s.put('pearl', new THREE.BoxGeometry(0.2, 0.008, 0.29).rotateY(t + k * 2), Math.sin(t + k) * 1.35, Math.cos(t + k) * 1.35, 2.47 + k * 0.05, false); }
       s.put('pearl', new THREE.BoxGeometry(0.2, 0.12, 0.29), 0.1, 0.05, 2.52, false);
-      for (const t of [0, 1, 2, 3].map((k) => Math.PI / 4 + (k * Math.PI) / 2)) { const [x, y] = s.X(Math.sin(t) * 2.35, Math.cos(t) * 2.35); F.chair(x, y, t + Math.PI, { m: 'leather' }); }
-    });
+    }));
+    for (const t of [0, 1, 2, 3].map((k) => Math.PI / 4 + (k * Math.PI) / 2)) { const [x, y] = s.X(Math.sin(t) * 2.35, Math.cos(t) * 2.35); F.chair(x, y, t + Math.PI, { m: 'leather' }); }
     s.rod('brass', 0, 0, CEIL - 0.06, CEIL, 0.28); s.rod('brass', 0, 0, 6.2, CEIL, 0.022, 8); s.lathe('shade', 0, 0, 5.65, [[0.85, 0], [0.6, 0.55], [0.595, 0.55], [0.84, 0]], 32);
     F.bookcase(16.08, dz - 1.6, RIGHT, { w: 3.6, h: 6.5, rows: 5, cols: 1, seed: 85 }); F.art(spot(23.1, dz - 4.09), 'sea', 3.4, 2.3, 5.2);
   }, 1 - d);
@@ -93,7 +93,7 @@ function bedroom(B, F, o) {
       F.sofa(49.6, 9, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch'); F.art(spot(49.6, 0.91, FRONT), 'arches', 2, 2, 5.3);
       for (const y of [2.9, 4.95]) F.wovenShade('y', 55.36, y + 0.07, y + 1.98, FLOOR0 + 7.5); return;
     }
-    F.rug(33.6, 43.9, 12.2, 19.2, 'couch', 'charcoal'); F.bed(38.75, 21.5, REAR, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [35.3, 42.2]) F.nightstand(x, 21.5, REAR); F.art(spot(38.75, 21.5, REAR), 'sea', 2.9, 1.9, 6.2); F.bench(38.75, 14.55, REAR, 4);
+    F.rug(33.6, 43.9, 12.2, 19.2, 'couch', 'charcoal'); F.bed(38.75, 21.5, REAR, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [35.3, 42.2]) F.nightstand(x, 21.5, REAR); F.art(spot(38.75, 21.5, REAR), 'sea', 2.9, 1.9, 6.2); F.bench(38.75, 14.2, REAR, 4);
     F.desk(32.41, 9.4, RIGHT, 3.67, 1.8); F.deskChair(34.96, 9.4, LEFT, 'couch'); F.art(spot(32.41, 9.4, RIGHT), 'arches', 2, 2, 5.3); F.sofa(45.5, 11.6, LEFT, { w: 4.4, d: 2.75, n: 2, m: 'boucle' });
     for (const x of [36.7, 38.75]) F.wovenShade('x', 0.63, x + 0.07, x + 1.98, FLOOR0 + 7.5);
   });

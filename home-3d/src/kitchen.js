@@ -209,7 +209,7 @@ export function kitchen(B, plan, o) {
     f.body(y1 + t, y2 - t, TOE, TOP - 0.17); box('oakDark', back + 0.05, at - 0.25, y1 + t, y2 - t, 0, TOE);
     f.gap(y1 + t, y2 - t, TOE, TOP - 0.17); r.put('gap', y1 + t, y2 - t, 0, 0.004, TOE, TOP - 0.17);
     for (let i = 0; i < 3; i++) { const p = y1 + t + i * w; f.drawers(p, p + w, [TOE, 1.35, 2.33, TOP - 0.18]); r.front(p, p + w, TOE, TOP - 0.18); }
-    for (const d of [-3, -1, 1, 3]) B.slim(() => stool(x1 + 0.18, (y1 + y2) / 2 + d * 0.95));
+    for (const d of [-3, -1, 1, 3]) B.item('stool', () => B.slim(() => stool(x1 + 0.18, (y1 + y2) / 2 + d * 0.95)));
   }
 
   // Counter stool facing the island: leather seat, low curved-in back and a black frame.

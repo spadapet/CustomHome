@@ -1167,6 +1167,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 0.98 to 2.38 | 11.77 to 13.57 | 0 to 3.38 | right |  |
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
 | Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom |
+| Side table with a lamp | 8.8 to 10.4 | 19.8 to 21.4 | 0 to 3.22 | front |  |
 | Picture | 3.4 to 7 | 21.39 to 21.49 | 4.5 to 6.9 | rear | sea, 3'-7" x 2'-5", middle 5'-8 1/2" up |
 
 **Master bath**
@@ -1222,6 +1223,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Patterned rug | 20.1 to 29.1 | 19.8 to 27.3 | 0.02 to 0.04 |  |  |
 | Media console with a TV | 21.55 to 27.65 | 17.96 to 19.39 | 0 to 6.11 | front | 6'-1" wide, 75" TV on the wall |
 | Love seat | 21.58 to 27.62 | 25.47 to 28.6 | 0 to 2.83 | rear | 6'-0" x 3'-1", 2 seats |
+| Side table with a lamp | 19.95 to 21.55 | 26.5 to 28.1 | 0 to 3.22 | front |  |
+| Side table with a lamp | 27.65 to 29.25 | 26.5 to 28.1 | 0 to 3.22 | front |  |
 | Coffee table | 23.1 to 26.1 | 22.85 to 24.65 | 0 to 1.35 | front |  |
 | Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0.05 to 2.33 | right (104°) |  |
 | Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0.05 to 2.33 | left (256°) |  |
@@ -1370,12 +1373,12 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Round card table with a light over it | 22.08 to 26.12 | -3.72 to 0.32 | 0 to 9 | front |  |
-| Rug | 19.2 to 29 | -3.9 to 0.8 | 0.02 to 0.05 |  | charcoal and linen |
-| Chair | 24.74 to 26.88 | -1.06 to 1.08 | -0.01 to 3.02 | rear left | leather |
-| Chair | 24.74 to 26.88 | -4.48 to -2.34 | -0.01 to 3.02 | front left | leather |
-| Chair | 21.32 to 23.46 | -4.48 to -2.34 | -0.01 to 3.02 | front right | leather |
-| Chair | 21.32 to 23.46 | -1.06 to 1.08 | -0.01 to 3.02 | rear right | leather |
+| Round card table with a light over it | 22.08 to 26.12 | -3.27 to 0.77 | 0 to 9 | front |  |
+| Rug | 19.2 to 29 | -3.5 to 1.2 | 0.02 to 0.05 |  | charcoal and linen |
+| Chair | 24.74 to 26.88 | -0.61 to 1.53 | -0.01 to 3.02 | rear left | leather |
+| Chair | 24.74 to 26.88 | -4.03 to -1.89 | -0.01 to 3.02 | front left | leather |
+| Chair | 21.32 to 23.46 | -4.03 to -1.89 | -0.01 to 3.02 | front right | leather |
+| Chair | 21.32 to 23.46 | -0.61 to 1.53 | -0.01 to 3.02 | rear right | leather |
 | Bookcase | 17.1 to 18.14 | -3.4 to 0.2 | 0 to 6.5 | right | 3'-7" wide, 6'-6" high, 5 rows |
 | Picture | 22.4 to 25.8 | -4.08 to -3.98 | 4.05 to 6.35 | front | sea, 3'-5" x 2'-3 1/2", middle 5'-2 1/2" up |
 
@@ -1388,7 +1391,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 34.55 to 36.05 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
 | Nightstand | 41.45 to 42.95 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
 | Picture | 37.3 to 40.2 | 21.39 to 21.49 | 5.25 to 7.15 | rear | sea, 2'-11" x 1'-11", middle 6'-2 1/2" up |
-| Bench | 36.75 to 40.75 | 13.15 to 14.55 | 0 to 1.6 | rear | 4'-0" wide |
+| Bench | 36.75 to 40.75 | 12.8 to 14.2 | 0 to 1.6 | rear | 4'-0" wide |
 | Desk | 32.45 to 34.21 | 7.57 to 11.23 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 33.91 to 35.96 | 8.4 to 10.41 | 0 to 3.5 | left | mushroom |
 | Picture | 32.42 to 32.52 | 8.4 to 10.4 | 4.3 to 6.3 | right | arches, 2'-0" x 2'-0", middle 5'-3 1/2" up |
@@ -1895,7 +1898,9 @@ and no notes, help text or badges.
 - **View:** 3D, front, rear, left, right, top and walk around. The flat views show sizes of the house on the outside of the brick, heights at the
   left, and at the front the distance to the property line.
 - **Look inside:** exterior, second floor, first floor, basement; room names and sizes, furniture, doors open, appliances open, 1 ft grid. Upper floors and
-  ceilings are hidden on a chosen floor.
+  ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor be dragged, turned by 45°, deleted and put back,
+  with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
+  and goes along in a share link.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
 - **Roof, Dormers, Colors, Options:** the sliders, styles and switches in this file. Each option has a Show button that moves the camera to it.
 - **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. One button uses what a white dot

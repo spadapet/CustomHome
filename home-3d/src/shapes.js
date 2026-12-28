@@ -38,7 +38,7 @@ export function shapes(B, G) {
     const g = (n, p, q, d1, d2, s, t, r) => (axis === 'y' ? round(n, m + d1, m + d2, p, q, s, t, r) : round(n, p, q, m + d1, m + d2, s, t, r));
     g('woven', a, b, -0.01, 0.02, z, top - 0.02, 0.004); g('woven', a, b, -0.02, 0.08, top - 0.5, top - 0.02, 0.01); for (const k of [0, 0.13]) g('woven', a, b, -0.03, 0.07 - k * 0.2, z - 0.02 + k, z + 0.11 + k, 0.03);
   };
-  return { box, round, lathe, rod, ball, glow, swivel: (...a) => B.slim(() => swivel(...a)), wovenShade };
+  return { box, round, lathe, rod, ball, glow, swivel: (...a) => B.item('swivel', () => B.slim(() => swivel(...a))), wovenShade };
 }
 
 // Block with rounded edges and a stuffed look. `crown` is how far the middle of each large face bulges, w x h x d along x, z and y.

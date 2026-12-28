@@ -136,6 +136,7 @@ commit so the next session starts with the truth.
 | `bricks.js` | Estimate of the bricks and dormer stone the choices need |
 | `flooring.js` | Floor area of the hardwood, tile and vinyl |
 | `products.js`, `card.js` | Brand, model and page of each chosen appliance; the card that a click on one opens |
+| `arrange.js` | Editing the furniture: picking, dragging, turning and deleting a piece, undo, and the layout's text |
 | `dimensions.js` | The sizes drawn around the front, rear and side views |
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials, drawn textures and wall pictures (`PRINTS`); color lists; canvas and random number helpers |

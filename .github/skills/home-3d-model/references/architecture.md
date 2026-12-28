@@ -199,6 +199,21 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - Ceilings hang just under the roof's edge boards, whose bottom is `PLATE2` - 0.32.
   Higher, and thin lines show through upstairs.
 
+### Editing furniture (`arrange.js`)
+
+- `B.item(kind, draw)` makes what is drawn inside one movable piece; the helpers in `LOOSE` in
+  `builder.js` do it themselves. Its name is the section, the kind and a number, such as
+  `guest room/bed1`, so adding a piece of the same kind before another renames that one, and
+  a saved layout then moves the wrong piece. Add new ones after it.
+- `house.arrange(edits)` moves the piece's own points in the shared meshes, so a drag costs no
+  redraw. A section that is drawn again gets its moves again. What it has for `use.js` goes along.
+- The layout text is `name:right,back,turn,up;name:x`, in inches from the usual spot, with `x` for
+  deleted. To make an owner's layout permanent, change the pieces' own positions instead.
+- Pieces snap to whole inches, or to a wall within 4". Red means more than `MOST` points of it
+  are inside something else, after pulling it in by `PULL`.
+- A click takes the piece only when nothing is in front of it. The appliance card is off while editing.
+- On the first floor a piece can go out on the porch, the patio and the ground, and drops to it.
+
 ### The use button (`use.js`)
 
 - `B.use(item)` notes something while it is drawn; `house.uses` lists them. Kinds are
@@ -318,6 +333,7 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   the match by `stateKey`, not by what was picked last.
 - The house number is saved with Options and goes along in a share link, but is not in `HOUSE`, so that
   picking a design keeps the one typed. Its place is part of a design.
+- The furniture's layout is one text in `state.layout`, a section of its own in `settings.js`, so designs and the sections' Reset buttons leave it alone.
 - Share link copies the public page's address with what differs from the defaults after
   `#shared`. A house opened from a link joins My designs as "Shared house", so it does not
   replace the visitor's Custom. The public page is only as new as the last push, and a link

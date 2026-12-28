@@ -1,0 +1,82 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const src = path.resolve(__dirname, '..', 'home-3d', 'src');
+const load = file => import(pathToFileURL(path.join(src, file)).href);
+// The model needs its own packages: npm install in home-3d/src.
+const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
+
+const element = () => { const on = {}; return { on, style: {}, hidden: true, disabled: false, addEventListener: (type, f) => (on[type] ??= []).push(f), send(type, e) { for (const f of on[type] ?? []) f(e); }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 800 }) }; };
+
+async function setUp(change = {}) {
+  const [THREE, { createHouse, defaults }, { createArrange, parse, format }, { Solid }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'arrange.js', 'solid.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), choices = { ...defaults(), ...change };
+  const draw = more => { Object.assign(choices, more); house.update(choices, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); };
+  draw(); for (const g of ['f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids']) house.groups[g].visible = false; // the first floor, from above
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500), canvas = element(), bar = element(), controls = { enabled: true }, buttons = {}, saved = [];
+  bar.querySelector = s => (buttons[s.match(/=(\w+)/)[1]] ??= element());
+  const arrange = createArrange({ house, scene: new THREE.Scene(), canvas, bar, camera: () => camera, controls, redraw() {}, changed: text => saved.push(text) });
+  const piece = id => house.furniture.find(it => it.id === id);
+  // Where a piece is drawn: the middle of its corners, in feet.
+  const spot = id => { const box = new THREE.Box3(), v = new THREE.Vector3(), it = piece(id); for (const s of it.spans) for (let i = s.from; i < s.to; i++) box.expandByPoint(v.fromBufferAttribute(s.mesh.geometry.attributes.position, i).add(s.mesh.position)); return box.getCenter(v); };
+  const above = id => { const p = spot(id); camera.position.set(p.x, 40, p.z + 0.01); camera.lookAt(p); camera.updateMatrixWorld(true); };
+  const at = p => { const v = p.clone().project(camera); return { clientX: (v.x + 1) * 400, clientY: (1 - v.y) * 400, isPrimary: true, button: 0, pointerId: 1 }; };
+  return { THREE, house, draw, camera, canvas, bar, controls, buttons, saved, arrange, piece, spot, above, at, parse, format, Solid };
+}
+const near = (a, b, message) => assert.ok(Math.abs(a - b) < 0.05, `${message ?? 'position'}: ${a.toFixed(2)} is not ${b.toFixed(2)}`);
+
+test('A layout is kept as short text, and broken text is ignored', options, async () => {
+  const { parse, format } = await load('arrange.js'), text = 'dining room/chair1:x;guest room/bed1:-6,12,45;sofa/sofa1:3';
+  assert.equal(format(parse(text)), text);
+  assert.equal(format(parse('')), '');
+  assert.equal(format(parse('sofa/sofa1:a,b;junk;:4;rug/rug1:99999;sofa/sofa1:2,0,0,0')), 'sofa/sofa1:2');
+});
+
+test('Every piece of furniture that can move is really drawn, once', options, async () => {
+  const { house } = await setUp(), ids = house.furniture.map(it => it.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(house.furniture.filter(it => !it.spans.some(s => s.to > s.from)).map(it => it.id), []);
+});
+
+test('Furniture is dragged, turned, deleted and put back, and only while editing', options, async () => {
+  const { canvas, controls, buttons, saved, arrange, piece, spot, above, at } = await setUp(), bed = 'guest room/bed1', start = spot(bed);
+  const drag = (dx, dz) => { const p = spot(bed), to = p.clone(); to.x += dx; to.z += dz; canvas.send('pointerdown', at(p)); assert.equal(controls.enabled, !arrange.on); canvas.send('pointermove', at(to)); canvas.send('pointerup', at(to)); assert.equal(controls.enabled, true); };
+  arrange.show('1', true); above(bed); drag(-1, 0);
+  near(spot(bed).x, start.x, 'not editing'); assert.deepEqual(saved, []);
+
+  arrange.start(); drag(-1, 0);
+  assert.equal(arrange.id, bed); assert.ok(spot(bed).x < start.x - 0.8); near(spot(bed).z, start.z); assert.equal(arrange.blocked, false);
+  assert.equal(saved.length, 1);
+  drag(-5, 0);
+  assert.equal(arrange.blocked, true, 'into the wall with the television');
+  arrange.undo(); arrange.undo();
+  near(spot(bed).x, start.x, 'undone'); assert.equal(saved.at(-1), ''); assert.equal(buttons.undo.disabled, true);
+
+  arrange.pick(bed); arrange.rotate(); arrange.rotate();
+  assert.equal(saved.at(-1), `${bed}:0,0,90`);
+  const key = k => arrange.key({ key: k, target: {} });
+  assert.equal(key('ArrowRight'), true); near(spot(bed).x, start.x + 1 / 12, 'an inch');
+  key('Delete'); assert.equal(piece(bed).gone, true); assert.equal(saved.at(-1), `${bed}:x`); assert.equal(arrange.id, null);
+  arrange.reset(); assert.equal(piece(bed).gone, false); near(spot(bed).x, start.x); assert.equal(saved.at(-1), '');
+  arrange.undo(); assert.equal(piece(bed).gone, true);
+  arrange.stop(); assert.equal(key('Delete'), false);
+});
+
+test('Moved furniture stays moved when the house is drawn again, and follows its room', options, async () => {
+  const { draw, arrange, piece, spot } = await setUp(), chair = 'dining room/chair1', bed = 'guest room/bed1', from = spot(chair), home = spot(bed);
+  arrange.load(`${chair}:12;${bed}:-6;dining room/chair2:x`);
+  near(spot(chair).x, from.x + 1); near(spot(bed).x, home.x - 0.5);
+  draw({ guestLong: true }); near(spot(bed).x, home.x - 0.5, 'after another option'); assert.equal(piece('dining room/chair2').gone, true);
+  draw({ guestLong: false, dine: 15 }); const wide = spot(chair); assert.ok(Math.abs(wide.x - from.x - 1) > 0.1, 'the room moved'); arrange.load(''); near(wide.x, spot(chair).x + 1, 'in a room of another size'); near(wide.z, spot(chair).z);
+});
+
+test('Someone walking around bumps into furniture where it now is', options, async () => {
+  const { house, arrange, spot, Solid } = await setUp(), bed = 'guest room/bed1', p = spot(bed), solid = new Solid(), free = (x, y) => { solid.build(house.groups); return solid.free(x, y, 0); };
+  const x = p.x + 28, y = p.z + 26; assert.equal(free(x, y), false); assert.equal(free(x - 4.2, y), true);
+  arrange.load(`${bed}:x`); assert.equal(free(x, y), true, 'deleted');
+  arrange.load(`${bed}:-24`); assert.equal(free(x - 4.2, y), false, 'moved');
+});

@@ -8,8 +8,8 @@ export const STATIONS = { x: 32, sew: 37.9, cut: 30, chair: 3 }; // the barber c
 
 export function stations(B, F) {
   const { x, sew, cut, chair } = STATIONS;
-  sewing(B, F, F.spot(x, sew, LEFT)); F.deskChair(x - 2.95, sew - 0.45, RIGHT, 'boucle'); dressForm(B, F.spot(x - 0.95, sew - 3.1, LEFT));
-  haircut(F, F.spot(x, cut, LEFT)); B.slim(() => barberChair(F.spot(x - chair, cut, RIGHT)));
+  sewing(B, F, F.spot(x, sew, LEFT)); F.deskChair(x - 2.95, sew - 0.45, RIGHT, 'boucle'); B.item('dressform', () => dressForm(B, F.spot(x - 0.95, sew - 3.1, LEFT)));
+  haircut(F, F.spot(x, cut, LEFT)); B.item('barber', () => B.slim(() => barberChair(F.spot(x - chair, cut, RIGHT))));
 }
 
 // A round bar or wheel lying along `u`.
@@ -21,19 +21,19 @@ function scissors(s, u, z, m = 'apple') { // hung on the wall, points down
 
 function sewing(B, F, s) {
   const w = 2.05, d = 2;
-  B.slim(() => {
-    s.round('oak', -w, w, 0.04, d, TOP - 0.13, TOP, 0.02); for (const v of [0.18, d - 0.16]) s.beam('casing', [-w + 0.14, v, TOP - 0.12], [-w + 0.14, v, 0], 0.15);
-    s.round('casing', 0.9, w - 0.05, 0.1, d - 0.1, 0.12, TOP - 0.13, 0.02); s.box('dark', 0.96, w - 0.1, 0.14, d - 0.2, 0, 0.13);
-    for (const [z1, z2] of [[0.2, 1], [1.06, 1.62], [1.68, 2.24]]) { s.box('slatBack', 0.96, w - 0.11, d - 0.11, d - 0.095, z1 - 0.02, z2 + 0.02); s.round('casing', 0.98, w - 0.13, d - 0.11, d - 0.07, z1, z2, 0.01); s.beam('bronze', [1.24, d - 0.04, z2 - 0.14], [1.68, d - 0.04, z2 - 0.14], 0.035); }
+  B.item('table', () => {
+    B.slim(() => {
+      s.round('oak', -w, w, 0.04, d, TOP - 0.13, TOP, 0.02); for (const v of [0.18, d - 0.16]) s.beam('casing', [-w + 0.14, v, TOP - 0.12], [-w + 0.14, v, 0], 0.15);
+      s.round('casing', 0.9, w - 0.05, 0.1, d - 0.1, 0.12, TOP - 0.13, 0.02); s.box('dark', 0.96, w - 0.1, 0.14, d - 0.2, 0, 0.13);
+      for (const [z1, z2] of [[0.2, 1], [1.06, 1.62], [1.68, 2.24]]) { s.box('slatBack', 0.96, w - 0.11, d - 0.11, d - 0.095, z1 - 0.02, z2 + 0.02); s.round('casing', 0.98, w - 0.13, d - 0.11, d - 0.07, z1, z2, 0.01); s.beam('bronze', [1.24, d - 0.04, z2 - 0.14], [1.68, d - 0.04, z2 - 0.14], 0.035); }
+    });
+    machine(s, -0.45, 1.02, TOP);
+
+    // Work on the table: fabric under the needle, with more folded beside it.
+    s.round('denim', -1.35, -0.42, 0.55, 1.6, TOP, TOP + 0.015, 0.005); s.round('sage', 1.2, 1.9, 0.95, 1.55, TOP, TOP + 0.09, 0.04); s.round('rust', 1.22, 1.88, 0.97, 1.53, TOP + 0.09, TOP + 0.18, 0.04); s.round('cream', 1.21, 1.86, 0.98, 1.54, TOP + 0.18, TOP + 0.27, 0.04);
+    s.put('apple', new THREE.SphereGeometry(0.13, 12, 8).scale(1, 0.75, 1), 0.72, 1.55, TOP + 0.08); for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.03 + (i % 3) * 0.03; s.beam('steel', [0.72 + Math.cos(a) * r, 1.55 + Math.sin(a) * r, TOP + 0.14], [0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.25], 0.008); s.ball(['pearl', 'lemon', 'denim'][i % 3], 0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.255, 0.014); }
+    s.beam('lemon', [-1.3, 1.78, TOP + 0.006], [0.1, 1.86, TOP + 0.006], 0.055, 0.008); F.lamp(s, -1.72, 0.42, TOP, 'brass', 0.85);
   });
-  machine(s, -0.45, 1.02, TOP);
-
-  // Work on the table: fabric under the needle, with more folded beside it.
-  s.round('denim', -1.35, -0.42, 0.55, 1.6, TOP, TOP + 0.015, 0.005); s.round('sage', 1.2, 1.9, 0.95, 1.55, TOP, TOP + 0.09, 0.04); s.round('rust', 1.22, 1.88, 0.97, 1.53, TOP + 0.09, TOP + 0.18, 0.04); s.round('cream', 1.21, 1.86, 0.98, 1.54, TOP + 0.18, TOP + 0.27, 0.04);
-  s.put('apple', new THREE.SphereGeometry(0.13, 12, 8).scale(1, 0.75, 1), 0.72, 1.55, TOP + 0.08); for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.03 + (i % 3) * 0.03; s.beam('steel', [0.72 + Math.cos(a) * r, 1.55 + Math.sin(a) * r, TOP + 0.14], [0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.25], 0.008); s.ball(['pearl', 'lemon', 'denim'][i % 3], 0.72 + Math.cos(a) * r * 1.5, 1.55 + Math.sin(a) * r * 1.5, TOP + 0.255, 0.014); }
-  s.beam('lemon', [-1.3, 1.78, TOP + 0.006], [0.1, 1.86, TOP + 0.006], 0.055, 0.008); F.lamp(s, -1.72, 0.42, TOP, 'brass', 0.85);
-
-  // Fabric rolls in a canvas bin under the left end.
 
   // Pegboard with thread, scissors, rulers and hoops, and a shelf of fabric above.
   s.round('casing', -w, w, 0.01, 0.05, 3.55, 5.75, 0.01); s.box('pegboard', -w + 0.07, w - 0.07, 0.05, 0.07, 3.62, 5.68);

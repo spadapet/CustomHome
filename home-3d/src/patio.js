@@ -8,7 +8,7 @@ const NEAR = -1.4, TABLE = [9.6, -9], SIDE = 2.32, HEATER = [8.6, -3.5]; // the 
 const BENCH = { wide: 1.9, deep: 1.33, high: 1.5, y: -3.82 }; // the shoe bench against the dining room's wall, just clear of the open door: its size, and its middle
 
 export function patioFurniture(B, P, o) {
-  B.section('patio furniture', [P.d, P.lowPatio, P.patioSet], () => { const at = (z) => pieces(B, 'furn', z, o.hardware), F = at(P.lowPatio ? PAVER : P.porch0); if (P.patioSet != null) smallTable(B, at(P.porch0), P.patioSet, NEAR); else smallTable(B, F, TABLE[0] - P.d, TABLE[1]); grill(F.spot(3.1, PATIO.y + 0.1, FRONT)); });
+  B.section('patio furniture', [P.d, P.lowPatio, P.patioSet], () => { const at = (z) => pieces(B, 'furn', z, o.hardware), F = at(P.lowPatio ? PAVER : P.porch0); if (P.patioSet != null) smallTable(B, at(P.porch0), P.patioSet, NEAR); else smallTable(B, F, TABLE[0] - P.d, TABLE[1]); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
   B.section('shoe bench', [P.d, P.dz], () => shoeBench(B, pieces(B, 'furn', P.porch0, o.hardware).spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.wide / 2, [-1, 0], true));
   B.section('patio heater', [P.d], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(HEATER[0] - P.d, HEATER[1], FRONT)));
 }
@@ -45,7 +45,7 @@ function sandal(s, u, v, k, bed, strap, kind, turn) {
 // Round table, 30 inches across, between two armchairs that face the yard. Black metal frames with cedar slats.
 function smallTable(B, F, x, y) {
   const s = F.spot(x, y), R = 1.25, m = 'matteBlack', n = 7, w = (2 * R) / n;
-  B.slim(() => {
+  B.item('table', () => B.slim(() => {
     for (let i = 0; i < n; i++) { // slats cut to the circle
       const a = -R + i * w + 0.012, b = a + w - 0.024, g = new THREE.Shape(), arc = Array.from({ length: 7 }, (_, k) => { const u = a + ((b - a) * k) / 6; return [u, Math.sqrt(R * R - u * u)]; });
       for (const [k, [u, v]] of [...arc, ...arc.map(([u, v]) => [u, -v]).reverse()].entries()) k ? g.lineTo(u, v) : g.moveTo(u, v);
@@ -53,8 +53,8 @@ function smallTable(B, F, x, y) {
     }
     s.lathe(m, 0, 0, 2.3, [[R - 0.06, 0], [R + 0.03, 0], [R + 0.03, 0.125], [R, 0.125]], 48); s.rod(m, 0, 0, 0.12, 2.32, 0.075, 16);
     for (const t of [0, 1, 2, 3].map((k) => (k * Math.PI) / 2 + Math.PI / 4)) { const c = Math.cos(t), e = Math.sin(t); s.beam(m, [0, 0, 0.2], [c * 0.85, e * 0.85, 0.04], 0.09, 0.07); s.beam(m, [0, 0, 2.27], [c * 1.1, e * 1.1, 2.31], 0.06, 0.05); }
-    for (const u of [-SIDE, SIDE]) armchair(F.spot(x + u, y, REAR));
-  });
+  }));
+  for (const u of [-SIDE, SIDE]) B.item('chair', () => B.slim(() => armchair(F.spot(x + u, y, REAR))));
 }
 function armchair(s) {
   const m = 'matteBlack', w = 0.86, back = (z) => -0.72 - (z - 1.3) * 0.17;

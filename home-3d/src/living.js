@@ -19,10 +19,10 @@ export function living(B, P, o) {
   const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
 
   B.section('fireplace', [o.fireplace], () => fireplace(o.fireplace));
-  B.section('sofa', [tip], () => B.slim(() => { couch(); lampTable(); }), -P.d);
-  B.section('rug and chairs', [P.d], () => { rug(); chairs(); });
+  B.section('sofa', [tip], () => B.slim(() => { B.item('sofa', couch); B.item('side', lampTable); }), -P.d);
+  B.section('rug and chairs', [P.d], () => { B.item('rug', rug); chairs(); });
   B.section('living room shades', P.ext1.slice(0, 2), shades);
-  B.section('tree and piano', [], () => { tree(); piano(); });
+  B.section('tree and piano', [], () => { B.item('tree', tree); B.item('piano', piano); });
 
   // A 48-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
   function fireplace(style) {

@@ -49,12 +49,12 @@ function first(B, F, P, o) {
 
   B.section('dining room', [dz], () => {
     const ty = dz - 1.5, tx = 24.085, s = spot(tx, 1.38 + ty), chairs = [[-1.3, -1.67, FRONT], [1.3, -1.67, FRONT], [-1.3, 1.67, REAR], [1.3, 1.67, REAR], [-3, 0, RIGHT], [3, 0, LEFT]];
-    B.slim(() => { // table
+    B.item('table', () => B.slim(() => {
       s.round('mantel', -3, 3, -1.67, 1.67, 2.34, 2.5, 0.05); s.round('mantel', -2.75, 2.75, -1.4, 1.4, 2.24, 2.36, 0.03);
       for (const u of [-1.75, 1.75]) { s.round('mantel', u - 0.17, u + 0.17, -1.15, 1.15, 0, 0.2, 0.04); s.round('mantel', u - 0.15, u + 0.15, -1.1, 1.1, 2.08, 2.26, 0.04); for (const k of [-1, 1]) s.beam('mantel', [u, k * 0.95, 0.12], [u, k * 0.3, 2.16], 0.22); }
       s.beam('mantel', [-1.75, 0, 0.62], [1.75, 0, 0.62], 0.2);
-      for (const [u, v, turn] of chairs) F.chair(tx + u, 1.38 + ty + v, turn); // half of each seat is under the table
-    });
+    }));
+    for (const [u, v, turn] of chairs) F.chair(tx + u, 1.38 + ty + v, turn); // half of each seat is under the table
     // Slim brass light over the table.
     s.round('brass', -0.75, 0.75, -0.14, 0.14, CEIL - 0.08, CEIL, 0.02); for (const u of [-0.6, 0.6]) s.rod('brass', u, 0, 5.62, CEIL - 0.05, 0.022, 8); s.beam('brass', [-2.05, 0, 5.6], [2.05, 0, 5.6], 0.08);
     for (let i = 0; i < 6; i++) { const u = -1.9 + i * 0.76; s.rod('brass', u, 0, 5.6, 5.76, 0.09); s.lathe('shade', u, 0, 5.74, [[0.24, 0], [0.16, 0.42], [0.155, 0.42], [0.235, 0]]); }
@@ -91,7 +91,7 @@ function first(B, F, P, o) {
     F.art(spot(24.85, 28.84, REAR), 'hills', 2, 2, 5.3); F.art(spot(28.95, 28.84, REAR), 'arches', 2, 2, 5.3);
     F.bookcase(32, 23.9, LEFT, { w: 2.5, d: 1, h: 6, rows: 5, m: 'board', back: 'casing', seed: 4 });
     const b = spot(20, 27.2, RIGHT); b.round('board', -1.5, 1.5, 0.01, 0.1, 2, 4.5, 0.02); b.pic('chalk', -1.4, 1.4, 0.105, 2.1, 4.4); b.box('board', -1.4, 1.4, 0.08, 0.3, 2.0, 2.06); for (const [u, m2] of [[-0.6, 'pearl'], [-0.3, 'rust'], [0.1, 'pearl']]) b.beam(m2, [u, 0.2, 2.085], [u + 0.22, 0.2, 2.085], 0.04);
-    const r = spot(26.6 - m / 2, 23.75); r.rod('rugEdge', 0, 0, 0.021, 0.04, 2.05, 48); r.rod('knit', 0, 0, 0.03, 0.055, 1.95, 48); B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24));
+    const r = spot(26.6 - m / 2, 23.75); B.item('rug', () => { r.rod('rugEdge', 0, 0, 0.021, 0.04, 2.05, 48); r.rod('knit', 0, 0, 0.03, 0.055, 1.95, 48); }); B.item('beanbag', () => B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24)));
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
 
@@ -114,7 +114,7 @@ function first(B, F, P, o) {
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
     F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR); F.art(spot(7.95, 38.08), 'hills', 3, 1.9, 5.7);
     F.standingDesk(0.99, 47.91, RIGHT, 3); F.deskChair(4.2, 47.91, LEFT); F.sofa(0.99, 42.33, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream' }); // front wall, desk, couch, with no gaps
-    elliptical(spot(10.3, 49.95, LEFT)); F.patternRug(5.7, 10.3, 42.9, 47.2);
+    B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT))); F.patternRug(5.7, 10.3, 42.9, 47.2);
   });
 
   B.section('foyer', [o.hardware], () => {
@@ -211,7 +211,7 @@ function second(B, F, P, o) {
   });
 
   B.section('loft', [], () => {
-    F.patternRug(20.1, 29.1, 19.8, 27.3); F.mediaConsole(24.6, 17.92, FRONT, 6.1, 75); F.sofa(24.6, 28.6, REAR, { w: 6, d: 3.1, n: 2 }); for (const x of [20.75, 28.45]) sideTable(F, spot(x, 27.3)); coffeeTable(spot(24.6, 22.85)); F.swivel(20.3, 23.5, up, -0.25); F.swivel(28.9, 23.5, up, -2.9);
+    F.patternRug(20.1, 29.1, 19.8, 27.3); F.mediaConsole(24.6, 17.92, FRONT, 6.1, 75); F.sofa(24.6, 28.6, REAR, { w: 6, d: 3.1, n: 2 }); for (const x of [20.75, 28.45]) sideTable(F, spot(x, 27.3)); coffeeTable(F, spot(24.6, 22.85)); F.swivel(20.3, 23.5, up, -0.25); F.swivel(28.9, 23.5, up, -2.9);
     F.bookcase(37.08, 23.9, LEFT, { w: 4.2, h: 2.8, rows: 2, cols: 2, seed: 12 }); F.art(spot(37.08, 23.9, LEFT), 'hills', 3, 2.2, 5.3);
   });
 
@@ -259,8 +259,8 @@ function second(B, F, P, o) {
   });
 }
 
-const sideTable = (F, s) => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); });
-const coffeeTable = (s) => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); };
+const sideTable = (F, s) => F.item('side', () => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); })());
+const coffeeTable = (F, s) => F.item('table', () => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); });
 // Built-in tub in a tiled alcove. `u1` is the end where the steam shower's half wall stands. The tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet.
 function tub(F, s, u1, u2, front = 3) {
   const t = 0.1, h = 19 / 12 - t - 0.05, a = u1 + STEAM.thick, half = 2.43, mid = a + 2.6, [v1, v2] = [front / 2 - 1.263, front / 2 + 1.263], H = 7, rim = 0.22;
@@ -280,7 +280,7 @@ function tub(F, s, u1, u2, front = 3) {
 
 // Two pairs of chairs against the front wall, one on each side of the door, each with a small table between them. All of it is solid plastic lumber with no cushions, to stay out all year.
 function porch(B, F) {
-  for (const x of [6.3, 26.75]) { for (const e of [-1, 1]) adirondack(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut'); slatTable(F.spot(x, 52.75, FRONT), 'walnut'); }
+  for (const x of [6.3, 26.75]) { for (const e of [-1, 1]) B.item('chair', () => adirondack(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut')); B.item('table', () => slatTable(F.spot(x, 52.75, FRONT), 'walnut')); }
 }
 // An upright Adirondack chair on four straight legs, with a fanned back that leans toward the wall and wide, flat arms.
 function adirondack(B, s, m) {

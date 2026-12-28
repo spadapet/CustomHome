@@ -133,12 +133,27 @@ function along({ start, n, position: p, uv }, [dx, dy, dz]) {
 }
 
 const plan = ([x, y, z = 0]) => new THREE.Vector3(x, z, y), hinge = (from, to) => plan(from).cross(plan(to)).normalize();
-const spot = new THREE.Vector3();
+const spot = new THREE.Vector3(), AWAY = 20; // deleted furniture shrinks to a point at this height, over everything a walker can bump into
+// Where a piece of furniture goes when it is moved from its usual spot: `e` as described at `arrange` below.
+export function placed({ box }, e) {
+  const mid = box.getCenter(new THREE.Vector3()), m = new THREE.Matrix4(); if (!e || e.gone) return m;
+  return m.makeRotationY((-e.turn * Math.PI) / 180).setPosition(mid.x + e.x, e.z, mid.z + e.y).multiply(new THREE.Matrix4().makeTranslation(-mid.x, 0, -mid.z));
+}
+// Moves a seat or bed that someone can use along with its furniture.
+function follow(f, m) {
+  f.home ??= { at: f.at, z: f.z, floor: f.floor, face: f.face, ways: f.ways, box: f.box, leaves: f.leaves?.map(({ pin, axis, tuck }) => ({ pin, axis, tuck })) };
+  const h = f.home, up = m.elements[13], at = ([x, y]) => { const v = toWorld(x, y, 0).applyMatrix4(m); return [v.x + CX, v.z + CY]; }, turned = (v) => v?.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(m)), way = ([x, y]) => { const v = turned(plan([x, y])); return [v.x, v.z]; };
+  f.at = h.at && at(h.at); f.z = h.z + up; f.floor = h.floor + up; f.face = h.face && way(h.face); f.ways = h.ways?.map((w) => ({ ...w, at: at(w.at), out: way(w.out), to: at(w.to) })); f.box = h.box?.clone().applyMatrix4(m);
+  f.leaves?.forEach((l, i) => { l.pin = h.leaves[i].pin.clone().applyMatrix4(m); l.axis = turned(h.leaves[i].axis); l.tuck = turned(h.leaves[i].tuck); for (const s of l.spans) delete s.position, delete s.normal; });
+}
 const CUBE = Int8Array.from(new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attributes.position.array, Math.sign), corners = new Float32Array(CUBE.length);
+
+// Helpers of `pieces.js` that draw a whole piece of loose furniture.
+const LOOSE = ['bed', 'nightstand', 'bench', 'desk', 'standingDesk', 'chair', 'deskChair', 'sofa', 'mediaConsole', 'bookcase', 'rug', 'patternRug', 'showerChair'];
 
 // Draws the house in sections. A section is drawn again only when the inputs it was drawn from change.
 export class Builder {
-  constructor(materials, groups) { this.materials = materials; this.groups = groups; this.sections = new Map(); }
+  constructor(materials, groups) { this.materials = materials; this.groups = groups; this.sections = new Map(); this.edits = new Map(); }
   // True while someone walks around. A section that asks is drawn again when the answer changes.
   get walk() { this.asked = true; return !!this.walking; }
   start() { for (const s of this.sections.values()) s.used = false; }
@@ -149,7 +164,7 @@ export class Builder {
       old.used = true; if (old.right !== right) { old.right = right; for (const m of old.meshes) { m.position.x = right; m.updateMatrix(); } }
       return;
     }
-    this.parts = new Map(); this.found = []; this.named = []; this.slims = []; this.asked = false; draw(); if (old) this.remove(old);
+    this.parts = new Map(); this.found = []; this.named = []; this.slims = []; this.items = []; this.asked = false; draw(); if (old) this.remove(old);
     // Parts of one kind in a group share a mesh, and `at` tells which one and where in it. Garage doors reshape their meshes as they roll, so theirs stay apart.
     const kinds = new Map(), at = new Map(), meshes = [];
     for (const [k, part] of this.parts) {
@@ -160,11 +175,42 @@ export class Builder {
       const [{ part, group, mat, blend }] = list, one = list.length === 1, m = new THREE.Mesh(one ? part.geometry() : blended(list), one ? this.materials[mat] : blend.mat);
       m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; this.groups[group].add(m); meshes.push(m); for (const e of list) at.set(e.k, [m, e.from]);
     }
-    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found, named: this.named }; this.sections.set(name, done); this.parts = null;
+    const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, found: this.found, named: this.named, items: this.items }; this.sections.set(name, done); this.parts = null;
     for (const { part, from, to } of this.slims) { const [m, n] = at.get(part); (m.userData.slim ??= []).push([from + n, to + n]); }
     for (const m of meshes) m.userData.slim?.sort((a, b) => a[0] - b[0]);
     for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { const [m, n] = at.get(s.part); s.mesh = m; s.from += n; s.to += n; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
+    for (const it of done.items) {
+      it.section = done; it.id = `${name}/${it.kind}${done.items.filter((o) => o.kind === it.kind).indexOf(it) + 1}`; it.floor = +(it.spans[0]?.part.match(/^\D+(\d)/)?.[1] ?? 1); it.box = new THREE.Box3();
+      for (const s of it.spans) { const [m, n] = at.get(s.part); s.mesh = m; s.from += n; s.to += n; const p = m.geometry.attributes.position; for (let i = s.from; i < s.to; i++) it.box.expandByPoint(spot.fromBufferAttribute(p, i)); }
+      this.shift(it);
+    }
   }
+  // Draws a piece of furniture that `arrange.js` can move. Its name is its section, kind and number, so it is found again after the section is redrawn. Anything drawn inside belongs to it.
+  item(kind, draw) {
+    if (!this.parts || this.within) return draw(); let made; const uses = this.found.length;
+    this.within = true; let spans; try { spans = this.spans(() => { made = draw(); }); } finally { this.within = false; }
+    this.items.push({ kind, spans, uses: this.found.slice(uses) }); return made;
+  }
+  // Moves furniture. `edits` has the pieces that aren't in their usual spot, by name: feet right, back and up from it, degrees turned, or `gone`.
+  arrange(edits) { this.edits = edits; for (const s of this.sections.values()) for (const it of s.items) this.shift(it); }
+  shift(it) {
+    const e = this.edits.get(it.id) ?? null, now = e && (e.gone ? 'gone' : [e.x, e.y, e.z, e.turn].join()); if (now === (it.now ?? null)) return; it.now = now; it.gone = !!e?.gone;
+    const mid = it.box.getCenter(new THREE.Vector3()), m = placed(it, e);
+    for (const s of it.spans) {
+      const g = s.mesh.geometry, n = s.to - s.from;
+      for (const k of ['position', 'normal']) {
+        const a = g.attributes[k], size = a.itemSize; s[k] ??= a.array.slice(s.from * size, s.to * size); a.array.set(s[k], s.from * size);
+        if (e?.gone) { if (k === 'position') for (let i = s.from; i < s.to; i++) a.setXYZ(i, mid.x, AWAY, mid.z); } else if (e) for (let i = s.from; i < s.to; i++) { spot.fromBufferAttribute(a, i); if (k === 'normal') spot.transformDirection(m); else spot.applyMatrix4(m); a.setXYZ(i, spot.x, spot.y, spot.z); }
+        a.addUpdateRange(s.from * size, n * size); a.needsUpdate = true;
+      }
+      g.boundingSphere = g.boundingBox = null; g.userData.roomy = false; s.mesh.userData.moved = (s.mesh.userData.moved ?? 0) + 1;
+    }
+    for (const f of it.uses) follow(f, m);
+  }
+  // Every piece of furniture that can move.
+  get furniture() { return [...this.sections.values()].flatMap((s) => s.items); }
+  // What a person walking around can use, without what was deleted.
+  get uses() { const gone = new Set(this.furniture.filter((it) => it.gone).flatMap((it) => it.uses)); return [...this.sections.values()].flatMap((s) => s.found).filter((f) => !gone.has(f)); }
   // Clears away sections that this version of the house doesn't have.
   end() { for (const [name, s] of this.sections) if (!s.used) { this.remove(s); this.sections.delete(name); } }
   remove({ meshes }) { for (const m of meshes) { m.removeFromParent(); m.geometry.dispose(); } }
@@ -201,7 +247,10 @@ export class Builder {
   // Reports a size to `measure.mjs`, which replaces this. The page itself ignores it.
   note() {}
   // Hands `record.mjs` the drawing helpers of a floor, to list the furniture. The page itself uses them as they are.
-  made(tools) { return tools; }
+  made(tools) {
+    const all = { ...tools }; for (const k of LOOSE) all[k] = (...a) => this.item(k, () => tools[k](...a));
+    return all;
+  }
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
   // Notes where an appliance from `products.js` stands, between two plan points and two heights.
