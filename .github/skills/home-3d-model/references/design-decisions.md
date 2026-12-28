@@ -219,7 +219,7 @@ anything under "Removed or rejected".
   The dark bronze is Andersen's now, a little lighter than the one guessed before.
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
-  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the guest toilet's and the `guestSuite` option's two.
+  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the guest toilet's, the guest bath's with `guestLong` and the `guestSuite` option's two.
 - Inside doors have one tall recessed panel, not two.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
@@ -388,8 +388,9 @@ grids and the tall master bath window.
 - **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath, and then for the room to be 12 ft x 4 ft. The wall to the bedroom is
   straight, so the bedroom's door moves 1 ft with it. The two pocket doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. The rods are on the right wall and the baskets on the
   front wall, which leaves the corner between them open; nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
-- **Guest laundry facing the bed, and a long closet** (`guestLong`, off): the owner asked to see this too, as another option, so only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The machines' backs are to the
-  shower's wall. The bedroom's door is hinged at its front end and opens flat against the wall (`flat`), because otherwise it would stand in front of the laundry. An open laundry door still narrows the bedroom's doorway to about 1'-10".
+- **Long guest closet, across from the laundry** (`guestLong`, on in "Custom home"): one of the two guest layouts the owner asked to see, and the one he chose. Only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The laundry
+  first faced the bed. He then wanted its door in the right wall, a single one instead of a pair, and a pocket door for the bath. The laundry's door is hinged at the bath's end, so the way in from the bedroom stays clear, but open it stands in front of the
+  bath's doorway. The bath's door slides behind the closet and not the other way, where the shower's pipes are, so nothing heavy or deep-screwed can go on that wall. The bedroom's door is hinged at its front end and opens flat against the wall (`flat`).
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.

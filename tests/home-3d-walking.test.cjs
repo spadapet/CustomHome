@@ -157,7 +157,7 @@ test('With the guest laundry and closet as one room, two pocket doors slide clea
   assert.ok(rods(true) > rods(false) - 0.51, 'the closet lost storage'); assert.equal(measure({ guestSuite: true }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'washer').length, 2);
 });
 
-test('With the guest laundry facing the bed, open doors leave a way from the bedroom to the laundry, the closet and the bath', options, async () => {
+test('With the long guest closet, one laundry door and a pocket door to the bath leave a way in from the bedroom', options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }, { OPTIONS, buildPlan }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js'), load('doors.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true, guestLong: true }, 45, 38);
@@ -165,9 +165,10 @@ test('With the guest laundry facing the bed, open doors leave a way from the bed
     const door = house.moving.find(({ at }) => Math.abs(at[0] - x) < 0.02 && Math.abs(at[1] - y) < 0.02); assert.ok(door, `no door at ${x}, ${y}`); openDoor(door, 1);
     return door.leaves.map((l) => { const b = new THREE.Box3(); for (const m of l.meshes) b.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return [b.min.x + 28, b.max.x + 28, b.min.z + 26, b.max.z + 26]; });
   };
-  const [bedroom] = leaves(19.79, 39.925), [bath] = leaves(25.045, 34.625), laundry = leaves(21.5, 38.045), closet = leaves(29.545, 37.045);
-  assert.ok(bedroom[1] < 20.7 && bedroom[2] > 41, 'the bedroom door is not back against its wall'); assert.ok(Math.max(...laundry.map((l) => l[3])) < bedroom[2] - 1.5, 'the laundry doors reach the bedroom door');
-  assert.ok(Math.min(26.67, ...closet.map((l) => l[0])) - Math.max(bath[1], ...laundry.map((l) => l[1])) > 2.2, 'open doors narrow the hall to the bath');
+  const [bedroom] = leaves(19.79, 39.925), [bath] = leaves(25.045, 34.625), laundry = leaves(23.21, 36.335), closet = leaves(29.545, 37.045);
+  assert.ok(bedroom[1] < 20.7 && bedroom[2] > 41, 'the bedroom door is not back against its wall'); assert.equal(laundry.length, 1, 'the laundry has more than one door');
+  assert.ok(laundry[0][3] < 35.7 && laundry[0][1] < 26.67, 'the open laundry door narrows the way in from the bedroom'); assert.ok(Math.min(...closet.map((l) => l[0])) > 26.67, 'the closet doors open into the hall');
+  assert.ok(bath[0] > 26.3 && bath[1] < 32 && bath[2] > 34.42 && bath[3] < 34.83, "the bath's door does not slide into its wall");
   for (const { id, not } of OPTIONS) if (not) assert.equal(OPTIONS.find((o) => o.id === not).not, id); assert.deepEqual(buildPlan({ ...defaults(), guestLong: true, guestSuite: true }).int1, buildPlan({ ...defaults(), guestSuite: true }).int1);
 });
 

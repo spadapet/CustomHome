@@ -98,7 +98,7 @@ function first(B, F, P, o) {
   B.section('guest room', [o.appliances, o.guestSuite, o.guestLong], () => {
     const long = o.guestLong && !o.guestSuite;
     F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 29.25, FRONT] });
-    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(...(long ? [21.5, 35.08, FRONT] : [20.25, 36.33, RIGHT]), { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open between the closet's
+    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.33, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open through the closet's doorway
     if (o.guestSuite) { // on the right and front walls, clear of the pocket doors
       F.closetCorner(32, 38.83, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.58, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.83, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
     } else if (long) { const w = (4.9 - 2 - 4 * PANEL) / 2; F.closet(29.545, 34.83, FRONT, [[w, 'long'], [2, 'combo'], [w, 'dresses']], { seed: 22 }); // baskets in the middle, clear of the door frame

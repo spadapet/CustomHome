@@ -53,7 +53,7 @@ export const OPTIONS = [
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
   { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', at: [34.75, 19.5, 3.9], from: [33.1, 6, 7.4] },
   { id: 'guestSuite', level: '1', title: 'Guest laundry and closet as one room, with pocket doors', not: 'guestLong', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
-  { id: 'guestLong', level: '1', title: 'Guest laundry facing the bed, and a long closet', not: 'guestSuite', at: [25.8, 38.6, 0], from: [26.4, 43, 23] },
+  { id: 'guestLong', level: '1', title: 'Long guest closet, across from the laundry', not: 'guestSuite', at: [25.8, 38.6, 0], from: [26.4, 43, 23] },
   { id: 'sideEgress', level: '0', title: 'Basement bedroom window on the side', at: [43.5, 9.5, -8], from: [36, 27, 18] },
   { id: 'recEgress', level: '0', title: 'Egress window in the basement living area', at: [2, 10.5, -7.5], from: [21, 17, 5] },
 ];
@@ -153,17 +153,17 @@ export function buildPlan(o) {
     ['x', 21.84, 22.42, 29.83 - m, 46.25],
     ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
     ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
-    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), long ? { ...door(38.59, 41.26, 'b', 1), flat: true } : door(38.59 + entry, 41.26 + entry, 'a', 1)]], // the guest room's door opens along the laundry's wall, or away from the laundry's doors and back against its own wall
+    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), long ? { ...door(38.59, 41.26, 'b', 1), flat: true } : door(38.59 + entry, 41.26 + entry, 'a', 1)]], // the guest room's door opens along the laundry's wall, or back against its own wall
     ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
     ['y', 28.58, 29.0, 29.25, 34.42, [pocket(31.8, 34.13, -1)]], // the toilet's door slides behind the vanity's end; the wall is just long enough
-    ['x', 34.42, 34.83, 20, 32, [o.guestSuite ? pocket(24.08, 26.75, 1) : long ? door(23.71, 26.38, 'a', 1) : door(24.08, 26.75, 'b', 1)]], // opens away from the laundry's doors
+    ['x', 34.42, 34.83, 20, 32, [o.guestSuite ? pocket(24.08, 26.75, 1) : long ? pocket(23.71, 26.38, 1) : door(24.08, 26.75, 'b', 1)]], // a pocket door slides behind the closet; the hinged one opens away from the laundry's doors
     ...(o.guestSuite ? [
       ['x', 38.83, 39.26, 20, 32, [pocket(24.08, 26.75, -1)]], // one room for laundry and clothes, 12 ft x 4 ft, with its doors straight across from each other
     ] : long ? [
-      ['y', 23.0, 23.42, 34.83, 38.26],
-      ['x', 37.83, 38.26, 20, 23.42, [{ ...pair(20.33, 22.67, 1), louvers: true }]], // the same 3 ft x 3 ft laundry, facing the bed
+      ['y', 23.0, 23.42, 34.83, 38.26, [{ ...door(35.17, 37.5, 'a', 1), louvers: true }]], // the same 3 ft x 3 ft laundry with one door, hinged at the bath's end to leave the way in from the bedroom clear
+      ['x', 37.83, 38.26, 20, 23.42],
       ['y', 26.67, 27.09, 34.83, 37.26],
       ['x', 36.83, 37.26, 26.67, 32, [pair(27.38, 31.71, 1)]], // a closet 2 ft deep along the bath's wall
     ] : [
