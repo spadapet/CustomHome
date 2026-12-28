@@ -970,7 +970,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
   room's outside wall. No towel bar or hook by the shower.
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
-guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a teak chair across from the shower head. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
+guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in stool in its front left corner, tiled with a stone top, 15" x 15" and 18" high. The shower head is on the front wall beside it, and the hand shower and the bottle shelf are over it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
@@ -1063,11 +1063,10 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 8.4 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 21.5, 29.25 |
+| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 8.4 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 22.1, 34.42; built-in stool 1'-3" x 1'-3", 1'-6" high, at 20 to 21.25, y 33.17 to 34.42 |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel ring | 27.31 to 28.09 | 34.14 to 34.42 | 2.9 to 4.59 | rear | 4'-6" up |
 | Rug | 24.3 to 27.7 | 31.5 to 33.2 | 0.02 to 0.05 |  | cream and linen |
-| Teak shower chair | 20.56 to 22.2 | 32.94 to 34.26 | 0.08 to 2.95 | rear | with a back and arms, 19" wide, seat 18" up |
 
 **Guest toilet room**
 

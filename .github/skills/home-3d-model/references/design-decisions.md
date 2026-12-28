@@ -350,8 +350,9 @@ grids and the tall master bath window.
   Faucet and mirror are sold separately, so the faucet is bronze and the mirror brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them.
   The others are made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls.
   In the basement bath the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
-- **Guest bath:** the owner asked for a chair and a door for the toilet, a pocket door if possible. The wall beside the toilet room is just long enough for a 2'-4" one, which slides to the rear behind the vanity's end, so nothing
-  heavy or deep-screwed can go on that wall. The chair is teak and stands in the shower, across from the shower head and clear of the way in, because anywhere else in the bath it would block a door.
+- **Guest bath:** the owner asked for a place to sit and a door for the toilet, a pocket door if possible. The wall beside the toilet room is just long enough for a 2'-4" one, which slides to the rear behind the vanity's end, so nothing
+  heavy or deep-screwed can go on that wall. The seat was a chair at first; he then wanted a built-in stool in the shower, with the shower head at that end. The stool is in the corner of two tiled walls,
+  not across the whole end, so that there is room to stand under the head beside it. Someone sitting can reach the hand shower.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different

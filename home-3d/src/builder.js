@@ -149,7 +149,7 @@ function follow(f, m) {
 const CUBE = Int8Array.from(new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attributes.position.array, Math.sign), corners = new Float32Array(CUBE.length);
 
 // Helpers of `pieces.js` that draw a whole piece of loose furniture.
-const LOOSE = ['bed', 'nightstand', 'bench', 'desk', 'standingDesk', 'chair', 'deskChair', 'sofa', 'mediaConsole', 'bookcase', 'rug', 'patternRug', 'showerChair'];
+const LOOSE = ['bed', 'nightstand', 'bench', 'desk', 'standingDesk', 'chair', 'deskChair', 'sofa', 'mediaConsole', 'bookcase', 'rug', 'patternRug'];
 
 // Draws the house in sections. A section is drawn again only when the inputs it was drawn from change.
 export class Builder {
