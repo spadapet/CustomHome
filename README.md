@@ -43,6 +43,7 @@ tests/                Dependency-free regression tests
 home-3d/              Interactive 3D elevation and floor plan, one self-contained page
 measurements.html     Sizes and counts for every room, generated with the 3D home
 architect-comments.html  Comments on the architect's drawings, one self-contained page shared by link
+architect-comments-save.js  The jsonbin.io bin and Access Key for that page's Done checkboxes
   src/                Its source and build script
 ```
 
