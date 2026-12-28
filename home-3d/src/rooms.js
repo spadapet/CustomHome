@@ -106,7 +106,7 @@ function first(B, F, P, o) {
 
   B.section('guest room', [o.appliances, o.guestSuite, o.guestLong], () => {
     const long = o.guestLong && !o.guestSuite;
-    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [22.1, 34.42, REAR, 1.4], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle and hand shower are on the left wall beside it
+    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.42, REAR, 0.8], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle and hand shower are on the left wall beside it
     for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.33, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open through the closet's doorway
     if (o.guestSuite) { // on the right and front walls, clear of the pocket doors
       F.closetCorner(32, 38.83, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.58, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.83, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
@@ -275,10 +275,10 @@ const sideTable = (F, s) => F.item('side', () => F.slim(() => { s.lathe('mantel'
 const coffeeTable = (F, s) => F.item('table', () => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); });
 // Built-in tub in a tiled alcove. `u1` is the end where the steam shower's half wall stands. The tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet.
 function tub(F, s, u1, u2, front = 3) {
-  const t = 0.1, h = 19 / 12 - t - 0.05, a = u1 + STEAM.thick, half = 2.43, mid = a + 2.6, [v1, v2] = [front / 2 - 1.263, front / 2 + 1.263], H = 7, rim = 0.22;
+  const t = 0.1, h = 19 / 12 - t - 0.05, a = u1 + STEAM.thick, half = 2.43, mid = a + 2.6, [v1, v2] = [front / 2 - 1.263, front / 2 + 1.263], H = CEIL, rim = 0.22;
   F.note('tub', { at: s.X(mid, front + 0.3), long: 5, deep: 32 / 12, rim: 19 / 12, product: 'Kohler Archer K-1123', tile: H });
   const edge = u1 + 0.05; // over the half wall the tile goes on to the glass
-  s.box('wallTile', edge, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H); for (const [p, q, d1, d2] of [[edge, u2, 0, 0.05], [u2 - 0.05, u2, 0, front]]) s.box('quartz', p, q, d1, d2, H, H + 0.05);
+  s.box('wallTile', edge, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H);
   s.box('wallTile', a, u2, front - 0.1, front, 0, h);
   // Stone deck with a rounded opening, and the tub hanging in it.
   const oval = (T, g, r) => { const [x, y] = [half - g, (v2 - v1) / 2 - g], p = new T(); p.moveTo(-x + r, -y); p.lineTo(x - r, -y); p.absarc(x - r, -y + r, r, -Math.PI / 2, 0); p.lineTo(x, y - r); p.absarc(x - r, y - r, r, 0, Math.PI / 2); p.lineTo(-x + r, y); p.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); p.lineTo(-x, -y + r); p.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return p; };

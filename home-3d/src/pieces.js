@@ -346,7 +346,7 @@ export function pieces(B, G, base, style) {
   function shower(x1, x2, y1, y2, { glass, tiled, head, seat, controls }) {
     const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w) => [m, x1, x1 + w, a, b], S: (a, b, m, w) => [m, x2 - w, x2, a, b], E: (a, b, m, w) => [m, a, b, y1, y1 + w], W: (a, b, m, w) => [m, a, b, y2 - w, y2] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
     B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: seat && [seat[1] - seat[0], seat[3] - seat[2]] });
-    S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); S.box(...side[q](a ?? p0, b ?? p1, 'wallTile', 0.03), z, z + 8.4); }
+    S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); S.box(...side[q](a ?? p0, b ?? p1, 'wallTile', 0.03), z, z + CEIL); } // tile goes all the way up
     for (const k of glass) {
       const [q, a0, b0] = [].concat(k), [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1; S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, z + 0.26); S.box(...side[q](a, b, 'showerGlass', t), z + 0.26, z + h); S.box(...side[q](a, b, 'bronze', 0.07), z + h, z + h + 0.08);
       for (const e of [a, b - 0.06]) S.box(...side[q](e, e + 0.06, 'bronze', 0.07), z + 0.26, z + h);

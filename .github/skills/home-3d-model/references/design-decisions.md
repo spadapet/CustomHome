@@ -364,6 +364,7 @@ grids and the tall master bath window.
   heavy or deep-screwed can go on that wall. The seat was a chair at first, then a built-in stool in the front left corner, which was
   removed. He marked where he wants it: a bench all the way across the rear end, but not a big one, so it is 12" deep. The handle and the hand shower are on the left wall beside it, where he circled,
   in reach from the bench. The shower head and the bottle shelf stayed on the front wall.
+- **Wall tile:** in every shower and at the master tub it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different

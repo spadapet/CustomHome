@@ -1154,7 +1154,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 8.4 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 22.1, 34.42; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it |
+| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 9 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.42; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel ring | 27.31 to 28.09 | 34.14 to 34.42 | 2.9 to 4.59 | rear | 4'-6" up |
 | Rug | 24.3 to 27.7 | 31.5 to 33.2 | 0.02 to 0.05 |  | cream and linen |
@@ -1271,7 +1271,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Hand shower on a slide bar, beside the seat | 27.23 to 27.64 | 11.73 to 12.8 | 2.14 to 5.9 | left |  |
 | Steam outlet | 24.13 to 24.47 | 17.4 to 17.47 | 0.62 to 0.88 | rear |  |
 | Steam control | 27.61 to 27.64 | 12.47 to 12.73 | 4.5 to 4.95 | left |  |
-| Tub in its stone deck | 17.34 to 23.62 | 14.47 to 17.5 | 0 to 7.05 | rear |  |
+| Tub in its stone deck | 17.34 to 23.62 | 14.47 to 17.5 | 0 to 9 | rear |  |
 | Tub faucet | 17.67 to 18.76 | 15.53 to 16.47 | 1.53 to 2.28 | right |  |
 
 **Master toilet room**
@@ -1339,7 +1339,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Vanity, Altair Gavino 36" | 53.16 to 55.08 | 12.1 to 15.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Toilet | 52.88 to 55.06 | 15.74 to 17.26 | 0 to 2.56 | left |  |
-| Shower | 50.08 to 55.08 | 17.92 to 20.92 | 0 to 8.4 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.42 |
+| Shower | 50.08 to 55.08 | 17.92 to 20.92 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.42 |
 | Rug | 51.1 to 53.1 | 12.4 to 14.9 | 0.02 to 0.05 |  | cream and linen |
 | Towel hook | 50.08 to 50.3 | 16.05 to 16.75 | 2.54 to 5.08 | right | 5'-0" up |
 
@@ -1396,7 +1396,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 22.5 to 25.5 | 32.66 to 37.66 | 0 to 8.4 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
+| Shower | 22.5 to 25.5 | 32.66 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1406,7 +1406,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 7.42 to 10.42 | 31.66 to 36.66 | 0 to 8.4 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
+| Shower | 7.42 to 10.42 | 31.66 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1504,7 +1504,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 1.64 to 3.16 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
-| Shower | 0.92 to 7.1 | 37.1 to 40.05 | 0 to 8.4 |  | 6'-2" x 2'-11 1/2"; glass: rear; tile: left, right, front; head at 7.1, 38.58 |
+| Shower | 0.92 to 7.1 | 37.1 to 40.05 | 0 to 9 |  | 6'-2" x 2'-11 1/2"; glass: rear; tile: left, right, front; head at 7.1, 38.58 |
 | Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
 | Rug | 4 to 6.7 | 33.9 to 35.5 | 0.02 to 0.05 |  | cream and linen |
 
@@ -2043,6 +2043,7 @@ and no notes, help text or badges.
 - The speed oven is the only microwave.
 - Closets only as the builder can make them: white panels, fixed shelves, rods. No closet drawers.
 - Dresses in the kids' closets hang within reach. High shelves out of reach stay empty.
+- Wall tile up to the ceiling in every shower and at the tub, and shower heads in the middle of their wall.
 - No bare wall inside the steam shower: tile and glass to the ceiling, a tiled sloped ceiling, a sealed door that opens out.
 - Vegetables, not flowers. Paver corners are square. A paver strip inside the fence for mowing.
 - No hose or cans in sight of the street. No gas grill or gas heater under a roof.
@@ -2067,7 +2068,6 @@ the hipped roof of the earlier plan and other roof tops (flat, gambrel-like, one
 
 For the owner:
 
-- Tub wall tile stops at 7 ft; it could go to the ceiling like the shower.
 - Glass doors for the other walk-in showers.
 - The patio doors and the front door have a 6" step down to their porches, as drawn.
 - With `lowPatio`, how the roof's corner is held without its column (an engineer has to say), and whether the town accepts steps without a landing under a door that opens out.

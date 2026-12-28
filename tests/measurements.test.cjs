@@ -299,6 +299,21 @@ test('The guest shower has a slim bench across its rear end, clear of the glass,
   assert.ok(!points('bronze').some(([, y, z]) => y > 34 && z > 2 && z < 6.5), 'nothing is left under the head');
 });
 
+test('Wall tile goes up to the ceiling in every shower and at the tub, and shower heads are in the middle', options, async () => {
+  const [THREE, { createHouse, defaults }, { CX, CY }, { CEIL, CEIL0, FLOOR0, FLOOR2 }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'builder.js', 'plan.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 45, 38);
+  const points = (group, mat) => house.groups[group].children.filter(({ name }) => name.endsWith(`: ${mat}`)).flatMap(({ geometry: { attributes: { position: p } }, position: o }) => Array.from({ length: p.count }, (_, i) => [p.getX(i) + o.x + CX, p.getZ(i) + o.z + CY, p.getY(i) + o.y]));
+  const { rooms } = (await load('measure.mjs')).measure({}); let found = 0; // a tub is noted at the middle of its front edge
+  for (const { name, notes } of rooms) for (const n of notes.filter(({ kind }) => kind === 'shower' || kind === 'tub')) {
+    const [group, floor, top] = { furn: ['furn', 0, CEIL], furn0: ['furn0', FLOOR0, CEIL0] }[n.floor] ?? ['furn2', FLOOR2, FLOOR2 + CEIL], w = n.w / 2 || 3.4, d = n.d / 2 || 3.4, inside = ([x, y]) => Math.abs(x - n.at[0]) < w + 0.01 && Math.abs(y - n.at[1]) < d + 0.01; found++;
+    assert.ok(Math.abs(Math.max(...points(group, 'wallTile').filter(inside).map((p) => p[2])) - top) < 0.01, `${name}: tile stops short of the ceiling`);
+    if (n.kind === 'tub') continue;
+    const head = points(group, 'bronze').filter((p) => inside(p) && p[2] > floor + 6.56 && p[2] < floor + 6.64), middle = [0, 1].map((k) => (Math.min(...head.map((p) => p[k])) + Math.max(...head.map((p) => p[k]))) / 2);
+    assert.ok(head.length && (Math.abs(middle[0] - n.at[0]) < 0.02 || Math.abs(middle[1] - n.at[1]) < 0.02), `${name}: the head is off to one side`);
+  }
+  assert.equal(found, 7, 'six showers and a tub');
+});
+
 test('The Top view shows the size of the lot and the distance from each property line to the brick', options, async () => {
   const [THREE, { createHouse, defaults }, { lotSizes }, { feet }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'dimensions.js', 'plan.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
