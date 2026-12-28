@@ -492,7 +492,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1i7 | door | y 18.5 to 21.5 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i10 | open doorway | x 23 to 26.84 | 3'-10" | 0 | 8 |  |
 | 1i11 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
-| 1i11 | door | y 39.41 to 42.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
+| 1i11 | door | y 38.59 to 41.26 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 1i15 | open doorway | y 31.75 to 34.25 | 2'-6" | 0 | 8 |  |
 | 1i16 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
 | 1i17 | double door | y 35.17 to 37.5 | 2'-4" | 0 | 8 | opens toward the right |
