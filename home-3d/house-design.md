@@ -957,7 +957,7 @@ A stacked washer and dryer is also in the guest wing on the first floor.
 - **Bedroom 5:** queen bed, desk, love seat, closet x 45.92 to 55.08 and y 0.91 to 9 in the rear right corner.
 - **Bath 5:** a high short window, shower, vanity with the sink off to one side.
 - **Storage and furnace room:** concrete, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
-  outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall, freezer and folding tables. One
+  outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
   large duct crosses at y 44.6.
 - The corner behind the stairs stays empty, for a kitchen later. The architect draws steel posts
   under the beams; the model does not show them.
@@ -1388,8 +1388,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Floor drain | 24.5 to 25.1 | 47.6 to 48.2 | 0 to 0.01 | front |  |
 | Sump pit | 1.5 to 3.1 | 49 to 50.6 | 0 to 8.4 | front |  |
 | Storage shelves, 18 ft | 4.4 to 22.4 | 49.36 to 51.06 | 0 to 7.01 | rear |  |
-| Chest freezer | 29.4 to 31.84 | 41.26 to 45.74 | 0.08 to 2.98 | left |  |
-| Folding tables | 25.2 to 27.8 | 40.6 to 40.98 | 0.05 to 5.9 | front |  |
 
 ### Outside
 
@@ -1888,7 +1886,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; towel bars; pocket doors; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;

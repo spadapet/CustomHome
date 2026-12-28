@@ -120,8 +120,5 @@ function storage(B, F) {
     for (const [i, m] of ['sage', 'sage', 'crock', 'crock', 'charcoal'].entries()) bin(s, -7.9 + i * 2, v, 2, 1.8, m, 'matteBlack', 1.05); for (const [i, m] of ['pearl', 'moss', 'rust', 'denim', 'crock'].entries()) paint(s, 2.1 + i * 0.68, 0.75, 2, m); for (let i = 0; i < 2; i++) bin(s, 6.2 + i * 1.7, v, 2, 1.55, 'denim', 'matteBlack', 1.05);
     roll(s, -7.6, v, 4, 0.45, 2, 'moss', 'matteBlack'); roll(s, -5.2, v, 4, 0.45, 2, 'denim', 'matteBlack'); roll(s, -2.9, v, 4, 0.36, 1.9, 'orange', 'matteBlack'); for (const [i, m] of ['denim', 'moss', 'crock', 'crock', 'crock'].entries()) bin(s, -0.6 + i * 2, v, 4, 1.8, m, 'matteBlack', 1.05);
     for (let i = 0; i < 9; i++) if (i % 4 !== 3) bin(s, -7.9 + i * 1.97, v, 6, 1.75, i % 2 ? 'charcoal' : 'crock', i % 2 ? 'orange' : 'apple', 0.95);
-    // Chest freezer and folding tables on the right wall.
-    const f = F.spot(31.96, 43.5, LEFT); f.round('casing', -2.2, 2.2, 0.15, 2.45, 0.08, 2.75, 0.05); f.round('casing', -2.24, 2.24, 0.12, 2.5, 2.77, 2.98, 0.05); f.beam('bar', [-0.35, 2.53, 2.82], [0.35, 2.53, 2.82], 0.06); f.box('dark', 1.5, 1.95, 2.45, 2.46, 0.4, 0.7);
-    const w = F.spot(26.5, 40.48); for (const k of [0, 1]) { w.round('pearl', -1.3, 1.3, 0.12 + k * 0.2, 0.26 + k * 0.2, 0.05, 5.9, 0.04); w.beam('metal', [-1.1, 0.28 + k * 0.2, 1], [1.1, 0.28 + k * 0.2, 1], 0.05); }
   });
 }

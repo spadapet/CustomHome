@@ -107,7 +107,7 @@ const SPOTS = {
   furnace: ['Furnace', 'Water heater', 'Electric panel', 'Floor drain', 'Sump pit'],
   'rec room': ['Coffee table', 'Side table with a lamp', 'Foosball table', 'Sewing table with a pegboard', 'Dress form', 'Haircut shelf', 'Barber chair'],
   'game table': ['Round card table with a light over it'],
-  'storage room': ['Storage shelves, 18 ft', 'Chest freezer', 'Folding tables'],
+  'storage room': ['Storage shelves, 18 ft'],
   cans: ['Garbage can', 'Recycling can', 'Yard waste can'],
   firewood: ['Firewood rack with a roof'],
 };
