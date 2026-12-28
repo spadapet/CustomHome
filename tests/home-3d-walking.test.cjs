@@ -78,7 +78,7 @@ test('The back patio is reached from the walkway, the lawn and the left pavers, 
   }
 });
 
-test('The low patio has one door with steps toward the yard, a window, and no post, landing or bench', options, async () => {
+test('The low patio has one door with steps toward the yard, a window, a shoe bench beside the steps, and no post or landing', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { PAVER, STOOP }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
@@ -90,8 +90,8 @@ test('The low patio has one door with steps toward the yard, a window, and no po
     assert.deepEqual([window.kind, window.units, door.kind, more.length], ['window', 3, 'glassDoor', 0], at);
     assert.ok(window.b < door.a - 0.5, at); assert.ok(!post(), `post, ${at}`);
     for (const [x, y, z] of points('site', /^patio:/)) assert.ok(z < PAVER + 0.01 || (x > steps - 0.01 && y > -2 * STOOP.tread - 0.01), `raised at ${x}, ${y}`);
-    assert.equal(points('furn', /^shoe bench/).length, 0, at);
-    const table = points('furn', /^patio furniture/).filter(([, y]) => y > -5); assert.ok(table.length && table.every(([x, y]) => x > 0 && x < steps - 0.5 && y < 0), `table, ${at}`);
+    const bench = points('furn', /^shoe bench/), front = Math.min(...bench.map(([x]) => x)); assert.ok(bench.length && bench.every(([x, y]) => x < steps && x > steps - 1.5 && y < 0 && y > -2 * STOOP.tread), `bench, ${at}`);
+    const table = points('furn', /^patio furniture/).filter(([, y]) => y > -5); assert.equal(table.length > 0, d < 2.2, at); assert.ok(table.every(([x, y]) => x > 0 && x < front - 1.9 && y < 0), `table, ${at}`);
   }
   house.update(defaults(), 45, 38);
   assert.deepEqual(house.plan.ext1[1].ops.map((o) => o.kind), ['glassDoors']); assert.ok(post()); assert.ok(points('furn', /^shoe bench/).length);

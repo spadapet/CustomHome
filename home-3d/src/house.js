@@ -256,9 +256,9 @@ function yard(B, P, wrap, inset, size, whole) {
   const w = new THREE.Shape(), e = -SIDE_WALK, near = 60, far = 64, { a, b } = ENTRY, from = inset ? 57 : 59.3; w.moveTo(a, from); w.lineTo(b, from); w.lineTo(b, near); w.lineTo(33.4, near); w.lineTo(33.4, far); if (!wrap) w.lineTo(a, far);
   // Side pavers: from the garage side of the house to the fence behind the gate, as wide as the gate in front of it, then left to the driveway.
   const { y: at, b: edge } = GATES[0], v = new THREE.Shape(); v.moveTo(56, 0); v.lineTo(PAVED, 0); v.lineTo(PAVED, at); v.lineTo(edge, at); v.lineTo(edge, 52.7); v.lineTo(55.6, 52.7); v.lineTo(55.6, 47); v.lineTo(56, 47);
-  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then as wide as the yard, out to the pavers by the fence, down to the back patio.
-  const back = PATIO.y - 0.1 - (P.lowPatio ? 0 : 2 * STOOP.tread), l = wrap ? w : new THREE.Shape(); if (wrap) l.lineTo(e, far); else { l.moveTo(0, side); l.lineTo(e, side); }
-  const c = STRIP.inner.left, gate = STRIP.outer.front; l.lineTo(e, gate); l.lineTo(c, gate); l.lineTo(c, back); l.lineTo(0, back); l.lineTo(0, 0);
+  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then as wide as the yard, out to the pavers by the fence, down to the back patio, which with `lowPatio` is that wide too.
+  const back = P.lowPatio ? 0 : PATIO.y - 0.1 - 2 * STOOP.tread, l = wrap ? w : new THREE.Shape(); if (wrap) l.lineTo(e, far); else { l.moveTo(0, side); l.lineTo(e, side); }
+  const c = STRIP.inner.left, gate = STRIP.outer.front; l.lineTo(e, gate); l.lineTo(c, gate); l.lineTo(c, back); if (back) l.lineTo(0, back); l.lineTo(0, 0);
   if (wrap) { l.lineTo(0, near); l.lineTo(a, near); } // back along the porch, in front of the shrubs
   for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
@@ -276,11 +276,12 @@ function yard(B, P, wrap, inset, size, whole) {
   shrub(B, -6.4, 45, 1.47);
 }
 
-// Back porch, half a foot below the doors, with steps all around it. With `lowPatio` it is level with the walks, and two steps lead from its one door straight toward the yard. All of it is aggregate, up to the pavers of the walks, with joints in line with the back of the dining room and at thirds.
+// Back porch, half a foot below the doors, with steps all around it. With `lowPatio` it is level with the walks and reaches left to the pavers by the fence, and two steps lead from its one door straight toward the yard. All of it is aggregate, up to the pavers of the walks, with joints in line with the back of the dining room and at thirds.
 function patio(B, P) {
   const px = PATIO.x - P.d, back = PATIO.y - 0.1, side = -5 + P.dz, low = P.lowPatio, box = (x1, x2, y1, y2, z, ...cuts) => poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, z, ...cuts);
   const right = px + 0.34, t = STOOP.tread, joints = [[px / 3, (px * 2) / 3], [side]];
-  box(0, px, back, 0, low ? PAVER : P.porch0, ...joints); box(px, right, back, side, low ? PAVER : P.porch0);
+  if (low) { const left = STRIP.inner.left; joints[0].unshift(left / 2, 0); box(left, px, back, 0, PAVER, ...joints); } else box(0, px, back, 0, P.porch0, ...joints);
+  box(px, right, back, side, low ? PAVER : P.porch0);
   if (low) { for (const k of [1, 2]) box(STOOP.x - P.d, px, -k * t, (1 - k) * t, (PAVER * k) / 3); return; } // three equal risers from the door's floor to the patio
   for (const k of [2, 1]) { // from the lower step up. On the left they reach a foot past the corner of the house, and on the right they end at the dining room
     const z = P.porch0 - 0.5 * k; box(-k * t, right + k * t, back - k * t, back - (k - 1) * t, z); box(-k * t, (1 - k) * t, back - (k - 1) * t, 1, z); box(right + (k - 1) * t, right + k * t, back - (k - 1) * t, side, z);

@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import { CEIL, PATIO, PAVER } from './plan.js';
+import { BENCH_DEEP, CEIL, PATIO, PAVER, STOOP } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 import { LAST, loft } from './mudroom.js';
 
 const { FRONT, REAR, LEFT } = FACING;
 const NEAR = -1.4, TABLE = [9.6, -9], SIDE = 2.32, HEATER = [8.6, -3.5]; // the middle of the table: how far it is from the wall, and where it is when there is no room for it there; how far the chairs are from it; and the heater on the porch ceiling
-const BENCH = { wide: 1.9, deep: 1.33, high: 1.5, y: -3.82 }; // the shoe bench against the dining room's wall, just clear of the open door: its size, and its middle
+const BENCH = { wide: 1.9, deep: BENCH_DEEP, high: 1.5, y: -3.82 }; // the shoe bench against the dining room's wall, just clear of the open door: its size, and its middle. On the low patio its back is to the side of the steps, which are as long
 
 export function patioFurniture(B, P, o) {
   B.section('patio furniture', [P.d, P.lowPatio, P.patioSet], () => { const at = (z) => pieces(B, 'furn', z, o.hardware), F = at(P.lowPatio ? PAVER : P.porch0); if (P.patioSet != null) smallTable(B, F, P.patioSet, NEAR); else smallTable(B, F, TABLE[0] - P.d, TABLE[1]); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
-  if (!P.lowPatio) B.section('shoe bench', [P.d, P.dz], () => shoeBench(B, pieces(B, 'furn', P.porch0, o.hardware).spot(PATIO.x - P.d - 0.03, BENCH.y + P.dz, LEFT), BENCH.wide / 2, [-1, 0], true));
-  B.section('patio heater', [P.d, P.lowPatio, P.patioSet], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(P.lowPatio ? P.patioSet : HEATER[0] - P.d, HEATER[1], FRONT)));
+  B.section('shoe bench', [P.d, P.dz, P.lowPatio], () => { const low = P.lowPatio, w = BENCH.wide / 2; shoeBench(B, pieces(B, 'furn', low ? PAVER : P.porch0, o.hardware).spot((low ? STOOP.x : PATIO.x) - P.d - 0.03, low ? -0.05 - w : BENCH.y + P.dz, LEFT), w, [-1, 0], !low); });
+  B.section('patio heater', [P.d, P.lowPatio, P.patioSet], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot((P.lowPatio && P.patioSet) || HEATER[0] - P.d, HEATER[1], FRONT)));
 }
 
 // Five pairs in the bench, standing on their heels in two rows: [size, footbed, straps, kind, how far they are turned, across, out].

@@ -41,4 +41,7 @@ test('Aggregate covers the back patio and, with its option, all of the front por
     assert.ok(!('walk' in paving(more, 0.1, 16, -13.4, -0.1)), 'pavers on the patio');
     assert.ok(!('concretePebble' in paving(more, -9, -0.2, 1.1, 50)), 'aggregate on the side path');
   }
+  // The low patio is as wide as the side path above it, out to the pavers by the fence, and does not lie on top of that path.
+  const { STRIP: { inner: { left } } } = await load('fence.js'), beside = [left - 0.01, -0.1, -13.7, -0.1];
+  assert.deepEqual(Object.keys(paving({ lowPatio: true }, ...beside)), ['concretePebble']); assert.deepEqual(Object.keys(paving({ lowPatio: true }, left - 1.9, left - 0.1, -13.7, -0.1)), []);
 });

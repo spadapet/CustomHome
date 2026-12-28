@@ -197,10 +197,10 @@ anything under "Removed or rejected".
 - **Back porch:** as drawn: 16'-2" wide and 13'-8" deep, 6" below the doors, covered to 6 ft from the house, a stone column at the roof's corner and two
   steps all around. Its doors are four glass panels that swing out over the patio, two from each side of a post (note 9 on the plan).
 - **Low patio:** the `lowPatio` option, off by default, is the patio as it was before the architect's drawings, which the owner asked for when the option had only lowered the part past the roof: all of it at the
-  height of the walkway, one door by the dining room with two steps straight toward the yard and no landing, a three-part window, and no post. He crossed out the shoe bench there too. The roof stays, as it did before; without
+  height of the walkway, one door by the dining room with two steps straight toward the yard and no landing, a three-part window, and no post. He crossed out the shoe bench by the dining room's wall, then asked for one beside the steps, and for the aggregate to go left as far as the lawn does, up to the paver strip by the fence. The roof stays, as it did before; without
   its post an engineer has to find how to hold the corner, and a door that opens out over steps may not be allowed without a landing.
 - **Shoe bench:** the owner had one removed, then asked for five pairs of sandals outside the door, then for a little container for them against the wall, and last for a storage seat to throw shoes into, because the open crate looked like it would fall off. It is a cedar box, 16" deep and 18" high, with a seat that lifts up; the sandals are inside, and are drawn only while someone walks around, who can sit on it, or open it by looking down at it. Sitting down shuts the lid.
-  It is 23" long, with its back to the dining room's wall, beside the doors.
+  It is 23" long, with its back to the dining room's wall, beside the doors, or to the side of the steps with `lowPatio`.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
   furniture removed. Its front is at the drawn garage roof's middle, behind a strip of shingled roof. When it is off, its door becomes a window matching the other side.
 

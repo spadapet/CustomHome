@@ -158,9 +158,9 @@ What they do beyond the walls in section 9:
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
 - **`insetSteps`** cuts the front steps into the porch (to y 55.06) with 12" treads. Off, they stand in front of it.
 - **`pebblePorch`** makes the front porch's base and all its steps the same aggregate concrete as its top. The walks stay pavers.
-- **`lowPatio`** brings back the patio from before the architect's drawings. All of it is level with the pavers (z -1.93). One 3 ft glass door, x 12.95 - d to 15.95 - d,
+- **`lowPatio`** brings back the patio from before the architect's drawings. All of it is level with the pavers (z -1.93), and its aggregate reaches left to the paver strip by the fence, as wide as the yard's walk there. One 3 ft glass door, x 12.95 - d to 15.95 - d,
   opens out against the dining room's wall, and two 12" steps go straight toward the yard. Beside it is a three-part window, x 2.85 to 11.85 less up to 1.5 ft of d, with sides that crank open.
-  The roof stays but has no column or beams under it, and the shoe bench goes. The table and chairs stand under the window.
+  The roof stays but has no column or beams under it. The shoe bench stands with its back to the left side of the steps, and the table and chairs under the window, 2 ft from it, or past the roof when d is over about 2 ft.
 - **`deck`** puts a concrete deck above the garage (section 12).
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.

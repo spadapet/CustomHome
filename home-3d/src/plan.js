@@ -21,7 +21,7 @@ export const BRICK = 0.34;
 export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 41], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 16.16, y: -13.57, roof: -6 }; // back porch, from the rear-left corner of the house, and the edge of the roof over the part by the house
-export const PATIO_SET = 3.3; // half the width of the patio table with its two chairs
+export const PATIO_SET = 3.3, BENCH_DEEP = 1.33; // half the width of the patio table with its two chairs, and the depth of the shoe bench
 export const PAVER = GRADE + 0.07, STOOP = { x: 12.5, tread: 1 }; // top of the pavers on the ground; and the left edge of the steps at the door when the patio is that low, and the depth of the back steps
 // The lot is 75 by 130 ft, with the fence on its side and back lines. The street in front is as in the county's map and aerial photo: a 5 ft sidewalk 1 ft outside the lot,
 // 12 ft of grass, and a road 33 ft wide between the curbs, half a foot lower. Each pair is a near and a far edge; `dip` is how far the driveway slopes down at the road.
@@ -126,9 +126,9 @@ export function buildPlan(o) {
   const patioDoors = { kind: 'glassDoors', units: 4, a: Math.max(1.4, 2.42 - d), b: 14.75 - d, s: 0, h: 8 }; // they slide with the dining room, then narrow
   // The patio table and chairs stand against the left pair, clear of the swing of the right one. `set` is their middle, or null when there is no room for them there.
   const beside = (patioDoors.a + patioDoors.b) / 2 - 0.2 - PATIO_SET; patioDoors.set = beside > PATIO_SET + 0.1 ? beside : null;
-  // With `lowPatio` there is a window instead, and one door beside the dining room, which opens against its wall. The window slides with the dining room, then narrows. The table is under it, clear of the steps.
+  // With `lowPatio` there is a window instead, and one door beside the dining room, which opens against its wall. The window slides with the dining room, then narrows. The table is under it, 2 ft from the shoe bench beside the steps, or null when there is no room.
   const slide = Math.min(d, 1.5), wide = opens(win(2.85 - slide, Math.min(11.85 - slide, 12.35 - d), 3, 1.67), SIDES), patioDoor = { kind: 'glassDoor', a: 12.95 - d, b: 15.95 - d, s: 0, h: 8, hinge: 'b' };
-  const patioSet = o.lowPatio ? Math.max(PATIO_SET + 0.3, Math.min((wide.a + wide.b) / 2, STOOP.x - d - 1.5 - PATIO_SET)) : patioDoors.set;
+  const spare = Math.min((wide.a + wide.b) / 2, STOOP.x - d - BENCH_DEEP - 2.05 - PATIO_SET), patioSet = !o.lowPatio ? patioDoors.set : spare > PATIO_SET + 0.3 ? spare : null;
 
   const ext1 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(3.55, 6.55, 1, 1.67), win(15.88, 18.88, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6))] },

@@ -173,7 +173,7 @@ ${facts([
     ...[['Roof coverage', 'roof', 'with eaves and porches'], ['Building coverage', 'buildings', 'without open porches and eaves'], ['Impervious coverage', 'hard', 'roofs and paving'], ['Front yard paving', 'front', 'in front of the front wall']]
       .map(([name, k, what]) => { const { area, share, limit } = m.cover[k]; return [name, `${Math.round(area).toLocaleString('en-US')} sq ft, ${(share * 100).toFixed(1)}%${limit ? ` of the ${limit * 100}% allowed` : ''}, ${what}`]; }),
     ['Sidewalk', `${feet(STREET.walk[1] - STREET.walk[0])} wide, ${feet(STREET.walk[0] - LOT.front)} outside the lot line`],
-    ['Back patio', by(PATIO.x - P.d + 0.44, 0.1 - PATIO.y)],
+    ['Back patio', by(PATIO.x - P.d + (P.lowPatio ? 0.34 - STRIP.inner.left : 0.44), 0.1 - PATIO.y)],
     [garden(P).beds.length > 1 ? 'Vegetable beds' : 'Vegetable bed', garden(P).beds.map((w) => by(w, garden(P).deep)).join(' and ')],
     ['Walkway to the back patio', `${feet(garden(P).path)} wide along the garden, ${feet(garden(P).beside)} along the dining room`],
     ['Walkway on the garage side', `${feet(GATES[0].b - 56)} wide in front of the gate, ${feet(PAVED - 56)} behind it`],
