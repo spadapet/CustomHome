@@ -340,11 +340,11 @@ grids and the tall master bath window.
   no half shelf. The third cubby has no backpacks, because a very long coat (4 ft) hangs in it.
   The owner had the helmets, balls, boxes, caps, folded clothes and duffels removed: above the cubbies
   there are only a few shoes and boots, and the empty shelves stay empty. No wicker.
-  They are 16" wide inside, the least his PDF comment asks for. He wanted five and let the last one's wall move toward the closet shelves, so only about 7 1/2" is open beside that corner, less than the 11" of the other closets, and the last 2 ft of its rods are behind the cubbies. `COUNT` and `CORNER` in `mudroom.js` set this.
+  They are 16" wide inside, the least his PDF comment asks for. He wanted five and let the last one's wall move toward the closet shelves, so only about 7 1/2" is open beside that corner, less than the 11" of the other closets, and the last 17" of its rod are behind the cubbies. He had the end wall there cut back above the bench to the depth of the shelves, like the walls between the cubbies. `COUNT` and `CORNER` in `mudroom.js` set this.
 - **Mud room without a closet** (`BACK` in `plan.js`, `wrap` in `mudroom.js`): the owner drew it on a picture of the plan. The garage's rear wall moved back 13", in line with the wall of the old closet, so the pantry's wall is straight and its
-  shelves span the whole pantry. The closet, its door and its front wall are gone, and the mud room is 13'-3" long. He first wanted only a stack of shelves and a rod in the back corner, then a room "like a walk-in closet for now": his red line runs from the stack along the rear wall and around the corner to the cubbies. So a `closetCorner` with two rods for jackets
-  joins the stack to the cubbies, by the walk-in closets' rules, in the cubbies' sage. The cubbies stayed, since he crossed out only the tower. The stack's shelves are 21" wide inside, from his PDF comment, for drawers
-  he will add, and are drawn empty. He crossed out the rugs in the mud room and the prep kitchen. The prep kitchen's side window moved 8" to the rear to clear the longer shelves. The basement wall below moved with the garage's wall, so Bedroom 5's closet, or its alcove with `sideEgress`, is 13" shorter;
+  shelves span the whole pantry. The closet, its door and its front wall are gone, and the mud room is 13'-3" long. He first wanted only a stack of shelves and a rod in the back corner, then a room "like a walk-in closet for now": his red line runs from the stack along the rear wall and around the corner to the cubbies. So a `closetCorner` with one high rod for jackets (he had the low one removed, for long jackets)
+  joins the stack to the cubbies, by the walk-in closets' rules, in the cubbies' sage. The cubbies stayed, since he crossed out only the tower. The stack has five Rev-A-Shelf wire baskets "like before", with empty shelves over them (`'small'` in `closet`). The old ones, CB-182007CR, are 20" deep
+  and don't fit 16" shelves, so these are CB-241407CR, 24" x 14" x 7", which need 24" inside instead of the 21" of his PDF comment. He crossed out the rugs in the mud room and the prep kitchen. The prep kitchen's side window moved 8" to the rear to clear the longer shelves. The basement wall below moved with the garage's wall, so Bedroom 5's closet, or its alcove with `sideEgress`, is 13" shorter;
   the architect has to confirm that. His PDF comment said 6" for this wall; the drawing is newer.
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
   Each has an
@@ -428,7 +428,7 @@ grids and the tall master bath window.
   depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
   master closet has two stacks under its window, and the guest room and bedrooms
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
-- **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets, so the storage closets have empty shelves.
+- **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and mud room, so the storage closets have empty shelves.
 - **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, art, rugs, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
@@ -478,7 +478,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower with pull-out baskets, rugs in the mud room and prep kitchen, loft game table,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs in the mud room and prep kitchen, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bedroom rugs and bookcases, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

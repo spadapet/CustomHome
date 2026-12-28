@@ -114,7 +114,7 @@ const SPOTS = {
   firewood: ['Firewood rack with a roof'],
 };
 const OTHER = 'Other piece';
-const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
+const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', small: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
 const FABRIC = { boucle: 'cream boucle', couch: 'mushroom', board: 'white', casing: 'white', mantel: 'light oak', matteBlack: 'black' }, tint = (m) => FABRIC[m] ?? m;
 const SIDES = { N: 'left', S: 'right', E: 'rear', W: 'front' };
 const DETAILS = {

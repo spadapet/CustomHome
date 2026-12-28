@@ -162,7 +162,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   repeatable variety. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end. Both take the color as `m`.
 - `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and its ceiling is in the group `lids`.
-- `mudroom.js`: `wrap(F, west, east, back, d)` draws the walk-in closet shelves and rods around the rear, and `cubbies(s, side, F)` the whole cubby wall. `u` is the plan's y
+- `mudroom.js`: `wrap(F, west, east, back, d)` draws the wire baskets, walk-in closet shelves and jacket rod around the rear, and `cubbies(s, side, F)` the whole cubby wall. `u` is the plan's y
   and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes are local. `CORNER` is where the cubbies start.
 - `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.
 - `vehicles.js`: `body()` makes a car from curves by distance from the nose
