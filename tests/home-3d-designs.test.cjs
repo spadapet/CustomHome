@@ -24,7 +24,7 @@ test('Every ready-made design is different and uses only colors and styles the p
     const [kind, name, list] = key.split('.');
     if (kind === 'colors') return !COLORS[name]?.some(color => color.name === value);
     if (kind === 'dormerColors') return !DORMER_COLORS[list ?? name]?.some(color => color.name === value);
-    if (kind !== 'options') return typeof value !== 'number';
+    if (kind !== 'options') return typeof value !== (kind === 'rightDormer' ? 'boolean' : 'number');
     if (name === 'dormer') return list === 'walls' ? !STYLES[value] : ['gable', 'left', 'middle'].includes(list) ? value !== 'same' && !STYLES[value] : DRESSING[list] ? !Object.hasOwn(DRESSING[list][1], value) : typeof value !== 'boolean';
     return offered[name] ? !offered[name].includes(value) : typeof value !== typeof start[name];
   };
