@@ -106,7 +106,7 @@ function first(B, F, P, o) {
 
   B.section('guest room', [o.appliances, o.guestSuite, o.guestLong], () => {
     const long = o.guestLong && !o.guestSuite;
-    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [22.1, 34.42, REAR, 1.4], stool: [20, 21.25, 33.17, 34.42] }); // the stool is in the corner beside the head, away from the glass, and the hand shower and bottles are over it
+    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [22.1, 34.42, REAR, 1.4], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle and hand shower are on the left wall beside it
     for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.33, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open through the closet's doorway
     if (o.guestSuite) { // on the right and front walls, clear of the pocket doors
       F.closetCorner(32, 38.83, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.58, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.83, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });

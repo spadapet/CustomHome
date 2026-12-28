@@ -289,6 +289,16 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   stands([...front.below[0].at.slice(1, -1), ...rear.below[0].at], x); stands(right.below[0].at.slice(0, -1), y); stands(rear.above[0].at, x2); stands(right.above[0].at, y2);
 });
 
+test('The guest shower has a slim bench across its rear end, clear of the glass, with the handle and hand shower in reach', options, async () => {
+  const [THREE, { createHouse, defaults }, { CX, CY }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'builder.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 45, 38);
+  const points = mat => house.groups.furn.children.filter(({ name }) => name === `guest room: ${mat}`).flatMap(({ geometry: { attributes: { position: p } }, position: o }) => Array.from({ length: p.count }, (_, i) => [p.getX(i) + o.x + CX, p.getZ(i) + o.z + CY, p.getY(i) + o.y])).filter(([x, y]) => x > 19.9 && x < 23.1 && y > 29.2 && y < 34.5);
+  const top = points('quartz').filter(([, , z]) => z > 1.4 && z < 1.55), reach = k => [Math.min(...top.map(p => p[k])), Math.max(...top.map(p => p[k]))];
+  assert.ok(top.length && reach(0)[0] < 20.01 && reach(0)[1] > 22.99, 'all the way across'); assert.ok(reach(1)[0] < 29.26 && reach(1)[1] > 30.2 && reach(1)[1] < 30.5, 'about a foot deep, behind the tiled part of the right side');
+  const controls = points('bronze').filter(([x, , z]) => x < 20.5 && z > 2 && z < 6); assert.ok(controls.length && controls.every(([, y]) => y < 31), 'on the left wall, within reach of the bench');
+  assert.ok(!points('bronze').some(([, y, z]) => y > 34 && z > 2 && z < 6.5), 'nothing is left under the head');
+});
+
 test('The Top view shows the size of the lot and the distance from each property line to the brick', options, async () => {
   const [THREE, { createHouse, defaults }, { lotSizes }, { feet }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'dimensions.js', 'plan.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

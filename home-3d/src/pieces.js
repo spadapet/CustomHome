@@ -107,6 +107,13 @@ export function pieces(B, G, base, style) {
     s.beam('bronze', [u, v, z - 0.4], [u, v + 0.06, z + 0.16], 0.07); s.put('bronze', new THREE.CylinderGeometry(0.16, 0.13, 0.07, 24).rotateX(Math.PI / 2 - 0.5), u, v + 0.11, z + 0.2);
     const path = new THREE.CatmullRomCurve3([[u, v, z - 0.38], ...hose].map(([a, b, c]) => new THREE.Vector3(a, c, b))); s.put('bronze', new THREE.TubeGeometry(path, 40, 0.02, 8), 0, 0, 0);
   }
+  // The handle of a shower, on its plate.
+  function valve(s, u, z) { s.round('bronze', u - 0.2, u + 0.2, 0.03, 0.06, z - 0.2, z + 0.2, 0.02); s.beam('bronze', [u, 0.05, z], [u, 0.2, z], 0.09); s.beam('bronze', [u, 0.18, z], [u + 0.2, 0.18, z], 0.04); }
+  // A hand shower on a bar from `low` to `top`, which brings it down to someone sitting or up to someone standing. Its head is at `at`.
+  function seatShower(s, low, top, at) {
+    const v = 0.12; s.beam('bronze', [0, v, low], [0, v, top], 0.045); for (const k of [low + 0.1, top - 0.1]) s.beam('bronze', [0, 0.03, k], [0, v, k], 0.06); s.round('bronze', -0.05, 0.05, v - 0.04, v + 0.09, at - 0.06, at + 0.06, 0.02);
+    handShower(s, 0, v + 0.1, at, [[0, v + 0.12, at - 0.35], [0.08, v + 0.1, 3.3], [0.1, v + 0.06, 2.4], [0, 0.12, 2.15], [-0.2, 0.05, 2.4]]); s.round('bronze', -0.27, -0.13, 0.03, 0.06, 2.33, 2.47, 0.02);
+  }
   function rug(x1, x2, y1, y2, m, edge = 'rugEdge') { S.box(edge, x1, x2, y1, y2, base + 0.021, base + 0.04); S.box(m, x1 + 0.16, x2 - 0.16, y1 + 0.16, y2 - 0.16, base + 0.03, base + 0.055); }
   function patternRug(x1, x2, y1, y2) {
     S.box('rugEdge', x1, x2, y1, y2, base + 0.021, base + 0.04);
@@ -335,18 +342,19 @@ export function pieces(B, G, base, style) {
     faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4);
     return s;
   }
-  // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to]. `head` can end with where the bottle shelf's middle is, across from the head. `stool` is a built-in seat, tiled with a stone top, 18" high.
-  function shower(x1, x2, y1, y2, { glass, tiled, head, stool }) {
+  // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to]. `head` can end with where the bottle shelf's middle is, across from the head. `seat` is a built-in bench, [x1, x2, y1, y2], tiled with a stone top, 18" high. `controls` is where the hand shower is when it isn't beside the head, with the handle to its right.
+  function shower(x1, x2, y1, y2, { glass, tiled, head, seat, controls }) {
     const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w) => [m, x1, x1 + w, a, b], S: (a, b, m, w) => [m, x2 - w, x2, a, b], E: (a, b, m, w) => [m, a, b, y1, y1 + w], W: (a, b, m, w) => [m, a, b, y2 - w, y2] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
-    B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, stool: stool && [stool[1] - stool[0], stool[3] - stool[2]] });
+    B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: seat && [seat[1] - seat[0], seat[3] - seat[2]] });
     S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); S.box(...side[q](a ?? p0, b ?? p1, 'wallTile', 0.03), z, z + 8.4); }
     for (const k of glass) {
       const [q, a0, b0] = [].concat(k), [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1; S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, z + 0.26); S.box(...side[q](a, b, 'showerGlass', t), z + 0.26, z + h); S.box(...side[q](a, b, 'bronze', 0.07), z + h, z + h + 0.08);
       for (const e of [a, b - 0.06]) S.box(...side[q](e, e + 0.06, 'bronze', 0.07), z + 0.26, z + h);
     }
-    if (stool) { const [a, b, c, d] = stool; S.box('wallTile', a, b, c, d, z + 0.05, z + 1.42); S.box('quartz', a, b + 0.03, c - 0.03, d, z + 1.42, z + 1.5); }
-    const [hx, hy, turn, shelf = -0.9] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); s.round('bronze', -0.2, 0.2, 0.03, 0.06, 3.7, 4.1, 0.02); s.beam('bronze', [0, 0.05, 3.9], [0, 0.2, 3.9], 0.09); s.beam('bronze', [0, 0.18, 3.9], [0.2, 0.18, 3.9], 0.04);
-    s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); s.box('quartz', shelf - 0.45, shelf + 0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', shelf - 0.39, shelf + 0.39, 0.05, 0.065, 4.06, 5.04);
+    if (seat) { const [a, b, c, d] = seat, lip = 0.03; S.box('wallTile', a, b, c, d, z + 0.05, z + 1.42); S.box('quartz', a > x1 ? a - lip : a, b < x2 ? b + lip : b, c > y1 ? c - lip : c, d < y2 ? d + lip : d, z + 1.42, z + 1.5); }
+    const [hx, hy, turn, shelf = -0.9] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24);
+    if (controls) { const c = spot(...controls); seatShower(c, 2.9, 5.9, 4.45); valve(c, -0.65, 3.5); } else { valve(s, 0, 3.9); s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); }
+    s.box('quartz', shelf - 0.45, shelf + 0.45, 0.02, 0.06, 4.0, 5.1); s.box('slatBack', shelf - 0.39, shelf + 0.39, 0.05, 0.065, 4.06, 5.04);
   }
   function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45, swing = 100 } = {}) {
     const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; if (name) s.name(name, -e, e, 0, d + (open ? 1.8 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
@@ -361,5 +369,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, handShower, rug, patternRug, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, art, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, rug, patternRug, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
 }
