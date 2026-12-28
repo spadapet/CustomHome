@@ -41,7 +41,7 @@ function hull(points) {
   return [...half(list).slice(0, -1), ...half(list.toReversed()).slice(0, -1)];
 }
 
-export function createArrange({ house, scene, canvas, bar, camera, controls, redraw, changed }) {
+export function createArrange({ house, scene, canvas, bar, camera, controls, redraw, start = '', changed }) {
   const ray = new THREE.Raycaster(), down = new THREE.Raycaster(), shapes = new WeakMap(), w = { on: false, id: null, blocked: false }, undo = [];
   const tint = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.38, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, fog: false }));
   const edge = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ transparent: true, depthTest: false, toneMapped: false, fog: false })), mark = new THREE.Group();
@@ -126,7 +126,7 @@ export function createArrange({ house, scene, canvas, bar, camera, controls, red
       w.blocked = w.hits(it) > MOST; const m = placed(it, now(it)).premultiply(new THREE.Matrix4().makeTranslation(it.section.right, 0, 0));
       for (const o of mark.children) { o.matrix.copy(m); o.matrixWorldNeedsUpdate = true; o.material.color.set(w.blocked ? RED : BLUE); }
     }
-    bar.hidden = !w.on; button('rotate').disabled = button('delete').disabled = !it; button('undo').disabled = !undo.length; button('reset').disabled = !edits.size;
+    bar.hidden = !w.on; button('rotate').disabled = button('delete').disabled = !it; button('undo').disabled = !undo.length; button('reset').disabled = format(edits) === start;
   }
   const save = (before) => { const text = format(edits); if (text === before) return show(); undo.push(before); crowd = null; changed(text); show(); };
   const act = (f) => { const it = find(w.id), before = format(edits); nudged = null; if (it) { f(it, now(it)); save(before); } };
@@ -136,7 +136,7 @@ export function createArrange({ house, scene, canvas, bar, camera, controls, red
   w.rotate = () => act((it, e) => put(it, { ...e, turn: (e.turn + TURN) % 360 }));
   w.delete = () => act((it) => put(it, { gone: true }));
   w.undo = () => { if (undo.length) { const text = undo.pop(); nudged = null; w.load(text); changed(text); } };
-  w.reset = () => { const before = format(edits); edits = new Map(); house.arrange(edits); save(before); };
+  w.reset = () => { const before = format(edits); edits = parse(start); house.arrange(edits); save(before); };
   // Arrow keys go the way they point on the screen, an inch at a time.
   function nudge(right, back) {
     const it = find(w.id); if (!it) return; const v = new THREE.Vector3().setFromMatrixColumn(camera().matrixWorld, 0), quarter = Math.round(Math.atan2(v.z, v.x) / (Math.PI / 2)), [dx, dy] = turned([right, back], quarter * 90), e = now(it), before = format(edits), again = nudged === it.id;

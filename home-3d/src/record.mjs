@@ -22,5 +22,5 @@ export function record() {
     for (const k of HUNG) if (tools[k]) all[k] = (s, ...a) => (now || !s.piece ? tools[k](s, ...a) : inside(add(k, group, { at: s.piece.at, turn: s.piece.turn, args: a, base }), tools[k])(s, ...a));
     return all;
   });
-  return { list: () => list.filter((p) => p.max[0] > p.min[0]), stop: () => Object.assign(Builder.prototype, keep) };
+  return { get right() { return section.right ?? 0; }, list: () => list.filter((p) => p.max[0] > p.min[0]), stop: () => Object.assign(Builder.prototype, keep) };
 }

@@ -12,14 +12,14 @@ const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) 
 
 const element = () => { const on = {}; return { on, style: {}, hidden: true, disabled: false, addEventListener: (type, f) => (on[type] ??= []).push(f), send(type, e) { for (const f of on[type] ?? []) f(e); }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 800 }) }; };
 
-async function setUp(change = {}) {
+async function setUp(change = {}, start) {
   const [THREE, { createHouse, defaults }, { createArrange, parse, format }, { Solid }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'arrange.js', 'solid.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), choices = { ...defaults(), ...change };
   const draw = more => { Object.assign(choices, more); house.update(choices, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); };
   draw(); for (const g of ['f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids']) house.groups[g].visible = false; // the first floor, from above
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500), canvas = element(), bar = element(), controls = { enabled: true }, buttons = {}, saved = [];
   bar.querySelector = s => (buttons[s.match(/=(\w+)/)[1]] ??= element());
-  const arrange = createArrange({ house, scene: new THREE.Scene(), canvas, bar, camera: () => camera, controls, redraw() {}, changed: text => saved.push(text) });
+  const arrange = createArrange({ house, scene: new THREE.Scene(), canvas, bar, camera: () => camera, controls, redraw() {}, start, changed: text => saved.push(text) });
   const piece = id => house.furniture.find(it => it.id === id);
   // Where a piece is drawn: the middle of its corners, in feet.
   const spot = id => { const box = new THREE.Box3(), v = new THREE.Vector3(), it = piece(id); for (const s of it.spans) for (let i = s.from; i < s.to; i++) box.expandByPoint(v.fromBufferAttribute(s.mesh.geometry.attributes.position, i).add(s.mesh.position)); return box.getCenter(v); };
@@ -79,4 +79,15 @@ test('Someone walking around bumps into furniture where it now is', options, asy
   const x = p.x + 28, y = p.z + 26; assert.equal(free(x, y), false); assert.equal(free(x - 4.2, y), true);
   arrange.load(`${bed}:x`); assert.equal(free(x, y), true, 'deleted');
   arrange.load(`${bed}:-24`); assert.equal(free(x - 4.2, y), false, 'moved');
+});
+
+test('Every piece in the layout the page opens with is in that house, and Reset goes back to it', options, async () => {
+  const { OPENING, opening } = await load('designs.js'), { defaults } = await load('house.js');
+  const { arrange, buttons, piece, parse, format, saved } = await setUp(opening(defaults()), OPENING.layout), all = [...parse(OPENING.layout)];
+  assert.equal(format(parse(OPENING.layout)), OPENING.layout);
+  assert.deepEqual(all.map(([id]) => id).filter(id => !piece(id)), []);
+  assert.ok(!Object.keys(OPENING).includes('options.houseNumber'), 'the house number is private');
+  arrange.load(OPENING.layout); arrange.start(); assert.equal(buttons.reset.disabled, true);
+  arrange.load(''); assert.equal(buttons.reset.disabled, false);
+  arrange.reset(); assert.equal(saved.at(-1), OPENING.layout); assert.equal(piece('loft/swivel2').gone, true); assert.equal(buttons.reset.disabled, true);
 });

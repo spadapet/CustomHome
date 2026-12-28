@@ -7,7 +7,7 @@ anything under "Removed or rejected".
 
 - **The architect's set dated 12.27.26 decides everything:** five sheets with the basement, first and second floor plans and four
   elevations. The owner asked for the plan, the house design and the roof to match it exactly, and for a design option
-  that is exactly the blueprint: that is "Blueprint", the first design, and it equals the defaults. One thing drawn is left out: the owner had the wide window on the left side of the library (his office) removed. The set replaces the 12.18.26 "Plan B" PDFs,
+  that is exactly the blueprint: that is "Blueprint", and it equals `defaults()`. One thing drawn is left out: the owner had the wide window on the left side of the library (his office) removed. The set replaces the 12.18.26 "Plan B" PDFs,
   the old front elevation and the basement scan. It is not in this repository, and its file name has the address in it, so never copy it here.
 - It was measured from the vector lines with pdf.js. Walls and most openings are where the plans draw them. Heights, and the widths of
   the windows seen from the street and the sides, are the elevations'.
@@ -233,7 +233,10 @@ anything under "Removed or rejected".
 
 ## Colors
 
-Defaults: brick Sand, front gables the same brick, garage Soft white, windows dark bronze,
+The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
+the floor and open doors he was looking at. The house as drawn stays in Blueprint.
+
+Colors as drawn: brick Sand, front gables the same brick, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
 Accessible Beige SW 7036, walkway Warm gray, cabinets Natural oak. Roof trim
 and gutters are warm white, and dormer trim matches them.
@@ -245,9 +248,9 @@ porch and walkway take a wood's color without grain ("Wood colors"), and so does
 
 Design list, as asked: above all the sections, one choice sets everything; a large set such
 as a talented designer would pick; the owner saves the present choices under a name and
-removes only his own. Chosen here: 52 in 8 groups, the first one, Blueprint, being the
-defaults and the architect's drawings; View and Look inside are left alone and room sizes go back to their start; Custom
-keeps choices not saved yet; a removed design can be brought back until the next change. The four saved designs (`SAVED`) keep the owner's choices on the new house: all brick, level porch, no
+removes only his own. Chosen here: 53 in 8 groups. Blueprint is
+the architect's drawings; View and Look inside are left alone and room sizes go back to their start; Custom
+keeps choices not saved yet; a removed design can be brought back until the next change. The first saved design (`SAVED`), Custom home, is what the page opens with. The other four keep the owner's choices on the new house: all brick, level porch, no
 grids and the tall master bath window.
 - **Hardware:** the owner wants every handle, hinge, faucet and other fitting in bronze, never black. It is the material
   `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel rings and hooks, closet rods,

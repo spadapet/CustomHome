@@ -1,8 +1,8 @@
 # House design
 
 Everything needed to build this house's 3D model again from nothing: walls, openings, roof, stairs, cabinets,
-furniture positions, site, options, styles, colors and the owner's rules. It describes the choices the model
-opens with, and what every option changes.
+furniture positions, site, options, styles, colors and the owner's rules. It describes the house as drawn, and what
+every option changes. The page opens with the owner's own choices, "Custom home" in section 22.
 
 This is a design study, not construction drawings. An architect, engineer and builder still have to confirm the
 structure, clearances and code.
@@ -1777,8 +1777,9 @@ or mushroom fabric, with rust and moss on the kids' desk chairs.
 
 ## 22. Whole-house designs
 
-One choice sets everything below. "Blueprint" is the default and equals the architect's drawings. The
-owner's saved designs keep their colors and choices on the new house. The owner can also save his own in the page.
+One choice sets everything below. "Blueprint" equals the architect's drawings, and what a design leaves out is as drawn. The
+page opens with "Custom home", the owner's pick, and with the furniture where he put it (below). His
+other saved designs keep their colors and choices on the new house. The owner can also save his own in the page.
 
 <!-- data:designs -->
 
@@ -1786,6 +1787,7 @@ owner's saved designs keep their colors and choices on the new house. The owner 
 
 | Design | Settings that differ from the defaults |
 | --- | --- |
+| Custom home | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.frameIn = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.roofTrim = Warm white; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.twoTone = true; options.siding = brick; options.roofing = shingles; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = sill; options.columnStyle = stone; options.columnSize = regular; options.lightStyle = lantern; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.numberPlace = door; options.grids = true; options.dining = false; options.stairWindow = false; options.bathWindow = false; options.wrapWalk = true; options.flushPorch = true; options.insetSteps = true; options.pebblePorch = true; options.lowPatio = false; options.deck = false; options.undermount = false; options.fridgePair = true; options.guestSuite = false; options.guestLong = true; options.sideEgress = true; options.recEgress = false |
 | Navy door | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = groove; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.insetSteps = true; options.lowPatio = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
 | Stone dormers | dormerAngle = 56; maxHeight = 38; options.dormer.gable = field; options.dormer.decor = round; options.dormer.window = keystone; options.dormer.walls = field; dormerColors.walls.stone = Warm gray blend; dormerColors.gable.stone = Warm gray blend; dormerColors.gable.slate = Bright white; dormerColors.trim = Limestone; colors.brick = Mushroom; colors.entry = Natural pine; colors.garage = Natural pine; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Pewter gray; colors.walk = Limestone; colors.columns = Suits the style; colors.walls = Natural Linen SW 9109; colors.cabinets = Chestnut; colors.floor = Chestnut; floorWidth = 6; options.hardware = ring; options.frontDoor = strapped; options.garageDoor = herringbone; options.windowTrim = joints; options.columnStyle = stone; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = false; options.wrapWalk = true; options.insetSteps = false; options.lowPatio = false; options.deck = false; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = true; options.flushPorch = true; options.grids = false; options.bathWindow = true |
 | Gray bricks | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Soft white; dormerColors.gable.stone = Soft white; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = Taupe gray; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = brick; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.insetSteps = true; options.lowPatio = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
@@ -1886,6 +1888,37 @@ owner's saved designs keep their colors and choices on the new house. The owner 
 | White metal farmhouse | dormerAngle = 50; colors.brick = Whitewashed; colors.shingle = Charcoal; colors.frame = Black; options.windowTrim = edge; options.frontDoor = planks; colors.entry = Natural walnut; options.garageDoor = boards; colors.garage = Natural walnut; options.columnStyle = timber; colors.columns = Natural walnut; colors.walk = Concrete gray; colors.walls = Greek Villa SW 7551; colors.cabinets = Natural walnut; options.hardware = bar; colors.floor = White oak; floorWidth = 9; options.fireplace = slab; options.dormer.decor = vent; options.dormer.band = all; options.dormer.window = craftsman; options.dormer.walls = seams; dormerColors.walls.metal = White; dormerColors.trim = Bright white |
 | Long charcoal brick | dormerAngle = 36; colors.brick = Charcoal; colors.shingle = Black; colors.frame = Black; options.windowTrim = none; options.frontDoor = modern; colors.entry = Honey oak; options.garageDoor = planks; colors.garage = Honey oak; options.columnStyle = brick; colors.walk = Charcoal; colors.walls = Agreeable Gray SW 7029; colors.cabinets = Honey oak; options.hardware = edge; colors.floor = Honey oak; floorWidth = 9; options.fireplace = slab; options.dormer.gable = printed; options.dormer.decor = none; options.dormer.walls = longBrick; dormerColors.walls.brick = Charcoal; dormerColors.gable.wood = Honey oak; dormerColors.trim = Black; options.undermount = true |
 | Gray stone and chestnut | dormerAngle = 46; colors.brick = Light gray; colors.shingle = Pewter gray; colors.frame = Charcoal; options.windowTrim = sill; colors.windowTrim = Granite gray; options.frontDoor = full; colors.entry = Chestnut; options.garageDoor = middle; colors.garage = Chestnut; options.columnStyle = twin; colors.columns = Chestnut; colors.walk = Silver gray; colors.walls = Agreeable Gray SW 7029; colors.cabinets = Chestnut; options.hardware = squareKnob; colors.floor = Natural oak; floorWidth = 7; options.fireplace = slab; options.dormer.gable = composite; options.dormer.decor = none; options.dormer.band = all; options.dormer.walls = slabs; dormerColors.walls.stone = Light gray; dormerColors.gable.wood = Chestnut; dormerColors.trim = Charcoal |
+
+<!-- /data -->
+
+**Furniture the owner moved**
+
+From the spots in the furniture tables of this file, with the options of "Custom home" on.
+
+<!-- data:layout -->
+
+| Piece | Right | Toward the front | Turned |
+| --- | --- | --- | --- |
+| bedroom 2/desk1 | 44" | 0.2" |  |
+| bedroom 2/deskChair1 | 41" | -5" |  |
+| bedroom 2/sofa1 | -63" | 0.7" |  |
+| bedrooms 3 and 4/bed1 | 0.1" | -0.5" |  |
+| bedrooms 3 and 4/desk1 | 0.2" | -3" |  |
+| bedrooms 3 and 4/desk2 | 0.2" | 8" |  |
+| bedrooms 3 and 4/deskChair1 | -8" | 3" |  |
+| bedrooms 3 and 4/deskChair2 | -3" | 9" |  |
+| bedrooms 3 and 4/nightstand1 | 0" | 1" |  |
+| bedrooms 3 and 4/sofa1 | -0.7" | 6" |  |
+| bedrooms 3 and 4/sofa2 | 0.7" | 7.3" |  |
+| guest room/swivel1 | -19.5" | 0" |  |
+| kids study/beanbag1 | removed |  |  |
+| kids study/bookcase1 | -32.5" | -34.1" |  |
+| kids study/bookcase2 | removed |  |  |
+| kids study/rug1 | removed |  |  |
+| library/deskChair1 | -58" | -2" |  |
+| library/sofa1 | 77" | -33.3" | 90° |
+| library/standingDesk1 | -52.1" | 0.6" |  |
+| loft/swivel2 | removed |  |  |
 
 <!-- /data -->
 

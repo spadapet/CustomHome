@@ -15,7 +15,8 @@ import { HARDWARE } from './hardware.js';
 import { LIGHT_STYLES } from './lights.js';
 import { NUMBER_PLACES } from './housenumber.js';
 import { DRESSING, LOOKS, STYLES } from './dormers.js';
-import { DESIGNS } from './designs.js';
+import { DESIGNS, OPENING } from './designs.js';
+import { parse } from './arrange.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { PRODUCTS } from './products.js';
 import { wellsOf } from './wells.js';
@@ -218,6 +219,7 @@ function tables() {
     dressing: table(['Part', 'Name', 'Choices'], Object.entries(DRESSING).map(([k, [title, all]]) => [`\`${k}\``, title, small(Object.entries(all))])),
     looks: table(['Group', 'Look', 'Choices', 'Colors'], Object.entries(LOOKS).map(([k, l]) => [l.group, `\`${k}\` ${l.name}`, Object.entries(l.choices).map(setting).join(', '), Object.entries(l.colors).map(([a, v]) => `${a} = ${v && typeof v === 'object' ? JSON.stringify(v).replaceAll('"', '') : v ?? 'suits the walls'}`).join(', ')])),
     designs: designs(),
+    layout: table(['Piece', 'Right', 'Toward the front', 'Turned'], [...parse(OPENING.layout)].map(([id, e]) => [id, ...(e.gone ? ['removed', '', ''] : [`${num(e.x * 12)}"`, `${num(e.y * 12)}"`, e.turn ? `${e.turn}°` : ''])])),
     paints: ['Paint', 'Wood'].map((g) => `**${g}** (${shared.filter((c) => c.group === g).length}): ${shared.filter((c) => c.group === g).map(shade).join('; ')}`).join('\n\n'),
     colors: own(COLORS), dormerColors: own(DORMER_COLORS),
   };

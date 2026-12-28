@@ -59,3 +59,33 @@ test('A shared link shows the same house on another computer', async t => {
   assert.equal(page().settings.shared(''), null);
   assert.equal(page().settings.shared('#roofAngle=45'), null);
 });
+
+test('The page opens with a house of its own, and a design, an older link or older saved choices still start from the house as drawn', async t => {
+  const { createSettings } = await import(pathToFileURL(path.join(src, 'settings.js')).href);
+  const stored = new Map();
+  globalThis.localStorage = { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) };
+  t.after(() => delete globalThis.localStorage);
+  const visit = hash => {
+    const state = { deck: false, angle: 45, trim: undefined, level: 'all' };
+    const settings = createSettings(state, { inside: ['level'], house: ['deck', 'angle', 'trim'] }, { pack: (_, value) => value, unpack: (_, value) => value }, { angle: 54, trim: 'Cream' });
+    settings.load(hash && settings.shared(hash)); return { state, settings };
+  };
+  const drawn = { deck: false, angle: 45, trim: undefined, level: 'all' }, opening = { ...drawn, angle: 54, trim: 'Cream' };
+  assert.deepEqual(visit().state, opening);
+
+  const first = visit(); first.settings.write(first.settings.sections.house, {}); first.settings.save();
+  assert.deepEqual(first.state, drawn);
+  assert.deepEqual(visit().state, drawn, 'a color as drawn is lost in a refresh');
+  assert.deepEqual(visit(first.settings.link()).state, drawn, 'a color as drawn is lost in a link');
+  first.settings.write(first.settings.sections.house, first.settings.opening);
+  assert.deepEqual(first.state, opening);
+  assert.deepEqual(visit(first.settings.link()).state, opening);
+
+  assert.deepEqual(visit('#shared=&deck=true').state, { ...drawn, deck: true });
+  assert.deepEqual(visit('#shared=2&deck=true').state, { ...opening, deck: true });
+
+  stored.clear(); stored.set('home3d', JSON.stringify({ deck: true }));
+  assert.deepEqual(visit().state, { ...drawn, deck: true });
+  stored.set('home3d', JSON.stringify({ level: '2' }));
+  assert.deepEqual(visit().state, { ...opening, level: '2' });
+});

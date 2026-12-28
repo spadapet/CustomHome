@@ -208,7 +208,8 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `house.arrange(edits)` moves the piece's own points in the shared meshes, so a drag costs no
   redraw. A section that is drawn again gets its moves again. What it has for `use.js` goes along.
 - The layout text is `name:right,back,turn,up;name:x`, in inches from the usual spot, with `x` for
-  deleted. To make an owner's layout permanent, change the pieces' own positions instead.
+  deleted. The one the page opens with is in `OPENING` in `designs.js`. It is kept as text, not as
+  changed positions of the pieces, because layouts already saved in a browser are measured from those.
 - Pieces snap to whole inches, or to a wall within 4". Red means more than `MOST` points of it
   are inside something else, after pulling it in by `PULL`.
 - A click takes the piece only when nothing is in front of it. The appliance card is off while editing.
@@ -262,9 +263,10 @@ family room's furniture are described by hand in the file.
 
 `measurements.html` is generated: change the model or `measurements.mjs`, never the page.
 `measure.mjs` draws the house in Node with stand-in materials and the opening choices
-(`defaults()` in `house.js`). Pieces report their sizes with `B.note(kind, sizes)`, which does
+(`opening()` in `designs.js`); `house-design.md` starts from the house as drawn (`defaults()` in
+`house.js`). Pieces report their sizes with `B.note(kind, sizes)`, which does
 nothing in the browser. Rooms are filled outward from the plan's labels on a grid, so a new
-room without a label needs a line in `MORE`, and an open boundary one in `PARTS`. A new kind
+room without a label needs a line in `MORE`, and an open boundary one in `partsOf`. A new kind
 of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 
 ## Exterior styles
@@ -320,10 +322,16 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 ## Page (`main.js`, `template.html`)
 
 - `state` holds options, colors, dormer colors, level, view, dormerAngle,
-  maxHeight, floorWidth, labels, furniture and grid. `settings.js` saves what differs from
-  the defaults in `localStorage` (`home3d`) after every click and change, house colors by
-  name. The camera angle, open sections and a walk are not saved. A new default does not
-  show for an owner who picked something else there, until the section is reset.
+  maxHeight, floorWidth, labels, furniture and grid. It starts as the house as drawn, which is
+  what `defaults()`, the tests and a design's missing settings mean. The page then opens with
+  `OPENING` in `designs.js`: the owner's "Custom home" and his furniture layout. Reset goes back to that.
+- `settings.js` saves what differs from the opening house in `localStorage` (`home3d-2`) after
+  every click and change, house colors by name, and null for a color as drawn. The camera angle,
+  open sections and a walk are not saved. A new default does not show for an owner who picked
+  something else there, until the section is reset. Choices saved under the older `home3d` were
+  compared with the house as drawn, and still are.
+- To change the opening house, take the owner's share link and update "Custom home" and the layout. Leave
+  out the house number, and the floor and open doors he was looking at.
 - The Design list covers Roof, Dormers, Colors and Options (`HOUSE` in `main.js`), not View
   or Look inside. The owner's own designs are full copies in `home3d-designs`, listed under
   My designs in that browser only. Those he asked to keep for everyone are full copies in
@@ -334,8 +342,8 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
 - The house number is saved with Options and goes along in a share link, but is not in `HOUSE`, so that
   picking a design keeps the one typed. Its place is part of a design.
 - The furniture's layout is one text in `state.layout`, a section of its own in `settings.js`, so designs and the sections' Reset buttons leave it alone.
-- Share link copies the public page's address with what differs from the defaults after
-  `#shared`. A house opened from a link joins My designs as "Shared house", so it does not
+- Share link copies the public page's address with what differs from the opening house after
+  `#shared=2`. In a link with an empty `#shared=`, from before the page opened with Custom home, the rest is as drawn. A house opened from a link joins My designs as "Shared house", so it does not
   replace the visitor's Custom. The public page is only as new as the last push, and a link
   made before a default changed shows the new default.
 - `rebuild()` runs the sections, `refresh()` sets visibility and panel text,

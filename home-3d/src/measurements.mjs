@@ -10,6 +10,8 @@ import { RACK } from './firewood.js';
 import { garden } from './garden.js';
 import { wellsOf } from './wells.js';
 import { units } from './airconditioners.js';
+import { opening } from './designs.js';
+import { defaults } from './house.js';
 
 const FRACTION = ['', ' 1/4', ' 1/2', ' 3/4'];
 const parts = (v, step) => { const n = Math.round(v * 12 * step) / step, whole = Math.floor(n + 1e-9); return [whole, FRACTION[Math.round((n - whole) * 4)]]; };
@@ -120,7 +122,7 @@ function roomBox(room, all) {
 }
 
 export function page() {
-  const m = measure(), { P, rooms, notes } = m, glass = m.windows.flatMap(sashes), boxes = rooms.flatMap(cabinets), floors = [1, 2, 0], floorName = { 0: 'Basement', 1: 'First', 2: 'Second' }, real = m.doors.filter((d) => d.kind !== 'cased'), area = [...P.living, P.cellar.living].map(Math.round), under = P.cellar;
+  const m = measure(opening(defaults())), { P, rooms, notes } = m, glass = m.windows.flatMap(sashes), boxes = rooms.flatMap(cabinets), floors = [1, 2, 0], floorName = { 0: 'Basement', 1: 'First', 2: 'Second' }, real = m.doors.filter((d) => d.kind !== 'cased'), area = [...P.living, P.cellar.living].map(Math.round), under = P.cellar;
   const stairs = notes.find((n) => n.kind === 'stairs'), spots = rooms.flatMap((r) => r.notes.filter((n) => n.kind === 'closet').map((c) => ({ ...c, room: r }))), cubbies = notes.find((n) => n.kind === 'cubbies');
   const span = (key, near, far) => { const all = P.ext1.filter((w) => w.side === key).map((w) => w.f); return key === near ? Math.min(...all) : Math.max(...all); };
   const wide = span('S') - span('N', 'N') + 2 * BRICK, deep = span('W') - 0.33 + 2 * BRICK;

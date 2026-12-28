@@ -24,7 +24,7 @@ import { createCard } from './card.js';
 import { createArrange, format, parse } from './arrange.js';
 import { unseen } from './sight.js';
 import { createSettings, stored, store } from './settings.js';
-import { DESIGNS } from './designs.js';
+import { DESIGNS, OPENING } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
 const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 45, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '' };
@@ -156,11 +156,11 @@ const settings = createSettings(state, {
     if (path === NUMBER) return digitsOnly(v); if (path === 'layout') return format(parse(v));
     const c = control(path); return c.type === 'checkbox' || (c.type === 'range' ? v >= c.min && v <= c.max : [...c.options].some((o) => o.value === String(v))) ? v : undefined;
   },
-});
+}, OPENING);
 // The checkbox, slider or dropdown for a setting. Colors, views and floors show themselves.
 function control(path) { const k = path.split('.').at(-1); return $(path.startsWith('options.dormer.') ? `#dormer-${k}` : OPTIONS.some((c) => c.id === k) ? `#c-${k}` : k === 'windowTrim' ? '#windowTrimStyle' : `#${k}`); }
 function showSettings(paths) { for (const path of paths) if (!/^(view|level|layout|colors|dormerColors)\b/.test(path)) { const c = control(path), v = settings.get(path); if (c.type === 'checkbox') c.checked = v; else c.value = v; } }
-// Sets everything in `paths` to what is in `saved`, or to its start, and redraws only what changed.
+// Sets everything in `paths` to what is in `saved`, or as drawn, and redraws only what changed.
 function apply(paths, saved) {
   const changed = settings.write(paths, saved); showSettings(changed);
   for (const p of Object.keys(PAINTS)) if (changed.includes(`colors.${p}`) || changed.includes({ floor: 'floorWidth', frame: 'options.twoTone', windowTrim: 'options.windowTrim', columns: 'options.columnStyle', brick: 'options.siding', shingle: 'options.roofing' }[p])) paint(p, state.colors[p]);
@@ -169,7 +169,7 @@ function apply(paths, saved) {
   return changed;
 }
 function reset(section) {
-  const changed = apply(settings.sections[section]);
+  const changed = apply(settings.sections[section], settings.opening);
   if (section === 'view') setView('3d');
   if (changed.includes('level') && !walk.on) setLevel(state.level);
 }
@@ -233,7 +233,7 @@ function designButton(what) {
   if (what === 'save' || what === 'cancel') nameDesign(what === 'save');
   if (what === 'delete') {
     const d = mine.find((e) => e.name === picked); if (!saveMine((all) => all.filter((e) => e.name !== d.name))) return;
-    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : { name: 'Blueprint', settings: {} }); $('[data-design=undo]').focus();
+    removed = d; pickDesign(custom ? { name: 'Custom', settings: custom } : { name: 'Custom home', settings: OPENING }); $('[data-design=undo]').focus();
   }
   if (what === 'undo') { const d = removed; if (saveMine((all) => [...all.filter((e) => e.name !== d.name), d])) { removed = null; pickDesign(d); $('[data-design=delete]').focus(); } }
 }
@@ -246,7 +246,7 @@ function designPanel() {
 
 const house = createHouse(materials), labels = new THREE.Group(), marks = new THREE.Group();
 const card = createCard({ house, canvas: renderer.domElement, card: $('#card'), camera: () => camera });
-const arrange = createArrange({ house, scene, canvas: renderer.domElement, bar: $('#editbar'), camera: () => camera, controls, redraw, changed: (layout) => { state.layout = layout; settings.save(); } });
+const arrange = createArrange({ house, scene, canvas: renderer.domElement, bar: $('#editbar'), camera: () => camera, controls, redraw, start: OPENING.layout, changed: (layout) => { state.layout = layout; settings.save(); } });
 arrange.ended = () => refresh();
 addEventListener('keydown', (e) => { if (!arrange.key(e) && e.key === 'Escape') card.open(null); });
 scene.add(...Object.values(house.groups), labels, marks);
@@ -551,7 +551,7 @@ function stopWalk() {
   if (!walk.on) return false; walk.stop(); controls.enabled = true; state.view = '3d'; if (panelWasOpen) showPanel(true); lens(38, 0.5); rebuild(); return true;
 }
 
-const shared = settings.shared(location.hash), own = stored('home3d')?.layout; if (shared && own) shared.layout ??= own; if (shared) history.replaceState(null, '', location.pathname + location.search); // so a refresh keeps what is changed next
+const shared = settings.shared(location.hash), own = settings.saved()?.layout; if (shared && own) shared.layout ||= own; if (shared) history.replaceState(null, '', location.pathname + location.search); // so a refresh keeps what is changed next
 addEventListener('hashchange', () => { if (settings.shared(location.hash)) location.reload(); }); // a link pasted into an open page
 ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (!['windowTrim', 'frameIn'].includes(p)) paint(p, state.colors[p]); // the brick and the windows paint these

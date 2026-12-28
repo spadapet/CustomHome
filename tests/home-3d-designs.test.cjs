@@ -30,7 +30,7 @@ test('Every ready-made design is different and uses only colors and styles the p
   };
   const designs = DESIGNS.flatMap(group => group.designs);
   assert.deepEqual(designs.flatMap(({ name, settings }) => Object.entries(settings).filter(([key, value]) => problem(key, value)).map(entry => [name, ...entry])), []);
-  // Blueprint is the house as drawn, which is also how the page starts.
+  // Blueprint is the house as drawn.
   const { settings: drawn } = designs.find(({ name }) => name === 'Blueprint');
   for (const [key, value] of Object.entries(drawn)) if (!key.startsWith('dormerColors')) assert.equal(value, key.split('.').slice(1).reduce((o, k) => o[k], start), key);
   assert.deepEqual([drawn['options.dormer.walls'], drawn['options.dormer.decor']], ['brick', 'louver']);
