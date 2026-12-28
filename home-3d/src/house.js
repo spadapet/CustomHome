@@ -18,6 +18,7 @@ import { cameras, securityCameras } from './cameras.js';
 import { drawHoseBibs } from './hosebibs.js';
 import { meters } from './meters.js';
 import { firewood } from './firewood.js';
+import { ballLocker } from './gear.js';
 import { cans, fence, GATES, gates, PAVED, SIDE_WALK, STRIP } from './fence.js';
 import { lawn, lotLine, street } from './lot.js';
 import { vegetables, gardenPath } from './garden.js';
@@ -345,7 +346,7 @@ export function createHouse(materials) {
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch, P.lowPatio], () => yard(B, P, o.wrapWalk, o.insetSteps, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
+    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch, P.lowPatio], () => yard(B, P, o.wrapWalk, o.insetSteps, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {

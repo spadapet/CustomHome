@@ -95,7 +95,7 @@ const SPOTS = {
   'kids study': ['Blackboard', 'Floor cushion'],
   library: ['Elliptical trainer'],
   foyer: ['Three wall frames', 'Two-tier drum light'],
-  garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager'],
+  garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager', 'Snow blower', 'Rack with rackets, a bat, mitts and small balls', 'Two shelves for car washing'],
   'tool wall': ['Five pegboards with two shelves over them'],
   'bike shelves': ['Three high shelves over the bikes, with a rail of helmet hooks'],
   'master bedroom': ['Side table with a lamp', null, 'Steam generator, with two shelves over it'],
@@ -111,7 +111,7 @@ const SPOTS = {
   'game table': ['Round card table with a light over it'],
   'storage room': ['Storage shelves, 18 ft'],
   cans: ['Garbage can', 'Recycling can', 'Yard waste can'],
-  firewood: ['Firewood rack with a roof'],
+  firewood: ['Firewood rack with a roof'], 'ball locker': ['Cedar ball locker with a roof and a front of elastic cords'],
 };
 const OTHER = 'Other piece';
 const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', combo: 'hanging over 3 baskets', folded: '4 shelves over 3 baskets', baskets: '3 pull-out baskets', narrow: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };

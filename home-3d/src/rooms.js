@@ -4,6 +4,7 @@ import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
+import { snowBlower, sportsRack, washShelves } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { steamShower, steamGenerator } from './steam.js';
@@ -145,14 +146,16 @@ function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall b
 
 function garage(F, spot) {
   const g = GARAGE_FLOOR;
-  { // workbench with a pegboard, in the corner in front of the car
+  { // workbench with a pegboard, in the corner in front of the car. Nothing else stands along this wall, so there is room to work.
     const s = spot(35.62, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     for (const u of [-2.3, -1.25]) s.round('sage', u - 0.45, u + 0.45, 0.3, 1.7, 0.7, 1.55, 0.05); s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); benchTools(s);
   }
-  mower(spot(40.75, 23.75, RIGHT, g)); shopVac(spot(43.25, 23.45, FRONT, g)); yardTools(spot(40.6, 22.42, FRONT, g)); leafBlower(spot(43.6, 22.42, FRONT, g));
+  // The left wall of the back storage, from the front: yard tools over the mower, the leaf blower, and the snow blower in the corner. All of it is clear of the bikes and of the way to the mud room.
+  mower(spot(47.42, 15.85, FRONT, g)); shopVac(spot(54.2, 23.2, LEFT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(46.25, 13.65, RIGHT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
   [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i * 1.1, 11.8, i % 2 ? FRONT : REAR, g), k, c));
+  snowBlower(spot(47.5, 11.05, REAR, g)); sportsRack(spot(55.08, 16.45, LEFT, g)); washShelves(spot(55.08, 23.45, LEFT, g)); // on both sides of the side door
 }
 
 // Points are [across, along, up from the tires], for a bike 5'-9" long.

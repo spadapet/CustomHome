@@ -122,6 +122,7 @@ commit so the next session starts with the truth.
 | `counter.js` | Prep kitchen counter appliances and under-cabinet lights |
 | `pantry.js` | Pantry shelves and food, broom, vacuum, wet mop and robot vacuum |
 | `tools.js` | Garage pegboards, shelves and tools |
+| `gear.js` | Snow blower, sports rack, car washing shelves and the ball locker outside |
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
 | `use.js` | The use button: opens cabinets and appliances, sits, lies down, takes the broom, runs water, lights the fire |

@@ -91,7 +91,7 @@ anything under "Removed or rejected".
   (zucchini, peppers, basil, carrots, lettuce) were chosen here. It is
   two small beds 4'-9" deep, cucumbers and beans by the dining
   room and peas at the corner, because the basement bedroom's window well and the air conditioners sit between them. With `sideEgress` on it is
-  one bed from the air conditioners to the corner, 6'-6" deep because the owner asked for a deeper one there. Stepping stones
+  one bed from the air conditioners to the corner, in line with the side of the house as he asked (it stopped 17" short of it), 6'-6" deep because the owner asked for a deeper one there. Stepping stones
   in it reach the trellises.
 - **Air conditioners:** two, right beside the window well, on the garage side of it, by the pantry
   window. With `sideEgress` on they are beside the dining room, where the owner swapped them with the garden, below the kitchen sink window. 15" from the brick and the dining room, 2 ft apart, about 1 ft from the well and the bed,
@@ -378,15 +378,18 @@ grids and the tall master bath window.
   hall runs straight through). The hardwood floor stays: the owner does not
   want the photo's tiles. Leather bench; no picture, mirror, rug, basket, table or lamp.
   The beams keep their own wood when the front door color changes.
-- **Garage:** workbench in the left corner in front of the BMW, then lawn mower
-  and shop vac, with rakes, snow shovel and leaf blower hung above. Keep the way
-  to the mud room door clear. Five bikes on the floor of the back storage, two
+- **Garage:** workbench in the left corner in front of the BMW, with nothing else along that wall: the owner found it too busy to work there. The lawn mower, with the
+  rakes and snow shovel hung above it, the leaf blower and a 24" snow blower are along the left wall of the back storage. Keep the way
+  to the mud room door clear. On the right wall, a rack before the side door has rackets, a bat, two mitts and baskets of tennis balls and baseballs, and two shelves after it have
+  the car washing things, over the shop vac and near the hose outside. All of these were asked for, and the places were chosen here (`gear.js`). Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. Asked for later: high shelves above them, three 16"
-  deep and 8 ft long on the back wall, the lowest 5 ft up, with balls, camping
+  deep and 8 ft long on the back wall, the lowest 5 ft up, with camping
   gear and bins. The owner did not want the helmets on a shelf: the five hang by their straps from hooks on a rail under the lowest one, clear of the handlebars. EV charger on the inside of the
   pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
   pegboards and two 16" shelves above them. The owner wants one of each tool and no duplicates, but the pegboard as long as it is, so the tools are spread out along it. Only the clamps are two, because they work in pairs, and the screwdrivers, a flat one and a Phillips. The square, tape and tape measure are over the workbench.
   Its floor stays clear for the car door.
+- **Ball locker** (`ballLocker` in `gear.js`): the owner wanted covered storage for balls, easy to get them in and out of, in the back right corner outside. It is cedar with a roof, 23" wide, 20" deep and 4'-5" high, and its front is
+  elastic cords, so there is no lid or door to open. It is not a product. It stands between the corner and the bedroom's window well; never let it or anything else cover that grate, which is the way out.
 - **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), white 2026
   GMC Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
   doors. No logos.

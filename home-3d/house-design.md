@@ -869,7 +869,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
   in, about 1 ft inside the doors.
-- Workbench in the rear left corner, then mower and shop vac, yard tools hung above. Five bikes on the floor of the
+- Workbench alone in the rear left corner. Along the left wall of the back storage: the mower with yard tools hung above, leaf blower, snow blower. On the right wall: sports rack, side door, car washing shelves over the shop vac. Five bikes on the floor of the
   storage area with three high shelves over them (8 ft long, 16" deep, at 5.1, 6.7 and 8.3 ft).
 - Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. One of each tool, spread out along the boards. The floor there stays clear.
 - Bike helmets: five, on hooks on an 8 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
@@ -924,6 +924,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - **Hose bibs** 19" above the grass, each with a green hose on a rack: right wall at y 33.7, left wall at y 39.5, and the dining bump-out's right side.
 - **Cans:** garbage, recycling and yard waste, in this order from the garage's side door toward the rear.
 - **Firewood rack** at the right fence, behind the gate.
+- **Ball locker** at the rear right corner of the house, between the corner and the window well: cedar, with a roof and a front of elastic cords.
 - One shrub at the left front (-6.4, 45). No trees, no fire pit.
 - **Floodlights,** each with two heads: rear corner beside the dining window (z 8), left wall by the stairs (y 27.65, z 6.4), over
   the garage's side door (z 8), and at the rear between the kitchen and prep kitchen windows (z 6.6).
@@ -1225,15 +1226,18 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Workbench with a pegboard | 32.62 to 38.62 | 22.43 to 24.42 | -1.9 to 4.6 | front |  |
-| Lawn mower | 39.13 to 42.13 | 22.71 to 24.79 | -1.9 to 1.86 | right |  |
-| Shop vac | 42.55 to 44.27 | 22.73 to 24.61 | -1.9 to 0.55 | front |  |
-| Hanging rail with rakes and a snow shovel | 38.74 to 42.51 | 22.43 to 22.92 | -0.4 to 5.62 | front |  |
-| Leaf blower, hung up | 43.25 to 43.95 | 22.43 to 23.32 | 0.7 to 4 | front |  |
+| Lawn mower | 46.38 to 48.46 | 14.23 to 17.23 | -1.9 to 1.86 | front |  |
+| Shop vac | 53.04 to 54.92 | 22.5 to 24.22 | -1.9 to 0.55 | left |  |
+| Hanging rail with rakes and a snow shovel | 46.26 to 46.75 | 14.3 to 18.06 | -0.4 to 5.62 | right |  |
+| Leaf blower, hung up | 46.26 to 47.15 | 13.3 to 14 | 0.7 to 4 | right |  |
 | Bike, adult | 53.38 to 55.02 | 8.93 to 14.67 | -1.91 to 1.25 | rear |  |
 | Bike, teenager | 52.36 to 53.84 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
 | Bike, adult | 51.18 to 52.82 | 8.93 to 14.67 | -1.91 to 1.25 | rear |  |
 | Bike, teenager | 50.16 to 51.64 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
 | Bike, teenager | 49.06 to 50.54 | 9.22 to 14.38 | -1.91 to 0.94 | rear |  |
+| Snow blower | 46.43 to 48.57 | 8.91 to 13.26 | -1.9 to 1.36 | rear |  |
+| Rack with rackets, a bat, mitts and small balls | 54.45 to 55.07 | 14.95 to 17.96 | 0.39 to 5.08 | left |  |
+| Two shelves for car washing | 53.75 to 55.08 | 22.05 to 24.85 | 0.9 to 4.14 | left |  |
 | Five pegboards with two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.36 | right |  |
 | Three high shelves over the bikes, with a rail of helmet hooks | 46.25 to 54.25 | 8.75 to 10.11 | 1.9 to 7.99 | front |  |
 
@@ -1515,6 +1519,7 @@ Heights here are above the first floor.
 | Recycling can | 56.12 to 58.39 | 13.13 to 15.23 | -1.93 to 1.43 | right |  |
 | Yard waste can | 56.12 to 58.39 | 10.91 to 13.01 | -1.93 to 1.43 | right |  |
 | Firewood rack with a roof | 63.24 to 64.76 | 22.93 to 31.11 | -1.93 to 2.3 | left |  |
+| Cedar ball locker with a roof and a front of elastic cords | 56.04 to 58.06 | 0.08 to 2.12 | -1.93 to 2.57 | right |  |
 
 <!-- /data -->
 
