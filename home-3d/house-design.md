@@ -130,6 +130,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |  |
 | `stairWindow` | Lower stair window, across both floors | off |  |
 | `bathWindow` | Master bath window as tall as the bedroom's | off |  |
+| `deepBed2` | Bedroom 2 and its closet 1 ft deeper | off |  |
 | `wrapWalk` | Walkway around the front porch | on |  |
 | `flushPorch` | Front porch level with the front door | off |  |
 | `insetSteps` | Front steps set into the porch | off |  |
@@ -153,6 +154,8 @@ What they do beyond the walls in section 9:
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window as tall as the bedroom's, with its sill at 3.16 ft instead of 3.75. The
   lower half is frosted either way.
+- **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath keeps its size and moves back with the wall, which makes
+  the walk-in closet 5'-0" x 5'-4". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
@@ -617,6 +620,25 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower half frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.16 to 8 (1 unit; cranks open: 1; lower half frosted)
 
+**`deepBed2` turned on**
+
+- Out: Second floor, outer wall x 37.09 to 37.67, y 0.33 to 12.07
+- Out: Second floor, outer wall x 37.09 to 55.66, y 11.49 to 12.07
+- Out: Second floor, window at x 45.49 to 48.83 in the wall at y 11.49 to 12.07, z 3.16 to 8 (1 unit; cranks open: 1)
+- Out: Second floor, outer wall x 55.08 to 55.66, y 11.49 to 32.83
+- Out: Second floor, inner wall x 37.08 to 37.5, y 12.07 to 14.67
+- Out: Second floor, inner wall x 49.67 to 50.08, y 12.07 to 32.25
+- Out: Second floor, door at y 12.41 to 15.08 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the right)
+- Out: Second floor, inner wall x 50.08 to 55.08, y 20.92 to 21.33
+- In: Second floor, outer wall x 37.09 to 37.67, y 0.33 to 11.07
+- In: Second floor, outer wall x 37.09 to 55.66, y 10.49 to 11.07
+- In: Second floor, window at x 45.49 to 48.83 in the wall at y 10.49 to 11.07, z 3.16 to 8 (1 unit; cranks open: 1)
+- In: Second floor, outer wall x 55.08 to 55.66, y 10.49 to 32.83
+- In: Second floor, inner wall x 37.08 to 37.5, y 11.07 to 14.67
+- In: Second floor, inner wall x 49.67 to 50.08, y 11.07 to 32.25
+- In: Second floor, door at y 11.41 to 14.08 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the right)
+- In: Second floor, inner wall x 50.08 to 55.08, y 19.92 to 20.33
+
 **`lowPatio` turned on**
 
 - Out: First floor, glass doors that swing out, outside at x 2.42 to 14.75 in the wall at y 0.33 to 0.91, z 0 to 8
@@ -865,7 +887,7 @@ How much of the lot is covered, with the city's limits as read from its ordinanc
 | Share of the lot | Now, % | Limit, % |
 | --- | --- | --- |
 | Buildings | 29.47 | 30 |
-| Roofs and paving (impervious) | 61.33 | 60 |
+| Roofs and paving (impervious) | 63.24 | 60 |
 | Paving in the front yard | 41.47 | 35 |
 
 <!-- /data -->

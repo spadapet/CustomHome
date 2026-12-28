@@ -302,19 +302,19 @@ function floors(B, o, P) {
   B.box('f1', 'plaster', 46.25, 55.08, 9.4, 9.83, GARAGE_FLOOR, 0); wall(B, 'f1', 'plaster', 'y', 45.72, 46.25, 9.83, RECESS, GARAGE_FLOOR, 0);
 
   const f2 = (x1, y1, x2, y2) => slab('f2', 'wood', x1, y1, x2, y2, FLOOR2, 1.15);
-  f2(0.4, 0.4, 37.6, 21.91); f2(11.58, 21.91, 37.6, 31.24); f2(0.4, 31.24, 32.5, 51.6); f2(37.6, 11.6, 55.6, 32.75); f2(32.5, 31.24, 37.6, 32.75);
+  f2(0.4, 0.4, 37.6, 21.91); f2(11.58, 21.91, 37.6, 31.24); f2(0.4, 31.24, 32.5, 51.6); f2(37.6, 11.6 - P.push, 55.6, 32.75); f2(32.5, 31.24, 37.6, 32.75);
 
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, sill = 45.66 - P.inset;
   lay('f1', 0, 'tile', [[20, 29.25, 32, 34.42], [mud, P.closet.y[0], P.closet.x[1], RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
-  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07, 55.08, 20.92], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, 26.08, 55.08, 32.25]]);
+  lay('f2', FLOOR2, 'tile', [[17.34, 0.91, 27.67, 17.5], [50.08, 12.07 - P.push, 55.08, 20.92 - P.push], [0.92, 31.66, 10.42, 36.67], [22.5, 32.66, 32, 37.67], [37.5, 25.25, 49.67, 32.25], [50.08, 26.08, 55.08, 32.25]]);
 }
 
 // Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.
 function ceilings(B, P) {
   const y0 = 21.91, y1 = 31.24 - 4.5, x1 = 11.58, x0 = 4.91 + 70 / 12, lay = (z, list) => list.forEach(([a, b, c, d]) => B.box('lids', 'ceiling', a, c, b, d, z, z + 0.03));
   lay(CEIL - 0.02, [[0.4, 0.4, 39.6, y0], [16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4], [39.6, 0.4, 55.6, 9.7], [39.6, 9.7, 46.2, 22.4], [46.2, 9.7, 55.6, 22.4], [32.3, 22.4, 55.6, 46.7], [x1, y0, 32.3, 31.24], [x0, y1, x1, 31.24], [0.4, 31.24, 32.3, 51.6]]);
-  lay(PLATE2 - 0.35, [[0.4, 0.4, 32.6, 51.6], [32.6, 0.4, 37.6, 32.8], [37.6, 11.6, 55.6, 32.8]]);
+  lay(PLATE2 - 0.35, [[0.4, 0.4, 32.6, 51.6], [32.6, 0.4, 37.6, 32.8], [37.6, 11.6 - P.push, 55.6, 32.8]]);
   for (const [a, b, c, d] of [[x1 - 0.03, 11.78, y0, y1], [0.92, x1, y0 - 0.12, y0 + 0.08], [x0 - 0.11, x0 + 0.09, y1 - 0.06, 31.24], [x0, 11.78, y1 - 0.06, y1 + 0.14]]) B.box('lids', 'ceiling', a, b, c, d, CEIL - 0.02, FLOOR2 + 0.03); // edge of the stair opening
 }
 
@@ -333,20 +333,20 @@ export function createHouse(materials) {
     B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
     B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
-    B.section('floors', [P.m, P.d, P.dz], () => floors(B, o, P));
+    B.section('floors', [P.m, P.d, P.dz, P.push], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [o.sideEgress, o.recEgress], () => wells(B, P));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
-    if (o.walk) B.section('ceilings', [P.d, P.dz], () => { ceilings(B, P); hallBeams(B, CEIL); });
+    if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
     B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch, P.lowPatio], () => yard(B, P, o.wrapWalk, o.insetSteps, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight);
-    B.section('porch', [o.roofing, o.siding, size], () => {
+    B.section('porch', [o.roofing, o.siding, size, P.push], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.
       B.box('f1', 'brick', -0.17, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.24, 0.1, HEARTH - 3.07, HEARTH + 3.07, 8.2, 8.36); if (B.skirt) B.box('f1', 'ashlar', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT);
-      hipped(B, [37.97, 56.47], 11.5, -1, 0.178, [0, 0.178], [0, 56, 0]);
+      hipped(B, [37.97, 56.47], 11.5 - P.push, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
     B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';
     columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch, P.lowPatio ? null : [REAR.x, REAR.y + P.dz, P.porch0]);

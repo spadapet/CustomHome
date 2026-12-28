@@ -5,9 +5,9 @@ const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landi
 
 // Tiled showers and the tub, which have no baseboard. Match these to rooms.js and basement.js.
 const CELLAR = [[0.92, 7.1, 37.1, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement shower and the unfinished room
-const TILED = [
+const TILED = ({ push }) => [
   [[20, 23, 29.25, 34.42]],
-  [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 17.92, 20.92]],
+  [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, 17.92 - push, 20.92 - push]],
 ];
 
 // Inside faces of a floor's walls, found on a grid made from the walls' own edges, so any change to the plan is followed.
@@ -57,7 +57,7 @@ export function baseboards(B, P) {
   };
   const yard = [-10, -10];
   B.section('baseboards 1', [P.ext1, P.int1], () => {
-    for (const f of faces(P.ext1, P.int1, [STEPS.with(1, 11.58), ...TILED[0]], [yard, [44, 35]])) run('f1', 0, f);
+    for (const f of faces(P.ext1, P.int1, [STEPS.with(1, 11.58), ...TILED(P)[0]], [yard, [44, 35]])) run('f1', 0, f);
     run('f1', 0, ['x', STEPS[2], -1, 0.92, STEPS[1] - 0.02]); // side of the stairs, up to the first step
     run('f1', LAND, ['y', 0.92, 1, STEPS[2], STEPS[3]]);
     // Along the wall beside the upper flight, following the steps.
@@ -67,7 +67,7 @@ export function baseboards(B, P) {
   });
   B.section('baseboards 0', [P.ext0, P.int0], () => { for (const f of faces(P.ext0, P.int0, [STEPS.with(0, 0.92).with(1, 12.1), ...CELLAR], [yard])) run('f0', FLOOR0, f); });
   B.section('baseboards 2', [P.ext2, P.int2, P.angled], () => {
-    const { pin, degrees, wall: [axis, c1, c2, , , [door]], beside, boards } = P.angled; for (const f of faces(P.ext2, P.int2, [STEPS, beside, ...TILED[1]], [yard])) run('f2', FLOOR2, f);
+    const { pin, degrees, wall: [axis, c1, c2, , , [door]], beside, boards } = P.angled; for (const f of faces(P.ext2, P.int2, [STEPS, beside, ...TILED(P)[1]], [yard])) run('f2', FLOOR2, f);
     B.swing(pin, [1, 0], [0, -1], degrees, () => [[c1, -1], [c2, 1]].forEach(([c, side], i) => { const [from, to] = boards[i]; run('f2', FLOOR2, [axis, c, side, from, door.a - CASING, [i === 1, false]]); run('f2', FLOOR2, [axis, c, side, door.b + CASING, to]); }));
   });
 }

@@ -23,10 +23,10 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
     const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3());
     for (let i = 0; i < p.length; i += 9) { v.forEach((c, j) => c.fromArray(p, i + j * 3)); drawn += v[0].dot(v[1].cross(v[2])) / 6 / BRICK; }
   }
-  // The gables at the ends of the main roof are flat faces. The lower roofs hide about 160 sq ft of the walls, and their ends and the fireplace add about 95.
+  // The gables at the ends of the main roof are flat faces. The lower roofs hide about 255 sq ft of the walls, and their ends and the fireplace add about 95.
   const faces = house.groups.roof.children.filter(({ name }) => name === 'roof: brick').flatMap((m) => { const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3()); return Array.from({ length: p.length / 9 }, (_, i) => { v.forEach((c, j) => c.fromArray(p, i * 9 + j * 3)); return new THREE.Triangle(...v).getArea(); }); });
   const gable = faces.reduce((n, a) => n + a, 0); assert.ok(gable > 300);
-  near(plain.area, drawn + gable - 65, 25, 'area');
+  near(plain.area, drawn + gable - 160, 25, 'area');
   near(plain.count, plain.area * 6.86 * 1.1, 50, 'count');
 
   assert.deepEqual(count({ siding: 'lap' }), { area: 0, count: 0, stone: [] });

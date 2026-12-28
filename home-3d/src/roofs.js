@@ -36,11 +36,12 @@ const DOWN = [0, 0, -1];
 // The upper roof: a front-to-back ridge would be higher, so every ridge runs from side to side, with a gable at each end. The main block is over the front and rear rooms, the middle one over the closet and loft, and
 // the wing over the garage. Each has the roof's edges, and the faces of the walls under its eaves. The rear slopes of the first two are one plane, and so are the front slopes of the last two.
 const OVER = 1, RAKE = 0.5; // how far the eaves and the gables' edges reach past the walls
-const MAIN = { x: [-RAKE, 33.42], y: [-OVER, 53.17], walls: [0, 52] }, MIDDLE = { x: [32.9, 38.47], y: [-OVER, 33.83], walls: [0, 33.17] }, WING = { x: [37.6, 56.5], y: [10.5, 33.83], walls: [11.15, 33.17] };
+const MAIN = { x: [-RAKE, 33.42], y: [-OVER, 53.17], walls: [0, 52] }, MIDDLE = { x: [32.9, 38.47], y: [-OVER, 33.83], walls: [0, 33.17] };
+const wing = (push) => ({ x: [37.6, 56.5], y: [10.5 - push, 33.83], walls: [11.15 - push, 33.17] }); // its rear wall moves with bedroom 2's
 const EAVE = PLATE2 + HEEL, CLEAR = 1.27; // height of a roof's edge, and how much of the front slopes is left out under the front gables
 
 // Everything of a side gable roof on one plate height. `height` gives how far the roof has risen `d` feet in from the eaves, and `bend` is where its slope eases.
-function gabled(B, { height, bend, steep, bays }) {
+function gabled(B, WING, { height, bend, steep, bays }) {
   const g = 'roof', t = 0.374 * Math.hypot(1, steep), s = t - 0.06, reach = ({ y: [a, b] }) => (b - a) / 2;
   const z = ({ y: [a, b] }, y) => EAVE + height(Math.min(y - a, b - y));
   // Bends of a block's outline from the rear eave to the front one, between two depths.
@@ -57,7 +58,7 @@ function gabled(B, { height, bend, steep, bays }) {
 
   // Fascia and a flat soffit along the eaves, from the roof's edge to the wall.
   const eave = (x1, x2, edge, wall) => { const d = Math.sign(wall - edge), box = (p, q, ...zs) => B.box(g, 'trim', x1, x2, Math.min(p, q), Math.max(p, q), ...zs); box(edge, edge + d * 0.1, PLATE2 - 0.02, EAVE - 0.004); box(edge + d * 0.1, wall + d * 0.05, PLATE2 - 0.02, PLATE2 + 0.04); };
-  eave(m1, n2, MAIN.y[0], 0); eave(37.7, w2, WING.y[0], 11.49); for (const [k, list] of fronts) for (const [a, b] of list) eave(a, b, k.y[1], k.walls[1]);
+  eave(m1, n2, MAIN.y[0], 0); eave(37.7, w2, WING.y[0], WING.walls[0] + BRICK); for (const [k, list] of fronts) for (const [a, b] of list) eave(a, b, k.y[1], k.walls[1]);
 
   // A gable's edge boards, the slanted soffit behind them, and the wall, down to the roof of the block `under` it. `x` is the edge, `wall` the face of the wall, and the ends of the eaves are boxed in.
   const gable = (k, x, wall, mat, from, to, sides, under) => {
@@ -102,7 +103,7 @@ function frontGable(B, group, [x1, x2], wall, edge, yBack, pitch, face) {
 
 // Returns the ridge's height. The slopes always rise 7 in 12, as drawn. When that would pass `maxHeight`, they stop short and a gentle 3 in 12 top carries on to a ridge at the maximum. `dormerAngle` is for the front gables alone.
 export function roof(B, P, o, dormerAngle, maxHeight) {
-  const steep = 7 / 12, run = (MAIN.y[1] - MAIN.y[0]) / 2, rise = maxHeight + GRADE - EAVE, gentle = 3 / 12;
+  const WING = wing(P.push), steep = 7 / 12, run = (MAIN.y[1] - MAIN.y[0]) / 2, rise = maxHeight + GRADE - EAVE, gentle = 3 / 12;
   const cap = gentle / steep, knee = run * steep <= rise ? Infinity : (rise - run * gentle) / (1 - cap), height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap;
   const inward = (h) => (h <= knee ? h / steep : (knee + (h - knee) / cap) / steep); // how far in from the eaves the roof is that high
   // The front gables all rise at the chosen angle, and stop at the top of the main roof. A ridge runs back until the roof behind it is that high. The one over the garage can pass the ridge behind it, and then ends there in a hip.
@@ -110,7 +111,7 @@ export function roof(B, P, o, dormerAngle, maxHeight) {
     const half = (bay[1] - bay[0]) / 2 + OVER, slope = Math.min(Math.tan((dormerAngle * Math.PI) / 180), height(run) / half); return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: y[1] - Math.min(inward(half * slope), (y[1] - y[0]) / 2) };
   });
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
-  B.section('roof', [dormerAngle, maxHeight, o.roofing, faces], () => { gabled(B, { height, bend: knee / steep, steep, bays }); bays.forEach(({ bay, front, edge, back, slope }, i) => frontGable(B, 'roof', bay, front, edge + 0.004, back, slope, faces[i])); });
+  B.section('roof', [dormerAngle, maxHeight, o.roofing, faces, P.push], () => { gabled(B, WING, { height, bend: knee / steep, steep, bays }); bays.forEach(({ bay, front, edge, back, slope }, i) => frontGable(B, 'roof', bay, front, edge + 0.004, back, slope, faces[i])); });
   dormers(B, bays, o.dormer, { ov: OVER, deck: o.deck });
   return EAVE + height(run);
 }
@@ -135,7 +136,7 @@ export function shed(B, [x1, x2], back, wall, eave, pitch, ends = []) {
 // Low roof behind the house, from `back` out to `eave`, with hips at the ends that have a slope in `hips`: [left, right]. Another end is square, against a wall. `walls` gives the faces of the walls below, as [left, right, rear], where the soffits end.
 export function hipped(B, [x1, x2], back, eave, pitch, hips, walls) {
   const g = 'roofLow', z = CEIL + HEEL, H = (back - eave) * pitch, [l, r] = hips.map((p) => (p ? H / p : 0)), low = CEIL - 0.04;
-  roofing(B, g, [[x2 - r, back, z + H], [x1 + l, back, z + H], [x1, eave, z], [x2, eave, z]]);
+  roofing(B, g, [[x2, eave, z], [x1, eave, z], [x1 + l, back, z + H], [x2 - r, back, z + H]]);
   if (l) roofing(B, g, [[x1, eave, z], [x1 + l, back, z + H], [x1, back, z]].toReversed()); if (r) roofing(B, g, [[x2, eave, z], [x2 - r, back, z + H], [x2, back, z]]);
   B.box(g, 'trim', x1, x2, eave, eave + 0.1, low, z - 0.004); B.box(g, 'trim', x1, x2, eave, walls[2] + 0.05, low, low + 0.025);
   for (const [x, at, on, d] of [[x1, walls[0], l, 1], [x2, walls[1], r, -1]]) if (on) {

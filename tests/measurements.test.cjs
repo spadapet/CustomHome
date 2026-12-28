@@ -150,12 +150,27 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   // The brick footprint less the open corner beside the garage doors, and the dining room.
   const walls = 56 * 52 - 23.1 * 5 + 15.17 * 5;
   assert.ok(Math.abs(buildings.area - walls) < 12, `buildings ${buildings.area}`);
+  // Seen from above, the roofs hide the whole house and the front porch.
+  assert.ok(roof.area > walls + 33 * 5, `roofs ${roof.area}`);
   assert.ok(buildings.area < roof.area && roof.area < hard.area && hard.area < 9750);
   assert.equal(buildings.share, buildings.area / 9750);
   assert.ok(less.hard.area < hard.area - 80 && less.front.area < front.area && less.roof.area === roof.area);
   assert.ok(wide.buildings.area > buildings.area + 10);
   assert.deepEqual([roof, buildings, hard, front].map(({ limit }) => limit), [undefined, 0.3, 0.6, 0.35]);
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
+});
+
+test('Bedroom 2 and its closet can be 1 ft deeper, over the low roof, with the bath the same size and under 4,000 sq ft', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const drawn = measure(), deep = measure({ deepBed2: true }), close = (a, b, what) => assert.ok(Math.abs(a - b) < 0.02, `${what}: ${a}, not ${b}`);
+  for (const [name, more] of [['Bedroom 2', 1], ['Bedroom 2 closet', 1], ['Bath 2', 0]]) {
+    const [a, b] = [drawn, deep].map(m => m.rooms.find(r => r.name === name));
+    close(b.wide, a.wide, `${name} width`); close(b.long, a.long + more, `${name} length`);
+  }
+  const total = deep.P.living[0] + deep.P.living[1];
+  assert.ok(total > 3990 && total < 4000, `${total} sq ft`);
+  assert.equal(deep.ridge, drawn.ridge);
+  for (const part of ['roof', 'buildings', 'hard', 'front']) assert.ok(Math.abs(deep.cover[part].area - drawn.cover[part].area) < 1, `${part} coverage`);
 });
 
 test('The dormer angle changes only the three front gables, and the main roof stays 7 in 12 with a gentle top under the height limit', options, async () => {

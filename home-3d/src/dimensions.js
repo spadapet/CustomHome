@@ -10,7 +10,7 @@ const NOTCH = { side: 37.67, rear: 11.49, garage: 33.17 }; // upstairs: the notc
 // Each row is a list of points and the names of the stretches between them. Pavers, steps and planting are left out.
 // `lot` is the property lines, where a line goes up to the ground. The row with them is to the half inch (`half`).
 export function dimensions(house) {
-  const { d } = house.plan, side = NOTCH.side + BRICK, notch = NOTCH.rear - BRICK, box = new THREE.Box3(), { roof, roofLow, f1 } = house.groups;
+  const { d, push } = house.plan, side = NOTCH.side + BRICK, notch = NOTCH.rear - push - BRICK, box = new THREE.Box3(), { roof, roofLow, f1 } = house.groups;
   const reach = (meshes) => { box.makeEmpty(); for (const m of meshes) box.expandByObject(m); return { x: [box.min.x + CX, box.max.x + CX], y: [box.min.z + CY, box.max.z + CY] }; };
   const brick = reach(f1.children.filter((m) => m.name === 'walls 1: brick')), shingles = reach([...roof.children, ...roofLow.children].filter((m) => /: shingle$/.test(m.name) && !m.name.startsWith('gutters')));
   const [left, right] = brick.x, [dining] = brick.y, row = (at, ...names) => ({ at, names });

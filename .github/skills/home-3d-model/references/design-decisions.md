@@ -141,7 +141,7 @@ anything under "Removed or rejected".
 - **Lot coverage:** the owner asked for it under House Stats. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
   The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.
   Buildings (30%) leave out open porches, the upstairs bays and eaves up to 2 ft. With the new drawings they are just under the limit (29.5%).
-  Impervious surfaces are at 61.3% and the front yard's paving at 41.5%, both over. Impervious (60%, because 40% must be open) counts every roof and all paving on the lot. Front yard paving (35%) is measured from the
+  Impervious surfaces are at 63.2% and the front yard's paving at 41.5%, both over. Impervious (60%, because 40% must be open) counts every roof and all paving on the lot. Front yard paving (35%) is measured from the
   front wall; the city measures from the required setback, the average of the neighbors' or 25 ft, which can turn out lower. The city decides; this is not approval.
 - **Fence:** 6 ft cedar with a flat cap, 35 ft behind the main rear wall (about 30 ft
   from the dining room). The owner set the clear space from the brick to the fence: 9'-9"
@@ -393,6 +393,8 @@ grids and the tall master bath window.
 - **Long guest closet, across from the laundry** (`guestLong`, on in "Custom home"): one of the two guest layouts the owner asked to see, and the one he chose. Only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The laundry
   first faced the bed. He then wanted its door in the right wall, a single one instead of a pair, and a pocket door for the bath. The laundry's door is hinged at the bath's end, so the way in from the bedroom stays clear, but open it stands in front of the
   bath's doorway. The bath's door slides behind the closet and not the other way, where the shower's pipes are, so nothing heavy or deep-screwed can go on that wall. The bedroom's door is hinged at its front end and opens flat against the wall (`flat`).
+- **Bedroom 2 and its closet 1 ft deeper** (`deepBed2`, off): the owner marked it on the plan and asked for it as an option. The whole wall moves, bath included, so the outside stays one flat wall under one roof. The bath keeps its size and the closet gets its foot.
+  Both floors then add up to 3,995 sq ft; he wants to stay just under 4,000.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
