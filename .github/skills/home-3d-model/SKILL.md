@@ -120,7 +120,7 @@ commit so the next session starts with the truth.
 | `appliances.js` | Insides of open appliances, and the ways they open |
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
-| `mudroom.js` | Mud room cubbies and shelving tower, shelves and rod in the back corner |
+| `mudroom.js` | Mud room cubbies, and the walk-in closet shelves and rods around its rear |
 | `counter.js` | Prep kitchen counter appliances and under-cabinet lights |
 | `pantry.js` | Pantry shelves and food, broom, vacuum, wet mop and robot vacuum |
 | `tools.js` | Garage pegboards, shelves and tools |

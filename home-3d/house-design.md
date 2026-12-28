@@ -125,7 +125,7 @@ floor's 1983 sq ft, with the options' changes added.
 **Changes from the drawings that are always there,** whatever the options:
 
 - **Garage, pantry and mud room:** the garage's rear wall is one straight line with the wall behind the pantry shelves, 13" farther back than drawn.
-  The pantry shelves span the whole pantry. The mud room has no closet, only a stack of shelves and a rod for jackets. The right side window of the
+  The pantry shelves span the whole pantry. The mud room has no closet. Built-ins wrap around its rear like in a walk-in closet, with rods for jackets. The right side window of the
   prep kitchen moved about 8" toward the rear to fit, and the basement wall below moved with the garage's.
 - **Library:** no window on the left side.
 - **Guest rooms:** the laundry closet is 3 ft x 3 ft (drawn 3'-4" x 3'-10") with louvered doors, the walk-in closet is 5 ft deep (drawn 3'-10"),
@@ -270,7 +270,7 @@ number is a stand-in; the real one is typed in the page and never saved in the p
 
 - `m = (mud - 72) / 12`, `d = m + dine / 12`, `sink = m + dine / 24`, all in feet. By default all three are 0, as drawn. In "Custom home" they are 0.5, 1 and 0.75.
 - The wall between kitchen and mud room is at x 39.25 - m to 39.67 - m. The kitchen's island, cooktop and tall
-  cabinets move with it. The prep kitchen, its pantry shelves and the mud room get wider by m, and so does the rod for jackets.
+  cabinets move with it. The prep kitchen, its pantry shelves and the mud room get wider by m, and so do the rods for jackets.
 - The dining bump-out is at x 16.5 - d to 31.67 - d. The family room loses that width, and its rear window moves
   left with it by up to 1.5 ft, then gets narrower. The patio doors move with the bump-out.
 - The kitchen sink and its window stay centered on their counter, so they move by `sink`.
@@ -995,13 +995,12 @@ cleaning at the kitchen's end. The wall behind them is one straight line, y 8.17
 
 **Mud room** (72" wide)
 
-- **Cubbies** in sage along the right wall: front x 43.64, back 45.64, y 11.09 to 17.67. Bench 1.6 ft high with one shoe row under it,
+- **Cubbies** in sage along the right wall: front x 43.64, back 45.64, y 11.42 to 17.67. Bench 1.6 ft high with one shoe row under it,
   shelves at 6.3 and 7.62 ft to the ceiling.
-- Four cubbies of the same width. Each has a jacket and a backpack on hooks on both
+- Four cubbies of the same width, about 17 3/4" inside. Each has a jacket and a backpack on hooks on both
   side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
-- At the garage door end an 18" shelving tower with three chrome pull-out baskets for socks (1.62 ft), gloves (2.48) and hats (3.34).
-- No closet. In the rear left corner, against the kitchen's wall, a stack of fixed white shelves to the ceiling, 21" wide inside and 16" deep, for drawers the owner will add.
-- Beside it, along the rear wall, a bronze rod for jackets 68" up and 9" from the wall, 4 ft long, up to the other wall. The cubbies' end is about 2.5 ft in front of the wall. No rugs here or in the prep kitchen.
+- No closet with a door. Built-ins wrap around the rear like in the walk-in closets (section 16), 16" deep and in the cubbies' sage. They start in the rear left corner, against the kitchen's wall, with a stack of fixed shelves to the ceiling, 21" wide inside, for drawers the owner will add.
+- From there two bronze rods for jackets, one over the other, run along the rear wall to the right wall, 4 ft long. The shelves over them turn the corner and run along the right wall to the side of the cubbies, which leaves 18" of open front between the rods' shelves and the cubbies. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
@@ -1080,6 +1079,7 @@ Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels.
+- The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner.
 
 ## 17. Basement
@@ -1129,10 +1129,10 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Cubbies, bench and shelving tower | 43.61 to 45.64 | 11.05 to 17.67 | 0 to 8.98 | left |  |
+| Cubbies and bench | 43.61 to 45.64 | 11.42 to 17.67 | 0 to 8.98 | left |  |
 | Picture | 39.68 to 39.78 | 13.85 to 15.55 | 4.2 to 6.4 | right | leaves, 1'-8 1/2" x 2'-2 1/2", middle 5'-3 1/2" up |
 | Closet shelving | 39.67 to 41.67 | 8.58 to 9.91 | 0 to 8.98 | front | in order from the left as you face it: 21" open shelves; 16" deep |
-| Rod with jackets | 41.67 to 45.66 | 8.63 to 10.03 | 2.76 to 5.77 | front |  |
+| Closet corner, open L shape | 41.67 to 45.66 | 8.58 to 11.42 | 0 to 8.98 | front | shelves 48" along its own wall and 34" along the next; double hanging; 16" deep |
 
 **Kids study**
 
@@ -1621,7 +1621,6 @@ Other products the owner chose or that the sizes come from:
 | Vanity, powder room and Baths 2 to 4 | Altair Gavino 36", 557036-LB-GW-NM |
 | Door levers | Kwikset Halifax, square plate, Venetian Bronze |
 | Closet baskets | Rev-A-Shelf CB-241411CR, 24" x 14" x 11" |
-| Mud room baskets | Rev-A-Shelf CB-182007CR, 18" x 20" x 7" |
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |
 | Master tub | Kohler Archer K-1123 size, 60" x 32" x 19" |
@@ -2056,7 +2055,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: the mud room's closet, and rugs in the mud room and prep kitchen; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: the mud room's closet with its door, its shelving tower with pull-out baskets, and rugs in the mud room and prep kitchen; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bedroom rugs upstairs and bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
@@ -2077,7 +2076,7 @@ For the owner:
 - A wall handrail on the upper stairs.
 - The laundry's place on the outside wall. `flipLaundry` moves it to the rear wall, which it shares with Bedroom 2.
 - With `flipLaundry`, whether the heating equipment and the room to service it fit a mechanical room 3'-9" deep, and the dryer vent's longer way out.
-- Cubbies: his comment asks for 16" or wider and ideally five. The model has four of about 14". Wider ones reach closer to the jackets hanging behind them.
+- Cubbies: his comment asks for 16" or wider and ideally five. The model has four of about 17 3/4". Five of 16" would leave only about 8" to reach the jackets behind them.
 - Where his comments and "Custom home" say different things: see section 27.
 
 For the architect, engineer, builder or city:
@@ -2115,7 +2114,7 @@ The numbers are the ones on the page. "Custom home" is the owner's own choice in
 | 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, `fridgePair` in Custom home |
 | 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, `mud` 78 in Custom home |
 | 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | **Differs.** It is `guestSuite`, which is off in Custom home |
-| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet, 21" shelves. The wall is 13" farther back, from his later sketch. Four cubbies of about 14" |
+| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet, 21" shelves. The wall is 13" farther back, from his later sketch. Four cubbies of about 17 3/4" |
 | 10 | Hardwood in all bedrooms, no carpet | Yes upstairs and in the guest room. Bedroom 5 in the basement has vinyl that looks like it |
 | 11 | Should the plan show stone at Bedroom 4's front? | A question about the drawing. The model's dormers are faced with stone in Custom home |
 | 12 | Front steps out from the porch and wider, overlapping the columns | **Differs.** In Custom home they are cut into the porch (`insetSteps`), and always as wide as the front door, 5'-6", between the columns |

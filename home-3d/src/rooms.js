@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, STUD } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
-import { cubbies, nook } from './mudroom.js';
+import { cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
@@ -92,7 +92,7 @@ function first(B, F, P, o) {
   B.section('mud room', [m], () => {
     cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F);
     const west = 39.67 - m; F.art(spot(west, 14.7, RIGHT), 'leaves', 1.7, 2.2, 5.3);
-    nook(F, west, 45.66, BACK + 0.41);
+    wrap(F, west, 45.66, BACK + 0.41, WALK_IN);
   });
 
   B.section('kids study', [m], () => {

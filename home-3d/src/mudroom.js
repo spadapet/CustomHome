@@ -37,37 +37,18 @@ function backpack(s, u, v, z, m, trim, k = 1) { // hanging by its loop from `z`
   round(m, -0.42, 0.42, 0, 0.44, -1.62, -0.2, 0.17); round(m, -0.33, 0.33, 0.36, 0.6, -1.52, -0.86, 0.1); strap([-0.29, 0.595, -0.98], [0.29, 0.595, -0.98], 0.025);
   strap([-0.33, 0.442, -0.62], [0.33, 0.442, -0.62], 0.025); for (const e of [-1, 1]) { strap([e * 0.09, 0.12, -0.24], [0, 0.2, 0.02], 0.04); strap([e * 0.36, 0.02, -0.3], [e * 0.42, 0.02, -1.5], 0.1, 0.03); }
 }
-function beanie(s, u, v, z, m, cuff, pom) { s.lathe(m, u, v, z, [[0.26, 0.1], [0.255, 0.2], [0.2, 0.33], [0.1, 0.4], [0.001, 0.415]], 16); s.lathe(cuff, u, v, z, [[0.25, 0], [0.285, 0.02], [0.285, 0.12], [0.25, 0.145]], 16); if (pom) s.put('boucle', egg(0.09, 0.085, 0.09), u, v, z + 0.45); }
-function cap(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.27, 0], [0.27, 0.1], [0.23, 0.21], [0.12, 0.29], [0.001, 0.31]], 16); s.put(m, egg(0.2, 0.022, 0.25), u, v + 0.26, z + 0.035); }
+const CORNER = 11.45; // where the cubbies start, which leaves 18" to step up to the corner beside them
 
-const HAND = (() => { // open glove, fingers up
-  const p = [[-0.1, 0], [0.1, 0], [0.13, 0.16], [0.23, 0.3], [0.2, 0.36], [0.15, 0.33], [0.13, 0.28]]; [0.56, 0.63, 0.61, 0.52].forEach((tip, i) => { const x = 0.13 - i * 0.066; p.push([x, tip - 0.03], [x - 0.015, tip], [x - 0.04, tip], [x - 0.056, tip - 0.03], [x - 0.06, 0.34]); });
-  return new THREE.Shape(p.map(([a, b]) => new THREE.Vector2(a, b)));
-})();
-function glove(s, u, v, z, m, spin) {
-  const lay = (g) => g.rotateX(-Math.PI / 2).rotateY(spin); s.put(m, lay(new THREE.ExtrudeGeometry(HAND, { depth: 0.05, bevelEnabled: false }).translate(0, -0.3, 0)), u, v, z, false);
-  s.put('charcoal', lay(new THREE.BoxGeometry(0.23, 0.12, 0.065).translate(0, -0.3, 0.027)), u, v, z, false);
-}
-
-// ---- Wire pull-out basket on side runners: Rev-A-Shelf CB-182007CR, 18" wide, 20" deep and 7" high. ----
-const WIRE = [1.5, 20 / 12, 7 / 12];
-const FILL = {
-  socks: (s, r) => (a, b, c, d, z) => { const set = ['ivory', 'charcoal', 'denim', 'rust', 'cream', 'moss', 'clay']; for (let k = 0; k < 2; k++) for (let i = 0; i < 5 - k; i++) for (let j = 0; j < 5 - k; j++) { const p = (i + 0.5 + k / 2) / 5, q = (j + 0.5 + k / 2) / 5; s.put(set[Math.floor(r() * set.length)], egg(0.13, 0.105, 0.16).rotateY(r() * 1.4 - 0.7), a + (b - a) * p, c + (d - c) * q, z + 0.11 + k * 0.17); } },
-  gloves: (s, r) => (a, b, c, d, z) => { const set = ['denim', 'rust', 'leather', 'moss', 'cream', 'apple']; for (let k = 0; k < 4; k++) for (let i = 0; i < 3; i++) for (const e of [0, 1]) { const m = set[(k * 2 + i + e) % set.length]; glove(s, a + 0.24 + ((b - a - 0.48) * i) / 2, c + 0.36 + e * (d - c - 0.72), z + k * 0.075, m, (r() - 0.5) * 0.7 + (e ? 0 : Math.PI)); } },
-  hats: (s) => (a, b, c, d, z) => { const l = a + 0.33, q = b - 0.33, m = (a + b) / 2; beanie(s, l, d - 0.32, z, 'rust', 'cream', true); cap(s, q, d - 0.58, z, 'denim'); beanie(s, l + 0.03, d - 0.94, z, 'moss', 'moss'); beanie(s, q, c + 0.32, z, 'charcoal', 'cream', true); beanie(s, m - 0.05, c + 0.3, z + 0.02, 'cream', 'denim'); },
-};
-
-// The storage wall. `s` looks along it, so `u` is the plan's y, from the rear nook to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1).
+// The storage wall. `s` looks along it, so `u` is the plan's y, from the corner to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1).
 export function cubbies(s, side, F) {
-  const start = 11.09, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, r = dice(41);
-  const tall = end - WIRE[0] - 2 * t, w = (tall - start) / 4; // shelving at the garage end has an 18" opening
+  const start = CORNER, end = RECESS - 0.5, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, tall = end - t, w = (tall - start) / 4;
   const edge = [0, 1, 2, 3, 4].map((i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'sage';
-  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, start - 0.03, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
+  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, tall, end, 0, D - 0.01, 0, top); s.box(m, start - 0.03, start + 0.04, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
   s.round('board', start, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', start, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
   for (const z of H) s.box(m, start, tall, 0, UP, z - 0.08, z); s.box(m, start, tall, 0, UP + 0.02, top - 0.22, top);
   for (const u of edge.slice(1, -1)) { s.box(m, u - 0.035, u + 0.035, 0, D - 0.03, 0, 1.46); s.box(m, u - 0.035, u + 0.035, 0, UP, 1.6, top); }
-  F.note('cubbies', { widths: edge.slice(1).map((e, i) => e - edge[i] - 0.07), long: end - start, deep: D, high: top, bench: 1.6, hang: H[0] - 0.08 - 1.6, shoes: 1.46 - 0.18, shelves: H, shelfDeep: UP, tower: WIRE[0] });
+  F.note('cubbies', { widths: edge.slice(1).map((e, i) => e - edge[i] - 0.07), long: end - start, deep: D, high: top, bench: 1.6, hang: H[0] - 0.08 - 1.6, shoes: 1.46 - 0.18, shelves: H, shelfDeep: UP });
   const mid = edge.slice(1).map((e, i) => (edge[i] + e) / 2);
 
   // Each side wall of a cubby has a jacket on a high hook and a backpack on a low one, so the two sides of a cubby can go to different people. The third cubby has no backpacks, for a very long coat.
@@ -87,19 +68,12 @@ export function cubbies(s, side, F) {
   pair(s, edge[1] - 0.38, 0.88, H[0], 'leather', 'tire', 0.95);
   pair(s, mid[2] - 0.31, 0.88, H[0], 'charcoal', 'ivory', 0.88); pair(s, mid[2] + 0.31, 0.88, H[0], 'cream', 'ivory', 0.88);
   boots(s, mid[3] - 0.3, 0.85, H[1], 'charcoal', 'boucle', 0.9); boots(s, mid[3] + 0.32, 0.85, H[1], 'rust', 'boucle', 0.82);
-
-  // Floor-to-ceiling shelves with three wire pull-outs: hats, gloves, socks.
-  const a = tall + t, z2 = end - t, c = (a + z2) / 2, shelf = (z) => s.box(m, a, z2, 0.05, D - 0.05, z - t, z); for (const u of [tall, z2]) s.box(m, u, u + t, 0, D - 0.02, 0, top);
-  s.box(m, a, z2, 0, D - 0.12, 0, 0.3); s.box(m, a, z2, 0, D - 0.02, top - 0.22, top); for (const z of [0.36, 1.5, 4.25, 5.25, H[0], H[1]]) shelf(z);
-  for (const [z, what] of [[1.62, 'socks'], [2.48, 'gloves'], [3.34, 'hats']]) F.wireBasket(s, c, D - 0.06, z, WIRE, FILL[what](s, r));
-  boots(s, c - 0.36, 1.35, 0.36, 'charcoal', 'boucle', 1); boots(s, c + 0.36, 1.35, 0.36, 'moss', 'moss', 0.92);
-  pair(s, c - 0.36, 1.42, 4.25, 'ivory', 'rust', 0.95); pair(s, c + 0.35, 1.42, 4.25, 'leather', 'tire', 0.95);
 }
 
-// The rear corner, with no closet around it: a stack of shelves against the kitchen's wall, 21" wide inside for drawers the owner will add, and a rod for jackets from it to the other wall.
-const DRAWER = 21 / 12, RAIL = 68 / 12;
-export function nook(F, west, east, back) {
-  const wide = DRAWER + 2 * PANEL, a = west + wide, b = east; F.closet(west + wide / 2, back, FACING.FRONT, [[DRAWER, 'empty']], { d: 16 / 12 });
-  const s = F.spot(0, back, FACING.FRONT); for (const [x, k] of [[a, 1], [b, -1]]) s.put('bronze', new THREE.CylinderGeometry(0.1, 0.1, 0.04, 20).rotateZ(Math.PI / 2), x + k * 0.02, 0.75, RAIL);
-  F.hang(s, a, b, 0.75, RAIL, 2.9, dice(67), ['charcoal', 'denim', 'rust', 'moss', 'couch', 'leather', 'cream']); F.note('jackets', { long: b - a, high: RAIL });
+// The rest wraps around the rear like the walk-in closets, in the cubbies' color: a stack of shelves against the kitchen's wall, 21" wide inside for drawers the owner will add,
+// then two rods for jackets along the rear wall, and the open corner, whose shelves run on to the side of the cubbies.
+const DRAWER = 21 / 12, JACKETS = ['charcoal', 'denim', 'rust', 'moss', 'couch', 'leather', 'cream'];
+export function wrap(F, west, east, back, d) {
+  const wide = DRAWER + 2 * PANEL, look = { d, m: 'sage', set: JACKETS, high: false };
+  F.closet(west + wide / 2, back, FACING.FRONT, [[DRAWER, 'empty']], look); F.closetCorner(east, back, FACING.FRONT, FACING.LEFT, [east - west - wide, CORNER - 0.03 - back], { ...look, seed: 67 });
 }

@@ -293,16 +293,18 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   stands([...front.below[0].at.slice(1, -1), ...rear.below[0].at], x); stands(right.below[0].at.slice(0, -1), y); stands(rear.above[0].at, x2); stands(right.above[0].at, y2);
 });
 
-test('The pantry shelves span the whole straight wall, the cleaning things fit beside each other, and the mud room has no closet', options, async () => {
+test('The pantry shelves span the whole straight wall, the cleaning things fit beside each other, and the mud room is built like a walk-in closet', options, async () => {
   const [{ measure }, { buildPlan, BACK }, { tools }] = await Promise.all([load('measure.mjs'), load('plan.js'), load('pantry.js')]);
   for (const mud of [72, 78, 96]) {
     const { rooms, notes } = measure({ mud }), left = 39.67 - (mud - 72) / 12;
     const walls = buildPlan({ mud }).int1.filter(([axis, near]) => axis === 'x' && near === BACK).sort((a, b) => a[3] - b[3]);
     assert.ok(walls[0][3] <= left && walls.at(-1)[4] >= 55.08 && walls.every((wall, i) => !i || wall[3] <= walls[i - 1][4]), 'the wall has a gap');
     assert.ok(Math.abs(notes.find(({ kind }) => kind === 'pantry').long - (55.08 - left)) < 0.06, 'the shelves stop short');
-    const mudRoom = rooms.find(({ name }) => name === 'Mud room'), [stack, ...others] = mudRoom.notes.filter(({ kind }) => kind === 'closet');
-    assert.deepEqual([stack.sections, others], [[[1.75, 'empty']], []]);
-    assert.ok(!rooms.some(({ name }) => name === 'Mud room closet') && notes.some(({ kind }) => kind === 'jackets'));
+    const mudRoom = rooms.find(({ name }) => name === 'Mud room'), [stack, corner, ...others] = mudRoom.notes.filter(({ kind }) => kind === 'closet'), cubbies = notes.find(({ kind }) => kind === 'cubbies');
+    assert.deepEqual([stack.sections, corner.rods.length, others], [[[1.75, 'empty']], 2, []]);
+    assert.ok(Math.abs(stack.long + corner.long - (45.66 - left)) < 0.01 && Math.abs(BACK + 0.41 + corner.corner[1] + cubbies.long - 17.67) < 0.05, 'the built-ins do not reach from the kitchen wall to the garage door');
+    assert.ok(corner.corner[1] - corner.deep >= 1.5 && Math.min(...cubbies.widths) >= 16 / 12);
+    assert.ok(!rooms.some(({ name }) => name === 'Mud room closet'));
   }
   const [upright, mop, broom] = tools(10);
   assert.ok(mop - upright >= 0.975 + 0.08 && broom - mop >= 0.95 + 0.08 && broom + 0.45 <= 10 - 0.16);

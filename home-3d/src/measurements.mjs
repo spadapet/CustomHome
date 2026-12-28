@@ -90,8 +90,8 @@ function extras(room, all) {
     const p = one('pantry'); rows.push(['Pantry shelves', `${feet(p.long)} long, ${inch(p.deep)} deep, ${p.bays} bays ${inch(p.bay)} wide and one ${inch(p.cleaning)} wide for cleaning tools`], ['Pantry shelf heights', p.shelves.map(inch).join(', ')], ['Room for the vacuum, wet mop and broom', `${inch(p.vacuum)} high`], ['Room for the robot vacuum', `${inch(p.robot)} high`]);
   }
   if (room.name === 'Mud room') {
-    const c = one('cubbies'), j = one('jackets');
-    rows.push(['Cubbies', c.widths.length], ['Cubby width', `${inch(Math.min(...c.widths))} inside`], ['Cubby height', `${inch(c.hang)} from bench to shelf`], ['Cubby depth', inch(c.deep)], ['Bench height', inch(c.bench)], ['Shoe space under the bench', `${inch(c.shoes)} high`], ['Shelves above', `${list(c.shelves.map(inch))} from the floor, ${inch(c.shelfDeep)} deep`], ['Basket tower', `${inch(c.tower)} wide inside`], ['Whole storage wall', `${feet(c.long)} long, ${feet(c.high)} high`], ['Jacket rod', `${feet(j.long)} long, ${inch(j.high)} from the floor`]);
+    const c = one('cubbies');
+    rows.push(['Cubbies', c.widths.length], ['Cubby width', `${inch(Math.min(...c.widths))} inside`], ['Cubby height', `${inch(c.hang)} from bench to shelf`], ['Cubby depth', inch(c.deep)], ['Bench height', inch(c.bench)], ['Shoe space under the bench', `${inch(c.shoes)} high`], ['Shelves above', `${list(c.shelves.map(inch))} from the floor, ${inch(c.shelfDeep)} deep`], ['Whole cubby wall', `${feet(c.long)} long, ${feet(c.high)} high`]);
   }
   if (room.name === 'Family room') {
     const f = one('fireplace'); rows.push(['Fireplace opening', `${inch(f.opening[0])} wide, ${inch(f.opening[1])} high, ${inch(f.opening[2])} from the floor`], ['Fireplace wall', `${feet(f.wide)} wide, ${inch(f.deep)} deep`], ['Mantel height', `${inch(f.mantel)} to the ledge`]);
