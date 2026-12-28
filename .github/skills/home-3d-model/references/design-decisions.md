@@ -196,7 +196,7 @@ anything under "Removed or rejected".
   garage side door to the front driveway. No trees outside.
 - **Back porch:** as drawn: 16'-2" wide and 13'-8" deep, 6" below the doors, covered to 6 ft from the house, a stone column at the roof's corner and two
   steps all around. Its doors are four glass panels that swing out over the patio, two from each side of a post (note 9 on the plan).
-- **Low patio:** the `lowPatio` option, off by default, is the patio as it was before the architect's drawings, which the owner asked for when the option had only lowered the part past the roof: all of it at the
+- **Low patio:** the `lowPatio` option, off as drawn and on in "Custom home", is the patio as it was before the architect's drawings, which the owner asked for when the option had only lowered the part past the roof: all of it at the
   height of the walkway, one door by the dining room with two steps straight toward the yard and no landing, a three-part window, and no post. He crossed out the shoe bench by the dining room's wall, then asked for one beside the steps, and for the aggregate to go left as far as the lawn does, up to the paver strip by the fence. The roof stays, as it did before; without
   its post an engineer has to find how to hold the corner, and a door that opens out over steps may not be allowed without a landing.
 - **Shoe bench:** the owner had one removed, then asked for five pairs of sandals outside the door, then for a little container for them against the wall, and last for a storage seat to throw shoes into, because the open crate looked like it would fall off. It is a cedar box, 16" deep and 18" high, with a seat that lifts up; the sandals are inside, and are drawn only while someone walks around, who can sit on it, or open it by looking down at it. Sitting down shuts the lid.
@@ -235,7 +235,7 @@ anything under "Removed or rejected".
 ## Colors
 
 The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
-the floor and open doors he was looking at. The house as drawn stays in Blueprint.
+the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home now has the deeper Bedroom 2, the flipped laundry and the low patio on, and `guestLong` and `sideEgress` off.
 
 Colors as drawn: brick Sand, front gables the same brick, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
@@ -390,14 +390,14 @@ grids and the tall master bath window.
 - **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath, and then for the room to be 12 ft x 4 ft. The wall to the bedroom is
   straight, so the bedroom's door moves 1 ft with it. The two pocket doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. The rods are on the right wall and the baskets on the
   front wall, which leaves the corner between them open; nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
-- **Long guest closet, across from the laundry** (`guestLong`, on in "Custom home"): one of the two guest layouts the owner asked to see, and the one he chose. Only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The laundry
+- **Long guest closet, across from the laundry** (`guestLong`, off): one of the two guest layouts the owner asked to see. It was on in "Custom home" until he picked the guest rooms as drawn. Only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The laundry
   first faced the bed. He then wanted its door in the right wall, a single one instead of a pair, and a pocket door for the bath. The laundry's door is hinged at the bath's end, so the way in from the bedroom stays clear, but open it stands in front of the
   bath's doorway. The bath's door slides behind the closet and not the other way, where the shower's pipes are, so nothing heavy or deep-screwed can go on that wall. The bedroom's door is hinged at its front end and opens flat against the wall (`flat`).
-- **Bedroom 2 and its closet 1 ft deeper** (`deepBed2`, off): the owner marked it on the plan and asked for it as an option. The whole wall moves, bath included, so the outside stays one flat wall under one roof. He then asked for the bath to be exactly 9 ft long, so its front wall moves back 10 1/4" and not 12", and the closet gets those 10 1/4". The shower keeps its 3 ft and moves with that wall. With the laundry flipped too, he wanted the mechanical room 4 ft long and not 3'-9", which takes 3" from the closet.
+- **Bedroom 2 and its closet 1 ft deeper** (`deepBed2`, on in "Custom home"): the owner marked it on the plan and asked for it as an option. The whole wall moves, bath included, so the outside stays one flat wall under one roof. He then asked for the bath to be exactly 9 ft long, so its front wall moves back 10 1/4" and not 12", and the closet gets those 10 1/4". The shower keeps its 3 ft and moves with that wall. With the laundry flipped too, he wanted the mechanical room 4 ft long and not 3'-9", which takes 3" from the closet.
   Both floors then add up to 3,995 sq ft; he wants to stay just under 4,000.
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
-- **Laundry flipped to the rear wall** (`flipLaundry`, off): the owner marked it on the plan and asked for it as an option. The machines go to the rear wall, the mechanical room's door moves next to the front wall, and Bedroom 2's closet takes the space the
+- **Laundry flipped to the rear wall** (`flipLaundry`, on in "Custom home"): the owner marked it on the plan and asked for it as an option. The machines go to the rear wall, the mechanical room's door moves next to the front wall, and Bedroom 2's closet takes the space the
   mechanical room gives up. The laundry's own door from the hall had to move to the front too, or the counter would cover it. The mechanical room keeps just enough depth for its 3 ft door with trim.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
 - **Master bath:** the owner found the old tub too long and asked for a standard size, a shower that is also a steam room, a seat that goes all the way

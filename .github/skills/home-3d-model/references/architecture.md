@@ -332,7 +332,7 @@ of note needs a line in `extras()`. The menus and footer come from `doors.html`.
   open sections and a walk are not saved. A new default does not show for an owner who picked
   something else there, until the section is reset. Choices saved under the older `home3d` were
   compared with the house as drawn, and still are.
-- To change the opening house, take the owner's share link and update "Custom home" and the layout. Leave
+- To change the opening house, take the owner's share link, or the design he saved in his browser (`home3d-designs`, with the furniture in `home3d-2`), and update "Custom home" and the layout. Leave
   out the house number, and the floor and open doors he was looking at.
 - The Design list covers Roof, Dormers, Colors and Options (`HOUSE` in `main.js`), not View
   or Look inside. The owner's own designs are full copies in `home3d-designs`, listed under
