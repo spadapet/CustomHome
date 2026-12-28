@@ -139,6 +139,7 @@ Switches in the panel:
 | `undermount` | Undermount kitchen sink | off |  |
 | `fridgePair` | Fridge and freezer together, ovens on the left | off |  |
 | `guestSuite` | Guest laundry and closet as one room, with pocket doors | off |  |
+| `guestLong` | Guest laundry facing the bed, and a long closet | off |  |
 | `sideEgress` | Basement bedroom window on the side | off |  |
 | `recEgress` | Egress window in the basement living area | off |  |
 
@@ -167,6 +168,9 @@ What they do beyond the walls in section 9:
 - **`guestSuite`** makes one room, 12 ft wide and 4 ft deep, of the guest laundry, its hall and the guest closet. A 2'-8" pocket door leads there from the bedroom, sliding left behind the machines, and another one straight across
   from it leads to the bath, sliding right. The washer and dryer stay on the left wall, without doors of their own. The shelves and rods are on the right and front walls, clear of the pocket doors, with 6" less of rod than before.
   The bedroom becomes a plain rectangle, 11'-10" deep, and its door moves 1 ft toward the front with the wall. Off, laundry and closet have their own doors.
+- **`guestLong`** turns the guest washer and dryer to face the bed, in the same 3 ft x 3 ft room with its louvered doors at the front, and makes the guest closet a long one, 4'-11" wide and 2 ft deep, along the bath's wall. The closet has a wide pair
+  of doors, two rods for long clothes and one rod over three pull-out baskets in the middle. It holds less than the walk-in closet. The hall to the bath runs between the two. The bedroom is 13'-10" deep there. Its door stays where it is but opens the
+  other way, back against the left wall, so that it doesn't block the laundry; the media console and the round chair move a little to make room for it. Turning on `guestSuite` or `guestLong` turns the other one off.
 - **`sideEgress`** puts Bedroom 5's window on the garage side, with a closet across its front. The air conditioners move
   beside the dining bump-out and the garden becomes one deep bed. Off, as drawn, the window is at the rear and the closet at the right.
 - **`recEgress`** gives the rec room a window to climb out of, with a well. Off, as drawn, it has a high short window in a
@@ -631,6 +635,21 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (slides into the wall toward the right end)
 - In: First floor, inner wall x 20 to 32, y 38.83 to 39.26
 - In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 38.83 to 39.26, z 0 to 8 (slides into the wall toward the left end)
+
+**`guestLong` turned on**
+
+- Out: First floor, door at y 38.59 to 41.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the rear end; opens toward the right)
+- Out: First floor, door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the right end; opens toward the front)
+- Out: First floor, double door at y 35.17 to 37.5 in the wall at x 23 to 23.42, z 0 to 8 (opens toward the right)
+- Out: First floor, inner wall x 27.08 to 27.5, y 34.83 to 40.26
+- Out: First floor, inner wall x 27.08 to 32, y 39.83 to 40.26
+- Out: First floor, door at x 27.8 to 30.3 in the wall at y 39.83 to 40.26, z 0 to 8 (hinge at the right end; opens toward the front)
+- In: First floor, door at y 38.59 to 41.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the front end; opens toward the right, all the way back against the wall)
+- In: First floor, door at x 23.71 to 26.38 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the left end; opens toward the front)
+- In: First floor, double door at x 20.33 to 22.67 in the wall at y 37.83 to 38.26, z 0 to 8 (opens toward the front)
+- In: First floor, inner wall x 26.67 to 27.09, y 34.83 to 37.26
+- In: First floor, inner wall x 26.67 to 32, y 36.83 to 37.26
+- In: First floor, double door at x 27.38 to 31.71 in the wall at y 36.83 to 37.26, z 0 to 8 (opens toward the front)
 
 **`sideEgress` turned on**
 

@@ -469,7 +469,7 @@ function ui() {
   document.addEventListener('change', (e) => {
     const t = e.target; if (t.id === 'designName') return; removed = null;
     if (t.id === 'design') pickDesign(t.selectedOptions[0].design);
-    if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
+    if (t.dataset.c) { const { not } = OPTIONS.find((c) => c.id === t.dataset.c); state.options[t.dataset.c] = t.checked; if (not && t.checked) state.options[not] = false; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
     if (t.dataset.dormer) setDormer(t.dataset.dormer, t.value);
     if (t.dataset.dormerColor) { setDormerColor(t.dataset.dormerColor, t.value); paintDormers(); }

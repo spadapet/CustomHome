@@ -157,6 +157,20 @@ test('With the guest laundry and closet as one room, two pocket doors slide clea
   assert.ok(rods(true) > rods(false) - 0.51, 'the closet lost storage'); assert.equal(measure({ guestSuite: true }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'washer').length, 2);
 });
 
+test('With the guest laundry facing the bed, open doors leave a way from the bedroom to the laundry, the closet and the bath', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { openDoor }, { OPTIONS, buildPlan }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js'), load('doors.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true, guestLong: true }, 45, 38);
+  const leaves = (x, y) => { // each open leaf of the door at (x, y), as x1, x2, y1, y2
+    const door = house.moving.find(({ at }) => Math.abs(at[0] - x) < 0.02 && Math.abs(at[1] - y) < 0.02); assert.ok(door, `no door at ${x}, ${y}`); openDoor(door, 1);
+    return door.leaves.map((l) => { const b = new THREE.Box3(); for (const m of l.meshes) b.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return [b.min.x + 28, b.max.x + 28, b.min.z + 26, b.max.z + 26]; });
+  };
+  const [bedroom] = leaves(19.79, 39.925), [bath] = leaves(25.045, 34.625), laundry = leaves(21.5, 38.045), closet = leaves(29.545, 37.045);
+  assert.ok(bedroom[1] < 20.7 && bedroom[2] > 41, 'the bedroom door is not back against its wall'); assert.ok(Math.max(...laundry.map((l) => l[3])) < bedroom[2] - 1.5, 'the laundry doors reach the bedroom door');
+  assert.ok(Math.min(26.67, ...closet.map((l) => l[0])) - Math.max(bath[1], ...laundry.map((l) => l[1])) > 2.2, 'open doors narrow the hall to the bath');
+  for (const { id, not } of OPTIONS) if (not) assert.equal(OPTIONS.find((o) => o.id === not).not, id); assert.deepEqual(buildPlan({ ...defaults(), guestLong: true, guestSuite: true }).int1, buildPlan({ ...defaults(), guestSuite: true }).int1);
+});
+
 test("The guest toilet's pocket door closes its doorway and slides clear of it, inside its wall", options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js'), load('doors.js')]);

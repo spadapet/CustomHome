@@ -95,14 +95,16 @@ function first(B, F, P, o) {
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
 
-  B.section('guest room', [o.appliances, o.guestSuite], () => {
+  B.section('guest room', [o.appliances, o.guestSuite, o.guestLong], () => {
+    const long = o.guestLong && !o.guestSuite;
     F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 29.25, FRONT] });
-    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.33, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open between the closet's
+    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(...(long ? [21.5, 35.08, FRONT] : [20.25, 36.33, RIGHT]), { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open between the closet's
     if (o.guestSuite) { // on the right and front walls, clear of the pocket doors
       F.closetCorner(32, 38.83, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.58, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.83, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
+    } else if (long) { const w = (4.9 - 2 - 4 * PANEL) / 2; F.closet(29.545, 34.83, FRONT, [[w, 'long'], [2, 'combo'], [w, 'dresses']], { seed: 22 }); // baskets in the middle, clear of the door frame
     } else { F.closetCorner(32, 34.83, FRONT, LEFT, [2.5, 2.745], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(28.505, 34.83, FRONT, [[1.99 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(32, 38.7, LEFT, [[2, 'combo']], { d: WALK_IN, seed: 21 }); }
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream' }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
-    F.art(spot(32, 45.9, LEFT), 'hills', 2.9, 1.9, 6.2); F.mediaConsole(20, 45.8, RIGHT, 4.2, 50); F.swivel(21.75, 49.25, 0, -0.55);
+    F.art(spot(32, 45.9, LEFT), 'hills', 2.9, 1.9, 6.2); F.mediaConsole(20, long ? 46.2 : 45.8, RIGHT, 4.2, 50); F.swivel(...(long ? [23, 49.7] : [21.75, 49.25]), 0, -0.55); // in the long closet's layout, clear of the open door
   });
 
   B.section('guest bath', [o.hardware], () => {

@@ -53,7 +53,7 @@ function opening(w, o) {
   if (o.kind === 'picture') notes.push('3 panes, fixed'); if (o.bar) notes.push('doors 6\'-8" high, arched window above');
   if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
   if (o.slide) notes.push(`slides into the wall toward the ${ALONG[axis][o.slide < 0 ? 0 : 1]} end`);
-  if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}`);
+  if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}${o.flat ? ', all the way back against the wall' : ''}`);
   if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('high short window with a shallow well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
   if (o.style) notes.push(`style ${o.style}`);
   return [KINDS[o.kind], `${axis} ${span(o.a, o.b)}`, feet(o.b - o.a), num(o.s ?? 0), num(o.h), notes.join('; ')];

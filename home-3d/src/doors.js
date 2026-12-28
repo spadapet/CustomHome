@@ -82,9 +82,9 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
     if (o.kind !== 'door' && o.kind !== 'pair') continue;
     const face = o.swing > 0 ? c2 : c1, z = base + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];
     // One door, `len` wide, hung at `at` and reaching toward `e`. `u` is measured from the hinge, and `d` from the wall face on the side it opens to.
-    // In a pair with `only`, "Doors open" opens just the leaf at the 'a' end, back against the wall. Its pin stands out from the wall, so that it clears the trim and its pull clears the wall.
+    // A `flat` door opens all the way, back against the wall. In a pair with `only`, "Doors open" opens just the leaf at the 'a' end, back against the wall. Its pin stands out from the wall, so that it clears the trim and its pull clears the wall.
     const leaf = (at, e, len) => {
-      const flat = o.only && e > 0;
+      const flat = o.flat || (o.only && e > 0);
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.hang(place(point(0, flat ? 0.07 : 0)), heading(along.map((v) => v * e)), heading(away), flat ? 175 : 90, open && (flat || !o.only), slant(() => {

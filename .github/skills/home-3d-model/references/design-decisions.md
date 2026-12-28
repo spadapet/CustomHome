@@ -383,6 +383,8 @@ grids and the tall master bath window.
 - **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath, and then for the room to be 12 ft x 4 ft. The wall to the bedroom is
   straight, so the bedroom's door moves 1 ft with it. The two pocket doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. The rods are on the right wall and the baskets on the
   front wall, which leaves the corner between them open; nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
+- **Guest laundry facing the bed, and a long closet** (`guestLong`, off): the owner asked to see this too, as another option, so only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The machines' backs are to the
+  shower's wall. The bedroom's door is hinged at its front end and opens flat against the wall (`flat`), because otherwise it would stand in front of the laundry. An open laundry door still narrows the bedroom's doorway to about 1'-10".
 - **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
   needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
