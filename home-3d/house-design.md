@@ -138,6 +138,7 @@ Switches in the panel:
 | `pebblePorch` | Whole front porch and steps in aggregate | off |  |
 | `lowPatio` | Back patio at ground level, with one door | off |  |
 | `deck` | Deck above the garage | off |  |
+| `noSpouts` | Gutters without downspouts | off |  |
 | `undermount` | Undermount kitchen sink | off |  |
 | `fridgePair` | Fridge and freezer together, ovens on the left | off |  |
 | `guestSuite` | Guest laundry and closet as one room, with pocket doors | off |  |
@@ -780,7 +781,7 @@ top, as drawn. Section 20 lists the other walls and decorations.
 - The fireplace makes a brick bump-out on the left wall, y 7.87 to 13.87, 2" deep, up to z 8.2 with a stone cap to 8.36.
 
 **Gutters** in the roof trim color: 6" on the main roof and 5" on the low ones, none on the front porch. On the front they stop at the
-gables. Downspouts are 3" by 4" and stay tight to a wall.
+gables. Downspouts are 3" by 4" and stay tight to a wall. The `noSpouts` option leaves them out.
 
 - To the ground, into a buried pipe: rear at (55.3, 0) and at the dining bump-out's right corner, (31.5 - d, -5); garage at
   (32.92, 47.36).

@@ -45,22 +45,25 @@ function spout(B, g, at, out, far, z, z2, drain) {
 
 export function gutters(B, P, o) {
   const { d, dz, over, push } = P;
-  B.section('gutters', [d, dz, o.deck, push], () => {
+  B.section('gutters', [d, dz, o.deck, push, o.noSpouts], () => {
     // Gutters hang on the fascia a little below the shingles, whose edge laps over them.
     // The upper roof has them along its eaves. In front they stop at the gables, and the pieces between those empty onto the low roofs.
     const [w, h] = BIG, edge = PLATE2 + HEEL, z = edge - 0.06, bottom = z - h, mid = w * 0.32 + 0.02, low = CEIL + HEEL, front = 53.19, wing = 33.85;
     const eave = (x1, x2, y) => { const path = [[x1, y], [x2, y]]; gutter(B, 'roof', BIG, z, path); sweep(B, 'roof', path.map((p) => [...p, edge]), [0, 0, 1], [[-0.13, 0.02], [0.09, 0], [0.09, 0.03], [-0.13, 0.055]], 4, 'shingle'); };
     eave(-0.5, 38.47, -1.02); eave(38.02, 56.5, 10.48 - push);
     eave(1, -0.5, front); eave(20.25, 12.92, front); eave(33.42, 32.18, front); eave(37.64, 32.94, wing); eave(56.5, 51.28, wing);
-    for (const x of [3.3, 29]) spout(B, 'roof', [x, 0], [0, -1], 1 + mid, bottom, low + 1, false);
-    spout(B, 'roof', [38.4, 11.15 - push], [0, -1], 0.65 + mid, bottom, low + 2.2 - push * 0.178, false);
-    for (const x of [0.6, 13.5, 32.4]) spout(B, 'roof', [x, 52], [0, 1], 1.17 + mid, bottom, low + 1.2, false);
-    for (const x of [33.18, 55.5]) spout(B, 'roof', [x, 33.17], [0, 1], 0.66 + mid, bottom, o.deck ? FLOOR2 : low + 3.66, false);
 
     // Low roofs. The front porch has none.
     const [sw, sh] = SMALL, under = low - 0.11 - sh, m = sw * 0.32;
     const run = (...path) => { gutter(B, 'roofLow', SMALL, low - 0.11, path); sweep(B, 'roofLow', path.map((p) => [...p, low]), [0, 0, 1], [[-0.04, 0], [0.09, -0.03], [0.09, -0.003], [-0.04, 0.022]], 4, 'shingleLow'); };
     run([56.51, over.edge + 0.02], [32.94, over.edge + 0.02]); run([37.97, -1.02], [56.49, -1.02], [56.49, 11.12 - push]); run([-1.05, -0.02], [-1.05, dz - 6.02], [33 - d, dz - 6.02], [33 - d, -0.02]);
+
+    // Downspouts from both, unless the owner wants the gutters alone.
+    if (o.noSpouts) return;
+    for (const x of [3.3, 29]) spout(B, 'roof', [x, 0], [0, -1], 1 + mid, bottom, low + 1, false);
+    spout(B, 'roof', [38.4, 11.15 - push], [0, -1], 0.65 + mid, bottom, low + 2.2 - push * 0.178, false);
+    for (const x of [0.6, 13.5, 32.4]) spout(B, 'roof', [x, 52], [0, 1], 1.17 + mid, bottom, low + 1.2, false);
+    for (const x of [33.18, 55.5]) spout(B, 'roof', [x, 33.17], [0, 1], 0.66 + mid, bottom, o.deck ? FLOOR2 : low + 3.66, false);
     spout(B, 'roofLow', [55.3, 0], [0, -1], 1.02 + m, under, GRADE); spout(B, 'roofLow', [31.5 - d, dz - 5.01], [0, -1], 1.01 + m, under, GRADE);
     // The garage gutter ends at the wall of the house, so its pipe goes back and then over to that wall, between its window and the garage.
     const gx = 33.45, gy = 47.36, wall = 32.92 + OFF, y = over.edge + 0.02 + m;

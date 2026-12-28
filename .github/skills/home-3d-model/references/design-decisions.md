@@ -58,6 +58,7 @@ anything under "Removed or rejected".
   them. Downspouts stay tight to a wall: the garage's runs down the house corner
   beside the driveway. At the ground each goes into a buried drain pipe, never out over the grass. Most main downspouts
   end on the lower roofs, and only those have a turned-out foot. The drawings show no gutters.
+  The owner asked for an option without downspouts that keeps the gutters: `noSpouts`, off. Their drains at the ground go too.
 - **Walls:** brick to start; lap siding and board and batten, each also on a stone base, are choices. The elevations leave some upper walls
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, brick with a louver vent near the top, as drawn. The owner asked for this look by name. Their walls stand out
