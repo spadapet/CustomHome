@@ -55,7 +55,7 @@ function opening(w, o) {
   if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
   if (o.slide) notes.push(`slides into the wall toward the ${ALONG[axis][o.slide < 0 ? 0 : 1]} end`);
   if (o.swing) notes.push(`opens toward the ${TOWARD[axis][Math.sign(o.swing)]}${o.flat ? ', all the way back against the wall' : ''}`);
-  if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('high short window with a shallow well'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
+  if (o.glass) notes.push('glass'); if (o.frosted) notes.push('lower half frosted'); if (o.slit) notes.push('high short window just above the ground'); if (o.continued) notes.push('upper part of the stair window'); if (o.plain) notes.push('front window');
   if (o.style) notes.push(`style ${o.style}`);
   return [KINDS[o.kind], `${axis} ${span(o.a, o.b)}`, feet(o.b - o.a), num(o.s ?? 0), num(o.h), notes.join('; ')];
 }
@@ -207,7 +207,7 @@ function tables() {
     site: table(['What', 'Value'], [
       ['Lot', `x ${span(plan.LOT.left, plan.LOT.right)}, y ${span(plan.LOT.back, plan.LOT.front)}`], ['Sidewalk', `y ${span(...plan.STREET.walk)}`], ['Near curb', `y ${span(...plan.STREET.curb)}`], ['Far curb', `y ${span(...plan.STREET.far)}`], ['Road surface', `z ${num(plan.STREET.road)}`], ['Driveway', `x ${span(...plan.DRIVE)}, from y 47 to the road`],
       ['Fence', `x ${num(YARD.left)} and ${num(YARD.right)}, y ${num(YARD.back)}, ${feet(YARD.high)} high`], ['Paver strip inside the fence', `${feet(STRIP.wide)} wide`], ['Left walk', `${feet(SIDE_WALK)} wide`], ...GATES.map((g) => ['Gate', `x ${span(g.a, g.b)}, y ${num(g.y)}${g.pair ? ', a pair' : ', single'}`]),
-      ['Air conditioners', (({ size, at }) => `x ${at.map((v) => span(v, v + size)).join(' and ')}, ${feet(size)} square`)(units(P))], ...wellsOf(P).map((w) => ['Window well', `${SIDES[w.side]} wall, ${w.side === 'N' || w.side === 'S' ? 'y' : 'x'} ${span(w.a, w.b)}, ${feet(w.out)} out${w.ladder ? ', ladder' : ''}`]),
+      ['Air conditioners', (({ size, at }) => `x ${at.map((v) => span(v, v + size)).join(' and ')}, ${feet(size)} square`)(units(P))], ...wellsOf(P).map((w) => ['Window well', `${SIDES[w.side]} wall, ${w.side === 'N' || w.side === 'S' ? 'y' : 'x'} ${span(w.a, w.b)}, ${feet(w.out)} out, ladder`]),
       ['Garden', `${garden(P).beds.map((b) => by(b, garden(P).deep)).join(' and ')}, with a path ${feet(garden(P).path)} wide in front`], ['Firewood rack', `${by(RACK.wide, RACK.deep)}, ${feet(RACK.high)} high`], ['Porch columns, middles', `x ${PLACES.map(num).join(', ')}`],
       ...hoseBibs(P).map((h) => [`Hose bib, ${h.id}`, h.at.map(num).join(', ')]),
     ]),

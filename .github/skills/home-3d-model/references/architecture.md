@@ -121,7 +121,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `basement.js`: everything below the house except its walls, stairs and doors, which are drawn with
   the other floors' in `house.js` and `doors.js`. Groups `f0`, `cap0` and `furn0`; the Basement button shows only those. Joists, ducts and
   ceilings are in `lids`, so they appear only during a walk.
-- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` changes one; `slits` in `plan.js` are the high windows, whose wells are shallow and have no ladder). `holes` cuts them out of the lawn and the pavers; the
+- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` changes one; `slits` in `plan.js` are the high windows above the ground, which have none: `low` cuts them out of the first floor's concrete, where `exterior` draws them, and `basement.js` raises the ceiling at each). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`), or is split around them and `BED_WELL` (`layout` in `garden.js`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
 - `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio at either height, and the heater in the porch ceiling (`roofLow`).
 - `firewood.js`: the firewood rack and its split logs, also in group `base`. Each log takes the space nearest its middle, so none overlap.

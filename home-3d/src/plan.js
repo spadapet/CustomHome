@@ -87,8 +87,9 @@ const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
-// Short high windows on the left, in wells just below the ground: one in the rec room, unless it has an egress window, and one in the bath.
-const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, GRADE - 1.5 - FLOOR0, GRADE - 0.07 - FLOOR0), slit: true });
+export const BRICKS = -0.9; // where the brick starts, on the concrete
+// Short high windows on the left, in the concrete between the pavers and the brick: one in the rec room, unless it has an egress window, and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
+const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
 const slits = (o) => [...(o.recEgress ? [] : [4.665]), 35.325].map(slit);
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
@@ -134,7 +135,7 @@ export function buildPlan(o) {
   const spare = Math.min((wide.a + wide.b) / 2, STOOP.x - d - BENCH_DEEP - 2.05 - PATIO_SET), patioSet = !o.lowPatio ? patioDoors.set : spare > PATIO_SET + 0.3 ? spare : null;
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [win(3.55, 6.55, 1, 1.67), win(15.88, 18.88, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6))] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits(o).map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.55, 6.55, 1, 1.67), win(15.88, 18.88, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6))] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: o.lowPatio ? [wide, patioDoor] : [patioDoors] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },

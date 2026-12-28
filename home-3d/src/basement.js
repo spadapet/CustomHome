@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CEIL, CEIL0, FLOOR0, HEARTH } from './plan.js';
+import { BRICKS, CEIL, CEIL0, FLOOR0, HEARTH } from './plan.js';
 import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
@@ -13,7 +13,7 @@ export function basement(B, P, o) {
   shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P, o); bedroom(B, F, o); storage(B, F);
 }
 
-function shell(B, { d, dz }, o) {
+function shell(B, { d, dz, ext1 }, o) {
   const [y1, y2] = UNFINISHED;
   B.section('basement floors', [d, dz], () => {
     const slab = (m, x1, y1, x2, y2, thick = 0.05) => B.box('f0', m, x1, x2, y1, y2, FLOOR0 - thick, FLOOR0), vinyl = (...a) => { slab('wood', ...a); const [x1, y1, x2, y2] = a; B.box('f0', 'concrete', x1, x2, y1, y2, FLOOR0 - 0.38, FLOOR0 - 0.05); };
@@ -22,9 +22,18 @@ function shell(B, { d, dz }, o) {
     // Bare concrete on the outer walls of the unfinished room.
     for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);
   });
-  if (o.walk) B.section('basement ceilings', [d, dz], () => {
+  if (o.walk) B.section('basement ceilings', [d, dz, o.recEgress], () => {
     const lay = (x1, y1, x2, y2) => B.box('lids', 'ceiling', x1, x2, y1, y2, CEIL0, CEIL0 + 0.03);
-    lay(0.4, 0.4, 32.3, 21.7); lay(11.58, 21.7, 32.3, 31.45); lay(0.4, 31.45, 32.3, 40.25); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 9.4);
+    // The ceilings along the left wall, raised 16 inches deep at each short high window, between the last joist and the wall.
+    const left = (y1, y2) => {
+      const top = BRICKS - 0.06, x = 0.92 + 16 / 12, t = 0.03; let at = y1;
+      for (const { a, b } of ext1[0].low.filter((w) => w.a > y1 && w.b < y2).sort((m, n) => m.a - n.a)) {
+        const p = a - 0.25, q = b + 0.25; lay(0.4, at, 32.3, p); lay(x, p, 32.3, q); at = q;
+        B.box('lids', 'ceiling', 0.92, x, p, q, top, top + 0.01); B.box('lids', 'ceiling', x, x + t, p, q, CEIL0, top + 0.01); for (const y of [p - t, q]) B.box('lids', 'ceiling', 0.92, x + t, y, y + t, CEIL0, top + 0.01);
+      }
+      lay(0.4, at, 32.3, y2);
+    };
+    left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 9.4);
     B.box('lids', 'ceiling', 44.1, 45.52, 17.4, 21.52, -1.95, CEIL0 + 0.02); // under the mud room's garage steps
     // Open joists over the unfinished room.
     B.box('lids', 'board', 0.9, 32, y1 - 0.05, y2, -0.99, -0.95); for (let x = 1.6; x < 31.9; x += 4 / 3) B.box('lids', 'oak', x - 0.06, x + 0.06, y1, y2, -1.75, -0.98);

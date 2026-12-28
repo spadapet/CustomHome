@@ -183,7 +183,7 @@ ${facts([
     ['Fence gates', GATES.map((g) => `${feet(g.b - g.a)} ${g.pair ? 'double' : 'single'}`).join(' and ')],
     ['Firewood rack', `${inch(RACK.wide)} wide, ${inch(RACK.deep)} deep, ${inch(RACK.high)} high`],
     ['Two air conditioners', (({ size, wall, apart }) => `${by(size, size)} each, ${inch(wall)} from the brick and ${inch(apart)} apart`)(units(P))],
-    ['Basement window wells', wellsOf(P).map((w) => `${by(w.b - w.a - 0.7, w.out - 0.35)} inside${w.ladder ? ', with a ladder' : ''}`).join('<br>')],
+    ['Basement window wells', wellsOf(P).map((w) => `${by(w.b - w.a - 0.7, w.out - 0.35)} inside, with a ladder`).join('<br>')],
     ['Garage doors', `${m.doors.filter((d) => d.kind === 'garage').length}, ${doorSize(m.doors.find((d) => d.kind === 'garage'))} each`],
   ])}`;
   // The head, menus and footer are the doors page's.

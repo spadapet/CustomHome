@@ -38,7 +38,9 @@ anything under "Removed or rejected".
 - **Kept empty:** the corner behind the stairs, for a kitchen later. The owner had the closet there removed; put nothing in it.
 - **Posts:** the architect draws steel posts and footings under the beams. The model leaves them out, because the owner wanted to try without; the engineer decides.
 - **Windows:** by default only Bedroom 5 has a way out (sill 3'-6", well 36" clear, ladder, grate that
-  opens from inside). The rec room and the bath have the drawn high windows (`slits`), 2'-8" wide, each in a shallow well.
+  opens from inside). The rec room and the bath have the drawn high windows (`slits`), 2'-8" wide. They used to be taller and lower, in
+  shallow wells. The owner asked for them completely above the ground, so they are only 10 1/2" tall, between the pavers and the brick, with no
+  wells, and the ceiling has a raised pocket at each. The builder has to confirm the window, the steel over it and the joists there.
   `recEgress` gives the rec room the owner's way out with a well instead. With `sideEgress` the bedroom's well
   sits in the pavers behind the cans, under a flat grate. The builder should confirm all of it.
 - The finished part counts in the whole-house total; the storage and furnace room does not.

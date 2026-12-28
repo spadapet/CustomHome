@@ -182,8 +182,8 @@ What they do beyond the walls in section 9:
   other way, back against the left wall, clear of the hall; the media console and the round chair move a little to make room for it. Turning on `guestSuite` or `guestLong` turns the other one off.
 - **`sideEgress`** puts Bedroom 5's window on the garage side, with a closet across its front. The air conditioners move
   beside the dining bump-out and the garden becomes one deep bed. Off, as drawn, the window is at the rear and the closet at the right.
-- **`recEgress`** gives the rec room a window to climb out of, with a well. Off, as drawn, it has a high short window in a
-  shallow well.
+- **`recEgress`** gives the rec room a window to climb out of, with a well. Off, it has a high short window just
+  above the ground.
 
 Settings with a value:
 
@@ -475,8 +475,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0N1 | window | y 3.33 to 6 | 2'-8" | 6.77 | 8.2 | 1 unit; fixed; high short window with a shallow well |
-| 0N1 | window | y 33.99 to 36.66 | 2'-8" | 6.77 | 8.2 | 1 unit; fixed; high short window with a shallow well |
+| 0N1 | window | y 3.33 to 6 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
+| 0N1 | window | y 33.99 to 36.66 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0E6 | window | x 36.7 to 40.8 | 4'-1" | 3.5 | 8 | 2 side by side; cranks open: 1 and 2 |
 | 0i1 | door | y 1.85 to 4.51 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 0i2 | door | y 3.8 to 6.47 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
@@ -706,7 +706,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 **`recEgress` turned on**
 
-- Out: Basement, window at y 3.33 to 6 in the wall at x 0.34 to 0.92, z 6.77 to 8.2 (1 unit; fixed; high short window with a shallow well)
+- Out: Basement, window at y 3.33 to 6 in the wall at x 0.34 to 0.92, z 8.5 to 9.37 (1 unit; fixed; high short window just above the ground)
 - In: Basement, window at y 3.3 to 5.95 in the wall at x 0.34 to 0.92, z 3.5 to 8 (1 unit; cranks open: 1)
 
 <!-- /data -->
@@ -843,8 +843,6 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 | Gate | x 56.36 to 61.66, y 31.6, a pair |
 | Gate | x -4.55 to -0.55, y 38.5, single |
 | Air conditioners | x 42.5 to 45.25 and 47.25 to 50, 2'-9" square |
-| Window well | left wall, y 2.87 to 6.46, 1'-11" out |
-| Window well | left wall, y 33.53 to 37.13, 1'-11" out |
 | Window well | rear wall, x 36 to 41.5, 3'-5" out, ladder |
 | Garden | 3'-7 1/2" x 4'-9" and 3'-7" x 4'-9", with a path 4'-9" wide in front |
 | Firewood rack | 8'-2" x 1'-6", 4'-3" high |
@@ -870,8 +868,8 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
   curb and dark soil. Cucumbers, green beans and snap peas climb cedar trellises at y -1.1 (4.85 ft high); zucchini,
   peppers, basil, carrots and lettuce grow in front. With `sideEgress` on it is one bed from 1 ft past the air conditioners to
   x 54.6, out to y -6.5.
-- **Window wells:** at the rear x 36 to 41.5, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. On the left
-  two shallow ones for the high windows, y 2.87 to 6.46 and 33.53 to 37.13, 1'-11" out.
+- **Window wells:** at the rear x 36 to 41.5, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The two
+  high short windows on the left have none: they are in the concrete between the pavers and the brick, 10 1/2" tall.
 - **Meters** on the left wall: electric at y 49.4, 3'-6" up; gas at y 45.
 - **Hose bibs** 19" above the grass, each with a green hose on a rack: right wall at y 33.7, left wall at y 39.5, and the dining bump-out's right side.
 - **Cans:** garbage, recycling and yard waste, in this order from the garage's side door toward the rear.
@@ -903,7 +901,7 @@ How much of the lot is covered, with the city's limits as read from its ordinanc
 | Share of the lot | Now, % | Limit, % |
 | --- | --- | --- |
 | Buildings | 29.47 | 30 |
-| Roofs and paving (impervious) | 63.24 | 60 |
+| Roofs and paving (impervious) | 63.34 | 60 |
 | Paving in the front yard | 41.47 | 35 |
 
 <!-- /data -->
@@ -1041,7 +1039,7 @@ Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for
 - **Sewing table** 4.1 by 2 ft at y 37.9, with a pegboard above, a chair and a dress form. **Haircut station** at y 30: mirror 2.5 ft wide, a
   shelf 3.9 ft wide under it, two lamps, barber chair 3 ft from the wall.
 - **Bedroom 5:** queen bed, desk, love seat, closet x 45.92 to 55.08 and y 0.91 to 9 in the rear right corner.
-- **Bath 5:** a high short window, shower, vanity with the sink off to one side.
+- **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, shower, vanity with the sink off to one side.
 - **Storage and furnace room:** concrete, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
   outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
   large duct crosses at y 44.6.

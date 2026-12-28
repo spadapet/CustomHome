@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, HEARTH, DRIVE, STREET } from './plan.js';
+import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
@@ -67,6 +67,7 @@ function exterior(B, group, w, base, z1, z2) {
   const skin = w.skin ?? 'brick';
   const t = w.thick ?? { brick: BRICK, concrete: 0.29 }[skin] ?? STUCCO; // basement walls stay just inside the foundation above them
   const span = (p, q) => [Math.min(w.f + out * p, w.f + out * q), Math.max(w.f + out * p, w.f + out * q)];
+  const own = group;
   let cut = false; // set for a window that carries on into the other floor's wall
   const put = (mat, a, b, p, q, s, h) => {
     if (cut) { s = Math.max(s, z1); h = Math.min(h, z2); if (s >= h) return; }
@@ -76,16 +77,16 @@ function exterior(B, group, w, base, z1, z2) {
   const under = ops.map((o) => (['window', 'picture'].includes(o.kind) ? o : { ...o, s: o.s - 0.03 })); // the floor covers the wall in a doorway
   const s0 = w.a - (w.e0 ?? t), s1 = w.b + (w.e1 ?? t);
 
-  wall(B, group, 'plaster', along, ...span(base < 0 ? -STUD - 0.012 : -STUD, 0), w.a, w.b, base === 0 ? Math.max(z1, -0.9) : z1, z2, under);
+  wall(B, group, 'plaster', along, ...span(base < 0 ? -STUD - 0.012 : -STUD, 0), w.a, w.b, base === 0 ? Math.max(z1, BRICKS) : z1, z2, under);
   if (base === 0) {
     // Set back 0.03 from the brick, so inside corners need a little extra length to meet.
-    wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, -0.9, [...under, ...(w.low ?? [])]);
-    wall(B, group, skin, along, ...span(0, t), s0, s1, -0.9, z2, ops);
+    wall(B, group, 'concrete', along, ...span(-STUD, t - 0.03), s0 - (w.e0 < 0 ? 0.05 : 0), s1 + (w.e1 < 0 ? 0.05 : 0), z1 - 0.1, BRICKS, [...under, ...(w.low ?? [])]);
+    wall(B, group, skin, along, ...span(0, t), s0, s1, BRICKS, z2, ops);
   } else if (skin.startsWith('clad') && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
   else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
   if (B.skirt && base === 0) wall(B, group, 'ashlar', along, ...span(t - 0.03, t + 0.1), w.a - ((w.e0 ?? t) >= 0 ? t + 0.1 : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + 0.1 : -0.34), z1 - 0.1, SKIRT, [...ops, ...(w.low ?? [])]);
   // Siding ends at a board on each outside corner. A brick wall that stops at another one's back still turns the corner there.
-  if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : B.skirt ? SKIRT : -0.9; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
+  if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : B.skirt ? SKIRT : BRICKS; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
   // Folding crank on the inside sill, at the bottom middle of a unit that opens.
@@ -102,12 +103,18 @@ function exterior(B, group, w, base, z1, z2) {
   // A piece of window frame from depth `p` to `q`, with the inside color up to the middle of the glass.
   const frame = (a, b, p, q, s, h) => { put('frameIn', a, b, p, PANE, s, h); put('frame', a, b, PANE, q, s, h); };
 
+  // A short high window, too low for the usual frame and casing. The first floor's wall has all of it, and the basement's has what is left below its cut top, for when it is looked at alone.
+  for (const { a, b, s, h } of base < 0 ? ops.filter((o) => o.slit) : w.low ?? []) {
+    if (base < 0) { group = 'cap0'; cut = true; }
+    const k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
+    ring('frameIn', k, 0.06, 0.155); ring('frame', k, 0.155, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
+    put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s);
+    put('casing', a, b, i, 0.06, h - 0.06, h); // level with the pocket in the ceiling, below the first floor
+    group = own; cut = false;
+  }
+
   for (const o of ops) {
-    if (o.slit) { // too low for the usual frame and casing
-      const { a, b, s, h } = o, k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
-      ring('frameIn', k, 0.06, 0.155); ring('frame', k, 0.155, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
-      put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s); continue;
-    }
+    if (o.slit) continue;
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
     const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
     const lite = (p, q, r, u) => {
