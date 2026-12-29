@@ -214,13 +214,14 @@ function stairs(B) {
   }
   basementStairs(B, { rise, run, x0, up, dn, land, nose });
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
-  B.box('f2', 'wood', x0 + 7 * run, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
+  const head = x0 + 7 * run; B.box('f2', 'wood', head + 0.03, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
+  B.box('f2', 'riser', head, head + 0.06, ...dn, FLOOR2 - rise - 0.02, FLOOR2 - 0.12); B.box('f2', 'plaster', head - 0.02, head + 0.01, ...dn, CEIL - 0.01, FLOOR2 - rise - 0.3); // the last riser, and the edge of the floor under it
   B.box('f1', 'wood', 0.9, x0, 21.91, 31.24, land - 0.12, land);
   B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
   B.box('f1', 'plaster', 0.9, x0, 21.9, 31.24, land - 0.9, land - 0.12); B.box('f1', 'riser', x0, x0 + 0.01, ...up, land - rise, land - 0.12);
   B.box('f1', 'plaster', 0.9, x0, 21.9, 21.91, -0.01, land - 0.9); // wall under the landing, behind the piano
-  for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [x0 + 7 * run - 0.1, x0 + 7 * run + 0.08, dn[0] - 0.05, 31.24], [x0 + 7 * run, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
-  B.box('f2', 'plaster', 0.92, x0 + 7 * run, 31.22, 31.35, CEIL, FLOOR2 + 0.02); // the wall beside the stairs carries on between the floors
+  for (const r of [[11.56, 11.76, 21.91, dn[0]], [1, 11.57, 21.8, 21.98], [head + 0.02, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
+  B.box('f2', 'plaster', 0.92, head, 31.24, 31.28, CEIL - 0.02, FLOOR2 + 0.02); // the wall beside the stairs carries on between the floors
   // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and the posts drop to the treads.
   const rail = (p, q, { g = 'f1', drop = 0 } = {}) => {
     const up = (v, h) => [v[0], v[1], v[2] + h], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3.6)), k = 0.065;
@@ -303,7 +304,7 @@ function floors(B, o, P) {
   B.box('f1', 'plaster', 46.25, 55.08, BACK + 0.15, BACK + STUD, GARAGE_FLOOR, 0); wall(B, 'f1', 'plaster', 'y', 45.72, 46.25, BACK + STUD, RECESS, GARAGE_FLOOR, 0);
 
   const f2 = (x1, y1, x2, y2) => slab('f2', 'wood', x1, y1, x2, y2, FLOOR2, 1.15);
-  f2(0.4, 0.4, 37.6, 21.91); f2(11.58, 21.91, 37.6, 31.24); f2(0.4, 31.24, 32.5, 51.6); f2(37.6, 11.6 - P.push, 55.6, 32.75); f2(32.5, 31.24, 37.6, 32.75);
+  f2(0.4, 0.4, 37.6, 21.91); f2(11.58, 21.89, 37.6, 31.26); f2(0.4, 31.26, 32.5, 51.6); f2(37.6, 11.6 - P.push, 55.6, 32.75); f2(32.5, 31.26, 37.6, 32.75);
 
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, sill = 45.66 - P.inset;
@@ -314,9 +315,9 @@ function floors(B, o, P) {
 // Flat white ceilings, shown only while someone walks around. From outside, the floor above or the roof is all there is to see.
 function ceilings(B, P) {
   const y0 = 21.91, y1 = 31.24 - 4.5, x1 = 11.58, x0 = 4.91 + 70 / 12, lay = (z, list) => list.forEach(([a, b, c, d]) => B.box('lids', 'ceiling', a, c, b, d, z, z + 0.03));
-  lay(CEIL - 0.02, [[0.4, 0.4, 39.6, y0], [16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4], [39.6, 0.4, 55.6, BACK + 0.45], [39.6, BACK + 0.45, 46.2, 22.4], [46.2, BACK + 0.45, 55.6, 22.4], [32.3, 22.4, 55.6, 46.7], [x1, y0, 32.3, 31.24], [x0, y1, x1, 31.24], [0.4, 31.24, 32.3, 51.6]]);
+  lay(CEIL - 0.02, [[0.4, 0.4, 39.6, y0], [16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4], [39.6, 0.4, 55.6, BACK + 0.45], [39.6, BACK + 0.45, 46.2, 22.4], [46.2, BACK + 0.45, 55.6, 22.4], [32.3, 22.4, 55.6, 46.7], [x1, y0, 32.3, 31.3], [x0, y1, x1, 31.24], [0.4, 31.3, 32.3, 51.6]]);
   lay(PLATE2 - 0.35, [[0.4, 0.4, 32.6, 51.6], [32.6, 0.4, 37.6, 32.8], [37.6, 11.6 - P.push, 55.6, 32.8]]);
-  for (const [a, b, c, d] of [[x1 - 0.03, 11.78, y0, y1], [0.92, x1, y0 - 0.12, y0 + 0.08], [x0 - 0.11, x0 + 0.09, y1 - 0.06, 31.24], [x0, 11.78, y1 - 0.06, y1 + 0.14]]) B.box('lids', 'ceiling', a, b, c, d, CEIL - 0.02, FLOOR2 + 0.03); // edge of the stair opening
+  for (const [a, b, c, d] of [[x1 - 0.03, 11.78, y0, y1], [0.92, x1, y0 - 0.12, y0 + 0.08], [x0 + 0.02, 11.78, y1 - 0.06, y1 + 0.14]]) B.box('lids', 'ceiling', a, b, c, d, CEIL - 0.02, FLOOR2 + 0.03); // edge of the stair opening
 }
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
