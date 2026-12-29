@@ -57,7 +57,7 @@ function furnace({ spot }) {
 function recRoom(B, F, { d, dz, int0 }, o) {
   const { spot } = F;
   B.section('rec room', [o.hardware], () => {
-    const tv = 9.65; // in the middle between the two windows
+    const tv = 9.65;
     F.mediaConsole(0.92, tv, RIGHT, 6.1, 75); F.sofa(15.2, tv, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch' }); F.swivel(8.2, 4.6, FLOOR0, 0.35);
     B.item('table', () => B.slim(() => { const s = spot(8.4, tv); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); }));
     B.item('side', () => B.slim(() => { const s = spot(14.4, 14.45); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); }));

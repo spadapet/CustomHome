@@ -460,7 +460,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0N1 | window | y 3.33 to 6 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
-| 0N1 | window | y 13.33 to 16 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
+| 0N1 | window | y 16.54 to 19.21 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0N1 | window | y 33.99 to 36.66 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0S7 | window | y 3.26 to 7.27 | 4'-0" | 3.5 | 8 | 2 side by side; cranks open: 1 and 2 |
 | 0i1 | door | y 1.85 to 4.51 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
@@ -1935,7 +1935,7 @@ For the architect, engineer, builder or city:
 - Places of the electric and gas meters.
 - Where the drawings disagree, for the architect to settle: the side views draw shingles where the front view and the floor plan show the
   garage's and front porch's roofs with square ends; some window and garage door positions differ between plan and elevation; the
-  fireplace bump-out is on the plan but not on the left elevation.
+  fireplace bump-out is on the plan but not on the left elevation. That elevation has a basement window where its stone foot is; the model moves the window 3'-3" toward the front.
 - New in the 12.28.26 drawings: the rear door sits differently on the plan and on the rear elevation. The dimensions at the rear print 15'-4" and 25'-6" for the dining bump-out's sides, but its walls are drawn at 15'-10" and about 25'-0"; the model follows the walls.
   The front steps are on the plan and not on the elevation. The back steps are two on the plan and three on the elevation. Bedroom 5's closet prints 4'-0" deep and is drawn about 3'-8".
 - The small door for groceries between garage and pantry: fire rating, and its new height, with the sill at the pantry's floor instead of 2'-6" above it.

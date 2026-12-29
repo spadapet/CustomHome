@@ -88,7 +88,7 @@ const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) 
 export const BRICKS = -0.9, SKIRT = 0, BAND = 4 / 12; // where the brick would start, on the concrete; the top of the stone base around the house, and the height of the course of stone that caps it
 // Short high windows on the left, in the concrete between the pavers and the brick: two in the rec room and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
-const slits = [4.665, 14.665, 35.325].map(slit);
+const slits = [4.665, 17.88, 35.325].map(slit); // the middle one is drawn at 14.665, behind the foot of the fireplace's bump-out, so it stands under the first floor's window instead
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
