@@ -1899,35 +1899,19 @@ For the architect, engineer, builder or city:
 
 ## 27. The comments for the architect
 
-`architect-comments.html`, beside the `home-3d` folder, has the owner's 24 comments on the earlier 12.27.26 drawings, each with its piece of the drawing, and 7 views of the
-model. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
+`architect-comments.html`, beside the `home-3d` folder, has the owner's 4 comments on the 12.28.26 drawings, each with its piece of the drawing, and 7 views of
+"Custom home" without a house number. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
 `architect-comments-save.js`; while those are empty the checkboxes stay hidden. Never write the key anywhere else.
 
-The numbers are the ones on the page. "Drawn" means that the 12.28.26 drawings have it, and so does every design.
+A new set of comments replaces the old one, and its numbers start at 1 again. A checkmark is saved under the comment's `id` in the page without its first letter,
+such as `1228-1`, so give each set the date of its drawings; plain numbers belong to the 12.27.26 set. Take the 7 views again when the outside changes.
 
 | # | What he asks | In the model |
 | --- | --- | --- |
-| 1 | Basement bedroom's egress window on the right side, closet rearranged | Yes, drawn |
-| 2 | Another basement window on the left (north) wall, between the drawn one and the stairs | Yes, drawn at y 13.33 to 16 |
-| 3 | One door to the back porch with windows to the right of it, steps down to a patio at yard level | Yes, drawn. The window is to the door's right as seen from the yard |
-| 4 | Smallest possible back porch post | Yes, drawn, 5" square |
-| 5 | Dining room 1 ft to the left, the sink counter stretching with it | Yes, drawn |
-| 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, drawn. The plan has the refrigerator at the family room's end, the model the freezer |
-| 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, drawn |
-| 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | Yes, drawn |
-| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet. The shelves are 18" inside, not 21", to fit the wire baskets he chose later. The wall is drawn straight behind the pantry and the mud room. Five cubbies of 16" |
-| 10 | Hardwood in all bedrooms, no carpet | Yes upstairs and in the guest room. Bedroom 5 in the basement has vinyl that looks like it |
-| 11 | Should the plan show stone at Bedroom 4's front? | Yes, drawn |
-| 12 | Front steps out from the porch and wider, overlapping the columns | Yes, drawn, 9'-4" wide |
-| 13 | Stone instead of brick on the dormers | Yes, drawn |
-| 14 | Arched front doors without a separate window, to be chosen later | Yes, `arched` in Custom home |
-| 15 | Stone base all the way around the house | Yes, drawn |
-| 16 | Office window at normal height, for desks | Yes, drawn, with its sill 3'-3" up |
-| 17 | Family room's side window nearest the back porch centered on its piece of wall | Nearly. The new plan has it about 2'-7" from the corner of the room and 2'-0" from the fireplace bump-out |
-| 18 | Dormers at 16:12, which is 53° | Yes, drawn. Custom home keeps his own 54°, with the right one at 45° |
-| 19 | Closets of Bedrooms 3 and 4 the same size | Yes, drawn, both 5'-7" x 5'-1" |
-| 20 | Bedroom 2's rear wall out 1 ft, its bath 9 ft | Yes, drawn. The bath is 9'-6" long |
-| 21 | A window in Bedroom 2's bath | Yes, drawn |
-| 22 | No high window in Bedroom 4 | Yes, drawn |
-| 23 | No high window above the master bed | Yes, drawn |
-| 24 | Laundry on the inside wall, small mechanical room, largest closet for Bedroom 2 | Yes, drawn |
+| 1 | Should the drawings mention plumbing for a future kitchen or bar in the rec room, by the stairs? | Nothing there |
+| 2 | On the south elevation, the low roof beside Bedroom 2 still starts where its wall was before the room got 1 ft deeper | Yes, that roof starts at the new wall |
+| 3 | Another, lower stair window, or this one moved down for the landing | As drawn. The `stairWindow` option moves it down |
+| 4 | Should the office's side window have the row of small panes on top, or match the window to its left? | As drawn, with them |
+
+The 24 comments on the 12.27.26 drawings are all done and off the page. The model differs from two of them, both later choices of his: the mud room shelves are 18" inside instead of 21", for his wire
+baskets, and Custom home's front gables are at 54°, the right one at 45°, instead of 16:12 (53°).

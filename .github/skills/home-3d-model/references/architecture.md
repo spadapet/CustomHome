@@ -261,7 +261,7 @@ table has no place or a place has no table. `record.mjs` collects the furniture:
 in `pieces.js` report what they draw through the builder's `made` hook. A new helper or a
 piece drawn by hand needs a name there, or the test finds "Other piece". The kitchen's cabinets and the
 family room's furniture are described by hand in the file. So are the owner's choices in section 3 and what the model does
-about each comment for the architect in section 27: change those with `OPENING` in `designs.js` and `architect-comments.html`.
+about each comment for the architect in section 27: change those with `OPENING` in `designs.js` and `architect-comments.html`. A new set of comments needs new ids; section 27 says why.
 
 ## Measurements
 
