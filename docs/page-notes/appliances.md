@@ -4,7 +4,7 @@
 
 # Appliances
 
-Package prices in USD, checked December 29, 2026. The list follows the built-in appliances and laundry pairs in the [3D model](../../home-3d/index.html).
+Package prices in USD, checked December 29, 2026. The list follows the built-in appliances and laundry machines in the [3D model](../../home-3d/index.html).
 
 | Appliance | Sample model | Price (USD) |
 | --- | --- | --- |
@@ -14,24 +14,26 @@ Package prices in USD, checked December 29, 2026. The list follows the built-in 
 | Speed oven + microwave | [Thermador MC30WP](https://www.thermador.com/us/en/mkt-product/ovens/speed-ovens/MC30WP) | $3,549.00 |
 | Dishwasher drawers | [Fisher & Paykel DD24DT4DX2](https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html) Taller top / shorter bottom. | $2,549.00 |
 | Prep dishwasher | [GE Profile PDP715SYVFS](https://www.ajmadison.com/cgi-bin/ajmadison/PDP715SYVFS.html) | $742.00 |
-| Guest washer + dryer | [Bosch WGB24600UC](https://www.bosch-home.com/us/en/product/WGB24600UC) + [WQB245B0UC heat-pump dryer](https://www.bosch-home.com/us/en/product/WQB245B0UC) | $3,298.00 pair |
-| Upstairs washer + dryer | [GE GFW655SSVWW](https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW) + [GFD65ESSVWW electric dryer](https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW) | $2,248.00 pair |
+| Upstairs washer + dryer | [GE Profile PFW955SPWDS](https://www.geappliances.com/appliance/GE-Profile-5-5-cu-ft-Capacity-Smart-Front-Load-ENERGY-STAR-Steam-Washer-with-UltraFresh-Vent-System-and-Smart-Wash-Smart-Rinse-PFW955SPWDS) + [PFD95ESPWDS electric dryer](https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-PFD95ESPWDS) | $2,788.00 pair |
 | 36-inch induction cooktop | [Miele KM 7745 FL](https://www.ajmadison.com/cgi-bin/ajmadison/KM7745FL.html) | $3,999.00 |
 | Hot/cold water dispenser | [InSinkErator FHC3010 in brushed gold](https://www.kbauthority.com/insinkerator-45394ax-showroom-9-inch-modern-instant-hot-and-cold-double-handle-faucet-brushed-gold.html) + [HWT-F1000S tank & filter](https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-hwtf1000s) Cold water not chilled. | $1,084.59 |
-| Package subtotal | **$46,838.59** |
-| Estimated Michigan sales tax (6%) | $2,810.32 |
-| Estimated total with tax | **$49,648.91** |
+| Package subtotal | **$44,080.59** |
+| Estimated Michigan sales tax (6%) | $2,644.84 |
+| Estimated total with tax | **$46,725.43** |
+| Optional later: guest washer + dryer | [LG WKE100HVA WashTower](https://www.lg.com/us/washers-dryers/lg-wke100hva-washtower) | $1,999.00, not in total |
 
 The fridge and freezer are panel-ready units behind oak panels, as the 3D model draws them. Sub-Zero's stainless panel and handle kits (7025366 and 7025367, $1,080 each) were in the November 30 package and are no longer counted. Oak panels and handles, delivery, installation, joining parts, laundry accessories and hood/utility work are extra. Prices may change.
 
 Prices are the makers' own except for three from dealers: the prep dishwasher (AJ Madison), the cooktop (checked at Best Buy and Plesser's; the linked AJ Madison page could not be read) and the brushed gold faucet (Kitchen and Bath Authority). GE's own price for the prep dishwasher was $1,079. The faucet is sold without the tank and filter it needs; the model shows only the faucet, so the HWT-F1000S set is a sample choice.
+
+The owner chose both laundry sets December 29, 2026. The guest WashTower is optional and would not be bought at first, so the totals leave it out; the 3D model still shows it. It is one piece, 27 x 30 3/8 x 74 3/8 inches, 55 inches deep with a door open. LG asks for 4 inches behind it and 1 inch at each side, a 240 V, 30 A circuit for the dryer and a 120 V one for the washer. Its dryer is vented, unlike the Bosch heat-pump one it replaces: it needs a 4-inch metal duct to the outside, at most 65 feet long with no elbows and 28 with four, and that route is not designed. The GE machines are 28 x 34 x 39 3/4 inches each, 56 1/2 inches deep with the washer's door open.
 
 Confirm fit, door swings and reachable oven heights before ordering. Guest laundry requirements: [guest-suite notes](bedrooms.md#guest-suite).
 
 
 ## Earlier technical references and superseded package comparisons
 
-The following records pre-November-30 research. The current ten-row package above supersedes all earlier brand choices, prices and totals. Retain the guest-laundry installation holds and source links for review; do not treat earlier sample fits as approval of the current package. The package now counts the guest laundry pair; its installation holds still apply.
+The following records pre-November-30 research. The current package above supersedes all earlier brand choices, prices and totals. Retain the guest-laundry installation holds and source links for review; do not treat earlier sample fits as approval of the current package. The Bosch guest pair below was replaced by the optional LG WashTower December 29, 2026; the holds on power, water, drainage and the closet still apply.
 
 <a id="guest-closet-laundry"></a>
 

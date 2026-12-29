@@ -307,8 +307,8 @@ the adopted plan or establish product/code approval.
 Use the single current [appliance package](appliances.html), not earlier package
 comparisons. It lists the built-in appliances of the `home-3d` model: Sub-Zero
 36-inch columns behind oak panels, Thermador PODS301B steam and MC30WP speed ovens,
-Fisher & Paykel DD24DT4DX2 tall drawers, GE Profile prep dishwasher, Bosch guest and
-GE upstairs laundry pairs, Miele 36-inch induction and an InSinkErator FHC3010
+Fisher & Paykel DD24DT4DX2 tall drawers, GE Profile prep dishwasher and upstairs
+laundry pair, an optional LG guest WashTower left out of the total, Miele 36-inch induction and an InSinkErator FHC3010
 hot/cold dispenser. The furnished-model measurements above keep the earlier products. Sample SKUs and prices do not
 establish cutout fit or authorize layout changes; preserve reachable mounting
 heights and verify selected-product installation requirements.

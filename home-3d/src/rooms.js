@@ -104,7 +104,7 @@ function first(B, F, P, o) {
 
   B.section('guest room', [o.appliances], () => {
     F.shower(20, 23, 29.25, 34.25, { glass: [['S', 31, 34.25]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.25, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
-    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.7, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks
+    F.washTower(20 + 4 / 12, 36.7, RIGHT, { open: o.appliances, name: 'washTower' }); // 4" behind it for the hoses and the dryer's duct, as LG asks
     // The closet's shelves are on its right and front walls, clear of both doors.
     F.closetCorner(32, 38.67, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.42, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.67, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream' }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
@@ -239,7 +239,7 @@ function second(B, F, P, o) {
   B.section('laundry', [o.hardware, o.appliances], () => {
     const [x1, x2] = [37.5, 49.67], wall = 25.25, s = spot(x1, wall, FRONT), u = (x) => x - x1, r = (p, q) => [u(p), u(q)], a = x1 + 2.83, m = a + 1.25, c = m + 3, sink = u(a - 1.375); // a 33" and a 15" cabinet from the left wall, then an open 36" up to the machines
     baseRun(B, F, s, ...r(x1, c), 2.05, [[...r(a - 2.75, a), 'sink'], [...r(a, m), 'drawers']], [[sink, 1.12, 1.9, 1.3]]); F.faucet(s, sink, 0.28, 3, 1.05, 0.68);
-    for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, wall + 0.17, FRONT, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
+    for (const [x, name] of [[c + 1.36, 'washer'], [c + 3.73, 'dryer']]) F.washer(x, wall + 0.17, FRONT, { open: o.appliances, name, dryer: name === 'dryer' });
     s.box('quartz', ...r(c, c + 0.11), 0.03, 2.56, 0.02, 3.44); s.box('quartz', ...r(x2 - 0.05, x2 - 0.01), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, ...r(c - 0.04, x2 - 0.01), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
     wallCabinets(s, ...r(x1 + 0.085, x2 - 0.085), 4); // four 36" ones
     for (const [p, q, z1, z2] of [[x1, c, 3, UPPER], [c, x2, 3.57, UPPER]]) s.box('wallTile', ...r(p, q), 0, 0.03, z1, z2);

@@ -139,7 +139,7 @@ anything under "Removed or rejected".
   The tile in the mud room, laundry and mechanical room is on its own line. What is under cabinets, tubs and showers counts; stairs, wall tile and cutting waste do not. The powder room is drawn in hardwood.
 - **Room sizes:** the checkbox in Look inside shows only each room's size. The owner had the room names removed from it.
 - **Appliance card:** a click on an appliance opens a small card with its brand, model and a link to its page. The owner asked for this in place of names switched on by a checkbox, so do not bring the names back. `products.js` holds the ones he chose; `B.name()` marks where each one is.
-  An appliance with no chosen model has no card; do not make one up. He only said "GE front load" for upstairs, so those two models were picked here by their size.
+  An appliance with no chosen model has no card; do not make one up.
   The Ninja page is the maker's Canadian one, because its US page is gone. Clicks work on a chosen floor only, not in the outside views or on a walk.
 - **Editing furniture:** the owner asked for a way to select a piece of furniture and move or delete it. Edit has to be switched on, so an ordinary click never moves anything. Only loose furniture moves: not cabinets, plumbing, closets, machines or what hangs on a wall.
   A lamp goes with its table and a TV with its console; chairs move one at a time. Overlaps turn red and are not refused. There is no adding of furniture. Turning by 45°, snapping by the inch and the arrow keys were chosen here.
@@ -404,7 +404,7 @@ grids and the tall master bath window.
 - **Second floor layout:** as in the 12.28.26 plan: angled master bedroom door, square front corners in Bedrooms 3 and 4, a rectangular laundry with its machines
   on the rear wall. Bedroom doors are 2'-8" wide; only the laundry and mechanical room have 3 ft doors.
 - **Guest closet and laundry:** as drawn, one walk-through room 12 ft x 4 ft between the guest room and its bath, with a door on hinges at each side near its left end. The owner had seen it as an option with pocket doors, then the architect drew it, and he said to keep it exactly so and drop the other layouts.
-  The washer and dryer stand stacked on the left wall between the two doors, in the open, which gives them the air of the whole room. Both doors swing toward the front and lie flat beside them. The rods are on the right wall and the baskets on the
+  The LG WashTower he chose, a dryer on a washer in one piece, stands on the left wall between the two doors, 4" off it as LG asks. It is optional: he would not buy it at first, so the Appliances page leaves it out of the total, but it stays drawn. Its dryer needs a duct to the outside, which nobody has drawn. Both doors swing toward the front and lie flat beside them. The rods are on the right wall and the baskets on the
   front wall. The bath can only be reached through the closet.
 - **No dormers** (`noDormers`, off): the owner asked for it just for fun, to see a basic roof. The windows stay, the walls become brick, and the panel hides the dormer settings, which would do nothing.
 - **No front windows in the loft and mechanical room** (`plainFront`, off): the owner asked for an option without the two windows beside the right dormer. The loft's door to the deck stays, since it is the only way out there.
@@ -456,7 +456,7 @@ grids and the tall master bath window.
   in Bedroom 4 the desk and love seat share the left wall, in Bedroom 3 they face each other. No bookcases in any bedroom. Closets reach the ceiling.
 - **Kids' study:** two desks. The owner had the blackboard removed.
 - **Loft:** sofa facing the TV with an end table on each side, two swivel chairs facing each other, and the coffee table he drew.
-- **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
+- **Laundry:** GE Profile PFW955SPWDS and PFD95ESPWDS, which he chose, in dark graphite, 28 x 34 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it
   stops short of the machine fronts so the controls show. From the owner's picture. He had the floor baskets and the basket and clothes on
   the folding counter removed, and a second Roborock, the same as the pantry's, put in the room. The wall cabinets stay: he

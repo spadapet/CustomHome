@@ -87,13 +87,14 @@ test('appliance package lists the built-in appliances in the house model, and it
   const page = read('appliances.html');
   const { PRODUCTS } = await import(pathToFileURL(path.join(root, 'home-3d/src/products.js')));
   const table = page.match(/<tbody>[\s\S]*?<\/tbody>/)[0];
-  for (const id of ['freezer', 'fridge', 'speedOven', 'steamOven', 'cooktop', 'dishDrawers', 'dishwasher', 'waterTap', 'washer', 'dryer', 'washer2', 'dryer2']) {
-    const model = PRODUCTS[id][0].replace(/^(Sub-Zero|Thermador|Miele|Fisher & Paykel|GE Profile|InSinkErator|Bosch|GE) /, '');
+  for (const id of ['freezer', 'fridge', 'speedOven', 'steamOven', 'cooktop', 'dishDrawers', 'dishwasher', 'waterTap', 'washer', 'dryer']) {
+    const model = PRODUCTS[id][0].replace(/^(Sub-Zero|Thermador|Miele|Fisher & Paykel|GE Profile|InSinkErator|GE) /, '');
     assert.ok(table.includes(model), `${id}: ${model}`);
   }
   const cents = text => [...text.matchAll(/\$([\d,]+\.\d\d)/g)].map(m => Math.round(Number(m[1].replace(/,/g, '')) * 100));
   const prices = cents(table), subtotal = prices.reduce((a, b) => a + b, 0), tax = Math.round(subtotal * 0.06);
-  assert.equal(prices.length, 10);
+  assert.equal(prices.length, 9);
+  assert.ok(page.includes(PRODUCTS.washTower[0]) && !table.includes('WashTower'), 'The guest tower is optional, so it is listed below the total');
   for (const file of ['appliances.html', 'docs/page-notes/appliances.md']) {
     const text = read(file), at = text.indexOf('Package subtotal');
     assert.deepEqual(cents(text.slice(0, at)), prices, file);

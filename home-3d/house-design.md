@@ -954,8 +954,8 @@ The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hoo
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
 The wall cabinets fill the whole wall. They are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
 the same as the pantry's. The furnace is in the mechanical room next to it.
-A stacked washer and dryer is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of their own, so they have the air of the whole room. They stand 3" from the wall for the hoses.
-Bosch asks for at least 24 1/2" of width and 28" of depth for this pair. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its shelves and rods are on the right and front walls: long clothes on the right and one rod over three pull-out baskets on the front wall.
+An LG WashTower, a dryer on a washer in one piece, is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of its own. It is optional and would be bought later. It stands 4" from the wall for the hoses and the dryer's duct.
+LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from the dryer to the outside, up to 65 ft long and shorter with elbows. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its shelves and rods are on the right and front walls: long clothes on the right and one rod over three pull-out baskets on the front wall.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.
 
@@ -1067,8 +1067,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Washer | 20.3 to 22.82 | 35.58 to 37.82 | 0.05 to 3.2 | right |  |
-| Dryer | 20.3 to 22.82 | 35.58 to 37.82 | 3.27 to 6.42 | right | on top of the washer |
+| Washer and dryer in one tower | 20.38 to 22.85 | 35.57 to 37.82 | 0.05 to 6.2 | right | 27" x 30-3/8" x 74-3/8", the dryer on top |
 | Closet corner, open L shape | 29.35 to 32 | 36.15 to 38.66 | 0 to 8.98 | left | shelves 30" along its own wall and 31 3/4" along the next; long hanging for dresses; 16" deep |
 | Closet shelving | 30.55 to 32 | 34.67 to 36.17 | 0 to 8.98 | left | in order from the left as you face it: 15" long hanging; 16" deep |
 | Closet shelving | 27.1 to 29.35 | 37.22 to 38.66 | 0 to 8.98 | rear | in order from the left as you face it: 24" hanging over 3 baskets; 16" deep |
@@ -1229,8 +1228,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Sink counter, folding counter over the machines, wall cabinets | 37.5 to 49.67 | 25.25 to 27.87 | 0 to 8.96 | front |  |
-| Washer | 44.77 to 47.1 | 25.47 to 28.21 | 0.05 to 3.31 | front |  |
-| Dryer | 47.15 to 49.48 | 25.47 to 28.21 | 0.05 to 3.31 | front |  |
+| Washer | 44.77 to 47.11 | 25.47 to 28.28 | 0.05 to 3.31 | front | 28" x 34" x 39-3/4" |
+| Dryer | 47.14 to 49.48 | 25.47 to 28.28 | 0.05 to 3.31 | front | 28" x 34" x 39-3/4" |
 | Robot vacuum and mop in its dock | 41.7 to 42.95 | 25.3 to 26.86 | 0 to 1.6 | front |  |
 | Laundry hamper on wheels | 43.05 to 44.51 | 25.5 to 27.11 | 0 to 2.42 | front |  |
 
@@ -1430,10 +1429,9 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `robot` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 53.03 to 54.4 | 7 to 8.68 | -0.06 to 1.66 |
 | `vacuum` | Shark Navigator Lift-Away Vacuum | https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html | 41.43 to 42.51 | 7.3 to 8.68 | -0.06 to 3.86 |
 | `wetMop` | Bissell CrossWave Wet mop vacuum | https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html | 40.32 to 41.45 | 7.64 to 8.68 | -0.06 to 3.9 |
-| `washer` | Bosch WGB24600UC Washer | https://www.bosch-home.com/us/en/product/WGB24600UC | 20.19 to 22.9 | 35.52 to 37.88 | -0.01 to 3.26 |
-| `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 20.19 to 22.9 | 35.52 to 37.88 | 3.21 to 6.48 |
-| `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.72 to 47.16 | 25.36 to 28.29 | 10.26 to 13.64 |
-| `dryer2` | GE GFD65ESSVWW Dryer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW | 47.08 to 49.53 | 25.36 to 28.29 | 10.26 to 13.64 |
+| `washTower` | LG WKE100HVA WashTower Washer and dryer | https://www.lg.com/us/washers-dryers/lg-wke100hva-washtower | 20.27 to 22.93 | 35.52 to 37.89 | -0.01 to 6.26 |
+| `washer` | GE Profile PFW955SPWDS Washer | https://www.geappliances.com/appliance/GE-Profile-5-5-cu-ft-Capacity-Smart-Front-Load-ENERGY-STAR-Steam-Washer-with-UltraFresh-Vent-System-and-Smart-Wash-Smart-Rinse-PFW955SPWDS | 44.71 to 47.17 | 25.36 to 28.33 | 10.26 to 13.64 |
+| `dryer` | GE Profile PFD95ESPWDS Dryer | https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-PFD95ESPWDS | 47.08 to 49.54 | 25.36 to 28.33 | 10.26 to 13.64 |
 | `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 41.64 to 43.02 | 25.24 to 26.92 | 10.21 to 11.93 |
 
 <!-- /data -->
@@ -1904,7 +1902,7 @@ For the owner:
 - Towel rings by the sinks, like the powder room's, in the upstairs and basement baths.
 - Whether lights and mirrors should turn from brass to bronze.
 - A wall handrail on the upper stairs.
-- Whether the heating equipment and the room to service it fit the mechanical room, which is 4'-0" deep, and the laundry dryer vent's longer way out from the rear wall.
+- Whether the heating equipment and the room to service it fit the mechanical room, which is 4'-0" deep, the laundry dryer vent's longer way out from the rear wall, and the way out for the guest closet's dryer duct.
 - Cubbies: five of 16", as his comment asks. That leaves about 7 1/2" beside the jacket rod's corner, so the last 17" of the rod are reached by sliding the jackets. Four cubbies of 17 3/4" would leave 18".
 - Where his comments and "Custom home" say different things: see section 27.
 

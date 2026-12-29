@@ -364,18 +364,38 @@ export function pieces(B, G, base, style) {
     if (controls) { const c = spot(...controls); seatShower(c, 2.9, 5.9, 4.45); valve(c, -0.65, 3.5); } else { valve(s, 0, 3.9); s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); }
     bottleNiche(spot(nx, ny, way), 0);
   }
-  function washer(x, y, turn, { z0 = 0, m = 'casing', open, name, w = 2.24, h = 3.2, d = 2.45, swing = 100 } = {}) {
-    const s = spot(x, y, turn, z0), e = w / 2, inside = open || B.walk; if (name) s.name(name, -e, e, 0, d + (open ? 1.8 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w, h, d });
+  // The body of one front loader, from `z1` to `z2`, and its round door of radius `r` with the middle at `c`. `rings` are its front, each [material, points of radius and depth from the outside in]. `inset` is how far in from the door's edge it turns.
+  function frontLoad(s, m, e, d, z1, z2, c, r, rings, { open, inset = 0, swing = 90 }) {
+    const inside = open || B.walk, turned = (list) => new THREE.LatheGeometry(list.map(([q, k]) => new THREE.Vector2(q, k)), 48).rotateX(Math.PI / 2), hole = 0.66;
     if (inside) { // a box with a round hole, and a steel drum behind it
-      const g = new THREE.Shape([[-e, 0.05], [e, 0.05], [e, h], [-e, h]].map(([a, b]) => new THREE.Vector2(a, b))), hole = new THREE.Path(); hole.absarc(0, 1.42, 0.62, 0, Math.PI * 2, true); g.holes.push(hole);
+      const g = new THREE.Shape([[-e, z1], [e, z1], [e, z2], [-e, z2]].map(([u, z]) => new THREE.Vector2(u, z))), ring = new THREE.Path(); ring.absarc(0, c, hole, 0, Math.PI * 2, true); g.holes.push(ring);
       s.put(m, new THREE.ExtrudeGeometry(g, { depth: d - 0.05, bevelEnabled: false, curveSegments: 32 }), 0, 0.05, 0, false);
-      s.put('steel', new THREE.LatheGeometry([[0.001, 0.4], [0.61, 0.4], [0.61, d - 0.01]].map(([r, k]) => new THREE.Vector2(r, k)).reverse(), 32).rotateX(Math.PI / 2), 0, 0, 1.42);
-      s.soft('denim', -0.35, 0.2, 1.1, 2.1, 0.86, 1.15, 0.12, 0.05); s.soft('cream', -0.1, 0.4, 1.3, 2.2, 0.9, 1.2, 0.12, 0.05);
-    } else s.round(m, -e, e, 0.05, d, 0.05, h, 0.05);
-    s.box('charcoal', 0.07 - e, e - 0.07, d - 0.01, d + 0.012, h - 0.5, h - 0.1); s.box('screen', 0.1, 0.8, d, d + 0.018, h - 0.42, h - 0.18);
-    const face = (mat, pts) => s.put(mat, new THREE.LatheGeometry(pts.map(([r, k]) => new THREE.Vector2(r, k)), 32).rotateX(Math.PI / 2), 0, d, 1.42); const door = () => { face('steel', [[0.6, 0], [0.86, 0], [0.88, 0.06], [0.8, 0.12], [0.62, 0.1], [0.58, 0.02]]); face('blackGlass', [[0.001, 0.09], [0.4, 0.075], [0.62, 0.03], [0.62, 0]]); if (inside) face('blackGlass', [[0.88, 0], [0.6, 0], [0.5, -0.16], [0.001, -0.2]]); }; s.works(d, open).side(-0.88, 0.1, 1, door, swing); s.rod('steel', -0.72, d + 0.02, h - 0.4, h - 0.2, 0.09);
+      s.put('steel', turned([[hole - 0.01, d - 0.01], [hole - 0.01, 0.4], [0.001, 0.4]]), 0, 0, c);
+      s.soft('denim', -0.35, 0.2, 1.1, 2.1, c - 0.56, c - 0.27, 0.12, 0.05); s.soft('cream', -0.1, 0.4, 1.3, 2.2, c - 0.52, c - 0.22, 0.12, 0.05);
+    } else s.round(m, -e, e, 0.05, d, z1, z2, 0.04);
+    const door = () => { for (const [mat, list] of rings) s.put(mat, turned(list), 0, d, c); if (inside) s.put('blackGlass', turned([[0.001, -0.2], [0.5, -0.16], [hole - 0.03, 0], [r, 0]]), 0, d, c); };
+    s.works(d, open).side(inset - r, 0.1, 1, door, swing);
+  }
+  // GE Profile front loaders, 28" wide, 34" deep with the door and 39-3/4" tall. The washer has a wide chrome ring, the dryer a thin one.
+  function washer(x, y, turn, { open, name, dryer } = {}) {
+    const s = spot(x, y, turn), e = 14 / 12, h = 39.75 / 12, d = 2.713, r = 1.1, c = dryer ? 1.87 : 1.79, k = dryer ? 1.02 : 0.88, low = h - 0.345; if (name) s.name(name, -e, e, 0, d + (open ? 2.2 : 0.14), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w: 2 * e, h, d });
+    frontLoad(s, 'graphite', e, d, 0.05, h, c, r, [['steel', [[r, 0], [r, 0.02], [r - 0.05, 0.075], [k + 0.02, 0.1], [k, 0.07]]], ['blackGlass', [[k, 0.075], [0.74, 0.11], [0.6, 0.06], [0.001, 0.05]]]], { open, inset: 0.13, swing: 100 });
+    s.box('steel', -e + 0.01, e - 0.01, d - 0.02, d + 0.02, low, h - 0.02); s.box('screen', 0.04 - e, e - 0.04, d, d + 0.03, low + 0.03, h - 0.045); // the control panel, with its drawer, knob and display
+    if (!dryer) { s.box('metal', -1.02, -0.62, d, d + 0.036, low + 0.045, low + 0.14); s.box('screen', -1, -0.64, d, d + 0.042, low + 0.06, low + 0.115); }
+    s.box('steel', -0.485, -0.482, d, d + 0.032, low + 0.03, h - 0.045); s.box('metal', -0.44, -0.37, d, d + 0.036, h - 0.24, h - 0.1); s.put('steel', new THREE.LatheGeometry([[0.13, 0], [0.125, 0.11], [0.115, 0.125], [0.001, 0.13]].map(([q, k]) => new THREE.Vector2(q, k)), 40).rotateX(Math.PI / 2), 0, d + 0.02, h - 0.185);
+    s.box('blackGlass', 0.38, 1.01, d, d + 0.036, low + 0.05, h - 0.06); s.box('cream', 0.66, 0.76, d, d + 0.038, h - 0.11, h - 0.075); for (const q of [-0.29, -0.24, 0.2, 0.25]) for (let i = 0; i < 5; i++) s.box('zone', q, q + 0.035, d, d + 0.032, h - 0.09 - i * 0.047, h - 0.083 - i * 0.047);
+  }
+  // LG WashTower: a dryer on a washer in one piece, 27" wide, 30-3/8" deep with the doors and 74-3/8" tall, with the controls of both between them.
+  function washTower(x, y, turn, { open, name } = {}) {
+    const s = spot(x, y, turn), e = 13.5 / 12, h = 74.375 / 12, d = 2.42, r = 0.985, mid = 3.14; if (name) s.name(name, -e, e, 0, d + (open ? 2.05 : 0.12), 0.05, h); B.note('washer', { floor: G, at: s.X(0, d), w: 2 * e, h, d });
+    const rings = [['copper', [[r, 0], [r, 0.045], [r - 0.025, 0.05]]], ['blackGlass', [[r - 0.025, 0.05], [r - 0.1, 0.09], [0.72, 0.1], [0.63, 0.075]]], ['smoked', [[0.63, 0.075], [0.4, 0.04], [0.001, 0.03]]]];
+    for (const [z1, z2, c] of [[0.05, mid, 1.943], [mid, h, 4.85]]) frontLoad(s, 'graphiteSteel', e, d, z1, z2, c, r, rings, { open });
+    s.box('screen', -e, e, d - 0.01, d + 0.025, mid, mid + 0.34); s.put('zone', new THREE.TorusGeometry(0.135, 0.006, 6, 32), 0, d + 0.026, mid + 0.17);
+    for (const k of [0.095, 0.245]) { s.box('cream', -0.05, 0.05, d, d + 0.028, mid + k - 0.018, mid + k + 0.018); for (const [q, n] of [[-0.5, 3], [0.2, 5]]) for (let i = 0; i < n; i++) s.box('zone', q + i * 0.12, q + i * 0.12 + 0.05, d, d + 0.027, mid + k - 0.02, mid + k + 0.02); }
+    s.box('steel', -1.07, -0.42, d - 0.01, d + 0.012, 2.73, 3.04); s.box('graphiteSteel', -1.06, -0.43, d, d + 0.018, 2.74, 3.03); s.box('screen', -1, -0.5, d, d + 0.022, 2.79, 2.88); // detergent drawer
+    s.box('metal', -0.92, -0.4, d - 0.01, d + 0.008, 0.07, 0.43); s.box('graphiteSteel', -0.91, -0.41, d, d + 0.013, 0.08, 0.42); // drain filter
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, bottleNiche, tiledWall, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, bottleNiche, tiledWall, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer, washTower }, G, base);
 }

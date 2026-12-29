@@ -154,7 +154,7 @@ test('Both doors of the guest closet clear the washer and shelves, and leave a s
   const [THREE, { createHouse, defaults }, { openDoor }, { measure }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js'), load('measure.mjs')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true }, 45, 38);
   const { notes } = measure().rooms.find(({ name }) => name === 'Guest room closet'), machines = notes.filter(({ kind }) => kind === 'washer'), shelves = notes.filter(({ kind }) => kind === 'closet');
-  assert.equal(machines.length, 2); const right = Math.max(...machines.map(({ at, w }) => at[0] + w / 2)), left = Math.min(...shelves.map(({ at, long }) => at[0] - long / 2));
+  assert.equal(machines.length, 1); const right = Math.max(...machines.map(({ at }) => at[0] + 0.15)), left = Math.min(...shelves.map(({ at, long }) => at[0] - long / 2));
   for (const y of [34.46, 38.875]) { // the bath's and the bedroom's
     const door = house.moving.find(({ at }) => Math.abs(at[0] - 25.4) < 0.05 && Math.abs(at[1] - y) < 0.01); assert.ok(door, `no door at ${y}`);
     for (const k of [0, 0.25, 0.5, 0.75, 1]) {

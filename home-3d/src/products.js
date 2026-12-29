@@ -1,5 +1,5 @@
 // The appliances the owner chose, and the maker's page for each.
-const GE = 'https://www.geappliances.com/appliance/', SUBZERO = 'https://www.subzero-wolf.com/products/', THERMADOR = 'https://www.thermador.com/us/en/mkt-product/ovens/', BOSCH = 'https://www.bosch-home.com/us/en/product/';
+const GE = 'https://www.geappliances.com/appliance/', SUBZERO = 'https://www.subzero-wolf.com/products/', THERMADOR = 'https://www.thermador.com/us/en/mkt-product/ovens/';
 const ROBOT = ['Roborock Saros 20', 'Robot vacuum and mop', 'https://us.roborock.com/products/roborock-saros-20'];
 export const PRODUCTS = {
   freezer: ['Sub-Zero DEC3650FI', 'Freezer', `${SUBZERO}36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a`],
@@ -16,8 +16,7 @@ export const PRODUCTS = {
   robot: ROBOT, robot2: ROBOT, // pantry and laundry
   vacuum: ['Shark Navigator Lift-Away', 'Vacuum', 'https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html'],
   wetMop: ['Bissell CrossWave', 'Wet mop vacuum', 'https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html'],
-  washer: ['Bosch WGB24600UC', 'Washer', `${BOSCH}WGB24600UC`],
-  dryer: ['Bosch WQB245B0UC', 'Dryer', `${BOSCH}WQB245B0UC`],
-  washer2: ['GE GFW655SSVWW', 'Washer', `${GE}GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW`],
-  dryer2: ['GE GFD65ESSVWW', 'Dryer', `${GE}GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW`],
+  washer: ['GE Profile PFW955SPWDS', 'Washer', `${GE}GE-Profile-5-5-cu-ft-Capacity-Smart-Front-Load-ENERGY-STAR-Steam-Washer-with-UltraFresh-Vent-System-and-Smart-Wash-Smart-Rinse-PFW955SPWDS`],
+  dryer: ['GE Profile PFD95ESPWDS', 'Dryer', `${GE}GE-Profile-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-PFD95ESPWDS`],
+  washTower: ['LG WKE100HVA WashTower', 'Washer and dryer', 'https://www.lg.com/us/washers-dryers/lg-wke100hva-washtower'],
 };
