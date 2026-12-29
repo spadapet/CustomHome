@@ -665,6 +665,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Solid hardwood treads. Railing: black posts, seven thin horizontal bars and a wood handrail 3 ft up, on both
   sides of the lower flight, and around the opening upstairs.
 - The basement stairs are right below, with the same number of steps. The space under them is a closet.
+  The wall between their two flights stops at the first floor, with a wood cap and the railing on it; above, it is open up to the underside of the flight going up.
 
 **Garage steps:** down from the mud room in a recess at x 44.25 to 46.25, y 18.17 to 21.84, with 12" treads at z -0.58 and
 -1.17 and three equal risers to the garage floor. The door is at their top, in the mud room's wall, y 18.5 to 21.5.

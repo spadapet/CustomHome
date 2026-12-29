@@ -203,10 +203,11 @@ function basementStairs(B, { rise, run, x0, up, dn, land, nose }) {
 function stairs(B) {
   const rise = 7.25 / 12, run = 10 / 12, x0 = 4.91, w = 4.5, land = 9 * rise;
   const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.04, b + 0.03], nose = 0.09; B.note('stairs', { rise, run, wide: w, risers: 17, landing: 9 }); // treads overhang the sides slightly, and the risers by an inch
+  const under = (x) => Math.max(-0.01, (11.58 - x) * (rise / run) - 0.35); // the inner side of the lower flight stops at the slope under it, so the way down is open above its middle wall
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
     B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
-    for (const [a, b] of [[up[0] - 0.01, up[0]], [up[1] - 0.06, up[1]]]) B.box('f1', 'plaster', x, x + run, a, b, -0.01, z - 0.12); B.box('f1', 'riser', x + run, x + run + 0.01, ...up, z - rise, z - 0.12);
+    B.box('f1', 'plaster', x, x + run, up[0] - 0.01, up[0], -0.01, z - 0.12); B.prism('f1', 'plaster', [[x, under(x)], ...(i ? [] : [[11.58 - 0.34 / 0.725, -0.01]]), [x + run, under(x + run)], [x + run, z - 0.12], [x, z - 0.12]], up[1] - 0.06, up[1]); B.box('f1', 'riser', x + run, x + run + 0.01, ...up, z - rise, z - 0.12);
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
     if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'riser', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
     B.tread('f0', x - nose, x + run + 0.02, ...dn, -z, i + 18); B.box('f0', 'riser', x, x + 0.06, ...dn, -z - rise - 0.02, -z - 0.12);

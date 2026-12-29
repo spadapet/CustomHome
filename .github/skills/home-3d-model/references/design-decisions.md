@@ -343,6 +343,7 @@ grids and the tall master bath window.
   on both sides of the lower flight. The owner had the walls of the stairwell cleaned up:
   no level trim across them, only boards that slope with the steps, no lines or bands between the floors,
   no baseboard past the rail upstairs, and the top riser painted like the others.
+  He also had the wall between the two flights down removed above the first floor, so only the railing stands on it.
 
 ## Other rooms
 
