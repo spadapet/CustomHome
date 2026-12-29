@@ -15,8 +15,8 @@ export function record() {
   });
   const add = (kind, group, rest) => { const p = { kind, section: section.name, right: section.right ?? 0, group, min: [1e9, 1e9, 1e9], max: [-1e9, -1e9, -1e9], ...rest }; list.push(p); return p; };
   const inside = (p, draw) => (...a) => { if (now) return draw(...a); now = p; try { return draw(...a); } finally { now = null; } };
-  patch('made', () => function (tools, group, base) {
-    const all = { ...tools };
+  patch('made', (make) => function (plain, group, base) {
+    const tools = make.call(this, plain), all = { ...tools }; // still in its list of what can move
     all.spot = (x, y, turn = 0, z0 = 0) => { const s = tools.spot(x, y, turn, z0), p = add('spot', group, { at: [x, y], turn, base }); return Object.fromEntries(Object.entries(s).map(([k, f]) => [k, ['put', 'box', 'round', 'lathe', 'rod', 'ball', 'beam', 'wire', 'soft', 'toss', 'pic'].includes(k) ? inside(p, f) : f]).concat([['piece', p]])); };
     for (const k of WHOLE) if (tools[k]) all[k] = (...a) => (now ? tools[k](...a) : inside(add(k, group, { args: a, base }), tools[k])(...a));
     for (const k of HUNG) if (tools[k]) all[k] = (s, ...a) => (now || !s.piece ? tools[k](s, ...a) : inside(add(k, group, { at: s.piece.at, turn: s.piece.turn, args: a, base }), tools[k])(s, ...a));

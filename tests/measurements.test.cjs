@@ -19,8 +19,8 @@ test('The design file is up to date with the 3D model and names every piece of f
 });
 
 test('The floor plans on the site match the model, label every room and share one scale', options, async () => {
-  const [{ PLANS, floorplan }, { measure }] = await Promise.all([load('floorplan.mjs'), load('measure.mjs')]);
-  const measured = measure(), widths = new Set();
+  const { PLANS, SMALL, floorplan, home } = await load('floorplan.mjs');
+  const measured = home(), widths = new Set();
   for (const [level, file] of PLANS.entries()) {
     const saved = fs.readFileSync(path.join(root, 'assets', 'images', 'plans', file), 'utf8');
     assert.equal(lines(saved), lines(floorplan(level, measured)), `${file}: run node build.mjs in home-3d/src`);
@@ -29,9 +29,21 @@ test('The floor plans on the site match the model, label every room and share on
     const open = [];
     for (const [, close, name, self] of saved.matchAll(/<(\/?)([a-z]+)[^>]*?(\/?)>/g)) if (close) assert.equal(open.pop(), name, file); else if (!self) open.push(name);
     assert.deepEqual(open, [], `${file}: every tag is closed`);
-    for (const room of measured.rooms.filter(({ floor, plan }) => floor === level && /^\d+'-\d+" x/.test(plan ?? ''))) if (room.name !== 'Linen closet') assert.ok(saved.includes(room.plan.replace(' x ', ' × ')), `${file}: ${room.name}`);
+    for (const room of measured.rooms.filter(({ floor, plan }) => floor === level && /^\d+'-\d+" x/.test(plan ?? ''))) if (!SMALL.includes(room.name)) assert.ok(saved.includes(room.plan.replace(' x ', ' × ')), `${file}: ${room.name}`);
   }
   assert.equal(widths.size, 1);
+});
+
+test('The floor plans follow the design and the furniture layout that the page opens with', options, async () => {
+  const [{ floorplan, home }, { OPENING }] = await Promise.all([load('floorplan.mjs'), load('designs.js')]);
+  const measured = home(), first = layout => floorplan(1, measured, layout), usual = first('');
+  assert.equal(measured.P.split, !!OPENING['options.guestSplit']);
+  const pieces = svg => svg.match(/<ellipse/g).length;
+  assert.ok(pieces(first('sofa/side1:x')) < pieces(usual), 'a removed piece is left out');
+  const [x, y] = measured.movable.find(({ id }) => id === 'library/sofa1').middle.map(v => v * 24);
+  const [, u, v, turn] = first('library/sofa1:12,-6,90').match(/translate\((\S+) (\S+)\) rotate\((90)\) translate/).map(Number);
+  assert.ok(Math.abs(u - x - 24) < 0.1 && Math.abs(v - y + 12) < 0.1 && turn === 90, 'a moved piece is drawn where it stands');
+  assert.throws(() => first('kids study/beanbag1:12'), /doesn't draw/);
 });
 
 test('Every window and door belongs to a room, and counters sit 20 inches below the cabinets', options, async () => {
