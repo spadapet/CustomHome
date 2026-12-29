@@ -500,5 +500,5 @@ the separate vertical wood trim checkbox.
 - The front porch is 6" below its door, as drawn, except with `flushPorch`.
 - Faint horizontal lines beside the laundry's front window were never explained.
   They may come from software drawing; compare with `--gpu`.
-- The home page shows only the link to this model and `front-elevation.png`, taken from it on December 29, 2026, with his real house number typed in, as he asked. The number stays out of the code and these notes. It is 2400 by 1350, from [27, 131, 11] to [27, 52, 13.1] with a 28.6° view; retake it when the front changes.
+- The home page shows only the link to this model and `front-elevation.png`. Since December 29, 2026 that is a picture the owner took and sent himself, 2119 by 1203, from the front right and above, with his real house number on it. The number stays out of the code and these notes. Don't replace it with one of your own; tell him when the front changes.
   Take a new one when the front changes.
