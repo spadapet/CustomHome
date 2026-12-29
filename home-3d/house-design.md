@@ -840,6 +840,7 @@ covers the walls of the kitchen from counter to ceiling.
   | Drawers at the dining end of the sink wall | Flatware; foil, wraps and bags; dish towels |
   | 18" pull-out left of the sink | Trash in front, recycling behind it, about 35 quarts each |
   | Behind the sink, right of the faucet | Caddy with the sponge, dish brush and bottle brush |
+  | Bar on the open end of the sink wall, toward the dining table | The dish towel in use |
   | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
   | Corner right of the dish drawers | Hanging dish towels |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |

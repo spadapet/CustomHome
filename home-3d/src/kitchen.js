@@ -85,6 +85,11 @@ export function kitchen(B, plan, o) {
     B.beam(G, 'steel', [c2 - 0.18, 1.17, wet + 0.03], [c2 - 0.13, 1.18, wet + 0.62], 0.016); lathe('pearl', c2 - 0.13, 1.18, wet + 0.56, [[0.001, 0], [0.06, 0.03], [0.075, 0.1], [0.075, 0.34], [0.05, 0.42], [0.001, 0.44]]); // bottle brush
     B.note('caddy', { x: [c1, c2], y: [c3, c4], sink: rim, faucet: s });
 
+    // An 18" towel bar on the exposed end of the cabinets, for the dish towel in use. It dries in the open there.
+    const [bx, bz, t1, t2] = [x0 - 0.2, 2.6, 1.5, 2.35], bar = new THREE.CylinderGeometry(0.025, 0.025, 1.5, 14).rotateX(Math.PI / 2); B.place(G, 'bronze', bar, bx, 1.93, bz);
+    for (const y of [1.21, 2.65]) { box('bronze', bx, x0, y - 0.02, y + 0.02, bz - 0.02, bz + 0.02); box('bronze', x0 - 0.02, x0, y - 0.06, y + 0.06, bz - 0.06, bz + 0.06); }
+    B.place(G, 'linen', new THREE.CylinderGeometry(0.048, 0.048, t2 - t1, 14, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2), bx, (t1 + t2) / 2, bz); for (const [d1, d2, low] of [[-0.048, -0.028, 1.3], [0.028, 0.048, 1.05]]) { box('linen', bx + d1, bx + d2, t1, t2, bz - low, bz + 0.002); for (const s of [0.1, 0.17, 0.24]) box('denim', bx + d1 - 0.002, bx + d2 + 0.002, t1 - 0.001, t2 + 0.001, bz - low + s, bz - low + s + 0.035); }
+
     // Fabric-shade lights on both sides of the window.
     for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
       const x = (p + q) / 2, z = 6.15, yy = back + 0.27, r = Math.min(0.19, (q - p) / 2 - 0.02);
