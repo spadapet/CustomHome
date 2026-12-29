@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { roundedBox } from './builder.js';
+import { lathed, roundedBox } from './builder.js';
 import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
 import { appliance } from './appliances.js';
 import { CEIL } from './plan.js';
-import { essa, soapPump } from './pieces.js';
+import { essa, FACING, pieces, soapPump } from './pieces.js';
 import * as holds from './cookware.js';
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
@@ -85,10 +85,10 @@ export function kitchen(B, plan, o) {
     B.beam(G, 'steel', [c2 - 0.18, 1.17, wet + 0.03], [c2 - 0.13, 1.18, wet + 0.62], 0.016); lathe('pearl', c2 - 0.13, 1.18, wet + 0.56, [[0.001, 0], [0.06, 0.03], [0.075, 0.1], [0.075, 0.34], [0.05, 0.42], [0.001, 0.44]]); // bottle brush
     B.note('caddy', { x: [c1, c2], y: [c3, c4], sink: rim, faucet: s });
 
-    // An 18" towel bar on the exposed end of the cabinets, for the dish towel in use. It dries in the open there.
-    const [bx, bz, t1, t2] = [x0 - 0.2, 2.6, 1.5, 2.35], bar = new THREE.CylinderGeometry(0.025, 0.025, 1.5, 14).rotateX(Math.PI / 2); B.place(G, 'bronze', bar, bx, 1.93, bz);
-    for (const y of [1.21, 2.65]) { box('bronze', bx, x0, y - 0.02, y + 0.02, bz - 0.02, bz + 0.02); box('bronze', x0 - 0.02, x0, y - 0.06, y + 0.06, bz - 0.06, bz + 0.06); }
-    B.place(G, 'linen', new THREE.CylinderGeometry(0.048, 0.048, t2 - t1, 14, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2), bx, (t1 + t2) / 2, bz); for (const [d1, d2, low] of [[-0.048, -0.028, 1.3], [0.028, 0.048, 1.05]]) { box('linen', bx + d1, bx + d2, t1, t2, bz - low, bz + 0.002); for (const s of [0.1, 0.17, 0.24]) box('denim', bx + d1 - 0.002, bx + d2 + 0.002, t1 - 0.001, t2 + 0.001, bz - low + s, bz - low + s + 0.035); }
+    // Two hooks on the stone wall to the right of the sink, in reach from it, where towels can hang any way they land. They end 5" above the counter.
+    const F = pieces(B, G, 0, o.hardware), side = F.spot(k - SLAB, 0, FACING.LEFT); for (const [y, m] of [[2.05, 'denim'], [2.6, 'linen']]) F.towelHook(side, y, 4.75, m, 0.48, 1.32);
+
+    dishRack(b + 0.12, 1.5, under ? s + 1.26 : b - 0.13);
 
     // Fabric-shade lights on both sides of the window.
     for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
@@ -99,6 +99,19 @@ export function kitchen(B, plan, o) {
       if (q > k - 0.1) glow('x', k - SLAB - 0.004, [WALL, passages[0][0] - 0.3], [TOP, CEIL], [yy, z], 2.1, 2.5);
       glow('z', TOP + 0.004, [Math.max(x0, x - 1), Math.min(k - SLAB, x + 1)], [back, 2.9], [x, yy], 1, 1.4);
     }
+  }
+
+  // Dish rack on the counter, 17" x 13", its left rear corner at (x, y). It stands in a tray that reaches over the sink's edge to `lip`, so that the water runs into the sink.
+  function dishRack(x, y, lip) {
+    const [w, d] = [17 / 12, 13 / 12], z = TOP + 0.03, wire = (p, q, t = 0.016) => B.wire(G, 'bronze', p, q, t), bar = (p, q) => B.beam(G, 'bronze', p, q, 0.028); B.note('dishRack', { x: [x, x + w], y: [y, y + d], lip });
+    box('bronze', lip, x + w + 0.03, y - 0.03, y + d + 0.03, TOP + 0.004, TOP + 0.016); for (const [p, q, r, s] of [[lip, x + w + 0.03, y - 0.03, y - 0.015], [lip, x + w + 0.03, y + d + 0.015, y + d + 0.03], [x + w + 0.015, x + w + 0.03, y - 0.03, y + d + 0.03]]) box('bronze', p, q, r, s, TOP + 0.004, TOP + 0.06);
+    const [low, high] = [z + 0.06, z + 0.4]; for (const h of [low, high]) { for (const v of [y, y + d]) bar([x, v, h], [x + w, v, h]); for (const u of [x, x + w]) bar([u, y, h], [u, y + d, h]); }
+    for (const u of [x, x + w]) for (const v of [y, y + d]) bar([u, v, TOP + 0.016], [u, v, high]); for (let i = 1; i < 9; i++) { const u = x + (i * w) / 9; wire([u, y, low], [u, y + d, low]); for (const v of [y, y + d]) wire([u, v, low], [u, v, high]); } for (let i = 1; i < 6; i++) for (const u of [x, x + w]) wire([u, y + (i * d) / 6, low], [u, y + (i * d) / 6, high]);
+    // Plates standing at the back, two bowls beside them, and glasses, a mug and a cup of flatware in front.
+    const standing = (m, u, v, r, tilt) => B.place(G, m, lathed([[0.001, 0], [r * 0.6, 0], [r, 0.05], [r * 0.6, 0.025], [0.001, 0.025]]).rotateZ(-Math.PI / 2 + tilt), u, v, low + r + 0.01), over = (m, u, v, r, h) => lathe(m, u, v, low + 0.012, [[r - 0.015, 0], [r, 0], [r * 0.82, h], [0.001, h], [0.001, h - 0.02], [r * 0.8 - 0.015, h - 0.02], [r - 0.015, 0]]);
+    for (let i = 0; i < 4; i++) standing('porcelain', x + 0.14 + i * 0.157, y + 0.45, 0.42, 0.14); for (let i = 0; i < 2; i++) standing('crock', x + 0.8 + i * 0.157, y + 0.36, 0.33, 0.14);
+    for (const u of [x + 0.17, x + 0.43]) over('crystal', u, y + 0.94, 0.115, 0.4); over('porcelain', x + 0.72, y + 0.93, 0.14, 0.32);
+    lathe('porcelain', x + w - 0.2, y + d - 0.19, low + 0.012, [[0.001, 0], [0.13, 0], [0.13, 0.36], [0.115, 0.36], [0.115, 0.02], [0.001, 0.02]]); for (const [i, h] of [0.62, 0.56, 0.66, 0.6].entries()) { const [u, v] = [x + w - 0.24 + (i % 2) * 0.08, y + d - 0.23 + (i > 1 ? 0.08 : 0)]; B.beam(G, 'steel', [u, v, low + 0.05], [u + (i % 2 ? 0.03 : -0.03), v, low + h], 0.025); box('steel', u + (i % 2 ? 0.03 : -0.03) - 0.03, u + (i % 2 ? 0.03 : -0.03) + 0.03, v - 0.008, v + 0.008, low + h - 0.02, low + h + 0.1); }
   }
 
   // One counter with a rounded cutout, and the bowl hung below it.

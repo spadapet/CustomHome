@@ -840,7 +840,8 @@ covers the walls of the kitchen from counter to ceiling.
   | Drawers at the dining end of the sink wall | Flatware; foil, wraps and bags; dish towels |
   | 18" pull-out left of the sink | Trash in front, recycling behind it, about 35 quarts each |
   | Behind the sink, right of the faucet | Caddy with the sponge, dish brush and bottle brush |
-  | Bar on the open end of the sink wall, toward the dining table | The dish towel in use |
+  | Dish rack on the counter right of the sink, 17" x 13", in a tray that drains into the sink | Dishes washed by hand |
+  | Two hooks on the stone wall right of the sink, 4'-9" up | The dish towels in use |
   | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
   | Corner right of the dish drawers | Hanging dish towels |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
@@ -1003,6 +1004,13 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Light over the dining table | 20.95 to 25.23 | -0.36 to 0.12 | 6.46 to 9 | front |  |
 | Wall lamp beside the big window | 16.93 to 17.39 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 | Wall lamp beside the big window | 28.78 to 29.24 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
+
+**Kitchen**
+
+| Piece | x | y | Height above the floor | Faces | Details |
+| --- | --- | --- | --- | --- | --- |
+| Towel hook | 38.5 to 38.72 | 1.81 to 2.29 | 3.47 to 4.84 | left | 4'-9" up |
+| Towel hook | 38.5 to 38.72 | 2.36 to 2.84 | 3.47 to 4.84 | left | 4'-9" up |
 
 **Prep kitchen and pantry**
 

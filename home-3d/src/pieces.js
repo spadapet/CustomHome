@@ -91,10 +91,10 @@ export function pieces(B, G, base, style) {
   }
   // One hook, `z` high.
   function hook(s, u, z) { s.put('bronze', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.03, z); s.beam('bronze', [u, 0.03, z], [u, 0.17, z - 0.03], 0.045); s.beam('bronze', [u, 0.17, z - 0.045], [u, 0.2, z + 0.06], 0.045); }
-  // A bath towel gathered on a hook.
-  function towelHook(s, u, z, m = 'cream') {
-    hook(s, u, z); for (const [out, long] of [[0.13, 2.5], [0.08, 2.1]]) {
-      const g = cushion(0.72, long, 0.08, 0.035, 0, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const down = Math.max(0, 0.5 - p.getY(i) / long), x = p.getX(i); p.setXYZ(i, x * (0.24 + 0.76 * down ** 0.6), p.getY(i), p.getZ(i) + Math.cos(x * 26) * (0.04 - 0.02 * down)); }
+  // A towel gathered on a hook, bath size unless `wide` and `tall` say otherwise.
+  function towelHook(s, u, z, m = 'cream', wide = 0.72, tall = 2.5) {
+    hook(s, u, z); for (const [out, long] of [[0.13, tall], [0.08, tall * 0.84]]) {
+      const g = cushion(wide, long, 0.08, 0.035, 0, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const down = Math.max(0, 0.5 - p.getY(i) / long), x = p.getX(i); p.setXYZ(i, x * (0.24 + 0.76 * down ** 0.6), p.getY(i), p.getZ(i) + Math.cos(x * 26) * (0.04 - 0.02 * down)); }
       g.computeVertexNormals(); s.put(m, g, u, out, z + 0.04 - long / 2);
     }
   }
