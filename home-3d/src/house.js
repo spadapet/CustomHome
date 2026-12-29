@@ -224,15 +224,14 @@ function stairs(B) {
   for (const r of [[11.56, 11.76, 21.91, dn[0]], [head + 0.02, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
   B.box('f2', 'plaster', 0.92, head, 31.24, 31.28, CEIL - 0.02, FLOOR2 + 0.02); B.box('f2', 'plaster', 0.92, 11.57, 21.88, 21.91, CEIL - 0.0195, FLOOR2 + 0.02); // the walls beside the stairs carry on between the floors
   // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and the posts drop to the treads.
-  const rail = (p, q, { g = 'f1', drop = 0 } = {}) => {
+  const rail = (p, q, { g = 'f1', drop = 0, past = [0, 0] } = {}) => { // `past` carries the handrail on over the post at either end
     const up = (v, h) => [v[0], v[1], v[2] + h], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3.6)), k = 0.065;
-    B.beam(g, 'handrail', up(p, 3), up(q, 3), 0.2, 0.14);
+    const l = Math.hypot(...q.map((v, i) => v - p[i])), on = (t) => up(p.map((v, i) => v + (q[i] - v) * t), 3); B.beam(g, 'handrail', on(-past[0] / l), on(1 + past[1] / l), 0.2, 0.14);
     for (let i = 1; i <= 7; i++) B.beam(g, 'metal', up(p, i * 0.365), up(q, i * 0.365), 0.05);
     for (let i = 0; i <= n; i++) { const [x, y, z] = p.map((v, j) => v + ((q[j] - v) * i) / n); B.box(g, 'metal', x - k, x + k, y - k, y + k, z - drop, z + 2.97); }
   };
   const u = up[1] + 0.08, d = dn[0] - 0.08, r = up[0] + 0.09, top = x0 + 7 * run;
-  rail([11.5, u, rise], [x0, u, land], { drop: rise }); rail([x0, d, land + rise], [top, d, FLOOR2], { drop: rise });
-  rail([x0, u, land], [x0, d, land]);
+  rail([11.5, u, rise], [x0, u, land], { drop: rise, past: [0, 0.12] }); rail([x0, d, land + rise], [top, d, FLOOR2], { drop: rise, past: [0.12, 0] }); // their posts stand side by side on the landing
   rail([11.5, r, rise], [x0, r, land], { drop: rise }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
   rail([11.45, d, 0], [x0, d, 0]);
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
