@@ -219,6 +219,7 @@ anything under "Removed or rejected".
   Andersen lists 100 Series casements up to 3 ft wide and 6 ft high. The crank windows of the kitchen, prep kitchen and Bedroom 2 are 3'-2" to 3'-4" wide, and the front gables' are 6.3 ft tall, so those need other sizes or another series. Not resized; the supplier should confirm.
 - The windows are the drawn ones. The garage's three high windows, the guest room's side window and the high ones over the master bed and in Bedroom 4 are not on the new
   drawings, so they are gone. The library's side window is back, higher up, and Bath 2 has one again.
+- **Inside trim** goes only around the outside of a window. The owner crossed out the white boards between the parts of one.
 - **Andersen colors, outside and inside:** the owner asked for a different window color inside, from Andersen's own list. The `twoTone` option, off by default, adds it, white to start with.
   The names and which series has them are from Andersen's comparison page, read 12/27/2026, and the shades are averages of its swatch pictures, so compare real samples. Both lists are grouped by series.
   When the inside is not the outside color, the 100 Series comes only in white and the 400 Series in white or pine; the A and E-Series take any pair. The page does not stop other pairs.

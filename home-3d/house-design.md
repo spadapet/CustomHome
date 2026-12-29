@@ -549,7 +549,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - Frames are dark bronze. Front picture windows are one frame with three columns, split at 28% and 71% of the width,
   and a bar across at 6.4 ft.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
-  under a brick header by default. Inside is white 3 1/2" casing, with a header and cap above and a sill board below.
+  under a brick header by default. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of a window; between its parts there is just the dark frame.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
   `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the patio door, as the owner asked, though the patio door is drawn without. Never
