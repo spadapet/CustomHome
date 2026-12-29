@@ -36,7 +36,7 @@ test('home page shows the 3D link and picture, then the first floor, second floo
   const images = [...article.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*><img\b[^>]*src="([^"]+)"[^>]*width="(\d+)" height="(\d+)"/g)], [house, ...drawings] = images;
   assert.deepEqual(house.slice(1, 3), ['home-3d/index.html', 'assets/images/home/front-elevation.png']);
   assert.deepEqual(drawings.map(image => path.basename(image[2])), ['floor-plan-first.svg', 'floor-plan-second.svg', 'floor-plan-basement.svg', 'front-elevation-blueprint.png']);
-  for (const [, link, file] of drawings) assert.equal(link, file, 'a click opens the drawing at full size');
+  for (const [, link, file] of drawings) assert.equal(link, file, 'without the script a click still opens the drawing');
   for (const [, , file, width, height] of drawings.slice(0, 3)) assert.deepEqual(read(file).match(/viewBox="\S+ \S+ ([^"]+)"/)[1].split(' ').map(value => String(Math.round(value))), [width, height], file);
 });
 

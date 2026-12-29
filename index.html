@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home vision | Spada Custom Home</title><meta name="description" content="Spada Custom Home: interactive 3D model, floor plans and front elevation."><link rel="stylesheet" href="assets/css/style.css?v=home-plans"><script src="assets/js/theme.js"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23263b35'/%3E%3Cpath d='M10 32 32 14l22 18v23H10z' fill='none' stroke='%23efdfc3' stroke-width='4'/%3E%3Cpath d='M27 55V38h10v17' fill='none' stroke='%23efdfc3' stroke-width='4'/%3E%3C/svg%3E"></head><body><header class="site-head"><a class="brand" href="index.html">Spada Custom Home</a><span class="head-note">Home design notes & requirements</span></header><details class="mobile-nav"><summary>Browse all sections</summary><nav class="mobile-links" aria-label="All sections"><a class="nav-link active" href="index.html">Home vision</a><a class="nav-link" href="appliances.html">Appliances</a><a class="nav-link" href="elevations.html">Elevations</a></nav></details><div class="layout"><aside class="sidebar"><nav aria-label="All sections"><a class="nav-link active" href="index.html">Home vision</a><a class="nav-link" href="appliances.html">Appliances</a><a class="nav-link" href="elevations.html">Elevations</a></nav></aside><main class="main"><article class="content image-first">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home vision | Spada Custom Home</title><meta name="description" content="Spada Custom Home: interactive 3D model, floor plans and front elevation."><link rel="stylesheet" href="assets/css/style.css?v=plan-view"><script src="assets/js/theme.js"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23263b35'/%3E%3Cpath d='M10 32 32 14l22 18v23H10z' fill='none' stroke='%23efdfc3' stroke-width='4'/%3E%3Cpath d='M27 55V38h10v17' fill='none' stroke='%23efdfc3' stroke-width='4'/%3E%3C/svg%3E"></head><body><header class="site-head"><a class="brand" href="index.html">Spada Custom Home</a><span class="head-note">Home design notes & requirements</span></header><details class="mobile-nav"><summary>Browse all sections</summary><nav class="mobile-links" aria-label="All sections"><a class="nav-link active" href="index.html">Home vision</a><a class="nav-link" href="appliances.html">Appliances</a><a class="nav-link" href="elevations.html">Elevations</a></nav></details><div class="layout"><aside class="sidebar"><nav aria-label="All sections"><a class="nav-link active" href="index.html">Home vision</a><a class="nav-link" href="appliances.html">Appliances</a><a class="nav-link" href="elevations.html">Elevations</a></nav></aside><main class="main"><article class="content image-first">
 <a class="model-link" href="home-3d/index.html">Interactive 3D elevation and floor plan</a>
 <div class="room-gallery">
 <figure><a href="home-3d/index.html" aria-label="Open the interactive 3D elevation and floor plan"><img src="assets/images/home/front-elevation.png" alt="Front and garage side of the house in the 3D model" width="2119" height="1203" decoding="async"></a></figure>
@@ -9,4 +9,28 @@
 <section><h2 id="basement">Basement</h2><a href="assets/images/plans/floor-plan-basement.svg"><img src="assets/images/plans/floor-plan-basement.svg" alt="Basement plan with the rec room, game area, bedroom, bath and storage room" width="1512" height="1454" decoding="async"></a></section>
 <section class="wide"><h2 id="front-elevation">Front elevation</h2><a href="assets/images/plans/front-elevation-blueprint.png"><img src="assets/images/plans/front-elevation-blueprint.png" alt="The architect's drawing of the front of the house" width="3280" height="1552" decoding="async"></a></section>
 </div>
-</article></main></div></body></html>
+</article></main></div><dialog class="plan-view"><img alt=""></dialog>
+<script>
+(() => {
+  const view = document.querySelector('.plan-view'), image = view.firstChild;
+  let top = 0;
+  for (const link of document.querySelectorAll('.plans a')) link.onclick = e => {
+    if (e.ctrlKey || e.shiftKey || e.metaKey) return;
+    e.preventDefault();
+    top = scrollY;
+    image.src = link.href;
+    image.alt = link.firstChild.alt;
+    view.classList.toggle('fit', link.parentElement.classList.contains('wide'));
+    view.showModal();
+    view.scrollTo(0, 0);
+    history.pushState({ plan: true }, '');
+  };
+  view.onclick = () => view.close();
+  // The browser's Back button closes the drawing too.
+  addEventListener('popstate', () => view.close());
+  view.onclose = () => {
+    scrollTo({ top, behavior: 'instant' });
+    if (history.state?.plan) history.back();
+  };
+})();
+</script></body></html>
