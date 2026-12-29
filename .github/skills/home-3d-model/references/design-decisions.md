@@ -340,7 +340,9 @@ grids and the tall master bath window.
   above and six styles. 3 ft windows beside it.
 - 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs.
 - Stairs: solid hardwood treads, horizontal black rails with a wood handrail,
-  on both sides of the lower flight.
+  on both sides of the lower flight. The owner had the walls of the stairwell cleaned up:
+  no level trim across them, only boards that slope with the steps, no lines or bands between the floors,
+  no baseboard past the rail upstairs, and the top riser painted like the others.
 
 ## Other rooms
 
@@ -426,7 +428,7 @@ grids and the tall master bath window.
     The door is about 24 1/2" wide, since the new plan's shower is 5" shorter, and opens out, so that nobody is shut in by it. The owner pointed out that a steam room's door matters: it has seals on all four sides. It ends at 8 ft like the other doors, below a sealed glass panel that
     tilts into the shower to let the steam out afterward ("Doors open" tilts it). The seat's top slopes 1/4" per foot.
   - **Steam generator** (`steamGenerator`): on the back wall of the storage closet behind the shower, 17" x 18" x 8" like MrSteam's 10 to 15 kW units, with the 12" clear at both ends and above that MrSteam asks for.
-    It took the place of the closet's left shelves below 7 ft. No model is chosen, so it has no product card. It needs 240 V, water, a drain and a way to reach it. The builder must size it for about 245 cu ft of tile and
+    It took the place of the closet's left shelves below 7 ft. No model is chosen, so it has no product card. At the owner's request the Appliances page lists a 10 kW MrSteam MSSUPER1R as an optional sample, outside the total. It needs 240 V, water, a drain and a way to reach it. The builder must size it for about 245 cu ft of tile and
     glass, waterproof behind all the tile with a vapor barrier, and keep the bath's exhaust fan outside the shower.
   - **Mirror:** full length, on the toilet room's outside wall beside the closet door. The door to the closet is where the new plan draws it. The owner had asked for it centered on the wall between
     the toilet room and the shower, which is a few inches away. The towel hook did not fit beside the door. A towel bar on the outside of the shower's half wall took its place, and the owner had it removed.

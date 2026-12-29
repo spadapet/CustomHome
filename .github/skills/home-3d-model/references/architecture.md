@@ -322,7 +322,8 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   Look dropdown shows. `siding.js` entries are `[feet wide, feet tall, draw,
   pixels wide, pixels tall]`; plain ones are gray and then tinted.
 - `baseboards.js`: traces wall edges on a grid, skipping doors, `TILED`
-  rectangles, the garage and the outdoors. Stair pieces (`STEPS`) are by hand.
+  rectangles, the garage and the outdoors. Stair pieces (`STEPS`, `DOWN`, `FOOT`, `UP`) are by hand:
+  sloping `prism`s between level boards, with `run(…, false)` for just the strip along the floor below them.
 
 ## Materials and color
 

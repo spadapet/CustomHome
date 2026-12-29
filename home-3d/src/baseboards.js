@@ -78,7 +78,7 @@ export function baseboards(B, P) {
     for (const [y, side] of [[y1, 1], [mid[0], -1]]) run('f0', FLOOR0, ['x', y, side, 10.75, FOOT[1]], false);
   });
   B.section('baseboards 2', [P.ext2, P.int2, P.angled], () => {
-    const { pin, degrees, wall: [axis, c1, c2, , , [door]], beside, boards } = P.angled; for (const f of faces(P.ext2, P.int2, [STEPS, [0.9, UP, 26.74, STEPS[3]], beside, ...TILED(P)[1]], [yard])) run('f2', FLOOR2, f);
+    const { pin, degrees, wall: [axis, c1, c2, , , [door]], beside, boards } = P.angled; for (const f of faces(P.ext2, P.int2, [[0.9, 11.7, STEPS[2], 26.74], [0.9, UP, 26.74, STEPS[3]], beside, ...TILED(P)[1]], [yard])) run('f2', FLOOR2, f);
     B.swing(pin, [1, 0], [0, -1], degrees, () => [[c1, -1], [c2, 1]].forEach(([c, side], i) => { const [from, to] = boards[i]; run('f2', FLOOR2, [axis, c, side, from, door.a - CASING, [i === 1, false]]); run('f2', FLOOR2, [axis, c, side, door.b + CASING, to]); }));
   });
 }
