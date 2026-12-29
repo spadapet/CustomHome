@@ -86,7 +86,7 @@ export function kitchen(B, plan, o) {
     B.note('caddy', { x: [c1, c2], y: [c3, c4], sink: rim, faucet: s });
 
 
-    dishRack(k - SLAB - 18 / 12, back + 0.1, under ? s + 1.26 : b - 0.13);
+    dishRack(k - SLAB - 1 / 12 - 16.93 / 12, back + 0.08);
 
     // Fabric-shade lights on both sides of the window.
     for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
@@ -99,17 +99,24 @@ export function kitchen(B, plan, o) {
     }
   }
 
-  // Dish rack in the corner of the counter, 17" x 13", its left rear corner at (x, y). It stands in a tray that reaches over the sink's edge to `lip`, so that the water runs into the sink.
-  function dishRack(x, y, lip) {
-    const [w, d] = [17 / 12, 13 / 12], z = TOP + 0.03, wire = (p, q, t = 0.016) => B.wire(G, 'bronze', p, q, t), bar = (p, q) => B.beam(G, 'bronze', p, q, 0.028); B.note('dishRack', { x: [x, x + w], y: [y, y + d], lip });
-    box('bronze', lip, x + w + 0.03, y - 0.03, y + d + 0.03, TOP + 0.004, TOP + 0.016); for (const [p, q, r, s] of [[lip, x + w + 0.03, y - 0.03, y - 0.015], [lip, x + w + 0.03, y + d + 0.015, y + d + 0.03], [x + w + 0.015, x + w + 0.03, y - 0.03, y + d + 0.03]]) box('bronze', p, q, r, s, TOP + 0.004, TOP + 0.06);
-    const [low, high] = [z + 0.06, z + 0.4]; for (const h of [low, high]) { for (const v of [y, y + d]) bar([x, v, h], [x + w, v, h]); for (const u of [x, x + w]) bar([u, y, h], [u, y + d, h]); }
-    for (const u of [x, x + w]) for (const v of [y, y + d]) bar([u, v, TOP + 0.016], [u, v, high]); for (let i = 1; i < 9; i++) { const u = x + (i * w) / 9; wire([u, y, low], [u, y + d, low]); for (const v of [y, y + d]) wire([u, v, low], [u, v, high]); } for (let i = 1; i < 6; i++) for (const u of [x, x + w]) wire([u, y + (i * d) / 6, low], [u, y + (i * d) / 6, high]);
-    // Plates standing at the back, two bowls beside them, and glasses, a mug and a cup of flatware in front.
-    const standing = (m, u, v, r, tilt) => B.place(G, m, lathed([[0.001, 0], [r * 0.6, 0], [r, 0.05], [r * 0.6, 0.025], [0.001, 0.025]]).rotateZ(-Math.PI / 2 + tilt), u, v, low + r + 0.01), over = (m, u, v, r, h) => lathe(m, u, v, low + 0.012, [[r - 0.015, 0], [r, 0], [r * 0.82, h], [0.001, h], [0.001, h - 0.02], [r * 0.8 - 0.015, h - 0.02], [r - 0.015, 0]]);
-    for (let i = 0; i < 4; i++) standing('porcelain', x + 0.14 + i * 0.157, y + 0.45, 0.42, 0.14); for (let i = 0; i < 2; i++) standing('crock', x + 0.8 + i * 0.157, y + 0.36, 0.33, 0.14);
-    for (const u of [x + 0.17, x + 0.43]) over('crystal', u, y + 0.94, 0.115, 0.4); over('porcelain', x + 0.72, y + 0.93, 0.14, 0.32);
-    lathe('porcelain', x + w - 0.2, y + d - 0.19, low + 0.012, [[0.001, 0], [0.13, 0], [0.13, 0.36], [0.115, 0.36], [0.115, 0.02], [0.001, 0.02]]); for (const [i, h] of [0.62, 0.56, 0.66, 0.6].entries()) { const [u, v] = [x + w - 0.24 + (i % 2) * 0.08, y + d - 0.23 + (i > 1 ? 0.08 : 0)]; B.beam(G, 'steel', [u, v, low + 0.05], [u + (i % 2 ? 0.03 : -0.03), v, low + h], 0.025); box('steel', u + (i % 2 ? 0.03 : -0.03) - 0.03, u + (i % 2 ? 0.03 : -0.03) + 0.03, v - 0.008, v + 0.008, low + h - 0.02, low + h + 0.1); }
+  // The Jouzevic dish rack the owner chose, in the corner of the counter, its left rear corner at (x, y): white coated wire with wooden handles, 16.93" x 12" x 5.5", on its own drain tray.
+  // The listing gives its size and parts. Its pictures could not be opened, so the bend of the wires is a guess.
+  function dishRack(x, y) {
+    const [w, d, tall] = [16.93 / 12, 1, 5.51 / 12], m = 'casing', z = TOP + 0.004, low = z + 0.085, high = z + 0.31, e = 0.035, [x1, x2, y1, y2] = [x + e, x + w - e, y + e, y + d - e], wire = (p, q) => B.wire(G, m, p, q, 0.017), bar = (p, q) => B.beam(G, m, p, q, 0.026);
+    B.note('dishRack', { x: [x, x + w], y: [y, y + d] }); B.name('dishRack', G, [x, y], [x + w, y + d], TOP, TOP + 0.9);
+    box(m, x, x + w, y, y + d, z, z + 0.014); for (const [p, q, r, s] of [[x, x + w, y, y + 0.016], [x, x + w, y + d - 0.016, y + d], [x, x + 0.016, y, y + d], [x + w - 0.016, x + w, y, y + d]]) box(m, p, q, r, s, z, z + 0.055);
+    for (const h of [low, high]) { for (const v of [y1, y2]) bar([x1, v, h], [x2, v, h]); for (const u of [x1, x2]) bar([u, y1, h], [u, y2, h]); } for (const u of [x1, x2]) for (const v of [y1, y2]) bar([u, v, z + 0.014], [u, v, high]);
+    for (let i = 1; i < 11; i++) { const u = x1 + (i * (x2 - x1)) / 11; wire([u, y1, low], [u, y2, low]); for (const v of [y1, y2]) wire([u, v, low], [u, v, high]); } for (let i = 1; i < 6; i++) for (const u of [x1, x2]) wire([u, y1 + (i * (y2 - y1)) / 6, low], [u, y1 + (i * (y2 - y1)) / 6, high]);
+    for (const u of [x1, x2]) { const mid = y + d / 2; for (const v of [mid - 0.24, mid + 0.24]) bar([u, v, high], [u, v, z + tall - 0.03]); B.place(G, 'board', new THREE.CylinderGeometry(0.036, 0.036, 0.52, 16).rotateX(Math.PI / 2), u, mid, z + tall - 0.036); }
+    // Slots with plates and two bowls, then glasses and a mug upside down, and the two cutlery cups at the end.
+    const slot = (i) => x1 + 0.055 + i * 0.112; for (let i = 0; i < 8; i++) for (const v of [y + 0.3, y + 0.7]) wire([slot(i) - 0.03, v, low], [slot(i) - 0.03, v, low + 0.17]); for (const v of [y + 0.3, y + 0.7]) wire([x1, v, low], [x2, v, low]);
+    const standing = (mat, u, r) => B.place(G, mat, lathed([[0.001, 0], [r * 0.6, 0], [r, 0.05], [r * 0.6, 0.025], [0.001, 0.025]]).rotateZ(-Math.PI / 2 + 0.1), u, y + d / 2, low + r + 0.01), over = (mat, u, v, r, h) => lathe(mat, u, v, low + 0.012, [[r - 0.015, 0], [r, 0], [r * 0.82, h], [0.001, h], [0.001, h - 0.02], [r * 0.8 - 0.015, h - 0.02], [r - 0.015, 0]]);
+    for (let i = 0; i < 4; i++) standing('porcelain', slot(i), 0.42); for (let i = 4; i < 6; i++) standing('crock', slot(i), 0.33);
+    const g = slot(7) + 0.06; for (const v of [0.2, 0.48]) over('crystal', g, y + v, 0.115, 0.4); over('porcelain', g, y + 0.79, 0.125, 0.3);
+    for (const [j, v] of [0.29, 0.69].entries()) {
+      const u = x2 - 0.15, c = y + v; lathe(m, u, c, low + 0.012, [[0.001, 0], [0.12, 0], [0.12, 0.35], [0.105, 0.35], [0.105, 0.02], [0.001, 0.02]]);
+      for (const [i, h] of [0.6, 0.54, 0.64].entries()) { const p = u + (i - 1) * 0.05, q = c + (i % 2 ? 0.05 : -0.03), top = p + (i - 1) * 0.03; B.beam(G, 'steel', [p, q, low + 0.05], [top, q, low + h], 0.022); if (j) box('steel', top - 0.012, top + 0.012, q - 0.028, q + 0.028, low + h - 0.02, low + h + 0.1); else B.place(G, 'steel', new THREE.SphereGeometry(1, 10, 7).scale(0.02, 0.06, 0.036), top, q, low + h + 0.04); }
+    }
   }
 
   // One counter with a rounded cutout, and the bowl hung below it.

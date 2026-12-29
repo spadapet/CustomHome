@@ -862,7 +862,7 @@ covers the walls of the kitchen from counter to ceiling.
   | Drawers at the dining end of the sink wall | Flatware; foil, wraps and bags; dish towels |
   | 18" pull-out left of the sink | Trash in front, recycling behind it, about 35 quarts each |
   | Behind the sink, right of the faucet | Caddy with the sponge, dish brush and bottle brush |
-  | Dish rack in the corner right of the sink, 17" x 13", about 1" from both walls, in a long tray that drains into the sink | Dishes washed by hand |
+  | Dish rack in the corner right of the sink, about 1" from both walls: Jouzevic, white wire with wooden handles, 16.9" x 12" x 5.5", with its own drain tray | Dishes washed by hand |
   | Handle of the upper dish drawer | The dish towel in use |
   | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
@@ -1431,6 +1431,7 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `id` | Model | Page | x | y | z |
 | --- | --- | --- | --- | --- | --- |
 | `dishDrawers` | Fisher & Paykel DD24DT4DX2 Dish drawers | https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html | 36.31 to 38.44 | 0.88 to 3.26 | 0.29 to 2.93 |
+| `dishRack` | Jouzevic B0D8VJK817 Dish rack | https://www.amazon.com/dp/B0D8VJK817 | 37.17 to 38.7 | 0.96 to 2.08 | 2.96 to 3.98 |
 | `cooktop` | Wolf CI36560T/S Induction cooktop | https://www.subzero-wolf.com/products/36-transitional-induction-cooktop-5610769/5610769 | 36.72 to 38.59 | 9.61 to 12.73 | 2.95 to 3.11 |
 | `freezer` | Sub-Zero DEC3650FI Freezer | https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a | 29.75 to 32.87 | 19.24 to 21.9 | 0.29 to 7.08 |
 | `fridge` | Sub-Zero DEC3650R Refrigerator | https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5 | 32.81 to 35.93 | 19.24 to 21.9 | 0.29 to 7.08 |

@@ -385,7 +385,7 @@ test('The dish rack stands right of the sink, and the caddy for the sponge and b
   for (const chosen of [{}, { undermount: true }, { dining: true }]) {
     const caddies = measure(chosen).notes.filter(({ kind }) => kind === 'caddy'), [{ x, y, sink, faucet }] = caddies;
     assert.equal(caddies.length, 1); assert.ok(y[0] > 0.95 && y[1] < sink && x[0] - faucet > 0.4 && x[1] - faucet < 1.5);
-    const [rack] = measure(chosen).notes.filter(({ kind }) => kind === 'dishRack'), wall = 39.25; assert.ok(rack.x[0] - faucet > 1.5 && wall - rack.x[1] > 0.03 && wall - rack.x[1] < 0.2 && rack.y[0] > 0.97 && rack.y[0] < 1.1 && rack.lip > x[1] && rack.lip - faucet < (chosen.undermount ? 1.3 : 1.41), 'the dish rack stands right of the sink, is in the corner, drains into the sink and is clear of the caddy'); // the kitchen is measured before it slides with the mud room's wall
+    const [rack] = measure(chosen).notes.filter(({ kind }) => kind === 'dishRack'), wall = 39.25; assert.ok(rack.x[0] - faucet > 1.5 && wall - rack.x[1] > 0.03 && wall - rack.x[1] < 0.2 && rack.y[0] > 0.97 && rack.y[0] < 1.1 && rack.x[0] - x[1] > 0.5 && Math.abs(rack.x[1] - rack.x[0] - 16.93 / 12) < 0.01, 'the dish rack stands right of the sink, is in the corner and is clear of the caddy'); // the kitchen is measured before it slides with the mud room's wall
   }
 });
 

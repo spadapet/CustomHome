@@ -8,6 +8,7 @@ export const PRODUCTS = {
   steamOven: ['Thermador PODS301B', 'Steam oven', `${THERMADOR}steam-ovens/PODS301B`],
   cooktop: ['Wolf CI36560T/S', 'Induction cooktop', 'https://www.subzero-wolf.com/products/36-transitional-induction-cooktop-5610769/5610769'],
   dishDrawers: ['Fisher & Paykel DD24DT4DX2', 'Dish drawers', 'https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html'],
+  dishRack: ['Jouzevic B0D8VJK817', 'Dish rack', 'https://www.amazon.com/dp/B0D8VJK817'],
   dishwasher: ['GE Profile PDP715SYVFS', 'Dishwasher', `${GE}GE-Profile-ENERGY-STAR-Fingerprint-Resistant-Top-Control-Stainless-Interior-Dishwasher-with-Microban-Antimicrobial-Technology-PDP715SYVFS`],
   waterTap: ['InSinkErator FHC3010', 'Hot and cold water tap', 'https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-sku-45394-ise'],
   blender: ['Breville Super Q', 'Blender', 'https://www.breville.com/en-us/product/bbl920'],
