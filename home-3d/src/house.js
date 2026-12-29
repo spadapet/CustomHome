@@ -87,8 +87,9 @@ function exterior(B, group, w, base, z1, z2) {
   } else if (skin.startsWith('clad') && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
   else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
   // Stone stands out from the foot of the brick all around the house, under a course of smooth stone. The front porch hides that course on the wall behind it.
-  const band = base || w.f === FRONT ? 0 : BAND;
-  if (base === 0) for (const [m, out, low, top] of [['ashlar', 0.1, z1 - 0.1, SKIRT], ...(band ? [['stone', 0.17, SKIRT, SKIRT + band]] : [])]) wall(B, group, m, along, ...span(t - 0.03, t + out), w.a - ((w.e0 ?? t) >= 0 ? t + out : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + out : -0.34), low, top, [...ops, ...(w.low ?? [])]);
+  // It stops beside the trim of a garage door, and none of it crosses the ground under a door.
+  const band = base || w.f === FRONT ? 0 : BAND, clear = ops.map((o) => (o.s > GARAGE_FLOOR ? o : { ...o, s: -9, ...(o.kind === 'garage' && { a: o.a - 0.2, b: o.b + 0.2 }) }));
+  if (base === 0) for (const [m, out, low, top] of [['ashlar', 0.1, z1 - 0.1, SKIRT], ...(band ? [['stone', 0.17, SKIRT, SKIRT + band]] : [])]) wall(B, group, m, along, ...span(t - 0.03, t + out), w.a - ((w.e0 ?? t) >= 0 ? t + out : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + out : -0.34), low, top, [...clear, ...(w.low ?? [])]);
   // Siding ends at a board on each outside corner. A brick wall that stops at another one's back still turns the corner there.
   if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : SKIRT + band; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
