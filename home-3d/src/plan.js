@@ -50,7 +50,6 @@ export const OPTIONS = [
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
-  { id: 'noSpouts', level: 'all', title: 'Gutters without downspouts', at: [30, 0, 9], from: [22, -40, 16] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
 ];
 

@@ -35,7 +35,7 @@ These have their own coordinates. Check them after moving a wall:
 - `house.js`: floor slabs and tile, lawn, porch and stairs
 - `kitchen.js`: the openings in its cabinet runs. All of it is slid by `slide`
   (`-m`), so its numbers are 0.5 ft more than the real ones.
-- `gutters.js`: the eaves, and downspouts placed clear of windows, doors and shrubs
+- `gutters.js`: the eaves
 - `rooms.js` and `living.js`: most furniture
 - `baseboards.js`: `STEPS`, `TILED(P)` (first list is the first floor, second the
   second floor) and the points that mark indoors
@@ -93,7 +93,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
 - `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, plainFront, noDormers, wrapWalk, flushPorch, deck,
-  noSpouts, undermount. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
+  undermount. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass
   the height limit they bend at `knee`, and a 3:12 top goes on to the ridge at the limit. The wing over the garage has its own lower ridge. `frontGable` draws

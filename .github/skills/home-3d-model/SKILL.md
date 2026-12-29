@@ -91,7 +91,7 @@ commit so the next session starts with the truth.
 | `plan.js` | `OPTIONS`; walls, openings, rooms and measurements for the chosen options (`buildPlan`) |
 | `house.js` | `createHouse`, walls, trim, stairs, porch, site |
 | `roofs.js` | upper roof, front gables, and the porch, garage and rear roofs |
-| `gutters.js` | Gutters and downspouts |
+| `gutters.js` | Gutters, without downspouts |
 | `lights.js` | Outside light styles and floodlights |
 | `housenumber.js` | House number, its digits and the places it can go |
 | `cameras.js` | Security cameras: their places, aims and shape |

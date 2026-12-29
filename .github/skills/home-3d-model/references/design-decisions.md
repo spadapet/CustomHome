@@ -56,12 +56,9 @@ anything under "Removed or rejected".
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
   have one slope. The dining room and patio share one roof, held at the patio's corner by a plain 5" post on a pad, as drawn; he had asked for the smallest possible one.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
-  5" on the low ones, with 3 by 4" downspouts. They stop at the front gables, and the
+  5" on the low ones. They stop at the front gables, and the
   front porch has none. They hang just below the shingles, which lap over
-  them. Downspouts stay tight to a wall: the garage's runs down the house corner
-  beside the driveway. At the ground each goes into a buried drain pipe, never out over the grass. Most main downspouts
-  end on the lower roofs, and only those have a turned-out foot. The drawings show no gutters.
-  The owner asked for an option without downspouts that keeps the gutters: `noSpouts`, off as drawn and on in "Custom home". Their drains at the ground go too.
+  them. The drawings show no gutters. There are no downspouts: the owner first had them as an option, then asked for none at all. Do not add them back.
 - **Walls:** brick to start; lap siding and board and batten are choices, and all three stand on the stone base. The owner asked for stone
   around the whole house and the drawings have it now, so it is not an option: it goes up to the level of the first floor with a 4" course of stone on top, on every side but not behind the front porch, in the color of the porch columns' stone. The elevations leave some upper walls
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
@@ -91,7 +88,7 @@ anything under "Removed or rejected".
 - **Garage side:** pavers from the house to the fence behind the gate, with no grass or shrubs.
   In front of the gate the owner wanted about half of that, so the walk there is as wide as the gate opening.
 - **Garden:** vegetables, not flowers: the owner grows cucumbers, green beans, snap peas and the
-  like. It is in the back corner beside the downspout: dark soil, a low limestone curb.
+  like. It is in the back corner: dark soil, a low limestone curb.
   Those three climb cedar trellises that stop below the sink and pantry windows. The low crops in front
   (zucchini, peppers, basil, carrots, lettuce) were chosen here. It is
   one bed from the air conditioners to the corner, in line with the side of the house as he asked (it stopped 17" short of it), and 6'-6" deep because he asked for a deeper one. Stepping stones
@@ -155,8 +152,8 @@ anything under "Removed or rejected".
   from the dining room). The owner set the clear space from the brick to the fence: 9'-9"
   on the left and 9' on the garage side, which he calls side 1. He had them the other way around first, then moved the house 9" toward the garage side.
   The house stays put in plan feet, so it is `LOT` and the fence that move.
-  A gate on each side of the house, opening toward the back: a single one behind the garage
-  downspout, which the owner chose over a pair, 5'-3" wide and hinged at the house, and a single 4 ft one on the left, against the house as asked, so that the walkway
+  A gate on each side of the house, opening toward the back: a single one beside the
+  garage, which the owner chose over a pair, 5'-3" wide and hinged at the house, and a single 4 ft one on the left, against the house as asked, so that the walkway
   goes through it. It hinges on the fence side and opens clear of the walk. Height and material were
   chosen here; no survey or local rule has been checked. Garbage, recycling and
   yard waste cans stand along the wall behind the garage's side door, on the back yard side, as asked.
@@ -241,7 +238,7 @@ anything under "Removed or rejected".
 ## Colors
 
 The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
-the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home has the tall master bath window, `noSpouts` and the right dormer's own angle on. Its walls are now the same as Blueprint's.
+the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home has the tall master bath window, and the right dormer's own angle on. Its walls are now the same as Blueprint's.
 
 Colors as drawn: brick Sand, front gables cut stone, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
