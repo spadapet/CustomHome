@@ -287,6 +287,7 @@ grids and the tall master bath window.
   refrigerator are behind oak panels, side by side, with the ovens at the mud room's end. The owner wants them always together, so the option to have the ovens in between is gone.
 - **Dining lights** (`chandeliers.js`): the owner asked for a choice of chandeliers and wants hers high, so the bottom of every style is 6'-6" from the floor, 4 ft over the table. The brass bar with shades is still the default. She also asked for a wall lamp on each side of
   the big window; they match the ones beside the fireplace.
+- **Around the kitchen sink:** the owner asked where to keep the sponge, bottle cleaner and the like. A 10" x 4" bronze caddy with a slatted floor stands right of the faucet, behind the sink, so that they drain and dry: the sponge on its edge, and a dish brush and a bottle brush in a cup. A rack inside the left door under the sink has spare sponges, dishwasher tabs and gloves.
 - **Kitchen storage** (`cookware.js`, runs in `kitchen.js`): the owner asked for cabinets that hold everything to cook for 8, with one for trash and recycling and one for "keyboard trays", taken to mean cutting boards and trays, and the appliances left where they are. Every base cabinet is
   a standard width with a separate filler; the cooktop wall had three odd 38" banks before. Trash is left of the sink with the dish drawers on its right, pots are under the cooktop, trays are on the side toward the ovens, and plates are in island drawers and not up high.
   The drawer under the cooktop is only 3" deep: Miele's sheet for the KM 7745 asks for 3" above a drawer's upper edge when there is no protective base. Double 35 quart bins need a 14 1/2" opening, so 18". Have the cabinet maker confirm both.
@@ -474,7 +475,8 @@ grids and the tall master bath window.
 - Chairs, couches and tables have a small hit box, as asked, so he doesn't get stuck on
   them. In third person he can overlap their edges a little. Beds, cabinets, the
   island and walls keep their full size.
-- One button, as asked: opens and closes cabinets and appliances, sits down, lies
+- **Cabinets open with a click**, in the 3D view and in a walk. They used to open like appliances, by standing within about 3 ft, looking at one until a dot marked it and pressing the button; the owner found that weird and had it removed for cabinets. A game controller can't open them now.
+- One button, as asked: opens and closes appliances, sits down, lies
   down in a bed, takes the broom, runs water at a sink, turns the fire on and off. Chosen here: also F and
   the controller's A, in both views; a white dot marks what it will use; walking
   gets him up; water stops when he leaves; everything is put back after the walk.

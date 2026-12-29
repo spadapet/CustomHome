@@ -339,3 +339,11 @@ test('What is kept in each kitchen drawer fits in it when it is closed', options
     assert.ok(low[0] > space.a - 0.03 && high[0] < space.b + 0.03 && low[1] > space.back - 0.03 && high[1] < 0.001 && low[2] >= -0.001 && high[2] < space.h, `${name} does not fit: ${low.map((v) => v.toFixed(2))} to ${high.map((v) => v.toFixed(2))} in ${JSON.stringify(space)}`);
   }
 });
+
+test('The caddy for the sponge and brushes stands behind the sink, clear of it, the faucet and the wall, at every width', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const chosen of [{}, { mud: 78, dine: 6 }, { undermount: true }, { mud: 96, dine: 36 }]) {
+    const caddies = measure(chosen).notes.filter(({ kind }) => kind === 'caddy'), [{ x, y, sink, faucet }] = caddies;
+    assert.equal(caddies.length, 1); assert.ok(y[0] > 0.95 && y[1] < sink && x[0] - faucet > 0.4 && x[1] - faucet < 1.5);
+  }
+});

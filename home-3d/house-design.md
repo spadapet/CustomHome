@@ -833,13 +833,14 @@ covers the walls of the kitchen from counter to ceiling.
   with its top at 62.2", a drawer below.
 - **Island:** x 27.59 to 31.59, y 7.19 to 15.19 (4 by 8 ft). Quartz top that runs down both ends. Three 30" banks of drawers, 24" deep, face the cooktop, with a 1/2" filler at each end; a
   1.2 ft overhang with four leather stools faces the family room, at y 8.34, 10.24, 12.14 and 14.04. About 5 ft aisles.
-- **What goes where**, for cooking and eating with 8 (`cookware.js`; drawers from the top down). It shows when they are opened during a walk:
+- **What goes where**, for cooking and eating with 8 (`cookware.js`; drawers from the top down). A click on a cabinet opens it and shows this:
 
   | Cabinet | Holds |
   | --- | --- |
   | Drawers at the dining end of the sink wall | Flatware; foil, wraps and bags; dish towels |
   | 18" pull-out left of the sink | Trash in front, recycling behind it, about 35 quarts each |
-  | Under the sink | Cleaning supplies |
+  | Behind the sink, right of the faucet | Caddy with the sponge, dish brush and bottle brush |
+  | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
   | Corner right of the dish drawers | Hanging dish towels |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
   | 15" pull-out left of the cooktop | Oils and vinegars low, two levels of spices over them |
@@ -1847,8 +1848,8 @@ and no notes, help text or badges.
   and goes along in a share link.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
 - **Roof, Dormers, Colors, Options:** the sliders, styles and switches in this file. Each option has a Show button that moves the camera to it.
-- **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. One button uses what a white dot
-  marks: cabinets, appliances, seats, beds, sinks, fire, broom. The person is bald with a short beard shadow, a Visual Studio T-shirt and jeans.
+- **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. A click opens a cabinet or drawer, here and in the 3D view. One button uses what a white dot
+  marks: appliances, seats, beds, sinks, fire, broom. The person is bald with a short beard shadow, a Visual Studio T-shirt and jeans.
   Furniture has small hit boxes, so nobody gets stuck.
 
 ## 24. The owner's rules

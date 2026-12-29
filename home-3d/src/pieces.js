@@ -296,7 +296,7 @@ export function pieces(B, G, base, style) {
   // Every sink has a trash can on the inside of its door. A mirror goes over the sink, or over the whole vanity when the sink is off to one side. The light is above the mirror in a narrow vanity.
   function vanity(x, y, turn, w, d, boxes, { mirrorTop = 6.7, wall = 0 } = {}) {
     const s = spot(x, y, turn), h = w / 2, z = 2.76, f = s.cab(d - 0.07), box = z - 0.55, spare = w - boxes.reduce((n, [, i]) => n + i / 12, 0), sinks = [];
-    if (!B.walk) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
+    if (!B.opens) { f.body(-h, h, 0.35, box); s.box('oak', -h, h, d - 0.13, d - 0.07, box, z); } s.box('oak', -h, -h + 0.06, 0.02, d - 0.1, box, z); s.box('oak', h - 0.06, h, 0.02, d - 0.1, box, z); s.box('oakDark', -h + 0.03, h - 0.03, 0.02, d - 0.3, 0, 0.36); f.gap(-h + 0.02, h - 0.02, 0.36, z);
     let at = -h + (wall < 0 ? spare : wall ? 0 : spare / 2); if (at + h > 0.02) f.put('oak', -h, at, -0.06, 0.05, 0.36, z);
     boxes.forEach(([kind, inches], i) => {
       const a = at, b = (at += inches / 12), mid = (a + b) / 2, side = mid > 0.01 || (mid > -0.01 && i > boxes.length / 2) ? -1 : 1; // the hinges are at the outer end, so an open door is not in front of the middle drawers
@@ -316,8 +316,8 @@ export function pieces(B, G, base, style) {
   const LIGHT = { oak: 'vanityWood', oakPanel: 'vanityWood', oakAcross: 'vanityAcross', gap: 'vanityGap' };
   function gavino(x, y, turn) {
     const s = spot(x, y, turn), i = 1 / 12, h = 17.6 * i, d = 21.625 * i, z = 33.125 * i, t = 0.8 * i, f = s.cab(d - 0.065, { finish: LIGHT, pulls: 'square' }), box = z - 0.6, low = 1.6 * i, wood = 'vanityWood', across = 'vanityAcross';
-    if (!B.walk) s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.065, low, box); else s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.07, low, low + 0.05);
-    f.gap(0.05 - h, h - 0.05, low, z); if (!B.walk) s.box('vanityGap', 0.05 - h, h - 0.05, d - 0.075, d - 0.064, box, z);
+    if (!B.opens) s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.065, low, box); else s.box(wood, 0.05 - h, h - 0.05, 0.02, d - 0.07, low, low + 0.05);
+    f.gap(0.05 - h, h - 0.05, low, z); if (!B.opens) s.box('vanityGap', 0.05 - h, h - 0.05, d - 0.075, d - 0.064, box, z);
     s.box(wood, 0.08 - h, h - 0.08, 0.02, d - 0.1, 0, low);
     const a = 2 * i - h, b = h - 2 * i, m1 = a + 21 * i, m2 = m1 + i, z1 = 3.6 * i, z2 = 24.7 * i, z3 = z2 + i, z4 = z - 0.8 * i, back = d - 0.13;
     for (const k of [-1, 1]) { // the sides, each a frame around a panel

@@ -25,7 +25,7 @@ export function rooms(B, P, o) {
 
 // Row of base cabinets under a stone top. Each part is [from, to, kind, count]. The top can reach past them, over an open space.
 function baseRun(B, F, s, u1, u2, d, parts, sinks = [], open = false) {
-  const top = 2.87, f = s.cab(d - 0.07), walk = B.walk; s.box('oakDark', Math.min(...parts.map((p) => p[0])), Math.max(...parts.map((p) => p[1])), 0.02, d - 0.3, 0, 0.36);
+  const top = 2.87, f = s.cab(d - 0.07), walk = B.opens; s.box('oakDark', Math.min(...parts.map((p) => p[0])), Math.max(...parts.map((p) => p[1])), 0.02, d - 0.3, 0, 0.36);
   for (const [a, b, kind, n = 1] of parts) {
     const w = (b - a) / n, sink = kind === 'sink', dish = kind === 'dishwasher', inside = open || walk; if (dish) s.box('oak', a, b, 0.02, d - 0.07, 0.34, inside ? 0.36 : top); else f.body(a, b, 0.34, !sink ? top : walk ? 2.36 : 1.8); if (sink && !walk) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
     if (dish) {

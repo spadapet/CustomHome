@@ -57,10 +57,10 @@ export function kitchen(B, plan, o) {
     const back = WALL + SLAB, at = 2.93, s = (wx[0] + wx[1]) / 2, [a, b] = [s - 1.5, s + 1.5], dw = b + 2, f = face('+y', at, at - back), under = o.undermount;
     // Left of the sink: drawers at the dining room's end, then an 18" pull-out for trash and recycling right beside it. Right of the dish drawers: the widest pull-out or drawers that fit in the corner.
     const trash = a - 1.5, end = trash - standard(trash - x0, 9), spare = standard(k - dw), corner = dw + spare;
-    f.body(x0, a, TOE, BASE); f.body(a, b, TOE, 2); box('oak', a, b, at - 0.06, at, under && B.walk ? 2.35 : 2, under ? BASE : 2.08); const tub = open || B.walk ? [[(b + dw) / 2 - 0.97, (b + dw) / 2 + 0.97, TOE + 0.02, BASE - 0.03]] : [], holes = B.walk && spare ? [...tub, [dw + 0.03, corner - 0.03, TOE + 0.03, BASE - 0.03]] : tub; cut(f, at, 1, 'oak', [b, k, TOE, BASE], back - at, 0, holes);
+    f.body(x0, a, TOE, BASE); f.body(a, b, TOE, 2); box('oak', a, b, at - 0.06, at, under && B.opens ? 2.35 : 2, under ? BASE : 2.08); const tub = open || B.walk ? [[(b + dw) / 2 - 0.97, (b + dw) / 2 + 0.97, TOE + 0.02, BASE - 0.03]] : [], holes = B.opens && spare ? [...tub, [dw + 0.03, corner - 0.03, TOE + 0.03, BASE - 0.03]] : tub; cut(f, at, 1, 'oak', [b, k, TOE, BASE], back - at, 0, holes);
     box('oakDark', x0 + 0.02, k, back, at - 0.25, 0, TOE);
     f.gap(x0 + 0.02, a, TOE, BASE); f.gap(a, b, TOE, under ? BASE : 2.08); cut(f, at, 1, 'gap', [b, k, TOE, BASE], 0, 0.004, holes);
-    f.filler(x0, end, TOE, BASE); f.drawers(end, trash, ROWS, 1, { holds: [holds.towels, holds.wraps, holds.flatware] }); f.pullOut(trash, a, TOE, BASE, ROWS[2], holds.bins); if (under) { f.front(a, b, 2.35, BASE); f.doors(a, b, TOE, 2.35, 1.9, 2, 1.98, 0, holds.cleaning); } else f.doors(a, b, TOE, 2.08, 1.65, 2, 1.98, 0, holds.cleaning);
+    f.filler(x0, end, TOE, BASE); f.drawers(end, trash, ROWS, 1, { holds: [holds.towels, holds.wraps, holds.flatware] }); f.pullOut(trash, a, TOE, BASE, ROWS[2], holds.bins); if (under) { f.front(a, b, 2.35, BASE); f.doors(a, b, TOE, 2.35, 1.9, 2, 1.98, 0, holds.cleaning, holds.sinkRack); } else f.doors(a, b, TOE, 2.08, 1.65, 2, 1.98, 0, holds.cleaning, holds.sinkRack);
     dishDrawers(f, b, dw, at, tub);
     if (spare >= 1) f.drawers(dw, corner, ROWS, 1, { holds: [holds.towels, holds.towels, holds.wraps] }); else if (spare) f.pullOut(dw, corner, TOE, BASE, ROWS[2], holds.cloths); f.filler(corner, k, TOE, BASE);
 
@@ -76,6 +76,14 @@ export function kitchen(B, plan, o) {
     // Bronze faucet, and a matching soap dispenser built into the counter.
     const y1 = 1.18, soap = s - 0.55; essa({ put: (m, g, x, y, z) => B.place(G, m, g, x, y, z) }, s, y1, TOP); B.use({ kind: 'sink', at: [s, y1 + 0.772], z: TOP + 0.73, low: under ? 2.1 : 2.215, out: [0, 1] });
     soapPump({ rod, beam: (...p) => B.beam(G, ...p) }, soap, y1, TOP);
+
+    // To the right of the faucet, on the counter behind the sink: a bronze caddy with slats, so that what stands in it drains and dries.
+    const [c1, c2, c3, c4, wet] = [s + 0.5, s + 1.32, 1.0, 1.32, TOP + 0.05]; box('bronze', c1, c2, c3, c4, TOP + 0.005, TOP + 0.02); for (const [p, q, r, t] of [[c1, c2, c3, c3 + 0.02], [c1, c2, c4 - 0.02, c4], [c1, c1 + 0.02, c3, c4], [c2 - 0.02, c2, c3, c4]]) box('bronze', p, q, r, t, TOP + 0.005, TOP + 0.13); for (let i = 0; i < 9; i++) box('bronze', c1 + 0.06 + i * 0.085, c1 + 0.085 + i * 0.085, c3 + 0.02, c4 - 0.02, wet - 0.012, wet);
+    round('lemon', c1 + 0.05, c1 + 0.4, 1.12, 1.185, wet, wet + 0.23, 0.02); box('moss', c1 + 0.055, c1 + 0.395, 1.185, 1.205, wet + 0.005, wet + 0.225); // sponge, on its edge
+    const cup = (x, r, h) => lathe('porcelain', x, 1.16, wet, [[0.001, 0], [r, 0], [r, h], [r - 0.015, h], [r - 0.015, 0.02], [0.001, 0.02]]); cup(c2 - 0.21, 0.13, 0.3);
+    B.beam(G, 'board', [c2 - 0.24, 1.16, wet + 0.03], [c2 - 0.31, 1.14, wet + 0.62], 0.035); lathe('board', c2 - 0.315, 1.14, wet + 0.6, [[0.001, 0], [0.085, 0.01], [0.085, 0.05], [0.001, 0.07]]); lathe('pearl', c2 - 0.315, 1.14, wet + 0.665, [[0.001, 0], [0.075, 0], [0.085, 0.09], [0.001, 0.09]]); // dish brush
+    B.beam(G, 'steel', [c2 - 0.18, 1.17, wet + 0.03], [c2 - 0.13, 1.18, wet + 0.62], 0.016); lathe('pearl', c2 - 0.13, 1.18, wet + 0.56, [[0.001, 0], [0.06, 0.03], [0.075, 0.1], [0.075, 0.34], [0.05, 0.42], [0.001, 0.44]]); // bottle brush
+    B.note('caddy', { x: [c1, c2], y: [c3, c4], sink: rim, faucet: s });
 
     // Fabric-shade lights on both sides of the window.
     for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
@@ -160,7 +168,7 @@ export function kitchen(B, plan, o) {
     const second = a + e * 2 + 3, o1 = second + 3 + e, o2 = o1 + mid, w = 0.13, works1 = works(f, at, -1);
     B.note('tall', { long: 9, deep: back - at, fridge: [3, split - TOE], ovens: [mid - 2 * w, high - low, low] });
     const inside = open || B.walk, cold = inside ? [a + e, second].map((x) => [x + 0.02, x + 2.98, TOE + 0.02, split - 0.02]) : [], hot = inside ? [[speed, 240, 625], [steam, 240, 805]].map(([top, p, q]) => [(o1 + o2) / 2 - 1, (o1 + o2) / 2 + 1, top / 12 - (q * 29.75) / 12000, top / 12 - (p * 29.75) / 12000]) : [];
-    const holes = [...cold, ...hot, ...(B.walk ? [[a + e, a + e + 3, split, HIGH - 0.1], [second, second + 3, split, HIGH - 0.1], [o1, o2, split, HIGH - 0.1], [o1, o2, high, split], [o1, o2, TOE, low]].map(([p, q, s, t]) => [p + 0.03, q - 0.03, s + 0.03, t - 0.03]) : [])];
+    const holes = [...cold, ...hot, ...(B.opens ? [[a + e, a + e + 3, split, HIGH - 0.1], [second, second + 3, split, HIGH - 0.1], [o1, o2, split, HIGH - 0.1], [o1, o2, high, split], [o1, o2, TOE, low]].map(([p, q, s, t]) => [p + 0.03, q - 0.03, s + 0.03, t - 0.03]) : [])];
     cut(f, at, -1, 'oak', [a, k, TOE, HIGH], at - back, 0, holes); cut(f, at, -1, 'gap', [a + e, k - e, TOE, HIGH - 0.1], 0, 0.004, holes);
     cold.forEach((r, i) => works1.cold(r, 2.1, !i, 5 + i * 8)); hot.forEach((r, i) => works1.oven(r, 1.6, i + 1));
     for (const x of [a, a + e + 3, o1 - e, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);

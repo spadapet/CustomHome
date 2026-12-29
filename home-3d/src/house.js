@@ -365,9 +365,12 @@ export function createHouse(materials) {
       B.box('f2', board, 32.9, 56.06, 33.1, 33.24, 18.55, PLATE2 - 0.02);
     });
     B.end();
-    house.plan = P; house.uses = B.uses; house.furniture = B.furniture; house.appliances = B.appliances;
+    house.plan = P; list();
   };
   // Moves or removes furniture, as described at `arrange` in `builder.js`.
+  const list = () => { house.uses = B.uses; house.furniture = B.furniture; house.appliances = B.appliances; };
+  // Makes the cabinets of one section ready to open. Returns whether it was drawn again for that.
+  house.wake = (name) => { if (!B.wake(name)) return false; list(); for (const g of Object.values(groups)) g.updateMatrixWorld(); return true; };
   house.arrange = (edits) => { B.arrange(edits); house.uses = B.uses; };
   return house;
 }

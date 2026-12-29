@@ -23,6 +23,7 @@ import { COLORS, DORMER_COLORS } from './colors.js';
 import { STYLES, DRESSING, LOOKS } from './dormers.js';
 import { createWalk } from './walk.js';
 import { createCard } from './card.js';
+import { createOpener } from './opener.js';
 import { createArrange, format, parse } from './arrange.js';
 import { unseen } from './sight.js';
 import { createSettings, stored, store } from './settings.js';
@@ -252,7 +253,8 @@ function designPanel() {
 }
 
 const house = createHouse(materials), labels = new THREE.Group(), marks = new THREE.Group();
-const card = createCard({ house, canvas: renderer.domElement, card: $('#card'), camera: () => camera });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, opener = createOpener({ house, canvas: renderer.domElement, camera: () => camera, redraw, calm: still });
+const card = createCard({ house, canvas: renderer.domElement, card: $('#card'), camera: () => camera, opener });
 const arrange = createArrange({ house, scene, canvas: renderer.domElement, bar: $('#editbar'), camera: () => camera, controls, redraw, start: OPENING.layout, changed: (layout) => { state.layout = layout; settings.save(); } });
 arrange.ended = () => refresh();
 addEventListener('keydown', (e) => { if (!arrange.key(e) && e.key === 'Escape') card.open(null); });
@@ -315,7 +317,7 @@ function refresh() {
   g.f2.visible = upper; g.cap2.visible = L === '2'; g.furn2.visible = upper && state.furniture;
   g.f1.visible = !cellar; g.cap1.visible = L === '1'; g.furn.visible = !cellar && state.furniture;
   g.f0.visible = !elev; g.cap0.visible = cellar; g.furn0.visible = (cellar || walking) && state.furniture; g.ground.visible = g.site.visible = !cellar;
-  g.base.visible = !elev && !cellar; g.lids.visible = walking; walk.changed();
+  g.base.visible = !elev && !cellar; g.lids.visible = walking; walk.changed(); if (!walking) opener.changed();
   labels.visible = state.labels && L !== 'all' && !elev;
   if (labels.visible) drawLabels();
   labels.children.forEach((s) => {
@@ -454,7 +456,7 @@ function look(c) {
 // Furniture is edited on one floor at a time, so from outside this goes to the first floor.
 function editFurniture() {
   if (arrange.on) return arrange.stop(); state.furniture = $('#furniture').checked = true;
-  if (walk.on || state.level === 'all' || VIEWS[state.view]) setLevel(state.level === 'all' ? '1' : state.level); arrange.start(); refresh();
+  if (walk.on || state.level === 'all' || VIEWS[state.view]) setLevel(state.level === 'all' ? '1' : state.level); opener.close(); arrange.start(); refresh();
 }
 
 function ui() {
@@ -550,7 +552,6 @@ renderer.domElement.addEventListener('webglcontextrestored', redraw);
 controls.addEventListener('change', redraw); // zooming moves the camera at once, before the next frame
 controls.addEventListener('start', () => { flight = null; framed = false; });
 
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; walk.tick(dt, state.options.doors);
@@ -559,18 +560,18 @@ renderer.setAnimationLoop((now) => {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
-  if (!walk.on) { controls.update(); card.tick(); arrange.tick(); }
+  if (!walk.on) { controls.update(); card.tick(); arrange.tick(); if (opener.tick(dt)) redraw(); }
   if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; renderer.render(scene, camera); for (const g of hidden) g.visible = true; }
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.
-const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walkbar'), hint: $('#hint'), redraw, calm: still, enter: () => setView('walk'), leave: () => setView('3d', true) });
+const walk = createWalk({ house, materials, renderer, lights: [[sun, 1.5], [sky, 2.7]], scene, camera: persp, canvas: renderer.domElement, bar: $('#walkbar'), hint: $('#hint'), redraw, calm: still, enter: () => setView('walk'), leave: () => setView('3d', true), opener });
 let panelWasOpen = false;
 function showPanel(open) { document.body.classList.toggle('closed', !open); const b = $('#toggle'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide panel' : 'Show panel'; }
 function lens(fov, near) { persp.fov = fov; persp.near = near; frame(); }
 function startWalk() {
   if (walk.on) return; const from = VIEWS[state.view] ? 'all' : state.level; flight = null; useCamera(persp); controls.enabled = false; document.activeElement?.blur();
-  state.view = 'walk'; walk.start(from); panelWasOpen = !document.body.classList.contains('closed'); showPanel(false); lens(64, 0.12); rebuild();
+  opener.close(); state.view = 'walk'; walk.start(from); panelWasOpen = !document.body.classList.contains('closed'); showPanel(false); lens(64, 0.12); rebuild();
 }
 function stopWalk() {
   if (!walk.on) return false; walk.stop(); controls.enabled = true; state.view = '3d'; if (panelWasOpen) showPanel(true); lens(38, 0.5); rebuild(); return true;
@@ -581,4 +582,4 @@ addEventListener('hashchange', () => { if (settings.shared(location.hash)) locat
 ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (!['windowTrim', 'frameIn'].includes(p)) paint(p, state.colors[p]); // the brick and the windows paint these
 layTile(); designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); arrange.load(state.layout, shared && own); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, layTile, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, arrange, house };
+window.home3d = { state, setView, setLevel, rebuild, look, paint, layTile, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, opener, arrange, house };

@@ -1,6 +1,7 @@
-// Using the house while walking around: one button opens doors and drawers, sits down, takes the broom, and turns on water and the fire.
+// Using the house while walking around: one button opens appliances, sits down, takes the broom, and turns on water and the fire.
 import * as THREE from 'three';
 import { CX, CY, toWorld } from './builder.js';
+import { moveLeaves } from './opener.js';
 
 const WORDS = { open: ['Open', 'Close'], sit: ['Sit down', 'Stand up'], lie: ['Lie down', 'Get up'], broom: ['Take broom', 'Put broom away'], sink: ['Water on', 'Water off'], fire: ['Fire on', 'Fire off'] };
 const REACH = 3.4, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (k) => k * k * (3 - 2 * k), ease = (dt, rate) => 1 - Math.exp(-dt * rate);
@@ -34,23 +35,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   // Back to how everything was, when the walk ends.
   u.stop = () => { if (u.held) store(); for (const it of u.items) { shut(it); if (it.t) move(it, (it.t = 0)); } u.items = []; known = new Map(); u.target = null; u.fire = true; burn = 1; clock = 0; fire.time.value = 0; blaze(1); dot.visible = false; button.hidden = true; };
 
-  // Moves the triangles of a door or drawer part way, from 0 (closed) to 1.
-  const m4 = new THREE.Matrix4(), v = new THREE.Vector3();
-  function move(it, t) {
-    for (const { spans, pin, axis, turn, move: far, tuck, side } of it.use.leaves) {
-      if (side && side !== it.way?.side) continue;
-      if (far) m4.makeTranslation(far.x * t, far.y * t, far.z * t); else m4.makeRotationAxis(axis, turn * t).setPosition(v.copy(pin).applyMatrix4(m4).negate().add(pin));
-      if (tuck) m4.premultiply(home.makeTranslation(tuck.x * t, tuck.y * t, tuck.z * t));
-      for (const s of spans) {
-        const g = s.mesh.geometry, n = s.to - s.from; if (!g.userData.roomy) { if (!g.boundingSphere) g.computeBoundingSphere(); g.boundingSphere.radius += 3; g.userData.roomy = true; }
-        for (const k of ['position', 'normal']) {
-          const a = g.attributes[k], size = a.itemSize; s[k] ??= a.array.slice(s.from * size, s.to * size); if (k === 'normal' && far) continue;
-          if (!t) a.array.set(s[k], s.from * size); else { a.array.set(s[k], s.from * size); for (let i = s.from; i < s.to; i++) { v.fromBufferAttribute(a, i); if (k === 'normal') v.transformDirection(m4); else v.applyMatrix4(m4); a.setXYZ(i, v.x, v.y, v.z); } }
-          a.addUpdateRange(s.from * size, n * size); a.needsUpdate = true;
-        }
-      }
-    }
-  }
+  const move = (it, t) => moveLeaves(it.use, t, it.way?.side);
 
   // Moves the pillows of a bed out of the way, from 0 to 1.
   u.pillows = (it, t) => { if (it.kind === 'lie' && it.t !== t) move(it, (it.t = t)); };
@@ -65,7 +50,8 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   function aim({ at, yaw, pitch, third }) {
     const dir = [Math.sin(yaw), -Math.cos(yaw)], from = at.z + (third ? 4.8 : 5.3), slope = Math.tan(clamp(third ? pitch * 2 : pitch, -1.35, 1.35)), list = [];
     for (const it of u.items) {
-      let x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held) continue; const [a, b] = it.z, mid = (a + b) / 2 - at.z; if (mid < -0.5 || mid > 9.5) continue;
+      let x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held || it.use.cabinet) continue; // a click opens cabinets, wherever someone stands
+      const [a, b] = it.z, mid = (a + b) / 2 - at.z; if (mid < -0.5 || mid > 9.5) continue;
       if (it.kind === 'lie') { const near = way(it, at); if (!near) continue; it.way = near; it.at = near.at; x = it.at[0] - at.x; y = it.at[1] - at.y; }
       let score, l; if (it.use.lid && slope < -0.7) continue; // look down to lift the lid, or level to sit
       if (it.kind === 'sit' || it.kind === 'lie') { l = Math.hypot(x, y); if (l > 3.6 || x * dir[0] + y * dir[1] < 0.5 * l) continue; score = 0.45 + Math.abs(x * dir[1] - y * dir[0]) + 0.3 * l; }
@@ -104,6 +90,8 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     for (const m of meshes()) { m.matrix.copy(swing).multiply(home.makeTranslation(m.position.x, m.position.y, m.position.z)); m.matrixWorldNeedsUpdate = true; }
   };
 
+  // Opens or closes what was clicked.
+  u.toggle = (use) => { const it = known.get(use); if (!it) return; it.on = !it.on; it.back = it.on ? 0.8 : 0; redraw(); };
   // Uses what is in front. Returns a seat or bed, if that is what it was.
   u.press = () => {
     const it = u.target; if (!it) { if (u.held) store(); return null; } redraw();

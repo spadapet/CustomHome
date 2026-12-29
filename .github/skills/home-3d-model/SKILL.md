@@ -127,7 +127,8 @@ commit so the next session starts with the truth.
 | `gear.js` | Snow blower, the sports and car washing things on the pegboard, and the ball locker outside |
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
-| `use.js` | The use button: opens cabinets and appliances, sits, lies down, takes the broom, runs water, lights the fire |
+| `opener.js` | Opening cabinets and drawers with a click |
+| `use.js` | The use button: opens appliances, sits, lies down, takes the broom, runs water, lights the fire |
 | `solid.js` | What a walker stands on and bumps into |
 | `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |

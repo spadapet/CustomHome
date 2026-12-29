@@ -13,13 +13,13 @@ const FOLLOW = 7.5, FOV = 64, DROP = 3;
 const STARTS = { all: [16.6, 73, GRADE, 0], 1: [16.6, 48.5, 0, 0], 2: [16.5, 30, FLOOR2, 0.75], 0: [15, 24, FLOOR0, 0.35] }; // x, y, floor and heading for each floor button; heading 0 faces the back of the house
 const KEYS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] }, TURNS = { ArrowLeft: -1, KeyQ: -1, ArrowRight: 1, KeyE: 1 };
 const HINTS = {
-  keys: 'W A S D to walk, arrows or drag to turn, Shift to run, F to use, V to change view',
+  keys: 'W A S D to walk, arrows or drag to turn, Shift to run, click a cabinet to open it, F to use, V to change view',
   pad: 'Left stick to walk, right stick to look, trigger to run, A to use, Y to change view, B to exit',
   touch: 'Drag on the left to walk, on the right to look',
 };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (dt, rate) => 1 - Math.exp(-dt * rate), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k, smooth = (k) => k * k * (3 - 2 * k);
 
-export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, calm, enter, leave }) {
+export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, calm, enter, leave, opener }) {
   const solid = new Solid(), keys = new Set(), at = { x: 0, y: 0, z: 0 }, speed = [0, 0], person = createPerson(scene, redraw, (x, y, z) => solid.floor(x, y, z)), opened = new Map(), clear = { color: new THREE.Color(0xc9d6d8), opacity: 0.13, metalness: 0.1 };
   const bright = lights.map(([light, inside]) => [light, light.intensity, inside]); // softer sun and more even light indoors
   const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), button = bar.querySelector('[data-use]'), use = createUse({ house, scene, materials, person, solid, button, redraw, calm }), w = { on: false, third: false, at, solid, person, use }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0, sat = null; // sat: the seat or bed, how far they are into it, and where they stood before
@@ -65,7 +65,9 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
   });
   const lift = (e) => {
     if (touch?.id === e.pointerId) touch = null; if (drag?.id !== e.pointerId) return;
-    if (w.on && e.type === 'pointerup' && drag.far < 4 && e.pointerType === 'mouse' && !document.pointerLockElement) canvas.requestPointerLock?.()?.catch?.(() => {}); drag = null; // a click lets the mouse look around freely
+    const click = w.on && e.type === 'pointerup' && drag.far < 4, locked = !!document.pointerLockElement; drag = null; if (!click) return;
+    const door = locked ? opener.find(undefined, undefined, true) : opener.find(e.clientX, e.clientY, true); if (door) use.toggle(door);
+    else if (e.pointerType === 'mouse' && !locked) canvas.requestPointerLock?.()?.catch?.(() => {}); // a click on anything else lets the mouse look around freely
   };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
   document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) freed = performance.now(); });

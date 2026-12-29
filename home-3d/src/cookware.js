@@ -27,7 +27,13 @@ export const bins = (k, { a, b, z }) => {
     if (bag) k.round('pearl', u1 + 0.06, u2 - 0.06, d1 + 0.06, d2 - 0.06, z + 0.1, z + 0.8, 0.1); else { k.put('board', u1 + 0.1, u1 + 0.75, d1 + 0.15, d1 + 0.2, z + 0.1, z + 1.35); jug(k, 'bottle', u2 - 0.3, d2 - 0.3, z + 0.3, 0.12, 0.95); k.lathe('steel', u1 + 0.35, d2 - 0.3, z + 0.7, straight(0.12, 0.36)); }
   }
 };
-export const cleaning = (k, { a, b, z }) => { for (const [i, m] of ['denim', 'lemon', 'pearl', 'sage'].entries()) jug(k, m, a + 0.3 + i * 0.3, -0.45, z, 0.12, 0.8); k.round('lemon', b - 0.75, b - 0.35, -0.6, -0.3, z, z + 0.12, 0.03); k.round('charcoal', b - 0.95, b - 0.15, -1.3, -0.75, z, z + 0.5, 0.05); };
+export const cleaning = (k, { a, b, z }) => { for (const [i, m] of ['denim', 'lemon', 'pearl', 'sage'].entries()) jug(k, m, a + 0.3 + i * 0.3, -0.72, z, 0.12, 0.8); k.round('charcoal', b - 0.95, b - 0.15, -1.3, -0.75, z, z + 0.5, 0.05); };
+// A shallow rack inside the door: spare sponges and dishwasher tabs on it, and rubber gloves on a bar under it.
+export const sinkRack = (k, { a, b, z }) => {
+  const y = z + 0.85; k.put('metal', a, b, -0.36, -0.02, y, y + 0.02); for (const h of [0.12, 0.24]) { k.put('metal', a, b, -0.36, -0.345, y + h, y + h + 0.015); for (const u of [a, b - 0.015]) k.put('metal', u, u + 0.015, -0.36, -0.02, y + h, y + h + 0.015); }
+  for (const [i, m] of ['lemon', 'sage', 'lemon'].entries()) k.round(m, a + 0.05, a + 0.4, -0.31, -0.08, y + 0.025 + i * 0.075, y + 0.095 + i * 0.075, 0.02); k.round('denim', a + 0.5, b - 0.06, -0.31, -0.07, y + 0.025, y + 0.4, 0.04);
+  k.put('metal', a + 0.05, b - 0.05, -0.14, -0.125, y - 0.12, y - 0.105); for (const u of [a + 0.25, a + 0.65]) { k.round('orange', u - 0.12, u + 0.12, -0.16, -0.1, y - 0.62, y - 0.09, 0.03); for (let i = 0; i < 4; i++) k.round('orange', u - 0.12 + i * 0.062, u - 0.07 + i * 0.062, -0.155, -0.105, y - 0.8, y - 0.6, 0.02); }
+};
 export const cloths = (k, { a, b, z, h }) => { const u = (a + b) / 2; for (const [i, m] of ['linen', 'denim', 'sage'].entries()) { const d = -0.35 - i * 0.55; k.put('metal', u - 0.012, u + 0.012, d - 0.25, d + 0.25, z + h - 0.45, z + h - 0.425); k.round(m, u - 0.05, u + 0.05, d - 0.22, d + 0.22, z + h - 1.6, z + h - 0.42, 0.03); } k.put('metal', a + 0.02, b - 0.02, -1.75, -0.02, z, z + 0.03); jug(k, 'pearl', u, -0.4, z + 0.03, 0.12, 0.6); };
 
 // ---- Cooktop wall, from the sink toward the ovens ----

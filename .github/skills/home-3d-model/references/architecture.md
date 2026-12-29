@@ -57,8 +57,8 @@ These have their own coordinates. Check them after moving a wall:
   a hinge at plan point `pin`, so what points along `from` heads toward `to`.
   `slide(move, draw)` shifts it. Texture stays attached. They can be nested.
 - `leaf({ pin, from, to, degrees, move, tuck }, open, draw)` is either of those for
-  something the walker can open. Asking `B.walk` in a section's drawing makes it
-  redraw when a walk starts or ends.
+  something that can be opened. Asking `B.walk` in a section's drawing makes it
+  redraw when a walk starts or ends. Cabinets ask `B.opens` instead, and pass `cabinet: true`: see "Opening cabinets".
 - `hang(...)` is a room door on hinges and `glide(move, open, draw)` a pocket door. In a walk each leaf is its own section, which `openDoor` in `doors.js` moves.
 - Texture positions are in feet, from each face's own plane. `wood` runs front
   to back on level faces.
@@ -218,12 +218,22 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - A click takes the piece only when nothing is in front of it. The appliance card is off while editing.
 - On the first floor a piece can go out on the porch, the patio and the ground, and drops to it.
 
+### Opening cabinets (`opener.js`)
+
+- A click on a cabinet or drawer opens it, and another closes it, in the 3D view of a floor and in a walk. A second kind of click, on an appliance, opens its card (`card.js`).
+- Cabinets are drawn solid. When the pointer first reaches a section with cabinets, `house.wake(name)` draws just that one again hollow, with `B.opens` true, in 10 to 30 ms.
+  It must look the same closed, so compare pictures of both after changing `cabinets.js`.
+- `find` looks up which leaf owns the triangle that was hit. What is inside a drawer belongs to it; behind open doors, the space inside counts too.
+- What is open stays open when the house is redrawn. Starting a walk or editing furniture closes everything.
+
 ### The use button (`use.js`)
+
+- It leaves cabinets alone (`use.cabinet`); only a click opens those.
 
 - `B.use(item)` notes something while it is drawn; `house.uses` lists them. Kinds are
   `open` (made by `leaf`; `B.pair` joins doors that open together), `sit`, `lie`, `sink`,
   `broom` and `fire`.
-- `aim` picks what he faces, by height too: looking down gets the lower cabinets.
+- `aim` picks what he faces, by height too: looking down gets the lower ones.
   In third person the camera's tilt counts double.
 - A door moves by changing its own vertices in the shared mesh, so opening one costs
   no redraw. The closed ones are kept and put back exactly.

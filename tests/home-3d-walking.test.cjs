@@ -222,3 +222,23 @@ test('The steam shower is closed all around, and its door opens out far enough t
   const wall = (from, way, far) => solid.reach([...from, FLOOR2 + 7], way, far) < far;
   assert.ok(wall([x1 + 1, y1 + 0.8], [0, -1, 0], 1.5) && wall([x1 + 1, y1 + 0.8], [-1, 0, 0], 1.5));
 });
+
+test('A click opens the cabinet or drawer under it and another closes it, and the walking button leaves cabinets alone', options, async (t) => {
+  const [THREE, { createHouse, defaults }, { createOpener }, { createUse }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'opener.js', 'use.js'].map((file) => import(pathToFileURL(path.join(src, file)).href)));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 54, 34); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
+  for (const g of ['lids', 'roof', 'roofLow', 'f2', 'cap2', 'furn2']) house.groups[g].visible = false;
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500), canvas = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 800 }) }, opener = createOpener({ house, canvas, camera: () => camera, redraw() {} });
+  const see = ([x, y, z], [a, b, c]) => { camera.position.set(x - 28, z, y - 26); camera.lookAt(a - 28, c, b - 26); camera.updateMatrixWorld(true); }, find = () => opener.find(400, 400), wait = () => { for (let i = 0; i < 30; i++) opener.tick(1 / 30); };
+  const reach = (use) => { const b = new THREE.Box3(), v = new THREE.Vector3(); for (const s of use.leaves[0].spans) for (let i = s.from; i < s.to; i++) b.expandByPoint(v.fromBufferAttribute(s.mesh.geometry.attributes.position, i)); return b.min.x + 28; };
+  assert.ok(!house.uses.some((u) => u.cabinet), 'solid until the pointer gets there');
+  see([32, 11.17, 6], [37.2, 11.17, 2.6]); const drawer = find(), shut = reach(drawer); assert.ok(drawer.cabinet);
+  opener.toggle(drawer); wait(); assert.ok(shut - reach(drawer) > 1.4, 'pulled out');
+  house.update({ ...defaults(), deck: true }, 54, 34); opener.changed(); assert.ok(shut - reach(drawer) > 1.4, 'still open after another part of the house changed');
+  see([33, 11.17, 8], [36.6, 11.17, 2.45]); assert.equal(find(), drawer, 'what is in it closes it too'); opener.toggle(drawer); wait(); assert.ok(Math.abs(reach(drawer) - shut) < 1e-4);
+  see([32, 11.17, 6], [37.2, 11.17, 0.85]); const low = find(); assert.ok(low && low !== drawer); opener.toggle(low); wait(); opener.close(); assert.ok(Math.abs(reach(low) - shut) < 1e-4, 'all closed at once');
+  see([34, 11.17, 9], [30, 11.17, 3.02]); assert.equal(find(), null, 'the island\'s top is not a cabinet');
+  const pen = new Proxy({}, { get: () => () => {}, set: () => true }), before = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => pen }) }; t.after(() => { globalThis.document = before; });
+  house.update({ ...defaults(), walk: true }, 54, 34); const button = {}, use = createUse({ house, scene: new THREE.Scene(), materials: { fire: { time: {}, power: {} }, ember: new THREE.MeshStandardMaterial(), fireGlow: {} }, person: {}, solid: { reach: () => 99, free: () => true }, button, redraw() {}, calm: true }); use.changed();
+  const view = { at: { x: 34.5, y: 11.17, z: 0 }, yaw: Math.PI / 2, pitch: -0.7 }; use.tick(0.1, view, () => {}); assert.ok(!use.target?.use.cabinet, 'looking at a cabinet does nothing');
+  const [clicked] = house.uses.filter((u) => u.cabinet); use.toggle(clicked); use.tick(1, view, () => {}); assert.equal(use.items.find((i) => i.use === clicked).t, 1, 'a click opens it during a walk');
+});

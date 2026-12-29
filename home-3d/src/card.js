@@ -1,10 +1,10 @@
-// A click on an appliance opens a small card over it, with its brand, model and a link to the maker's page.
+// A click on an appliance opens a small card over it, with its brand, model and a link to the maker's page. A click on a cabinet opens the cabinet.
 import * as THREE from 'three';
 import { PRODUCTS } from './products.js';
 
 const EDGE = 8, GAP = 10; // pixels kept free at the sides of the view, and between the card and its appliance
 
-export function createCard({ house, canvas, card, camera }) {
+export function createCard({ house, canvas, card, camera, opener }) {
   const ray = new THREE.Raycaster(), info = { id: null }, link = card.querySelector('a'); let down = null, over = null, level = null, on = false;
   const size = (b) => b.getSize(new THREE.Vector3()).toArray().reduce((n, v) => n * v, 1);
 
@@ -29,13 +29,13 @@ export function createCard({ house, canvas, card, camera }) {
   };
   // `show` is whether the appliances of this floor can be seen. A card for another floor closes.
   info.show = (floor, show) => { level = floor; on = show; if (!on) point(null); if (info.id && !(on && house.appliances.some((a) => a.id === info.id && String(a.floor) === level))) info.open(null); };
-  // Once a frame: a hand over anything that opens a card.
-  info.tick = () => { if (over && on) point(info.find(...over)); over = null; };
+  // Once a frame: a hand over anything that opens.
+  info.tick = () => { if (over && on) point(info.find(...over) ?? opener?.find(...over)); over = null; };
   const point = (id) => { const c = id ? 'pointer' : ''; if (canvas.style.cursor !== c) canvas.style.cursor = c; };
 
   canvas.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
   canvas.addEventListener('pointermove', (e) => { if (!e.buttons) over = [e.clientX, e.clientY]; });
-  canvas.addEventListener('click', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) info.open(info.find(e.clientX, e.clientY)); }); // the end of a drag is not a click
+  canvas.addEventListener('click', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) { const id = info.find(e.clientX, e.clientY), door = !id && on && opener?.find(e.clientX, e.clientY); info.open(id); if (door) opener.toggle(door); } }); // the end of a drag is not a click
   card.querySelector('button').addEventListener('click', () => info.open(null));
   return info;
 }
