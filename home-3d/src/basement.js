@@ -34,7 +34,7 @@ function shell(B, { d, dz, ext1 }, o) {
       lay(0.4, at, 32.3, y2);
     };
     left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 8.82);
-    B.box('lids', 'ceiling', 44.1, 45.52, 17.73, 21.85, -1.95, CEIL0 + 0.02); // under the mud room's garage steps
+    B.box('lids', 'ceiling', 44.08, 45.52, 17.9, 21.85, -1.95, CEIL0 + 0.02); // under the mud room's garage steps, from inside the closet's front wall
     // Open joists over the unfinished room.
     B.box('lids', 'board', 0.9, 32, y1 - 0.05, y2, -0.99, -0.95); for (let x = 1.6; x < 31.9; x += 4 / 3) B.box('lids', 'oak', x - 0.06, x + 0.06, y1, y2, -1.75, -0.98);
     B.box('lids', 'bar', 5, 31, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 27.9, 29.6, BEAM, 50.35, -2.55, -1.8); // main duct

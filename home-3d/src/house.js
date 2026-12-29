@@ -295,7 +295,7 @@ function floors(B, o, P) {
   const x = 46.25 - P.inset, y = RECESS - 0.25; // the door wall and the wall beside the garage steps stand on the edges of the floor
   f1(0.4, 0.4, 17.08, 21.91); f1(17.08, 0.4, 39.67, 21.91); f1(16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4); f1(39.67, 0.4, 55.6, BACK + 0.43); f1(11.58, 21.91, 32.3, 31.24); f1(0.4, 31.24, 32.5, 51.6);
   f1(32.3, 21.91, x - 0.1, 22.3); f1(39.67, BACK + 0.43, 46.1, y); f1(39.67, y, x - 0.1, 21.91);
-  B.box('f1', 'plaster', x - 0.3, x, RECESS - 0.5, 22.41, GARAGE_FLOOR, 0); B.box('f1', 'plaster', x, 46.25, RECESS - 0.5, RECESS, GARAGE_FLOOR, 0);
+  for (const [k, near, low, top] of [[0.3, 0.5, CEIL0 + 0.3, 0], [0.1, 0.25, GARAGE_FLOOR, CEIL0 + 0.3]]) { B.box('f1', 'plaster', x - k, x, RECESS - near, 22.41, low, top); B.box('f1', 'plaster', x, 46.25, RECESS - near, RECESS, low, top); } // the part below the basement's ceiling stays inside the wall of the closet there
   B.box('f1', 'concrete', x, x + STEP, RECESS, 22.41, GARAGE_FLOOR, -0.58); B.box('f1', 'concrete', x + STEP, 46.25, RECESS, 22.41, GARAGE_FLOOR, -1.17);
   slab('f1', 'concreteLight', 32.4, 22.42, 55.2, 46.68, GARAGE_FLOOR, 0.5); slab('f1', 'concreteLight', 46.25, BACK + 0.55, 55.2, 22.42, GARAGE_FLOOR, 0.5);
   // The garage-side walls continue down to the lower garage floor.

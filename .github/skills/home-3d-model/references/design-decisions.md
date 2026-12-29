@@ -41,7 +41,8 @@ anything under "Removed or rejected".
 - **Windows:** by default only Bedroom 5 has a way out (sill 3'-6", well 36" clear, ladder, grate that
   opens from inside). The rec room and the bath have the drawn high windows (`slits`), 2'-8" wide. They used to be taller and lower, in
   shallow wells. The owner asked for them completely above the ground, so they are only 10 1/2" tall, between the pavers and the brick, with no
-  wells, and the ceiling has a raised pocket at each. The builder has to confirm the window, the steel over it and the joists there.
+  wells, and the ceiling has a raised pocket at each. The front one in the rec room is drawn behind the stone foot of the fireplace's bump-out, so it
+  stands 3'-3" farther front, centered under the first floor's window. The builder has to confirm the window, the steel over it and the joists there.
   The rec room once had an option for a way out with a well; the owner removed it. The bedroom's well
   sits in the pavers behind the cans, under a flat grate. The builder should confirm all of it.
 - The finished part counts in the whole-house total; the storage and furnace room does not.
