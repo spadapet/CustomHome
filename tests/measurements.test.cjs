@@ -317,9 +317,9 @@ test('The pantry shelves span the whole straight wall, the cleaning things fit b
   assert.ok(mop - upright >= 0.975 + 0.08 && broom - mop >= 0.95 + 0.08 && broom + 0.45 <= 10 - 0.16);
 });
 
-test('The kitchen is made of standard cabinets at every width, with trash and recycling beside the sink, pots under the cooktop and trays next to it', options, async () => {
+test('The kitchen is made of standard cabinets as drawn and with every option, with trash and recycling beside the sink, pots under the cooktop and trays next to it', options, async () => {
   const { measure } = await load('measure.mjs');
-  for (const chosen of [{}, { mud: 78, dine: 6 }, { mud: 78, dine: 6, fridgePair: true, undermount: true }, { mud: 84 }, { dine: 12 }, { mud: 96, dine: 36 }]) {
+  for (const chosen of [{}, { undermount: true }, { dining: true }]) {
     const { notes } = measure(chosen).rooms.find(({ name }) => name === 'Kitchen'), at = JSON.stringify(chosen);
     const base = notes.filter(({ kind, z1, z2, w }) => kind === 'cabinet' && z1 < 1 && z2 > 2 && z2 < 3), counter = base.filter(({ w }) => w); assert.ok(counter.length >= 11, at);
     for (const { w } of base) assert.ok(Math.abs(w * 4 - Math.round(w * 4)) < 1e-6 && w >= 0.5 && w <= 3, `${at}: a cabinet ${w * 12} inches wide`);
@@ -340,9 +340,9 @@ test('What is kept in each kitchen drawer fits in it when it is closed', options
   }
 });
 
-test('The dish rack stands right of the sink, and the caddy for the sponge and brushes behind it, clear of it, the faucet and the wall, at every width', options, async () => {
+test('The dish rack stands right of the sink, and the caddy for the sponge and brushes behind it, clear of it, the faucet and the wall', options, async () => {
   const { measure } = await load('measure.mjs');
-  for (const chosen of [{}, { mud: 78, dine: 6 }, { undermount: true }, { mud: 96, dine: 36 }]) {
+  for (const chosen of [{}, { undermount: true }, { dining: true }]) {
     const caddies = measure(chosen).notes.filter(({ kind }) => kind === 'caddy'), [{ x, y, sink, faucet }] = caddies;
     assert.equal(caddies.length, 1); assert.ok(y[0] > 0.95 && y[1] < sink && x[0] - faucet > 0.4 && x[1] - faucet < 1.5);
     const [rack] = measure(chosen).notes.filter(({ kind }) => kind === 'dishRack'), wall = 39.25; assert.ok(rack.x[0] - faucet > 1.5 && wall - rack.x[1] > 0.5 && rack.y[0] > y[1] && rack.y[1] < 3 && rack.lip - faucet < (chosen.undermount ? 1.3 : 1.41), 'the dish rack stands right of the sink, drains into it and is clear of the towels on the wall'); // the kitchen is measured before it slides with the mud room's wall
@@ -351,7 +351,7 @@ test('The dish rack stands right of the sink, and the caddy for the sponge and b
 
 test('Every shower has a niche for its bottles set into an inside wall, and the other side of that wall is closed', options, async () => {
   const [THREE, { createHouse, defaults }, { measure }, { NICHE }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'measure.mjs', 'plan.js'].map(load));
-  for (const chosen of [{}, { deepBed2: true, flipLaundry: true, guestLong: true, mud: 78, sideEgress: true }]) {
+  for (const chosen of [{}, { bathWindow: true, stairWindow: true, dining: true }]) {
     const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })); house.update({ ...defaults(), ...chosen }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
     const showers = measure(chosen).rooms.filter(({ notes }) => notes.some(({ kind }) => kind === 'shower')); assert.equal(showers.length, 6);
     for (const { name, notes } of showers) {

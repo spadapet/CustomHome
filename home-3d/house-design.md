@@ -823,7 +823,7 @@ covers the walls of the kitchen from counter to ceiling.
 **Kitchen** (x 26.17 to 38.75, y 0.91 to 19.34)
 
 - **Sink wall**, rear: counter x 30.13 to 38.75, front at y 2.93. A 3 ft apron sink is centered under the window at x 34.875. Dish drawers (24") are to
-  its right, an 18" pull-out with two bins, for trash and recycling, to its left, and then 18" of drawers. The 4 1/2" left in the corner past the dish drawers is a filler; 6" or more would get a pull-out for dish towels. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
+  its right, an 18" pull-out with two bins, for trash and recycling, to its left, and then 21" of drawers. The 4 1/2" left in the corner past the dish drawers is a filler. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
   window at 6.15 ft.
 - **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for oils and spices, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" cooktop centered at y 11.17, plaster hood
   4 ft wide and 1.75 ft deep, its bottom at 5.75 ft. Uppers on both sides of the hood. Doorways on both sides of
@@ -843,7 +843,6 @@ covers the walls of the kitchen from counter to ceiling.
   | Dish rack on the counter right of the sink, 17" x 13", in a tray that drains into the sink | Dishes washed by hand |
   | Two hooks on the stone wall right of the sink, 4'-9" up | The dish towels in use |
   | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
-  | Corner right of the dish drawers | Hanging dish towels |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
   | 15" pull-out left of the cooktop | Oils and vinegars low, two levels of spices over them |
   | 36" drawers under the cooktop | Turners and tongs (shallow); six frying pans; pots, saucepans and lids |
