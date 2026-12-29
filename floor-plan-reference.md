@@ -1,6 +1,7 @@
 # Ground-floor plan reference
 
-**December 28:** the site keeps only Home, Appliances and Elevations. Links
+**December 28:** the site keeps only Home, Appliances and Elevations, joined
+December 29 by a [Floor plan](floor-plan.html) drawn from the current model. Links
 here to other rooms and topics open their notes in [docs/page-notes](docs/page-notes/).
 The furnished viewer, its source files and saved layouts, and the standalone Kitchen,
 Prep Kitchen and Mudroom viewers described below were removed. Coordinates and

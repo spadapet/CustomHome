@@ -282,6 +282,15 @@ The site no longer has a measurements page; the owner had it removed.
 nothing in the browser. Rooms are filled outward from the plan's labels on a grid, so a new
 room without a label needs a line in `MORE`, and an open boundary one in `partsOf`.
 
+## Floor plan drawings
+
+`floorplan.mjs` draws `assets/images/plans/floor-plan-first.svg`, `-second.svg` and `-basement.svg` for
+`floor-plan.html` each time `build.mjs` runs, from the house as drawn (`defaults()`). Walls, openings, floors, room
+sizes and every piece of furniture that reports itself come from `measure()`. By hand there, so check them when
+they change: the places of the room names (`SPOTS`), and in `FIXED`, `STAIRS` and `porches` the kitchen,
+family room furniture, stairs, porches, cars, bicycles, basement stations and equipment, and other `spot` pieces.
+A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, or it is left out.
+
 ## Exterior styles
 
 - `garage.js`: `door()` has helpers `board, line, rings, pane, cells, section,

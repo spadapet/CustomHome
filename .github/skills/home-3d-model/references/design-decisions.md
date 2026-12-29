@@ -509,3 +509,4 @@ the separate vertical wood trim checkbox.
   They may come from software drawing; compare with `--gpu`.
 - The home page shows only the link to this model and `front-elevation.png`. Since December 29, 2026 that is a picture the owner took and sent himself, 2119 by 1203, from the front right and above, with his real house number on it. The number stays out of the code and these notes. Don't replace it with one of your own; tell him when the front changes.
   Take a new one when the front changes.
+- **Floor plan page:** on December 29, 2026 the owner asked for a "Floor plan" item in the site's menu with a nice looking plan of each level from the default options, first, second, then basement, and the front elevation drawing from the blueprint. The drawing is at the top, without its title or address.

@@ -6,7 +6,7 @@ and arrangements are conceptual, not construction drawings or code approval.
 ## Project layout
 
 ```text
-index.html, appliances.html, elevations.html   The site
+index.html, floor-plan.html, appliances.html, elevations.html   The site
 home-3d/              Interactive 3D elevation and floor plan, one self-contained page
   src/                Its source and build script
 architect-comments.html  Comments on the architect's drawings, one self-contained page shared by link
@@ -38,8 +38,9 @@ works, what was decided and how to check changes.
 
 ## Pages
 
-The site has three pages: [Home](index.html), [Appliances](appliances.html) and
-[Elevations](elevations.html). The other room and topic
+The site has four pages: [Home](index.html), [Floor plan](floor-plan.html),
+[Appliances](appliances.html) and [Elevations](elevations.html). The three plans on
+the Floor plan page are drawn from the 3D model by its build. The other room and topic
 pages were removed December 28, 2026. Their requirements and sources stay in
 [`docs/page-notes/`](docs/page-notes/). Capture provenance is in
 [`assets/images/rooms/`](assets/images/rooms/README.md).

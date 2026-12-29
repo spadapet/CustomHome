@@ -18,6 +18,22 @@ test('The design file is up to date with the 3D model and names every piece of f
   assert.doesNotMatch(saved, /\bNaN\b|undefined|\bInfinity\b|\[object|Other piece/);
 });
 
+test('The floor plans on the site match the model, label every room and share one scale', options, async () => {
+  const [{ PLANS, floorplan }, { measure }] = await Promise.all([load('floorplan.mjs'), load('measure.mjs')]);
+  const measured = measure(), widths = new Set();
+  for (const [level, file] of PLANS.entries()) {
+    const saved = fs.readFileSync(path.join(root, 'assets', 'images', 'plans', file), 'utf8');
+    assert.equal(lines(saved), lines(floorplan(level, measured)), `${file}: run node build.mjs in home-3d/src`);
+    assert.doesNotMatch(saved, /NaN|undefined|Infinity/, file);
+    widths.add(saved.match(/viewBox="\S+ \S+ (\S+)/)[1]);
+    const open = [];
+    for (const [, close, name, self] of saved.matchAll(/<(\/?)([a-z]+)[^>]*?(\/?)>/g)) if (close) assert.equal(open.pop(), name, file); else if (!self) open.push(name);
+    assert.deepEqual(open, [], `${file}: every tag is closed`);
+    for (const room of measured.rooms.filter(({ floor, plan }) => floor === level && /^\d+'-\d+" x/.test(plan ?? ''))) if (room.name !== 'Linen closet') assert.ok(saved.includes(room.plan.replace(' x ', ' × ')), `${file}: ${room.name}`);
+  }
+  assert.equal(widths.size, 1);
+});
+
 test('Every window and door belongs to a room, and counters sit 20 inches below the cabinets', options, async () => {
   const { measure } = await load('measure.mjs');
   const { rooms, windows, doors, notes: all } = measure();

@@ -31,13 +31,13 @@ function fill(P, n) {
   const parted = (x1, y1, x2, y2) => parts.some(([p, q, r, s]) => (p === q ? (x1 - p) * (x2 - p) < 0 && y1 > r && y1 < s : (y1 - r) * (y2 - r) < 0 && x1 > p && x1 < q));
   const owner = new Map(), key = (i, j) => i * 1000 + j;
   const rooms = labels.map(([label, x0, y0, plan], k) => {
-    const name = names[k], [x, y] = FROM[name] ?? [x0, y0], start = [find(xs, x), find(ys, y)], todo = [start]; let area = 0; if (owner.has(key(...start))) throw new Error(`${name} runs into ${names[owner.get(key(...start))]}`); owner.set(key(...start), k);
+    const name = names[k], [x, y] = FROM[name] ?? [x0, y0], start = [find(xs, x), find(ys, y)], todo = [start], cells = []; let area = 0; if (owner.has(key(...start))) throw new Error(`${name} runs into ${names[owner.get(key(...start))]}`); owner.set(key(...start), k);
     while (todo.length) {
-      const [i, j] = todo.pop(), p = mid(xs, i), q = mid(ys, j); area += (xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j]); if (i === 0 || j === 0) throw new Error(`${name} is open to the outside`);
+      const [i, j] = todo.pop(), p = mid(xs, i), q = mid(ys, j); area += (xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j]); cells.push([xs[i], xs[i + 1], ys[j], ys[j + 1]]); if (i === 0 || j === 0) throw new Error(`${name} is open to the outside`);
       for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) { if (owner.has(key(a, b))) continue; const u = mid(xs, a), v = mid(ys, b); if (solid(u, v) || parted(p, q, u, v)) continue; owner.set(key(a, b), k); todo.push([a, b]); }
     }
     const reach = (dx, dy) => { for (let d = 0; d < 60; d += 0.005) { const [u, v] = [x + dx * d, y + dy * d]; if (solid(u, v) || parted(x, y, u, v)) return d; } return 0; };
-    return { floor: n, name, label, plan, area, wide: reach(1, 0) + reach(-1, 0), long: reach(0, 1) + reach(0, -1), windows: [], doors: [], notes: [] };
+    return { floor: n, name, label, plan, area, cells, wide: reach(1, 0) + reach(-1, 0), long: reach(0, 1) + reach(0, -1), windows: [], doors: [], notes: [] };
   });
   const order = [...rooms]; for (const [name, , , after] of MORE[n]) { const r = order.splice(order.findIndex((q) => q.name === name), 1); order.splice(order.findIndex((q) => q.name === after) + 1, 0, ...r); }
   return { rooms: order, at: (x, y) => rooms[owner.get(key(find(xs, x), find(ys, y)))] };

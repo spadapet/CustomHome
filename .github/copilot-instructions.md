@@ -4,7 +4,7 @@ This is a home-design study, not construction drawings. Read the current
 [plan reference](../floor-plan-reference.md) and [design context](../design-context.md)
 before changing a layout. The room notes in
 [docs/page-notes](../docs/page-notes/) describe the owner's requirements. The site
-itself is only Home, Appliances and Elevations; do not restore other pages.
+itself is only Home, Floor plan, Appliances and Elevations; do not restore other pages.
 
 The only 3D model is `home-3d/`, the interactive 3D elevation and floor plan. For
 any work on it use the [home-3d-model skill](skills/home-3d-model/SKILL.md) and its
