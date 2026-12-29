@@ -295,10 +295,10 @@ function decorate(p, { W, slope, apex, tall, F }, out, d, i) { // F: just behind
     const w = 0.35 + 0.6 * k, h = 0.5 + 1.5 * k, z = Z2 + 0.45 + tall * 0.12, e = 0.1 + 0.1 * k, outline = (g) => [[w + g, -g], ...circle(w + g, 0, Math.PI, 20).map(([x, y]) => [x, y + h]), [-w - g, -g]];
     p.slab('dark', 0, z, outline(0), null, -0.02, face); p.slab(TRIM, 0, z, outline(e), outline(0), -0.02, face + 0.14); p.box(TRIM, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z - e + 0.02);
     for (let i = 0, n = Math.floor((h + w) / 0.2); i < n; i++) { const y = (i + 0.5) * 0.2, half = y > h ? Math.sqrt(Math.max(0, w * w - (y - h) ** 2)) : w; if (half > 0.1) p.place(TRIM, new THREE.BoxGeometry(2 * half, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + y, false); }
-  } else if (d.decor === 'louver' || d.decor === 'pane') { // it is higher in the wing's gable
-    const w = 0.42, h = Math.min(2.6, tall * 0.4), z = Z2 + tall * (i < 2 ? 0.225 : 0.4), e = 0.1, n = Math.round(h / 0.17);
-    p.box(d.decor === 'pane' ? 'glass' : 'dark', -w, w, -0.02, face, z, z + h); p.pair(TRIM, w - 0.01, w + e, -0.02, face + 0.07, z - e, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z + h, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z - e, z);
-    if (d.decor === 'pane') { p.pair('frame', w - 0.07, w, -0.02, face + 0.04, z, z + h); for (const y of [z + 0.035, z + h * 0.78, z + h - 0.035]) p.box('frame', -w, w, -0.02, face + 0.04, y - 0.035, y + 0.035); p.box('frame', -0.035, 0.035, -0.02, face + 0.04, z, z + h); }
+  } else if (d.decor === 'louver' || d.decor === 'pane') { // 11 by 30 inches with its frame, and higher in the wing's gable, as drawn
+    const w = 0.373, h = Math.min(2.33, tall * 0.4), z = Z2 + tall * (i < 2 ? 0.204 : 0.337), e = 0.087, edge = d.decor === 'pane' ? 'frame' : TRIM, n = Math.round(h / 0.17);
+    p.box(d.decor === 'pane' ? 'glass' : 'dark', -w, w, -0.02, face, z, z + h); p.pair(edge, w, w + e, -0.02, face + 0.07, z - e, z + h + e); p.box(edge, -w, w, -0.02, face + 0.07, z + h, z + h + e); p.box(edge, -w, w, -0.02, face + 0.07, z - e, z);
+    if (d.decor === 'pane') { p.box('frame', -w, w, -0.02, face + 0.03, z + h * 0.786 - 0.025, z + h * 0.786 + 0.025); p.box('frame', -0.025, 0.025, -0.02, face + 0.04, z, z + h); }
     else for (let j = 0; j < n; j++) p.place(TRIM, new THREE.BoxGeometry(2 * w, 0.025, 0.12).rotateX(0.65), 0, face + 0.02, z + ((j + 0.5) * h) / n, false);
   } else if (d.decor === 'slot' && i === 0 || d.decor === 'slots') { // the single one is painted like the main dormer walls when those are plain
     const mat = d.decor === 'slot' && ['stucco', 'smooth'].includes(STYLES[d.walls].art) ? 'clad' : TRIM, w = 0.25 + 0.3 * k, h = Math.min(4.8, tall * 0.42), z = Z2 + tall * 0.18, e = 0.12;

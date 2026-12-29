@@ -67,6 +67,8 @@ anything under "Removed or rejected".
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, smooth cut stone with a narrow window near the top, as drawn. Their walls stand out
   6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own facing, which the owner found missing there. Windows are centered in them.
+  The narrow window (`pane`) is 11" by 30" with its frame, measured from the front elevation, and higher over the garage. The owner calls these vents
+  and asked for them as drawn, so his saved designs use it instead of the arched `vent`. `louver` is the same size with slats.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
   that never need repainting, so the "No repainting" groups use only stone, brick,
@@ -496,5 +498,5 @@ the separate vertical wood trim checkbox.
 - The front porch is 6" below its door, as drawn, except with `flushPorch`.
 - Faint horizontal lines beside the laundry's front window were never explained.
   They may come from software drawing; compare with `--gpu`.
-- The home page shows only the link to this model and `front-elevation.png`, taken from it on December 29, 2026, with his real house number typed in, as he asked. The number stays out of the code and these notes.
+- The home page shows only the link to this model and `front-elevation.png`, taken from it on December 29, 2026, with his real house number typed in, as he asked. The number stays out of the code and these notes. It is 2400 by 1350, from [27, 131, 11] to [27, 52, 13.1] with a 28.6° view; retake it when the front changes.
   Take a new one when the front changes.
