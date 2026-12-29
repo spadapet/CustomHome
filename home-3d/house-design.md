@@ -750,7 +750,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
   in, about 1 ft inside the doors.
 - Only four storage boxes, clear with white lids: two on the bike shelves and two over the tools.
-- Workbench alone in the rear left corner. The mower and the snow blower stand one behind the other in the rear left corner of the back storage, facing the rear, in front of the small grocery door. The door opens over the mower's deck. Rakes and a snow shovel hang on the left wall of the back storage. On its right wall: the side door, the shop vac and the leaf blower.
+- Workbench in the middle of the wall in front of the BMW, x 36.42 to 42.42, with the shop vac in the corner to its left and nothing else along that wall. The mower and the snow blower stand one behind the other in the rear left corner of the back storage, facing the rear, in front of the small grocery door. The door opens over the mower's deck. Rakes and a snow shovel hang on the left wall of the back storage. On its right wall: the side door and the leaf blower.
   Five bikes stand to the right of them, 1 ft apart, with three 16" shelves over them at 5.1, 6.7 and 8.3 ft: the lower two 5 ft long, x 50 to 55, and the top one 8 ft, passing over the grocery door.
 - Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. From the garage door: car washing bottles, towels, buckets and brush; rackets, bat, mitts, tennis balls and baseballs; then one of each tool. The floor there stays clear.
 - Bike helmets: five, on hooks on a 5 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
@@ -862,8 +862,8 @@ covers the walls of the kitchen from counter to ceiling.
   | Drawers at the dining end of the sink wall | Flatware; foil, wraps and bags; dish towels |
   | 18" pull-out left of the sink | Trash in front, recycling behind it, about 35 quarts each |
   | Behind the sink, right of the faucet | Caddy with the sponge, dish brush and bottle brush |
-  | Dish rack on the counter right of the sink, 17" x 13", in a tray that drains into the sink | Dishes washed by hand |
-  | Two hooks on the stone wall right of the sink, 4'-9" up | The dish towels in use |
+  | Dish rack in the corner right of the sink, 17" x 13", about 1" from both walls, in a long tray that drains into the sink | Dishes washed by hand |
+  | Handle of the upper dish drawer | The dish towel in use |
   | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
   | 15" pull-out left of the cooktop | Oils and vinegars low, two levels of spices over them |
@@ -884,7 +884,7 @@ covers the walls of the kitchen from counter to ceiling.
 
 **Prep kitchen** (one long room with the pantry shelves across from its counter)
 
-- Counter along the rear wall, x 39.19 to 55.06, 2.05 ft deep: 25" of drawers, doors, sink base x 45.9 to 49.1 under the
+- Counter along the rear wall, x 39.19 to 55.06, 2.05 ft deep: 25" of drawers, the top one with an outlet inside for charging 3 iPads, 5 iPhones, 5 watches and small things, doors, sink base x 45.9 to 49.1 under the
   window, dishwasher to 51.1, a 24" three-drawer cabinet to 53.1, doors.
 - Uppers left of x 43.85 and right of 51.15, to the ceiling.
 - Sink with the same faucet as the kitchen, soap pump at its left and a hot and cold drinking water tap at its right.
@@ -1026,13 +1026,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp beside the big window | 16.93 to 17.39 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 | Wall lamp beside the big window | 28.78 to 29.24 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 
-**Kitchen**
-
-| Piece | x | y | Height above the floor | Faces | Details |
-| --- | --- | --- | --- | --- | --- |
-| Towel hook | 38.5 to 38.72 | 1.81 to 2.29 | 3.47 to 4.84 | left | 4'-9" up |
-| Towel hook | 38.5 to 38.72 | 2.36 to 2.84 | 3.47 to 4.84 | left | 4'-9" up |
-
 **Prep kitchen and pantry**
 
 | Piece | x | y | Height above the floor | Faces | Details |
@@ -1131,9 +1124,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Workbench with a pegboard | 32.62 to 38.62 | 22.43 to 24.42 | -1.9 to 4.6 | front |  |
+| Workbench with a pegboard | 36.41 to 42.41 | 22.43 to 24.42 | -1.9 to 4.6 | front |  |
 | Lawn mower | 47.06 to 49.14 | 9.77 to 12.77 | -1.9 to 1.86 | rear |  |
-| Shop vac | 53.04 to 54.92 | 15.95 to 17.67 | -1.9 to 0.55 | left |  |
+| Shop vac | 32.8 to 34.52 | 22.53 to 24.41 | -1.9 to 0.55 | front |  |
 | Hanging rail with rakes and a snow shovel | 46.26 to 46.75 | 14.3 to 18.06 | -0.4 to 5.62 | right |  |
 | Leaf blower, hung up | 54.18 to 55.07 | 16.3 to 17 | 0.7 to 4 | left |  |
 | Bike, adult | 53.38 to 55.02 | 9.3 to 15.04 | -1.91 to 1.25 | rear |  |
@@ -1437,7 +1430,7 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 
 | `id` | Model | Page | x | y | z |
 | --- | --- | --- | --- | --- | --- |
-| `dishDrawers` | Fisher & Paykel DD24DT4DX2 Dish drawers | https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html | 36.31 to 38.44 | 0.88 to 3.15 | 0.29 to 2.93 |
+| `dishDrawers` | Fisher & Paykel DD24DT4DX2 Dish drawers | https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html | 36.31 to 38.44 | 0.88 to 3.26 | 0.29 to 2.93 |
 | `cooktop` | Wolf CI36560T/S Induction cooktop | https://www.subzero-wolf.com/products/36-transitional-induction-cooktop-5610769/5610769 | 36.72 to 38.59 | 9.61 to 12.73 | 2.95 to 3.11 |
 | `freezer` | Sub-Zero DEC3650FI Freezer | https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a | 29.75 to 32.87 | 19.24 to 21.9 | 0.29 to 7.08 |
 | `fridge` | Sub-Zero DEC3650R Refrigerator | https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5 | 32.81 to 35.93 | 19.24 to 21.9 | 0.29 to 7.08 |

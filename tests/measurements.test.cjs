@@ -371,11 +371,11 @@ test('The kitchen is made of standard cabinets as drawn and with every option, w
 
 test('What is kept in each kitchen drawer fits in it when it is closed', options, async () => {
   const holds = await load('cookware.js'), drawer = (w) => ({ a: 0.13, b: w - 0.13, z: 0, back: -1.86 }), pullOut = (w) => ({ a: 0.08, b: w - 0.08, z: 0, h: 2.3, back: -1.89 }), DEEP = 0.83, TOP = 0.35;
-  const kept = { towels: [1.5, DEEP], wraps: [1.5, DEEP], flatware: [1.5, TOP], leftovers: [2, DEEP], mixing: [2, DEEP], knives: [2, TOP], pots: [3, DEEP], fryingPans: [3, DEEP], turners: [3, 0.17], dutchOvens: [2, DEEP], bakingDishes: [2, DEEP], mitts: [2, TOP], eatingBowls: [2.5, DEEP], plates: [2.5, DEEP], placemats: [2.5, TOP], canisters: [2.5, DEEP], mixers: [2.5, DEEP], baking: [2.5, TOP], platters: [2.5, DEEP], servingBowls: [2.5, DEEP], servers: [2.5, TOP], roaster: [2.75, DEEP], bins: [1.5], cloths: [0.5], spices: [1.25], trays: [1.25] };
+  const kept = { towels: [1.5, DEEP], wraps: [1.5, DEEP], flatware: [1.5, TOP], leftovers: [2, DEEP], mixing: [2, DEEP], knives: [2, TOP], pots: [3, DEEP], fryingPans: [3, DEEP], turners: [3, 0.17], dutchOvens: [2, DEEP], bakingDishes: [2, DEEP], mitts: [2, TOP], eatingBowls: [2.5, DEEP], plates: [2.5, DEEP], placemats: [2.5, TOP], canisters: [2.5, DEEP], mixers: [2.5, DEEP], baking: [2.5, TOP], platters: [2.5, DEEP], servingBowls: [2.5, DEEP], servers: [2.5, TOP], charging: [2, 0.63], roaster: [2.75, DEEP], bins: [1.5], cloths: [0.5], spices: [1.25], trays: [1.25] };
   for (const [name, [w, h]] of Object.entries(kept)) {
     const space = h ? { ...drawer(w), h } : pullOut(w), low = [9, 9, 9], high = [-9, -9, -9], see = (...points) => points.forEach((p) => p.forEach((v, i) => { low[i] = Math.min(low[i], v); high[i] = Math.max(high[i], v); }));
     const put = (m, u1, u2, d1, d2, z1, z2) => { assert.ok(u2 > u1 && d2 > d1 && z2 > z1, `${name}: a box turned inside out`); see([u1, d1, z1], [u2, d2, z2]); };
-    holds[name]({ put, round: put, lathe: (m, u, d, z, pts) => pts.forEach(([r, y]) => see([u - r, d - r, z + y], [u + r, d + r, z + y])) }, space);
+    holds[name]({ put, round: put, mount: (m, g, u, d, z) => { g.computeBoundingBox(); const { min, max } = g.boundingBox; see([u + min.x, d + min.z, z + min.y], [u + max.x, d + max.z, z + max.y]); }, lathe: (m, u, d, z, pts) => pts.forEach(([r, y]) => see([u - r, d - r, z + y], [u + r, d + r, z + y])) }, space);
     assert.ok(low[0] > space.a - 0.03 && high[0] < space.b + 0.03 && low[1] > space.back - 0.03 && high[1] < 0.001 && low[2] >= -0.001 && high[2] < space.h, `${name} does not fit: ${low.map((v) => v.toFixed(2))} to ${high.map((v) => v.toFixed(2))} in ${JSON.stringify(space)}`);
   }
 });
@@ -385,7 +385,7 @@ test('The dish rack stands right of the sink, and the caddy for the sponge and b
   for (const chosen of [{}, { undermount: true }, { dining: true }]) {
     const caddies = measure(chosen).notes.filter(({ kind }) => kind === 'caddy'), [{ x, y, sink, faucet }] = caddies;
     assert.equal(caddies.length, 1); assert.ok(y[0] > 0.95 && y[1] < sink && x[0] - faucet > 0.4 && x[1] - faucet < 1.5);
-    const [rack] = measure(chosen).notes.filter(({ kind }) => kind === 'dishRack'), wall = 39.25; assert.ok(rack.x[0] - faucet > 1.5 && wall - rack.x[1] > 0.5 && rack.y[0] > y[1] && rack.y[1] < 3 && rack.lip - faucet < (chosen.undermount ? 1.3 : 1.41), 'the dish rack stands right of the sink, drains into it and is clear of the towels on the wall'); // the kitchen is measured before it slides with the mud room's wall
+    const [rack] = measure(chosen).notes.filter(({ kind }) => kind === 'dishRack'), wall = 39.25; assert.ok(rack.x[0] - faucet > 1.5 && wall - rack.x[1] > 0.03 && wall - rack.x[1] < 0.2 && rack.y[0] > 0.97 && rack.y[0] < 1.1 && rack.lip > x[1] && rack.lip - faucet < (chosen.undermount ? 1.3 : 1.41), 'the dish rack stands right of the sink, is in the corner, drains into the sink and is clear of the caddy'); // the kitchen is measured before it slides with the mud room's wall
   }
 });
 

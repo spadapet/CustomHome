@@ -5,6 +5,7 @@ import { hall } from './hall.js';
 import { cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps } from './chandeliers.js';
+import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
@@ -23,16 +24,16 @@ export function rooms(B, P, o) {
   patioFurniture(B, P, o);
 }
 
-// Row of base cabinets under a stone top. Each part is [from, to, kind, count]. The top can reach past them, over an open space.
+// Row of base cabinets under a stone top. Each part is [from, to, kind, count], and drawers can add `holds` as in `cabinets.js`. The top can reach past them, over an open space.
 function baseRun(B, F, s, u1, u2, d, parts, sinks = [], open = false) {
   const top = 2.87, f = s.cab(d - 0.07), walk = B.opens; s.box('oakDark', Math.min(...parts.map((p) => p[0])), Math.max(...parts.map((p) => p[1])), 0.02, d - 0.3, 0, 0.36);
-  for (const [a, b, kind, n = 1] of parts) {
+  for (const [a, b, kind, n = 1, more] of parts) {
     const w = (b - a) / n, sink = kind === 'sink', dish = kind === 'dishwasher', inside = open || walk; if (dish) s.box('oak', a, b, 0.02, d - 0.07, 0.34, inside ? 0.36 : top); else f.body(a, b, 0.34, !sink ? top : walk ? 2.36 : 1.8); if (sink && !walk) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
     if (dish) {
       F.note('dishwasher', { name: 'Dishwasher', at: s.X((a + b) / 2, d), w: b - a, h: top });
       const low = 0.4, w = s.works(d - 0.08, open), face = () => { s.round('stainless', a + 0.02, b - 0.02, d - 0.08, d, low, top - 0.03, 0.02); s.beam('bar', [a + 0.2, d + 0.12, top - 0.32], [b - 0.2, d + 0.12, top - 0.32], 0.07); for (const e of [a + 0.3, b - 0.3]) s.beam('bar', [e, d - 0.02, top - 0.32], [e, d + 0.12, top - 0.32], 0.05); };
       if (!inside) face(); else { w.shell('steel', [a + 0.02, b - 0.02, low, top - 0.03], 1.8); w.drop(0.08, low, () => { face(); s.box('steel', a + 0.08, b - 0.08, d - 0.12, d - 0.079, low + 0.05, top - 0.08); s.box('charcoal', a + 0.7, a + 1, d - 0.13, d - 0.119, 1.4, 1.8); }); for (const z of [0.55, 1.65]) w.dishes(a + 0.12, b - 0.12, -1.65, -0.1, z, z > 1 ? 4 : 6); }
-    } else for (let i = 0; i < n; i++) { const p = a + i * w; f.gap(p + 0.01, p + w - 0.01, 0.36, top); if (kind === 'drawers') f.drawers(p, p + w, [0.36, 1.25, 2.1, top]); else f.doors(p, p + w, 0.36, top, 2.42, 2, sink ? 2.36 : undefined); }
+    } else for (let i = 0; i < n; i++) { const p = a + i * w; f.gap(p + 0.01, p + w - 0.01, 0.36, top); if (kind === 'drawers') f.drawers(p, p + w, [0.36, 1.25, 2.1, top], 1, more); else f.doors(p, p + w, 0.36, top, 2.42, 2, sink ? 2.36 : undefined); }
   }
   F.stoneTop(s, u1, u2, 0.02, d + 0.05, top, sinks); F.note('counter', { name: 'Counter', at: s.X((u1 + u2) / 2, d), long: u2 - u1, deep: d + 0.05, top: top + 0.13 }); for (const [u, , w] of sinks) F.note('sink', { name: 'Sink bowl', at: s.X(u, d), w });
 }
@@ -79,7 +80,7 @@ function first(B, F, P, o) {
 
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
     const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), low = 3 + 20 / 12; // `u` is the plan's x, and the wall cabinets start 20" above the counter
-    baseRun(B, F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
+    baseRun(B, F, s, L, R, 2.05, [[L, L + 2.1, 'drawers', 1, { holds: [, , charging] }], [L + 2.1, 45.9, 'doors', 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
     essa(s, 47.5, 0.28, 3.0); B.use({ kind: 'sink', at: s.X(47.5, 1.052), z: 3.73, low: 2.49, out: [0, 1] }); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0); s.name('waterTap', 48.14, 48.58, 0.16, 0.64, 3, 3.76); s.name('dishwasher', 49.1, 51.1, 0, o.appliances ? 4.5 : 2.16, 0.35, 2.87);
     for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
     ceilingCabinets(s, L, 43.85, low, 2); ceilingCabinets(s, 51.15, R, low, 2);
@@ -143,13 +144,13 @@ function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall b
 
 function garage(F, spot) {
   const g = GARAGE_FLOOR;
-  { // workbench with a pegboard, in the corner in front of the car. Nothing else stands along this wall, so there is room to work.
-    const s = spot(35.62, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
+  { // workbench with a pegboard, in the middle of the wall in front of the car. Only the shop vac stands along this wall, in the corner, so there is room to work.
+    const s = spot((32.58 + 46.25) / 2, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); benchTools(s);
   }
   // The mower and the snow blower stand one behind the other in the back corner, in front of the door for groceries. The mower faces the wall, so that door opens over its deck and just clears its handle.
-  mower(spot(48.1, 11.15, REAR, g)); shopVac(spot(54.2, 16.65, LEFT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
+  mower(spot(48.1, 11.15, REAR, g)); shopVac(spot(33.5, 23.25, FRONT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
   [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i, 12.17, i % 2 ? FRONT : REAR, g), k, c));
   snowBlower(spot(48.1, 15.1, REAR, g));

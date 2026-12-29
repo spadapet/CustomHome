@@ -28,7 +28,7 @@ export function fronts(B, G, style, { put: draw, mount: set, round, fine, at, up
     put('gap', u1 + T, u2 - T, -0.004, 0.004, z1, z1 + T); put('gap', u1 + T, u2 - T, -0.004, 0.004, z2 - T, z2);
   };
   // Dishes or folded towels on one shelf, unless a cabinet says what it `holds`: a drawing from `cookware.js`.
-  const lathe = (m, u, d, z, pts) => mount(m, lathed(pts, 18), u, d, z, true), stock = { put, lathe, round: (m, u1, u2, d1, d2, z1, z2, r) => put(m, u1, u2, d1, d2, z1, z2, round, r) };
+  const lathe = (m, u, d, z, pts) => mount(m, lathed(pts, 18), u, d, z, true), stock = { put, lathe, mount, round: (m, u1, u2, d1, d2, z1, z2, r) => put(m, u1, u2, d1, d2, z1, z2, round, r) };
   const dishes = (a, b, z, tall, r) => {
     const d = -Math.min(deep / 2, 0.62);
     if (fill === 'linens') { for (let u = a + 0.08; u + 0.8 < b; u += 0.92) for (let i = 0, n = 2 + Math.floor(r() * 4), m = ['cream', 'linen', 'couch', 'moss', 'denim'][Math.floor(r() * 5)]; i < n && i * 0.13 < tall - 0.3; i++) put(m, u, u + 0.8, d - 0.4, d + 0.36, z + i * 0.13, z + i * 0.13 + 0.125, round, 0.045); return; }

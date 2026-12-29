@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { lathed, roundedBox } from './builder.js';
 import { fronts, GAP } from './cabinets.js';
-import { shapes } from './shapes.js';
+import { cushion, shapes } from './shapes.js';
 import { appliance } from './appliances.js';
 import { CEIL } from './plan.js';
-import { essa, FACING, pieces, soapPump } from './pieces.js';
+import { essa, soapPump } from './pieces.js';
 import * as holds from './cookware.js';
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
@@ -64,7 +64,7 @@ export function kitchen(B, plan, o) {
     dishDrawers(f, b, dw, at, tub);
     if (spare >= 1) f.drawers(dw, corner, ROWS, 1, { holds: [holds.towels, holds.towels, holds.wraps] }); else if (spare) f.pullOut(dw, corner, TOE, BASE, ROWS[2], holds.cloths); f.filler(corner, k, TOE, BASE);
 
-    const lip = at + 0.11, rim = 1.42; B.note('counter', { name: 'Sink counter', long: k - x0, deep: lip - WALL, top: TOP }); B.note('dishwasher', { name: 'Dish drawers', w: dw - b, h: BASE - TOE }); B.name('dishDrawers', G, [b, back], [dw, at + (open ? 1.9 : 0.16)], TOE, BASE); B.note('sink', { name: under ? 'Undermount sink' : 'Apron sink', w: b - a });
+    const lip = at + 0.11, rim = 1.42; B.note('counter', { name: 'Sink counter', long: k - x0, deep: lip - WALL, top: TOP }); B.note('dishwasher', { name: 'Dish drawers', w: dw - b, h: BASE - TOE }); B.name('dishDrawers', G, [b, back], [dw, at + (open ? 1.9 : 0.27)], TOE, BASE); B.note('sink', { name: under ? 'Undermount sink' : 'Apron sink', w: b - a });
     if (under) undermount(s, back, lip, rim); else {
       round('quartz', x0 - 0.05, a, back, lip, BASE, TOP, 0.025); round('quartz', b, k - SLAB, back, lip, BASE, TOP, 0.025); box('quartz', a - 0.03, b + 0.03, back, rim, BASE, TOP);
       // Apron sink, one deep bowl.
@@ -78,17 +78,15 @@ export function kitchen(B, plan, o) {
     soapPump({ rod, beam: (...p) => B.beam(G, ...p) }, soap, y1, TOP);
 
     // To the right of the faucet, on the counter behind the sink: a bronze caddy with slats, so that what stands in it drains and dries.
-    const [c1, c2, c3, c4, wet] = [s + 0.5, s + 1.32, 1.0, 1.32, TOP + 0.05]; box('bronze', c1, c2, c3, c4, TOP + 0.005, TOP + 0.02); for (const [p, q, r, t] of [[c1, c2, c3, c3 + 0.02], [c1, c2, c4 - 0.02, c4], [c1, c1 + 0.02, c3, c4], [c2 - 0.02, c2, c3, c4]]) box('bronze', p, q, r, t, TOP + 0.005, TOP + 0.13); for (let i = 0; i < 9; i++) box('bronze', c1 + 0.06 + i * 0.085, c1 + 0.085 + i * 0.085, c3 + 0.02, c4 - 0.02, wet - 0.012, wet);
+    const [c1, c2, c3, c4, wet] = [s + 0.42, s + 1.24, 1.0, 1.32, TOP + 0.05]; box('bronze', c1, c2, c3, c4, TOP + 0.005, TOP + 0.02); for (const [p, q, r, t] of [[c1, c2, c3, c3 + 0.02], [c1, c2, c4 - 0.02, c4], [c1, c1 + 0.02, c3, c4], [c2 - 0.02, c2, c3, c4]]) box('bronze', p, q, r, t, TOP + 0.005, TOP + 0.13); for (let i = 0; i < 9; i++) box('bronze', c1 + 0.06 + i * 0.085, c1 + 0.085 + i * 0.085, c3 + 0.02, c4 - 0.02, wet - 0.012, wet);
     round('lemon', c1 + 0.05, c1 + 0.4, 1.12, 1.185, wet, wet + 0.23, 0.02); box('moss', c1 + 0.055, c1 + 0.395, 1.185, 1.205, wet + 0.005, wet + 0.225); // sponge, on its edge
     const cup = (x, r, h) => lathe('porcelain', x, 1.16, wet, [[0.001, 0], [r, 0], [r, h], [r - 0.015, h], [r - 0.015, 0.02], [0.001, 0.02]]); cup(c2 - 0.21, 0.13, 0.3);
     B.beam(G, 'board', [c2 - 0.24, 1.16, wet + 0.03], [c2 - 0.31, 1.14, wet + 0.62], 0.035); lathe('board', c2 - 0.315, 1.14, wet + 0.6, [[0.001, 0], [0.085, 0.01], [0.085, 0.05], [0.001, 0.07]]); lathe('pearl', c2 - 0.315, 1.14, wet + 0.665, [[0.001, 0], [0.075, 0], [0.085, 0.09], [0.001, 0.09]]); // dish brush
     B.beam(G, 'steel', [c2 - 0.18, 1.17, wet + 0.03], [c2 - 0.13, 1.18, wet + 0.62], 0.016); lathe('pearl', c2 - 0.13, 1.18, wet + 0.56, [[0.001, 0], [0.06, 0.03], [0.075, 0.1], [0.075, 0.34], [0.05, 0.42], [0.001, 0.44]]); // bottle brush
     B.note('caddy', { x: [c1, c2], y: [c3, c4], sink: rim, faucet: s });
 
-    // Two hooks on the stone wall to the right of the sink, in reach from it, where towels can hang any way they land. They end 5" above the counter.
-    const F = pieces(B, G, 0, o.hardware), side = F.spot(k - SLAB, 0, FACING.LEFT); for (const [y, m] of [[2.05, 'denim'], [2.6, 'linen']]) F.towelHook(side, y, 4.75, m, 0.48, 1.32);
 
-    dishRack(b + 0.12, 1.5, under ? s + 1.26 : b - 0.13);
+    dishRack(k - SLAB - 18 / 12, back + 0.1, under ? s + 1.26 : b - 0.13);
 
     // Fabric-shade lights on both sides of the window.
     for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
@@ -101,7 +99,7 @@ export function kitchen(B, plan, o) {
     }
   }
 
-  // Dish rack on the counter, 17" x 13", its left rear corner at (x, y). It stands in a tray that reaches over the sink's edge to `lip`, so that the water runs into the sink.
+  // Dish rack in the corner of the counter, 17" x 13", its left rear corner at (x, y). It stands in a tray that reaches over the sink's edge to `lip`, so that the water runs into the sink.
   function dishRack(x, y, lip) {
     const [w, d] = [17 / 12, 13 / 12], z = TOP + 0.03, wire = (p, q, t = 0.016) => B.wire(G, 'bronze', p, q, t), bar = (p, q) => B.beam(G, 'bronze', p, q, 0.028); B.note('dishRack', { x: [x, x + w], y: [y, y + d], lip });
     box('bronze', lip, x + w + 0.03, y - 0.03, y + d + 0.03, TOP + 0.004, TOP + 0.016); for (const [p, q, r, s] of [[lip, x + w + 0.03, y - 0.03, y - 0.015], [lip, x + w + 0.03, y + d + 0.015, y + d + 0.03], [x + w + 0.015, x + w + 0.03, y - 0.03, y + d + 0.03]]) box('bronze', p, q, r, s, TOP + 0.004, TOP + 0.06);
@@ -144,7 +142,17 @@ export function kitchen(B, plan, o) {
       for (const u of [c - 0.8, c + 0.8]) f.put('bar', u - 0.02, u + 0.02, 0.07, 0.2, z - 0.014, z + 0.014);
       const dial = new THREE.CylinderGeometry(0.021, 0.021, 0.012, 24), ring = new THREE.CylinderGeometry(0.026, 0.026, 0.006, 24); dial.rotateX(Math.PI / 2); ring.rotateX(Math.PI / 2);
       B.place(G, 'bar', dial, c + 0.82, at + 0.078, z2 - 0.107); B.place(G, 'dark', ring, c + 0.82, at + 0.076, z2 - 0.107); f.put('dark', c + 0.855, c + 0.875, 0.075, 0.077, z2 - 0.112, z2 - 0.102);
+      if (z1 > 1) towel(c - 0.3, y, z);
     });
+  }
+
+  // Dish towel thrown over the upper drawer's handle, with a crooked hem. It ends above the lower drawer, so that one still opens.
+  function towel(x, y, z) {
+    const w = 0.86; for (const [out, long, skew] of [[0.036, 1.14, 0.07], [-0.036, 0.86, -0.05]]) {
+      const g = cushion(w, long, 0.022, 0.01, 0, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const down = Math.max(0, 0.5 - p.getY(i) / long), u = p.getX(i); p.setXYZ(i, u * (1 - 0.1 * down) + 0.03 * down, p.getY(i) + u * skew * down, p.getZ(i) + (Math.cos(u * 17 + 0.6) + 1) * 0.013 * down * Math.sign(out)); }
+      g.computeVertexNormals(); B.place(G, 'denim', g, x, y + out, z + 0.012 - long / 2);
+    }
+    B.place(G, 'denim', new THREE.CylinderGeometry(0.046, 0.046, w, 16, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), x, y, z + 0.004);
   }
 
   function cooktopRun() {

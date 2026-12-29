@@ -1,4 +1,6 @@
-// What is kept in the main kitchen's drawers and cabinets, for cooking and eating with 8 people. It is drawn only during a walk, when they can be opened.
+import * as THREE from 'three';
+
+// What is kept in the kitchen's drawers and cabinets, for cooking and eating with 8 people. It is drawn only during a walk, when they can be opened.
 // Each one gets `k`, which draws on the cabinet's face, and the space inside: `a` to `b` across, `z` its floor, `h` its height, `back` its back (negative), and `i` the shelf.
 const flat = (r, h, rim = 0.02) => [[0.001, 0], [r * 0.8, 0], [r, h], [r - rim, h], [r * 0.78, 0.02], [0.001, 0.02]], straight = (r, h) => [[0.001, 0], [r, 0], [r, h], [r - 0.02, h], [r - 0.02, 0.02], [0.001, 0.02]];
 const stack = (k, m, u, d, z, n, r, step = 0.045) => { for (let i = 0; i < n; i++) k.lathe(m, u, d, z + i * step, [[0.001, 0], [r * 0.6, 0], [r, 0.05], [r * 0.6, 0.025], [0.001, 0.025]]); };
@@ -77,3 +79,18 @@ const cups = (m, r, h, handle) => (k, { a, b, z }) => { const n = Math.floor((b 
 const wine = (k, { a, b, z }) => { for (const u of cells({ a, b }, 6)) for (const d of [-0.28, -0.68]) k.lathe('crystal', u, d, z, [[0.001, 0], [0.12, 0], [0.12, 0.012], [0.015, 0.03], [0.015, 0.3], [0.13, 0.42], [0.11, 0.68], [0.1, 0.68], [0.12, 0.43], [0.001, 0.33]]); };
 export const drinks = (k, r) => (r.i === 0 ? cups('porcelain', 0.15, 0.32, true) : r.i === 1 ? cups('crystal', 0.13, 0.42) : cups('crystal', 0.14, 0.5))(k, r);
 export const table = (k, r) => { if (r.i === 0) { const { a, b, z } = r; for (const u of [a + 0.45, b - 0.45]) bowls(k, 'porcelain', u, -0.5, z, 3, 0.38, 0.28); bowls(k, 'crock', (a + b) / 2, -0.5, z, 4, 0.28, 0.2); } else wine(k, r); };
+
+// ---- Prep kitchen, the top drawer by the kitchen's doorway ----
+// Charging for 3 iPads, 5 iPhones and 5 watches, sized for the biggest ones: 11.1" x 8.5" and 6.4" x 3.1". A tray is left for earbuds, a battery and spare cables.
+// The outlet at the back is 13" x 4.6" x 2.5", after Docking Drawer's Blade Duo. Two chargers with many USB ports plug into it.
+export const charging = (k, { a, b, z, back }) => {
+  const mid = (a + b) / 2, plugs = back + 0.21; k.put('charcoal', mid - 0.54, mid + 0.54, back, plugs, z, z + 0.387); for (const u of [-0.3, 0.3]) k.put('pearl', mid + u - 0.16, mid + u + 0.16, plugs, plugs + 0.006, z + 0.09, z + 0.3);
+  for (const u of [-0.3, 0.3]) k.round('pearl', mid + u - 0.14, mid + u + 0.14, plugs + 0.01, plugs + 0.22, z + 0.02, z + 0.27, 0.02);
+  const cable = (u, d) => k.put('pearl', u - 0.008, u + 0.008, plugs + 0.2, d, z + 0.004, z + 0.02), tilt = 0.61, wide = 0.925, long = 0.708; // iPads lie back one behind another
+  for (let i = 0; i < 3; i++) { const u = a + 0.03 + wide / 2, d = -0.44 - i * 0.12; k.put('board', a + 0.02, a + 0.04 + wide, d - 0.01, d + 0.012, z, z + 0.075); for (const [m, t, lift] of [['metal', 0.02, 0], ['blackGlass', 0.004, 0.012]]) k.mount(m, new THREE.BoxGeometry(wide - lift * 2, t, long - lift * 2).rotateX(tilt), u, d - 0.02 - (Math.cos(tilt) * long) / 2 + lift * Math.sin(tilt), z + 0.03 + (Math.sin(tilt) * long) / 2 + lift * Math.cos(tilt)); cable(a + 0.3 + i * 0.15, d - 0.5); }
+  const p = a + 0.1 + wide; for (let i = 0; i <= 5; i++) k.put('board', p + i * 0.115 - 0.008, p + i * 0.115 + 0.008, -1.02, -0.46, z, z + 0.17); // iPhones stand on edge
+  for (const [i, m] of ['charcoal', 'pearl', 'denim', 'rust', 'sage'].entries()) { const u = p + (i + 0.5) * 0.115; k.round(m, u - 0.022, u + 0.012, -1.01, -0.475, z + 0.01, z + 0.267, 0.012); k.put('blackGlass', u + 0.012, u + 0.016, -1, -0.485, z + 0.02, z + 0.257); cable(u, -1.01); }
+  for (const [i, m] of ['charcoal', 'orange', 'pearl', 'denim', 'sage'].entries()) { const u = a + 0.12 + i * 0.19; k.lathe('pearl', u, -0.21, z, [[0.001, 0], [0.05, 0], [0.05, 0.03], [0.001, 0.03]]); k.round('charcoal', u - 0.058, u + 0.058, -0.275, -0.145, z + 0.03, z + 0.066, 0.015); for (const [d1, d2] of [[-0.39, -0.27], [-0.15, -0.03]]) k.put(m, u - 0.04, u + 0.04, d1, d2, z + 0.03, z + 0.044); } // watches on their pucks
+  const t = a + 1.06; for (const r of [[t, b - 0.02, -0.4, -0.385], [t, b - 0.02, -0.03, -0.015], [t, t + 0.015, -0.4, -0.015], [b - 0.035, b - 0.02, -0.4, -0.015]]) k.put('board', ...r, z, z + 0.12);
+  k.round('pearl', t + 0.05, t + 0.24, -0.25, -0.09, z, z + 0.075, 0.03); k.round('charcoal', t + 0.29, t + 0.47, -0.36, -0.06, z, z + 0.05, 0.02); for (let i = 0; i < 3; i++) k.mount('pearl', new THREE.TorusGeometry(0.075 - i * 0.008, 0.008, 5, 18).rotateX(Math.PI / 2), b - 0.13, -0.2, z + 0.01 + i * 0.015);
+};
