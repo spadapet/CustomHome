@@ -823,16 +823,39 @@ covers the walls of the kitchen from counter to ceiling.
 **Kitchen** (x 26.17 to 38.75, y 0.91 to 19.34)
 
 - **Sink wall**, rear: counter x 30.13 to 38.75, front at y 2.93. A 3 ft apron sink is centered under the window at x 34.875. Dish drawers (24") are to
-  its right, drawers and a door to its left. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
+  its right, an 18" pull-out with two bins, for trash and recycling, to its left, and then 18" of drawers. The 4 1/2" left in the corner past the dish drawers is a filler; 6" or more would get a pull-out for dish towels. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
   window at 6.15 ft.
-- **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep, three banks of three drawers. 36" cooktop centered at y 11.17, plaster hood
+- **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for oils and spices, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" cooktop centered at y 11.17, plaster hood
   4 ft wide and 1.75 ft deep, its bottom at 5.75 ft. Uppers on both sides of the hood. Doorways on both sides of
   this run: y 3.34 to 6 to the prep kitchen and y 16.34 to 19 to the mud room.
 - **Tall cabinets**, on the wall across from the sink: x 29.75 to 38.75, front at y 19.5, 9 ft wide. Freezer, refrigerator, then ovens by the mud room (freezer and
   refrigerator 36" each, behind oak panels to 7 ft). Steam oven with its top at 42.3", speed oven above
   with its top at 62.2", a drawer below.
-- **Island:** x 27.59 to 31.59, y 7.19 to 15.19 (4 by 8 ft). Quartz top that runs down both ends. Drawers face the cooktop, a
+- **Island:** x 27.59 to 31.59, y 7.19 to 15.19 (4 by 8 ft). Quartz top that runs down both ends. Three 30" banks of drawers, 24" deep, face the cooktop, with a 1/2" filler at each end; a
   1.2 ft overhang with four leather stools faces the family room, at y 8.34, 10.24, 12.14 and 14.04. About 5 ft aisles.
+- **What goes where**, for cooking and eating with 8 (`cookware.js`; drawers from the top down). It shows when they are opened during a walk:
+
+  | Cabinet | Holds |
+  | --- | --- |
+  | Drawers at the dining end of the sink wall | Flatware; foil, wraps and bags; dish towels |
+  | 18" pull-out left of the sink | Trash in front, recycling behind it, about 35 quarts each |
+  | Under the sink | Cleaning supplies |
+  | Corner right of the dish drawers | Hanging dish towels |
+  | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
+  | 15" pull-out left of the cooktop | Oils and vinegars low, two levels of spices over them |
+  | 36" drawers under the cooktop | Turners and tongs (shallow); six frying pans; pots, saucepans and lids |
+  | 15" pull-out right of the cooktop | Cutting boards, sheet pans, racks and muffin tins on edge, in nine slots |
+  | 24" drawers, oven end of the cooktop wall | Mitts and trivets; baking dishes; Dutch ovens |
+  | Island, sink end | Napkins and placemats; 24 large and 24 small plates; 40 bowls |
+  | Island, middle | Measuring and baking tools; mixer and scale; flour and sugar canisters |
+  | Island, oven end | Serving tools; serving bowls; platters and slow cooker |
+  | Wall cabinet at the sink end | Mugs and glasses |
+  | Wall cabinet at the oven end | Serving bowls and wine glasses |
+  | Drawer under the ovens | Roasting pan |
+  | Over the ovens | Cake pans |
+  | Over the freezer | Biggest stockpot and canner |
+  | Highest cabinets | What is rarely used |
+
 - **Dining bump-out:** table 6 ft by 3'-4", two chairs on each long side and one at each end, windows on three sides.
 
 **Prep kitchen** (one long room with the pantry shelves across from its counter)

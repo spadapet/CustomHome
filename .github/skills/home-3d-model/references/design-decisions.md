@@ -287,6 +287,9 @@ grids and the tall master bath window.
   refrigerator are behind oak panels, side by side, with the ovens at the mud room's end. The owner wants them always together, so the option to have the ovens in between is gone.
 - **Dining lights** (`chandeliers.js`): the owner asked for a choice of chandeliers and wants hers high, so the bottom of every style is 6'-6" from the floor, 4 ft over the table. The brass bar with shades is still the default. She also asked for a wall lamp on each side of
   the big window; they match the ones beside the fireplace.
+- **Kitchen storage** (`cookware.js`, runs in `kitchen.js`): the owner asked for cabinets that hold everything to cook for 8, with one for trash and recycling and one for "keyboard trays", taken to mean cutting boards and trays, and the appliances left where they are. Every base cabinet is
+  a standard width with a separate filler; the cooktop wall had three odd 38" banks before. Trash is left of the sink with the dish drawers on its right, pots are under the cooktop, trays are on the side toward the ovens, and plates are in island drawers and not up high.
+  The drawer under the cooktop is only 3" deep: Miele's sheet for the KM 7745 asks for 3" above a drawer's upper edge when there is no protective base. Double 35 quart bins need a 14 1/2" opening, so 18". Have the cabinet maker confirm both.
 - Dining table 6 ft: two chairs on each long side and one at each end, half
   tucked in, set toward the back wall. Side windows centered.
 - Prep kitchen has no microwave; the owner removed it. A 24" three-drawer base

@@ -115,6 +115,7 @@ commit so the next session starts with the truth.
 | `dormers.js`, `siding.js` | Dormer styles, trim and complete looks; siding pictures |
 | `baseboards.js` | Baseboards, traced from the walls |
 | `kitchen.js`, `cabinets.js`, `hardware.js` | Main kitchen; Shaker fronts; pulls and knobs |
+| `cookware.js` | What is kept in each of the kitchen's drawers and cabinets |
 | `appliances.js` | Insides of open appliances, and the ways they open |
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
 | `chandeliers.js` | Styles of the light over the dining table, and the wall lamps beside the window |

@@ -27,8 +27,8 @@ export function fronts(B, G, style, { put: draw, mount: set, round, fine, at, up
     put('oak', u1 + T, u2 - T, -deep, T - deep, z1, top); put('oak', u1 + T, u2 - T, T - deep, -0.004, z1, z1 + T); put('oak', u1 + T, u2 - T, T - deep, -0.004, top - T, top);
     put('gap', u1 + T, u2 - T, -0.004, 0.004, z1, z1 + T); put('gap', u1 + T, u2 - T, -0.004, 0.004, z2 - T, z2);
   };
-  // Dishes or folded towels on one shelf.
-  const lathe = (m, u, d, z, pts) => mount(m, lathed(pts, 18), u, d, z, true);
+  // Dishes or folded towels on one shelf, unless a cabinet says what it `holds`: a drawing from `cookware.js`.
+  const lathe = (m, u, d, z, pts) => mount(m, lathed(pts, 18), u, d, z, true), stock = { put, lathe, round: (m, u1, u2, d1, d2, z1, z2, r) => put(m, u1, u2, d1, d2, z1, z2, round, r) };
   const dishes = (a, b, z, tall, r) => {
     const d = -Math.min(deep / 2, 0.62);
     if (fill === 'linens') { for (let u = a + 0.08; u + 0.8 < b; u += 0.92) for (let i = 0, n = 2 + Math.floor(r() * 4), m = ['cream', 'linen', 'couch', 'moss', 'denim'][Math.floor(r() * 5)]; i < n && i * 0.13 < tall - 0.3; i++) put(m, u, u + 0.8, d - 0.4, d + 0.36, z + i * 0.13, z + i * 0.13 + 0.125, round, 0.045); return; }
@@ -57,11 +57,11 @@ export function fronts(B, G, style, { put: draw, mount: set, round, fine, at, up
     gap(u1, u2, z1, z2) { if (!B.walk) put('gap', u1, u2, 0, 0.004, z1, z2); },
     // `hang` is the height of the pulls: near the top of base doors, near the bottom of wall doors. Under a sink the cabinet stops at `top`.
     // `bin` puts a trash can on the door with its hinges on that side, 1 for `u1` and -1 for `u2`.
-    doors(u1, u2, z1, z2, hang, n = 2, top, bin = 0) {
+    doors(u1, u2, z1, z2, hang, n = 2, top, bin = 0, holds = null) {
       const w = (u2 - u1) / n; note(u1, u2, z1, z2, { doors: n, sink: top !== undefined, bin: !!bin });
       if (B.walk) {
         hollow(u1, u2, z1, z2, top); const high = (top ?? z2) - z1 - 2 * T, rows = top ? 1 : Math.max(1, Math.round(high / 1.2)), r = dice(Math.round(1000 * Math.abs(at(u1, 0)[0] * 3 + at(u1, 0)[1] * 7 + z1)) + 17);
-        for (let i = 0; i < rows; i++) { const z = z1 + T + (i * high) / rows; if (i) put('oak', u1 + T, u2 - T, T - deep, -0.1, z - T, z); if (!top) dishes(u1 + T, u2 - T, z + 0.002, high / rows, r); }
+        for (let i = 0; i < rows; i++) { const z = z1 + T + (i * high) / rows; if (i) put('oak', u1 + T, u2 - T, T - deep, -0.1, z - T, z); if (holds) holds(stock, { a: u1 + T, b: u2 - T, z: z + 0.002, h: high / rows - T, back: T - deep, i }); else if (!top) dishes(u1 + T, u2 - T, z + 0.002, high / rows, r); }
       }
       B.pair(() => { if (n === 1) return door(u1, u2, z1, z2, hang, bin || 1, !!bin); door(u1, u1 + w, z1, z2, hang, 1, bin === 1); door(u1 + w, u2, z1, z2, hang, -1, bin === -1); });
     },
@@ -75,13 +75,20 @@ export function fronts(B, G, style, { put: draw, mount: set, round, fine, at, up
     },
     // One door with its hinges on the far side.
     door(u1, u2, z1, z2, hang) { note(u1, u2, z1, z2, { doors: 1 }); if (B.walk) hollow(u1, u2, z1, z2); door(u1, u2, z1, z2, hang, -1); },
-    // `pulls` is how many each front has, one above the other.
-    drawers(u1, u2, zs, pulls = 1) {
+    // A tall front that slides out with a frame behind it, for bins, bottles or trays. Its pull lines up with those of the top drawers beside it.
+    pullOut(u1, u2, z1, z2, grip, holds) {
+      note(u1, u2, z1, z2, { pullOut: true }); if (B.walk) hollow(u1, u2, z1, z2);
+      B.leaf({ move: out.map((v) => v * Math.min(1.6, deep * 0.82)) }, false, () => { front(u1, u2, z1, z2); fit.drawer(u1, u2, grip, z2); if (B.walk) holds(stock, { a: u1 + 0.08, b: u2 - 0.08, z: z1 + 0.1, h: z2 - z1 - 0.2, back: 0.08 - deep }); });
+    },
+    // Plain strip that closes what is left beside a standard cabinet.
+    filler(u1, u2, z1, z2) { if (u2 - u1 > 0.01) put('oak', u1, u2, 0, FACE - 0.01, z1, z2); },
+    // `pulls` is how many each front has, one above the other. `holds` has what is in each, from the bottom, and `low` the tops of the ones that must stay shallow.
+    drawers(u1, u2, zs, pulls = 1, { holds = [], low = [] } = {}) {
       note(u1, u2, zs[0], zs.at(-1), { drawers: zs.length - 1 });
       if (B.walk) { hollow(u1, u2, zs[0], zs.at(-1)); for (const z of zs.slice(1, -1)) put('gap', u1 + T, u2 - T, -0.004, 0.004, z - T / 2, z + T / 2); }
       for (let i = 0; i < zs.length - 1; i++) B.leaf({ move: out.map((v) => v * Math.min(1.5, deep * 0.8)) }, false, () => {
         front(u1, u2, zs[i], zs[i + 1], !!finish); const low = zs[i] + GAP, step = (zs[i + 1] - GAP - low) / pulls; for (let k = 0; k < pulls; k++) { fit.drawer(u1, u2, low + k * step, low + (k + 1) * step); if (k) put('gap', u1 + GAP, u2 - GAP, FACE, FACE + 0.001, low + k * step - 0.004, low + k * step + 0.004); } if (!B.walk) return;
-        const a = u1 + 0.09, b = u2 - 0.09, z = zs[i] + 0.08, h = zs[i + 1] - 0.14, back = 0.08 - deep; put('oak', a, b, back, -0.001, z, z + 0.03); put('oak', a, b, back, back + 0.04, z, h); for (const e of [a, b - 0.04]) put('oak', e, e + 0.04, back, -0.001, z, h);
+        const a = u1 + 0.09, b = u2 - 0.09, z = zs[i] + 0.08, h = low[i] ?? zs[i + 1] - 0.14, back = 0.08 - deep; put('oak', a, b, back, -0.001, z, z + 0.03); put('oak', a, b, back, back + 0.04, z, h); for (const e of [a, b - 0.04]) put('oak', e, e + 0.04, back, -0.001, z, h); holds[i]?.(stock, { a: a + 0.04, b: b - 0.04, z: z + 0.032, h: zs[i + 1] - z - 0.06, back: back + 0.04 });
       });
     },
   };

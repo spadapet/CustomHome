@@ -316,3 +316,26 @@ test('The pantry shelves span the whole straight wall, the cleaning things fit b
   const [upright, mop, broom] = tools(10);
   assert.ok(mop - upright >= 0.975 + 0.08 && broom - mop >= 0.95 + 0.08 && broom + 0.45 <= 10 - 0.16);
 });
+
+test('The kitchen is made of standard cabinets at every width, with trash and recycling beside the sink, pots under the cooktop and trays next to it', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const chosen of [{}, { mud: 78, dine: 6 }, { mud: 78, dine: 6, fridgePair: true, undermount: true }, { mud: 84 }, { dine: 12 }, { mud: 96, dine: 36 }]) {
+    const { notes } = measure(chosen).rooms.find(({ name }) => name === 'Kitchen'), at = JSON.stringify(chosen);
+    const base = notes.filter(({ kind, z1, z2, w }) => kind === 'cabinet' && z1 < 1 && z2 > 2 && z2 < 3), counter = base.filter(({ w }) => w); assert.ok(counter.length >= 11, at);
+    for (const { w } of base) assert.ok(Math.abs(w * 4 - Math.round(w * 4)) < 1e-6 && w >= 0.5 && w <= 3, `${at}: a cabinet ${w * 12} inches wide`);
+    const row = (test, k) => base.filter(test).sort((p, q) => p.at[k] - q.at[k]), sinkWall = row(({ at: [, y] }) => y < 3.5, 0), i = sinkWall.findIndex(({ sink }) => sink), trash = sinkWall[i - 1];
+    assert.ok(trash.pullOut && trash.w === 1.5 && Math.abs(sinkWall[i].at[0] - trash.at[0] - 2.25) < 0.01, `${at}: 18 inches for two bins, right beside the sink`);
+    const x = Math.max(...base.filter((n) => n.at[1] > 5).map((n) => n.at[0])), cooking = row((n) => n.at[0] > x - 0.05 && n.at[1] > 5, 1); assert.deepEqual(cooking.map(({ w }) => w * 12), [24, 15, 36, 15, 24], at); assert.deepEqual(cooking.map((n) => !!n.pullOut), [false, true, false, true, false]);
+  }
+});
+
+test('What is kept in each kitchen drawer fits in it when it is closed', options, async () => {
+  const holds = await load('cookware.js'), drawer = (w) => ({ a: 0.13, b: w - 0.13, z: 0, back: -1.86 }), pullOut = (w) => ({ a: 0.08, b: w - 0.08, z: 0, h: 2.3, back: -1.89 }), DEEP = 0.83, TOP = 0.35;
+  const kept = { towels: [1.5, DEEP], wraps: [1.5, DEEP], flatware: [1.5, TOP], leftovers: [2, DEEP], mixing: [2, DEEP], knives: [2, TOP], pots: [3, DEEP], fryingPans: [3, DEEP], turners: [3, 0.17], dutchOvens: [2, DEEP], bakingDishes: [2, DEEP], mitts: [2, TOP], eatingBowls: [2.5, DEEP], plates: [2.5, DEEP], placemats: [2.5, TOP], canisters: [2.5, DEEP], mixers: [2.5, DEEP], baking: [2.5, TOP], platters: [2.5, DEEP], servingBowls: [2.5, DEEP], servers: [2.5, TOP], roaster: [2.75, DEEP], bins: [1.5], cloths: [0.5], spices: [1.25], trays: [1.25] };
+  for (const [name, [w, h]] of Object.entries(kept)) {
+    const space = h ? { ...drawer(w), h } : pullOut(w), low = [9, 9, 9], high = [-9, -9, -9], see = (...points) => points.forEach((p) => p.forEach((v, i) => { low[i] = Math.min(low[i], v); high[i] = Math.max(high[i], v); }));
+    const put = (m, u1, u2, d1, d2, z1, z2) => { assert.ok(u2 > u1 && d2 > d1 && z2 > z1, `${name}: a box turned inside out`); see([u1, d1, z1], [u2, d2, z2]); };
+    holds[name]({ put, round: put, lathe: (m, u, d, z, pts) => pts.forEach(([r, y]) => see([u - r, d - r, z + y], [u + r, d + r, z + y])) }, space);
+    assert.ok(low[0] > space.a - 0.03 && high[0] < space.b + 0.03 && low[1] > space.back - 0.03 && high[1] < 0.001 && low[2] >= -0.001 && high[2] < space.h, `${name} does not fit: ${low.map((v) => v.toFixed(2))} to ${high.map((v) => v.toFixed(2))} in ${JSON.stringify(space)}`);
+  }
+});
