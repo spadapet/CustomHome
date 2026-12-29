@@ -110,9 +110,9 @@ anything under "Removed or rejected".
   with the 12.28.26 set he said to keep the drawn ones and delete that. The flat elevations leave them out.
 - **Front porch height:** 6" below the front door, as drawn. The owner called an earlier sill, 3 1/2" up, a trip hazard, so the `flushPorch` option keeps his level one,
   1/2" below the sill with a metal threshold in between.
-- **Porch floors:** exposed aggregate concrete with cut joints, as in the owner's photo of a driveway, on top of the front porch and on the whole back patio with its
-  steps. It has the color of the pavers, as he asked after seeing it gray, and one setting colors both. The paths stay pavers right up to it. The `pebblePorch` option, off by default, asked for by the owner,
-  makes the front porch's base and steps aggregate too. `poured` in `house.js` draws it with its joints; on the front porch one is in the middle of the front door (`CUTS`).
+- **Porch floors:** exposed aggregate concrete with cut joints, as in the owner's photo of a driveway, on top of the front porch, on its steps and on the whole back patio with its
+  steps. The front steps were pavers until the owner asked for them to match the porch. It has the color of the pavers, as he asked after seeing it gray, and one setting colors both. The paths stay pavers right up to it. The `pebblePorch` option, off by default, asked for by the owner,
+  makes the front porch's base aggregate too. `poured` in `house.js` draws it with its joints; on the front porch one is in the middle of the front door (`CUTS`).
 - **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
   door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
   (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.

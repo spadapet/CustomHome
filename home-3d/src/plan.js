@@ -48,7 +48,7 @@ export const OPTIONS = [
   { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
-  { id: 'pebblePorch', level: 'all', title: 'Whole front porch and steps in aggregate', at: [14, 57, -0.8], from: [8, 73, 6] },
+  { id: 'pebblePorch', level: 'all', title: 'Front porch base in aggregate', at: [14, 57, -0.8], from: [8, 73, 6] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'noSpouts', level: 'all', title: 'Gutters without downspouts', at: [30, 0, 9], from: [22, -40, 16] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },

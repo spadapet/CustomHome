@@ -168,7 +168,7 @@ Switches in the panel:
 | `plainFront` | No front windows in the loft and mechanical room | off |
 | `wrapWalk` | Walkway around the front porch | on |
 | `flushPorch` | Front porch level with the front door | off |
-| `pebblePorch` | Whole front porch and steps in aggregate | off |
+| `pebblePorch` | Front porch base in aggregate | off |
 | `deck` | Deck above the garage | off |
 | `noSpouts` | Gutters without downspouts | off |
 | `undermount` | Undermount kitchen sink | off |
@@ -189,7 +189,7 @@ What they do beyond the walls in section 9:
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
-- **`pebblePorch`** makes the front porch's base and all its steps the same aggregate concrete as its top. The walks stay pavers.
+- **`pebblePorch`** makes the front porch's base the same aggregate concrete as its top and steps. The walks stay pavers.
 - **`deck`** puts a concrete deck above the garage (section 12).
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.
@@ -720,7 +720,7 @@ gables. Downspouts are 3" by 4" and stay tight to a wall. The `noSpouts` option 
 
 - The slab, 3" thick at its edge, is exposed aggregate concrete: small pebbles in lighter and darker tones of the
   `walk` color. Joints about 3/8" wide are cut across it every 5.5 ft, one in the middle of the front door (x 16.585). The
-  steps and walks are pavers and the base is stone, in the same color, unless `pebblePorch` is on.
+  steps are the same aggregate. The walks are pavers and the base is stone, in the same color; `pebblePorch` makes the base aggregate too.
 - Steps standing out from the porch, x 11.93 to 21.24, which is as far as the outer edges of the middle columns: two treads out to y 58.96 and three equal risers.
 - Four stone columns at x 1, 12.58, 20.58 and 31.92, y 55.9. The middle two frame the door. Their rounded stones are of mixed sizes, on a plain foot and
   under a slim cap, and the porch's base has the same stone.

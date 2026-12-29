@@ -258,7 +258,7 @@ function poured(B, g, x1, x2, y1, y2, z1, z2, xs = [], ys = []) {
   for (const x of cx) B.box(g, 'concreteCut', x - r, x + r, y1 + 0.008, y2 - 0.008, z1, low);
 }
 
-// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. The front steps stand out from the porch. With `whole`, its base and steps are aggregate like its top.
+// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. The front steps stand out from the porch. The steps are aggregate like its top, and with `whole` its base is too.
 function yard(B, P, wrap, size, whole) {
   const [cut, side] = notch(size), [upper, lower] = treads(P.porch), under = P.porch - 0.34;
   B.box('base', 'drive', ...DRIVE, 47, STREET.walk[0], GRADE - 0.3, GRADE + 0.08);
@@ -274,7 +274,7 @@ function yard(B, P, wrap, size, whole) {
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The plan shows the front steps and the elevations don't, so those are left out of the flat elevations.
   const base = (x1, x2, y2 = 57, y1 = 52) => (whole ? poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, under, CUTS) : stonework(B, 'site', x1, x2, y1, y2, GRADE - 0.1, under, true)), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
-  const paving = whole ? 'concretePebble' : 'walk', step = (y1, y2, z) => B.box('base', paving, a, b, y1, y2, GRADE - 0.3, z);
+  const paving = 'concretePebble', step = (y1, y2, z) => B.box('base', paving, a, b, y1, y2, GRADE - 0.3, z);
   const front = (x, edge) => { base(x, 32.91); slab(edge, 33.03); };
   if (wrap) front(0, -0.12); else {
     front(cut, cut - 0.06); base(0, cut, 57, side); slab(-0.12, cut - 0.06, 57.12, side - 0.06);
