@@ -167,7 +167,7 @@ function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
     for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) if (jamb || o.kind !== 'hatch') casing((p, q, r, u, z, y, mat = 'casing') => {
       const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
       axis === 'x' ? B.box(group, mat, p, q, d, e, z, y) : B.box(group, mat, d, e, p, q, z, y);
-    }, o, jamb, base, { sill: o.kind === 'hatch' && 'low' }); // its board goes below the sill, since the garage's floor is lower
+    }, o, jamb, base, o.kind === 'hatch' && 'low'); // its board goes below the sill, since the garage's floor is lower
   }
 }
 
