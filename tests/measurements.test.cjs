@@ -269,7 +269,7 @@ test('The guest shower has a slim bench across its rear end, clear of the glass,
   const points = mat => house.groups.furn.children.filter(({ name }) => name === `guest room: ${mat}`).flatMap(({ geometry: { attributes: { position: p } }, position: o }) => Array.from({ length: p.count }, (_, i) => [p.getX(i) + o.x + CX, p.getZ(i) + o.z + CY, p.getY(i) + o.y])).filter(([x, y]) => x > 19.9 && x < 23.1 && y > 29.2 && y < 34.5);
   const top = points('quartz').filter(([, , z]) => z > 1.4 && z < 1.55), reach = k => [Math.min(...top.map(p => p[k])), Math.max(...top.map(p => p[k]))];
   assert.ok(top.length && reach(0)[0] < 20.01 && reach(0)[1] > 22.99, 'all the way across'); assert.ok(reach(1)[0] < 29.26 && reach(1)[1] > 30.2 && reach(1)[1] < 30.5, 'about a foot deep, behind the tiled part of the right side');
-  const controls = points('bronze').filter(([x, , z]) => x < 20.5 && z > 2 && z < 6); assert.ok(controls.length && controls.every(([, y]) => y < 31 || (y > 31.4 && y < 32.6)), 'on the left wall, within reach of the bench, and the bottle shelf past them');
+  const controls = points('bronze').filter(([x, , z]) => x < 20.5 && z > 2 && z < 6); assert.ok(controls.length && controls.every(([, y]) => y < 31 || (y > 31.4 && y < 32.6)), 'on the left wall, within reach of the bench, and the loofah hook past them');
   for (const bottle of ['amber', 'pearl', 'sage']) assert.ok(points(bottle).some(([x, y]) => x < 20.4 && Math.abs(y - 32) < 0.6), `no ${bottle} bottle on the left wall`);
   assert.ok(!points('bronze').some(([, y, z]) => y > 34 && z > 2 && z < 6.5), 'nothing is left under the head');
 });
@@ -346,5 +346,20 @@ test('The dish rack stands right of the sink, and the caddy for the sponge and b
     const caddies = measure(chosen).notes.filter(({ kind }) => kind === 'caddy'), [{ x, y, sink, faucet }] = caddies;
     assert.equal(caddies.length, 1); assert.ok(y[0] > 0.95 && y[1] < sink && x[0] - faucet > 0.4 && x[1] - faucet < 1.5);
     const [rack] = measure(chosen).notes.filter(({ kind }) => kind === 'dishRack'), wall = 39.25; assert.ok(rack.x[0] - faucet > 1.5 && wall - rack.x[1] > 0.5 && rack.y[0] > y[1] && rack.y[1] < 3 && rack.lip - faucet < (chosen.undermount ? 1.3 : 1.41), 'the dish rack stands right of the sink, drains into it and is clear of the towels on the wall'); // the kitchen is measured before it slides with the mud room's wall
+  }
+});
+
+test('Every shower has a niche for its bottles set into an inside wall, and the other side of that wall is closed', options, async () => {
+  const [THREE, { createHouse, defaults }, { measure }, { NICHE }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'measure.mjs', 'plan.js'].map(load));
+  for (const chosen of [{}, { deepBed2: true, flipLaundry: true, guestLong: true, mud: 78, sideEgress: true }]) {
+    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })); house.update({ ...defaults(), ...chosen }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
+    const showers = measure(chosen).rooms.filter(({ notes }) => notes.some(({ kind }) => kind === 'shower')); assert.equal(showers.length, 6);
+    for (const { name, notes } of showers) {
+      const niches = notes.filter(({ kind }) => kind === 'niche'), [{ floor, at, into, up }] = niches; assert.equal(niches.length, 1, name);
+      const level = +(/\d/.exec(floor)?.[0] ?? 1), walls = [`f${level}`, floor].flatMap((g) => house.groups[g].children), l = Math.hypot(into[0] - at[0], into[1] - at[1]), dir = new THREE.Vector3((into[0] - at[0]) / l, 0, (into[1] - at[1]) / l);
+      const from = (d, z) => new THREE.Vector3(at[0] - 28 + dir.x * d, z, at[1] - 26 + dir.z * d), hit = (d, z, way) => new THREE.Raycaster(from(d, z), dir.clone().multiplyScalar(way), 0, 1.5).intersectObjects(walls, false)[0];
+      const inside = hit(0, up, 1), beside = hit(0, up + 0.4, 1); assert.ok(inside.distance > 0.2 + NICHE.deep - 0.03 && inside.distance < 0.2 + NICHE.deep, `${name}: ${inside.distance.toFixed(2)} ft to the back of the niche`); assert.ok(beside.distance < 0.18 && beside.object.name.endsWith('wallTile'), `${name}: no tile over the niche`);
+      const behind = hit(1, up, -1); assert.ok(behind && Math.abs(1 - behind.distance - 0.61) < 0.03, `${name}: a hole through the wall`);
+    }
   }
 });

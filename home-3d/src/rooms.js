@@ -98,7 +98,6 @@ function first(B, F, P, o) {
   B.section('kids study', [m], () => {
     for (const [x, kid, k] of [[24.85, 'rust', 1], [28.95, 'moss', -1]]) { F.desk(x, 28.84, REAR, 3.94, 2.1, { m: 'board', leg: 'casing', drawers: k }); F.deskChair(x, 26.05, FRONT, kid); }
     F.bookcase(32, 23.9, LEFT, { w: 2.5, d: 1, h: 6, rows: 5, m: 'board', back: 'casing', seed: 4 });
-    const b = spot(20, 27.2, RIGHT); b.round('board', -1.5, 1.5, 0.01, 0.1, 2, 4.5, 0.02); b.pic('chalk', -1.4, 1.4, 0.105, 2.1, 4.4); b.box('board', -1.4, 1.4, 0.08, 0.3, 2.0, 2.06); for (const [u, m2] of [[-0.6, 'pearl'], [-0.3, 'rust'], [0.1, 'pearl']]) b.beam(m2, [u, 0.2, 2.085], [u + 0.22, 0.2, 2.085], 0.04);
     const r = spot(26.6 - m / 2, 23.75); B.item('beanbag', () => B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24)));
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
@@ -233,7 +232,7 @@ function second(B, F, P, o) {
   B.section('master bath and bath 2', [o.hardware, push], () => {
     F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.45, 6.95); // full length, on the toilet room's wall
     steamShower(B, F); tub(F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
-    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
+    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 
   // The counter and machines stand along the rear wall. `r` turns a span of the house into one along that wall.

@@ -224,14 +224,6 @@ const wallTile = (col, grout) => canvas(1024, 1024, (g, w, h) => {
   for (let r = 0; r < 20; r++) for (let c = 0; c < 6; c++) { g.fillStyle = shade(col, 0.9 + rnd() * 0.14); g.fillRect(c * cw + 1.5, r * rh + 1.5, cw - 3, rh - 3); }
 });
 const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back; g.fillRect(0, 0, w, h); g.fillStyle = '#f3f3f0'; g.font = `600 ${h * 0.42}px "Segoe UI", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2, w * 0.94); });
-// The kids' blackboard.
-const chalk = (g, w, h) => {
-  g.fillStyle = '#2b302d'; g.fillRect(0, 0, w, h); g.globalAlpha = 0.06; g.fillStyle = '#ffffff'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(rnd() * w, rnd() * h, w * 0.2, h * 0.07, rnd(), 0, 7); g.fill(); }
-  g.globalAlpha = 0.85; g.lineWidth = w * 0.009; g.lineCap = 'round'; const line = (c, ...p) => { g.strokeStyle = c; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x * w, y * h)); g.stroke(); };
-  const c = '#f3efe2', y = '#eacb7a'; line(c, [0.14, 0.86], [0.14, 0.55], [0.42, 0.55], [0.42, 0.86], [0.14, 0.86]); line('#d99a80', [0.09, 0.57], [0.28, 0.33], [0.47, 0.57]); line(c, [0.24, 0.86], [0.24, 0.68], [0.32, 0.68], [0.32, 0.86]); line('#a9c08d', [0.04, 0.87], [0.95, 0.87]);
-  g.strokeStyle = y; g.beginPath(); g.arc(w * 0.8, h * 0.24, w * 0.06, 0, 7); g.stroke(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r = w / h; line(y, [0.8 + Math.cos(a) * 0.08, 0.24 + Math.sin(a) * 0.08 * r], [0.8 + Math.cos(a) * 0.115, 0.24 + Math.sin(a) * 0.115 * r]); }
-  g.fillStyle = c; g.font = `${h * 0.2}px "Segoe Print", "Comic Sans MS", cursive`; g.fillText('a b c', w * 0.53, h * 0.68);
-};
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55), SHINY_TINT = new THREE.Color().setRGB(1.48, 1.59, 1.78); // the full tint turns pale paint blue in the kitchen, and metal and glaze blue outside
@@ -302,7 +294,6 @@ export function createMaterials(aniso, env) {
     wallTile: mapped('#ffffff', '#ffffff', wallTile('#e9e0cf', '#cfc4b0'), [5, 5], { roughness: 0.35 }), showerFloor: mapped('#c2b59d', '#c2b59d', tile('#c2b59d', 8), [2, 2], { roughness: 0.6 }),
   });
   M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off
-  M.chalk = mapped('#ffffff', '#ffffff', canvas(512, 427, chalk), [1, 1], { roughness: 0.9 });
   const poured = tex(pebbles(), [4, 4], aniso); M.concretePebble = std({ map: poured, roughness: 0.95 }); M.concreteCut = std({ map: poured, roughness: 1 }); // the porches and the joints cut in them
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
   // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.

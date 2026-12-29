@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, BAND, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, HEARTH, DRIVE, STREET } from './plan.js';
+import { NICHE, buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, BAND, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
@@ -158,9 +158,10 @@ function exterior(B, group, w, base, z1, z2) {
 
 const slanted = (B, { pin, degrees }, draw) => B.swing(pin, [1, 0], [0, -1], degrees, draw);
 
-function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
+function interior(B, group, [axis, c1, c2, a, b, ops = [], niches = []], base) {
   const lifted = ops.map((o) => ({ ...o, s: o.s + base, h: o.h + base }));
-  wall(B, group, 'plaster', axis, c1, c2, a, b, base, base + CEIL, lifted);
+  const set = niches.map((o) => ({ ...o, s: o.s + base, h: o.h + base })); wall(B, group, 'plaster', axis, c1, c2, a, b, base, base + CEIL, [...lifted, ...set]);
+  for (const { a: p, b: q, s, h, side } of set) { const [d, e] = side ? [c1, c2 - NICHE.deep] : [c1 + NICHE.deep, c2]; axis === 'x' ? B.box(group, 'plaster', p, q, d, e, s, h) : B.box(group, 'plaster', d, e, p, q, s, h); }
   const cap = 'cap' + group[1];
   axis === 'x' ? B.box(cap, 'cap', a, b, c1, c2, base + CEIL, base + CEIL + 0.03) : B.box(cap, 'cap', c1, c2, a, b, base + CEIL, base + CEIL + 0.03);
   for (const o of lifted) {

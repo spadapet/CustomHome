@@ -53,6 +53,11 @@ export const OPTIONS = [
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
 ];
 
+// A niche for bottles in a shower's wall: how wide it is, its bottom and top above the floor, and how deep. It fits between two studs of an inside wall and leaves the other side of that wall closed.
+export const NICHE = { w: 1, low: 3.9, high: 5, deep: 0.3 };
+// An inside wall lists its niches after its openings. `side` is 0 when the niche opens toward the wall's first face, and 1 for the other.
+const niche = (mid, side) => ({ a: mid - NICHE.w / 2, b: mid + NICHE.w / 2, s: NICHE.low, h: NICHE.high, side });
+
 const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, units, s: sill, h: head });
 
 // Bars of Andersen's Colonial pattern, as fractions of a pane's width and height: panes about 16 in wide and 17 in tall, the same in every window and glass door.
@@ -98,7 +103,7 @@ function basement(o, d, dz) {
     ['x', 26.41, 26.74, 4.91, 12.5],
     ['y', 12.1, 12.5, 26.74, 31.25, [door(27.8, 30.47, 'b', 1)]],
     ['x', 31.25, 31.66, 0.92, 12.5],
-    ['y', 7.1, 7.5, 31.66, 40.05, [door(34.2, 36.87, 'a', 1)]],
+    ['y', 7.1, 7.5, 31.66, 40.05, [door(34.2, 36.87, 'a', 1)], [niche(37.68, 0)]],
     ['x', 40.05, 40.46, 0.92, 32, [door(12.31, 15.31, 'a', 1)]],
   ]];
 }
@@ -141,7 +146,7 @@ export function buildPlan(o) {
     ['x', 21.84, 22.42, 29.83 - m, 46.25 - inset],
     ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
     ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
-    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(39.41, 42.08, 'a', 1)]],
+    ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(39.41, 42.08, 'a', 1)], [niche(32, 1)]],
     ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
@@ -185,7 +190,7 @@ export function buildPlan(o) {
     ['y', 18.75, 19.17, 0.91, 4, [door(1.25, 3.25, 'a', 1)]],
     ['y', 24.25, 24.67, 0.91, 7.33, [door(4.08, 6.58, 'b', 1)]],
     ['x', 6.91, 7.33, 24.25, 27.67],
-    ['y', 27.67, 28.09, 0.91, 17.91, [door(7.67, 10.33, 'a', -1)]],
+    ['y', 27.67, 28.09, 0.91, 17.91, [door(7.67, 10.33, 'a', -1)], [niche(16.85, 0)]],
     ['x', 17.5, 17.91, 17, 37.5, [door(29.09, 31.59, 'a', 1), door(33.91, 36.58, 'a', -1)]],
     ['x', 14.25, 14.67, 28.09, 37.5],
     ['y', 33.17, 33.58, 14.67, 17.5],
@@ -193,13 +198,13 @@ export function buildPlan(o) {
     ['y', 37.08, 37.5, 17.5, 32.25, [door(...BY_FRONT, 1)]],
     ['x', 24.83, 25.25, 37.5, 49.67],
     ['y', 49.67, 50.08, rear2 + STUD, 32.25, [door(12.41 - push, 15.08 - push, 'a', 1), door(21.67, 24.17, 'b', -1), door(...BY_FRONT, -1)]],
-    ['x', bath2, bath2 + 0.41, 50.08, 55.08],
+    ['x', bath2, bath2 + 0.41, 50.08, 55.08, [], [niche(53.2, 0)]],
     ['x', mech - 0.41, mech, 50.08, 55.08],
-    ['x', 31.24, 31.66, 0.92, 13.25],
+    ['x', 31.24, 31.66, 0.92, 13.25, [], [niche(8.02, 1)]],
     ['y', 10.42, 10.84, 31.66, 36.67],
     ['y', 12.83, 13.25, 31.24, 36.67, [pair(32.58, 35.58, 1)]],
     ['x', 36.67, 37.08, 0.92, 22.08, [door(1.25, 3.91, 'a', 1), door(14.83, 17.5, 'b', 1), door(18.54, 21.21, 'a', 1)]],
-    ['x', 32.25, 32.66, 22.08, 32.0],
+    ['x', 32.25, 32.66, 22.08, 32.0, [], [niche(23.1, 1)]],
     ['y', 22.08, 22.5, 32.25, 38.08],
     ['x', 37.67, 38.08, 22.08, 32.0, [door(28.58, 31.25, 'b', 1)]],
     ['y', 17.79, 18.2, 37.08, 40.08],

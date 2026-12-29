@@ -947,7 +947,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
   room's outside wall. No towel bar or hook by the shower.
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
-guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The shelf for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. Every shower has a slim stone shelf, 12" x 4", with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
+guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The niche for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. Every shower has a niche set into an inside wall, 12" wide, 13" high and 3 1/2" deep, from 3.9 to 5 ft up and lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
@@ -1037,7 +1037,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Desk | 26.98 to 30.92 | 26.74 to 28.8 | 0 to 3.55 | rear | 3'-11 1/2" x 2'-1", drawers on the left as you face it |
 | Desk chair | 27.95 to 29.96 | 25.05 to 27.1 | 0 to 3.5 | front | moss |
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
-| Blackboard | 20.01 to 20.3 | 25.7 to 28.7 | 2 to 4.5 | right |  |
 | Floor cushion | 26.49 to 28.21 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
 | Bookcase | 28.25 to 29.29 | 19.85 to 22.15 | 0 to 2.6 | left | 2'-3 1/2" wide, 2'-7" high, 2 rows |
 
@@ -1045,7 +1044,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 20 to 23 | 29.25 to 34.25 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (31 to 34.25); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.25; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle shelf at 20, 32 |
+| Shower | 19.7 to 23 | 29.25 to 34.25 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (31 to 34.25); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.25; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle niche at 20, 32 |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel ring | 27.31 to 28.09 | 33.97 to 34.25 | 2.9 to 4.59 | rear | 4'-6" up |
 
@@ -1147,7 +1146,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Vanity | 17.35 to 19.29 | 3.99 to 11.13 | 0 to 7 | right | 7'-1" x 1'-10"; in order from the left as you face it: 12" drawers, 24" sink, 12" drawers, 24" sink, 12" drawers |
 | Mirror | 24.86 to 27.06 | 7.34 to 7.43 | 0.45 to 6.95 | front | 2'-2 1/2" wide, from 0'-5 1/2" to 6'-11 1/2" up |
 | Main shower head, on the end wall | 25.31 to 26.03 | 16.14 to 17.47 | 6.57 to 6.87 | rear |  |
-| Shower handle and bottle shelf | 27.29 to 27.65 | 14.7 to 17.35 | 3.09 to 4.68 | left |  |
+| Shower handle and bottle niche | 27.29 to 27.96 | 14.7 to 17.35 | 3.09 to 5 | left |  |
 | Hand shower on a slide bar, beside the seat | 27.23 to 27.64 | 11.73 to 12.8 | 2.14 to 5.9 | left |  |
 | Steam outlet | 24.13 to 24.47 | 17.4 to 17.47 | 0.62 to 0.88 | rear |  |
 | Steam control | 27.61 to 27.64 | 12.47 to 12.73 | 4.5 to 4.95 | left |  |
@@ -1215,7 +1214,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Vanity, Altair Gavino 36" | 53.16 to 55.08 | 11.1 to 14.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Toilet | 52.88 to 55.06 | 14.74 to 16.26 | 0 to 2.56 | left |  |
-| Shower | 50.08 to 55.08 | 17.57 to 20.57 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07 |
+| Shower | 50.08 to 55.08 | 17.57 to 20.86 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07; bottle niche at 53.2, 20.57 |
 | Towel hook | 50.08 to 50.3 | 15.05 to 15.75 | 2.54 to 5.08 | right | 5'-0" up |
 
 **Bedroom 2 closet**
@@ -1266,7 +1265,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 22.5 to 25.5 | 32.66 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
+| Shower | 22.5 to 25.5 | 32.36 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1275,7 +1274,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 7.42 to 10.42 | 31.66 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
+| Shower | 7.42 to 10.42 | 31.36 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1362,7 +1361,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 1.64 to 3.16 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
-| Shower | 0.92 to 7.1 | 37.1 to 40.05 | 0 to 9 |  | 6'-2" x 2'-11 1/2"; glass: rear; tile: left, right, front; head at 7.1, 38.58 |
+| Shower | 0.92 to 7.4 | 37.1 to 40.05 | 0 to 9 |  | 6'-2" x 2'-11 1/2"; glass: rear; tile: left, right, front; head at 7.1, 38.58 |
 | Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
 
 **Closet under the stairs**

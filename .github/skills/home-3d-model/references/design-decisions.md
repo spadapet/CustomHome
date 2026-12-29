@@ -367,9 +367,10 @@ grids and the tall master bath window.
 - **Guest bath:** the owner asked for a place to sit and a door for the toilet, a pocket door if possible. The wall beside the toilet room is just long enough for a 2'-4" one, which slides to the rear behind the vanity's end, so nothing
   heavy or deep-screwed can go on that wall. The seat was a chair at first, then a built-in stool in the front left corner, which was
   removed. He marked where he wants it: a bench all the way across the rear end, but not a big one, so it is 12" deep. The handle and the hand shower are on the left wall beside it, where he circled,
-  in reach from the bench. The shower head stayed on the front wall. She then had the bottle shelf moved from there to the long left wall, between the handle and the head.
+  in reach from the bench. The shower head stayed on the front wall. She then had the bottle niche moved from there to the long left wall, between the handle and the head.
 - **Floor tile** (`floortile.js`): the owner asked for various tiles to choose from wherever the floor isn't hardwood. One dropdown sets every tiled floor, and each room can have its own. Light gray squares are still the default. Shower floors, wall tile, the basement's vinyl and the garage's concrete are not part of it.
-- **Shower bottles** (`bottleShelf` in `pieces.js`): the owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. Every shower has the same slim stone shelf with a rail, and a hook under it.
+- **Shower bottles** (`bottleNiche` in `pieces.js`, `NICHE` and `niche` in `plan.js`): a niche built into the wall in every shower, 12" wide, 13" high and 3 1/2" deep, lined with the counter's stone. The owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. For a while they stood on a shelf that stuck out, and she
+  rejected that: it has to be inset. The loofah hangs on a hook under the niche. All of them are in inside walls, between studs; Bath 2's moved off the outside wall for that, where it would take the insulation's place.
 - **Wall tile:** in every shower and at the master tub it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
@@ -436,7 +437,7 @@ grids and the tall master bath window.
   2 to 4 have one each. The linen (11"), storage and hall closets have none.
 - **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and mud room, so the storage closets have empty shelves.
 - **No rugs:** the owner had every rug and mat removed from the model, in every room. The floors stay bare.
-- **No pictures on the walls:** the owner had every framed picture removed, in every room. Mirrors, televisions and the kids' blackboard stay.
+- **No pictures on the walls:** the owner had every framed picture removed, in every room. Mirrors and televisions stay. The kids' blackboard stayed at first, and she had it removed later.
 - **No staging:** the owner wants the rooms simple and fast to load. Never add candles, vases, plants, flower pots, table runners, throw pillows, blankets, baskets, books or papers on tables, soap bottles, fruit bowls, cutting boards, utensils or handbags, in any room. Things that show what a place is used for stay: the Christmas tree, furniture, lamps, sleeping pillows, books in bookcases, clothes and shoes in closets, towels on hooks, pantry food, tools, and the gear on the garage shelves he asked for.
 - **Bedroom walk-in closets** (guest, master, bedrooms 2 to 4): shelves 16" deep, as
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
@@ -453,7 +454,7 @@ grids and the tall master bath window.
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
   removed and asked for the couch next to the desk. Both now follow his plan picture: the bed is under the front window with its head at the right wall;
   in Bedroom 4 the desk and love seat share the left wall, in Bedroom 3 they face each other. No bookcases in any bedroom. Closets reach the ceiling.
-- **Kids' study:** two desks and a blackboard.
+- **Kids' study:** two desks. The owner had the blackboard removed.
 - **Loft:** sofa facing the TV with an end table on each side, two swivel chairs facing each other, and the coffee table he drew.
 - **Laundry:** GE front loaders, 28 x 32 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it

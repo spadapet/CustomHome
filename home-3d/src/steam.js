@@ -12,7 +12,7 @@ export function steamShower(B, F) {
   const { spot, valve } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a);
   const end = D1 - 0.06, wx = X1 + HALF, wy = Y1 + HALF, cap = z + CAP;
   F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [STEAM.seat - wy, 1.5], over: TALL - OVER, ceiling: [LOW, TALL], bar: SEATED } });
-  F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.box('wallTile', X2 - 0.03, X2, Y1, Y2, z, z + TALL); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
+  F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => F.box('wallTile', X2 - 0.03, X2, a, b, s, t), Y1, Y2, z, z + TALL, Y2 - 0.65); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
   F.box('wallTile', X1, X2, Y1, wy, z, cap - 0.08); F.box('wallTile', X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
   // The one beside the tub. Its glass is flush with the shower's side, so that no water stands on the cap, and leaves a ledge toward the tub.
@@ -29,10 +29,10 @@ export function steamShower(B, F) {
 
   bar(X1, X1 + 0.07, D1, D2, z + OVER, z + OVER + 0.08); if (B.walk) steamVent(B, false, TALL);
 
-  // The main shower's head is in the middle of the end wall. Its handle and shelf are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
+  // The main shower's head is in the middle of the end wall. Its handle and the bottles' niche are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
   const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, Y2 - 1.6, LEFT);
   r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
-  F.bottleShelf(s, 0.95, 3.9);
+  F.bottleNiche(s, 0.95);
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
   const a = spot(X2, STEAM.seat - 0.6, LEFT);
   F.seatShower(a, ...SEATED, 4.45); valve(a, 0.6, 3.85);
