@@ -100,7 +100,7 @@ commit so the next session starts with the truth.
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `firewood.js` | Firewood rack behind the garage side's gate |
 | `lot.js` | Lawn, lot line, sidewalk and street |
-| `patio.js` | Small table with two chairs, grill, heater and the crate of sandals by the door |
+| `patio.js` | Small table with two chairs, grill, heater and the shoe bench by the door |
 | `garden.js` | Vegetable garden and the walkway around the back corner |
 | `airconditioners.js` | The two air conditioners behind the kitchen |
 | `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |

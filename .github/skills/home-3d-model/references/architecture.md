@@ -7,13 +7,13 @@ Check the source when a number matters; it wins over this page.
 - Constants: `FLOOR2` about 10.27, `CEIL` 9, `PLATE2` about 19.27, `GRADE` -2,
   `GARAGE_FLOOR` -1.9, `PORCHES` -0.5 and `FLUSH` -0.04 (tops of the porches), `HEEL` 0.51 (roof edge above the wall), `BAYS` (how far
   the front gables stand out), `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
-  to 56, front wall y 52, garage front y 47, porch to y 57. `BACK` is the pantry's side of the wall it shares with the garage and mud room; the basement wall below follows it.
+  to 56, front wall y 52, garage front y 47, porch to y 57. `BACK` is the pantry's side of the wall it shares with the garage and mud room, `RECESS` the near side of the garage steps' recess, `HEARTH` the middle of the fireplace.
+  `SKIRT` is the top of the stone base and `BAND` the height of the course of stone on it.
 - `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
   `bay3, bay4, bay5` (front gables), `porch` and `porch0`, `garage`, `living`, `windows` and
-  offsets: `m` is how far the mud room wall moved, `d` the dining room, `sink`
-  the kitchen sink, `dz` is -1 when the dining room is deeper, `push` is 1 when
-  bedroom 2's rear wall is moved back (`deepBed2`), `bath2` is the front wall of its bath, `flip` is true with the
-  laundry on its rear wall (`flipLaundry`) and `mech` is the upstairs mechanical room's rear wall.
+  offsets: `m`, `d`, `sink`, `push` and `inset` are how far the mud room's wall, dining room, kitchen sink,
+  bedroom 2's rear wall and garage door wall stand from the first drawings these files were written for. They are fixed now, but furniture still uses them.
+  `dz` is -1 when the dining room is deeper, `bath2` is the front wall of Bedroom 2's bath and `mech` is the upstairs mechanical room's rear wall.
 - Outside wall: `{ side: N left | S right | E rear | W front, f, a, b, e0, e1,
   skin, bottom, ops }`. `f` is the outer stud face; the stud part goes inward.
 - Inside wall: `[axis, c1, c2, a, b, ops]`. Axis 'x' runs along x from a to b,
@@ -33,8 +33,8 @@ These have their own coordinates. Check them after moving a wall:
 
 - `roofs.js`: the upper roof's blocks (`MAIN`, `MIDDLE`, `WING`) and the low roofs
 - `house.js`: floor slabs and tile, lawn, porch and stairs
-- `kitchen.js`: the openings in its cabinet runs. The kitchen is slid with `right`
-  when the mud room is wider.
+- `kitchen.js`: the openings in its cabinet runs. All of it is slid by `slide`
+  (`-m`), so its numbers are 0.5 ft more than the real ones.
 - `gutters.js`: the eaves, and downspouts placed clear of windows, doors and shrubs
 - `rooms.js` and `living.js`: most furniture
 - `baseboards.js`: `STEPS`, `TILED(P)` (first list is the first floor, second the
@@ -92,9 +92,8 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, plainFront, deepBed2, flipLaundry, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
-  noSpouts, undermount, fridgePair, guestSuite, guestLong, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
-  One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
+- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, plainFront, wrapWalk, flushPorch, pebblePorch, deck,
+  noSpouts, undermount, fridgePair, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass
   the height limit they bend at `knee`, and a 3:12 top goes on to the ridge at the limit. The wing over the garage has its own lower ridge. `frontGable` draws
@@ -107,7 +106,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   not redraw. The porch, garage, dining room and other low roofs keep their own
   slopes. `house.ridge` then moves the height marks and the camera.
 - Outside materials: `options.siding` draws the `brick` material as siding, with corner boards in
-  `dormerTrim`, and 'lapStone' and 'battenStone' add an `ashlar` base up to `SKIRT`. Brick columns use `pier`, which stays brick.
+  `dormerTrim`. All of them, brick too, stand on an `ashlar` base up to `SKIRT`, drawn by `exterior`. Brick columns use `pier`, which stays brick.
   `options.roofing` draws `shingle` (main roof) and `shingleLow` (low roofs) as shingles or metal; `roofing()`
   adds the raised `seam`s. All follow the brick and shingle colors.
 - `gutters.js`: `sweep` runs an outline along a path with mitred corners. A gutter
@@ -121,9 +120,9 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - `basement.js`: everything below the house except its walls, stairs and doors, which are drawn with
   the other floors' in `house.js` and `doors.js`. Groups `f0`, `cap0` and `furn0`; the Basement button shows only those. Joists, ducts and
   ceilings are in `lids`, so they appear only during a walk.
-- `wells.js`: the window wells (`wellsOf(P)`, as `sideEgress` moves one and `recEgress` changes one; `slits` in `plan.js` are the high windows above the ground, which have none: `low` cuts them out of the first floor's concrete, where `exterior` draws them, and `basement.js` raises the ceiling at each). `holes` cuts them out of the lawn and the pavers; the
-  garden starts after the air conditioners (`units(P)`), or is split around them and `BED_WELL` (`layout` in `garden.js`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
-- `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio at either height, and the heater in the porch ceiling (`roofLow`).
+- `wells.js`: the window wells (`wellsOf(P)`: `SIDE` for Bedroom 5, and `REC` with `recEgress`; `slits` in `plan.js` are the high windows above the ground, which have none: `low` cuts them out of the first floor's concrete, where `exterior` draws them, and `basement.js` raises the ceiling at each). `holes` cuts them out of the lawn and the pavers; the
+  garden starts after the air conditioners (`units(P)`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
+- `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio, and the heater in the porch ceiling (`roofLow`).
 - `firewood.js`: the firewood rack and its split logs, also in group `base`. Each log takes the space nearest its middle, so none overlap.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each

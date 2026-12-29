@@ -35,9 +35,9 @@ test('Every window and door belongs to a room, and counters sit 20 inches below 
 
 test('Bedroom walk-in closets are 16 inches deep with corners left open', options, async () => {
   const { measure } = await load('measure.mjs');
-  const [side, rear] = [true, false].map((sideEgress) => measure({ sideEgress }).rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name)));
-  assert.deepEqual([side.length, rear.length], [6, 6]);
-  for (const { name, notes } of [...side, ...rear]) {
+  const closets = measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name));
+  assert.equal(closets.length, 6);
+  for (const { name, notes } of closets) {
     const runs = notes.filter(note => note.kind === 'closet');
     const corners = runs.filter(run => run.corner);
     assert.ok(corners.length, `${name} has no open corner`);
@@ -71,7 +71,7 @@ test('Every bedroom closet has room to hang dresses', options, async () => {
 
 test("In the kids' closets dresses hang at 68 inches, the corner rods keep the usual heights, and the baskets have only shelves above", options, async () => {
   const { measure } = await load('measure.mjs');
-  const closets = [true, false].flatMap((sideEgress) => measure({ sideEgress }).rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name)));
+  const closets = measure().rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name));
   for (const room of closets) {
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
     const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2)).filter((z, i, all) => all.indexOf(z) === i);
@@ -81,17 +81,17 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
 });
 
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {
-  const [{ measure }, { wellsOf }, { FLOOR0, GRADE, PAVER, BRICKS }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
-  for (const [sideEgress, recEgress] of [[true, true], [false, true], [true, false], [false, false]]) {
-    const { P, rooms, windows: every } = measure({ sideEgress, recEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
+  const [{ measure }, { wellsOf }, { FLOOR0, GRADE, PAVER, SKIRT }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
+  for (const recEgress of [true, false]) {
+    const { P, rooms, windows: every } = measure({ recEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
     assert.equal(windows.length, wells.length);
     const high = all.filter((w) => !windows.includes(w)), left = P.ext1[0];
-    assert.equal(high.length, recEgress ? 1 : 2);
+    assert.equal(high.length, recEgress ? 2 : 3);
     for (const { a, b, s, h } of high) {
-      assert.ok(FLOOR0 + s > PAVER + 0.1 && FLOOR0 + h <= BRICKS + 1e-9 && h - s > 0.8, 'not between the pavers and the brick');
+      assert.ok(FLOOR0 + s > PAVER + 0.1 && FLOOR0 + h <= SKIRT + 1e-9 && h - s > 0.8, 'not in the stone base, above the pavers');
       assert.ok(left.low.some((w) => w.a === a && w.b === b && Math.abs(w.s - FLOOR0 - s) < 1e-9 && Math.abs(w.h - FLOOR0 - h) < 1e-9), 'no opening in the concrete outside');
     }
-    for (const [name, count] of [['Rec room', 1], ['Bath 5', 1], ['Bedroom 5', 1], ['Game area', 0]]) assert.equal(rooms.find((room) => room.name === name).windows.length, count, name);
+    for (const [name, count] of [['Rec room', 2], ['Bath 5', 1], ['Bedroom 5', 1], ['Game area', 0]]) assert.equal(rooms.find((room) => room.name === name).windows.length, count, name);
     assert.equal(wells.length, recEgress ? 2 : 1);
     for (const { a, b, s } of windows) {
       const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
@@ -99,27 +99,25 @@ test('Each basement window has a well deep enough to climb out, or is above the 
       assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
     }
     const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells.at(-1);
-    assert.ok(own && well.a < own.a && well.b > own.b && well.side === (sideEgress ? 'S' : 'E'), 'bedroom 5 needs its own way out');
+    assert.ok(own && well.a < own.a && well.b > own.b && well.side === 'S', 'bedroom 5 needs its own way out');
   }
 });
 
 test('The air conditioners have room to breathe and stay clear of the way out of the basement', options, async () => {
-  const [{ units, diningWall }, { BED_WELL }, { garden }, { measure }] = await Promise.all(['airconditioners.js', 'wells.js', 'garden.js', 'measure.mjs'].map(load));
-  const [side, rear] = [true, false].map((sideEgress) => { const { P } = measure({ sideEgress }); return { ac: units(P), ...garden(P), wall: diningWall(P) }; });
-  for (const { ac } of [side, rear]) assert.ok(ac.wall >= 1 && ac.apart >= 2);
-  assert.ok(rear.ac.at[0] - BED_WELL.b >= 1);
-  assert.ok(rear.beds.length === 2 && rear.beds.every((wide) => wide > 3));
-  assert.ok(56 - rear.beds[1] - rear.ac.end >= 1 - 1e-6);
-  assert.ok(side.ac.at[0] - side.wall >= 1 && 56 - side.beds[0] - side.ac.end >= 1 - 1e-6);
-  assert.ok(side.beds.length === 1 && side.beds[0] > rear.beds[0] + rear.beds[1] && side.deep > rear.deep + 1);
-  assert.ok(side.path >= 3, 'the walkway passes in front of the deeper bed');
+  const [{ units, diningWall }, { garden }, { measure }] = await Promise.all(['airconditioners.js', 'garden.js', 'measure.mjs'].map(load));
+  for (const dining of [false, true]) {
+    const { P } = measure({ dining }), ac = units(P), { beds, path } = garden(P);
+    assert.ok(ac.wall >= 1 && ac.apart >= 2 && ac.at[0] - diningWall(P) >= 1);
+    assert.ok(beds.length === 1 && beds[0] > 15 && 56 - beds[0] - ac.end >= 1 - 1e-6);
+    assert.ok(path >= 3, 'the walkway passes in front of the bed');
+  }
 });
 
 test('Closet doors open out of the closet or slide into the wall, except where the drawings show one inward', options, async () => {
   const { measure } = await load('measure.mjs');
-  for (const room of [true, false].flatMap((sideEgress) => measure({ sideEgress }).rooms).filter(({ name }) => /closet/i.test(name))) {
+  for (const room of measure().rooms.filter(({ name }) => /closet/i.test(name))) {
     assert.ok(room.doors.length, `${room.name} has no door`);
-    for (const door of room.doors) if (door.kind !== 'pocket' && !/^Bedroom [345] closet$/.test(room.name)) assert.notEqual(door.rooms[door.swing > 0 ? 1 : 0].name, room.name, `${room.name} door opens inward`);
+    for (const door of room.doors) if (door.kind !== 'pocket' && !/^(Bedroom [345]|Guest room) closet$/.test(room.name)) assert.notEqual(door.rooms[door.swing > 0 ? 1 : 0].name, room.name, `${room.name} door opens inward`);
   }
 });
 
@@ -161,49 +159,28 @@ test('Lot coverage counts walls, roofs and paving on the lot once, and follows t
   for (const c of [buildings, hard, front]) assert.equal(c.over, c.share > c.limit);
 });
 
-test('Bedroom 2 can be 1 ft deeper, over the low roof, with a bath exactly 9 ft long, the rest in the closet and under 4,000 sq ft', options, async () => {
-  const { measure } = await load('measure.mjs');
-  const drawn = measure(), deep = measure({ deepBed2: true }), close = (a, b, what) => assert.ok(Math.abs(a - b) < 0.02, `${what}: ${a}, not ${b}`);
-  for (const [name, more] of [['Bedroom 2', 1], ['Bedroom 2 closet', 0.85], ['Bath 2', 0.15]]) {
-    const [a, b] = [drawn, deep].map(m => m.rooms.find(r => r.name === name));
-    close(b.wide, a.wide, `${name} width`); close(b.long, a.long + more, `${name} length`);
+test('The rooms that changed have the sizes on the drawings', options, async () => {
+  const { measure } = await load('measure.mjs'), { rooms, P } = measure();
+  for (const [name, wide, long] of [['Guest room', 12, 12], ['Guest room closet', 12, 4], ['Mud room', 6.5, 12.75], ['Laundry', 12.17, 7], ['Bedroom 2', 12.17, 13.75], ['Bath 2', 5, 9.5], ['Bedroom 2 closet', 5, 6.83], ['Bedroom 3 closet', 5.58, 5.08], ['Bedroom 4 closet', 5.58, 5.08], ['Mechanical room', 5, 4]]) {
+    const room = rooms.find((r) => r.name === name); assert.ok(Math.abs(room.wide - wide) < 0.04 && Math.abs(room.long - long) < 0.04, `${name}: ${room.wide} x ${room.long}`);
   }
-  const bath = deep.rooms.find(r => r.name === 'Bath 2'), shower = bath.notes.find(n => n.kind === 'shower');
-  assert.ok(Math.abs(bath.long - 9) < 0.001, `${bath.long}`); close(shower.d, 3, 'shower depth');
-  const total = deep.P.living[0] + deep.P.living[1];
-  assert.ok(total > 3990 && total < 4000, `${total} sq ft`);
-  assert.equal(deep.ridge, drawn.ridge);
-  for (const part of ['roof', 'buildings', 'hard', 'front']) assert.ok(Math.abs(deep.cover[part].area - drawn.cover[part].area) < 1, `${part} coverage`);
+  assert.ok(P.living[0] + P.living[1] < 4000, `${P.living} sq ft`);
 });
 
-test('The laundry can stand on its rear wall, with both doors clear of it and the mechanical room\'s space in the closet of bedroom 2', options, async () => {
-  const { measure } = await load('measure.mjs');
-  const near = (a, b, what) => assert.ok(Math.abs(a - b) < 0.02, `${what}: ${a}, not ${b}`), room = (m, name) => m.rooms.find(r => r.name === name);
-  for (const [other, more2, mech] of [[{}, 2.42, 3.75], [{ deepBed2: true }, 2.17, 4]]) {
-    const drawn = measure(other), flipped = measure({ ...other, flipLaundry: true });
-    for (const [name, more] of [['Bedroom 2 closet', more2], ['Bedroom 2', 0], ['Bath 2', 0], ['Laundry', 0]]) {
-      const [a, b] = [drawn, flipped].map(m => room(m, name));
-      near(b.wide, a.wide, `${name} width`); near(b.long, a.long + more, `${name} length`);
-    }
-    assert.ok(Math.abs(room(flipped, 'Mechanical room').long - mech) < 0.001);
-    assert.deepEqual(flipped.P.living, drawn.P.living);
-    // Both doors, with their trim, fit between the front of the machines and the front wall's face at y 32.
-    const machines = room(flipped, 'Laundry').notes.filter(n => n.kind === 'washer').map(n => n.at[1]);
-    const doors = flipped.P.int2.filter(w => w[0] === 'y' && [37.08, 49.67].includes(w[1])).flatMap(w => w[5] ?? []).filter(d => Math.abs(d.b - d.a - 3) < 0.01);
-    assert.equal(machines.length, 2); assert.equal(doors.length, 2);
-    for (const { a, b } of doors) assert.ok(a - 0.35 > Math.max(flipped.P.mech, ...machines) - 0.01 && b < 32, `door from ${a} to ${b}`);
-  }
+test('Both laundry doors clear the machines on the rear wall', options, async () => {
+  const { P, rooms } = (await load('measure.mjs')).measure(), machines = rooms.find((r) => r.name === 'Laundry').notes.filter((n) => n.kind === 'washer').map((n) => n.at[1]);
+  const doors = P.int2.filter((w) => w[0] === 'y' && [37.08, 49.67].includes(w[1])).flatMap((w) => w[5] ?? []).filter((d) => Math.abs(d.b - d.a - 3) < 0.01);
+  assert.equal(machines.length, 2); assert.equal(doors.length, 2);
+  for (const { a, b } of doors) assert.ok(a - 0.35 > Math.max(P.mech, ...machines) - 0.01 && b < 32, `door from ${a} to ${b}`);
 });
 
 test('The laundry sink is by the wall, its wall cabinets reach the ceiling, and a 3 ft space for the robot vacuum and hamper is open under the counter', options, async () => {
   const { measure } = await load('measure.mjs');
-  for (const flipLaundry of [false, true]) {
-    const { notes } = measure({ flipLaundry }).rooms.find(r => r.name === 'Laundry'), cabinets = notes.filter(n => n.kind === 'cabinet');
-    const base = cabinets.filter(n => n.z1 < 1).map(n => [n.at[0] - n.w / 2, n.at[0] + n.w / 2, n.sink]).sort((a, b) => a[0] - b[0]), washer = Math.min(...notes.filter(n => n.kind === 'washer').map(n => n.at[0] - n.w / 2));
-    assert.deepEqual(base.map(([, , sink]) => !!sink), [true, false]);
-    assert.ok(base[0][0] - 37.5 < 0.1 && washer - base[1][1] >= 3, `${base[0][0]}, ${washer - base[1][1]}`);
-    for (const { z1, z2 } of cabinets.filter(n => n.z1 > 1)) assert.ok(Math.abs(z2 - z1 - 3.5) < 0.01 && z2 > 8.8 && z2 < 9, `${z1} to ${z2}`);
-  }
+  const { notes } = measure().rooms.find(r => r.name === 'Laundry'), cabinets = notes.filter(n => n.kind === 'cabinet');
+  const base = cabinets.filter(n => n.z1 < 1).map(n => [n.at[0] - n.w / 2, n.at[0] + n.w / 2, n.sink]).sort((a, b) => a[0] - b[0]), washer = Math.min(...notes.filter(n => n.kind === 'washer').map(n => n.at[0] - n.w / 2));
+  assert.deepEqual(base.map(([, , sink]) => !!sink), [true, false]);
+  assert.ok(base[0][0] - 37.5 < 0.1 && washer - base[1][1] >= 3, `${base[0][0]}, ${washer - base[1][1]}`);
+  for (const { z1, z2 } of cabinets.filter(n => n.z1 > 1)) assert.ok(Math.abs(z2 - z1 - 3.5) < 0.01 && z2 > 8.8 && z2 < 9, `${z1} to ${z2}`);
 });
 
 test('The dormer angle changes only the three front gables, and the main roof stays 7 in 12 with a gentle top under the height limit', options, async () => {
@@ -256,7 +233,7 @@ test('Everything flat outdoors is counted as paving or known not to be', options
   // Off the lot, or standing on ground that is counted by itself, or planted. Add new paving to PAVING in coverage.js, and anything else here.
   const other = /^((street|lot line|fence|gates|cans|firewood|ball locker|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|yard: ashlar(Joint|Stone)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
   const flat = ({ geometry }) => { const p = geometry.attributes.position.array; let sum = 0; for (let i = 0; i < p.length; i += 9) sum += Math.max(0, (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2])) / 2; return sum; };
-  for (const chosen of [{}, { lowPatio: true, sideEgress: true, recEgress: true, dining: true }]) {
+  for (const chosen of [{}, { recEgress: true, dining: true }]) {
     house.update({ ...defaults(), ...chosen }, 45, 38);
     const names = [...house.groups.base.children, ...house.groups.site.children].filter((m) => m.geometry && flat(m) > 2).map((m) => m.name);
     assert.ok(names.filter((name) => PAVING.test(name)).length >= 6);
@@ -274,11 +251,10 @@ test('The sizes on the elevations are of the house, without the patio, and follo
   const plain = sizes({});
   assert.deepEqual(plain, {
     front: ['9\'-10 1/2" 32\'-11" 23\'-1" 9\'-1 1/2"', '56\'-0"'],
-    rear: ['16\'-2" 15\'-10" 24\'-0"', '56\'-0"'],
+    rear: ['15\'-2" 15\'-10" 25\'-0"', '56\'-0"'],
     left: ['5\'-0" 52\'-0" 5\'-0"', '57\'-0"', '62\'-0"'],
     right: ['5\'-0" 47\'-0" 5\'-0" 5\'-0"', '57\'-0"', '62\'-0"'],
   });
-  assert.deepEqual(sizes({ lowPatio: true }), plain);
   assert.equal(sizes({ dining: true }).left[1], '58\'-0"');
   // The points between the ends are where the drawn walls stand.
   const corners = (group, name, axis, shift) => house.groups[group].children.filter((m) => m.name === name).flatMap((m) => [...m.geometry.attributes.position.array].filter((_, i) => i % 3 === axis).map((v) => v + shift));
@@ -320,24 +296,22 @@ test('The Top view shows the size of the lot and the distance from each property
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const sizes = (choices) => { house.update({ ...defaults(), ...choices }, 45, 38); return Object.fromEntries(lotSizes(house).map(({ name, size }) => [name, feet(size, true)])); };
   const drawn = { 'Lot width': `75'-0"`, 'Lot depth': `130'-0"`, 'Front setback': `42'-11 1/2"`, 'To porch': `37'-11 1/2"`, 'Rear setback': `30'-0 1/2"`, 'To main wall': `35'-0 1/2"`, 'Left setback': `9'-10 1/2"`, 'Right setback': `9'-1 1/2"` };
-  assert.deepEqual(sizes({}), drawn);
-  assert.deepEqual(sizes({ siding: 'brickStone' }), drawn, 'measured to the brick, not to the stone base');
+  assert.deepEqual(sizes({}), drawn, 'measured to the brick, not to the stone base');
   assert.deepEqual(sizes({ dining: true }), { ...drawn, 'Rear setback': `29'-0 1/2"` });
 });
 
 test('The pantry shelves span the whole straight wall, the cleaning things fit beside each other, and the mud room is built like a walk-in closet', options, async () => {
-  const [{ measure }, { buildPlan, BACK }, { tools }] = await Promise.all([load('measure.mjs'), load('plan.js'), load('pantry.js')]);
-  for (const mud of [72, 78, 96]) {
-    const { rooms, notes } = measure({ mud }), left = 39.67 - (mud - 72) / 12;
-    const walls = buildPlan({ mud }).int1.filter(([axis, near]) => axis === 'x' && near === BACK).sort((a, b) => a[3] - b[3]);
-    assert.ok(walls[0][3] <= left && walls.at(-1)[4] >= 55.08 && walls.every((wall, i) => !i || wall[3] <= walls[i - 1][4]), 'the wall has a gap');
-    assert.ok(Math.abs(notes.find(({ kind }) => kind === 'pantry').long - (55.08 - left)) < 0.06, 'the shelves stop short');
-    const mudRoom = rooms.find(({ name }) => name === 'Mud room'), [stack, corner, ...others] = mudRoom.notes.filter(({ kind }) => kind === 'closet'), cubbies = notes.find(({ kind }) => kind === 'cubbies');
-    assert.deepEqual([stack.sections, corner.sections.map(([, kind]) => kind), corner.rods.length, others], [[[1.5, 'narrow']], ['long'], 1, []]);
-    assert.ok(Math.abs(stack.long + corner.long - (45.66 - left)) < 0.01 && Math.abs(BACK + 0.41 + corner.corner[1] + cubbies.long - 17.67) < 0.05, 'the built-ins do not reach from the kitchen wall to the garage door');
-    assert.ok(cubbies.widths.length === 5 && Math.min(...cubbies.widths) >= 16 / 12 && corner.corner[1] - corner.deep >= 7.5 / 12);
-    assert.ok(!rooms.some(({ name }) => name === 'Mud room closet'));
-  }
+  const [{ measure }, { buildPlan, BACK, HATCH, RECESS }, { tools }] = await Promise.all([load('measure.mjs'), load('plan.js'), load('pantry.js')]);
+  const { rooms, notes } = measure(), left = 39.17;
+  const walls = buildPlan({}).int1.filter(([axis, near]) => axis === 'x' && near === BACK).sort((a, b) => a[3] - b[3]), pantry = notes.find(({ kind }) => kind === 'pantry');
+  assert.ok(walls[0][3] <= left && walls.at(-1)[4] >= 55.08 && walls.every((wall, i) => !i || wall[3] <= walls[i - 1][4]), 'the wall has a gap');
+  assert.ok(Math.abs(pantry.long - (55.08 - left)) < 0.06, 'the shelves stop short');
+  const mudRoom = rooms.find(({ name }) => name === 'Mud room'), [stack, corner, ...others] = mudRoom.notes.filter(({ kind }) => kind === 'closet'), cubbies = notes.find(({ kind }) => kind === 'cubbies');
+  assert.deepEqual([stack.sections, corner.sections.map(([, kind]) => kind), corner.rods.length, others], [[[1.5, 'narrow']], ['long'], 1, []]);
+  assert.ok(Math.abs(stack.long + corner.long - (45.66 - left)) < 0.02 && Math.abs(BACK + 0.41 + corner.corner[1] + cubbies.long - (RECESS - 0.5)) < 0.05, 'the built-ins do not reach from the kitchen wall to the garage door');
+  assert.ok(cubbies.widths.length === 5 && Math.min(...cubbies.widths) >= 16 / 12);
+  const [x1, x2, sill, head] = HATCH, bay = pantry.bays.find((wide) => wide > x2 - x1);
+  assert.ok(bay, 'a bay goes around the raised door for groceries'); assert.ok(!pantry.shelves.some((z) => z > sill + 0.01 && z < head) || bay > x2 - x1 + 0.2);
   const [upright, mop, broom] = tools(10);
   assert.ok(mop - upright >= 0.975 + 0.08 && broom - mop >= 0.95 + 0.08 && broom + 0.45 <= 10 - 0.16);
 });

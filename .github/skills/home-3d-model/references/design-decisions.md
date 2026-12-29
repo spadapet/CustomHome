@@ -5,18 +5,20 @@ anything under "Removed or rejected".
 
 ## Source
 
-- **The architect's set dated 12.27.26 decides everything:** five sheets with the basement, first and second floor plans and four
-  elevations. The owner asked for the plan, the house design and the roof to match it exactly, and for a design option
-  that is exactly the blueprint: that is "Blueprint", and it equals `defaults()`. One thing drawn is left out: the owner had the wide window on the left side of the library (his office) removed. The wall behind the pantry is changed too, in Blueprint as well (see Mud room). The set replaces the 12.18.26 "Plan B" PDFs,
+- **The architect's set dated 12.28.26 decides everything:** five sheets with the basement, first and second floor plans and four
+  elevations. The owner asked for its wall and window locations exactly, and for a design option
+  that is exactly the blueprint: that is "Blueprint", and it equals `defaults()`. Only the built-ins of the mud room are his own (see Mud room). The set replaces the ones of 12.27.26 and 12.18.26,
   the old front elevation and the basement scan. It is not in this repository, and its file name has the address in it, so never copy it here.
+- **What it took over from his comments and from options:** the straight wall behind the pantry, the 78" mud room, the dining room 6" to the left, the walk-through guest closet, the patio level with the pavers, the front steps that stand out, stone around the house,
+  the 53° front gables in stone, the deeper Bedroom 2, the laundry on the rear wall, Bedroom 5's window on the garage side and the library's side window. He had the options and sliders for these removed. Don't bring them back; the only one of that kind he kept is `dining`, one foot deeper, in case he needs it later.
 - It was measured from the vector lines with pdf.js. Walls and most openings are where the plans draw them. Heights, and the widths of
   the windows seen from the street and the sides, are the elevations'.
 - **What the owner asked for that the drawings do not have** became options, off by default, or stays as furniture. An option that made no sense
   on the new drawings was dropped: wide stairs, sunk garage steps, square bedroom corners, the wide laundry (it is a rectangle now), the short garage roof
-  (it is short now) and two layouts of the patio steps.
+  (it is short now), the layouts of the patio steps, and the other guest rooms.
 - **Where the drawings disagree with each other,** for the architect: the side views draw shingles where the front view and the plan show the garage's and
-  front porch's roofs with square ends (drawn square here); some window and garage door positions differ between plan and elevation; the
-  fireplace bump-out is on the plan but not on the elevation; the front door pair is 6'-8" though the owner wants 8 ft doors.
+  front porch's roofs with square ends (drawn square here); some window and garage door positions differ between plan and elevation, the rear door's too; the front steps are only on the plan; the back steps are two on the plan and three on the
+  elevation; the dimensions printed at the rear (15'-4" and 25'-6") are not those of the drawn dining bump-out (15'-10" and about 25'-0", followed here); Bedroom 5's closet prints 4'-0" deep and is drawn about 3'-8"; the fireplace bump-out is on the plan but not on the elevation; the front door pair is 6'-8" though the owner wants 8 ft doors.
 - The plan's north arrow makes the front west, but the architect named the front
   drawing "East Elevation". The model keeps front = west.
 
@@ -28,9 +30,8 @@ anything under "Removed or rejected".
   bump-out under the dining room and a bench. The furnishing was chosen here; the owner had the arcade cabinets, the low bookcase and the one on the front wall removed.
   Instead of a ping-pong table the owner wants a sewing table and a haircut station (`STATIONS`). Both are on
   the right wall, the sewing table in the front corner where the bean bags were. The middle of the room stays open.
-- **Bedroom 5** has a queen bed, desk and love seat (as in the kids' rooms). By default, as drawn, its window is at the rear and its walk-in closet in the rear right
-  corner. The `sideEgress` option is the owner's earlier layout: the window on the garage side, so that the garden can be larger, the room taking in that closet,
-  and a new one 4'-8" deep across its front end with one door near the right corner. Both closets follow the closet rules below.
+- **Bedroom 5** has a queen bed, desk and love seat (as in the kids' rooms). As drawn, its window is on the garage side, so that the garden can be larger, and its closet
+  is 13'-1" x 3'-8", all the way across the front end, with two sliding panels. The closet follows the closet rules below.
   **Bath 5** has the shower that is drawn, where the owner once had a tub, and a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
@@ -41,7 +42,7 @@ anything under "Removed or rejected".
   opens from inside). The rec room and the bath have the drawn high windows (`slits`), 2'-8" wide. They used to be taller and lower, in
   shallow wells. The owner asked for them completely above the ground, so they are only 10 1/2" tall, between the pavers and the brick, with no
   wells, and the ceiling has a raised pocket at each. The builder has to confirm the window, the steel over it and the joists there.
-  `recEgress` gives the rec room the owner's way out with a well instead. With `sideEgress` the bedroom's well
+  `recEgress` gives the rec room the owner's way out with a well instead. The bedroom's well
   sits in the pavers behind the cans, under a flat grate. The builder should confirm all of it.
 - The finished part counts in the whole-house total; the storage and furnace room does not.
 
@@ -50,10 +51,10 @@ anything under "Removed or rejected".
 - **Roof:** as drawn: 7:12 (30 degrees), ridges from side to side with a gable at each end, 37'-7" to the top, and a lower ridge over
   the garage side. Its angle is fixed: the owner wants the angle slider
   to change the front gables (he calls them dormers) and never the main roof, in the ready-made designs too. Sliders: dormers 20 to 60 degrees, from the
-  drawn 45, and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: `rightDormer`, off as drawn and on in "Custom home", where the right one is 45 and the others 54. Its slider starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
+  drawn 53 (16:12), and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: `rightDormer`, off as drawn and on in "Custom home", where the right one is 45 and the others 54. Its slider starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
   a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
-  have one slope. The dining room and back porch share one roof, held by a column at the porch's corner, except with `lowPatio`.
+  have one slope. The dining room and patio share one roof, held at the patio's corner by a plain 5" post on a pad, as drawn; he had asked for the smallest possible one.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
   5" on the low ones, with 3 by 4" downspouts. They stop at the front gables, and the
   front porch has none. They hang just below the shingles, which lap over
@@ -61,11 +62,11 @@ anything under "Removed or rejected".
   beside the driveway. At the ground each goes into a buried drain pipe, never out over the grass. Most main downspouts
   end on the lower roofs, and only those have a turned-out foot. The drawings show no gutters.
   The owner asked for an option without downspouts that keeps the gutters: `noSpouts`, off as drawn and on in "Custom home". Their drains at the ground go too.
-- **Walls:** brick to start; lap siding and board and batten are choices, and all three can stand on a stone base. The owner asked for stone
-  around the whole house, so "Custom home" has brick on a stone base (`brickStone`): it goes up to 0.9 ft above the first floor, on every side and behind the front porch, in the color of the porch columns' stone. The elevations leave some upper walls
+- **Walls:** brick to start; lap siding and board and batten are choices, and all three stand on the stone base. The owner asked for stone
+  around the whole house and the drawings have it now, so it is not an option: it goes up to the level of the first floor with a 4" course of stone on top, on every side but not behind the front porch, in the color of the porch columns' stone. The elevations leave some upper walls
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
-- **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, brick with a louver vent near the top, as drawn. The owner asked for this look by name. Their walls stand out
-  6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own brick, which the owner found missing there. Windows are centered in them.
+- **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, smooth cut stone with a narrow window near the top, as drawn. Their walls stand out
+  6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own facing, which the owner found missing there. Windows are centered in them.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
   that never need repainting, so the "No repainting" groups use only stone, brick,
@@ -76,7 +77,7 @@ anything under "Removed or rejected".
   and greige board and batten.
 - **More designs after the owner's photos:** "Brown brick Tudor" (rustic brown brick, timbered and stone gables,
   cedar garage doors), "White siding, metal roof" (white lap siding, blue gray standing seam roof, white
-  windows) and "White siding, stone base" (white siding, black windows and gutters, shingles above and black metal on the
+  windows) and "White siding, black windows" (white siding, black windows and gutters, shingles above and black metal on the
   low roofs, square columns on stone). They copy materials and colors; the house keeps its own shape.
 - **Front doors:** by default the drawn pair, 6'-8" high under an arched window. The owner's own pick from before is a style: a dark walnut arched pair, six panes over a
   panel, lever with a deadbolt above it, white arched trim, 8 ft at the top of the arch. 14 styles in four groups. The opening is 5'-6" wide. Each
@@ -89,27 +90,24 @@ anything under "Removed or rejected".
   like. It is in the back corner beside the downspout: dark soil, a low limestone curb.
   Those three climb cedar trellises that stop below the sink and pantry windows. The low crops in front
   (zucchini, peppers, basil, carrots, lettuce) were chosen here. It is
-  two small beds 4'-9" deep, cucumbers and beans by the dining
-  room and peas at the corner, because the basement bedroom's window well and the air conditioners sit between them. With `sideEgress` on it is
-  one bed from the air conditioners to the corner, in line with the side of the house as he asked (it stopped 17" short of it), 6'-6" deep because the owner asked for a deeper one there. Stepping stones
+  one bed from the air conditioners to the corner, in line with the side of the house as he asked (it stopped 17" short of it), and 6'-6" deep because he asked for a deeper one. Stepping stones
   in it reach the trellises.
-- **Air conditioners:** two, right beside the window well, on the garage side of it, by the pantry
-  window. With `sideEgress` on they are beside the dining room, where the owner swapped them with the garden, below the kitchen sink window. 15" from the brick and the dining room, 2 ft apart, about 1 ft from the well and the bed,
+- **Air conditioners:** two, beside the dining room, where the owner swapped them with the garden, below the kitchen sink window. 15" from the brick and the dining room, 2 ft apart, about 1 ft from the bed,
   nothing above. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
 - **Walkway to the back porch:** the side pavers turn the corner, pass the garden
-  4'-9" wide (3 ft with `sideEgress` on) and end at the side steps of the porch, as the owner drew it. They take the
+  3 ft wide and end at the patio, as the owner drew it. They take the
   walkway color. The owner took a foot off the yard side to bring the impervious coverage down.
 - **Pavers along the fence:** 2 ft wide around the whole back yard, both sides and the back, so that
   the owner can mow without hitting the fence. On the left
   they join the walkway, so that side is all pavers behind the gate; the owner crossed out the strip of grass and shrubs there.
 - **Paver corners:** all square, front and back. The owner did not want curved ones. Only the garden bed's curb is still rounded.
-- **Left side walkway:** pavers follow the left wall through the gate and join the back porch's
-  steps. At the front they turn around the porch, in front of the shrubs, to the front walk, as
+- **Left side walkway:** pavers follow the left wall through the gate and join the
+  patio. At the front they turn around the porch, in front of the shrubs, to the front walk, as
   the owner drew it (the `wrapWalk` option, on by default). Turned off, they end at his earlier
   idea: steps set into the left end of the porch, between the house and the corner column. The walk is 4'-9 1/2" wide along the house and 4 ft wide in front of the porch.
   The beds between it and the porch are 3 ft deep. The owner drew both of those smaller than before (4 1/2 ft and 5 ft).
-- **Front steps:** as wide as the front door, 5 1/2 ft, and so is the walk to them; the owner drew them narrower than the first 8 ft. They come out from the porch's edge. The `insetSteps` option, off by default, asked for by the owner, sets them into the porch instead, between the middle columns, with the
-  bottom tread flush with the porch's front. The porch is only 5 ft deep, so the two treads are 12" instead of 14", to leave just under 37" of porch in front of the door; the IRC wants 36". The three risers are equal. The architect draws no steps; they stay because the porch needs them.
+- **Front steps:** they stand out from the porch between the middle columns, two 12" treads and three equal risers, about 9'-4" wide as the plan draws them, and the walk to them is as wide. The owner once drew them as narrow as the door and had an option that set them into the porch;
+  with the 12.28.26 set he said to keep the drawn ones and delete that. The flat elevations leave them out.
 - **Front porch height:** 6" below the front door, as drawn. The owner called an earlier sill, 3 1/2" up, a trip hazard, so the `flushPorch` option keeps his level one,
   1/2" below the sill with a metal threshold in between.
 - **Porch floors:** exposed aggregate concrete with cut joints, as in the owner's photo of a driveway, on top of the front porch and on the whole back patio with its
@@ -118,8 +116,7 @@ anything under "Removed or rejected".
 - **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
   door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
   (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
-- **Back patio furniture:** a 30" round table between two armchairs, with their backs to the left pair of patio doors, since the owner wants the furniture against the wall and the glass as much as possible. That pair stays shut
-  behind them (the Christmas tree is inside it too), and the right pair is the way in and out. With the dining room moved over more than 2 ft or so, they stand past the roof instead. They are there instead of the picnic table he had first, and a gas grill at the back left,
+- **Back patio furniture:** a 30" round table between two armchairs, with their backs to the wide window, since the owner wants the furniture against the wall and the glass as much as possible. The glass door to the right of it stays free. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling; it is part of the roof, not furniture.
 - **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
@@ -201,13 +198,10 @@ anything under "Removed or rejected".
   and on a column, the porch can hide it from some angles.
 - **Site:** the walkway turns to the driveway. A walk runs from the
   garage side door to the front driveway. No trees outside.
-- **Back porch:** as drawn: 16'-2" wide and 13'-8" deep, 6" below the doors, covered to 6 ft from the house, a stone column at the roof's corner and two
-  steps all around. Its doors are four glass panels that swing out over the patio, two from each side of a post (note 9 on the plan).
-- **Low patio:** the `lowPatio` option, off as drawn and on in "Custom home", is the patio as it was before the architect's drawings, which the owner asked for when the option had only lowered the part past the roof: all of it at the
-  height of the walkway, one door by the dining room with two steps straight toward the yard and no landing, a three-part window, and no post. He crossed out the shoe bench by the dining room's wall, then asked for one beside the steps, and for the aggregate to go left as far as the lawn does, up to the paver strip by the fence. The roof stays, as it did before; without
-  its post an engineer has to find how to hold the corner, and a door that opens out over steps may not be allowed without a landing.
+- **Back patio:** as drawn, and no longer an option: flat, at the height of the walkway, covered to 6 ft from the house, one glass door by the dining room with two steps straight toward the yard and no landing, and a three-part window beside it.
+  It goes left as far as the lawn does, up to the paver strip by the fence, which is wider than drawn: he asked for that when this was still his own `lowPatio` option. A door that opens out over steps may not be allowed without a landing.
 - **Shoe bench:** the owner had one removed, then asked for five pairs of sandals outside the door, then for a little container for them against the wall, and last for a storage seat to throw shoes into, because the open crate looked like it would fall off. It is a cedar box, 16" deep and 18" high, with a seat that lifts up; the sandals are inside, and are drawn only while someone walks around, who can sit on it, or open it by looking down at it. Sitting down shuts the lid.
-  It is 23" long, with its back to the dining room's wall, beside the doors, or to the side of the steps with `lowPatio`.
+  It is 23" long, with its back to the dining room's wall, beside the steps.
 - **Deck above the garage:** an option, off by default, solid concrete and empty: the owner had its
   furniture removed. Its front is at the drawn garage roof's middle, behind a strip of shingled roof. When it is off, its door becomes a window matching the other side.
 
@@ -216,18 +210,18 @@ anything under "Removed or rejected".
 - Windows are fixed glass unless they should open. Those have a crank at the
   bottom middle. Of two units side by side only one has a crank. Triple windows
   with a fixed middle keep a crank on each outer unit.
-- **Andersen 100 grids:** the `grids` option, on by default because the elevations draw them, and asked for by the owner before that: Andersen's Colonial pattern with 3/4" bars and even panes of about 16" by 17", on the first and second floors. The balcony door and the single patio door of `lowPatio` have them; the patio doors are drawn without. The owner took out the basement
+- **Andersen 100 grids:** the `grids` option, on by default because the elevations draw them, and asked for by the owner before that: Andersen's Colonial pattern with 3/4" bars and even panes of about 16" by 17", on the first and second floors. The balcony door and the patio door have them because the owner asked; the patio door is drawn without. The owner took out the basement
   and the short, high windows (`HIGH`). The front door keeps its own style.
   Andersen lists 100 Series casements up to 3 ft wide and 6 ft high. The crank windows of the kitchen, prep kitchen and Bedroom 2 are 3'-2" to 3'-4" wide, and the front gables' are 6.3 ft tall, so those need other sizes or another series. Not resized; the supplier should confirm.
-- The windows are the drawn ones. The garage's three high windows, the guest room's side window and Bath 2's rear window were the owner's or the old plan's and are not on the new
-  drawings, so they are gone.
+- The windows are the drawn ones. The garage's three high windows, the guest room's side window and the high ones over the master bed and in Bedroom 4 are not on the new
+  drawings, so they are gone. The library's side window is back, higher up, and Bath 2 has one again.
 - **Andersen colors, outside and inside:** the owner asked for a different window color inside, from Andersen's own list. The `twoTone` option, off by default, adds it, white to start with.
   The names and which series has them are from Andersen's comparison page, read 12/27/2026, and the shades are averages of its swatch pictures, so compare real samples. Both lists are grouped by series.
   When the inside is not the outside color, the 100 Series comes only in white and the 400 Series in white or pine; the A and E-Series take any pair. The page does not stop other pairs.
   The dark bronze is Andersen's now, a little lighter than the one guessed before.
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
-  of the closet, except where the plan draws them opening in: Bedrooms 3, 4 and 5 and the master closet's from the loft. The only pocket doors are the guest toilet's, the guest bath's with `guestLong` and the `guestSuite` option's two.
+  of the closet, except where the plan draws them opening in: Bedrooms 3 and 4 and the master closet's from the loft. The guest closet's two both swing toward the front. The only pocket door is the guest toilet's.
 - Inside doors have one tall recessed panel, not two. The garage's side door to the outside is the same white door as the one from the garage to the mud room, with a white frame, as the owner asked; it was plain navy.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
@@ -242,9 +236,9 @@ anything under "Removed or rejected".
 ## Colors
 
 The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
-the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home now has the deeper Bedroom 2, the flipped laundry, the low patio, the tall master bath window, `sideEgress`, `noSpouts` and the right dormer's own angle on, and `guestLong` off.
+the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home has the tall master bath window, `noSpouts` and the right dormer's own angle on. Its walls are now the same as Blueprint's.
 
-Colors as drawn: brick Sand, front gables the same brick, garage Soft white, windows dark bronze,
+Colors as drawn: brick Sand, front gables cut stone, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
 Accessible Beige SW 7036, walkway Warm gray, cabinets Natural oak. Roof trim
 and gutters are warm white, and dormer trim matches them.
@@ -346,12 +340,13 @@ grids and the tall master bath window.
   no half shelf. The third cubby has no backpacks, because a very long coat (4 ft) hangs in it.
   The owner had the helmets, balls, boxes, caps, folded clothes and duffels removed: above the cubbies
   there are only a few shoes and boots, and the empty shelves stay empty. No wicker.
-  They are 16" wide inside, the least his PDF comment asks for. He wanted five and let the last one's wall move toward the closet shelves, so only about 7 1/2" is open beside that corner, less than the 11" of the other closets, and the last 17" of its rod are behind the cubbies. He had the end wall there cut back above the bench to the depth of the shelves, like the walls between the cubbies. `COUNT` and `CORNER` in `mudroom.js` set this.
-- **Mud room without a closet** (`BACK` in `plan.js`, `wrap` in `mudroom.js`): the owner drew it on a picture of the plan. The garage's rear wall moved back 13", in line with the wall of the old closet, so the pantry's wall is straight and its
-  shelves span the whole pantry. The closet, its door and its front wall are gone, and the mud room is 13'-3" long. He first wanted only a stack of shelves and a rod in the back corner, then a room "like a walk-in closet for now": his red line runs from the stack along the rear wall and around the corner to the cubbies. So a `closetCorner` with one high rod for jackets (he had the low one removed, for long jackets)
+  They are 16" wide inside, the least his PDF comment asks for. He wanted five and let the last one's wall move toward the closet shelves, so about 7 1/2" is open beside that corner, less than the 11" of the other closets, and the last 17" of its rod are behind the cubbies. He had the end wall there cut back above the bench to the depth of the shelves, like the walls between the cubbies. `COUNT` and `CORNER` in `mudroom.js` set this.
+- **Mud room without a closet** (`BACK` in `plan.js`, `wrap` in `mudroom.js`): the owner drew it on a picture of the plan. The architect has since drawn that wall straight behind the pantry, the mud room and the garage, so the pantry's
+  shelves span the whole pantry, and the mud room is 6'-6" x 12'-9". When he sent the 12.28.26 set, he said not to redesign the built-ins, only to move them to the new walls. He first wanted only a stack of shelves and a rod in the back corner, then a room "like a walk-in closet for now": his red line runs from the stack along the rear wall and around the corner to the cubbies. So a `closetCorner` with one high rod for jackets (he had the low one removed, for long jackets)
   joins the stack to the cubbies, by the walk-in closets' rules, in the cubbies' sage. The cubbies stayed, since he crossed out only the tower. The stack has five Rev-A-Shelf wire baskets "like before", with empty shelves over them (`'narrow'` in `closet`). The owner chose CB-181611CR-1, 18" x 16" x 11"
-  (Amazon B00VI7A6US), after trying 24" wide and 12" deep ones. They need 16" of depth, so the stack is 17" deep, and 18" inside instead of the 21" of his PDF comment. He crossed out the rugs in the mud room and the prep kitchen. The prep kitchen's side window moved 8" to the rear to clear the longer shelves. The basement wall below moved with the garage's wall, so Bedroom 5's closet, or its alcove with `sideEgress`, is 13" shorter;
-  the architect has to confirm that. His PDF comment said 6" for this wall; the drawing is newer.
+  (Amazon B00VI7A6US), after trying 24" wide and 12" deep ones. They need 16" of depth, so the stack is 17" deep, and 18" inside instead of the 21" of his PDF comment. He crossed out the rugs in the mud room and the prep kitchen. The rod is 6" longer with the wider room.
+- **Pantry:** white shelves along the whole wall across from the counter, in six bays. The drawings have a small door for groceries from the garage in that wall ("Costco door"): its sill is 2'-6" above the pantry's floor and about 4'-5" above the garage's. One bay is as wide as its
+  trim, with only a low shelf at the sill, so bags can be put down there. Never shelve over it or park something under it in the garage.
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
   Each has an
   8 quart can on the inside of a sink door (after Rev-A-Shelf 4SOWC-8-1). It shows when the door is opened on a walk.
@@ -383,13 +378,13 @@ grids and the tall master bath window.
   want the photo's tiles. Leather bench; no picture, mirror, rug, basket, table or lamp.
   The beams keep their own wood when the front door color changes.
 - **Storage boxes:** the garage had about 15, and the owner said that is far too many. There are four, all clear with white lids: two on the bike shelves and two over the tools. Don't add more.
-- **Garage:** workbench in the left corner in front of the BMW, with nothing else along that wall: the owner found it too busy to work there. The lawn mower, with the
-  rakes and snow shovel hung above it, the leaf blower and a 24" snow blower are along the left wall of the back storage. Keep the way
-  to the mud room door clear. The shop vac is by the side door. The rackets, bat, two mitts and baskets of tennis balls and baseballs, and the car
+- **Garage:** workbench in the left corner in front of the BMW, with nothing else along that wall: the owner found it too busy to work there. The lawn mower and
+  a 24" snow blower stand in front of the truck, and the rakes and snow shovel hang on the left wall of the back storage, so that the floor below the small grocery door is clear. Keep the way
+  to the mud room door clear. The shop vac and the leaf blower are by the side door. The rackets, bat, two mitts and baskets of tennis balls and baseballs, and the car
   washing things, were on the wall around that door, and the owner had them moved to the pegboard (`gear.js`). Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. Asked for later: high shelves above them, three 16"
-  deep and 8 ft long on the back wall, the lowest 5 ft up, with camping
-  gear. The owner did not want the helmets on a shelf: the five hang by their straps from hooks on a rail under the lowest one, clear of the handlebars. EV charger on the inside of the
+  deep on the back wall, the lowest 5 ft up, with camping
+  gear. Only the top one is still 8 ft long; the lower two are 5 ft, because of the grocery door. The owner did not want the helmets on a shelf: the five hang by their straps from hooks on a rail under the lowest one, clear of the handlebars. EV charger on the inside of the
   pillar between the garage doors. The wall beside the BMW has five 4 by 4 ft
   pegboards and two 16" shelves above them. The owner wants one of each tool and no duplicates, but the pegboard as long as it is, so the tools are spread out along the half nearest the workbench. The sports things are next, and the car washing things nearest the garage door. Only the clamps are two, because they work in pairs, and the screwdrivers, a flat one and a Phillips. The square, tape and tape measure are over the workbench.
   Its floor stays clear for the car door.
@@ -398,27 +393,15 @@ grids and the tall master bath window.
 - **Cars:** white 2023 BMW i4 M50 on the left (188.3" x 72.9" x 57"), white 2026
   GMC Sierra EV Denali on the right (233.4" x 83.8" x 78"), about 1 ft in from the
   doors. No logos.
-- **Second floor layout:** as in the 12.27.26 plan: angled master bedroom door, square front corners in Bedrooms 3 and 4, a rectangular laundry with its machines
-  under the front window. Bedroom doors are 2'-8" wide; only the laundry and mechanical room have 3 ft doors.
-- **Guest laundry:** 3 ft x 3 ft inside, as the owner asked (the plan draws 3'-4" x 3'-10"). The left and bath walls stayed, and the opening is 28" so its trim fits.
-  He asked for a door. It is a pair, because one 28" door would close off the hall, with louvers because Bosch wants openings at the top and bottom (63 sq in each). The guest bath's door also opens
-  into this hall, so it is hinged on the closet's side, where it does not stand in front of the machines.
-- **Guest room door:** as close to the laundry as its trim allows, 10" nearer than drawn, because the owner wants more room when walking in. It opens flat along the laundry's wall.
-- **Guest closet:** 5 ft deep, as the owner asked (it was 3'-10"), with the depth taken from the guest room, so the hall and the bath door stay as they are. Its door is 2'-6" wide
-  at the left end of the wall, so that it opens out, as the owner wants for all closets, 3" clear of the nightstand. The shelves are on the back and right walls.
-- **Guest laundry and closet as one room** (`guestSuite`, off): the owner asked to see it, with a pocket door from the bedroom to the closet and one from there to the bath, and then for the room to be 12 ft x 4 ft. The wall to the bedroom is
-  straight, so the bedroom's door moves 1 ft with it. The two pocket doors are straight across from each other. The machines stand in the open, which gives them the air of the whole room. The rods are on the right wall and the baskets on the
-  front wall, which leaves the corner between them open; nothing heavy can hang on a wall with a door inside it. The bath can only be reached through the closet.
-- **Long guest closet, across from the laundry** (`guestLong`, off): one of the two guest layouts the owner asked to see. It was on in "Custom home" until he picked the guest rooms as drawn. Only one of the two can be on (`not` in `OPTIONS`; a link with both shows `guestSuite`). The laundry
-  first faced the bed. He then wanted its door in the right wall, a single one instead of a pair, and a pocket door for the bath. The laundry's door is hinged at the bath's end, so the way in from the bedroom stays clear, but open it stands in front of the
-  bath's doorway. The bath's door slides behind the closet and not the other way, where the shower's pipes are, so nothing heavy or deep-screwed can go on that wall. The bedroom's door is hinged at its front end and opens flat against the wall (`flat`).
+- **Second floor layout:** as in the 12.28.26 plan: angled master bedroom door, square front corners in Bedrooms 3 and 4, a rectangular laundry with its machines
+  on the rear wall. Bedroom doors are 2'-8" wide; only the laundry and mechanical room have 3 ft doors.
+- **Guest closet and laundry:** as drawn, one walk-through room 12 ft x 4 ft between the guest room and its bath, with a door on hinges at each side near its left end. The owner had seen it as an option with pocket doors, then the architect drew it, and he said to keep it exactly so and drop the other layouts.
+  The washer and dryer stand stacked on the left wall between the two doors, in the open, which gives them the air of the whole room. Both doors swing toward the front and lie flat beside them. The rods are on the right wall and the baskets on the
+  front wall. The bath can only be reached through the closet.
 - **No front windows in the loft and mechanical room** (`plainFront`, off): the owner asked for an option without the two windows beside the right dormer. The loft's door to the deck stays, since it is the only way out there.
-- **Bedroom 2 and its closet 1 ft deeper** (`deepBed2`, on in "Custom home"): the owner marked it on the plan and asked for it as an option. The whole wall moves, bath included, so the outside stays one flat wall under one roof. He then asked for the bath to be exactly 9 ft long, so its front wall moves back 10 1/4" and not 12", and the closet gets those 10 1/4". The shower keeps its 3 ft and moves with that wall. With the laundry flipped too, he wanted the mechanical room 4 ft long and not 3'-9", which takes 3" from the closet.
-  Both floors then add up to 3,995 sq ft; he wants to stay just under 4,000.
-- **Laundry on the outside wall is for now:** the owner may move it back, depending on the architect and builder (pipes there can freeze; the dryer
-  needs a vent route). The old layout, with the machines on the rear wall, is in git at `1e2fa45`.
-- **Laundry flipped to the rear wall** (`flipLaundry`, on in "Custom home"): the owner marked it on the plan and asked for it as an option. The machines go to the rear wall, the mechanical room's door moves next to the front wall, and Bedroom 2's closet takes the space the
-  mechanical room gives up. The laundry's own door from the hall had to move to the front too, or the counter would cover it. The mechanical room keeps just enough depth for its 3 ft door with trim.
+- **Bedroom 2 and its closet:** the owner had marked the room 1 ft deeper on the plan and it is drawn that way now, with a bath 9'-6" long. The two floors add up to 3,995 sq ft; he wants to stay just under 4,000.
+- **Laundry on the rear wall:** also his mark, and drawn now. The machines, sink and counter are on the rear wall, and the doors to the laundry and the mechanical room are next to the front wall. The dryer vent has a longer way out.
+- **Mechanical room:** drawn 5'-0" x 4'-0"; the builder has to confirm that the equipment fits.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
 - **Master bath:** the owner found the old tub too long and asked for a standard size, a shower that is also a steam room, a seat that goes all the way
   across, a pull-down shower at the seat, a shower door, one hook with the hand shower by the tub instead of a towel bar, and the long mirror out of the closet.
@@ -495,7 +478,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves, plant and side window, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs and framed pictures in any room, loft game table,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves and plant, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs and framed pictures in any room, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bookcases in bedrooms, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and
@@ -510,8 +493,8 @@ the separate vertical wood trim checkbox.
 - For the architect or builder: the rear low roofs are about 2:12, the least that is usual for shingles. A concrete deck needs structural design,
   waterproofing and drainage. Basement posts are drawn but not modeled.
 - The front pair is 6'-8" as drawn; the owner's rule is 8 ft doors. The other front door styles are 8 ft.
-- Both porches are 6" below their doors, as drawn.
+- The front porch is 6" below its door, as drawn, except with `flushPorch`.
 - Faint horizontal lines beside the laundry's front window were never explained.
   They may come from software drawing; compare with `--gpu`.
-- The home page shows only the link to this model and `front-elevation.png`, taken from it on December 28, 2026.
+- The home page shows only the link to this model and `front-elevation.png`, taken from it on December 29, 2026, with his real house number typed in, as he asked. The number stays out of the code and these notes.
   Take a new one when the front changes.

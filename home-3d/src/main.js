@@ -11,7 +11,7 @@ import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
 import { CHANDELIERS, CHANDELIER_VIEW } from './chandeliers.js';
 import { NUMBER_PLACES, numberView, digitsOnly } from './housenumber.js';
-import { OPTIONS, MUD, DINE, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
+import { OPTIONS, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
@@ -29,7 +29,7 @@ import { createSettings, stored, store } from './settings.js';
 import { DESIGNS, OPENING } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 45, rightDormer: false, rightAngle: 45, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '' };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 53, rightDormer: false, rightAngle: 53, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '' };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -150,7 +150,7 @@ const settings = createSettings(state, {
   view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight'],
   dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
-  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], options: ['mud', 'dine', 'fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], options: ['fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -297,7 +297,6 @@ function rebuild() {
   const { roof, buildings, hard, front } = coverage(house);
   $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
-  for (const id of ['mud', 'dine']) { const v = state.options[id]; $('#' + id).value = v; $(`#${id}Out`).textContent = feet(v / 12); $('#' + id).setAttribute('aria-valuetext', `${v} inches`); }
   for (const [id, out] of [['dormerAngle', 'angleOut'], ['rightAngle', 'rightOut']]) {
     const v = state[id]; $('#' + id).value = v; $('#' + id).setAttribute('aria-valuetext', `${v} degrees`);
     $('#' + out).textContent = `${v}\u00b0 (${+(Math.tan((v * Math.PI) / 180) * 12).toFixed(1)}:12 pitch)`;
@@ -330,9 +329,9 @@ function refresh() {
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
-  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); for (const c of OPTIONS) if (c.needs) $(`#c-${c.id}`).disabled = !inUse(c.needs);
+  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
   $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent; $('#now-inside').textContent = $(`[data-level="${L}"]`).textContent;
-  $('#now-options').textContent = `${OPTIONS.filter((c) => inUse(c.id)).length} of ${OPTIONS.length} on`;
+  $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
 }
 
 const VIEWS = {
@@ -445,7 +444,6 @@ function frame() {
   const k = ortho.userData.k ?? 0.1; Object.assign(ortho, { left: -(w * k) / 2 - (pad * k) / 2, right: (w * k) / 2 - (pad * k) / 2, top: ((h - foot) * k) / 2, bottom: -((h + foot) * k) / 2 }); ortho.updateProjectionMatrix();
 }
 
-const inUse = (id) => { const { needs } = OPTIONS.find((c) => c.id === id); return state.options[id] && (!needs || inUse(needs)); }; // chosen, and so is every option it needs
 function look(c) {
   stopWalk(); framed = false;
   if (state.view !== '3d') { state.view = '3d'; useCamera(persp); controls.enableRotate = true; persp.position.copy(home().pos); }
@@ -461,7 +459,6 @@ function editFurniture() {
 function ui() {
   dormerPanel();
   $('#options').innerHTML = OPTIONS.map((c) => `<div class="c"><input type="checkbox" id="c-${c.id}" data-c="${c.id}"><label for="c-${c.id}">${c.title}</label><button data-look="${c.id}" aria-label="Show: ${c.title}">Show</button></div>`).join('');
-  for (const [id, { min, max }] of [['mud', MUD], ['dine', DINE]]) { Object.assign($('#' + id), { min, max }); $('#' + id).addEventListener('input', (e) => { state.options[id] = +e.target.value; rebuildSoon(); }); }
   $('#paints').innerHTML = Object.entries(PAINTS).map(([p, name]) => `<label class="paint" id="${p}-row"><span>${name}</span><i id="${p}-swatch"></i><select id="${p}" data-paint="${p}">${colorOptions(COLORS[p])}</select></label>`).join('')
     + `<label class="paint"><span>Hardwood board width</span><select id="floorWidth">${BOARD_WIDTHS.map(([w, name]) => `<option value="${w}"${w === state.floorWidth ? ' selected' : ''}>${name}"</option>`).join('')}</select></label>`;
   const grouped = (all, chosen) => Object.entries(all).map(([group, list]) => `<optgroup label="${group}">${list.map(([id, name]) => `<option value="${id}"${id === chosen ? ' selected' : ''}>${name}</option>`).join('')}</optgroup>`).join('');
@@ -498,7 +495,7 @@ function ui() {
   document.addEventListener('change', (e) => {
     const t = e.target; if (t.id === 'designName') return; removed = null;
     if (t.id === 'design') pickDesign(t.selectedOptions[0].design);
-    if (t.dataset.c) { const { not } = OPTIONS.find((c) => c.id === t.dataset.c); state.options[t.dataset.c] = t.checked; if (not && t.checked) state.options[not] = false; rebuild(); }
+    if (t.dataset.c) { state.options[t.dataset.c] = t.checked; rebuild(); }
     if (t.dataset.paint) paint(t.dataset.paint, +t.value);
     if (t.dataset.dormer) setDormer(t.dataset.dormer, t.value);
     if (t.dataset.dormerColor) { setDormerColor(t.dataset.dormerColor, t.value); paintDormers(); }

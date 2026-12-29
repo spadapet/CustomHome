@@ -1,38 +1,42 @@
 import * as THREE from 'three';
-import { CEIL } from './plan.js';
+import { CEIL, HATCH } from './plan.js';
 import { dice } from './shapes.js';
 
-const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5]; // shelf depth and heights
+const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5], HOLE = 2; // shelf depth and heights, and the bay with the door to the garage in its back
 
 // Painted white shelves to the ceiling, stocked. The top one is out of reach, so it stays empty. `s` faces the room.
 // The first bay, at the outside wall, starts at 3.05 ft so the robot vacuum's dock fits under it and its water tanks can lift out.
+// The bay around the door for groceries has a shelf at the door's sill to set them on, and none in the way of the door.
 // The last bay, at the kitchen's wall, is wider and has no shelves below 5.35 ft, which leaves room to lift out the vacuum, the wet mop and the broom.
 export function pantry(F, s, u1, u2) {
-  const r = dice(53), n = 7, open = u2 - CLEANING, w = (open - u1) / (n - 1), [up, mop] = tools(u2); s.box('casing', u1, u2, 0, 0.04, 0, HIGH); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', u1 + w, open, 0, D - 0.08, 0, 0.16);
-  for (let i = 0; i <= n; i++) { const u = i === n ? u2 - 0.04 : Math.max(u1 + 0.04, u1 + i * w); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
-  H.forEach((z, j) => s.box('casing', j < 2 ? u1 + w : u1, j < 4 ? open : u2, 0.03, D + 0.01, z - 0.07, z));
+  const r = dice(53), open = u2 - CLEANING, [h1, h2, sill, head] = [-HATCH[1], -HATCH[0], HATCH[2], HATCH[3]], edge = [u1, (u1 + h1) / 2 - 0.08, h1 - 0.16, h2 + 0.16, (h2 + 0.16 + open) / 2, open, u2], n = edge.length - 1, [up, mop] = tools(u2);
+  for (const b of [[u1, h1, 0, 0.04, 0, HIGH], [h2, u2, 0, 0.04, 0, HIGH], [h1, h2, 0, 0.04, 0, sill], [h1, h2, 0, 0.04, head, HIGH]]) s.box('casing', ...b); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); s.box('casing', edge[1], open, 0, D - 0.08, 0, 0.16);
+  for (let i = 0; i <= n; i++) { const u = i === n ? u2 - 0.04 : Math.max(u1 + 0.04, edge[i]); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
+  const shelf = (a, b, z) => s.box('casing', a, b, 0.03, D + 0.01, z - 0.07, z); shelf(edge[HOLE], edge[HOLE + 1], sill);
+  H.forEach((z, j) => { const [a, b] = [j < 2 ? edge[1] : u1, j < 4 ? open : u2]; if (j === 2 || j === 3) { shelf(a, edge[HOLE], z); shelf(edge[HOLE + 1], b, z); } else shelf(a, b, z); });
   s.box('casing', open, u2, D - 0.05, D + 0.01, H[4] - 0.13, H[4] - 0.07); // stiffens the long shelf
-  F.note('pantry', { long: u2 - u1, bay: w - 0.08, bays: n - 1, cleaning: CLEANING - 0.12, deep: D, high: HIGH, shelves: H, robot: H[2] - 0.07, vacuum: H[4] - 0.13 });
+  F.note('pantry', { long: u2 - u1, bays: edge.slice(1, -1).map((e, i) => e - edge[i] - 0.08), cleaning: CLEANING - 0.12, deep: D, high: HIGH, shelves: H, robot: H[2] - 0.07, vacuum: H[4] - 0.13 });
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
-  const low = [null, sacks, bottles, produce, null, bottles], high = [cereal, chips, oats, pasta];
+  const low = [null, sacks, produce, bottles, sacks], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
-    const a = u1 + i * w + 0.12, b = (i === n - 1 ? u2 : u1 + (i + 1) * w) - 0.12, z = H[j], food = i === 0 && j === 2 ? produce : j === 0 ? low[i] : j === 5 ? high[i % 4] : null, tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
+    const a = edge[i] + 0.12, b = edge[i + 1] - 0.12, z = H[j], food = i === 0 && j === 2 ? produce : j === 0 ? low[i] : j === 5 ? high[i % 4] : null, tall = H[j + 1] - z - 0.15, kind = i === HOLE && j === 1 ? 'dishes' : ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if (i === HOLE && (j === 2 || j === 3) || (i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
     if (food) food(s, a, b, z);
     else if (kind === 'jars') for (let u = a + 0.24; u < b - 0.15; u += 0.45) jar(u, z, 0.5 + Math.floor(r() * 3) * 0.12);
     else if (kind === 'cans') for (let u = a + 0.16; u < b - 0.1; u += 0.3) for (let k = 0; k < (r() > 0.35 ? 2 : 1); k++) { s.rod(['rust', 'moss', 'cream', 'denim'][Math.floor(r() * 4)], u, D * 0.6, z + k * 0.37 + 0.03, z + k * 0.37 + 0.33, 0.128, 14); s.rod('bar', u, D * 0.6, z + k * 0.37, z + k * 0.37 + 0.36, 0.125, 14); }
     else if (kind === 'boxes') for (let u = a; u < b - 0.2;) { const t = 0.2 + r() * 0.35, h = Math.min(tall, 0.6 + r() * 0.4); s.box(['rust', 'cream', 'moss', 'boucle', 'denim', 'leather'][Math.floor(r() * 6)], u, Math.min(b, u + t), 0.25, D - 0.12, z, z + h); u += t + 0.03; }
     else for (const u of [a + 0.45, b - 0.5]) for (let k = 0; k < 6; k++) s.rod(k % 2 ? 'porcelain' : 'crock', u, D * 0.52, z + k * 0.07, z + k * 0.07 + 0.055, 0.4, 24);
   }
-  dock(s, u1 + 0.02 + w / 2); upright(s, up); wetMop(s, mop);
+  dock(s, (u1 + edge[1]) / 2 + 0.02); upright(s, up); wetMop(s, mop);
 }
 
 // ---- Food, each kind filling one shelf from `a` to `b` ----
+const fit = (a, b, n, wide) => spread(a, b, Math.min(n, Math.max(1, Math.floor((b - a + 0.06) / wide)))); // up to `n`, as many as there is room for
 const spread = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * (i + 0.5)) / n);
 const label = (s, name, u, half, v, z) => s.pic('label' + name, u - half, u + half, v, z, z + half * 0.75);
 
 function produce(s, a, b, z) { // open crates of potatoes and apples
   const r = dice(17), t = 0.04, [v1, v2] = [0.12, D - 0.06], h = 0.56;
-  spread(a, b, 2).forEach((c, k) => {
+  fit(a, b, 2, 1.24).forEach((c, k) => {
     const p = c - 0.61, q = c + 0.61; s.box('slat', p, q, v1, v2, z, z + t);
     for (const y of [z + 0.05, z + 0.31]) { for (const v of [v1, v2 - t]) s.box('slat', p, q, v, v + t, y, y + 0.22); for (const u of [p, q - t]) s.box('slat', u, u + t, v1 + t, v2 - t, y, y + 0.22); }
     for (const u of [p + t, q - t - 0.07]) for (const v of [v1 + t, v2 - t - 0.07]) s.box('slat', u, u + 0.07, v, v + 0.07, z + t, z + h - 0.02);
@@ -43,21 +47,21 @@ function produce(s, a, b, z) { // open crates of potatoes and apples
   });
 }
 function sacks(s, a, b, z) {
-  spread(a, b, 3).forEach((c, i) => { const h = [1.2, 1.1, 0.95][i], m = ['linen', 'cream', 'linen'][i]; s.round(m, c - 0.38, c + 0.38, 0.28, 0.96, z, z + h - 0.12, 0.09); s.round(m, c - 0.35, c + 0.35, 0.5, 0.74, z + h - 0.2, z + h, 0.04); label(s, ['Flour', 'Rice', 'Sugar'][i], c, 0.3, 0.965, z + h * 0.42); });
+  fit(a, b, 3, 0.78).forEach((c, i) => { const h = [1.2, 1.1, 0.95][i], m = ['linen', 'cream', 'linen'][i]; s.round(m, c - 0.38, c + 0.38, 0.28, 0.96, z, z + h - 0.12, 0.09); s.round(m, c - 0.35, c + 0.35, 0.5, 0.74, z + h - 0.2, z + h, 0.04); label(s, ['Flour', 'Rice', 'Sugar'][i], c, 0.3, 0.965, z + h * 0.42); });
 }
 function bottles(s, a, b, z) { // water, juice and oil, two deep
   const shape = (r, h) => [[0.001, 0], [r * 0.92, 0], [r, 0.03], [r, h * 0.66], [r * 0.4, h * 0.88], [r * 0.4, h * 0.92], [0.001, h * 0.92]];
-  for (const v of [0.4, 0.82]) spread(a, b, 6).forEach((u, i) => { const [m, h, cap] = i < 2 ? ['crystal', 1.12, 'denim'] : i < 4 ? ['orange', 1.0, 'casing'] : ['oil', 1.08, 'apple']; s.lathe(m, u, v, z, shape(0.17, h)); s.rod(cap, u, v, z + h * 0.9, z + h, 0.08, 14); if (i < 4) s.rod('casing', u, v, z + h * 0.25, z + h * 0.5, 0.173, 20); });
+  for (const v of [0.4, 0.82]) fit(a, b, 6, 0.36).forEach((u, i) => { const [m, h, cap] = i < 2 ? ['crystal', 1.12, 'denim'] : i < 4 ? ['orange', 1.0, 'casing'] : ['oil', 1.08, 'apple']; s.lathe(m, u, v, z, shape(0.17, h)); s.rod(cap, u, v, z + h * 0.9, z + h, 0.08, 14); if (i < 4) s.rod('casing', u, v, z + h * 0.25, z + h * 0.5, 0.173, 20); });
 }
 function carton(s, m, name, u, half, z, h) { s.box(m, u - half, u + half, 0.62, 0.96, z, z + h); label(s, name, u, half * 0.88, 0.963, z + h * 0.62); s.put('casing', new THREE.CylinderGeometry(half * 0.62, half * 0.62, 0.01, 18).rotateX(Math.PI / 2), u, 0.962, z + h * 0.32); }
-function cereal(s, a, b, z) { spread(a, b, 4).forEach((u, i) => carton(s, ['orange', 'apple', 'lemon', 'pear'][i], 'Cereal', u, 0.29, z, 0.84)); }
-function pasta(s, a, b, z) { spread(a, b, 5).forEach((u, i) => carton(s, i % 2 ? 'denim' : 'apple', 'Pasta', u, 0.22, z, 0.76)); }
+function cereal(s, a, b, z) { fit(a, b, 4, 0.6).forEach((u, i) => carton(s, ['orange', 'apple', 'lemon', 'pear'][i], 'Cereal', u, 0.29, z, 0.84)); }
+function pasta(s, a, b, z) { fit(a, b, 5, 0.46).forEach((u, i) => carton(s, i % 2 ? 'denim' : 'apple', 'Pasta', u, 0.22, z, 0.76)); }
 function bag(w, h, d) { // puffed in the middle and flat where it is sealed at the top and bottom
   const g = new THREE.BoxGeometry(w, h, 1, 6, 10, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = (p.getX(i) / w) * 2, y = (p.getY(i) / h) * 2, puff = Math.sqrt(Math.max(0, 1 - Math.abs(y / 0.86) ** 3)) * Math.sqrt(Math.max(0, 1 - Math.abs(x) ** 3)); p.setX(i, p.getX(i) * (1 - 0.07 * (1 - y * y))); p.setZ(i, Math.sign(p.getZ(i)) * (0.008 + (puff * d) / 2)); }
   g.computeVertexNormals(); return g;
 }
-function chips(s, a, b, z) { spread(a, b, 4).forEach((u, i) => { for (const [v, k] of [[0.36, 1], [0.76, 0]]) s.put(['orange', 'apple', 'pear', 'lemon'][(i + k) % 4], bag(0.56, 0.8, 0.3), u, v, z + 0.4); label(s, 'Chips', u, 0.17, 0.924, z + 0.34); }); }
-function oats(s, a, b, z) { spread(a, b, 5).forEach((u) => { s.rod('cream', u, 0.72, z, z + 0.7, 0.21, 24); s.rod('apple', u, 0.72, z + 0.7, z + 0.77, 0.218, 24); label(s, 'Oats', u, 0.16, 0.935, z + 0.34); }); }
+function chips(s, a, b, z) { fit(a, b, 4, 0.58).forEach((u, i) => { for (const [v, k] of [[0.36, 1], [0.76, 0]]) s.put(['orange', 'apple', 'pear', 'lemon'][(i + k) % 4], bag(0.56, 0.8, 0.3), u, v, z + 0.4); label(s, 'Chips', u, 0.17, 0.924, z + 0.34); }); }
+function oats(s, a, b, z) { fit(a, b, 5, 0.46).forEach((u) => { s.rod('cream', u, 0.72, z, z + 0.7, 0.21, 24); s.rod('apple', u, 0.72, z + 0.7, z + 0.77, 0.218, 24); label(s, 'Oats', u, 0.16, 0.935, z + 0.34); }); }
 
 // ---- Cleaning ----
 // The last bay's width, and the middles of the upright vacuum, the wet mop and the broom in it, evenly spaced.

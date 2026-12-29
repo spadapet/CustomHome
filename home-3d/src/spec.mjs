@@ -46,7 +46,7 @@ const faces = (turn) => { const d = ((Math.round((turn * 180) / Math.PI) % 360) 
 
 // ---- Walls and openings ----
 const rect = (w) => (Array.isArray(w) ? inside(w) : outside(w));
-const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', glassDoors: 'glass doors that swing out, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', pocket: 'pocket door', cased: 'open doorway' };
+const KINDS = { window: 'window', picture: 'front picture window', entry: 'front door', glassDoor: 'glass door, outside', slabDoor: 'side door, outside', garage: 'garage door', door: 'door', pair: 'double door', pocket: 'pocket door', bypass: 'two sliding doors that pass each other', hatch: 'small door for passing groceries through', cased: 'open doorway' };
 const axisOf = (w) => ((Array.isArray(w) ? w[0] === 'y' : w.side === 'N' || w.side === 'S') ? 'y' : 'x');
 const opsOf = (w) => (Array.isArray(w) ? w[5] : w.ops) ?? [];
 const TOWARD = { x: { 1: 'front', '-1': 'rear' }, y: { 1: 'right', '-1': 'left' } }, ALONG = { x: ['left', 'right'], y: ['rear', 'front'] };
@@ -81,7 +81,7 @@ function optionChanges(base) {
   }));
   const start = lines(base), out = [];
   for (const o of plan.OPTIONS) {
-    const now = lines(plan.buildPlan({ ...defaults(), ...(o.needs ? { [o.needs]: true } : {}), [o.id]: !o.on })), gone = start.filter((l) => !now.includes(l)), come = now.filter((l) => !start.includes(l));
+    const now = lines(plan.buildPlan({ ...defaults(), [o.id]: !o.on })), gone = start.filter((l) => !now.includes(l)), come = now.filter((l) => !start.includes(l));
     if (gone.length || come.length) out.push(`**\`${o.id}\` turned ${o.on ? 'off' : 'on'}**`, '', ...gone.map((l) => `- Out: ${l}`), ...come.map((l) => `- In: ${l}`), '');
   }
   return out.join('\n').trim();
@@ -92,14 +92,14 @@ function optionChanges(base) {
 const SPOTS = {
   'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
-  pantry: ['Pantry shelves along the whole wall, in seven bays'],
+  pantry: ['Pantry shelves along the whole wall, in six bays, with a low shelf at the small door to the garage'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
   'kids study': ['Blackboard', 'Floor cushion'],
   library: ['Elliptical trainer'],
   foyer: ['Three wall frames', 'Two-tier drum light'],
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager', 'Snow blower'],
   'tool wall': ['Five pegboards with tools, sports and car washing things, and two shelves over them'],
-  'bike shelves': ['Three high shelves over the bikes, with a rail of helmet hooks'],
+  'bike shelves': ['Two high shelves over the bikes, with a rail of helmet hooks', 'Top shelf, over the bikes and the grocery door'],
   'master bedroom': ['Side table with a lamp', null, 'Steam generator, with two shelves over it'],
   loft: ['Side table with a lamp', 'Side table with a lamp', 'Coffee table'],
   'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle shelf', 'Hand shower on a slide bar, beside the seat', 'Steam outlet', 'Steam control', 'Tub in its stone deck', 'Tub faucet'],
@@ -181,7 +181,6 @@ function compare(drawn, own) {
   const rows = [['First and second floor living area', (m) => sq(up(m))], ['Finished basement', (m) => sq(m.P.cellar.living)], ['Lot covered by buildings', (m) => part(m.cover.buildings)], ['Lot covered by roofs and paving', (m) => part(m.cover.hard)], ['Front yard paved', (m) => part(m.cover.front)]];
   return table(['What', 'Every option at its default', 'Custom home'], [...rows.map(([name, of]) => [name, of(drawn), of(own)]), ...drawn.rooms.map((r) => [r.name, size(r), size(own.rooms.find((q) => q.name === r.name))]).filter(([, a, b]) => a !== b)]);
 }
-const RANGES = [['mud', [72, 78, 84, 96]], ['dine', [0, 6, 18, 36]]];
 
 // Every table by its name in house-design.md.
 function tables() {
@@ -190,12 +189,11 @@ function tables() {
   const share = (c) => [num(c.share * 100), num(c.limit * 100)];
   return {
     levels: table(['Name in the source', 'z in feet', 'What it is'], [
-      ['FLOOR0', num(plan.FLOOR0), 'basement floor'], ['CEIL0', num(plan.CEIL0), 'basement ceiling'], ['GRADE', num(plan.GRADE), 'grass around the house'], ['PAVER', num(plan.PAVER), 'top of the pavers'], ['GARAGE_FLOOR', num(plan.GARAGE_FLOOR), 'garage floor'], ['PORCHES', num(plan.PORCHES), 'both porches'],
+      ['FLOOR0', num(plan.FLOOR0), 'basement floor'], ['CEIL0', num(plan.CEIL0), 'basement ceiling'], ['GRADE', num(plan.GRADE), 'grass around the house'], ['PAVER', num(plan.PAVER), 'top of the pavers'], ['GARAGE_FLOOR', num(plan.GARAGE_FLOOR), 'garage floor'], ['PORCHES', num(plan.PORCHES), 'front porch'],
       ['', '0', 'first floor'], ['CEIL', num(plan.CEIL), 'first floor ceiling'], ['FLOOR2', num(plan.FLOOR2), 'second floor'], ['PLATE2', num(plan.PLATE2), 'second floor ceiling, where the roof starts'], ['', num(m.ridge), 'highest ridge with the default roof, 38 ft at most above the grass'],
     ]),
-    options: table(['`id`', 'Name in the panel', 'Default', 'Only with'], plan.OPTIONS.map((o) => [`\`${o.id}\``, o.title, o.on ? 'on' : 'off', o.needs ? `\`${o.needs}\`` : ''])),
+    options: table(['`id`', 'Name in the panel', 'Default'], plan.OPTIONS.map((o) => [`\`${o.id}\``, o.title, o.on ? 'on' : 'off'])),
     choices: table(['Setting', 'Default'], Object.entries(choices).filter(([, v]) => typeof v !== 'object' && typeof v !== 'boolean').map(([k, v]) => [`\`${k}\``, String(v)])),
-    ranges: RANGES.map(([k, all]) => { const plans = all.map((v) => plan.buildPlan({ ...choices, [k]: v })), names = plans[0].rooms1.map((r) => r[0]), rows = names.map((name, i) => [name, ...plans.map((q) => q.rooms1[i][3])]).filter((r) => new Set(r.slice(1)).size > 1); return table([`\`${k}\` in inches`, ...all.map(String)], rows); }).join('\n\n'),
     totals: table(['What', 'Amount'], [
       ['First floor living area', `${Math.round(P.living[0])} sq ft`], ['Second floor living area', `${Math.round(P.living[1])} sq ft`], ['Finished basement', `${Math.round(P.cellar.living)} sq ft`], ['Unfinished basement', `${Math.round(P.cellar.unfinished)} sq ft`],
       ['Windows on the first floor, second floor and in the basement', [...P.windows, P.cellar.windows].join(', ')], ['Hardwood', `${Math.round(m.flooring.hardwood)} sq ft`], ['Bathroom tile', `${Math.round(m.flooring.bath)} sq ft`], ['Other tile', `${Math.round(m.flooring.tile)} sq ft`], ['Luxury vinyl in the basement', `${Math.round(m.flooring.vinyl)} sq ft`],
@@ -208,7 +206,6 @@ function tables() {
     angled: table(['What', 'Value'], [['Point it is turned about', P.angled.pin.map(num).join(', ')], ['Turned by', `${num(P.angled.degrees)}°`], ['Before turning: x', span(P.angled.wall[3], P.angled.wall[4])], ['Before turning: y', span(P.angled.wall[1], P.angled.wall[2])], ...P.angled.wall[5].map((o) => ['Its door before turning', opening(P.angled.wall, o).filter(Boolean).join(', ')]), ['Its ends after turning', [3, 4].map((i) => plan.turned(P.angled, [P.angled.wall[i], (P.angled.wall[1] + P.angled.wall[2]) / 2]).map(num).join(', ')).join(' and ')]]),
     changes: optionChanges(P),
     furniture: rooms(m),
-    other: `With \`sideEgress\` on:\n\n${rooms(measure({ sideEgress: true }), ['Bedroom 5', 'Bedroom 5 closet'])}`,
     appliances: table(['`id`', 'Model', 'Page', 'x', 'y', 'z'], m.appliances.map((a) => { const p = PRODUCTS[a.id]; return [`\`${a.id}\``, p ? `${p[0]} ${p[1]}` : 'none chosen', p?.[2] ?? '', ...box(a.box)]; })),
     site: table(['What', 'Value'], [
       ['Lot', `x ${span(plan.LOT.left, plan.LOT.right)}, y ${span(plan.LOT.back, plan.LOT.front)}`], ['Sidewalk', `y ${span(...plan.STREET.walk)}`], ['Near curb', `y ${span(...plan.STREET.curb)}`], ['Far curb', `y ${span(...plan.STREET.far)}`], ['Road surface', `z ${num(plan.STREET.road)}`], ['Driveway', `x ${span(...plan.DRIVE)}, from y 47 to the road`],

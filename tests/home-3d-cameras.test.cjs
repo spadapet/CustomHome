@@ -9,12 +9,12 @@ const src = path.resolve(__dirname, '..', 'home-3d', 'src');
 // The model needs its own packages: npm install in home-3d/src.
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
-test('The security cameras see a person almost anywhere on the lot, except beside the garage and at the right rear corner, whatever the patio is', options, async () => {
+test('The security cameras see a person almost anywhere on the lot, except beside the garage and at the right rear corner, with the dining room as drawn or longer', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GRADE, LOT }, { VIEW }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js'), load('cameras.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const half = angle => Math.tan((angle * Math.PI) / 360), dot = (a, b) => a.reduce((n, v, i) => n + v * b[i], 0);
-  for (const choice of [{}, { lowPatio: true }]) {
+  for (const choice of [{}, { dining: true }]) {
     house.update({ ...defaults(), ...choice }, 45, 38);
     // A camera does not block its own view.
     for (const g of Object.values(house.groups)) g.remove(...g.children.filter(m => m.name.startsWith('cameras')));

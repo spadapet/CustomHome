@@ -5,10 +5,9 @@ import { dice } from './shapes.js';
 // Window wells of the basement, along the wall from `a` to `b`. They are ways out: 36" clear in front of the window, a ladder, and a grate that lifts off from below.
 const RIM = 0.35, TOP = GRADE + 0.1;
 const RIGHT = 56, well = (side, a, b) => ({ side, a, b, out: 3.4, sill: 3.5 }); // `RIGHT` is the brick of the right wall
-const REC = well('N', 2, 7.25), SIDE = well('S', 2.2, 7.7);
-export const BED_WELL = well('E', 36, 41.5); // of the bedroom, in the vegetable garden, unless its window is on the side
+const REC = well('N', 2, 7.25), SIDE = well('S', 2.56, 7.97); // of the rec room and the bedroom
 // The short high windows are above the ground and need none.
-export const wellsOf = (P) => [...(P.recEgress ? [REC] : []), P.sideEgress ? SIDE : BED_WELL];
+export const wellsOf = (P) => [...(P.recEgress ? [REC] : []), SIDE];
 const place = (side, u, v) => ({ N: [-v, u], E: [u, -v], S: [RIGHT + v, u] })[side]; // u runs along the wall, v out from it
 
 // Outlines to cut from the ground, up to `edge` at the house.

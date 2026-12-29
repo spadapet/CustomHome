@@ -48,7 +48,7 @@ export const STYLES = {
 
 // The other choices, in the order the panel shows them.
 export const DRESSING = {
-  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', louver: 'Narrow vent', slot: 'Tall vent, left dormer only', slots: 'Tall vents', round: 'Round window', star: 'Star' }],
+  decor: ['Gable decoration', { none: 'None', truss: 'Timber truss', arch: 'Arched timber truss', sunburst: 'Sunburst', vent: 'Louvered vent', louver: 'Narrow vent', pane: 'Narrow window', slot: 'Tall vent, left dormer only', slots: 'Tall vents', round: 'Round window', star: 'Star' }],
   eaves: ['Under the gable eaves', { none: 'Plain', brackets: 'Timber brackets', dentils: 'Dentil blocks', scallops: 'Scalloped edge' }],
   band: ['Band below the gable', { third: 'Dormer above the garage only', all: 'All dormers', none: 'None' }],
   corners: ['Corners', { none: 'Plain', boards: 'Corner boards', quoins: 'Corner blocks' }],
@@ -62,7 +62,7 @@ const PLAIN = { gable: 'same', left: 'same', middle: 'same', decor: 'none', eave
 const UPKEEP = 'Stucco, wood and fiber cement', STONE = 'No repainting: stone and brick', METAL = 'No repainting: metal', TILE = 'No repainting: slate and tile', VINYL = 'No repainting: vinyl and composite';
 const BY_GROUP = {
   'As on the blueprint': {
-  blueprint: ['Brick and narrow vents', { walls: 'brick', decor: 'louver' }, { walls: 'Same as the house', trim: 'Same as the roof trim' }],
+  blueprint: ['Stone and narrow windows', { walls: 'cut', decor: 'pane' }, { walls: 'Limestone', trim: 'Same as the roof trim' }],
   },
   [UPKEEP]: {
   plan: ['Stucco', { walls: 'stucco', band: 'third' }, { walls: 'Linen', trim: null }],
@@ -295,10 +295,11 @@ function decorate(p, { W, slope, apex, tall, F }, out, d, i) { // F: just behind
     const w = 0.35 + 0.6 * k, h = 0.5 + 1.5 * k, z = Z2 + 0.45 + tall * 0.12, e = 0.1 + 0.1 * k, outline = (g) => [[w + g, -g], ...circle(w + g, 0, Math.PI, 20).map(([x, y]) => [x, y + h]), [-w - g, -g]];
     p.slab('dark', 0, z, outline(0), null, -0.02, face); p.slab(TRIM, 0, z, outline(e), outline(0), -0.02, face + 0.14); p.box(TRIM, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z - e + 0.02);
     for (let i = 0, n = Math.floor((h + w) / 0.2); i < n; i++) { const y = (i + 0.5) * 0.2, half = y > h ? Math.sqrt(Math.max(0, w * w - (y - h) ** 2)) : w; if (half > 0.1) p.place(TRIM, new THREE.BoxGeometry(2 * half, 0.03, 0.15).rotateX(0.65), 0, face + 0.05, z + y, false); }
-  } else if (d.decor === 'louver') { // it is higher in the wing's gable
+  } else if (d.decor === 'louver' || d.decor === 'pane') { // it is higher in the wing's gable
     const w = 0.42, h = Math.min(2.6, tall * 0.4), z = Z2 + tall * (i < 2 ? 0.225 : 0.4), e = 0.1, n = Math.round(h / 0.17);
-    p.box('dark', -w, w, -0.02, face, z, z + h); p.pair(TRIM, w - 0.01, w + e, -0.02, face + 0.07, z - e, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z + h, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z - e, z);
-    for (let j = 0; j < n; j++) p.place(TRIM, new THREE.BoxGeometry(2 * w, 0.025, 0.12).rotateX(0.65), 0, face + 0.02, z + ((j + 0.5) * h) / n, false);
+    p.box(d.decor === 'pane' ? 'glass' : 'dark', -w, w, -0.02, face, z, z + h); p.pair(TRIM, w - 0.01, w + e, -0.02, face + 0.07, z - e, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z + h, z + h + e); p.box(TRIM, -w, w, -0.02, face + 0.07, z - e, z);
+    if (d.decor === 'pane') { p.pair('frame', w - 0.07, w, -0.02, face + 0.04, z, z + h); for (const y of [z + 0.035, z + h * 0.78, z + h - 0.035]) p.box('frame', -w, w, -0.02, face + 0.04, y - 0.035, y + 0.035); p.box('frame', -0.035, 0.035, -0.02, face + 0.04, z, z + h); }
+    else for (let j = 0; j < n; j++) p.place(TRIM, new THREE.BoxGeometry(2 * w, 0.025, 0.12).rotateX(0.65), 0, face + 0.02, z + ((j + 0.5) * h) / n, false);
   } else if (d.decor === 'slot' && i === 0 || d.decor === 'slots') { // the single one is painted like the main dormer walls when those are plain
     const mat = d.decor === 'slot' && ['stucco', 'smooth'].includes(STYLES[d.walls].art) ? 'clad' : TRIM, w = 0.25 + 0.3 * k, h = Math.min(4.8, tall * 0.42), z = Z2 + tall * 0.18, e = 0.12;
     p.box('dark', -w, w, -0.02, face, z, z + h); p.pair(mat, w - 0.01, w + e, -0.02, face + 0.12, z - e, z + h + e); p.box(mat, -w, w, -0.02, face + 0.12, z + h, z + h + e); p.box(mat, -w - e - 0.08, w + e + 0.08, -0.02, face + 0.2, z - e - 0.1, z);

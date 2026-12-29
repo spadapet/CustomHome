@@ -10,7 +10,7 @@ import { record } from './record.mjs';
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
 const NAMES = [
   ['Rec room', 'Game area', 'Bedroom 5', 'Bedroom 5 closet', 'Bath 5', 'Closet under the stairs', 'Storage and furnace room'],
-  ['Family room', 'Dining area', 'Kitchen', 'Prep kitchen and pantry', 'Mud room', 'Kids study', 'Guest bath', 'Guest room', 'Guest room closet', 'Guest washer and dryer', 'Library', 'Foyer and hall', 'Powder room', 'Coat closet', 'Garage'],
+  ['Family room', 'Dining area', 'Kitchen', 'Prep kitchen and pantry', 'Mud room', 'Kids study', 'Guest bath', 'Guest room', 'Guest room closet', 'Library', 'Foyer and hall', 'Powder room', 'Coat closet', 'Garage'],
   ['Master bedroom', 'Master bath', 'Master closet', 'Storage closet', 'Loft', 'Bedroom 2', 'Bath 2', 'Bedroom 2 closet', 'Laundry', 'Mechanical room', 'Bedroom 3', 'Bedroom 4', 'Bath 3', 'Bath 4', 'Linen closet', 'Bedroom 4 closet', 'Bedroom 3 closet'],
 ];
 // Rooms the plan draws without a label, as [label, x, y, the room it is listed after].
@@ -23,7 +23,7 @@ const EPS = 1e-6, JOIN = 0.03; // walls that meet can stop a hair apart
 
 // Fills each room from its label. Doorways count as wall, so that a room ends at its doors.
 function fill(P, n) {
-  const walls = [...P[`ext${n}`].map((w) => outside(w, JOIN)), ...P[`int${n}`].map((w) => inside(w, JOIN)), ...(n === 2 ? strips(P.angled) : [])], FROM = from(P), parts = partsOf(P)[n], known = NAMES[n].filter((name) => !P.guestSuite || name !== 'Guest washer and dryer'), names = [...known, ...MORE[n].map(([name]) => name)], labels = [...P[`rooms${n}`], ...MORE[n].map((r) => r.slice(0, 3))]; if (known.length !== P[`rooms${n}`].length) throw new Error('The plan has new labels');
+  const walls = [...P[`ext${n}`].map((w) => outside(w, JOIN)), ...P[`int${n}`].map((w) => inside(w, JOIN)), ...(n === 2 ? strips(P.angled) : [])], FROM = from(P), parts = partsOf(P)[n], names = [...NAMES[n], ...MORE[n].map(([name]) => name)], labels = [...P[`rooms${n}`], ...MORE[n].map((r) => r.slice(0, 3))]; if (NAMES[n].length !== P[`rooms${n}`].length) throw new Error('The plan has new labels');
   const cuts = (i) => [...new Set([-20, 80, ...walls.flatMap((w) => [w[i], w[i + 1]]), ...parts.flatMap((w) => [w[i], w[i + 1]])].map((v) => +v.toFixed(3)))].sort((a, b) => a - b), xs = cuts(0), ys = cuts(2);
   const mid = (list, i) => (list[i] + list[i + 1]) / 2, find = (list, v) => list.findIndex((c, i) => v >= c && v < list[i + 1]);
   const solid = (x, y) => walls.some(([x1, x2, y1, y2]) => x > x1 - EPS && x < x2 + EPS && y > y1 - EPS && y < y2 + EPS);
@@ -51,7 +51,7 @@ export function measure(choices) {
 function survey(choices) {
   const notes = [], keep = Builder.prototype.note, made = record(); Builder.prototype.note = (kind, data) => { notes.push({ kind, ...data, ...(data.at && { at: [data.at[0] + made.right, data.at[1]] }) }); };
   try {
-    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(choices, 45, 38);
+    const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(choices, 53, 38);
     const P = house.plan, floors = [0, 1, 2].map((n) => fill(P, n)), rooms = [1, 2, 0].flatMap((n) => floors[n].rooms), windows = [], doors = [];
     for (const [i, { at }] of floors.entries()) {
       const near = (x1, x2, y1, y2, along) => { const x = (x1 + x2) / 2, y = (y1 + y2) / 2; return along === 'x' ? [at(x, y1 - 0.2), at(x, y2 + 0.2)] : [at(x1 - 0.2, y), at(x2 + 0.2, y)]; };

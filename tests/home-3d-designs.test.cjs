@@ -33,6 +33,6 @@ test('Every ready-made design is different and uses only colors and styles the p
   // Blueprint is the house as drawn.
   const { settings: drawn } = designs.find(({ name }) => name === 'Blueprint');
   for (const [key, value] of Object.entries(drawn)) if (!key.startsWith('dormerColors')) assert.equal(value, key.split('.').slice(1).reduce((o, k) => o[k], start), key);
-  assert.deepEqual([drawn['options.dormer.walls'], drawn['options.dormer.decor']], ['brick', 'louver']);
+  assert.deepEqual([drawn['options.dormer.walls'], drawn['options.dormer.decor']], ['cut', 'pane']);
   for (const pick of [design => design.name.toLowerCase(), design => JSON.stringify(Object.entries(design.settings).sort())]) assert.equal(new Set(designs.map(pick)).size, designs.length);
 });

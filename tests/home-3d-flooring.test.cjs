@@ -34,16 +34,14 @@ test('Aggregate covers the back patio and, with its option, all of the front por
     }
     return top;
   };
-  const porch = [0.05, 32.95, 52.1, 59.2]; // with its steps, up to the walk
+  const porch = [0.05, 32.95, 52.1, 58.9]; // with its steps, up to the walk
   assert.deepEqual(Object.keys(paving({}, ...porch)).sort(), ['ashlarStone', 'concretePebble', 'walk']);
-  for (const more of [{}, { insetSteps: true }, { insetSteps: true, wrapWalk: false }]) assert.deepEqual(Object.keys(paving({ pebblePorch: true, ...more }, 0.05, 32.95, 52.1, more.insetSteps ? 56.9 : 59.2)), ['concretePebble'], JSON.stringify(more));
-  for (const more of [{}, { lowPatio: true }]) {
-    assert.ok(!('walk' in paving(more, 0.1, 16, -13.4, -0.1)), 'pavers on the patio');
-    assert.ok(!('concretePebble' in paving(more, -9, -0.2, 1.1, 50)), 'aggregate on the side path');
-  }
-  // The low patio is as wide as the side path above it, out to the pavers by the fence, and does not lie on top of that path.
-  const { STRIP: { inner: { left } } } = await load('fence.js'), beside = [left - 0.01, -0.1, -13.7, -0.1];
-  assert.deepEqual(Object.keys(paving({ lowPatio: true }, ...beside)), ['concretePebble']); assert.deepEqual(Object.keys(paving({ lowPatio: true }, left - 1.9, left - 0.1, -13.7, -0.1)), []);
+  for (const more of [{}, { wrapWalk: false }]) assert.deepEqual(Object.keys(paving({ pebblePorch: true, ...more }, ...porch)), ['concretePebble'], JSON.stringify(more));
+  assert.ok(!('walk' in paving({}, 0.1, 15, -13.4, -0.1)), 'pavers on the patio');
+  assert.ok(!('concretePebble' in paving({}, -9, -0.2, 1.1, 50)), 'aggregate on the side path');
+  // The patio is as wide as the side path above it, out to the pavers by the fence, and does not lie on top of that path.
+  const { STRIP: { inner: { left } } } = await load('fence.js');
+  assert.deepEqual(Object.keys(paving({}, left - 0.01, -0.1, -13.7, -0.1)), ['concretePebble']); assert.deepEqual(Object.keys(paving({}, left - 1.9, left - 0.1, -13.7, -0.1)), []);
 });
 
 test('Every tiled floor has its own material, every tile style can be drawn, and a room follows the choice for all until it has its own', options, async () => {

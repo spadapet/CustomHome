@@ -1,39 +1,39 @@
 import * as THREE from 'three';
-import { BENCH_DEEP, CEIL, PATIO, PAVER, STOOP } from './plan.js';
+import { BENCH_DEEP, CEIL, PATIO, PAVER } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 import { LAST, loft } from './mudroom.js';
 
 const { FRONT, REAR, LEFT } = FACING;
-const NEAR = -1.4, TABLE = [9.6, -9], SIDE = 2.32, HEATER = [8.6, -3.5]; // the middle of the table: how far it is from the wall, and where it is when there is no room for it there; how far the chairs are from it; and the heater on the porch ceiling
-const BENCH = { wide: 1.9, deep: BENCH_DEEP, high: 1.5, y: -3.82 }; // the shoe bench against the dining room's wall, just clear of the open door: its size, and its middle. On the low patio its back is to the side of the steps, which are as long
+const TABLE = [6.5, -1.4], SIDE = 2.32, HEATER = -3.5; // the middle of the table, under the wide window; how far the chairs are from it; and how far out the heater over it is, on the porch ceiling
+const BENCH = { wide: 1.9, deep: BENCH_DEEP, high: 1.5, y: -4 }; // the shoe bench against the dining room's wall, past the steps and the open door: its size, and its middle
 
 export function patioFurniture(B, P, o) {
-  B.section('patio furniture', [P.d, P.lowPatio, P.patioSet], () => { const at = (z) => pieces(B, 'furn', z, o.hardware), F = at(P.lowPatio ? PAVER : P.porch0); if (P.patioSet != null) smallTable(B, F, P.patioSet, NEAR); else smallTable(B, F, TABLE[0] - P.d, TABLE[1]); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
-  B.section('shoe bench', [P.d, P.dz, P.lowPatio], () => { const low = P.lowPatio, w = BENCH.wide / 2; shoeBench(B, pieces(B, 'furn', low ? PAVER : P.porch0, o.hardware).spot((low ? STOOP.x : PATIO.x) - P.d - 0.03, low ? -0.05 - w : BENCH.y + P.dz, LEFT), w, [-1, 0], !low); });
-  B.section('patio heater', [P.d, P.lowPatio, P.patioSet], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot((P.lowPatio && P.patioSet) || HEATER[0] - P.d, HEATER[1], FRONT)));
+  const F = pieces(B, 'furn', PAVER, o.hardware);
+  B.section('patio furniture', [], () => { smallTable(B, F, ...TABLE); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
+  B.section('shoe bench', [], () => shoeBench(B, F.spot(PATIO.x - 0.13, BENCH.y, LEFT), BENCH.wide / 2, [-1, 0]));
+  B.section('patio heater', [], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(TABLE[0], HEATER, FRONT)));
 }
 
 // Five pairs in the bench, standing on their heels in two rows: [size, footbed, straps, kind, how far they are turned, across, out].
 const SANDALS = [[1, 'boucle', 'charcoal', 'two', 0.02, -0.505, 0.24], [0.88, 'sage', 'matteBlack', 'thong', -0.03, 0.15, 0.24], [0.58, 'leather', 'denim', 'ankle', 0.03, 0.655, 0.26], [0.88, 'boucle', 'leather', 'two', -0.05, -0.42, 0.64], [0.74, 'cream', 'rust', 'slide', 0.06, 0.4, 0.62]];
 const BANDS = { two: [[-0.05, 0.07, 0.22], [0.15, 0.27, 0.18]], slide: [[-0.02, 0.24, 0.2]], ankle: [[-0.2, -0.13, 0.33], [0.1, 0.24, 0.19]], thong: [] }; // straps over the foot, as [from, to, height]
-// Cedar box, `w` to each side, with a seat that lifts up. Someone walking around can open it, and only then are there shoes in it. `arm` adds an armrest at the end by the yard, where the landing drops off.
-function shoeBench(B, s, w, out, arm) {
-  const { deep: d, high: h } = BENCH, t = 0.06, post = 0.16, strip = 0.17, rows = 3, low = 0.14, tall = (h - 0.09 - low) / rows, end = Math.sign(s.X(0, 0)[1] - s.X(1, 0)[1]) || 1;
-  for (const u of [-w, w - post]) for (const v of [0, d - post]) { const up = arm && (u > 0) === (end > 0) ? 2.15 : h - 0.09; s.box('cedar', u, u + post, v, v + post, 0.04, up); s.box('matteBlack', u + 0.02, u + post - 0.02, v + 0.02, v + post - 0.02, 0, 0.04); }
+// Cedar box, `w` to each side, with a seat that lifts up. Someone walking around can open it, and only then are there shoes in it.
+function shoeBench(B, s, w, out) {
+  const { deep: d, high: h } = BENCH, t = 0.06, post = 0.16, strip = 0.17, rows = 3, low = 0.14, tall = (h - 0.09 - low) / rows;
+  for (const u of [-w, w - post]) for (const v of [0, d - post]) { s.box('cedar', u, u + post, v, v + post, 0.04, h - 0.09); s.box('matteBlack', u + 0.02, u + post - 0.02, v + 0.02, v + post - 0.02, 0, 0.04); }
   for (let i = 0; i < rows; i++) {
     const a = low + i * tall, b = a + tall - 0.03; for (const v of [0.02, d - t - 0.02]) s.box('cedar', -w + post, w - post, v, v + t, a, b);
     for (const u of [-w + 0.02, w - t - 0.02]) s.box('cedar', u, u + t, post, d - post, a, b);
   }
   for (const v of [0.08, d - 0.1]) s.box('cedarShade', -w + 0.1, w - 0.1, v, v + 0.02, low, h - 0.1); for (const u of [-w + 0.08, w - 0.1]) s.box('cedarShade', u, u + 0.02, 0.1, d - 0.1, low, h - 0.1); s.box('cedar', -w + 0.1, w - 0.1, 0.1, d - 0.1, 0.1, 0.14);
-  const [a, b] = [-w - (arm && end < 0 ? -post - 0.01 : 0.03), w + (arm && end > 0 ? -post - 0.01 : 0.03)];
+  const [a, b] = [-w - 0.03, w + 0.03];
   s.box('cedar', a, b, 0, strip - 0.015, h - 0.08, h);
   B.leaf({ pin: [...s.X(0, strip), s.up(h)], from: [0, 0, -1], to: out, degrees: 90 }, false, () => {
     const n = 4, each = (d + 0.05 - strip) / n; for (let i = 0; i < n; i++) s.round('cedar', a, b, strip + i * each, strip + (i + 1) * each - 0.015, h - 0.08, h, 0.012);
     for (const u of [-w * 0.6, w * 0.6]) s.box('cedarDark', u - 0.07, u + 0.07, strip + 0.05, d - 0.14, h - 0.13, h - 0.08);
   });
-  if (arm) { const u = end * (w - post / 2); s.box('cedar', u - 0.07, u + 0.07, post, d - post, h - 0.12, h - 0.002); s.round('cedar', u - 0.13, u + 0.13, 0, d + 0.02, 2.15, 2.22, 0.02); s.box('cedar', u - 0.03, u + 0.03, post, d - post, 1.72, 1.98); }
   if (B.walk) for (const [k, bed, strap, kind, turn, u, v] of SANDALS) for (const e of [-1, 1]) sandal(s, u + e * 0.178 * k, v + 0.12 + e * 0.015, k, bed, strap, kind, turn + e * 0.03);
-  s.sit(arm ? -end * 0.08 : 0, 0.72, h, [1.35, 0], 0, true);
+  s.sit(0, 0.72, h, [1.35, 0], 0, true);
 }
 function sandal(s, u, v, k, bed, strap, kind, turn) {
   const put = (m, g, smooth) => s.put(m, g.scale(k, k, k).rotateY(Math.PI + turn).rotateX(1.36), u, v, 0.12 + 0.54 * k, smooth), sole = (grow, z, h) => loft(LAST.map(([d, w]) => [d * 1.02, w + grow, z, h]), 0.3);

@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { buildPlan, OPTIONS, MUD, DINE, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, HEARTH, DRIVE, STREET } from './plan.js';
+import { buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, BAND, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
 import { rooms } from './rooms.js';
 import { LOOKS } from './dormers.js';
-import { deck, diningRoof, hipped, porch, REAR, roof, shed } from './roofs.js';
+import { deck, diningRoof, hipped, patioPost, porch, roof, shed } from './roofs.js';
 import { garageDoors } from './garage.js';
 import { columns, COLUMN_SIZES, Y as COLUMNS } from './columns.js';
 import { doors } from './doors.js';
@@ -62,6 +62,7 @@ function casing(put, { a, b, s, h }, jamb, floor, { sill = false, posts = [], ra
 }
 
 // Plastered stud wall with an outside skin, plus its windows and doors.
+const FRONT = 51.66; // the wall behind the front porch
 function exterior(B, group, w, base, z1, z2) {
   const along = w.side === 'N' || w.side === 'S' ? 'y' : 'x';
   const out = w.side === 'N' || w.side === 'E' ? -1 : 1;
@@ -85,9 +86,11 @@ function exterior(B, group, w, base, z1, z2) {
     wall(B, group, skin, along, ...span(0, t), s0, s1, BRICKS, z2, ops);
   } else if (skin.startsWith('clad') && ops.length) B.panel(group, skin, [s0, s1, z1, z2 - 0.01], ops.map((o) => [o.a, o.b, o.s, o.h]), ...span(0, t)); // one piece, so no light shows through joints
   else wall(B, group, skin, along, ...span(0, t), s0, s1, z1, skin === 'brick' ? z2 : z2 - 0.01, ops);
-  if (B.skirt && base === 0) wall(B, group, 'ashlar', along, ...span(t - 0.03, t + 0.1), w.a - ((w.e0 ?? t) >= 0 ? t + 0.1 : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + 0.1 : -0.34), z1 - 0.1, SKIRT, [...ops, ...(w.low ?? [])]);
+  // Stone stands out from the foot of the brick all around the house, under a course of smooth stone. The front porch hides that course on the wall behind it.
+  const band = base || w.f === FRONT ? 0 : BAND;
+  if (base === 0) for (const [m, out, low, top] of [['ashlar', 0.1, z1 - 0.1, SKIRT], ...(band ? [['stone', 0.17, SKIRT, SKIRT + band]] : [])]) wall(B, group, m, along, ...span(t - 0.03, t + out), w.a - ((w.e0 ?? t) >= 0 ? t + out : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + out : -0.34), low, top, [...ops, ...(w.low ?? [])]);
   // Siding ends at a board on each outside corner. A brick wall that stops at another one's back still turns the corner there.
-  if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : B.skirt ? SKIRT : BRICKS; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
+  if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : SKIRT + band; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
   // Folding crank on the inside sill, at the bottom middle of a unit that opens.
@@ -136,7 +139,6 @@ function exterior(B, group, w, base, z1, z2) {
         { sill: isWin, posts: posts.map((k) => a + (b - a) * k), rails: o.kind === 'picture' ? [PICTURE_BAR + base] : [] });
     }
     for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
-    if (o.kind === 'glassDoors') frame((a + b) / 2 - 0.04, (a + b) / 2 + 0.04, -0.3, 0.05, s, h);
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
@@ -167,10 +169,10 @@ function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
   const cap = 'cap' + group[1];
   axis === 'x' ? B.box(cap, 'cap', a, b, c1, c2, base + CEIL, base + CEIL + 0.03) : B.box(cap, 'cap', c1, c2, a, b, base + CEIL, base + CEIL + 0.03);
   for (const o of lifted) {
-    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) casing((p, q, r, u, z, y, mat = 'casing') => {
+    for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) if (jamb || o.kind !== 'hatch') casing((p, q, r, u, z, y, mat = 'casing') => {
       const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
       axis === 'x' ? B.box(group, mat, p, q, d, e, z, y) : B.box(group, mat, d, e, p, q, z, y);
-    }, o, jamb, base);
+    }, o, jamb, base, { sill: o.kind === 'hatch' });
   }
 }
 
@@ -246,7 +248,7 @@ function shrub(B, x, y, r) {
 
 const notch = (size) => [2.3, COLUMNS - 0.85 * size]; // the porch's side steps are cut this far in, and forward to the corner column
 const treads = (top) => [1, 2].map((k) => top - ((top - PAVER) * k) / 3); // the steps up to the porch have three equal risers
-const ENTRY = { a: 13.835, b: 19.335, y: 55.06 }; // the front steps' ends, as wide as the front door, and how far back `inset` cuts them into the porch, which leaves 3 ft in front of the door
+const ENTRY = { a: 11.93, b: 21.24, y: 58.96 }, DOOR = [13.835, 19.335]; // the front steps' ends, and how far out they reach; and the front door's opening
 const CUTS = [-2, -1, 0, 1, 2].map((k) => (ENTRY.a + ENTRY.b) / 2 + 5.5 * k); // joints cut across the porch's concrete, one in the middle of the front door
 // Exposed aggregate concrete, with joints cut across it at each of `xs` and `ys` that crosses it.
 function poured(B, g, x1, x2, y1, y2, z1, z2, xs = [], ys = []) {
@@ -256,44 +258,39 @@ function poured(B, g, x1, x2, y1, y2, z1, z2, xs = [], ys = []) {
   for (const x of cx) B.box(g, 'concreteCut', x - r, x + r, y1 + 0.008, y2 - 0.008, z1, low);
 }
 
-// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. With `inset`, the front steps are cut into the porch. With `whole`, its base and steps are aggregate like its top.
-function yard(B, P, wrap, inset, size, whole) {
+// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. The front steps stand out from the porch. With `whole`, its base and steps are aggregate like its top.
+function yard(B, P, wrap, size, whole) {
   const [cut, side] = notch(size), [upper, lower] = treads(P.porch), under = P.porch - 0.34;
   B.box('base', 'drive', ...DRIVE, 47, STREET.walk[0], GRADE - 0.3, GRADE + 0.08);
   // Front walk: out from the porch steps and as wide as they are, then right to the driveway, 3 ft from the porch.
-  const w = new THREE.Shape(), e = -SIDE_WALK, near = 60, far = 64, { a, b } = ENTRY, from = inset ? 57 : 59.3; w.moveTo(a, from); w.lineTo(b, from); w.lineTo(b, near); w.lineTo(33.4, near); w.lineTo(33.4, far); if (!wrap) w.lineTo(a, far);
+  const w = new THREE.Shape(), e = -SIDE_WALK, near = 60, far = 64, { a, b, y: from } = ENTRY; w.moveTo(a, from); w.lineTo(b, from); w.lineTo(b, near); w.lineTo(33.4, near); w.lineTo(33.4, far); if (!wrap) w.lineTo(a, far);
   // Side pavers: from the garage side of the house to the fence behind the gate, as wide as the gate in front of it, then left to the driveway.
   const { y: at, b: edge } = GATES[0], v = new THREE.Shape(); v.moveTo(56, 0); v.lineTo(PAVED, 0); v.lineTo(PAVED, at); v.lineTo(edge, at); v.lineTo(edge, 52.7); v.lineTo(55.6, 52.7); v.lineTo(55.6, 47); v.lineTo(56, 47);
-  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then as wide as the yard, out to the pavers by the fence, down to the back patio, which with `lowPatio` is that wide too.
-  const back = P.lowPatio ? 0 : PATIO.y - 0.1 - 2 * STOOP.tread, l = wrap ? w : new THREE.Shape(); if (wrap) l.lineTo(e, far); else { l.moveTo(0, side); l.lineTo(e, side); }
-  const c = STRIP.inner.left, gate = STRIP.outer.front; l.lineTo(e, gate); l.lineTo(c, gate); l.lineTo(c, back); if (back) l.lineTo(0, back); l.lineTo(0, 0);
+  // Left side: from the front walk or the porch's side steps around the corner, along the house and through the gate, then as wide as the yard, out to the pavers by the fence, down to the back patio, which is that wide too.
+  const l = wrap ? w : new THREE.Shape(); if (wrap) l.lineTo(e, far); else { l.moveTo(0, side); l.lineTo(e, side); }
+  const c = STRIP.inner.left, gate = STRIP.outer.front; l.lineTo(e, gate); l.lineTo(c, gate); l.lineTo(c, 0); l.lineTo(0, 0);
   if (wrap) { l.lineTo(0, near); l.lineTo(a, near); } // back along the porch, in front of the shrubs
   for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
-  // Porch. The drawings show no entry steps, so those are left out of the flat elevations, unless they are cut into the porch, where they would leave a hole.
+  // Porch. The plan shows the front steps and the elevations don't, so those are left out of the flat elevations.
   const base = (x1, x2, y2 = 57, y1 = 52) => (whole ? poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, under, CUTS) : stonework(B, 'site', x1, x2, y1, y2, GRADE - 0.1, under, true)), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
-  const paving = whole ? 'concretePebble' : 'walk', step = (y1, y2, z) => B.box(inset ? 'site' : 'base', paving, ENTRY.a, ENTRY.b, y1, y2, GRADE - 0.3, z);
-  const front = (x, edge) => { if (!inset) { base(x, 32.91); slab(edge, 33.03); return; } const { a, b, y } = ENTRY; base(x, a); base(a, b, y - 0.06); base(b, 32.91); slab(edge, a + 0.06); slab(a + 0.06, b - 0.06, y); slab(b - 0.06, 33.03); };
+  const paving = whole ? 'concretePebble' : 'walk', step = (y1, y2, z) => B.box('base', paving, a, b, y1, y2, GRADE - 0.3, z);
+  const front = (x, edge) => { base(x, 32.91); slab(edge, 33.03); };
   if (wrap) front(0, -0.12); else {
     front(cut, cut - 0.06); base(0, cut, 57, side); slab(-0.12, cut - 0.06, 57.12, side - 0.06);
     B.box('site', paving, cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, upper); B.box('site', paving, 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, lower); // side steps, set into the porch between the house and the corner column
   }
-  B.box('f1', 'brick', a, b, 51.6, 52, P.porch - 0.01, -0.08); B.box('f1', 'stone', a - 0.06, b + 0.06, 51.6, 52.1, -0.08, 0.006); // brick under the front door, and its sill
-  if (inset) { step(ENTRY.y - 0.06, 56.06, upper); step(56.06, 57.12, lower); } else { step(57, 59.4, lower); step(57, 58.2, upper); }
-  for (const x of [2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8, 30.4]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
+  B.box('f1', 'brick', ...DOOR, 51.6, 52, P.porch - 0.01, -0.08); B.box('f1', 'stone', DOOR[0] - 0.06, DOOR[1] + 0.06, 51.6, 52.14, -0.08, 0.006); // brick under the front door, and its sill
+  step(57, from, lower); step(57, from - 0.99, upper);
+  for (const x of [2.4, 5, 7.6, 10.2, 23, 25.5, 28, 30.5]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
   shrub(B, -6.4, 45, 1.47);
 }
 
-// Back porch, half a foot below the doors, with steps all around it. With `lowPatio` it is level with the walks and reaches left to the pavers by the fence, and two steps lead from its one door straight toward the yard. All of it is aggregate, up to the pavers of the walks, with joints in line with the back of the dining room and at thirds.
+// Back porch, level with the walks and reaching left to the pavers by the fence, with two steps straight down to it from its one door. All of it is aggregate, up to the pavers of the walks, with joints in line with the back of the dining room and at thirds.
 function patio(B, P) {
-  const px = PATIO.x - P.d, back = PATIO.y - 0.1, side = -5 + P.dz, low = P.lowPatio, box = (x1, x2, y1, y2, z, ...cuts) => poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, z, ...cuts);
-  const right = px + 0.34, t = STOOP.tread, joints = [[px / 3, (px * 2) / 3], [side]];
-  if (low) { const left = STRIP.inner.left; joints[0].unshift(left / 2, 0); box(left, px, back, 0, PAVER, ...joints); } else box(0, px, back, 0, P.porch0, ...joints);
-  box(px, right, back, side, low ? PAVER : P.porch0);
-  if (low) { for (const k of [1, 2]) box(STOOP.x - P.d, px, -k * t, (1 - k) * t, (PAVER * k) / 3); return; } // three equal risers from the door's floor to the patio
-  for (const k of [2, 1]) { // from the lower step up. On the left they reach a foot past the corner of the house, and on the right they end at the dining room
-    const z = P.porch0 - 0.5 * k; box(-k * t, right + k * t, back - k * t, back - (k - 1) * t, z); box(-k * t, (1 - k) * t, back - (k - 1) * t, 1, z); box(right + (k - 1) * t, right + k * t, back - (k - 1) * t, side, z);
-  }
+  const { x: px, right } = PATIO, back = PATIO.y - 0.1, side = -5 + P.dz, left = STRIP.inner.left, t = STOOP.tread, joints = [[left / 2, 0, px / 3, (px * 2) / 3], [side]], box = (x1, x2, y1, y2, z, ...cuts) => poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, z, ...cuts);
+  box(left, px, back, 0, PAVER, ...joints); box(px, right, back, side, PAVER);
+  for (const k of [1, 2]) box(STOOP.x, px, -k * t, (1 - k) * t, (PAVER * k) / 3); // three equal risers from the door's floor to the patio
 }
 
 function floors(B, o, P) {
@@ -302,11 +299,11 @@ function floors(B, o, P) {
   const x = 46.25 - P.inset, y = RECESS - 0.25; // the door wall and the wall beside the garage steps stand on the edges of the floor
   f1(0.4, 0.4, 17.08, 21.91); f1(17.08, 0.4, 39.67, 21.91); f1(16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4); f1(39.67, 0.4, 55.6, BACK + 0.43); f1(11.58, 21.91, 32.3, 31.24); f1(0.4, 31.24, 32.5, 51.6);
   f1(32.3, 21.91, 46.1, 22.3); f1(39.67, BACK + 0.43, 46.1, y); f1(39.67, y, x - 0.1, 21.91);
-  B.box('f1', 'plaster', x - 0.3, x, RECESS - 0.5, 21.9, GARAGE_FLOOR, 0); B.box('f1', 'plaster', x, 46.25, RECESS - 0.5, RECESS, GARAGE_FLOOR, 0);
-  B.box('f1', 'concrete', x, x + STEP, RECESS, 21.9, GARAGE_FLOOR, -0.58); B.box('f1', 'concrete', x + STEP, 46.25, RECESS, 21.9, GARAGE_FLOOR, -1.17);
+  B.box('f1', 'plaster', x - 0.3, x, RECESS - 0.5, 22.41, GARAGE_FLOOR, 0); B.box('f1', 'plaster', x, 46.25, RECESS - 0.5, RECESS, GARAGE_FLOOR, 0);
+  B.box('f1', 'concrete', x, x + STEP, RECESS, 22.41, GARAGE_FLOOR, -0.58); B.box('f1', 'concrete', x + STEP, 46.25, RECESS, 22.41, GARAGE_FLOOR, -1.17);
   slab('f1', 'concreteLight', 32.4, 22.42, 55.2, 46.68, GARAGE_FLOOR, 0.5); slab('f1', 'concreteLight', 46.25, BACK + 0.55, 55.2, 22.42, GARAGE_FLOOR, 0.5);
   // The garage-side walls continue down to the lower garage floor.
-  B.box('f1', 'plaster', 32.02, 32.58, 22.42, 46.6, GARAGE_FLOOR, 0); B.box('f1', 'plaster', 32.02, 46.25, 21.9, 22.42, GARAGE_FLOOR, 0);
+  B.box('f1', 'plaster', 32.02, 32.58, 22.42, 46.6, GARAGE_FLOOR, 0); B.box('f1', 'plaster', 32.02, x, 21.9, 22.42, GARAGE_FLOOR, 0);
   B.box('f1', 'plaster', 46.25, 55.08, BACK + 0.15, BACK + STUD, GARAGE_FLOOR, 0); wall(B, 'f1', 'plaster', 'y', 45.72, 46.25, BACK + STUD, RECESS, GARAGE_FLOOR, 0);
 
   const f2 = (x1, y1, x2, y2) => slab('f2', 'wood', x1, y1, x2, y2, FLOOR2, 1.15);
@@ -314,7 +311,7 @@ function floors(B, o, P) {
 
   const lay = (g, z, m, list) => list.forEach(([x1, y1, x2, y2]) => B.box(g, m, x1, x2, y1, y2, z, z + 0.02));
   const mud = 39.67 - P.m, sill = 45.66 - P.inset;
-  lay('f1', 0, 'tileGuest', [[20, 29.25, 32, 34.42]]); lay('f1', 0, 'tileMud', [[mud, BACK + 0.41, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
+  lay('f1', 0, 'tileGuest', [[20, 29.25, 32, 34.25]]); lay('f1', 0, 'tileMud', [[mud, BACK + 0.41, 45.66, RECESS - 0.5], [mud, RECESS - 0.5, sill, 21.84], [sill, 18.5, sill + 0.59, 21.5]]);
   for (const [m, ...list] of [['tileMaster', [17.34, 0.91, 27.67, 17.5]], ['tileBath2', [50.08, 12.07 - P.push, 55.08, P.bath2]], ['tileBath4', [0.92, 31.66, 10.42, 36.67]], ['tileBath3', [22.5, 32.66, 32, 37.67]], ['tileLaundry', [37.5, 25.25, 49.67, 32.25], [50.08, P.mech, 55.08, 32.25]]]) lay('f2', FLOOR2, m, list); // the mechanical room's goes with the laundry's
 }
 
@@ -326,9 +323,9 @@ function ceilings(B, P) {
   for (const [a, b, c, d] of [[x1 - 0.03, 11.78, y0, y1], [0.92, x1, y0 - 0.12, y0 + 0.08], [x0 - 0.11, x0 + 0.09, y1 - 0.06, 31.24], [x0, 11.78, y1 - 0.06, y1 + 0.14]]) B.box('lids', 'ceiling', a, b, c, d, CEIL - 0.02, FLOOR2 + 0.03); // edge of the stair opening
 }
 
-export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', brickStone: 'Brick on a stone base', lap: 'Lap siding', lapStone: 'Lap siding on a stone base', batten: 'Board and batten', battenStone: 'Board and batten on a stone base' };
+export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), mud: MUD.start, dine: DINE.start, hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -336,34 +333,35 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1];
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = !o.siding.startsWith('brick'); B.grids = o.grids; B.skirt = o.siding.endsWith('Stone'); B.start();
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.start();
     B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, CEIL0)); P.int0.forEach((w) => interior(B, 'f0', w, FLOOR0)); });
     B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
-    living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [o.sideEgress, o.recEgress], () => wells(B, P));
+    living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [o.recEgress], () => wells(B, P));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.d, P.dz, o.sideEgress, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.insetSteps, o.sideEgress, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch, P.lowPatio], () => yard(B, P, o.wrapWalk, o.insetSteps, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [P.d, o.sideEgress], () => airConditioners(B, P)); B.section('patio', [P.d, P.dz, P.lowPatio], () => patio(B, P)); B.section('garden path', [P.d, P.dz, o.sideEgress, o.lowPatio], () => gardenPath(B, P)); B.section('garden', [P.d, P.dz, o.sideEgress], () => vegetables(B, P));
+    B.section('lawn', [P.dz, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch], () => yard(B, P, o.wrapWalk, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.
-      B.box('f1', 'brick', -0.17, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.24, 0.1, HEARTH - 3.07, HEARTH + 3.07, 8.2, 8.36); if (B.skirt) B.box('f1', 'ashlar', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT);
+      B.box('f1', 'brick', -0.17, 0.1, HEARTH - 3, HEARTH + 3, GRADE - 0.15, 8.2); B.box('f1', B.sided ? 'dormerTrim' : 'stone', -0.24, 0.1, HEARTH - 3.07, HEARTH + 3.07, 8.2, 8.36);
+      for (const [m, k, z1, z2] of [['ashlar', 0.1, GRADE - 0.15, SKIRT], ['stone', 0.17, SKIRT, SKIRT + BAND]]) B.box('f1', m, -0.17 - k, 0.1, HEARTH - 3 - k, HEARTH + 3 + k, z1, z2);
       hipped(B, [37.97, 56.47], 11.5 - P.push, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
     B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';
-    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch, P.lowPatio ? null : [REAR.x, REAR.y + P.dz, P.porch0]);
+    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch);
     B.section('garage roof', [o.roofing, o.deck, o.lightStyle, P.garage.doors], () => {
       // The garage roof reaches a foot past the garage doors, like the other low roofs.
       shed(B, [32.9, 56.51], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B, P.over.back);
       const [[a1], [, b2]] = P.garage.doors; for (const x of [(32.92 + a1 - 0.2) / 2, (b2 + 0.2 + 56) / 2]) lantern(B, 'f1', o.lightStyle, x, 47, GARAGE_FLOOR + 6.3);
     });
-    B.section('dining roof', [o.roofing, P.d, P.dz, P.lowPatio, size], () => diningRoof(B, P, size));
+    B.section('dining roof', [o.roofing, P.dz], () => diningRoof(B, P)); B.section('patio post', [P.dz], () => patioPost(B, P));
     gutters(B, P, o); rearLights(B, P, o.lightStyle); house.cameras = cameras(P); securityCameras(B, house.cameras); drawHoseBibs(B, P); meters(B);
     // Frieze boards under the garage and wing eaves.
     B.section('frieze', [B.sided], () => {

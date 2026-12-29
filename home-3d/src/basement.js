@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BRICKS, CEIL, CEIL0, FLOOR0, HEARTH } from './plan.js';
+import { BRICKS, CEIL, CEIL0, FLOOR0 } from './plan.js';
 import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
@@ -17,7 +17,7 @@ function shell(B, { d, dz, ext1 }, o) {
   const [y1, y2] = UNFINISHED;
   B.section('basement floors', [d, dz], () => {
     const slab = (m, x1, y1, x2, y2, thick = 0.05) => B.box('f0', m, x1, x2, y1, y2, FLOOR0 - thick, FLOOR0), vinyl = (...a) => { slab('wood', ...a); const [x1, y1, x2, y2] = a; B.box('f0', 'concrete', x1, x2, y1, y2, FLOOR0 - 0.38, FLOOR0 - 0.05); };
-    vinyl(0.4, 0.4, 32.3, 40.25); vinyl(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); vinyl(32.3, 0.4, 45.9, 21.9); vinyl(45.9, 0.4, 55.5, 8.32); slab('concreteLight', 0.4, 40.25, 32.4, 51.5, 0.38);
+    vinyl(0.4, 0.4, 32.3, 40.25); vinyl(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); vinyl(32.3, 0.4, 45.9, 21.9); vinyl(45.9, 0.4, 55.5, 8.82); slab('concreteLight', 0.4, 40.25, 32.4, 51.5, 0.38);
     B.box('f0', 'tileBasement', 0.92, 7.1, 31.66, 40.05, FLOOR0, FLOOR0 + 0.02);
     // Bare concrete on the outer walls of the unfinished room.
     for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);
@@ -33,8 +33,8 @@ function shell(B, { d, dz, ext1 }, o) {
       }
       lay(0.4, at, 32.3, y2);
     };
-    left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 8.32);
-    B.box('lids', 'ceiling', 44.1, 45.52, 17.4, 21.52, -1.95, CEIL0 + 0.02); // under the mud room's garage steps
+    left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 8.82);
+    B.box('lids', 'ceiling', 44.1, 45.52, 17.73, 21.85, -1.95, CEIL0 + 0.02); // under the mud room's garage steps
     // Open joists over the unfinished room.
     B.box('lids', 'board', 0.9, 32, y1 - 0.05, y2, -0.99, -0.95); for (let x = 1.6; x < 31.9; x += 4 / 3) B.box('lids', 'oak', x - 0.06, x + 0.06, y1, y2, -1.75, -0.98);
     B.box('lids', 'bar', 5, 31, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 27.9, 29.6, BEAM, 50.35, -2.55, -1.8); // main duct
@@ -56,11 +56,11 @@ function furnace({ spot }) {
 
 function recRoom(B, F, { d, dz, int0 }, o) {
   const { spot } = F;
-  B.section('rec room', [o.recEgress], () => {
-    const tv = o.recEgress ? 10.95 : HEARTH; // in the middle between the two high windows
+  B.section('rec room', [o.hardware], () => {
+    const tv = 9.65; // in the middle between the two windows
     F.mediaConsole(0.92, tv, RIGHT, 6.1, 75); F.sofa(15.2, tv, LEFT, { w: 8.5, d: 3.25, n: 3, m: 'couch' }); F.swivel(8.2, 4.6, FLOOR0, 0.35);
     B.item('table', () => B.slim(() => { const s = spot(8.4, tv); s.round('mantel', -0.95, 0.95, -1.75, 1.75, 1.22, 1.38, 0.05); s.round('mantel', -0.8, 0.8, -1.55, 1.55, 0.35, 0.43, 0.03); for (const u of [-0.78, 0.78]) for (const v of [-1.55, 1.55]) s.beam('mantel', [u, v, 0], [u, v, 1.3], 0.17); }));
-    B.item('side', () => B.slim(() => { const s = spot(14.4, 16.2); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); }));
+    B.item('side', () => B.slim(() => { const s = spot(14.4, 14.45); s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.55, 0], [0.55, 0.08], [0.12, 0.2], [0.1, 1.75], [0.68, 1.86], [0.7, 1.95], [0.001, 1.95]], 24); F.lamp(s, 0, 0, 1.95, 'clay', 0.9); }));
     B.item('foosball', () => foosball(B, F, spot(24.6, 12.2, RIGHT))); stations(B, F);
     F.bench(15.6, 40.05, REAR, 4, 'leather');
   });
@@ -94,25 +94,15 @@ function foosball(B, F, s) {
 
 function bedroom(B, F, o) {
   const { spot } = F;
-  B.section('bedroom 5', [o.sideEgress], () => {
-    if (o.sideEgress) {
-      F.bed(40.3, 0.91, FRONT, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [36.85, 43.75]) F.nightstand(x, 0.91, FRONT); F.bench(40.3, 9.25, REAR, 4);
-      // A desk and a love seat by the window, with nothing in front of the window, as it is the way out.
-      F.sofa(49.6, 7.92, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch');
-      for (const y of [2.9, 4.95]) F.wovenShade('y', 55.36, y + 0.07, y + 1.98, FLOOR0 + 7.5); return;
-    }
-    F.bed(38.75, 21.5, REAR, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [35.3, 42.2]) F.nightstand(x, 21.5, REAR); F.bench(38.75, 14.2, REAR, 4);
-    F.desk(32.41, 9.4, RIGHT, 3.67, 1.8); F.deskChair(34.96, 9.4, LEFT, 'couch'); F.sofa(45.5, 11.6, LEFT, { w: 4.4, d: 2.75, n: 2, m: 'boucle' });
-    for (const x of [36.7, 38.75]) F.wovenShade('x', 0.63, x + 0.07, x + 1.98, FLOOR0 + 7.5);
+  B.section('bedroom 5', [], () => {
+    F.bed(40.3, 0.91, FRONT, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [36.85, 43.75]) F.nightstand(x, 0.91, FRONT); F.bench(40.3, 9.25, REAR, 4);
+    // A desk and a love seat by the window, with nothing in front of the window, as it is the way out.
+    F.sofa(49.6, 8.42, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch');
+    for (const y of [3.26, 5.265]) F.wovenShade('y', 55.36, y + 0.07, y + 1.94, FLOOR0 + 7.5);
   });
-  B.section('bedroom 5 closet', [o.sideEgress], () => {
-    const run = { d: WALK_IN, reach: REACH };
-    if (o.sideEgress) {
-      F.closetCorner(32.41, 21.5, REAR, RIGHT, [4.28, 2.42], { d: WALK_IN, seed: 101 }); F.closet(32.41, 17.95, RIGHT, [[2.26 - 2 * PANEL, 'shoes']], { d: WALK_IN, seed: 102 });
-      F.closet(40.37, 21.5, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { ...run, seed: 103 }); F.closet(44.775, 21.5, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); return; // the last one fits below the garage steps
-    }
-    F.closet(48.36, 0.91, FRONT, [[2, 'folded'], [2.505, 'dresses']], { ...run, seed: 101 }); F.closetCorner(55.08, 0.91, FRONT, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 102 }); F.closet(55.08, 4.415, LEFT, [[1.56, 'dresses']], { ...run, seed: 103 });
-    F.closetCorner(55.08, 7.92, REAR, LEFT, [4.28, 2.6], { d: WALK_IN, seed: 104 }); F.closet(49.55, 7.92, REAR, [[2.255, 'shoes']], { d: WALK_IN, seed: 105 });
+  B.section('bedroom 5 closet', [], () => {
+    F.closetCorner(32.41, 21.83, REAR, RIGHT, [4.28, 2.42], { d: WALK_IN, seed: 101 }); F.closet(32.41, 18.79, RIGHT, [[1.24 - 2 * PANEL, 'shoes']], { d: WALK_IN, seed: 102 });
+    F.closet(40.37, 21.83, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { d: WALK_IN, reach: REACH, seed: 103 }); F.closet(44.775, 21.83, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); // the last one fits below the garage steps
   });
   B.section('bath 5', [o.hardware], () => {
     F.toilet(2.4, 31.66, FRONT); F.vanity(5.52, 31.66, FRONT, 3.14, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); F.shower(0.92, 7.1, 37.1, 40.05, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [7.1, 38.58, LEFT] }); F.towelHook(spot(0.92, 35.3, RIGHT), 0, 5);

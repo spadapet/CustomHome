@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home 3D model, plans of 12.27.26</title>
+<title>Home 3D model, plans of 12.28.26</title>
 <style>
 :root{--ink:#20262b;--soft:#59636c;--line:#d5d9dc;--on:#24506e}
 *{box-sizing:border-box}
@@ -76,9 +76,9 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   <table id="lot" class="more"><thead><tr><th scope="col">Lot coverage</th><th scope="col">Area</th><th scope="col">Share</th><th scope="col">Limit</th></tr></thead><tbody id="cover"></tbody></table>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path style="fill:var(--shingle)" d="M4 16l8-4.7 8 4.7z"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
-  <label class="field"><span>Dormer angle <output id="angleOut"></output></span><input type="range" id="dormerAngle" min="20" max="60" step="1" value="45"></label>
+  <label class="field"><span>Dormer angle <output id="angleOut"></output></span><input type="range" id="dormerAngle" min="20" max="60" step="1" value="53"></label>
   <label class="check"><input type="checkbox" id="rightDormer">Right dormer at its own angle</label>
-  <label class="field" id="rightRow" hidden><span>Right dormer angle <output id="rightOut"></output></span><input type="range" id="rightAngle" min="20" max="60" step="1" value="45"></label>
+  <label class="field" id="rightRow" hidden><span>Right dormer angle <output id="rightOut"></output></span><input type="range" id="rightAngle" min="20" max="60" step="1" value="53"></label>
   <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="38"></label>
   <button data-reset="roof" aria-label="Reset roof">Reset</button>
   </div></details>
@@ -92,8 +92,6 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   <button data-reset="tile" aria-label="Reset floor tile">Reset</button>
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><h2>Options</h2><span class="now" id="now-options"></span></summary><div>
-  <label class="field"><span>Mud room width <output id="mudOut"></output></span><input type="range" id="mud" step="1"></label>
-  <label class="field"><span>Move dining room left <output id="dineOut"></output></span><input type="range" id="dine" step="1"></label>
   <div class="field"><span><label for="fireplace">Living room fireplace</label><button data-look="fireplace" aria-label="Show: Living room fireplace">Show</button></span><select id="fireplace"></select></div>
   <div class="field"><span><label for="chandelier">Dining room chandelier</label><button data-look="chandelier" aria-label="Show: Dining room chandelier">Show</button></span><select id="chandelier"></select></div>
   <div class="field"><span><label for="numberPlace">House number place</label><button data-look="numberPlace" aria-label="Show: House number">Show</button></span><select id="numberPlace"></select></div>

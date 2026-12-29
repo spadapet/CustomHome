@@ -3,18 +3,16 @@ import { roundedBox } from './builder.js';
 import { fronts, GAP } from './cabinets.js';
 import { shapes } from './shapes.js';
 import { appliance } from './appliances.js';
-import { CEIL, MUD } from './plan.js';
+import { CEIL } from './plan.js';
 import { essa, soapPump } from './pieces.js';
-
-const AT = (MUD.start - MUD.min) / 12;
 
 const G = 'furn', TOE = 0.35, BASE = 2.87, TOP = 3.02, HIGH = CEIL - 0.04; // toe kick, cabinet top, counter top, tall cabinet top
 const WALL = 0.91; // inside face of the rear wall
 const SLAB = 0.03; // stone on the walls, thinner than the door and window trim
 
 export function kitchen(B, plan, o) {
-  // The whole kitchen slides with the mud room wall, so it is drawn for one mud room width and moved into place.
-  const slide = AT - plan.m, P = { m: AT, d: plan.d + slide, sink: plan.sink + slide };
+  // Everything here is placed from where the mud room's wall used to be, and moved to where it stands.
+  const slide = -plan.m, P = { m: 0, d: plan.d + slide, sink: plan.sink + slide };
   const k = 39.25 - P.m; // cooktop wall
   const { box, round, lathe, rod, glow } = shapes(B, G);
 

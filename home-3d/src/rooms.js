@@ -78,11 +78,11 @@ function first(B, F, P, o) {
   });
 
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
-    const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), wide = 45.9 - L - 2.1, low = 3 + 20 / 12; // `u` is the plan's x, and the wall cabinets start 20" above the counter
-    baseRun(B, F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', wide > 5 ? 3 : 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
+    const L = 39.69 - m, R = 55.06, s = spot(0, 0.93), low = 3 + 20 / 12; // `u` is the plan's x, and the wall cabinets start 20" above the counter
+    baseRun(B, F, s, L, R, 2.05, [[L, L + 2.1, 'drawers'], [L + 2.1, 45.9, 'doors', 2], [45.9, 49.1, 'sink'], [49.1, 51.1, 'dishwasher'], [51.1, 53.1, 'drawers'], [53.1, R, 'doors']], [[47.5, 1.12, 2.4, 1.35]], o.appliances);
     essa(s, 47.5, 0.28, 3.0); B.use({ kind: 'sink', at: s.X(47.5, 1.052), z: 3.73, low: 2.49, out: [0, 1] }); soapPump(s, 46.68, 0.28, 3.0); F.waterDispenser(s, 48.36, 0.28, 3.0); s.name('waterTap', 48.14, 48.58, 0.16, 0.64, 3, 3.76); s.name('dishwasher', 49.1, 51.1, 0, o.appliances ? 4.5 : 2.16, 0.35, 2.87);
     for (const [a, b, z] of [[L, 43.95, low], [43.95, 51.04, 3.2], [51.04, R, low]]) s.box('wallTile', a, b, 0, 0.03, 3.0, z);
-    ceilingCabinets(s, L, 43.85, low, 2 + (m > 1)); ceilingCabinets(s, 51.15, R, low, 2);
+    ceilingCabinets(s, L, 43.85, low, 2); ceilingCabinets(s, 51.15, R, low, 2);
     counterRow(s, L, R, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
   });
 
@@ -103,20 +103,17 @@ function first(B, F, P, o) {
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
 
-  B.section('guest room', [o.appliances, o.guestSuite, o.guestLong], () => {
-    const long = o.guestLong && !o.guestSuite;
-    F.shower(20, 23, 29.25, 34.42, { glass: [['S', 31, 34.42]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.42, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
-    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.33, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks; their doors open through the closet's doorway
-    if (o.guestSuite) { // on the right and front walls, clear of the pocket doors
-      F.closetCorner(32, 38.83, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.58, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.83, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
-    } else if (long) { const w = (4.9 - 2 - 4 * PANEL) / 2; F.closet(29.545, 34.83, FRONT, [[w, 'long'], [2, 'combo'], [w, 'dresses']], { seed: 22 }); // baskets in the middle, clear of the door frame
-    } else { F.closetCorner(32, 34.83, FRONT, LEFT, [2.5, 2.745], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(28.505, 34.83, FRONT, [[1.99 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(32, 38.7, LEFT, [[2, 'combo']], { d: WALK_IN, seed: 21 }); }
+  B.section('guest room', [o.appliances], () => {
+    F.shower(20, 23, 29.25, 34.25, { glass: [['S', 31, 34.25]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.25, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
+    for (const [name, z0] of [['washer', 0], ['dryer', 3.22]]) F.washer(20.25, 36.7, RIGHT, { z0, open: o.appliances, name, swing: 90 }); // 3" behind them for the hoses, as Bosch asks
+    // The closet's shelves are on its right and front walls, clear of both doors.
+    F.closetCorner(32, 38.67, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.42, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.67, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream' }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
-    F.mediaConsole(20, long ? 46.2 : 45.8, RIGHT, 4.2, 50); F.swivel(...(long ? [23, 49.7] : [21.75, 49.25]), 0, -0.55); // in the long closet's layout, clear of the open door
+    F.mediaConsole(20, 46.2, RIGHT, 4.2, 50); F.swivel(23, 49.7, 0, -0.55);
   });
 
   B.section('guest bath', [o.hardware], () => {
-    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, 34.42, REAR), 0, 4.5);
+    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, 34.25, REAR), 0, 4.5);
   });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
@@ -131,7 +128,7 @@ function first(B, F, P, o) {
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
-  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => { const s = spot(32.58, 34.62, RIGHT, GARAGE_FLOOR); toolWall(s); sportsBoard(s, -4.55); washBoard(s, -8.35); }); B.section('bike shelves', [], () => bikeShelves(spot(50.25, BACK + STUD, FRONT, GARAGE_FLOOR)));
+  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => { const s = spot(32.58, 34.62, RIGHT, GARAGE_FLOOR); toolWall(s); sportsBoard(s, -4.55); washBoard(s, -8.35); }); B.section('bike shelves', [], () => bikeShelves(...[52.5, 51].map((x) => spot(x, BACK + STUD, FRONT, GARAGE_FLOOR))));
 }
 
 function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall behind `s`
@@ -151,11 +148,11 @@ function garage(F, spot) {
     s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); benchTools(s);
   }
-  // The left wall of the back storage, from the front: yard tools over the mower, the leaf blower, and the snow blower in the corner. All of it is clear of the bikes and of the way to the mud room.
-  mower(spot(47.42, 15.85, FRONT, g)); shopVac(spot(54.2, 23.2, LEFT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(46.25, 13.65, RIGHT, g));
+  // Only yard tools hang on the left wall of the back storage, so the way to the raised door for groceries stays clear. The mower and the snow blower stand in front of the truck, clear of the side door and of the way to the mud room.
+  mower(spot(49.55, 23.5, FRONT, g)); shopVac(spot(54.2, 16.65, LEFT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
-  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i * 1.1, 11.8, i % 2 ? FRONT : REAR, g), k, c));
-  snowBlower(spot(47.5, 11.05, REAR, g));
+  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i, 12.17, i % 2 ? FRONT : REAR, g), k, c));
+  snowBlower(spot(52.83, 23.25, RIGHT, g));
 }
 
 // Points are [across, along, up from the tires], for a bike 5'-9" long.
@@ -226,7 +223,7 @@ function second(B, F, P, o) {
   });
 
   const loveSeat = { w: 4.4, d: 2.75, n: 2, m: 'boucle' }; // one in each kids' bedroom
-  const { push, bath2, flip } = P, rear = 12.07 - push, gain = 20.92 - bath2, more = P.mech - 26.08; // bedroom 2's rear wall, and how much its closet gains from the bath's side and from the mechanical room
+  const { push, bath2 } = P, rear = 12.07 - push, gain = 20.92 - bath2, more = P.mech - 26.08; // bedroom 2's rear wall, and how much its closet gains from the bath's side and from the mechanical room
   B.section('bedroom 2', [push, more], () => {
     F.bed(37.5, 23.1, RIGHT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(37.5, 20.45, RIGHT); F.wovenShade('x', rear - 0.28, 45.54, 48.78, up + 8);
     F.desk(41, rear, FRONT, 3.67, 1.8); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
@@ -239,28 +236,27 @@ function second(B, F, P, o) {
     F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 
-  // The counter and machines stand along the front wall, under its window, or with `flip` along the rear wall. `r` turns a span of the house into one along that wall.
-  B.section('laundry', [P.bay5, flip, o.hardware, o.appliances], () => {
-    const [x1, x2] = [37.5, 49.67], [wall, turn, k] = flip ? [25.25, FRONT, 1] : [32.25, REAR, -1], s = spot(x1, wall, turn), u = (x) => k * (x - x1), r = (p, q) => (flip ? [u(p), u(q)] : [u(q), u(p)]), a = x1 + 2.83, m = a + 1.25, c = m + 3, sink = u(a - 1.375); // a 33" and a 15" cabinet from the left wall, then an open 36" up to the machines
-    const cased = (P.bay5[0] + P.bay5[1]) / 2 - 3.43; // tile ends here, at the window's trim
+  // The counter and machines stand along the rear wall. `r` turns a span of the house into one along that wall.
+  B.section('laundry', [o.hardware, o.appliances], () => {
+    const [x1, x2] = [37.5, 49.67], wall = 25.25, s = spot(x1, wall, FRONT), u = (x) => x - x1, r = (p, q) => [u(p), u(q)], a = x1 + 2.83, m = a + 1.25, c = m + 3, sink = u(a - 1.375); // a 33" and a 15" cabinet from the left wall, then an open 36" up to the machines
     baseRun(B, F, s, ...r(x1, c), 2.05, [[...r(a - 2.75, a), 'sink'], [...r(a, m), 'drawers']], [[sink, 1.12, 1.9, 1.3]]); F.faucet(s, sink, 0.28, 3, 1.05, 0.68);
-    for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, wall + k * 0.17, turn, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
+    for (const [x, name] of [[c + 1.36, 'washer2'], [c + 3.73, 'dryer2']]) F.washer(x, wall + 0.17, FRONT, { open: o.appliances, name, w: 2.33, h: 3.31, d: 2.67 }); // GE front loaders
     s.box('quartz', ...r(c, c + 0.11), 0.03, 2.56, 0.02, 3.44); s.box('quartz', ...r(x2 - 0.05, x2 - 0.01), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, ...r(c - 0.04, x2 - 0.01), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
-    for (const [p, q, n] of flip ? [[x1 + 0.085, x2 - 0.085, 4]] : [[x1 + 0.02, x1 + 3.52, 2], [x2 - 1.77, x2 - 0.02, 1]]) wallCabinets(s, ...r(p, q), n); // four 36" ones where no window is in the way
-    for (const [p, q, z1, z2] of flip ? [[x1, c, 3, UPPER], [c, x2, 3.57, UPPER]] : [[x1, cased, 3, UPPER], [cased, c, 3, 3.3], [x2 - 1.78, x2, 3.57, UPPER]]) s.box('wallTile', ...r(p, q), 0, 0.03, z1, z2);
-    dock(spot(m + 0.75, wall, turn), 0, 'robot2'); hamper(spot(c - 0.8, wall, turn)); // both roll out from under the counter
-    const f = spot(55.06, flip ? 29.6 : 31.1, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
+    wallCabinets(s, ...r(x1 + 0.085, x2 - 0.085), 4); // four 36" ones
+    for (const [p, q, z1, z2] of [[x1, c, 3, UPPER], [c, x2, 3.57, UPPER]]) s.box('wallTile', ...r(p, q), 0, 0.03, z1, z2);
+    dock(spot(m + 0.75, wall, FRONT), 0, 'robot2'); hamper(spot(c - 0.8, wall, FRONT)); // both roll out from under the counter
+    const f = spot(55.06, 29.6, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });
 
   B.section('bedrooms 3 and 4', [], () => {
     // In both, the bed is under the front window with its head at the side wall, and the love seat and desk are along the side walls.
     F.bed(31.98, 49.38, LEFT, { w: 3.17, cover: 'linen', head: 'couch' }); F.nightstand(32, 46.75, LEFT);
     F.desk(19.5, 44.35, RIGHT, 3.67, 1.8); F.deskChair(22.05, 44.35, LEFT, 'moss'); F.sofa(32, 43.2, LEFT, loveSeat);
-    F.closet(17.955, 45.54, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 71, reach: REACH }); F.closetCorner(13.5, 45.54, FRONT, RIGHT, [3.33, 3.27], { d: WALK_IN, seed: 76 }); F.closet(13.5, 49.94, RIGHT, [[2.01, 'dresses']], { d: WALK_IN, seed: 72, reach: REACH });
+    F.closet(17.955, 46, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 71, reach: REACH }); F.closetCorner(13.5, 46, FRONT, RIGHT, [3.33, 2.81], { d: WALK_IN, seed: 76 }); F.closet(13.5, 49.94, RIGHT, [[2.01, 'dresses']], { d: WALK_IN, seed: 72, reach: REACH });
 
     F.bed(13.07, 49.38, LEFT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(13.09, 46.75, LEFT);
     F.desk(0.92, 43.9, RIGHT, 3.67, 1.8); F.deskChair(3.47, 43.9, LEFT, 'rust'); F.sofa(0.92, 48.2, RIGHT, loveSeat);
-    F.closet(14.635, 40.51, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 73, reach: REACH }); F.closetCorner(19.08, 40.51, FRONT, LEFT, [3.32, 2.87], { d: WALK_IN, seed: 77 }); F.closet(19.08, 44.25, LEFT, [[1.5, 'dresses']], { d: WALK_IN, seed: 74, reach: REACH });
+    F.closet(14.635, 40.51, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 73, reach: REACH }); F.closetCorner(19.08, 40.51, FRONT, LEFT, [3.32, 2.87], { d: WALK_IN, seed: 77 }); F.closet(19.08, 44.48, LEFT, [[1.95, 'dresses']], { d: WALK_IN, seed: 74, reach: REACH });
     F.closet(10.84, 34.16, RIGHT, [[2.29, 'linens'], [2.29, 'linens']], { d: 0.95, seed: 75 });
   });
 

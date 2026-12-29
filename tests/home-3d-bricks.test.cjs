@@ -23,15 +23,14 @@ test('The brick estimate matches the walls as drawn, and follows the siding, dor
     const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3());
     for (let i = 0; i < p.length; i += 9) { v.forEach((c, j) => c.fromArray(p, i + j * 3)); drawn += v[0].dot(v[1].cross(v[2])) / 6 / BRICK; }
   }
-  // The gables at the ends of the main roof are flat faces. The lower roofs hide about 255 sq ft of the walls, and their ends and the fireplace add about 95.
+  // The gables at the ends of the main roof are flat faces. The lower roofs hide about 255 sq ft of the walls, and their ends and the fireplace add about 95. The stone base stands in front of 1.23 ft of it all around, about 235.
   const faces = house.groups.roof.children.filter(({ name }) => name === 'roof: brick').flatMap((m) => { const p = m.geometry.attributes.position.array, v = [0, 3, 6].map(() => new THREE.Vector3()); return Array.from({ length: p.length / 9 }, (_, i) => { v.forEach((c, j) => c.fromArray(p, i * 9 + j * 3)); return new THREE.Triangle(...v).getArea(); }); });
   const gable = faces.reduce((n, a) => n + a, 0); assert.ok(gable > 300);
-  near(plain.area, drawn + gable - 160, 25, 'area');
+  near(plain.area, drawn + gable - 395, 25, 'area');
   near(plain.count, plain.area * 6.86 * 1.1, 50, 'count');
 
-  const based = count({ siding: 'brickStone' }).area; assert.ok(plain.area - based > 200 && plain.area - based < 400, 'a stone base takes the place of the lowest bricks all around');
   assert.deepEqual(count({ siding: 'lap' }), { area: 0, count: 0, stone: [] });
-  const columns = count({ siding: 'lapStone', columnStyle: 'brick' }).area; assert.ok(columns > 60 && columns < 200, 'brick columns stay with siding');
+  const columns = count({ siding: 'lap', columnStyle: 'brick' }).area; assert.ok(columns > 60 && columns < 200, 'brick columns stay with siding');
   assert.ok(count({ columnStyle: 'brick', columnSize: 'grand' }).area > count({ columnStyle: 'brick' }).area);
   const all = count({}, { walls: 'brick' }), long = count({}, { walls: 'longBrick' }), gables = count({}, { gable: 'brick' }), left = count({}, { left: 'brick' });
   assert.ok(all.area > gables.area && gables.area > plain.area && all.area > left.area && left.area > plain.area);

@@ -73,7 +73,7 @@ structure, clearances and code.
 | GRADE | -2 | grass around the house |
 | PAVER | -1.93 | top of the pavers |
 | GARAGE_FLOOR | -1.9 | garage floor |
-| PORCHES | -0.5 | both porches |
+| PORCHES | -0.5 | front porch |
 |  | 0 | first floor |
 | CEIL | 9 | first floor ceiling |
 | FLOOR2 | 10.27 | second floor |
@@ -87,86 +87,69 @@ floors have 9 ft ceilings.
 
 ## 3. The house in short
 
-The model follows the architect's drawings of 12.27.26: three floor plans and four elevations. With every option at its
+The model follows the architect's drawings of 12.28.26: three floor plans and four elevations. With every option at its
 default, and in the design named "Blueprint", it is the house as drawn, apart from the owner's changes listed below.
 
 A two-story brick house with a finished basement, an attached two-car garage on the right with rooms above it, a
-7:12 roof whose ridges run from side to side with a gable at each end, three brick front gables with a louver vent, a
-front porch across the left part and a covered porch at the rear. Five bedrooms (four upstairs, one in the basement) and a
+7:12 roof whose ridges run from side to side with a gable at each end, a stone base all around, three stone front gables with a narrow window near the top, a
+front porch across the left part and a partly covered patio at the rear. Five bedrooms (four upstairs, one in the basement) and a
 guest room on the first floor. The dining area is a bump-out at the rear.
 
 - **First floor, left to right, rear to front:** family room, dining bump-out, kitchen, prep kitchen with pantry;
-  stairs, kids' study, mud room, garage; library, hall and front door, guest room with its bath and laundry closet.
+  stairs, kids' study, mud room, garage; library, hall and front door, guest room with a walk-through closet, which holds the washer and dryer, and its bath behind that.
 - **Second floor:** master bedroom, bath and closet across the rear; loft in the middle; Bedroom 2 with its bath,
   the laundry and a mechanical room over the garage; Bedrooms 4 and 3 at the front with a bath each.
-- **Basement:** rec room and game area at the rear, Bedroom 5 under the prep kitchen with its closet in the rear right
-  corner, a bath and a closet on the left, and one long unfinished storage and furnace room across the front.
+- **Basement:** rec room and game area at the rear, Bedroom 5 under the prep kitchen with its closet across its front
+  end, a bath and a closet on the left, and one long unfinished storage and furnace room across the front.
 
 <!-- data:totals -->
 
 | What | Amount |
 | --- | --- |
 | First floor living area | 1994 sq ft |
-| Second floor living area | 1983 sq ft |
+| Second floor living area | 2001 sq ft |
 | Finished basement | 1532 sq ft |
 | Unfinished basement | 343 sq ft |
-| Windows on the first floor, second floor and in the basement | 23, 23, 4 |
-| Hardwood | 3158 sq ft |
-| Bathroom tile | 419 sq ft |
-| Other tile | 188 sq ft |
-| Luxury vinyl in the basement | 1477 sq ft |
+| Windows on the first floor, second floor and in the basement | 25, 22, 5 |
+| Hardwood | 3189 sq ft |
+| Bathroom tile | 420 sq ft |
+| Other tile | 181 sq ft |
+| Luxury vinyl in the basement | 1485 sq ft |
 
 <!-- /data -->
 
-Windows side by side count separately. The first floor's area is the architect's printed 1994 sq ft and the second
-floor's 1983 sq ft, with the options' changes added.
+Windows side by side count separately. The areas of the two floors are the ones the architect prints.
 
 **Changes from the drawings that are always there,** whatever the options:
 
-- **Garage, pantry and mud room:** the garage's rear wall is one straight line with the wall behind the pantry shelves, 13" farther back than drawn.
-  The pantry shelves span the whole pantry. The mud room has no closet. Built-ins wrap around its rear like in a walk-in closet, with pull-out baskets and one high rod for jackets. The right side window of the
-  prep kitchen moved about 8" toward the rear to fit, and the basement wall below moved with the garage's.
-- **Library:** no window on the left side.
-- **Guest rooms:** the laundry closet is 3 ft x 3 ft (drawn 3'-4" x 3'-10") with louvered doors, the walk-in closet is 5 ft deep (drawn 3'-10"),
-  the bedroom's door is 10" nearer the laundry, the toilet room has a pocket door, and the shower a built-in bench.
-- **Basement:** the two small windows on the left are high and short, 10 1/2" tall and all above the ground, without wells. The front is one large storage
+- **Mud room:** the walls are the drawn ones, but the built-ins are the owner's: they wrap around its rear like in a walk-in closet, with pull-out baskets and one high rod for jackets.
+- **Guest bath:** the shower has a built-in bench.
+- **Basement:** the small windows on the left are high and short, 10 1/2" tall and all above the ground, without wells. The front is one large storage
   and furnace room. The drawn posts are not shown.
-- **Outside:** front steps, which the architect does not draw, and gutters.
+- **Outside:** the patio's concrete reaches left to the pavers by the fence, as the owner asked before, and there are gutters.
+- **Kitchen:** the tall cabinets have the freezer at the family room's end and the refrigerator in the middle; the plan draws those two the other way around.
 
 **The owner's own choice, "Custom home".** The page opens with it, and it comes from the design he saved as "LilaFav1". The exact settings are in
 section 22, and his furniture moves below them. In words:
 
-- **Rooms:** mud room 6" wider (78"), which pushes the kitchen left, and the dining room another 6" left, so 1 ft in all. Bedroom 2 and its closet are 1 ft deeper, with a 9 ft
-  bath. The upstairs laundry is on its rear wall, with a small mechanical room and a large closet for Bedroom 2. Guest rooms as in the list above.
-- **Kitchen:** refrigerator and freezer side by side, ovens at the mud room's end, apron sink.
-- **Basement:** Bedroom 5's window on the garage side, its closet across the front of the room, no window to climb out of in the rec room.
-- **Rear:** patio at ground level with one glass door, a three-part window beside it and no post under the roof.
-- **Front:** porch level with the front door, steps set into it, porch and steps in one aggregate, walk around the porch.
+- **Rooms:** the walls are the drawn ones. The master bath's window is as tall as the bedroom's.
+- **Kitchen:** apron sink.
+- **Front:** porch level with the front door, porch and steps in one aggregate, walk around the porch.
 - **Dormers:** 54°, the right one 45°, faced with smooth stone blocks in Almond, with a vent and Craftsman windows. No part of the roof is over 38 ft above the grass.
 - **Outside colors:** White oak brick, Charcoal brown shingles, Warm white roof trim, Dark bronze window frames inside and out, stone porch columns, Warm gray walks, a Navy
   arched front door and Ivory plank garage doors. Grids in the windows, and gutters without downspouts.
 - **Inside:** Accessible Beige SW 7036 walls, Natural oak cabinets with fluted pulls, Golden oak floor in 7.5" boards, fireplace in honey stacked stone with an oak mantel.
-- **Off:** deeper dining room, lower stair window, deck above the garage, undermount sink, both other guest layouts, rec room egress window.
+- **Off:** deeper dining room, lower stair window, deck above the garage, undermount sink, rec room egress window.
 
 <!-- data:custom -->
 
 | What | Every option at its default | Custom home |
 | --- | --- | --- |
-| First and second floor living area | 3,977 sq ft | 3,995 sq ft |
+| First and second floor living area | 3,995 sq ft | 3,995 sq ft |
 | Finished basement | 1,532 sq ft | 1,532 sq ft |
 | Lot covered by buildings | 29.47% (limit 30%) | 29.47% (limit 30%) |
-| Lot covered by roofs and paving | 63.29% (limit 60%) | 62.15% (limit 60%) |
-| Front yard paved | 41.47% (limit 35%) | 41.47% (limit 35%) |
-| Family room | 16'-2" x 21'-0" | 15'-2" x 21'-0" |
-| Kitchen | 12'-1" x 20'-11" | 12'-7" x 20'-11" |
-| Prep kitchen and pantry | 15'-5" x 7'-3" | 15'-11" x 7'-3" |
-| Mud room | 6'-0" x 13'-3" | 6'-6" x 13'-3" |
-| Bedroom 2 | 12'-2" x 12'-9" | 12'-2" x 13'-9" |
-| Bath 2 | 5'-0" x 8'-10" | 5'-0" x 9'-0" |
-| Bedroom 2 closet | 5'-0" x 4'-4" | 5'-0" x 7'-4" |
-| Mechanical room | 5'-0" x 6'-2" | 5'-0" x 4'-0" |
-| Bedroom 5 | 13'-1" x 20'-7" | 13'-1" x 15'-6" |
-| Bedroom 5 closet | 9'-2" x 7'-0" | 13'-1" x 4'-8" |
+| Lot covered by roofs and paving | 62.31% (limit 60%) | 62.31% (limit 60%) |
+| Front yard paved | 41.81% (limit 35%) | 41.81% (limit 35%) |
 
 <!-- /data -->
 
@@ -176,28 +159,21 @@ Switches in the panel:
 
 <!-- data:options -->
 
-| `id` | Name in the panel | Default | Only with |
-| --- | --- | --- | --- |
-| `grids` | Grids in the windows | on |  |
-| `dining` | Dining room 1 ft deeper | off |  |
-| `stairWindow` | Lower stair window, across both floors | off |  |
-| `bathWindow` | Master bath window as tall as the bedroom's | off |  |
-| `plainFront` | No front windows in the loft and mechanical room | off |  |
-| `deepBed2` | Bedroom 2 and its closet 1 ft deeper | off |  |
-| `flipLaundry` | Laundry on the rear wall, bedroom 2 closet larger | off |  |
-| `wrapWalk` | Walkway around the front porch | on |  |
-| `flushPorch` | Front porch level with the front door | off |  |
-| `insetSteps` | Front steps set into the porch | off |  |
-| `pebblePorch` | Whole front porch and steps in aggregate | off |  |
-| `lowPatio` | Back patio at ground level, with one door | off |  |
-| `deck` | Deck above the garage | off |  |
-| `noSpouts` | Gutters without downspouts | off |  |
-| `undermount` | Undermount kitchen sink | off |  |
-| `fridgePair` | Fridge and freezer together, ovens on the left | off |  |
-| `guestSuite` | Guest laundry and closet as one room, with pocket doors | off |  |
-| `guestLong` | Long guest closet, across from the laundry | off |  |
-| `sideEgress` | Basement bedroom window on the side | off |  |
-| `recEgress` | Egress window in the basement living area | off |  |
+| `id` | Name in the panel | Default |
+| --- | --- | --- |
+| `grids` | Grids in the windows | on |
+| `dining` | Dining room 1 ft deeper | off |
+| `stairWindow` | Lower stair window, across both floors | off |
+| `bathWindow` | Master bath window as tall as the bedroom's | off |
+| `plainFront` | No front windows in the loft and mechanical room | off |
+| `wrapWalk` | Walkway around the front porch | on |
+| `flushPorch` | Front porch level with the front door | off |
+| `pebblePorch` | Whole front porch and steps in aggregate | off |
+| `deck` | Deck above the garage | off |
+| `noSpouts` | Gutters without downspouts | off |
+| `undermount` | Undermount kitchen sink | off |
+| `fridgePair` | Fridge and freezer together, ovens on the left | on |
+| `recEgress` | Egress window in the basement living area | off |
 
 <!-- /data -->
 
@@ -210,32 +186,15 @@ What they do beyond the walls in section 9:
 - **`bathWindow`** makes the master bath's window as tall as the bedroom's, with its sill at 3.16 ft instead of 3.75. The
   lower half is frosted either way.
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
-- **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath moves back with the wall and becomes 5'-0" x 9'-0", which makes
-  the walk-in closet 5'-0" x 5'-2". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
-- **`flipLaundry`** puts the upstairs laundry's machines, sink and counter on its rear wall, facing the front window. Both of the room's doors move to the front, y 28.86 to 31.86, and open against the front wall. The wall between Bedroom 2's
-  closet and the mechanical room moves 2'-5" toward the front: the closet becomes 5'-0" x 6'-9" and the mechanical room 5'-0" x 3'-9". With `deepBed2` that wall moves 3" less, so the closet is 5'-0" x 7'-4" and the mechanical room 5'-0" x 4'-0". Wall cabinets fill the whole rear wall, since no window is in the way.
-  The outside and the living area stay the same.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
-- **`insetSteps`** cuts the front steps into the porch (to y 55.06) with 12" treads. Off, they stand in front of it.
 - **`pebblePorch`** makes the front porch's base and all its steps the same aggregate concrete as its top. The walks stay pavers.
-- **`lowPatio`** brings back the patio from before the architect's drawings. All of it is level with the pavers (z -1.93), and its aggregate reaches left to the paver strip by the fence, as wide as the yard's walk there. One 3 ft glass door, x 12.95 - d to 15.95 - d,
-  opens out against the dining room's wall, and two 12" steps go straight toward the yard. Beside it is a three-part window, x 2.85 to 11.85 less up to 1.5 ft of d, with sides that crank open.
-  The roof stays but has no column or beams under it. The shoe bench stands with its back to the left side of the steps, and the table and chairs under the window, 2 ft from it, or past the roof when d is over about 2 ft.
 - **`deck`** puts a concrete deck above the garage (section 12).
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.
-- **`fridgePair`** puts freezer and refrigerator side by side with the ovens at the end nearest the cooktop. Off, as drawn,
+- **`fridgePair`** puts freezer and refrigerator side by side with the ovens at the mud room's end. On by default, as drawn. Off,
   the order is freezer, ovens, refrigerator.
-- **`guestSuite`** makes one room, 12 ft wide and 4 ft deep, of the guest laundry, its hall and the guest closet. A 2'-8" pocket door leads there from the bedroom, sliding left behind the machines, and another one straight across
-  from it leads to the bath, sliding right. The washer and dryer stay on the left wall, without doors of their own. The shelves and rods are on the right and front walls, clear of the pocket doors, with 6" less of rod than before.
-  The bedroom becomes a plain rectangle, 11'-10" deep, and its door moves 1 ft toward the front with the wall. Off, laundry and closet have their own doors.
-- **`guestLong`** makes the guest closet a long one, 4'-11" wide and 2 ft deep, along the bath's wall. The laundry across from it stays 3 ft x 3 ft and gets a single 2'-4" louvered door, hinged at the bath's end, instead of a pair. The bath gets a 2'-8" pocket door that slides right, behind the closet. The closet has a wide pair
-  of doors, two rods for long clothes and one rod over three pull-out baskets in the middle. It holds less than the walk-in closet. The hall to the bath runs between the two. The bedroom is 13'-10" deep there. Its door stays where it is but opens the
-  other way, back against the left wall, clear of the hall; the media console and the round chair move a little to make room for it. Turning on `guestSuite` or `guestLong` turns the other one off.
-- **`sideEgress`** puts Bedroom 5's window on the garage side, with a closet across its front. The air conditioners move
-  beside the dining bump-out and the garden becomes one deep bed. Off, as drawn, the window is at the rear and the closet at the right.
 - **`recEgress`** gives the rec room a window to climb out of, with a well. Off, it has a high short window just
   above the ground.
 
@@ -245,8 +204,6 @@ Settings with a value:
 
 | Setting | Default |
 | --- | --- |
-| `mud` | 72 |
-| `dine` | 0 |
 | `hardware` | fluted |
 | `garageDoor` | plain |
 | `frontDoor` | drawn |
@@ -272,37 +229,10 @@ Settings with a value:
 
 <!-- /data -->
 
-Also in the panel, with their defaults: dormer angle 45° (20 to 60, 45° is the drawn 12:12), the same angle for the right dormer unless
-"Right dormer at its own angle" is on, which gives it a slider of its own (45°; checking the box in the page starts it at the angle of the others), greatest height 38 ft above the grass
+Also in the panel, with their defaults: dormer angle 53° (20 to 60, 53° is the drawn 16:12), the same angle for the right dormer unless
+"Right dormer at its own angle" is on, which gives it a slider of its own (checking the box in the page starts it at the angle of the others), greatest height 38 ft above the grass
 (30 to 38), floor board width 7.5", furniture shown, room sizes and the 1 ft grid off, doors and appliances closed. The house
 number is a stand-in; the real one is typed in the page and never saved in the project.
-
-**Mud room width** (`mud`, 72 to 96 inches) and **dining room moved toward the fireplace** (`dine`, 0 to 36 inches):
-
-- `m = (mud - 72) / 12`, `d = m + dine / 12`, `sink = m + dine / 24`, all in feet. By default all three are 0, as drawn. In "Custom home" they are 0.5, 1 and 0.75.
-- The wall between kitchen and mud room is at x 39.25 - m to 39.67 - m. The kitchen's island, cooktop and tall
-  cabinets move with it. The prep kitchen, its pantry shelves and the mud room get wider by m, and so does the rod for jackets.
-- The dining bump-out is at x 16.5 - d to 31.67 - d. The family room loses that width, and its rear window moves
-  left with it by up to 1.5 ft, then gets narrower. The patio doors move with the bump-out.
-- The kitchen sink and its window stay centered on their counter, so they move by `sink`.
-- The sectional and the lamp table move by d. When the couch is too close, one swivel chair leaves.
-
-Room sizes that change:
-
-<!-- data:ranges -->
-
-| `mud` in inches | 72 | 78 | 84 | 96 |
-| --- | --- | --- | --- | --- |
-| FAMILY ROOM | 16'-2" x 21'-0" | 15'-8" x 21'-0" | 15'-2" x 21'-0" | 14'-2" x 21'-0" |
-| PANTRY / PREP | 15'-5" x 7'-3" | 15'-11" x 7'-3" | 16'-5" x 7'-3" | 17'-5" x 7'-3" |
-| MUD ROOM | 6'-0" x 13'-3" | 6'-6" x 13'-3" | 7'-0" x 13'-3" | 8'-0" x 13'-3" |
-
-| `dine` in inches | 0 | 6 | 18 | 36 |
-| --- | --- | --- | --- | --- |
-| FAMILY ROOM | 16'-2" x 21'-0" | 15'-8" x 21'-0" | 14'-8" x 21'-0" | 13'-2" x 21'-0" |
-| KITCHEN | 12'-1" x 20'-11" | 12'-7" x 20'-11" | 13'-7" x 20'-11" | 15'-1" x 20'-11" |
-
-<!-- /data -->
 
 ## 5. Rooms
 
@@ -315,22 +245,21 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 
 | Room | Name on the plan | A point in it (x, y) | Clear width (x) | Clear depth (y) | Area | Printed size |
 | --- | --- | --- | --- | --- | --- | --- |
-| Family room | FAMILY ROOM | 8, 12.5 | 16'-2" | 20'-11" | 338 sq ft | 16'-2" x 21'-0" |
-| Dining area | DINING | 24, 1.4 | 14'-0" | 23'-5" | 256 sq ft | 14'-0" wide |
-| Kitchen | KITCHEN | 34, 11 | 12'-1" | 20'-11" | 245 sq ft | 12'-1" x 20'-11" |
-| Prep kitchen and pantry | PANTRY / PREP | 47, 5 | 15'-5" | 7'-3" | 112 sq ft | 15'-5" x 7'-3" |
-| Mud room | MUD ROOM | 42.6, 14.5 | 6'-0" | 13'-3" | 71 sq ft | 6'-0" x 13'-3" |
-| Kids study | KIDS STUDY | 26, 25 | 12'-0" | 9'-1" | 103 sq ft | 12'-0" x 9'-1" |
-| Guest bath | BATH | 26, 32.2 | 8'-7" | 5'-2" | 44 sq ft | 12'-0" x 5'-4" |
-| Guest toilet room | Guest toilet room |  | 3'-0" | 5'-2" | 16 sq ft | none |
-| Guest room | GUEST ROOM | 26, 45 | 12'-0" | 10'-10" | 156 sq ft | 12'-0" x 10'-10" |
-| Guest room closet | WIC | 29.8, 37.3 | 4'-6" | 5'-0" | 23 sq ft | 4'-6" x 5'-0" |
-| Guest washer and dryer | W/D | 21.5, 36.3 | 3'-0" | 3'-0" | 9 sq ft | 3'-0" x 3'-0" |
+| Family room | FAMILY ROOM | 8, 12.5 | 15'-2" | 20'-11" | 317 sq ft | 15'-2" x 21'-0" |
+| Dining area | DINING | 23, 1.4 | 14'-0" | 23'-5" | 256 sq ft | 14'-0" wide |
+| Kitchen | KITCHEN | 33.5, 11 | 12'-7" | 20'-11" | 254 sq ft | 12'-7" x 20'-11" |
+| Prep kitchen and pantry | PANTRY / PREP | 46.75, 5 | 15'-11" | 7'-9" | 123 sq ft | 15'-11" x 7'-9" |
+| Mud room | MUD ROOM | 42.35, 14.5 | 6'-6" | 12'-9" | 75 sq ft | 6'-6" x 12'-9" |
+| Kids study | KIDS STUDY | 26, 25 | 12'-0" | 9'-1" | 102 sq ft | 12'-0" x 9'-1" |
+| Guest bath | BATH | 26, 32.2 | 8'-7" | 5'-0" | 42 sq ft | 12'-0" x 5'-0" |
+| Guest toilet room | Guest toilet room |  | 3'-0" | 5'-0" | 15 sq ft | none |
+| Guest room | GUEST ROOM | 26, 45 | 12'-0" | 12'-0" | 144 sq ft | 12'-0" x 12'-0" |
+| Guest room closet | WIC / W/D | 25.4, 36.7 | 12'-0" | 4'-0" | 48 sq ft | 12'-0" x 4'-0" |
 | Library | LIBRARY | 6.6, 44.5 | 12'-3" | 13'-0" | 159 sq ft | 12'-3" x 13'-0" |
-| Foyer and hall | FOYER | 16.6, 46.5 | 6'-0" | 29'-3" | 320 sq ft | 6'-0" wide |
+| Foyer and hall | FOYER | 16.6, 46.5 | 6'-0" | 31'-9" | 323 sq ft | 6'-0" wide |
 | Powder room | PWDR | 3.9, 35.6 | 6'-1" | 6'-0" | 37 sq ft | 6'-1" x 6'-0" |
 | Coat closet | CLOSET | 10.6, 32.3 | 6'-1" | 2'-3" | 14 sq ft | 6'-1" x 2'-3" |
-| Garage | GARAGE | 44, 31 | 22'-6" | 23'-7 1/2" | 661 sq ft | 22'-6" x 23'-8" |
+| Garage | GARAGE | 44, 31 | 22'-6" | 23'-7 1/2" | 657 sq ft | 22'-6" x 23'-8" |
 
 ### Second floor
 
@@ -344,27 +273,27 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 | Storage closet | CLOSET | 30.6, 16.1 | 5'-1" | 2'-10" | 14 sq ft | 5'-1" x 2'-10" |
 | Loft | LOFT | 26, 21.6 | 19'-9" | 14'-4" | 304 sq ft | 19'-9" x 14'-4" |
 | Upstairs hall | Upstairs hall |  | 16'-5" | 14'-9" | 181 sq ft | none |
-| Bedroom 2 | BEDROOM 2 | 44.5, 18.4 | 12'-2" | 12'-9" | 166 sq ft | 12'-2" x 12'-9" |
-| Bath 2 | BATH 2 | 52.6, 19.4 | 5'-0" | 8'-10" | 44 sq ft | 5'-0" x 8'-10" |
-| Bedroom 2 closet | WIC | 52.2, 23.4 | 5'-0" | 4'-4" | 22 sq ft | 5'-0" x 4'-4" |
-| Laundry | LAUNDRY | 43.6, 27.6 | 12'-2" | 7'-0" | 85 sq ft | 12'-2" x 7'-0" |
-| Mechanical room | MECH | 52.8, 28.4 | 5'-0" | 6'-2" | 31 sq ft | 5'-0" x 6'-2" |
+| Bedroom 2 | BEDROOM 2 | 44.5, 18.4 | 12'-2" | 13'-9" | 178 sq ft | 12'-2" x 13'-9" |
+| Bath 2 | BATH 2 | 52.6, 18.4 | 5'-0" | 9'-6" | 48 sq ft | 5'-0" x 9'-6" |
+| Bedroom 2 closet | WIC | 52.2, 23.98 | 5'-0" | 6'-10 1/2" | 34 sq ft | 5'-0" x 6'-10" |
+| Laundry | LAUNDRY | 43.6, 29.6 | 12'-2" | 7'-0" | 85 sq ft | 12'-2" x 7'-0" |
+| Mechanical room | MECH | 51.4, 30.4 | 5'-0" | 4'-0" | 20 sq ft | 5'-0" x 4'-0" |
 | Bedroom 3 | BEDROOM 3 | 26, 43.8 | 12'-6" | 13'-0" | 169 sq ft | 12'-6" x 13'-0" |
 | Bedroom 4 | BEDROOM 4 | 7.6, 42.4 | 12'-2" | 14'-0" | 184 sq ft | 12'-2" x 14'-0" |
 | Bath 3 | BATH 3 | 27.4, 35.6 | 9'-6" | 5'-0" | 48 sq ft | 9'-6" x 5'-0" |
 | Bath 4 | BATH 4 | 5.2, 35 | 9'-6" | 5'-0" | 48 sq ft | 9'-6" x 5'-0" |
 | Linen closet | CLOSET | 11.6, 34 | 2'-0" | 5'-0" | 10 sq ft | 2'-0" x 5'-0" |
-| Bedroom 4 closet | WIC | 16.3, 42.8 | 5'-7" | 4'-7 1/2" | 26 sq ft | 5'-7" x 4'-7" |
-| Bedroom 3 closet | WIC | 16.3, 48.3 | 5'-7" | 5'-6 1/2" | 31 sq ft | 5'-7" x 5'-6" |
+| Bedroom 4 closet | WIC | 16.3, 43 | 5'-7" | 5'-1" | 28 sq ft | 5'-7" x 5'-1" |
+| Bedroom 3 closet | WIC | 16.3, 48.5 | 5'-7" | 5'-1" | 28 sq ft | 5'-7" x 5'-1" |
 
 ### Basement
 
 | Room | Name on the plan | A point in it (x, y) | Clear width (x) | Clear depth (y) | Area | Printed size |
 | --- | --- | --- | --- | --- | --- | --- |
 | Rec room | REC ROOM | 23, 13 | 31'-1" | 39'-1 1/2" | 1048 sq ft | 31'-1" x 39'-2" |
-| Game area | GAME AREA | 24, 0.6 | 13'-11 1/2" | 5'-0" | 70 sq ft | 14'-0" wide |
-| Bedroom 5 | BEDROOM 5 | 38.9, 11 | 13'-1" | 20'-7" | 270 sq ft | 13'-1" x 20'-7" |
-| Bedroom 5 closet | WIC | 50.5, 4.5 | 9'-2" | 7'-0" | 64 sq ft | 9'-2" x 7'-0" |
+| Game area | GAME AREA | 23, 0.6 | 13'-11 1/2" | 5'-0" | 70 sq ft | 14'-0" wide |
+| Bedroom 5 | BEDROOM 5 | 38.9, 12 | 13'-1" | 16'-10" | 292 sq ft | 13'-1" x 16'-10" |
+| Bedroom 5 closet | CLOSET | 38.9, 20 | 13'-1" | 3'-8" | 48 sq ft | 13'-1" x 3'-8" |
 | Bath 5 | BATH 5 | 4, 35.8 | 6'-2" | 8'-4 1/2" | 52 sq ft | 6'-2" x 8'-5" |
 | Closet under the stairs | CLOSET | 9.8, 29 | 11'-2" | 4'-6" | 100 sq ft | 4'-6" x 4'-6" |
 | Storage and furnace room | STORAGE / FURNACE | 18, 46 | 31'-1" | 10'-7 1/2" | 330 sq ft | 31'-1" x 10'-7" |
@@ -375,8 +304,8 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 
 - **Outer walls:** a wall 0.58 ft thick inside, and 0.34 ft (4") of brick outside it. In the walls table, x and y are the
   inside wall. The brick is outside of that, so the left wall's brick runs from x 0 to 0.34. Every outside wall is
-  brick, also those that the elevations draw without the brick pattern. "Custom home" has a stone base below it, all
-  around the house and up to z 0.9, standing out 0.1 ft from the brick. Siding on the whole house uses the same thickness.
+  brick, also those that the elevations draw without the brick pattern. A stone base goes all
+  around the house, up to the level of the first floor (z 0), with a 4" course of stone on top, standing out 0.1 ft from the brick. Only the front wall behind the porch has none. Siding on the whole house uses the same thickness and keeps the stone base.
 - `e0` and `e1` say how far the brick goes past the start and the end of the wall. Without them it is 0.34 ft, which wraps
   an outside corner. A negative number is an inside corner, where the brick stops short.
 - **First floor** walls run from z 0 to 9 and the brick on from the ground up through the floor above.
@@ -401,19 +330,19 @@ above it, and each floor's wall has its part of the hole.
 | Wall | x | y | Notes |
 | --- | --- | --- | --- |
 | 0N1 | 0.34 to 0.92 | 0.33 to 51.66 | outer, faces left; concrete, no brick |
-| 0E2 | 0.34 to 17.08 | 0.33 to 0.91 | outer, faces the rear; concrete, no brick; e1 -0.91 |
-| 0N3 | 16.5 to 17.08 | -4.67 to 0.91 | outer, faces left; concrete, no brick; e1 -0.91 |
-| 0E4 | 16.5 to 31.67 | -4.67 to -4.09 | outer, faces the rear; concrete, no brick |
-| 0S5 | 31.09 to 31.67 | -4.67 to 0.91 | outer, faces right; concrete, no brick; e1 -0.91 |
-| 0E6 | 31.09 to 55.66 | 0.33 to 0.91 | outer, faces the rear; concrete, no brick; e0 -0.92 |
-| 0S7 | 55.08 to 55.66 | 0.33 to 8.5 | outer, faces right; concrete, no brick |
-| 0W8 | 45.5 to 55.66 | 7.92 to 8.5 | outer, faces the front; concrete, no brick; e0 -0.58 |
-| 0S9 | 45.5 to 46.08 | 7.92 to 22.08 | outer, faces right; concrete, no brick; e0 -0.58 |
-| 0W10 | 32 to 46.08 | 21.5 to 22.08 | outer, faces the front; concrete, no brick; e0 -0.58 |
-| 0S11 | 32 to 32.58 | 21.5 to 51.66 | outer, faces right; concrete, no brick; e0 -0.58 |
+| 0E2 | 0.34 to 16.08 | 0.33 to 0.91 | outer, faces the rear; concrete, no brick; e1 -0.91 |
+| 0N3 | 15.5 to 16.08 | -4.67 to 0.91 | outer, faces left; concrete, no brick; e1 -0.91 |
+| 0E4 | 15.5 to 30.67 | -4.67 to -4.09 | outer, faces the rear; concrete, no brick |
+| 0S5 | 30.09 to 30.67 | -4.67 to 0.91 | outer, faces right; concrete, no brick; e1 -0.91 |
+| 0E6 | 30.09 to 55.66 | 0.33 to 0.91 | outer, faces the rear; concrete, no brick; e0 -0.92 |
+| 0S7 | 55.08 to 55.66 | 0.33 to 9 | outer, faces right; concrete, no brick |
+| 0W8 | 45.5 to 55.66 | 8.42 to 9 | outer, faces the front; concrete, no brick; e0 -0.58 |
+| 0S9 | 45.5 to 46.08 | 8.42 to 22.41 | outer, faces right; concrete, no brick; e0 -0.58 |
+| 0W10 | 32 to 46.08 | 21.83 to 22.41 | outer, faces the front; concrete, no brick; e0 -0.58 |
+| 0S11 | 32 to 32.58 | 21.83 to 51.66 | outer, faces right; concrete, no brick; e0 -0.58 |
 | 0W12 | 0.34 to 32.58 | 51.08 to 51.66 | outer, faces the front; concrete, no brick |
-| 0i1 | 32 to 32.41 | 0.91 to 21.5 |  |
-| 0i2 | 45.5 to 45.92 | 0.91 to 7.92 |  |
+| 0i1 | 32 to 32.41 | 0.91 to 21.83 |  |
+| 0i2 | 32.41 to 45.5 | 17.75 to 18.17 |  |
 | 0i3 | 0.92 to 11.58 | 21.5 to 21.91 |  |
 | 0i4 | 4.91 to 12.5 | 26.41 to 26.74 |  |
 | 0i5 | 12.1 to 12.5 | 26.74 to 31.25 |  |
@@ -426,40 +355,37 @@ above it, and each floor's wall has its part of the hole.
 | Wall | x | y | Notes |
 | --- | --- | --- | --- |
 | 1N1 | 0.34 to 0.92 | 0.33 to 51.66 | outer, faces left; brick or siding |
-| 1E2 | 0.34 to 17.08 | 0.33 to 0.91 | outer, faces the rear; brick or siding; e1 -0.91 |
-| 1N3 | 16.5 to 17.08 | -4.67 to 0.91 | outer, faces left; brick or siding; e1 -0.91 |
-| 1E4 | 16.5 to 31.67 | -4.67 to -4.09 | outer, faces the rear; brick or siding |
-| 1S5 | 31.09 to 31.67 | -4.67 to 0.91 | outer, faces right; brick or siding; e1 -0.91 |
-| 1E6 | 31.09 to 55.66 | 0.33 to 0.91 | outer, faces the rear; brick or siding; e0 -0.92 |
+| 1E2 | 0.34 to 16.08 | 0.33 to 0.91 | outer, faces the rear; brick or siding; e1 -0.91 |
+| 1N3 | 15.5 to 16.08 | -4.67 to 0.91 | outer, faces left; brick or siding; e1 -0.91 |
+| 1E4 | 15.5 to 30.67 | -4.67 to -4.09 | outer, faces the rear; brick or siding |
+| 1S5 | 30.09 to 30.67 | -4.67 to 0.91 | outer, faces right; brick or siding; e1 -0.91 |
+| 1E6 | 30.09 to 55.66 | 0.33 to 0.91 | outer, faces the rear; brick or siding; e0 -0.92 |
 | 1S7 | 55.08 to 55.66 | 0.33 to 46.66 | outer, faces right; brick or siding |
 | 1W8 | 32 to 55.66 | 46.08 to 46.66 | outer, faces the front; brick or siding; e0 -0.92 |
 | 1S9 | 32 to 32.58 | 46.66 to 51.66 | outer, faces right; brick or siding; e0 -0.34 |
 | 1W10 | 0.34 to 32.58 | 51.08 to 51.66 | outer, faces the front; brick or siding |
-| 1i1 | 39.25 to 39.67 | 0.91 to 21.84 |  |
-| 1i2 | 46.25 to 55.08 | 8.17 to 8.75 |  |
-| 1i3 | 39.67 to 46.25 | 8.17 to 8.58 |  |
-| 1i4 | 45.66 to 46.25 | 8.17 to 18.17 |  |
+| 1i1 | 38.75 to 39.17 | 0.91 to 21.84 |  |
+| 1i2 | 45.67 to 55.08 | 8.67 to 9.25 |  |
+| 1i3 | 39.17 to 45.67 | 8.67 to 9.08 |  |
+| 1i4 | 45.67 to 46.25 | 9.25 to 18.17 |  |
 | 1i5 | 43.66 to 46.25 | 17.75 to 18.17 |  |
-| 1i6 | 43.66 to 44.08 | 18.17 to 22.42 |  |
-| 1i7 | 29.83 to 46.25 | 21.84 to 22.42 |  |
-| 1i8 | 29.83 to 30.25 | 19.34 to 22.25 |  |
-| 1i9 | 19.58 to 30.25 | 19.34 to 19.75 |  |
+| 1i6 | 43.66 to 44.25 | 18.17 to 22.42 |  |
+| 1i7 | 29.33 to 44.25 | 21.84 to 22.42 |  |
+| 1i8 | 29.33 to 29.75 | 19.34 to 22.25 |  |
+| 1i9 | 19.58 to 29.75 | 19.34 to 19.75 |  |
 | 1i10 | 19.58 to 20 | 19.34 to 51.08 |  |
 | 1i11 | 32 to 32.58 | 21.84 to 46.66 |  |
 | 1i12 | 20 to 32 | 28.84 to 29.25 |  |
 | 1i13 | 23 to 23.42 | 29.25 to 31 |  |
-| 1i14 | 28.58 to 29 | 29.25 to 34.42 |  |
-| 1i15 | 20 to 32 | 34.42 to 34.83 |  |
-| 1i16 | 23 to 23.42 | 34.83 to 38.26 |  |
-| 1i17 | 20 to 23.42 | 37.83 to 38.26 |  |
-| 1i18 | 27.08 to 27.5 | 34.83 to 40.26 |  |
-| 1i19 | 27.08 to 32 | 39.83 to 40.26 |  |
-| 1i20 | 0.92 to 13.92 | 31.25 to 31.66 |  |
-| 1i21 | 7 to 7.42 | 31.66 to 37.67 |  |
-| 1i22 | 7.42 to 13.92 | 33.91 to 34.34 |  |
-| 1i23 | 13.5 to 13.92 | 31.25 to 34.34 |  |
-| 1i24 | 0.92 to 13.58 | 37.67 to 38.08 |  |
-| 1i25 | 13.17 to 13.58 | 37.67 to 51.08 |  |
+| 1i14 | 28.58 to 29 | 29.25 to 34.25 |  |
+| 1i15 | 20 to 32 | 34.25 to 34.67 |  |
+| 1i16 | 20 to 32 | 38.67 to 39.08 |  |
+| 1i17 | 0.92 to 13.92 | 31.25 to 31.66 |  |
+| 1i18 | 7 to 7.42 | 31.66 to 37.67 |  |
+| 1i19 | 7.42 to 13.92 | 33.91 to 34.34 |  |
+| 1i20 | 13.5 to 13.92 | 31.25 to 34.34 |  |
+| 1i21 | 0.92 to 13.58 | 37.67 to 38.08 |  |
+| 1i22 | 13.17 to 13.58 | 37.67 to 51.08 |  |
 
 ### Second floor
 
@@ -467,9 +393,9 @@ above it, and each floor's wall has its part of the hole.
 | --- | --- | --- | --- |
 | 2N1 | 0.34 to 0.92 | 0.33 to 51.66 | outer, faces left; brick or siding |
 | 2E2 | 0.34 to 37.67 | 0.33 to 0.91 | outer, faces the rear; brick or siding; e1 0 |
-| 2S3 | 37.09 to 37.67 | 0.33 to 12.07 | outer, faces right; brick or siding; e0 0.34; e1 -0.58 |
-| 2E4 | 37.09 to 55.66 | 11.49 to 12.07 | outer, faces the rear; brick or siding; e0 -0.58 |
-| 2S5 | 55.08 to 55.66 | 11.49 to 32.83 | outer, faces right; brick or siding |
+| 2S3 | 37.09 to 37.67 | 0.33 to 11.07 | outer, faces right; brick or siding; e0 0.34; e1 -0.58 |
+| 2E4 | 37.09 to 55.66 | 10.49 to 11.07 | outer, faces the rear; brick or siding; e0 -0.58 |
+| 2S5 | 55.08 to 55.66 | 10.49 to 32.83 | outer, faces right; brick or siding |
 | 2W6 | 32 to 38.65 | 32.25 to 32.83 | outer, faces the front; brick or siding; e0 -0.92; e1 0 |
 | 2W7 | 50.27 to 55.66 | 32.25 to 32.83 | outer, faces the front; brick or siding; e0 0 |
 | 2S8 | 32 to 32.58 | 32.25 to 51.66 | outer, faces right; brick or siding; e0 -0.66 |
@@ -489,12 +415,12 @@ above it, and each floor's wall has its part of the hole.
 | 2i8 | 17 to 37.5 | 17.5 to 17.91 |  |
 | 2i9 | 28.09 to 37.5 | 14.25 to 14.67 |  |
 | 2i10 | 33.17 to 33.58 | 14.67 to 17.5 |  |
-| 2i11 | 37.08 to 37.5 | 12.07 to 14.67 |  |
+| 2i11 | 37.08 to 37.5 | 11.07 to 14.67 |  |
 | 2i12 | 37.08 to 37.5 | 17.5 to 32.25 |  |
 | 2i13 | 37.5 to 49.67 | 24.83 to 25.25 |  |
-| 2i14 | 49.67 to 50.08 | 12.07 to 32.25 |  |
-| 2i15 | 50.08 to 55.08 | 20.92 to 21.33 |  |
-| 2i16 | 50.08 to 55.08 | 25.67 to 26.08 |  |
+| 2i14 | 49.67 to 50.08 | 11.07 to 32.25 |  |
+| 2i15 | 50.08 to 55.08 | 20.57 to 20.98 |  |
+| 2i16 | 50.08 to 55.08 | 27.84 to 28.25 |  |
 | 2i17 | 0.92 to 13.25 | 31.24 to 31.66 |  |
 | 2i18 | 10.42 to 10.84 | 31.66 to 36.67 |  |
 | 2i19 | 12.83 to 13.25 | 31.24 to 36.67 |  |
@@ -506,7 +432,7 @@ above it, and each floor's wall has its part of the hole.
 | 2i25 | 13.08 to 19.5 | 40.08 to 40.5 |  |
 | 2i26 | 13.08 to 13.5 | 40.08 to 51.08 |  |
 | 2i27 | 19.08 to 19.5 | 40.08 to 51.08 |  |
-| 2i28 | 13.5 to 19.08 | 45.13 to 45.54 |  |
+| 2i28 | 13.5 to 19.08 | 45.58 to 46 |  |
 
 <!-- /data -->
 
@@ -538,10 +464,11 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0N1 | window | y 3.33 to 6 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
+| 0N1 | window | y 13.33 to 16 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0N1 | window | y 33.99 to 36.66 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
-| 0E6 | window | x 36.7 to 40.8 | 4'-1" | 3.5 | 8 | 2 side by side; cranks open: 1 and 2 |
+| 0S7 | window | y 3.26 to 7.27 | 4'-0" | 3.5 | 8 | 2 side by side; cranks open: 1 and 2 |
 | 0i1 | door | y 1.85 to 4.51 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
-| 0i2 | door | y 3.8 to 6.47 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
+| 0i2 | two sliding doors that pass each other | x 36.75 to 41.75 | 5'-0" | 0 | 8 |  |
 | 0i5 | door | y 27.8 to 30.47 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
 | 0i7 | door | y 34.2 to 36.87 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 0i8 | door | x 12.31 to 15.31 | 3'-0" | 0 | 8 | hinge at the left end; opens toward the front |
@@ -550,16 +477,18 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1N1 | window | y 3.55 to 6.55 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
-| 1N1 | window | y 15.88 to 18.88 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
+| 1N1 | window | y 3.47 to 6.47 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
+| 1N1 | window | y 16.38 to 19.38 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 3.6 | 8 | 1 unit; cranks open: 1 |
-| 1E2 | glass doors that swing out, outside | x 2.42 to 14.75 | 12'-4" | 0 | 8 |  |
+| 1N1 | front picture window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 panes, fixed |
+| 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side; cranks open: 1 and 3 |
+| 1E2 | glass door, outside | x 11.17 to 14.17 | 3'-0" | 0 | 8 | hinge at the right end |
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
-| 1E4 | window | x 19.58 to 28.58 | 9'-0" | 1.67 | 8 | 3 side by side; fixed |
+| 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side; fixed |
 | 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
-| 1E6 | window | x 32.21 to 38.54 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
+| 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
 | 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
-| 1S7 | window | y 3.45 to 6.45 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
+| 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 45 to 54 | 9'-0" | -1.9 | 6.1 |  |
@@ -568,32 +497,31 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 panes, fixed |
 | 1i1 | open doorway | y 3.33 to 6 | 2'-8" | 0 | 8 |  |
 | 1i1 | open doorway | y 16.33 to 19 | 2'-8" | 0 | 8 |  |
+| 1i2 | small door for passing groceries through | x 46.59 to 49.59 | 3'-0" | 2.55 | 5.05 | hinge at the left end; opens toward the front |
 | 1i6 | door | y 18.5 to 21.5 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i9 | open doorway | x 23 to 26.84 | 3'-10" | 0 | 8 |  |
 | 1i10 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
-| 1i10 | door | y 38.59 to 41.26 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
-| 1i14 | pocket door | y 31.8 to 34.13 | 2'-4" | 0 | 8 | slides into the wall toward the rear end |
-| 1i15 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
-| 1i16 | double door | y 35.17 to 37.5 | 2'-4" | 0 | 8 | opens toward the right |
-| 1i19 | door | x 27.8 to 30.3 | 2'-6" | 0 | 8 | hinge at the right end; opens toward the front |
-| 1i21 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
-| 1i22 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
-| 1i25 | double door | y 41.91 to 47.25 | 5'-4" | 0 | 8 | opens toward the left; glass |
+| 1i10 | door | y 39.41 to 42.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
+| 1i14 | pocket door | y 31.63 to 33.96 | 2'-4" | 0 | 8 | slides into the wall toward the rear end |
+| 1i15 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
+| 1i16 | door | x 24.06 to 26.71 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
+| 1i18 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
+| 1i19 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
+| 1i22 | double door | y 41.91 to 47.25 | 5'-4" | 0 | 8 | opens toward the left; glass |
 
 ### Second floor
 
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2N1 | window | y 4.87 to 12.87 | 8'-0" | 6.16 | 8 | 1 unit; fixed |
 | 2N1 | window | y 16.87 to 19.53 | 2'-8" | 3.16 | 8 | 1 unit; cranks open: 1 |
 | 2N1 | window | y 23.52 to 29.52 | 6'-0" | 3.16 | 8 | 2 side by side; fixed |
 | 2N1 | window | y 33.69 to 36.35 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
-| 2N1 | window | y 40.08 to 48.08 | 8'-0" | 6.16 | 8 | 1 unit; fixed |
 | 2E2 | window | x 4.46 to 13.13 | 8'-8" | 3.16 | 8 | 3 side by side; cranks open: 1 and 3 |
 | 2E2 | window | x 20.07 to 23.07 | 3'-0" | 3.75 | 8 | 1 unit; cranks open: 1; lower half frosted |
 | 2E2 | window | x 24.88 to 27.56 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
 | 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed |
 | 2E4 | window | x 45.49 to 48.83 | 3'-4" | 3.16 | 8 | 1 unit; cranks open: 1 |
+| 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
 | 2W6 | window | x 34.1 to 36.95 | 2'-10" | 3.6 | 8 | 1 unit; cranks open: 1; front window |
 | 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed; front window |
 | 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
@@ -607,10 +535,10 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2i7 | door | y 7.67 to 10.33 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the left |
 | 2i8 | door | x 29.09 to 31.59 | 2'-6" | 0 | 8 | hinge at the left end; opens toward the front |
 | 2i8 | door | x 33.91 to 36.58 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the rear |
-| 2i12 | door | y 26.58 to 29.58 | 3'-0" | 0 | 8 | hinge at the rear end; opens toward the right |
-| 2i14 | door | y 12.41 to 15.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
+| 2i12 | door | y 28.86 to 31.86 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the right |
+| 2i14 | door | y 11.41 to 14.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 2i14 | door | y 21.67 to 24.17 | 2'-6" | 0 | 8 | hinge at the front end; opens toward the left |
-| 2i14 | door | y 26.41 to 29.41 | 3'-0" | 0 | 8 | hinge at the rear end; opens toward the left |
+| 2i14 | door | y 28.86 to 31.86 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the left |
 | 2i19 | double door | y 32.58 to 35.58 | 3'-0" | 0 | 8 | opens toward the right |
 | 2i20 | door | x 1.25 to 3.91 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
 | 2i20 | door | x 14.83 to 17.5 | 2'-8" | 0 | 8 | hinge at the right end; opens toward the front |
@@ -630,18 +558,19 @@ doors stand on the garage floor and are measured from the first floor. Units are
   under a brick header by default. Inside is white 3 1/2" casing, with a header and cap above and a sill board below.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
-  `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the single patio door of `lowPatio`. Never on the
-  drawn patio doors, in the basement, on windows with a sill at 5 ft or higher, or on the front door.
+  `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the patio door, as the owner asked, though the patio door is drawn without. Never
+  in the basement, on windows with a sill at 5 ft or higher, or on the front door.
 
 **Doors**
 
 - All are 8 ft tall, except the front pair, drawn 6'-8" under an arched window. Bedrooms, Baths 2 to 4 and the master closet have
-  2'-8" doors, the laundry and mechanical room 3 ft, the storage closet, the guest closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
-  doors are white with one tall recessed panel, all on hinges. The only pocket doors are the guest toilet's, 2'-4" wide, the guest bath's with `guestLong`, 2'-8" wide, and the two that `guestSuite` adds.
-- Closet doors open out of the closet, except as drawn at Bedrooms 3, 4 and 5 and from the loft into the master closet. The one
+  2'-8" doors, the laundry and mechanical room 3 ft, the guest closet's two doors and the guest room's also 2'-8", the storage closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
+  doors are white with one tall recessed panel, all on hinges. The only pocket door is the guest toilet's, 2'-4" wide, and Bedroom 5's closet has two sliding panels in a 5 ft opening.
+- Closet doors open out of the closet, except as drawn at Bedrooms 3 and 4 and from the loft into the master closet. The guest closet's two doors both swing toward the front and lie flat beside the washer. The one
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
-- The patio doors are two pairs of glass doors side by side that swing out, four panes in all, x 2.42 to 14.75. `lowPatio` has one door instead.
+- The back door is one 3 ft glass door, x 11.17 to 14.17, hinged at the dining room's side. It opens out against the dining room's wall. Beside it is a three-part window, x 2.17 to 11.17, with sides that crank open.
+- The garage and pantry share a small door for groceries, x 46.59 to 49.59 and 2.55 to 5.05 ft above the first floor, about 4'-5" above the garage floor. It is hinged and opens into the pantry.
 - Handles are bronze levers with a square plate. The library doors have square pulls.
 - **Front door:** an opening from x 13.835 to 19.335 (5'-6"), centered on the hall. Shapes by style: arched pair (straight up to
   7.35, top of the arch 8.08), square pair, single 3 ft door with a window on each side, or a shorter pair with an
@@ -657,24 +586,24 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 **`dining` turned on**
 
-- Out: Basement, outer wall x 16.5 to 17.08, y -4.67 to 0.91
-- Out: Basement, outer wall x 16.5 to 31.67, y -4.67 to -4.09
-- Out: Basement, outer wall x 31.09 to 31.67, y -4.67 to 0.91
-- Out: First floor, outer wall x 16.5 to 17.08, y -4.67 to 0.91
-- Out: First floor, window at y -4 to -1 in the wall at x 16.5 to 17.08, z 1.67 to 8 (1 unit; cranks open: 1)
-- Out: First floor, outer wall x 16.5 to 31.67, y -4.67 to -4.09
-- Out: First floor, window at x 19.58 to 28.58 in the wall at y -4.67 to -4.09, z 1.67 to 8 (3 side by side; fixed)
-- Out: First floor, outer wall x 31.09 to 31.67, y -4.67 to 0.91
-- Out: First floor, window at y -4 to -1 in the wall at x 31.09 to 31.67, z 1.67 to 8 (1 unit; cranks open: 1)
-- In: Basement, outer wall x 16.5 to 17.08, y -5.67 to 0.91
-- In: Basement, outer wall x 16.5 to 31.67, y -5.67 to -5.09
-- In: Basement, outer wall x 31.09 to 31.67, y -5.67 to 0.91
-- In: First floor, outer wall x 16.5 to 17.08, y -5.67 to 0.91
-- In: First floor, window at y -4.5 to -1.5 in the wall at x 16.5 to 17.08, z 1.67 to 8 (1 unit; cranks open: 1)
-- In: First floor, outer wall x 16.5 to 31.67, y -5.67 to -5.09
-- In: First floor, window at x 19.58 to 28.58 in the wall at y -5.67 to -5.09, z 1.67 to 8 (3 side by side; fixed)
-- In: First floor, outer wall x 31.09 to 31.67, y -5.67 to 0.91
-- In: First floor, window at y -4.5 to -1.5 in the wall at x 31.09 to 31.67, z 1.67 to 8 (1 unit; cranks open: 1)
+- Out: Basement, outer wall x 15.5 to 16.08, y -4.67 to 0.91
+- Out: Basement, outer wall x 15.5 to 30.67, y -4.67 to -4.09
+- Out: Basement, outer wall x 30.09 to 30.67, y -4.67 to 0.91
+- Out: First floor, outer wall x 15.5 to 16.08, y -4.67 to 0.91
+- Out: First floor, window at y -4 to -1 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; cranks open: 1)
+- Out: First floor, outer wall x 15.5 to 30.67, y -4.67 to -4.09
+- Out: First floor, window at x 18.58 to 27.58 in the wall at y -4.67 to -4.09, z 1.67 to 8 (3 side by side; fixed)
+- Out: First floor, outer wall x 30.09 to 30.67, y -4.67 to 0.91
+- Out: First floor, window at y -4 to -1 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: Basement, outer wall x 15.5 to 16.08, y -5.67 to 0.91
+- In: Basement, outer wall x 15.5 to 30.67, y -5.67 to -5.09
+- In: Basement, outer wall x 30.09 to 30.67, y -5.67 to 0.91
+- In: First floor, outer wall x 15.5 to 16.08, y -5.67 to 0.91
+- In: First floor, window at y -4.5 to -1.5 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: First floor, outer wall x 15.5 to 30.67, y -5.67 to -5.09
+- In: First floor, window at x 18.58 to 27.58 in the wall at y -5.67 to -5.09, z 1.67 to 8 (3 side by side; fixed)
+- In: First floor, outer wall x 30.09 to 30.67, y -5.67 to 0.91
+- In: First floor, window at y -4.5 to -1.5 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; cranks open: 1)
 
 **`stairWindow` turned on**
 
@@ -692,83 +621,10 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1; front window)
 - Out: Second floor, window at x 51.95 to 54.8 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; fixed; front window)
 
-**`deepBed2` turned on**
-
-- Out: Second floor, outer wall x 37.09 to 37.67, y 0.33 to 12.07
-- Out: Second floor, outer wall x 37.09 to 55.66, y 11.49 to 12.07
-- Out: Second floor, window at x 45.49 to 48.83 in the wall at y 11.49 to 12.07, z 3.16 to 8 (1 unit; cranks open: 1)
-- Out: Second floor, outer wall x 55.08 to 55.66, y 11.49 to 32.83
-- Out: Second floor, inner wall x 37.08 to 37.5, y 12.07 to 14.67
-- Out: Second floor, inner wall x 49.67 to 50.08, y 12.07 to 32.25
-- Out: Second floor, door at y 12.41 to 15.08 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the right)
-- Out: Second floor, inner wall x 50.08 to 55.08, y 20.92 to 21.33
-- In: Second floor, outer wall x 37.09 to 37.67, y 0.33 to 11.07
-- In: Second floor, outer wall x 37.09 to 55.66, y 10.49 to 11.07
-- In: Second floor, window at x 45.49 to 48.83 in the wall at y 10.49 to 11.07, z 3.16 to 8 (1 unit; cranks open: 1)
-- In: Second floor, outer wall x 55.08 to 55.66, y 10.49 to 32.83
-- In: Second floor, inner wall x 37.08 to 37.5, y 11.07 to 14.67
-- In: Second floor, inner wall x 49.67 to 50.08, y 11.07 to 32.25
-- In: Second floor, door at y 11.41 to 14.08 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the right)
-- In: Second floor, inner wall x 50.08 to 55.08, y 20.07 to 20.48
-
-**`flipLaundry` turned on**
-
-- Out: Second floor, door at y 26.58 to 29.58 in the wall at x 37.08 to 37.5, z 0 to 8 (hinge at the rear end; opens toward the right)
-- Out: Second floor, door at y 26.41 to 29.41 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the rear end; opens toward the left)
-- Out: Second floor, inner wall x 50.08 to 55.08, y 25.67 to 26.08
-- In: Second floor, door at y 28.86 to 31.86 in the wall at x 37.08 to 37.5, z 0 to 8 (hinge at the front end; opens toward the right)
-- In: Second floor, door at y 28.86 to 31.86 in the wall at x 49.67 to 50.08, z 0 to 8 (hinge at the front end; opens toward the left)
-- In: Second floor, inner wall x 50.08 to 55.08, y 28.09 to 28.5
-
-**`lowPatio` turned on**
-
-- Out: First floor, glass doors that swing out, outside at x 2.42 to 14.75 in the wall at y 0.33 to 0.91, z 0 to 8
-- In: First floor, window at x 2.85 to 11.85 in the wall at y 0.33 to 0.91, z 1.67 to 8 (3 side by side; cranks open: 1 and 3)
-- In: First floor, glass door, outside at x 12.95 to 15.95 in the wall at y 0.33 to 0.91, z 0 to 8 (hinge at the right end)
-
 **`deck` turned on**
 
 - Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1; front window)
 - In: Second floor, glass door, outside at x 33.55 to 36.55 in the wall at y 32.25 to 32.83, z 0 to 8
-
-**`guestSuite` turned on**
-
-- Out: First floor, door at y 38.59 to 41.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the rear end; opens toward the right)
-- Out: First floor, door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the right end; opens toward the front)
-- Out: First floor, inner wall x 23 to 23.42, y 34.83 to 38.26
-- Out: First floor, double door at y 35.17 to 37.5 in the wall at x 23 to 23.42, z 0 to 8 (opens toward the right)
-- Out: First floor, inner wall x 20 to 23.42, y 37.83 to 38.26
-- Out: First floor, inner wall x 27.08 to 27.5, y 34.83 to 40.26
-- Out: First floor, inner wall x 27.08 to 32, y 39.83 to 40.26
-- Out: First floor, door at x 27.8 to 30.3 in the wall at y 39.83 to 40.26, z 0 to 8 (hinge at the right end; opens toward the front)
-- In: First floor, door at y 39.59 to 42.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the rear end; opens toward the right)
-- In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (slides into the wall toward the right end)
-- In: First floor, inner wall x 20 to 32, y 38.83 to 39.26
-- In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 38.83 to 39.26, z 0 to 8 (slides into the wall toward the left end)
-
-**`guestLong` turned on**
-
-- Out: First floor, door at y 38.59 to 41.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the rear end; opens toward the right)
-- Out: First floor, door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the right end; opens toward the front)
-- Out: First floor, double door at y 35.17 to 37.5 in the wall at x 23 to 23.42, z 0 to 8 (opens toward the right)
-- Out: First floor, inner wall x 27.08 to 27.5, y 34.83 to 40.26
-- Out: First floor, inner wall x 27.08 to 32, y 39.83 to 40.26
-- Out: First floor, door at x 27.8 to 30.3 in the wall at y 39.83 to 40.26, z 0 to 8 (hinge at the right end; opens toward the front)
-- In: First floor, door at y 38.59 to 41.26 in the wall at x 19.58 to 20, z 0 to 8 (hinge at the front end; opens toward the right, all the way back against the wall)
-- In: First floor, pocket door at x 23.71 to 26.38 in the wall at y 34.42 to 34.83, z 0 to 8 (slides into the wall toward the right end)
-- In: First floor, door at y 35.17 to 37.5 in the wall at x 23 to 23.42, z 0 to 8 (hinge at the rear end; opens toward the right)
-- In: First floor, inner wall x 26.67 to 27.09, y 34.83 to 37.26
-- In: First floor, inner wall x 26.67 to 32, y 36.83 to 37.26
-- In: First floor, double door at x 27.38 to 31.71 in the wall at y 36.83 to 37.26, z 0 to 8 (opens toward the front)
-
-**`sideEgress` turned on**
-
-- Out: Basement, window at x 36.7 to 40.8 in the wall at y 0.33 to 0.91, z 3.5 to 8 (2 side by side; cranks open: 1 and 2)
-- Out: Basement, inner wall x 45.5 to 45.92, y 0.91 to 7.92
-- Out: Basement, door at y 3.8 to 6.47 in the wall at x 45.5 to 45.92, z 0 to 8 (hinge at the rear end; opens toward the right)
-- In: Basement, window at y 2.9 to 7 in the wall at x 55.08 to 55.66, z 3.5 to 8 (2 side by side; cranks open: 1 and 2)
-- In: Basement, inner wall x 32.41 to 45.5, y 16.4 to 16.82
-- In: Basement, door at x 42.1 to 44.77 in the wall at y 16.4 to 16.82, z 0 to 8 (hinge at the right end; opens toward the rear)
 
 **`recEgress` turned on**
 
@@ -783,9 +639,9 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Golden oak in 7.5" boards, running from front to back, on both floors. The powder room too.
 - Tile is light gray 12" squares. The Floor tile section of the panel changes it everywhere or in one room.
-- Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.42; the whole mud room.
-- Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 12.07, 55.08, 20.92; Bath 4
-  0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 26.08,
+- Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.25; the whole mud room.
+- Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 11.07, 55.08, 20.57; Bath 4
+  0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 28.25,
   55.08, 32.25.
 - Basement: vinyl planks that look like the oak, tile in the bath, bare concrete in the storage room.
 - The first floor is about 0.95 ft thick and the second 1.15 ft.
@@ -800,7 +656,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
   sides of the lower flight, and around the opening upstairs.
 - The basement stairs are right below, with the same number of steps. The space under them is a closet.
 
-**Garage steps:** down from the mud room in a recess at x 44.08 to 46.25, y 18.17 to 21.84, with 13" treads at z -0.58 and
+**Garage steps:** down from the mud room in a recess at x 44.25 to 46.25, y 18.17 to 21.84, with 12" treads at z -0.58 and
 -1.17 and three equal risers to the garage floor. The door is at their top, in the mud room's wall, y 18.5 to 21.5.
 
 **Trim:** white 8" baseboards with a flat square top, everywhere but in the garage, tiled showers and at the tub, with a small square
@@ -815,7 +671,7 @@ each end. The sizes are those of the roof's edges:
 | --- | --- | --- | --- |
 | Main | -0.5 to 33.42 | -1 to 53.17 | over the front and rear rooms, walls y 0 to 52 |
 | Middle | 32.9 to 38.47 | -1 to 33.83 | over the master closet and loft |
-| Garage wing | 37.6 to 56.5 | 10.5 to 33.83 | over Bedroom 2 and the laundry, its own lower ridge |
+| Garage wing | 37.6 to 56.5 | 9.5 to 33.83 | over Bedroom 2 and the laundry, its own lower ridge |
 
 - The eaves reach 1 ft past the walls and the gable ends 6". The roof's edge is at z 19.78.
 - The rear slopes of the first two are one plane, and so are the front slopes of the last two.
@@ -831,10 +687,10 @@ each end. The sizes are those of the roof's edges:
 | Middle, Bedroom 3 | 21.25 to 31.17 | y 52.51 |
 | Garage, laundry | 38.65 to 50.27 | y 33.595 |
 
-They rise 12:12, or at the angle chosen in the panel, which changes these three and not the main roof. The garage one can have
+They rise 16:12 (53°), or at the angle chosen in the panel, which changes these three and not the main roof. The garage one can have
 an angle of its own. Past 45° the garage one
 rises above the ridge behind it and slopes down to it at the back. Eaves reach out 1 ft.
-Each has two windows side by side, centered. By default the walls are the house's brick, with a louver vent near the
+Each has two windows side by side, centered. By default the walls are smooth cut stone, with a narrow window near the
 top, as drawn. Section 20 lists the other walls and decorations.
 
 **Low roofs**
@@ -845,16 +701,16 @@ top, as drawn. Section 20 lists the other walls and decorations.
   foot, with a hip at its right end.
 - Garage: x 32.9 to 56.51, from the second floor's front wall at y 33.17 down to y 48, rising 3.72 ft, with square ends. With
   `deck` it starts at y 41.
-- Dining bump-out and back porch share one roof: x -1.03 to 32.98 - d, out to y -6 (-7 with `dining`), rising 0.178 per foot, with a
-  hip at both ends. A stone column at (1, -4.24) holds its left corner, except with `lowPatio`. The porch ceiling is at about z 9.
-- The fireplace makes a brick bump-out on the left wall, y 7.87 to 13.87, 2" deep, up to z 8.2 with a stone cap to 8.36.
+- Dining bump-out and patio share one roof: x -1.03 to 31.98, out to y -6 (-7 with `dining`), rising 0.178 per foot, with a
+  hip at both ends. A plain square 5" post on a stone pad at (1, -4.44) holds its left corner. The porch ceiling is at about z 9.
+- The fireplace makes a brick bump-out on the left wall, y 8.42 to 14.42, 2" deep, up to z 8.2 with a stone cap to 8.36.
 
 **Gutters** in the roof trim color: 6" on the main roof and 5" on the low ones, none on the front porch. On the front they stop at the
 gables. Downspouts are 3" by 4" and stay tight to a wall. The `noSpouts` option leaves them out.
 
-- To the ground, into a buried pipe: rear at (55.3, 0) and at the dining bump-out's right corner, (31.5 - d, -5); garage at
+- To the ground, into a buried pipe: rear at (55.3, 0) and at the dining bump-out's right corner, (30.5, -5); garage at
   (32.92, 47.36).
-- Onto a lower roof: rear at x 3.3 and 29 on the wall at y 0, and (38.4, 11.15); front at x 0.6, 13.5 and 32.4 on the wall at y 52, and x
+- Onto a lower roof: rear at x 3.3 and 29 on the wall at y 0, and (38.4, 10.15); front at x 0.6, 13.5 and 32.4 on the wall at y 52, and x
   33.18 and 55.5 on the wall at y 33.17.
 
 ## 12. Front porch, back porch, deck and garage
@@ -865,33 +721,33 @@ gables. Downspouts are 3" by 4" and stay tight to a wall. The `noSpouts` option 
 - The slab, 3" thick at its edge, is exposed aggregate concrete: small pebbles in lighter and darker tones of the
   `walk` color. Joints about 3/8" wide are cut across it every 5.5 ft, one in the middle of the front door (x 16.585). The
   steps and walks are pavers and the base is stone, in the same color, unless `pebblePorch` is on.
-- Steps as wide as the front door (x 13.835 to 19.335), two treads out to y 59.4 and three equal risers. The architect draws no steps.
+- Steps standing out from the porch, x 11.93 to 21.24, which is as far as the outer edges of the middle columns: two treads out to y 58.96 and three equal risers.
 - Four stone columns at x 1, 12.58, 20.58 and 31.92, y 55.9. The middle two frame the door. Their rounded stones are of mixed sizes, on a plain foot and
   under a slim cap, and the porch's base has the same stone.
 - Under the front door is brick with a thin stone sill, 2" high, no board.
 - Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall.
 - Lanterns on the two middle columns and beside the garage doors, none between the garage doors.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door as drawn, and above the garage doors, between the two, in "Custom home".
-- Shrubs at y 58.4 and x 2.5, 5.2, 7.9, 10.6, 22.6, 25.2, 27.8 and 30.4.
+- Shrubs at y 58.4 and x 2.4, 5, 7.6, 10.2, 23, 25.5, 28 and 30.5.
 
-**Back porch:** in the corner behind the family room, x 0 to 16.16 and y -13.67 to 0, at z -0.5, covered out to y -6. One column at its
-left corner, no railing. Two steps go all around it, on the left, rear and right up to the dining bump-out. An electric
-heater 61" long is in the porch ceiling at (8.6, -3.5). The floor and its steps are the same aggregate as the front porch, with joints at
-thirds of its width and at y -5; the walks that meet it are pavers. Table, chairs, grill and shoe bench are in section 18.
+**Back porch:** a flat patio in the corner behind the family room, level with the pavers (z -1.93), y -13.67 to 0, covered out to y -6. It ends at the dining bump-out on the right (x 15.16, or 16.01 behind that room) and
+reaches left to the pavers by the fence. No railing. Two steps lead straight down to it from the one glass door: x 10.17 to 15.16, 1.17 ft treads, three equal risers. An electric
+heater 61" long is in the porch ceiling at (6.5, -3.5). The floor and its steps are the same aggregate as the front porch, with joints at
+thirds of its width and at y -5; the walks that meet it are pavers. The small table and its chairs stand under the wide window, the shoe bench against the dining room's wall at y -4, and the grill at the rear edge. Sizes are in section 18.
 
 **Deck option:** over the garage, x 32.92 to 55.66 and y 33.17 to 41, concrete at z 10.17 with a curb to 10.77 and a 3 ft
 rail, empty. A glass door from the upstairs hall leads to it, at x 33.55 to 36.55 instead of the window there.
 
-**Garage:** floor at z -1.9, with a storage area behind it (x 46.25 to 55.08, from y 8.75). The doors are at x 34.91 to 43.92 and 45 to 54,
+**Garage:** floor at z -1.9, with a storage area behind it (x 46.25 to 55.08, from y 9.25). The doors are at x 34.91 to 43.92 and 45 to 54,
 in the front wall at y 46.66 to 47. No windows, as drawn.
 
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
   in, about 1 ft inside the doors.
 - Only four storage boxes, clear with white lids: two on the bike shelves and two over the tools.
-- Workbench alone in the rear left corner. Along the left wall of the back storage: the mower with yard tools hung above, leaf blower, snow blower. On the right wall: the side door and the shop vac. Five bikes on the floor of the
-  storage area with three high shelves over them (8 ft long, 16" deep, at 5.1, 6.7 and 8.3 ft).
+- Workbench alone in the rear left corner. The mower and the snow blower stand side by side in front of the truck, y 21.9 to 24.9. Rakes and a snow shovel hang on the left wall of the back storage. On its right wall: the side door, the shop vac and the leaf blower.
+  The floor below the small grocery door stays clear. Five bikes stand to the right of it, 1 ft apart, with three 16" shelves over them at 5.1, 6.7 and 8.3 ft: the lower two 5 ft long, x 50 to 55, and the top one 8 ft, passing over the grocery door.
 - Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. From the garage door: car washing bottles, towels, buckets and brush; rackets, bat, mitts, tennis balls and baseballs; then one of each tool. The floor there stays clear.
-- Bike helmets: five, on hooks on an 8 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
+- Bike helmets: five, on hooks on a 5 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
 - EV charger inside, on the pillar between the garage doors.
 
 ## 13. Site
@@ -911,34 +767,32 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 | Left walk | 4'-9 1/2" wide |
 | Gate | x 56.36 to 61.66, y 31.6, a pair |
 | Gate | x -4.55 to -0.55, y 38.5, single |
-| Air conditioners | x 42.5 to 45.25 and 47.25 to 50, 2'-9" square |
-| Window well | rear wall, x 36 to 41.5, 3'-5" out, ladder |
-| Garden | 3'-7 1/2" x 4'-9" and 5'-0" x 4'-9", with a path 4'-9" wide in front |
+| Air conditioners | x 32.26 to 35.01 and 37.01 to 39.76, 2'-9" square |
+| Window well | right wall, y 2.56 to 7.97, 3'-5" out, ladder |
+| Garden | 15'-3" x 6'-6", with a path 3'-0" wide in front |
 | Firewood rack | 8'-2" x 1'-6", 4'-3" high |
 | Porch columns, middles | x 1, 12.58, 20.58, 31.92 |
 | Hose bib, right | 56, 33.7, -0.4 |
 | Hose bib, left | 0, 39.5, -0.4 |
-| Hose bib, garden | 32.01, -4.45, -0.4 |
+| Hose bib, garden | 31.01, -4.45, -0.4 |
 
 <!-- /data -->
 
 - The lot is 75 by 130 ft. The brick is 9'-9" from the left fence and 9' from the right one, and about 35 ft from the rear one.
   The lot line is a strip of darker grass.
-- **Front:** walk from the porch steps, 5'-6" wide, then right to the driveway along y 60 to 64. The left walk
+- **Front:** walk from the porch steps, as wide as they are, then right to the driveway along y 60 to 64. The left walk
   comes around the porch from it, along the left wall and through the gate.
 - **Right side:** pavers from the house to the fence behind the gate, and a walk as wide as the gate opening in front of it, to the driveway.
-- **Rear:** the right pavers turn the corner and pass the garden to the back porch's steps, 3 ft wide, with their outer edge at y -9.5.
+- **Rear:** the right pavers turn the corner and pass the garden to the patio, 3 ft wide, with their outer edge at y -9.5.
   Pavers 2 ft wide run along the inside of the whole fence.
 - All paver corners are square.
 - **Fence:** 6 ft cedar with a flat cap, posts at the outside. The left end is at y 38.5, the right at y 31.6.
-- **Air conditioners:** 3 ft high, 15" from the brick, x 42.5 to 45.25 and 47.25 to 50, beside the rear window well. With
-  `sideEgress` on they are beside the dining bump-out under the kitchen window.
-- **Garden:** two beds 3'-7" by 4'-9" along the rear wall, one next to the dining bump-out and one at the corner, with a low limestone
+- **Air conditioners:** 3 ft high, 15" from the brick, x 32.26 to 35.01 and 37.01 to 39.76, beside the dining bump-out under the kitchen window.
+- **Garden:** one bed along the rear wall, 15'-3" by 6'-6", from 1 ft past the air conditioners to x 56, in line with the corner of the house, with a low limestone
   curb and dark soil. Cucumbers, green beans and snap peas climb cedar trellises at y -1.1 (4.85 ft high); zucchini,
-  peppers, basil, carrots and lettuce grow in front. With `sideEgress` on it is one bed from 1 ft past the air conditioners to
-  x 56, in line with the corner of the house, out to y -6.5.
-- **Window wells:** at the rear x 36 to 41.5, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The two
-  high short windows on the left have none: they are in the concrete between the pavers and the brick, 10 1/2" tall.
+  peppers, basil, carrots and lettuce grow in front.
+- **Window wells:** Bedroom 5's at the right wall, y 2.56 to 7.97, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The three
+  high short windows on the left have none: they are in the stone base above the pavers, 10 1/2" tall.
 - **Meters** on the left wall: electric at y 49.4, 3'-6" up; gas at y 45.
 - **Hose bibs** 19" above the grass, each with a green hose on a rack: right wall at y 33.7, left wall at y 39.5, and the dining bump-out's right side.
 - **Cans:** garbage, recycling and yard waste, in this order from the garage's side door toward the rear.
@@ -971,58 +825,56 @@ How much of the lot is covered, with the city's limits as read from its ordinanc
 | Share of the lot | Now, % | Limit, % |
 | --- | --- | --- |
 | Buildings | 29.47 | 30 |
-| Roofs and paving (impervious) | 63.29 | 60 |
-| Paving in the front yard | 41.47 | 35 |
+| Roofs and paving (impervious) | 62.31 | 60 |
+| Paving in the front yard | 41.81 | 35 |
 
 <!-- /data -->
 
 ## 14. Kitchen, prep kitchen, pantry and mud room
 
-Positions are for the default widths. With other widths, subtract m from those of the kitchen wall's side.
-
 **Cabinets** are natural oak Shaker with fluted bronze pulls. Toe space 0.35 ft, box to 2.87, counter top at 3.02 (36").
 Uppers start 20" above the counter: 36" ones with 15" ones above, to the ceiling, 1 ft deep. Counters are quartz, and the same slab
 covers the walls of the kitchen from counter to ceiling.
 
-**Kitchen** (x 27.17 to 39.25, y 0.91 to 19.34)
+**Kitchen** (x 26.17 to 38.75, y 0.91 to 19.34)
 
-- **Sink wall**, rear: counter x 31.13 to 39.25, front at y 2.93. A 3 ft apron sink is centered under the window at x 35.375. Dish drawers (24") are to
+- **Sink wall**, rear: counter x 30.13 to 38.75, front at y 2.93. A 3 ft apron sink is centered under the window at x 34.875. Dish drawers (24") are to
   its right, drawers and a door to its left. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
   window at 6.15 ft.
 - **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep, three banks of three drawers. 36" cooktop centered at y 11.17, plaster hood
   4 ft wide and 1.75 ft deep, its bottom at 5.75 ft. Uppers on both sides of the hood. Doorways on both sides of
   this run: y 3.34 to 6 to the prep kitchen and y 16.34 to 19 to the mud room.
-- **Tall cabinets**, on the wall across from the sink: x 30.25 to 39.25, front at y 19.5, 9 ft wide. Freezer, ovens, then refrigerator (freezer and
+- **Tall cabinets**, on the wall across from the sink: x 29.75 to 38.75, front at y 19.5, 9 ft wide. Freezer, refrigerator, then ovens by the mud room (freezer and
   refrigerator 36" each, behind oak panels to 7 ft). Steam oven with its top at 42.3", speed oven above
   with its top at 62.2", a drawer below.
-- **Island:** x 28.09 to 32.09, y 7.19 to 15.19 (4 by 8 ft). Quartz top that runs down both ends. Drawers face the cooktop, a
+- **Island:** x 27.59 to 31.59, y 7.19 to 15.19 (4 by 8 ft). Quartz top that runs down both ends. Drawers face the cooktop, a
   1.2 ft overhang with four leather stools faces the family room, at y 8.34, 10.24, 12.14 and 14.04. About 5 ft aisles.
 - **Dining bump-out:** table 6 ft by 3'-4", two chairs on each long side and one at each end, windows on three sides.
 
 **Prep kitchen** (one long room with the pantry shelves across from its counter)
 
-- Counter along the rear wall, x 39.69 to 55.06, 2.05 ft deep: 25" of drawers, doors, sink base x 45.9 to 49.1 under the
+- Counter along the rear wall, x 39.19 to 55.06, 2.05 ft deep: 25" of drawers, doors, sink base x 45.9 to 49.1 under the
   window, dishwasher to 51.1, a 24" three-drawer cabinet to 53.1, doors.
 - Uppers left of x 43.85 and right of 51.15, to the ceiling.
 - Sink with the same faucet as the kitchen, soap pump at its left and a hot and cold drinking water tap at its right.
 - On the counter, close to the wall: left corner blender, air fryer, rice cooker; right corner stand mixer, then toaster.
 
-**Pantry:** white shelves 1.1 ft deep along the whole wall across from the counter, x 39.69 to 55.06, in six equal bays of about 24" and a wider one for
-cleaning at the kitchen's end. The wall behind them is one straight line, y 8.17, shared with the garage and the mud room.
+**Pantry:** white shelves 1.6 ft deep along the whole wall across from the counter, x 39.19 to 55.06, y 7.06 to 8.67, in six bays. The wall behind them is one straight line, y 8.67, shared with the garage and the mud room.
+From the outside wall: two bays of 31", one of 39" at the grocery door, two of 22", and one for cleaning at the kitchen's end.
 
 - Shelves at 0.2, 1.75, 3.05, 4.2, 5.35, 6.5 and 7.5 ft; the highest stays empty.
-- The bay at the outside wall is open below 3.05 ft for the robot vacuum's dock (15" x 18.7" x 19.2").
-- The last bay, 3.4 ft wide, is open below 5.22 ft for an upright vacuum, a wet mop and a corn broom on a clip, side by side with about 1 1/4" between them and room to lift them out.
+- The bay at the grocery door has a low shelf at its sill, 2.55 ft up, and nothing in front of the door above it. The bay at the outside wall is open below 3.05 ft for the robot vacuum's dock (15" x 18.7" x 19.2").
+- The last bay, 3.3 ft wide, is open below 5.22 ft for an upright vacuum, a wet mop and a corn broom on a clip, side by side with about 1 1/4" between them and room to lift them out.
 
-**Mud room** (72" wide)
+**Mud room** (78" wide, 12'-9" long: x 39.17 to 45.66, y 9.08 to 21.84)
 
-- **Cubbies** in sage along the right wall: front x 43.64, back 45.64, y 10.55 to 17.67. Bench 1.6 ft high with one shoe row under it,
+- **Cubbies** in sage along the right wall: front x 43.61, back 45.64, y 10.54 to 17.67. Bench 1.6 ft high with one shoe row under it,
   shelves at 6.3 and 7.62 ft to the ceiling.
 - The walls between the cubbies, and the end wall at the closet shelves, are 17" deep above the bench and full depth below it. The end at the garage door is full depth.
 - Five cubbies of the same width, 16" inside. Each has a jacket and a backpack on hooks on both
   side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
 - No closet with a door. Built-ins wrap around the rear like in the walk-in closets (section 16), 16" deep and in the cubbies' sage. They start in the rear left corner, against the kitchen's wall, with five chrome wire pull-out baskets (socks, gloves, gloves, hats, hats from the bottom up) and four empty shelves over them, 18" wide inside and 17" deep, 1" deeper than the rest. The baskets are 18" wide, 16" deep and 11" high, and each needs 11 1/2" of height. The rim of the top one is about 5 ft up; the shelves over them are at 5.15, 6.08, 7 and 8 ft.
-- From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 4'-3" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
+- From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 4'-9" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
@@ -1031,16 +883,16 @@ cleaning at the kitchen's end. The wall behind them is one straight line, y 8.17
 
 These pieces are not in the tables of section 18.
 
-**Family room** (x 0.92 to 17.08, y 0.91 to 21.84)
+**Family room** (x 0.92 to 16.08, y 0.91 to 21.84)
 
-- **Fireplace** on the left wall, centered at y 10.87, with a 3 ft window on each side. The surround is 7.5 ft wide, stands out to x 2 and goes up to the
+- **Fireplace** on the left wall, centered at y 11.42, with a 3 ft window on each side, y 3.47 to 6.47 and 16.38 to 19.38. The surround is 7.5 ft wide, stands out to x 2 and goes up to the
   ceiling. Gas opening 4 ft wide, z 0.95 to 2.35. Mantel at 4.05 to 4.5 ft and a 65" TV above it, its bottom at 4.72 ft
   (3.72 in styles without a mantel). A wall lamp on each side, 4.27 ft from the middle and 5.5 ft up.
-- **Sectional,** 11'-3" by 7'-8", 3.66 ft deep, mushroom: its back at x 17.08, from y 5.24 to 16.5, facing the fire. The short side runs along
-  y 5.24 to 8.9 toward the fireplace, to x 9.42.
-- **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.42), turned toward the rear and a bit to the right, and one at (8.55, 15.42), toward the
+- **Sectional,** 11'-3" by 7'-8", 3.66 ft deep, mushroom: its back at x 16.08, from y 5.79 to 17.05, facing the fire. The short side runs along
+  y 5.79 to 9.45 toward the fireplace, to x 8.42.
+- **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.97), turned toward the rear and a bit to the right, and one at (8.55, 15.97), toward the
   rear and a bit to the left.
-- **Lamp table** at the couch's open end, (15.93, 17.35), 1.44 ft across.
+- **Lamp table** at the couch's open end, (14.93, 17.9), 1.44 ft across.
 - No rug here or in any other room, and no coffee table.
 - **Christmas tree** with an angel, 7'-6", in the rear left corner at (2.78, 2.78).
 - **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86).
@@ -1088,12 +940,12 @@ guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's 
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
-**Laundry** (upstairs, x 37.5 to 49.67): sink counter along the front wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
+**Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
-The wall cabinets beside the window are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
+The wall cabinets fill the whole wall. They are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
 the same as the pantry's. The furnace is in the mechanical room next to it.
-A stacked washer and dryer is also in the guest wing on the first floor, in a 3 ft x 3 ft closet behind a pair of louvered doors in a 28" wide opening, or a single door as wide with `guestLong`. They stand 3" from the wall for the hoses.
-Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for openings at the top and bottom of a closet door. A hinged guest bath door has its hinges on the right, so it opens away from them.
+A stacked washer and dryer is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of their own, so they have the air of the whole room. They stand 3" from the wall for the hoses.
+Bosch asks for at least 24 1/2" of width and 28" of depth for this pair. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its shelves and rods are on the right and front walls: long clothes on the right and one rod over three pull-out baskets on the front wall.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.
 
@@ -1106,11 +958,11 @@ Bosch asks for at least 24 1/2" of width and 28" of depth for this pair, and for
 
 ## 17. Basement
 
-- **Rec room:** TV on the left wall at y 10.87 with a sofa facing it, foosball in the middle, a sewing table and a haircut station on the right wall.
+- **Rec room:** TV on the left wall at y 9.65 with a sofa facing it, foosball in the middle, a sewing table and a haircut station on the right wall.
   The middle stays open. The card table is in the game area under the dining bump-out.
 - **Sewing table** 4.1 by 2 ft at y 37.9, with a pegboard above, a chair and a dress form. **Haircut station** at y 30: mirror 2.5 ft wide, a
   shelf 3.9 ft wide under it, two lamps, barber chair 3 ft from the wall.
-- **Bedroom 5:** queen bed, desk, love seat, closet x 45.92 to 55.08 and y 0.91 to 7.92 in the rear right corner.
+- **Bedroom 5:** queen bed against the rear wall at x 40.3, desk and love seat by the window on the garage side, closet 13'-1" x 3'-8" across the front end, y 18.17 to 21.83, with two sliding panels at x 36.75 to 41.75.
 - **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, shower, vanity with the sink off to one side.
 - **Storage and furnace room:** concrete, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
   outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
@@ -1131,32 +983,32 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Dining table, 6 ft x 3'-4" | 21.09 to 27.08 | -1.79 to 1.55 | 0 to 2.5 | front |  |
-| Chair | 22.03 to 23.54 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
-| Chair | 24.63 to 26.14 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
-| Chair | 22.03 to 23.54 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
-| Chair | 24.63 to 26.14 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
-| Chair | 20.17 to 21.83 | -0.88 to 0.64 | -0.01 to 3.02 | right |  |
-| Chair | 26.34 to 28 | -0.88 to 0.64 | -0.01 to 3.02 | left |  |
-| Light over the dining table | 21.95 to 26.23 | -0.36 to 0.12 | 6.46 to 9 | front |  |
-| Wall lamp beside the big window | 17.93 to 18.39 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
-| Wall lamp beside the big window | 29.78 to 30.24 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
+| Dining table, 6 ft x 3'-4" | 20.09 to 26.08 | -1.79 to 1.55 | 0 to 2.5 | front |  |
+| Chair | 21.03 to 22.54 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
+| Chair | 23.63 to 25.14 | -2.7 to -1.04 | -0.01 to 3.02 | front |  |
+| Chair | 21.03 to 22.54 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
+| Chair | 23.63 to 25.14 | 0.8 to 2.46 | -0.01 to 3.02 | rear |  |
+| Chair | 19.17 to 20.83 | -0.88 to 0.64 | -0.01 to 3.02 | right |  |
+| Chair | 25.34 to 27 | -0.88 to 0.64 | -0.01 to 3.02 | left |  |
+| Light over the dining table | 20.95 to 25.23 | -0.36 to 0.12 | 6.46 to 9 | front |  |
+| Wall lamp beside the big window | 16.93 to 17.39 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
+| Wall lamp beside the big window | 28.78 to 29.24 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 
 **Prep kitchen and pantry**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Counter along the rear wall, with cabinets under and over it | 39.69 to 55.06 | 0.93 to 3.14 | 0 to 8.96 | front |  |
-| Broom, on a clip in the pantry shelves | 39.88 to 40.78 | 7.76 to 8.13 | 0.5 to 5.09 | rear |  |
-| Pantry shelves along the whole wall, in seven bays | 39.69 to 55.11 | 6.56 to 8.17 | 0 to 8.96 | rear |  |
+| Counter along the rear wall, with cabinets under and over it | 39.19 to 55.06 | 0.93 to 3.14 | 0 to 8.96 | front |  |
+| Broom, on a clip in the pantry shelves | 39.38 to 40.28 | 8.26 to 8.63 | 0.5 to 5.09 | rear |  |
+| Pantry shelves along the whole wall, in six bays, with a low shelf at the small door to the garage | 39.19 to 55.06 | 7.06 to 8.67 | 0 to 8.96 | rear |  |
 
 **Mud room**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Cubbies and bench | 43.61 to 45.64 | 10.54 to 17.67 | 0 to 8.98 | left |  |
-| Closet shelving | 39.67 to 41.42 | 8.58 to 10 | 0 to 8.98 | front | in order from the left as you face it: 18" 4 shelves over 5 pull-out baskets; 17" deep |
-| Closet corner, open L shape | 41.42 to 45.66 | 8.58 to 10.55 | 0 to 8.98 | front | shelves 51" along its own wall and 23 3/4" along the next; long hanging; 16" deep |
+| Closet shelving | 39.17 to 40.92 | 9.08 to 10.5 | 0 to 8.98 | front | in order from the left as you face it: 18" 4 shelves over 5 pull-out baskets; 17" deep |
+| Closet corner, open L shape | 40.92 to 45.66 | 9.08 to 10.55 | 0 to 8.98 | front | shelves 57" along its own wall and 17 3/4" along the next; long hanging; 16" deep |
 
 **Kids study**
 
@@ -1168,16 +1020,16 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Desk chair | 27.95 to 29.96 | 25.05 to 27.1 | 0 to 3.5 | front | moss |
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Blackboard | 20.01 to 20.3 | 25.7 to 28.7 | 2 to 4.5 | right |  |
-| Floor cushion | 26.74 to 28.46 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
-| Bookcase | 28.75 to 29.79 | 19.85 to 22.15 | 0 to 2.6 | left | 2'-3 1/2" wide, 2'-7" high, 2 rows |
+| Floor cushion | 26.49 to 28.21 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
+| Bookcase | 28.25 to 29.29 | 19.85 to 22.15 | 0 to 2.6 | left | 2'-3 1/2" wide, 2'-7" high, 2 rows |
 
 **Guest bath**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 20 to 23 | 29.25 to 34.42 | 0 to 9 |  | 3'-0" x 5'-2"; glass: right (31 to 34.42); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.42; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle shelf at 20, 32 |
+| Shower | 20 to 23 | 29.25 to 34.25 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (31 to 34.25); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.25; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle shelf at 20, 32 |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
-| Towel ring | 27.31 to 28.09 | 34.14 to 34.42 | 2.9 to 4.59 | rear | 4'-6" up |
+| Towel ring | 27.31 to 28.09 | 33.97 to 34.25 | 2.9 to 4.59 | rear | 4'-6" up |
 
 **Guest toilet room**
 
@@ -1192,23 +1044,18 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bed | 24.77 to 31.95 | 43.44 to 48.76 | 0 to 4.3 | left | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 30.54 to 31.94 | 41.9 to 43.4 | 0 to 3.38 | left |  |
 | Nightstand | 30.54 to 31.94 | 48.8 to 50.3 | 0 to 3.38 | left |  |
-| Media console with a TV | 20.04 to 21.47 | 43.7 to 47.9 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
-| Round swivel chair | 20.43 to 23 | 47.93 to 50.57 | 0.05 to 2.33 | rear right (122°) |  |
+| Media console with a TV | 20.04 to 21.47 | 44.1 to 48.3 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
+| Round swivel chair | 21.68 to 24.25 | 48.38 to 51.02 | 0.05 to 2.33 | rear right (122°) |  |
 
 **Guest room closet**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet corner, open L shape | 29.48 to 32 | 34.84 to 37.57 | 0 to 8.98 | front | shelves 30" along its own wall and 33" along the next; long hanging for dresses; 16" deep |
-| Closet shelving | 27.51 to 29.5 | 34.84 to 36.28 | 0 to 8.98 | front | in order from the left as you face it: 21" long hanging; 16" deep |
-| Closet shelving | 30.55 to 32 | 37.57 to 39.82 | 0 to 8.98 | left | in order from the left as you face it: 24" hanging over 3 baskets; 16" deep |
-
-**Guest washer and dryer**
-
-| Piece | x | y | Height above the floor | Faces | Details |
-| --- | --- | --- | --- | --- | --- |
-| Washer | 20.3 to 22.82 | 35.21 to 37.45 | 0.05 to 3.2 | right |  |
-| Dryer | 20.3 to 22.82 | 35.21 to 37.45 | 3.27 to 6.42 | right | on top of the washer |
+| Washer | 20.3 to 22.82 | 35.58 to 37.82 | 0.05 to 3.2 | right |  |
+| Dryer | 20.3 to 22.82 | 35.58 to 37.82 | 3.27 to 6.42 | right | on top of the washer |
+| Closet corner, open L shape | 29.35 to 32 | 36.15 to 38.66 | 0 to 8.98 | left | shelves 30" along its own wall and 31 3/4" along the next; long hanging for dresses; 16" deep |
+| Closet shelving | 30.55 to 32 | 34.67 to 36.17 | 0 to 8.98 | left | in order from the left as you face it: 15" long hanging; 16" deep |
+| Closet shelving | 27.1 to 29.35 | 37.22 to 38.66 | 0 to 8.98 | rear | in order from the left as you face it: 24" hanging over 3 baskets; 16" deep |
 
 **Library**
 
@@ -1248,18 +1095,19 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Workbench with a pegboard | 32.62 to 38.62 | 22.43 to 24.42 | -1.9 to 4.6 | front |  |
-| Lawn mower | 46.38 to 48.46 | 14.23 to 17.23 | -1.9 to 1.86 | front |  |
-| Shop vac | 53.04 to 54.92 | 22.5 to 24.22 | -1.9 to 0.55 | left |  |
+| Lawn mower | 48.51 to 50.59 | 21.88 to 24.88 | -1.9 to 1.86 | front |  |
+| Shop vac | 53.04 to 54.92 | 15.95 to 17.67 | -1.9 to 0.55 | left |  |
 | Hanging rail with rakes and a snow shovel | 46.26 to 46.75 | 14.3 to 18.06 | -0.4 to 5.62 | right |  |
-| Leaf blower, hung up | 46.26 to 47.15 | 13.3 to 14 | 0.7 to 4 | right |  |
-| Bike, adult | 53.38 to 55.02 | 8.93 to 14.67 | -1.91 to 1.25 | rear |  |
-| Bike, teenager | 52.36 to 53.84 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
-| Bike, adult | 51.18 to 52.82 | 8.93 to 14.67 | -1.91 to 1.25 | rear |  |
-| Bike, teenager | 50.16 to 51.64 | 9.22 to 14.38 | -1.91 to 0.94 | front |  |
-| Bike, teenager | 49.06 to 50.54 | 9.22 to 14.38 | -1.91 to 0.94 | rear |  |
-| Snow blower | 46.43 to 48.57 | 8.91 to 13.26 | -1.9 to 1.36 | rear |  |
+| Leaf blower, hung up | 54.18 to 55.07 | 16.3 to 17 | 0.7 to 4 | left |  |
+| Bike, adult | 53.38 to 55.02 | 9.3 to 15.04 | -1.91 to 1.25 | rear |  |
+| Bike, teenager | 52.46 to 53.94 | 9.59 to 14.75 | -1.91 to 0.94 | front |  |
+| Bike, adult | 51.38 to 53.02 | 9.3 to 15.04 | -1.91 to 1.25 | rear |  |
+| Bike, teenager | 50.46 to 51.94 | 9.59 to 14.75 | -1.91 to 0.94 | front |  |
+| Bike, teenager | 49.46 to 50.94 | 9.59 to 14.75 | -1.91 to 0.94 | rear |  |
+| Snow blower | 50.62 to 54.97 | 22.18 to 24.32 | -1.9 to 1.36 | right |  |
 | Five pegboards with tools, sports and car washing things, and two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.26 | right |  |
-| Three high shelves over the bikes, with a rail of helmet hooks | 46.25 to 54.25 | 8.75 to 10.11 | 1.9 to 7.99 | front |  |
+| Two high shelves over the bikes, with a rail of helmet hooks | 50 to 55 | 9.25 to 10.61 | 1.9 to 5.65 | front |  |
+| Top shelf, over the bikes and the grocery door | 47 to 55 | 9.25 to 10.58 | 5.55 to 7.99 | front |  |
 
 ### Second floor
 
@@ -1339,42 +1187,42 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
-| Desk | 39.16 to 42.84 | 12.11 to 13.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
-| Desk chair | 39.99 to 42 | 13.55 to 15.6 | 0 to 3.5 | rear | mushroom |
-| Love seat | 43.38 to 47.82 | 12.07 to 14.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle |
+| Desk | 39.16 to 42.84 | 11.11 to 12.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
+| Desk chair | 39.99 to 42 | 12.55 to 14.6 | 0 to 3.5 | rear | mushroom |
+| Love seat | 43.38 to 47.82 | 11.07 to 13.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle |
 
 **Bath 2**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Vanity, Altair Gavino 36" | 53.16 to 55.08 | 12.1 to 15.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
-| Toilet | 52.88 to 55.06 | 15.74 to 17.26 | 0 to 2.56 | left |  |
-| Shower | 50.08 to 55.08 | 17.92 to 20.92 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.42 |
-| Towel hook | 50.08 to 50.3 | 16.05 to 16.75 | 2.54 to 5.08 | right | 5'-0" up |
+| Vanity, Altair Gavino 36" | 53.16 to 55.08 | 11.1 to 14.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
+| Toilet | 52.88 to 55.06 | 14.74 to 16.26 | 0 to 2.56 | left |  |
+| Shower | 50.08 to 55.08 | 17.57 to 20.57 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07 |
+| Towel hook | 50.08 to 50.3 | 15.05 to 15.75 | 2.54 to 5.08 | right | 5'-0" up |
 
 **Bedroom 2 closet**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 53.63 to 55.08 | 21.37 to 23.37 | 0 to 8.98 | left | in order from the left as you face it: 21" long hanging for dresses; 16" deep, rod at 68" |
-| Closet corner, open L shape | 52.34 to 55.08 | 23.37 to 25.67 | 0 to 8.98 | rear | shelves 33" along its own wall and 27 1/2" along the next; double hanging; 16" deep |
-| Closet shelving | 50.09 to 52.34 | 24.34 to 25.67 | 0 to 8.98 | rear | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
+| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 25 3/4" long hanging for dresses, 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
+| Closet corner, open L shape | 52.34 to 55.08 | 25.54 to 27.84 | 0 to 8.98 | rear | shelves 33" along its own wall and 27 1/2" along the next; double hanging; 16" deep |
+| Closet shelving | 50.09 to 52.34 | 26.51 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
 
 **Laundry**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Sink counter, folding counter over the machines, wall cabinets | 37.5 to 49.67 | 29.63 to 32.25 | 0 to 8.96 | rear |  |
-| Washer | 44.77 to 47.1 | 29.29 to 32.03 | 0.05 to 3.31 | rear |  |
-| Dryer | 47.15 to 49.48 | 29.29 to 32.03 | 0.05 to 3.31 | rear |  |
-| Robot vacuum and mop in its dock | 41.7 to 42.95 | 30.64 to 32.2 | 0 to 1.6 | rear |  |
-| Laundry hamper on wheels | 43.05 to 44.51 | 30.39 to 32 | 0 to 2.42 | rear |  |
+| Sink counter, folding counter over the machines, wall cabinets | 37.5 to 49.67 | 25.25 to 27.87 | 0 to 8.96 | front |  |
+| Washer | 44.77 to 47.1 | 25.47 to 28.21 | 0.05 to 3.31 | front |  |
+| Dryer | 47.15 to 49.48 | 25.47 to 28.21 | 0.05 to 3.31 | front |  |
+| Robot vacuum and mop in its dock | 41.7 to 42.95 | 25.3 to 26.86 | 0 to 1.6 | front |  |
+| Laundry hamper on wheels | 43.05 to 44.51 | 25.5 to 27.11 | 0 to 2.42 | front |  |
 
 **Mechanical room**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Furnace, with a duct to the ceiling | 52.55 to 54.96 | 30.15 to 32.05 | 0.05 to 9 | left |  |
+| Furnace, with a duct to the ceiling | 52.55 to 54.96 | 28.65 to 30.55 | 0.05 to 9 | left |  |
 
 **Bedroom 3**
 
@@ -1426,14 +1274,14 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Closet shelving | 13.51 to 15.76 | 40.52 to 41.84 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
 | Closet corner, open L shape | 15.76 to 19.07 | 40.52 to 43.38 | 0 to 8.98 | front | shelves 39 3/4" along its own wall and 34 1/2" along the next; double hanging; 16" deep |
-| Closet shelving | 17.63 to 19.07 | 43.38 to 45.13 | 0 to 8.98 | left | in order from the left as you face it: 18" long hanging for dresses; 16" deep, rod at 68" |
+| Closet shelving | 17.63 to 19.07 | 43.38 to 45.58 | 0 to 8.98 | left | in order from the left as you face it: 23 1/2" long hanging for dresses; 16" deep, rod at 68" |
 
 **Bedroom 3 closet**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 16.83 to 19.08 | 45.55 to 46.87 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
-| Closet corner, open L shape | 13.51 to 16.83 | 45.55 to 48.81 | 0 to 8.98 | front | shelves 40" along its own wall and 39 1/4" along the next; double hanging; 16" deep |
+| Closet shelving | 16.83 to 19.08 | 46 to 47.33 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
+| Closet corner, open L shape | 13.51 to 16.83 | 46 to 48.81 | 0 to 8.98 | front | shelves 40" along its own wall and 33 3/4" along the next; double hanging; 16" deep |
 | Closet shelving | 13.51 to 14.95 | 48.81 to 51.07 | 0 to 8.98 | right | in order from the left as you face it: 24" long hanging for dresses; 16" deep, rod at 68" |
 
 ### Basement
@@ -1442,11 +1290,11 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Media console with a TV | 0.96 to 2.39 | 7.82 to 13.92 | 0 to 6.11 | right | 6'-1" wide, 75" TV on the wall |
-| Sofa | 11.92 to 15.2 | 6.6 to 15.14 | 0 to 2.83 | left | 8'-6" x 3'-3", 3 seats, mushroom |
+| Media console with a TV | 0.96 to 2.39 | 6.6 to 12.7 | 0 to 6.11 | right | 6'-1" wide, 75" TV on the wall |
+| Sofa | 11.92 to 15.2 | 5.38 to 13.92 | 0 to 2.83 | left | 8'-6" x 3'-3", 3 seats, mushroom |
 | Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0.05 to 2.33 | right (70°) |  |
-| Coffee table | 7.45 to 9.35 | 9.12 to 12.62 | 0 to 1.38 | front |  |
-| Side table with a lamp | 13.7 to 15.1 | 15.5 to 16.9 | 0 to 3.21 | front |  |
+| Coffee table | 7.45 to 9.35 | 7.9 to 11.4 | 0 to 1.38 | front |  |
+| Side table with a lamp | 13.7 to 15.1 | 13.75 to 15.15 | 0 to 3.21 | front |  |
 | Foosball table | 22.78 to 26.42 | 9.8 to 14.6 | 0 to 3.04 | right |  |
 | Sewing table with a pegboard | 30 to 32 | 35.82 to 39.95 | 0 to 6.78 | left |  |
 | Desk chair | 28.05 to 30.1 | 36.44 to 38.45 | 0 to 3.5 | right | cream boucle |
@@ -1462,34 +1310,33 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Round card table with a light over it | 22.08 to 26.12 | -3.27 to 0.77 | 0 to 9 | front |  |
-| Chair | 24.74 to 26.88 | -0.61 to 1.53 | -0.01 to 3.02 | rear left | leather |
-| Chair | 24.74 to 26.88 | -4.03 to -1.89 | -0.01 to 3.02 | front left | leather |
-| Chair | 21.32 to 23.46 | -4.03 to -1.89 | -0.01 to 3.02 | front right | leather |
-| Chair | 21.32 to 23.46 | -0.61 to 1.53 | -0.01 to 3.02 | rear right | leather |
-| Bookcase | 17.1 to 18.14 | -3.4 to 0.2 | 0 to 6.5 | right | 3'-7" wide, 6'-6" high, 5 rows |
+| Round card table with a light over it | 21.08 to 25.12 | -3.27 to 0.77 | 0 to 9 | front |  |
+| Chair | 23.74 to 25.88 | -0.61 to 1.53 | -0.01 to 3.02 | rear left | leather |
+| Chair | 23.74 to 25.88 | -4.03 to -1.89 | -0.01 to 3.02 | front left | leather |
+| Chair | 20.32 to 22.46 | -4.03 to -1.89 | -0.01 to 3.02 | front right | leather |
+| Chair | 20.32 to 22.46 | -0.61 to 1.53 | -0.01 to 3.02 | rear right | leather |
+| Bookcase | 16.1 to 17.14 | -3.4 to 0.2 | 0 to 6.5 | right | 3'-7" wide, 6'-6" high, 5 rows |
 
 **Bedroom 5**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Bed | 36.09 to 41.41 | 14.25 to 21.45 | 0 to 4.3 | rear | mattress 5'-0" x 6'-8"; cover cream |
-| Nightstand | 34.55 to 36.05 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
-| Nightstand | 41.45 to 42.95 | 20.04 to 21.44 | 0 to 3.38 | rear |  |
-| Bench | 36.75 to 40.75 | 12.8 to 14.2 | 0 to 1.6 | rear | 4'-0" wide |
-| Desk | 32.45 to 34.21 | 7.57 to 11.23 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
-| Desk chair | 33.91 to 35.96 | 8.4 to 10.41 | 0 to 3.5 | left | mushroom |
-| Love seat | 42.72 to 45.5 | 9.38 to 13.82 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
+| Bed | 37.64 to 42.96 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream |
+| Nightstand | 36.1 to 37.6 | 0.97 to 2.37 | 0 to 3.38 | front |  |
+| Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
+| Bench | 38.3 to 42.3 | 7.85 to 9.25 | 0 to 1.6 | rear | 4'-0" wide |
+| Love seat | 47.38 to 51.82 | 5.64 to 8.42 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
+| Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
+| Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
 
 **Bedroom 5 closet**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 45.92 to 50.8 | 0.92 to 2.36 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets, 30" long hanging for dresses; 16" deep, rod at 68" |
-| Closet corner, open L shape | 50.8 to 55.08 | 0.92 to 3.51 | 0 to 8.98 | front | shelves 51 1/4" along its own wall and 31 1/4" along the next; double hanging; 16" deep |
-| Closet shelving | 53.67 to 55.08 | 3.51 to 5.32 | 0 to 8.98 | left | in order from the left as you face it: 18 3/4" long hanging for dresses; 16" deep, rod at 68" |
-| Closet corner, open L shape | 50.77 to 55.08 | 5.32 to 7.92 | 0 to 8.98 | rear | shelves 51 1/4" along its own wall and 31 1/4" along the next; double hanging; 16" deep |
-| Closet shelving | 48.3 to 50.8 | 6.59 to 7.92 | 0 to 8.98 | rear | in order from the left as you face it: 27" shoe shelves; 16" deep |
+| Closet corner, open L shape | 32.41 to 36.69 | 19.41 to 21.82 | 0 to 8.98 | rear | shelves 51 1/4" along its own wall and 29" along the next; double hanging; 16" deep |
+| Closet shelving | 32.41 to 33.74 | 18.17 to 19.41 | 0 to 8.98 | right | in order from the left as you face it: 12" shoe shelves; 16" deep |
+| Closet shelving | 36.69 to 44.05 | 20.38 to 21.82 | 0 to 8.98 | rear | in order from the left as you face it: 24" 4 shelves over 3 baskets, 59 3/4" long hanging for dresses; 16" deep, rod at 68" |
+| Closet shelving | 44.05 to 45.5 | 20.38 to 21.82 | 0 to 8.28 | rear | in order from the left as you face it: 14 1/2" double hanging; 16" deep |
 
 **Bath 5**
 
@@ -1529,46 +1376,17 @@ Heights here are above the first floor.
 | Adirondack chair | 23.85 to 25.95 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
 | Adirondack chair | 27.55 to 29.65 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
 | Small slatted table | 26.13 to 27.37 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
-| Round table, 30" | 3.81 to 6.36 | -2.68 to -0.12 | -0.49 to 1.92 | front |  |
-| Armchair | 1.78 to 3.75 | -2.24 to -0.36 | -0.5 to 2.46 | rear |  |
-| Armchair | 6.42 to 8.39 | -2.24 to -0.36 | -0.5 to 2.46 | rear |  |
-| Gas grill | 0.75 to 5.45 | -13.19 to -11.16 | -0.5 to 3.48 | front |  |
-| Cedar shoe bench | 14.77 to 16.13 | -4.82 to -2.84 | -0.5 to 1.72 | left |  |
-| Electric heater, set into the porch ceiling | 6.05 to 11.15 | -3.84 to -3.16 | 8.89 to 8.96 | front |  |
+| Round table, 30" | 5.22 to 7.78 | -2.68 to -0.12 | -1.92 to 0.5 | front |  |
+| Armchair | 3.2 to 5.16 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
+| Armchair | 7.84 to 9.8 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
+| Gas grill | 0.75 to 5.45 | -13.29 to -11.26 | -1.93 to 2.05 | front |  |
+| Cedar shoe bench | 13.66 to 15.03 | -4.98 to -3.02 | -1.93 to -0.43 | left |  |
+| Electric heater, set into the porch ceiling | 3.95 to 9.05 | -3.84 to -3.16 | 8.89 to 8.96 | front |  |
 | Garbage can | 56.12 to 58.39 | 15.35 to 17.45 | -1.93 to 1.43 | right |  |
 | Recycling can | 56.12 to 58.39 | 13.13 to 15.23 | -1.93 to 1.43 | right |  |
 | Yard waste can | 56.12 to 58.39 | 10.91 to 13.01 | -1.93 to 1.43 | right |  |
 | Firewood rack with a roof | 63.24 to 64.76 | 22.93 to 31.11 | -1.93 to 2.3 | left |  |
 | Cedar ball locker with a roof and a front of elastic cords | 56.04 to 58.06 | 0.08 to 2.12 | -1.93 to 2.57 | right |  |
-
-<!-- /data -->
-
-### Other layouts
-
-<!-- data:other -->
-
-With `sideEgress` on:
-
-**Bedroom 5**
-
-| Piece | x | y | Height above the floor | Faces | Details |
-| --- | --- | --- | --- | --- | --- |
-| Bed | 37.64 to 42.96 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream |
-| Nightstand | 36.1 to 37.6 | 0.97 to 2.37 | 0 to 3.38 | front |  |
-| Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
-| Bench | 38.3 to 42.3 | 7.85 to 9.25 | 0 to 1.6 | rear | 4'-0" wide |
-| Love seat | 47.38 to 51.82 | 5.14 to 7.92 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
-| Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
-| Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
-
-**Bedroom 5 closet**
-
-| Piece | x | y | Height above the floor | Faces | Details |
-| --- | --- | --- | --- | --- | --- |
-| Closet corner, open L shape | 32.41 to 36.69 | 19.08 to 21.49 | 0 to 8.98 | rear | shelves 51 1/4" along its own wall and 29" along the next; double hanging; 16" deep |
-| Closet shelving | 32.41 to 33.74 | 16.82 to 19.08 | 0 to 8.98 | right | in order from the left as you face it: 24" shoe shelves; 16" deep |
-| Closet shelving | 36.69 to 44.05 | 20.05 to 21.49 | 0 to 8.98 | rear | in order from the left as you face it: 24" 4 shelves over 3 baskets, 59 3/4" long hanging for dresses; 16" deep, rod at 68" |
-| Closet shelving | 44.05 to 45.5 | 20.05 to 21.49 | 0 to 8.28 | rear | in order from the left as you face it: 14 1/2" double hanging; 16" deep |
 
 <!-- /data -->
 
@@ -1582,25 +1400,25 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 
 | `id` | Model | Page | x | y | z |
 | --- | --- | --- | --- | --- | --- |
-| `dishDrawers` | Fisher & Paykel DD24DT4DX2 Dish drawers | https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html | 36.81 to 38.94 | 0.88 to 3.15 | 0.29 to 2.93 |
-| `cooktop` | Miele KM 7745 FL Induction cooktop | https://www.mieleusa.com/product/12074230/36-inch-induction-cooktop-operated-with-its-own-controls-km-7745-fl | 37.33 to 39.07 | 9.61 to 12.73 | 2.95 to 3.1 |
-| `freezer` | Sub-Zero DEC3650FI Freezer | https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a | 30.25 to 33.37 | 19.24 to 21.9 | 0.29 to 7.08 |
-| `fridge` | Sub-Zero DEC3650R Refrigerator | https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5 | 36.13 to 39.25 | 19.24 to 21.9 | 0.29 to 7.08 |
-| `speedOven` | Thermador MC30WP Speed oven | https://www.thermador.com/us/en/mkt-product/ovens/speed-ovens/MC30WP | 33.44 to 36.06 | 19.04 to 21.9 | 3.49 to 5.24 |
-| `steamOven` | Thermador PODS301B Steam oven | https://www.thermador.com/us/en/mkt-product/ovens/steam-ovens/PODS301B | 33.44 to 36.06 | 19.04 to 21.9 | 1.31 to 3.59 |
+| `dishDrawers` | Fisher & Paykel DD24DT4DX2 Dish drawers | https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html | 36.31 to 38.44 | 0.88 to 3.15 | 0.29 to 2.93 |
+| `cooktop` | Miele KM 7745 FL Induction cooktop | https://www.mieleusa.com/product/12074230/36-inch-induction-cooktop-operated-with-its-own-controls-km-7745-fl | 36.83 to 38.57 | 9.61 to 12.73 | 2.95 to 3.1 |
+| `freezer` | Sub-Zero DEC3650FI Freezer | https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a | 29.75 to 32.87 | 19.24 to 21.9 | 0.29 to 7.08 |
+| `fridge` | Sub-Zero DEC3650R Refrigerator | https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5 | 32.81 to 35.93 | 19.24 to 21.9 | 0.29 to 7.08 |
+| `speedOven` | Thermador MC30WP Speed oven | https://www.thermador.com/us/en/mkt-product/ovens/speed-ovens/MC30WP | 36 to 38.62 | 19.04 to 21.9 | 3.49 to 5.24 |
+| `steamOven` | Thermador PODS301B Steam oven | https://www.thermador.com/us/en/mkt-product/ovens/steam-ovens/PODS301B | 36 to 38.62 | 19.04 to 21.9 | 1.31 to 3.59 |
 | `waterTap` | InSinkErator FHC3010 Hot and cold water tap | https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-sku-45394-ise | 48.08 to 48.64 | 1.03 to 1.63 | 2.94 to 3.82 |
 | `dishwasher` | GE Profile PDP715SYVFS Dishwasher | https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-Fingerprint-Resistant-Top-Control-Stainless-Interior-Dishwasher-with-Microban-Antimicrobial-Technology-PDP715SYVFS | 49.04 to 51.16 | 0.87 to 3.15 | 0.29 to 2.93 |
-| `blender` | Breville Super Q Blender | https://www.breville.com/en-us/product/bbl920 | 39.67 to 40.47 | 0.92 to 1.91 | 2.94 to 4.56 |
-| `airFryer` | Ninja AF101 Air fryer | https://www.sharkninja.ca/ninja-air-fryer/AF101C.html | 40.49 to 41.53 | 0.92 to 2.17 | 2.94 to 4.17 |
-| `riceCooker` | Zojirushi NS-ZCC10 Rice cooker | https://store.zojirushi.com/products/nszcc | 41.54 to 42.5 | 0.92 to 2.13 | 2.94 to 3.74 |
-| `robot` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 53.36 to 54.73 | 6.5 to 8.18 | -0.06 to 1.66 |
-| `vacuum` | Shark Navigator Lift-Away Vacuum | https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html | 41.93 to 43.01 | 6.8 to 8.18 | -0.06 to 3.86 |
-| `wetMop` | Bissell CrossWave Wet mop vacuum | https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html | 40.82 to 41.95 | 7.14 to 8.18 | -0.06 to 3.9 |
-| `washer` | Bosch WGB24600UC Washer | https://www.bosch-home.com/us/en/product/WGB24600UC | 20.19 to 22.9 | 35.15 to 37.51 | -0.01 to 3.26 |
-| `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 20.19 to 22.9 | 35.15 to 37.51 | 3.21 to 6.48 |
-| `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.72 to 47.16 | 29.21 to 32.14 | 10.26 to 13.64 |
-| `dryer2` | GE GFD65ESSVWW Dryer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW | 47.08 to 49.53 | 29.21 to 32.14 | 10.26 to 13.64 |
-| `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 41.64 to 43.02 | 30.58 to 32.26 | 10.21 to 11.93 |
+| `blender` | Breville Super Q Blender | https://www.breville.com/en-us/product/bbl920 | 39.17 to 39.97 | 0.92 to 1.91 | 2.94 to 4.56 |
+| `airFryer` | Ninja AF101 Air fryer | https://www.sharkninja.ca/ninja-air-fryer/AF101C.html | 39.99 to 41.03 | 0.92 to 2.17 | 2.94 to 4.17 |
+| `riceCooker` | Zojirushi NS-ZCC10 Rice cooker | https://store.zojirushi.com/products/nszcc | 41.04 to 42 | 0.92 to 2.13 | 2.94 to 3.74 |
+| `robot` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 53.03 to 54.4 | 7 to 8.68 | -0.06 to 1.66 |
+| `vacuum` | Shark Navigator Lift-Away Vacuum | https://www.sharkninja.com/shark-navigator-lift-away-deluxe-upright-vacuum/NV360.html | 41.43 to 42.51 | 7.3 to 8.68 | -0.06 to 3.86 |
+| `wetMop` | Bissell CrossWave Wet mop vacuum | https://www.bissell.com/en-us/product/bissell-crosswave-allinone-multisurface-wet-dry-vac-1785A.html | 40.32 to 41.45 | 7.64 to 8.68 | -0.06 to 3.9 |
+| `washer` | Bosch WGB24600UC Washer | https://www.bosch-home.com/us/en/product/WGB24600UC | 20.19 to 22.9 | 35.52 to 37.88 | -0.01 to 3.26 |
+| `dryer` | Bosch WQB245B0UC Dryer | https://www.bosch-home.com/us/en/product/WQB245B0UC | 20.19 to 22.9 | 35.52 to 37.88 | 3.21 to 6.48 |
+| `washer2` | GE GFW655SSVWW Washer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW | 44.72 to 47.16 | 25.36 to 28.29 | 10.26 to 13.64 |
+| `dryer2` | GE GFD65ESSVWW Dryer | https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW | 47.08 to 49.53 | 25.36 to 28.29 | 10.26 to 13.64 |
+| `robot2` | Roborock Saros 20 Robot vacuum and mop | https://us.roborock.com/products/roborock-saros-20 | 41.64 to 43.02 | 25.24 to 26.92 | 10.21 to 11.93 |
 
 <!-- /data -->
 
@@ -1629,7 +1447,7 @@ Other products the owner chose or that the sizes come from:
 | Group | Choices (`id` name) |
 | --- | --- |
 | Roofing (`roofing`) | `shingles` Shingles, `metal` Standing seam metal, `low` Shingles, metal on the low roofs |
-| Walls (`siding`) | `brick` Brick, `brickStone` Brick on a stone base, `lap` Lap siding, `lapStone` Lap siding on a stone base, `batten` Board and batten, `battenStone` Board and batten on a stone base |
+| Walls (`siding`) | `brick` Brick, `lap` Lap siding, `batten` Board and batten |
 | Fireplace (`fireplace`) | `ledge` Honey stacked stone, oak mantel, `brown` Dark brown stone, oak mantel, `plaster` Cream plaster, long stone hearth, `slab` Quartzite slab and oak slats, `brick` Warm red brick, oak mantel, `travertine` Travertine blocks, bronze trim |
 | Dining room chandelier (`chandelier`) | `shades` Brass bar with shades, `globes` Brass bar with glass globes, `domes` Three brass domes, `drum` Fabric drum, `candles` Bronze candle ring, `lantern` Bronze lantern box, `beads` Beaded basket, `branches` Brass branches with glass balls, `rings` Two slim light rings |
 | Floor tile (`floorTile`, for every tiled floor) | `square` Light gray squares, `marble` White marble, large, `limestone` Warm limestone, large, `travertine` Travertine, 12" x 24", `slate` Charcoal slate, 12" x 24", `terrazzo` Terrazzo, `checker` Black and white checkerboard, `checkerSoft` Taupe and cream checkerboard, `herringbone` White marble herringbone, `basket` Marble basketweave, `octagon` White octagons, black dots, `cementBlue` Patterned cement, blue, `cementGray` Patterned cement, gray, `hexSmall` Small white hexagons, `hexLarge` Large gray hexagons, `penny` White penny rounds, `green` Handmade green squares, `wood` Wood look planks, `terracotta` Terracotta squares, `terracottaHex` Terracotta hexagons, `brick` Brick herringbone |
@@ -1640,8 +1458,7 @@ Other products the owner chose or that the sizes come from:
 
 <!-- /data -->
 
-"Low" roofing is standing seam metal on the low roofs only. Seams are 16" apart. The stone bases of brick and siding end 0.9 ft
-above the first floor.
+"Low" roofing is standing seam metal on the low roofs only. Seams are 16" apart. The stone base ends level with the first floor.
 
 **Front doors** (`frontDoor`)
 
@@ -1733,7 +1550,7 @@ above the first floor.
 
 | Part | Name | Choices |
 | --- | --- | --- |
-| `decor` | Gable decoration | `none` None, `truss` Timber truss, `arch` Arched timber truss, `sunburst` Sunburst, `vent` Louvered vent, `louver` Narrow vent, `slot` Tall vent, left dormer only, `slots` Tall vents, `round` Round window, `star` Star |
+| `decor` | Gable decoration | `none` None, `truss` Timber truss, `arch` Arched timber truss, `sunburst` Sunburst, `vent` Louvered vent, `louver` Narrow vent, `pane` Narrow window, `slot` Tall vent, left dormer only, `slots` Tall vents, `round` Round window, `star` Star |
 | `eaves` | Under the gable eaves | `none` Plain, `brackets` Timber brackets, `dentils` Dentil blocks, `scallops` Scalloped edge |
 | `band` | Band below the gable | `third` Dormer above the garage only, `all` All dormers, `none` None |
 | `corners` | Corners | `none` Plain, `boards` Corner boards, `quoins` Corner blocks |
@@ -1748,7 +1565,7 @@ above the first floor.
 
 | Group | Look | Choices | Colors |
 | --- | --- | --- | --- |
-| As on the blueprint | `blueprint` Brick and narrow vents | gable = same, left = same, middle = same, decor = louver, eaves = none, band = none, corners = none, window = plain, shutters = none, boxes = false, walls = brick | walls = Same as the house, trim = Same as the roof trim |
+| As on the blueprint | `blueprint` Stone and narrow windows | gable = same, left = same, middle = same, decor = pane, eaves = none, band = none, corners = none, window = plain, shutters = none, boxes = false, walls = cut | walls = Limestone, trim = Same as the roof trim |
 | Stucco, wood and fiber cement | `plan` Stucco | gable = same, left = same, middle = same, decor = none, eaves = none, band = third, corners = none, window = plain, shutters = none, boxes = false, walls = stucco | walls = Linen, trim = suits the walls |
 | Stucco, wood and fiber cement | `farmhouse` Modern farmhouse | gable = same, left = same, middle = same, decor = vent, eaves = none, band = all, corners = boards, window = plain, shutters = none, boxes = false, walls = battens | walls = Bright white, trim = Bright white |
 | Stucco, wood and fiber cement | `craftsman` Craftsman | gable = shakes, left = same, middle = same, decor = truss, eaves = brackets, band = all, corners = boards, window = craftsman, shutters = none, boxes = false, walls = lap | walls = Sage, gable = Cedar, trim = Soft white |
@@ -1871,21 +1688,21 @@ other saved designs keep their colors and choices on the new house. The owner ca
 
 | Design | Settings that differ from the defaults |
 | --- | --- |
-| Custom home | dormerAngle = 54; rightDormer = true; rightAngle = 45; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.frameIn = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.roofTrim = Warm white; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.twoTone = true; options.siding = brickStone; options.roofing = shingles; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = sill; options.columnStyle = stone; options.columnSize = regular; options.lightStyle = lantern; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.numberPlace = garage; options.grids = true; options.dining = false; options.stairWindow = false; options.bathWindow = true; options.deepBed2 = true; options.flipLaundry = true; options.wrapWalk = true; options.flushPorch = true; options.insetSteps = true; options.pebblePorch = true; options.lowPatio = true; options.deck = false; options.noSpouts = true; options.undermount = false; options.fridgePair = true; options.guestSuite = false; options.guestLong = false; options.sideEgress = true; options.recEgress = false |
-| Navy door | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = groove; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.insetSteps = true; options.lowPatio = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
-| Stone dormers | dormerAngle = 56; maxHeight = 38; options.dormer.gable = field; options.dormer.decor = round; options.dormer.window = keystone; options.dormer.walls = field; dormerColors.walls.stone = Warm gray blend; dormerColors.gable.stone = Warm gray blend; dormerColors.gable.slate = Bright white; dormerColors.trim = Limestone; colors.brick = Mushroom; colors.entry = Natural pine; colors.garage = Natural pine; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Pewter gray; colors.walk = Limestone; colors.columns = Suits the style; colors.walls = Natural Linen SW 9109; colors.cabinets = Chestnut; colors.floor = Chestnut; floorWidth = 6; options.hardware = ring; options.frontDoor = strapped; options.garageDoor = herringbone; options.windowTrim = joints; options.columnStyle = stone; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = false; options.wrapWalk = true; options.insetSteps = false; options.lowPatio = false; options.deck = false; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = true; options.flushPorch = true; options.grids = false; options.bathWindow = true |
-| Gray bricks | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Soft white; dormerColors.gable.stone = Soft white; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = Taupe gray; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = brick; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.insetSteps = true; options.lowPatio = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
-| Tan bricks | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Soft white; dormerColors.gable.stone = Soft white; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = Tan; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = brick; options.mud = 78; options.dine = 6; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.insetSteps = true; options.lowPatio = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.sideEgress = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
+| Custom home | dormerAngle = 54; rightDormer = true; rightAngle = 45; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.frameIn = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.roofTrim = Warm white; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.twoTone = true; options.siding = brick; options.roofing = shingles; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = sill; options.columnStyle = stone; options.columnSize = regular; options.lightStyle = lantern; options.fireplace = ledge; options.numberPlace = garage; options.grids = true; options.dining = false; options.stairWindow = false; options.bathWindow = true; options.wrapWalk = true; options.flushPorch = true; options.pebblePorch = true; options.deck = false; options.noSpouts = true; options.undermount = false; options.fridgePair = true; options.recEgress = false |
+| Navy door | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = groove; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
+| Stone dormers | dormerAngle = 56; maxHeight = 38; options.dormer.gable = field; options.dormer.decor = round; options.dormer.window = keystone; options.dormer.walls = field; dormerColors.walls.stone = Warm gray blend; dormerColors.gable.stone = Warm gray blend; dormerColors.gable.slate = Bright white; dormerColors.trim = Limestone; colors.brick = Mushroom; colors.entry = Natural pine; colors.garage = Natural pine; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Pewter gray; colors.walk = Limestone; colors.columns = Suits the style; colors.walls = Natural Linen SW 9109; colors.cabinets = Chestnut; colors.floor = Chestnut; floorWidth = 6; options.hardware = ring; options.frontDoor = strapped; options.garageDoor = herringbone; options.windowTrim = joints; options.columnStyle = stone; options.fireplace = ledge; options.dining = false; options.wrapWalk = true; options.deck = false; options.undermount = false; options.fridgePair = true; options.recEgress = true; options.flushPorch = true; options.grids = false; options.bathWindow = true |
+| Gray bricks | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Soft white; dormerColors.gable.stone = Soft white; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = Taupe gray; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = brick; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
+| Tan bricks | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Soft white; dormerColors.gable.stone = Soft white; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = Tan; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = brick; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.deck = true; options.undermount = false; options.fridgePair = true; options.recEgress = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
 
 **Timeless**
 
 | Design | Settings that differ from the defaults |
 | --- | --- |
 | Blueprint | none |
-| Georgian brick | dormerAngle = 45; colors.brick = Classic red; colors.shingle = Charcoal; colors.frame = Bright white; options.windowTrim = fanKey; options.frontDoor = panels; colors.entry = Black; options.garageDoor = raised; colors.garage = Bright white; options.columnStyle = scrolls; colors.walk = Bluestone; colors.walls = Alabaster SW 7008; colors.cabinets = Ivory; options.hardware = bail; colors.floor = Walnut; floorWidth = 5; options.fireplace = brick; options.dormer.gable = slabs; options.dormer.decor = round; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; dormerColors.gable.stone = Limestone; dormerColors.trim = Limestone |
+| Georgian brick | dormerAngle = 45; colors.brick = Classic red; colors.shingle = Charcoal; colors.frame = Bright white; options.windowTrim = fanKey; options.frontDoor = panels; colors.entry = Black; options.garageDoor = raised; colors.garage = Bright white; options.columnStyle = scrolls; colors.walk = Bluestone; colors.walls = Alabaster SW 7008; colors.cabinets = Ivory; options.hardware = bail; colors.floor = Walnut; floorWidth = 5; options.fireplace = brick; options.dormer.gable = slabs; options.dormer.decor = round; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.walls = brick; dormerColors.walls.brick = Same as the house; dormerColors.gable.stone = Limestone; dormerColors.trim = Limestone |
 | Federal red and white | dormerAngle = 42; colors.brick = Deep red; colors.shingle = Black; colors.frame = Bright white; options.windowTrim = stoneKey; colors.windowTrim = Pale limestone; options.frontDoor = transom; colors.entry = Black; options.garageDoor = rounded; colors.garage = Bright white; options.columnStyle = roundFlutes; colors.walk = Granite gray; colors.walls = Repose Gray SW 7015; colors.cabinets = Soft white; options.hardware = knob; colors.floor = Cherry; floorWidth = 3.25; options.fireplace = brick; options.dormer.decor = none; options.dormer.eaves = dentils; options.dormer.band = all; options.dormer.corners = boards; options.dormer.window = pediment; options.dormer.shutters = louvered; options.dormer.walls = lap; dormerColors.walls.paint = Bright white; dormerColors.trim = Bright white; dormerColors.shutters = Black |
-| White brick classic | dormerAngle = 50; colors.brick = White; colors.shingle = Black; colors.frame = Black; options.windowTrim = soldier; options.frontDoor = panes; colors.entry = Black; options.garageDoor = long; colors.garage = Black; options.columnStyle = square; colors.walk = Bluestone; colors.walls = Pure White SW 7005; colors.cabinets = Bright white; options.hardware = knurled; colors.floor = White oak; floorWidth = 8; options.fireplace = slab; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.shutters = paneled; dormerColors.walls.brick = White; dormerColors.trim = Black; dormerColors.shutters = Black |
-| Cream brick and limestone | dormerAngle = 54; colors.brick = Cream; colors.shingle = Weathered wood; colors.frame = Dark bronze; options.windowTrim = surround; options.frontDoor = iron; colors.entry = Espresso; options.garageDoor = tall; colors.garage = Walnut; options.columnStyle = round; colors.walk = Limestone; colors.walls = Creamy SW 7012; colors.cabinets = Cream; options.hardware = french; colors.floor = Honey hickory; floorWidth = 7; options.fireplace = travertine; options.dormer.decor = round; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.walls = slabs; dormerColors.walls.stone = Limestone; dormerColors.trim = Limestone |
+| White brick classic | dormerAngle = 50; colors.brick = White; colors.shingle = Black; colors.frame = Black; options.windowTrim = soldier; options.frontDoor = panes; colors.entry = Black; options.garageDoor = long; colors.garage = Black; options.columnStyle = square; colors.walk = Bluestone; colors.walls = Pure White SW 7005; colors.cabinets = Bright white; options.hardware = knurled; colors.floor = White oak; floorWidth = 8; options.fireplace = slab; options.dormer.decor = vent; options.dormer.window = craftsman; options.dormer.shutters = paneled; options.dormer.walls = brick; dormerColors.walls.brick = White; dormerColors.trim = Black; dormerColors.shutters = Black |
+| Cream brick and limestone | dormerAngle = 54; colors.brick = Cream; colors.shingle = Weathered wood; colors.frame = Dark bronze; options.windowTrim = surround; options.frontDoor = iron; colors.entry = Espresso; options.garageDoor = tall; colors.garage = Walnut; options.columnStyle = round; colors.walk = Limestone; colors.walls = Creamy SW 7012; colors.cabinets = Cream; options.hardware = french; colors.floor = Honey hickory; floorWidth = 7; options.fireplace = travertine; options.dormer.decor = round; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.walls = slabs; dormerColors.trim = Limestone |
 | Old Chicago and navy | dormerAngle = 48; colors.brick = Old Chicago blend; colors.shingle = Charcoal; colors.frame = Black; options.windowTrim = key; options.frontDoor = panels; colors.entry = Navy; options.garageDoor = raised; colors.garage = Navy; options.columnStyle = panels; colors.walk = Granite gray; colors.walls = Alabaster SW 7008; colors.cabinets = Navy; options.hardware = knob; colors.floor = Dark walnut; floorWidth = 5; options.fireplace = plaster; options.dormer.decor = none; options.dormer.band = all; options.dormer.corners = boards; options.dormer.window = pediment; options.dormer.walls = lap; dormerColors.walls.paint = Navy; dormerColors.trim = Soft white |
 | Soft gray and white | dormerAngle = 45; colors.brick = Light gray; colors.shingle = Pewter gray; colors.frame = Bright white; options.windowTrim = flat; colors.windowTrim = Bright white; options.frontDoor = half; colors.entry = Slate blue; options.garageDoor = long; colors.garage = Bright white; options.columnStyle = square; colors.columns = Bright white; colors.walk = Silver gray; colors.walls = Repose Gray SW 7015; colors.cabinets = Bright white; options.hardware = arch; colors.floor = Greige oak; floorWidth = 7; options.fireplace = slab; options.dormer.gable = battens; options.dormer.decor = none; options.dormer.band = all; options.dormer.corners = boards; options.dormer.window = craftsman; options.dormer.walls = lap; dormerColors.walls.paint = Pale gray; dormerColors.trim = Bright white; dormerColors.gable.paint = Bright white |
 
@@ -1895,12 +1712,12 @@ other saved designs keep their colors and choices on the new house. The owner ca
 | --- | --- |
 | Modern farmhouse | dormerAngle = 50; colors.brick = White; colors.shingle = Black; colors.frame = Black; options.windowTrim = flat; colors.windowTrim = Bright white; options.frontDoor = planks; colors.entry = Natural oak; options.garageDoor = crossbuck; colors.garage = Bright white; options.columnStyle = square; colors.columns = Bright white; colors.walk = Light concrete; colors.walls = Pure White SW 7005; colors.cabinets = Bright white; options.hardware = bar; colors.floor = White oak; floorWidth = 9; options.fireplace = plaster; options.dormer.decor = vent; options.dormer.band = all; options.dormer.corners = boards; options.dormer.walls = battens; dormerColors.walls.paint = Bright white; dormerColors.trim = Bright white |
 | White siding, metal roof | dormerAngle = 50; options.siding = lap; colors.brick = Bright white; options.roofing = metal; colors.shingle = Blue gray; colors.roofTrim = Bright white; colors.frame = Bright white; options.windowTrim = craftsman; colors.windowTrim = Bright white; options.frontDoor = panes; colors.entry = Black; options.garageDoor = boards; colors.garage = Bright white; options.columnStyle = square; colors.columns = Bright white; colors.walk = Bluestone; colors.walls = Pure White SW 7005; colors.cabinets = Pale blue; options.hardware = cup; colors.floor = Natural oak; floorWidth = 7; options.fireplace = brick; options.dormer.decor = none; options.dormer.band = all; options.dormer.corners = boards; options.dormer.window = craftsman; options.dormer.walls = battens; dormerColors.walls.paint = Bright white; dormerColors.trim = Bright white |
-| White siding, stone base | dormerAngle = 54; options.siding = lapStone; colors.brick = Bright white; options.roofing = low; colors.shingle = Charcoal; colors.roofTrim = Black; colors.frame = Black; options.windowTrim = none; options.frontDoor = full; colors.entry = Black; options.garageDoor = long; colors.garage = Bright white; options.columnStyle = squareStone; colors.columns = Bright white; colors.walk = Light concrete; colors.walls = Alabaster SW 7008; colors.cabinets = White oak; options.hardware = bar; colors.floor = White oak; floorWidth = 8; options.fireplace = ledge; options.dormer.decor = none; options.dormer.band = all; options.dormer.corners = boards; options.dormer.walls = battens; dormerColors.walls.paint = Bright white; dormerColors.trim = Bright white |
+| White siding, black windows | dormerAngle = 54; options.siding = lap; colors.brick = Bright white; options.roofing = low; colors.shingle = Charcoal; colors.roofTrim = Black; colors.frame = Black; options.windowTrim = none; options.frontDoor = full; colors.entry = Black; options.garageDoor = long; colors.garage = Bright white; options.columnStyle = squareStone; colors.columns = Bright white; colors.walk = Light concrete; colors.walls = Alabaster SW 7008; colors.cabinets = White oak; options.hardware = bar; colors.floor = White oak; floorWidth = 8; options.fireplace = ledge; options.dormer.decor = none; options.dormer.band = all; options.dormer.corners = boards; options.dormer.walls = battens; dormerColors.walls.paint = Bright white; dormerColors.trim = Bright white |
 | Black farmhouse | dormerAngle = 50; colors.brick = Charcoal; colors.shingle = Black; colors.frame = Black; options.windowTrim = timber; colors.windowTrim = Natural cedar; options.frontDoor = planks; colors.entry = Natural cedar; options.garageDoor = boards; colors.garage = Natural cedar; options.columnStyle = timber; colors.columns = Natural cedar; colors.walk = Dark concrete; colors.walls = Alabaster SW 7008; colors.cabinets = Black; options.hardware = bar; colors.floor = Natural oak; floorWidth = 8; options.fireplace = slab; options.dormer.decor = none; options.dormer.band = all; options.dormer.corners = boards; options.dormer.walls = battens; dormerColors.walls.paint = Black; dormerColors.trim = Black; options.undermount = true |
 | Red barn | dormerAngle = 48; colors.brick = Whitewashed; colors.shingle = Charcoal; colors.frame = Bright white; options.windowTrim = flat; colors.windowTrim = Bright white; options.frontDoor = strapped; colors.entry = Barn red; options.garageDoor = doublex; colors.garage = Barn red; options.columnStyle = braces; colors.columns = Bright white; colors.walk = Concrete gray; colors.walls = Greek Villa SW 7551; colors.cabinets = Cream; options.hardware = cup; colors.floor = Natural hickory; floorWidth = 7; options.fireplace = brick; options.dormer.decor = star; options.dormer.band = all; options.dormer.corners = boards; options.dormer.window = craftsman; options.dormer.walls = battens; dormerColors.walls.paint = Barn red; dormerColors.trim = Bright white |
 | Sage and honey oak | dormerAngle = 48; colors.brick = Whitewashed; colors.shingle = Weathered wood; colors.frame = Dark bronze; options.windowTrim = craftsman; options.frontDoor = half; colors.entry = Honey oak; options.garageDoor = braced; colors.garage = Honey oak; options.columnStyle = braces; colors.columns = Honey oak; colors.walk = Buff; colors.walls = Greek Villa SW 7551; colors.cabinets = Sage; options.hardware = cup; colors.floor = Honey hickory; floorWidth = 6; options.fireplace = ledge; options.dormer.decor = vent; options.dormer.band = all; options.dormer.corners = boards; options.dormer.window = craftsman; options.dormer.walls = battens; dormerColors.walls.paint = Sage; dormerColors.trim = Soft white |
-| Texas hill country | dormerAngle = 40; colors.brick = Buff; colors.shingle = Barkwood; colors.frame = Dark bronze; options.windowTrim = strapped; colors.windowTrim = Walnut; options.frontDoor = strapped; colors.entry = Walnut; options.garageDoor = boards; colors.garage = Walnut; options.columnStyle = cluster; colors.columns = Walnut; colors.walk = Flagstone brown; colors.walls = Kilim Beige SW 6106; colors.cabinets = Knotty alder; options.hardware = bail; colors.floor = Brown hickory; floorWidth = 7; options.fireplace = brown; options.dormer.gable = woodBattens; options.dormer.decor = star; options.dormer.band = all; options.dormer.window = craftsman; options.dormer.shutters = planks; options.dormer.walls = cut; dormerColors.walls.stone = Limestone; dormerColors.gable.wood = Honey oak; dormerColors.trim = Walnut; dormerColors.shutters = Walnut |
-| Ranch stone and bronze | dormerAngle = 35; colors.brick = Tan; colors.shingle = Dark brown; colors.frame = Dark bronze; options.windowTrim = cap; options.frontDoor = iron; colors.entry = Dark bronze; options.garageDoor = planks; colors.garage = Hickory; options.columnStyle = stone; colors.walk = Sandstone; colors.walls = Wool Skein SW 6148; colors.cabinets = Hickory; options.hardware = ring; colors.floor = Natural hickory; floorWidth = 8; options.fireplace = ledge; options.dormer.gable = seams; options.dormer.decor = none; options.dormer.band = all; options.dormer.window = craftsman; options.dormer.walls = cut; dormerColors.walls.stone = Hill country blend; dormerColors.gable.metal = Dark bronze; dormerColors.trim = Dark bronze |
+| Texas hill country | dormerAngle = 40; colors.brick = Buff; colors.shingle = Barkwood; colors.frame = Dark bronze; options.windowTrim = strapped; colors.windowTrim = Walnut; options.frontDoor = strapped; colors.entry = Walnut; options.garageDoor = boards; colors.garage = Walnut; options.columnStyle = cluster; colors.columns = Walnut; colors.walk = Flagstone brown; colors.walls = Kilim Beige SW 6106; colors.cabinets = Knotty alder; options.hardware = bail; colors.floor = Brown hickory; floorWidth = 7; options.fireplace = brown; options.dormer.gable = woodBattens; options.dormer.decor = star; options.dormer.band = all; options.dormer.window = craftsman; options.dormer.shutters = planks; dormerColors.gable.wood = Honey oak; dormerColors.trim = Walnut; dormerColors.shutters = Walnut |
+| Ranch stone and bronze | dormerAngle = 35; colors.brick = Tan; colors.shingle = Dark brown; colors.frame = Dark bronze; options.windowTrim = cap; options.frontDoor = iron; colors.entry = Dark bronze; options.garageDoor = planks; colors.garage = Hickory; options.columnStyle = stone; colors.walk = Sandstone; colors.walls = Wool Skein SW 6148; colors.cabinets = Hickory; options.hardware = ring; colors.floor = Natural hickory; floorWidth = 8; options.fireplace = ledge; options.dormer.gable = seams; options.dormer.decor = none; options.dormer.band = all; options.dormer.window = craftsman; dormerColors.walls.stone = Hill country blend; dormerColors.gable.metal = Dark bronze; dormerColors.trim = Dark bronze |
 
 **European**
 
@@ -1908,8 +1725,8 @@ other saved designs keep their colors and choices on the new house. The owner ca
 | --- | --- |
 | French country | dormerAngle = 58; colors.brick = Cream; colors.shingle = Charcoal; colors.frame = Soft white; options.windowTrim = quoin; options.frontDoor = arched; colors.entry = Dusty blue; options.garageDoor = french; colors.garage = Dusty blue; options.columnStyle = round; colors.walk = Limestone; colors.walls = Creamy SW 7012; colors.cabinets = Cream; options.hardware = french; colors.floor = White oak; floorWidth = 6; options.fireplace = plaster; options.dormer.decor = round; options.dormer.eaves = dentils; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.shutters = louvered; options.dormer.boxes = true; options.dormer.walls = stucco; dormerColors.walls.paint = Cream; dormerColors.trim = Soft white; dormerColors.shutters = Dusty blue |
 | English Tudor | dormerAngle = 60; colors.brick = Autumn blend; colors.shingle = Barkwood; colors.frame = Dark brown; options.windowTrim = blocks; options.frontDoor = strapped; colors.entry = Dark walnut; options.garageDoor = herringbone; colors.garage = Dark walnut; options.columnStyle = curves; colors.columns = Dark walnut; colors.walk = Flagstone brown; colors.walls = Antique White SW 6119; colors.cabinets = Walnut; options.hardware = bail; colors.floor = Dark walnut; floorWidth = 6; options.fireplace = brown; options.dormer.decor = none; options.dormer.eaves = brackets; options.dormer.walls = tudor; dormerColors.walls.paint = Soft white; dormerColors.trim = Dark walnut |
-| Storybook cottage | dormerAngle = 60; colors.brick = Greige; colors.shingle = Weathered wood; colors.frame = Soft white; options.windowTrim = voussoir; options.frontDoor = arched; colors.entry = Sage; options.garageDoor = eyebrow; colors.garage = Sage; options.columnStyle = turned; colors.walk = Limestone; colors.walls = Creamy SW 7012; colors.cabinets = Pale sage; options.hardware = porcelain; colors.floor = Natural pine; floorWidth = 5; options.fireplace = ledge; options.dormer.gable = slateRound; options.dormer.decor = round; options.dormer.eaves = scallops; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.boxes = true; options.dormer.walls = cut; dormerColors.walls.stone = Limestone; dormerColors.gable.slate = Mixed blend; dormerColors.trim = Limestone |
-| Parisian limestone | dormerAngle = 56; colors.brick = Cream; colors.shingle = Charcoal; colors.frame = Black; options.windowTrim = surround; colors.windowTrim = Pale limestone; options.frontDoor = tall; colors.entry = Black; options.garageDoor = tall; colors.garage = Black; options.columnStyle = scrolls; colors.walk = Ivory; colors.walls = Shoji White SW 7042; colors.cabinets = Taupe; options.hardware = crystal; colors.floor = Honey oak; floorWidth = 4; options.fireplace = plaster; options.dormer.gable = slate; options.dormer.decor = round; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.walls = slabs; dormerColors.walls.stone = Limestone; dormerColors.trim = Limestone; dormerColors.gable.slate = Charcoal |
+| Storybook cottage | dormerAngle = 60; colors.brick = Greige; colors.shingle = Weathered wood; colors.frame = Soft white; options.windowTrim = voussoir; options.frontDoor = arched; colors.entry = Sage; options.garageDoor = eyebrow; colors.garage = Sage; options.columnStyle = turned; colors.walk = Limestone; colors.walls = Creamy SW 7012; colors.cabinets = Pale sage; options.hardware = porcelain; colors.floor = Natural pine; floorWidth = 5; options.fireplace = ledge; options.dormer.gable = slateRound; options.dormer.decor = round; options.dormer.eaves = scallops; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.boxes = true; dormerColors.gable.slate = Mixed blend; dormerColors.trim = Limestone |
+| Parisian limestone | dormerAngle = 56; colors.brick = Cream; colors.shingle = Charcoal; colors.frame = Black; options.windowTrim = surround; colors.windowTrim = Pale limestone; options.frontDoor = tall; colors.entry = Black; options.garageDoor = tall; colors.garage = Black; options.columnStyle = scrolls; colors.walk = Ivory; colors.walls = Shoji White SW 7042; colors.cabinets = Taupe; options.hardware = crystal; colors.floor = Honey oak; floorWidth = 4; options.fireplace = plaster; options.dormer.gable = slate; options.dormer.decor = round; options.dormer.band = all; options.dormer.corners = quoins; options.dormer.window = keystone; options.dormer.walls = slabs; dormerColors.trim = Limestone; dormerColors.gable.slate = Charcoal |
 | Brown brick Tudor | dormerAngle = 58; colors.brick = Rustic brown; colors.shingle = Pewter gray; colors.roofTrim = Dark bronze; colors.frame = Dark bronze; options.windowTrim = arch; options.frontDoor = strapped; colors.entry = Dark walnut; options.garageDoor = arched; colors.garage = Natural cedar; options.columnStyle = stone; colors.walk = Light concrete; colors.walls = Antique White SW 6119; colors.cabinets = Walnut; options.hardware = bail; colors.floor = Natural walnut; floorWidth = 6; options.fireplace = brown; options.dormer.left = brick; options.dormer.middle = cut; options.dormer.decor = slots; options.dormer.walls = straightTudor; dormerColors.walls.paint = Soft white; dormerColors.trim = Dark bronze; dormerColors.left.brick = Same as the house; dormerColors.middle.stone = White |
 | Modern Tudor | dormerAngle = 58; colors.brick = Light greige; colors.shingle = Charcoal; colors.roofTrim = Black; colors.frame = Black; options.windowTrim = soldier; options.frontDoor = tall; colors.entry = Black; options.garageDoor = long; colors.garage = Black; options.columnStyle = brick; colors.walk = Limestone; colors.walls = Pure White SW 7005; colors.cabinets = White oak; options.hardware = bar; colors.floor = White oak; floorWidth = 8; options.fireplace = slab; options.dormer.left = brick; options.dormer.middle = stucco; options.dormer.decor = slot; options.dormer.walls = battens; dormerColors.walls.paint = Light greige; dormerColors.trim = Black; dormerColors.left.brick = Same as the house; dormerColors.middle.paint = Bright white |
 | Belgian farmhouse | dormerAngle = 52; colors.brick = Whitewashed; colors.shingle = Charcoal brown; colors.frame = Taupe; options.windowTrim = slim; options.frontDoor = full; colors.entry = Driftwood; options.garageDoor = planks; colors.garage = Driftwood; options.columnStyle = timber; colors.columns = Driftwood; colors.walk = Warm gray; colors.walls = Accessible Beige SW 7036; colors.cabinets = Mushroom; options.hardware = square; colors.floor = Greige oak; floorWidth = 10; options.fireplace = plaster; options.dormer.decor = none; options.dormer.walls = stucco; dormerColors.walls.paint = Greige; dormerColors.trim = Mushroom |
@@ -1968,7 +1785,7 @@ other saved designs keep their colors and choices on the new house. The owner ca
 | --- | --- |
 | Fieldstone and slate | dormerAngle = 56; colors.brick = Mushroom; colors.shingle = Pewter gray; colors.frame = Dark bronze; options.windowTrim = joints; options.frontDoor = strapped; colors.entry = Chestnut; options.garageDoor = herringbone; colors.garage = Chestnut; options.columnStyle = stone; colors.walk = Limestone; colors.walls = Natural Linen SW 9109; colors.cabinets = Chestnut; options.hardware = ring; colors.floor = Chestnut; floorWidth = 6; options.fireplace = ledge; options.dormer.gable = slate; options.dormer.decor = round; options.dormer.band = all; options.dormer.window = keystone; options.dormer.walls = field; dormerColors.walls.stone = Warm gray blend; dormerColors.gable.slate = Gray blend; dormerColors.trim = Limestone |
 | Granite and zinc | dormerAngle = 42; colors.brick = Medium gray; colors.shingle = Charcoal; colors.frame = Charcoal; options.windowTrim = cap; colors.windowTrim = Granite gray; options.frontDoor = slim; colors.entry = Black; options.garageDoor = half; colors.garage = Charcoal; options.columnStyle = bands; colors.walk = Granite gray; colors.walls = Mindful Gray SW 7016; colors.cabinets = Slate gray; options.hardware = bar; colors.floor = Greige oak; floorWidth = 8; options.fireplace = slab; options.dormer.gable = flatlock; options.dormer.decor = none; options.dormer.band = all; options.dormer.walls = slabs; dormerColors.walls.stone = Granite gray; dormerColors.gable.metal = Zinc gray; dormerColors.trim = Zinc gray; options.undermount = true |
-| Brick all over | dormerAngle = 50; colors.brick = Autumn blend; colors.shingle = Charcoal brown; colors.frame = Dark bronze; options.windowTrim = archKey; options.frontDoor = arched; colors.entry = Natural cherry; options.garageDoor = raised; colors.garage = Natural cherry; options.columnStyle = bands; colors.walk = Buff; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural cherry; options.hardware = arch; colors.floor = Gunstock; floorWidth = 5; options.fireplace = brick; options.dormer.decor = none; options.dormer.eaves = dentils; options.dormer.band = all; options.dormer.window = keystone |
+| Brick all over | dormerAngle = 50; colors.brick = Autumn blend; colors.shingle = Charcoal brown; colors.frame = Dark bronze; options.windowTrim = archKey; options.frontDoor = arched; colors.entry = Natural cherry; options.garageDoor = raised; colors.garage = Natural cherry; options.columnStyle = bands; colors.walk = Buff; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural cherry; options.hardware = arch; colors.floor = Gunstock; floorWidth = 5; options.fireplace = brick; options.dormer.decor = none; options.dormer.eaves = dentils; options.dormer.band = all; options.dormer.window = keystone; options.dormer.walls = brick; dormerColors.walls.brick = Same as the house |
 | White metal farmhouse | dormerAngle = 50; colors.brick = Whitewashed; colors.shingle = Charcoal; colors.frame = Black; options.windowTrim = edge; options.frontDoor = planks; colors.entry = Natural walnut; options.garageDoor = boards; colors.garage = Natural walnut; options.columnStyle = timber; colors.columns = Natural walnut; colors.walk = Concrete gray; colors.walls = Greek Villa SW 7551; colors.cabinets = Natural walnut; options.hardware = bar; colors.floor = White oak; floorWidth = 9; options.fireplace = slab; options.dormer.decor = vent; options.dormer.band = all; options.dormer.window = craftsman; options.dormer.walls = seams; dormerColors.walls.metal = White; dormerColors.trim = Bright white |
 | Long charcoal brick | dormerAngle = 36; colors.brick = Charcoal; colors.shingle = Black; colors.frame = Black; options.windowTrim = none; options.frontDoor = modern; colors.entry = Honey oak; options.garageDoor = planks; colors.garage = Honey oak; options.columnStyle = brick; colors.walk = Charcoal; colors.walls = Agreeable Gray SW 7029; colors.cabinets = Honey oak; options.hardware = edge; colors.floor = Honey oak; floorWidth = 9; options.fireplace = slab; options.dormer.gable = printed; options.dormer.decor = none; options.dormer.walls = longBrick; dormerColors.walls.brick = Charcoal; dormerColors.gable.wood = Honey oak; dormerColors.trim = Black; options.undermount = true |
 | Gray stone and chestnut | dormerAngle = 46; colors.brick = Light gray; colors.shingle = Pewter gray; colors.frame = Charcoal; options.windowTrim = sill; colors.windowTrim = Granite gray; options.frontDoor = full; colors.entry = Chestnut; options.garageDoor = middle; colors.garage = Chestnut; options.columnStyle = twin; colors.columns = Chestnut; colors.walk = Silver gray; colors.walls = Agreeable Gray SW 7029; colors.cabinets = Chestnut; options.hardware = squareKnob; colors.floor = Natural oak; floorWidth = 7; options.fireplace = slab; options.dormer.gable = composite; options.dormer.decor = none; options.dormer.band = all; options.dormer.walls = slabs; dormerColors.walls.stone = Light gray; dormerColors.gable.wood = Chestnut; dormerColors.trim = Charcoal |
@@ -2050,7 +1867,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's and the two of `guestSuite`; cushions on the cubby bench; library shelves, plant and side window; entry table,
+Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's; cushions on the cubby bench; library shelves and plant; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
@@ -2061,66 +1878,66 @@ the hipped roof of the earlier plan and other roof tops (flat, gambrel-like, one
 For the owner:
 
 - Glass doors for the other walk-in showers.
-- The patio doors and the front door have a 6" step down to their porches, as drawn.
-- With `lowPatio`, how the roof's corner is held without its column (an engineer has to say), and whether the town accepts steps without a landing under a door that opens out.
+- The front door has a 6" step down to its porch, as drawn. `flushPorch` takes it away.
+- Whether the town accepts steps without a landing under a door that opens out.
 - The front pair is 6'-8" as drawn, against the rule of 8 ft doors. The other front door styles are 8 ft.
 - The stair window is drawn far above the landing. `stairWindow` lowers it.
 - Towel rings by the sinks, like the powder room's, in the upstairs and basement baths.
 - Whether lights and mirrors should turn from brass to bronze.
 - A wall handrail on the upper stairs.
-- The laundry's place on the outside wall. `flipLaundry` moves it to the rear wall, which it shares with Bedroom 2.
-- With `flipLaundry`, whether the heating equipment and the room to service it fit a mechanical room 3'-9" deep, and the dryer vent's longer way out.
+- Whether the heating equipment and the room to service it fit the mechanical room, which is 4'-0" deep, and the laundry dryer vent's longer way out from the rear wall.
 - Cubbies: five of 16", as his comment asks. That leaves about 7 1/2" beside the jacket rod's corner, so the last 17" of the rod are reached by sliding the jackets. Four cubbies of 17 3/4" would leave 18".
 - Where his comments and "Custom home" say different things: see section 27.
 
 For the architect, engineer, builder or city:
 
 - Zone, height limit, setbacks and side yards. Lot coverage is slightly over the limits as drawn (section 13).
-- Basement posts and beams, and what carries the ceiling at the two high windows, which stand in raised pockets of it.
-- The straight wall between garage and pantry: the foundation follows it, which makes Bedroom 5's corner of the basement 13" shorter than drawn.
+- Basement posts and beams, and what carries the ceiling at the high windows, which stand in raised pockets of it.
 - The rear low roofs' slope (about 2:12) needs special care under shingles.
 - A concrete deck over the garage needs its own structure, waterproofing and drainage.
 - Window wells and ways out of the basement. Which door of the front pair is the required exit.
-- `insetSteps` leaves just under 37" of porch in front of the door.
 - Steam shower: waterproofing, vapor barrier, generator size, 240 V, water and drain.
-- Dryer vent and pipes in the outside laundry wall; the right hose bib's pipe runs through the garage.
+- The right hose bib's pipe runs through the garage.
 - Window sizes that Andersen's 100 Series may not offer (some crank windows are over 3 ft wide or 6 ft tall).
 - Places of the electric and gas meters.
 - Where the drawings disagree, for the architect to settle: the side views draw shingles where the front view and the floor plan show the
   garage's and front porch's roofs with square ends; some window and garage door positions differ between plan and elevation; the
   fireplace bump-out is on the plan but not on the left elevation.
+- New in the 12.28.26 drawings: the rear door sits differently on the plan and on the rear elevation. The dimensions at the rear print 15'-4" and 25'-6" for the dining bump-out's sides, but its walls are drawn at 15'-10" and about 25'-0"; the model follows the walls.
+  The front steps are on the plan and not on the elevation. The back steps are two on the plan and three on the elevation. Bedroom 5's closet prints 4'-0" deep and is drawn about 3'-8".
+- The small door for groceries between garage and pantry: fire rating, and a sill about 4'-5" above the garage floor.
 
 ## 27. The comments for the architect
 
-`architect-comments.html`, beside the `home-3d` folder, has the owner's 24 comments on the 12.27.26 drawings, each with its piece of the drawing, and 7 views of the
+`architect-comments.html`, beside the `home-3d` folder, has the owner's 24 comments on the earlier 12.27.26 drawings, each with its piece of the drawing, and 7 views of the
 model. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
 `architect-comments-save.js`; while those are empty the checkboxes stay hidden. Never write the key anywhere else.
 
-The numbers are the ones on the page. "Custom home" is the owner's own choice in section 3.
+The numbers are the ones on the page. "Drawn" means that the 12.28.26 drawings have it, and so does every design.
 
 | # | What he asks | In the model |
 | --- | --- | --- |
-| 1 | Basement bedroom's egress window on the right side, closet rearranged | Yes, `sideEgress` in Custom home |
-| 2 | Another basement window on the left (north) wall, between the drawn one and the stairs | **No.** The rec room has only the drawn one |
-| 3 | One door to the back porch with windows to the right of it, steps down to a patio at yard level | Yes, `lowPatio` in Custom home. The window is to the door's right as seen from the yard |
-| 4 | Smallest possible back porch post | Custom home has no post there. An engineer has to say whether that works |
-| 5 | Dining room 1 ft to the left, the sink counter stretching with it | Yes: `mud` 78 and `dine` 6 in Custom home |
-| 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, `fridgePair` in Custom home |
-| 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, `mud` 78 in Custom home |
-| 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | **Differs.** It is `guestSuite`, which is off in Custom home |
-| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet. The shelves are 18" inside, not 21", to fit the wire baskets he chose later. The wall is 13" farther back, from his later sketch. Five cubbies of 16" |
+| 1 | Basement bedroom's egress window on the right side, closet rearranged | Yes, drawn |
+| 2 | Another basement window on the left (north) wall, between the drawn one and the stairs | Yes, drawn at y 13.33 to 16 |
+| 3 | One door to the back porch with windows to the right of it, steps down to a patio at yard level | Yes, drawn. The window is to the door's right as seen from the yard |
+| 4 | Smallest possible back porch post | Yes, drawn, 5" square |
+| 5 | Dining room 1 ft to the left, the sink counter stretching with it | Yes, drawn |
+| 6 | Freezer next to the refrigerator, ovens close to the mud room | Yes, drawn, and `fridgePair` is on. The plan has the refrigerator at the family room's end, the model the freezer |
+| 7 | Mud room and pantry 6" wider, kitchen pushed over | Yes, drawn |
+| 8 | Guest closet across the whole width, with washer and dryer in it and the bath reached through it | Yes, drawn |
+| 9 | Garage wall 6" into the pantry, no mud room closet, shelves 21" inside, four or five cubbies of 16" or more | **Partly.** No closet. The shelves are 18" inside, not 21", to fit the wire baskets he chose later. The wall is drawn straight behind the pantry and the mud room. Five cubbies of 16" |
 | 10 | Hardwood in all bedrooms, no carpet | Yes upstairs and in the guest room. Bedroom 5 in the basement has vinyl that looks like it |
-| 11 | Should the plan show stone at Bedroom 4's front? | A question about the drawing. The model's dormers are faced with stone in Custom home |
-| 12 | Front steps out from the porch and wider, overlapping the columns | **Differs.** In Custom home they are cut into the porch (`insetSteps`), and always as wide as the front door, 5'-6", between the columns |
-| 13 | Stone instead of brick on the dormers | Yes in Custom home |
+| 11 | Should the plan show stone at Bedroom 4's front? | Yes, drawn |
+| 12 | Front steps out from the porch and wider, overlapping the columns | Yes, drawn, 9'-4" wide |
+| 13 | Stone instead of brick on the dormers | Yes, drawn |
 | 14 | Arched front doors without a separate window, to be chosen later | Yes, `arched` in Custom home |
-| 15 | Stone base all the way around the house | **No.** Only the two sidings with a stone base have one, not brick |
-| 16 | Office window at normal height, for desks | **Differs.** The library's side window is gone altogether |
-| 17 | Family room's side window nearest the back porch centered on its piece of wall | **No.** It is where the plan draws it, about 1 ft too close to the fireplace |
-| 18 | Dormers at 16:12, which is 53° | Nearly: 54° in Custom home, with the right one at 45° |
-| 19 | Closets of Bedrooms 3 and 4 the same size | **No.** As drawn, 5'-6" and 4'-7" deep |
-| 20 | Bedroom 2's rear wall out 1 ft, its bath 9 ft | Yes, `deepBed2` in Custom home |
-| 21 | A window in Bedroom 2's bath | **No** |
-| 22 | No high window in Bedroom 4 | **No.** It is still there, as drawn |
-| 23 | No high window above the master bed | **No.** It is still there, as drawn |
-| 24 | Laundry on the inside wall, small mechanical room, largest closet for Bedroom 2 | Yes, `flipLaundry` in Custom home |
+| 15 | Stone base all the way around the house | Yes, drawn |
+| 16 | Office window at normal height, for desks | Yes, drawn, with its sill 3'-3" up |
+| 17 | Family room's side window nearest the back porch centered on its piece of wall | Nearly. The new plan has it about 2'-7" from the corner of the room and 2'-0" from the fireplace bump-out |
+| 18 | Dormers at 16:12, which is 53° | Yes, drawn. Custom home keeps his own 54°, with the right one at 45° |
+| 19 | Closets of Bedrooms 3 and 4 the same size | Yes, drawn, both 5'-7" x 5'-1" |
+| 20 | Bedroom 2's rear wall out 1 ft, its bath 9 ft | Yes, drawn. The bath is 9'-6" long |
+| 21 | A window in Bedroom 2's bath | Yes, drawn |
+| 22 | No high window in Bedroom 4 | Yes, drawn |
+| 23 | No high window above the master bed | Yes, drawn |
+| 24 | Laundry on the inside wall, small mechanical room, largest closet for Bedroom 2 | Yes, drawn |

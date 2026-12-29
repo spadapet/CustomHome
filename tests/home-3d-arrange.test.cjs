@@ -70,8 +70,8 @@ test('Moved furniture stays moved when the house is drawn again, and follows its
   const { draw, arrange, piece, spot } = await setUp(), chair = 'dining room/chair1', bed = 'guest room/bed1', from = spot(chair), home = spot(bed);
   arrange.load(`${chair}:12;${bed}:-6;dining room/chair2:x`);
   near(spot(chair).x, from.x + 1); near(spot(bed).x, home.x - 0.5);
-  draw({ guestLong: true }); near(spot(bed).x, home.x - 0.5, 'after another option'); assert.equal(piece('dining room/chair2').gone, true);
-  draw({ guestLong: false, dine: 15 }); const wide = spot(chair); assert.ok(Math.abs(wide.x - from.x - 1) > 0.1, 'the room moved'); arrange.load(''); near(wide.x, spot(chair).x + 1, 'in a room of another size'); near(wide.z, spot(chair).z);
+  draw({ deck: true }); near(spot(bed).x, home.x - 0.5, 'after another option'); assert.equal(piece('dining room/chair2').gone, true);
+  draw({ deck: false, dining: true }); const long = spot(chair); assert.ok(Math.abs(long.z - from.z) > 0.1, 'the room grew'); arrange.load(''); near(long.x, spot(chair).x + 1, 'in a room of another size'); near(long.z, spot(chair).z);
 });
 
 test('Someone walking around bumps into furniture where it now is', options, async () => {

@@ -1,11 +1,10 @@
 import * as THREE from 'three';
 import { BRICK, GRADE } from './plan.js';
-import { BED_WELL } from './wells.js';
 
-// Two central air conditioners behind the kitchen: beside the basement bedroom's window well, or beside the dining room when that window is on the side. Each blows its hot air straight up, so nothing goes above them.
+// Two central air conditioners behind the kitchen, beside the dining room. Each blows its hot air straight up, so nothing goes above them.
 const G = 'base', PAD = 0.3, SIZE = 2.75, HIGH = 3, BACK = -1.25, APART = 2, HALF = SIZE / 2;
 export const diningWall = (P) => 31.67 + BRICK - P.d; // the outside of the dining room's side wall
-export const units = (P) => { const first = P.sideEgress ? diningWall(P) - BACK : BED_WELL.b + 1, at = [first, first + SIZE + APART]; return { size: SIZE, wall: -BACK, apart: APART, at, end: at[1] + SIZE }; }; // `at` is the left edge of each
+export const units = (P) => { const first = diningWall(P) - BACK, at = [first, first + SIZE + APART]; return { size: SIZE, wall: -BACK, apart: APART, at, end: at[1] + SIZE }; }; // `at` is the left edge of each
 
 export function airConditioners(B, P) {
   for (const x of units(P).at) {
