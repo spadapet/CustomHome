@@ -1464,7 +1464,7 @@ Other products the owner chose or that the sizes come from:
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |
 | Master tub | Kohler Archer K-1123 size, 60" x 32" x 19" |
-| Steam generator | none chosen; 10 to 15 kW size for about 245 cu ft |
+| Steam generator | none chosen; 10 to 15 kW size for about 245 cu ft. The Appliances page has the 10 kW MrSteam MSSUPER1R as a sample |
 | Firewood rack | Anleolife 8 ft rack with a roof |
 | Windows | Andersen 100 Series look |
 
