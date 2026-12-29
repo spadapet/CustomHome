@@ -11,7 +11,7 @@ export const strips = ({ pin, degrees, wall: [, c1, c2, a, b, ops] }, gaps) => {
 };
 
 // The basement's stairs, which stand where its vinyl is drawn. The other floors are open there.
-const STEPS = [[0.9, 11.58, 21.91, 26.41], [0.9, 7.6, 26.41, 31.25]];
+const STEPS = [[0.9, 11.58, 21.91, 26.41], [0.9, 7.6, 26.41, 31.24]];
 
 // Tops of the boxes in the meshes with these names, as plan rectangles.
 function tops(group, test) {
