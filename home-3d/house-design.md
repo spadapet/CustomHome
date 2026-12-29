@@ -765,7 +765,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 | Fence | x -9.84 and 65.09, y -35, 6'-0" high |
 | Paver strip inside the fence | 2'-0" wide |
 | Left walk | 4'-9 1/2" wide |
-| Gate | x 56.36 to 61.66, y 31.6, a pair |
+| Gate | x 56.36 to 61.66, y 31.6, single |
 | Gate | x -4.55 to -0.55, y 38.5, single |
 | Air conditioners | x 32.26 to 35.01 and 37.01 to 39.76, 2'-9" square |
 | Window well | right wall, y 2.56 to 7.97, 3'-5" out, ladder |

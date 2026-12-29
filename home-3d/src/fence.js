@@ -9,8 +9,8 @@ export const PAVED = RIGHT_X - 0.09; // the side pavers run up to the fence
 // Pavers 2 ft wide along the inside of the fence, so that a mower stays clear of it. `outer` is at the boards and `inner` at the grass.
 export const STRIP = { wide: 2, outer: { left: LEFT_X + 0.09, right: PAVED, back: BACK_Y + 0.09, front: LEFT_Y - 0.09 } };
 STRIP.inner = { left: STRIP.outer.left + STRIP.wide, right: PAVED - STRIP.wide, back: STRIP.outer.back + STRIP.wide };
-// The right gate is two leaves beside the garage, just behind the downspout. The left one is beside the house, across the side walk.
-export const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66, pair: true }, { y: LEFT_Y, a: -4.55, b: -0.55 }];
+// The right gate is beside the garage, just behind the downspout, and hinged at the house. The left one is beside the house, across the side walk.
+export const GATES = [{ y: RIGHT_Y, a: 56.36, b: 61.66 }, { y: LEFT_Y, a: -4.55, b: -0.55 }];
 export const SIDE_WALK = 4.8; // width of the walk along the left side of the house
 
 const upright = (B, x, y, top) => { const r = 0.17; B.box(G, 'cedarDark', x - r, x + r, y - r, y + r, GRADE - 0.3, GRADE + top); };
@@ -35,17 +35,15 @@ export function fence(B) {
 }
 
 // One gate: a leaf with a brace on the back and bronze hardware. Both gates open into the back yard.
-function gate(B, { y, a, b, pair }, open) {
-  const leaf = (at, e, len) => B.hang([at, y], [e, 0], [0, -1], 88, open, () => {
-    const X = (u) => at + e * u, put = (m, u1, u2, d1, d2, z1, z2) => B.box(G, m, Math.min(X(u1), X(u2)), Math.max(X(u1), X(u2)), y + d1, y + d2, GRADE + z1, GRADE + z2), top = HIGH - 0.1;
-    const l = 0.04, r = len - 0.03; boards(B, (m, u1, u2, ...more) => put(m, u1, u2, ...more), l, r, 0.2, top);
+function gate(B, { y, a, b }, open) {
+  B.hang([a, y], [1, 0], [0, -1], 88, open, () => {
+    const X = (u) => a + u, put = (m, u1, u2, d1, d2, z1, z2) => B.box(G, m, X(u1), X(u2), y + d1, y + d2, GRADE + z1, GRADE + z2), top = HIGH - 0.1;
+    const l = 0.04, r = b - a - 0.03, h = r - 0.2, strap = (b - a) * 0.325; boards(B, put, l, r, 0.2, top);
     B.beam(G, 'cedarDark', [X(l + 0.15), y - 0.06, GRADE + 0.75], [X(r - 0.15), y - 0.06, GRADE + top - 0.55], 0.06, 0.38);
-    for (const z of [0.48, top - 0.28]) for (const d of [0.09, -0.115]) { put('bronze', 0, 1.3, d, d + 0.025, z - 0.06, z + 0.06); for (const u of [0.25, 0.7, 1.15]) put('bronze', u - 0.025, u + 0.025, d < 0 ? d - 0.012 : d + 0.02, d < 0 ? d + 0.005 : d + 0.037, z - 0.025, z + 0.025); }
-    if (pair && e > 0) return; const h = r - 0.2; // the latch is on one leaf of a pair
+    for (const z of [0.48, top - 0.28]) for (const d of [0.09, -0.115]) { put('bronze', 0, strap, d, d + 0.025, z - 0.06, z + 0.06); for (const u of [0.25, (strap + 0.1) / 2, strap - 0.15]) put('bronze', u - 0.025, u + 0.025, d < 0 ? d - 0.012 : d + 0.02, d < 0 ? d + 0.005 : d + 0.037, z - 0.025, z + 0.025); }
     for (const d of [0.035, -0.055]) put('bronze', h - 0.07, h + 0.07, d, d + 0.02, 2.9, 3.6); for (const d of [0.13, -0.17]) put('bronze', h - 0.03, h + 0.03, d, d + 0.04, 3, 3.5);
     for (const z of [3.03, 3.43]) for (const [d1, d2] of [[0.05, 0.14], [-0.14, -0.05]]) put('bronze', h - 0.03, h + 0.03, d1, d2, z, z + 0.05);
   });
-  if (pair) { const m = (a + b) / 2; leaf(a, 1, m - a); leaf(b, -1, b - m); } else leaf(a, 1, b - a);
 }
 // While someone walks around, returns the gates as separate sections for `openDoor` to move.
 export function gates(B, open, walk) {

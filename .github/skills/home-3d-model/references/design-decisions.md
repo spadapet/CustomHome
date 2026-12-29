@@ -151,8 +151,8 @@ anything under "Removed or rejected".
   from the dining room). The owner set the clear space from the brick to the fence: 9'-9"
   on the left and 9' on the garage side, which he calls side 1. He had them the other way around first, then moved the house 9" toward the garage side.
   The house stays put in plan feet, so it is `LOT` and the fence that move.
-  A gate on each side of the house, opening toward the back: a pair behind the garage
-  downspout and a single 4 ft one on the left, against the house as asked, so that the walkway
+  A gate on each side of the house, opening toward the back: a single one behind the garage
+  downspout, which the owner chose over a pair, 5'-3" wide and hinged at the house, and a single 4 ft one on the left, against the house as asked, so that the walkway
   goes through it. It hinges on the fence side and opens clear of the walk. Height and material were
   chosen here; no survey or local rule has been checked. Garbage, recycling and
   yard waste cans stand along the wall behind the garage's side door, on the back yard side, as asked.
