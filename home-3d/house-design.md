@@ -1946,11 +1946,11 @@ For the architect, engineer, builder or city:
 
 ## 27. The comments for the architect
 
-`architect-comments.html`, beside the `home-3d` folder, has the owner's 4 comments on the 12.28.26 drawings, each with its piece of the drawing, and 7 views of
+`architect-comments.html`, beside the `home-3d` folder, has the owner's 5 comments on the 12.28.26 drawings, each with its piece of the drawing, and 7 views of
 "Custom home" without a house number. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
 `architect-comments-save.js`; while those are empty the checkboxes stay hidden. Never write the key anywhere else.
 
-A new set of comments replaces the old one, and its numbers start at 1 again. A checkmark is saved under the comment's `id` in the page without its first letter,
+A new set of comments replaces the old one, and its numbers start at 1 again. One added to the present set takes the next number, under its own sheet, so the others keep theirs. A checkmark is saved under the comment's `id` in the page without its first letter,
 such as `1228-1`, so give each set the date of its drawings; plain numbers belong to the 12.27.26 set. Take the 7 views again when the outside changes.
 
 | # | What he asks | In the model |
@@ -1959,6 +1959,7 @@ such as `1228-1`, so give each set the date of its drawings; plain numbers belon
 | 2 | On the south elevation, the low roof beside Bedroom 2 still starts where its wall was before the room got 1 ft deeper | Yes, that roof starts at the new wall |
 | 3 | Another, lower stair window, or this one moved down for the landing | As drawn. The `stairWindow` option moves it down |
 | 4 | Should the office's side window have the row of small panes on top, or match the window to its left? | As drawn, with them |
+| 5 | The guest closet back to the first blueprint's layout, because the space in front of the closet shelves is small | As drawn. The `guestSplit` option is the first layout |
 
 The 24 comments on the 12.27.26 drawings are all done and off the page. The model differs from one of them, a later choice of his: the mud room shelves are 18" inside instead of 21", for his wire
 baskets.
