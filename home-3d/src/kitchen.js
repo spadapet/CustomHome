@@ -151,18 +151,19 @@ export function kitchen(B, plan, o) {
     const wall = k - SLAB, at = k - 2.0, [a, b] = [6.42, 15.92], c = (a + b) / 2, f = face('-x', at, wall - at);
     f.body(a, b, TOE, BASE); box('oakDark', at + 0.25, wall, a + 0.02, b - 0.02, 0, TOE); f.gap(a + 0.02, b - 0.02, TOE, BASE);
     // 24", 15", 36", 15" and 24" fill the 9'-6" exactly, with the pots under the cooktop and what is grabbed while cooking on both sides of it.
-    // Miele wants 3" of air above a drawer under the cooktop, so that one is shallow.
+    // Wolf wants 2" of air between the cooktop, which is 2" deep, and anything under it that burns, so that drawer is shallow.
     f.drawers(a, a + 2, ROWS, 1, { holds: [holds.leftovers, holds.mixing, holds.knives] }); f.pullOut(a + 2, c - 1.5, TOE, BASE, ROWS[2], holds.spices);
     f.drawers(c - 1.5, c + 1.5, ROWS, 1, { holds: [holds.pots, holds.fryingPans, holds.turners], low: [, , BASE - 0.27] });
     f.pullOut(c + 1.5, b - 2, TOE, BASE, ROWS[2], holds.trays); f.drawers(b - 2, b, ROWS, 1, { holds: [holds.dutchOvens, holds.bakingDishes, holds.mitts] });
     round('quartz', at - 0.12, wall, a - 0.04, b + 0.04, BASE, TOP, 0.025); B.note('counter', { name: 'Cooktop counter', long: b - a + 0.08, deep: k - at + 0.12, top: TOP });
 
-    // Induction cooktop with six marked zones.
-    const [p, q] = [k - 1.86, k - 0.24], z = TOP + 0.02;
-    round('blackGlass', p, q, c - 1.5, c + 1.5, TOP - 0.01, z, 0.012); B.name('cooktop', G, [p, c - 1.5], [q, c + 1.5], TOP - 0.01, z);
-    const ring = (x1, x2, y1, y2) => { const t = 0.012, h = z + 0.002; box('zone', x1, x2, y1, y1 + t, z - 0.005, h); box('zone', x1, x2, y2 - t, y2, z - 0.005, h); box('zone', x1, x1 + t, y1, y2, z - 0.005, h); box('zone', x2 - t, x2, y1, y2, z - 0.005, h); };
-    for (let i = 0; i < 3; i++) for (const x of [p + 0.24, p + 0.9]) ring(x, x + 0.58, c - 1.36 + i * 0.94, c - 0.52 + i * 0.94);
-    for (let i = 0; i < 9; i++) box('zone', p + 0.1, p + 0.13, c - 0.5 + i * 0.12, c - 0.46 + i * 0.12, z - 0.005, z + 0.002);
+    // Wolf induction cooktop, 36" x 21": five zones, a touch screen at the front right, and steel along the front and back. The marks are placed by inches from its left end and its back.
+    const [p, q] = [k - 1.97, k - 0.22], z = TOP + 0.03, mark = (m, u1, u2, v1, v2, up = 0.002) => box(m, q - v2 / 12, q - v1 / 12, c - 1.5 + u1 / 12, c - 1.5 + u2 / 12, z - 0.005, z + up);
+    round('blackGlass', p + 0.035, q - 0.035, c - 1.495, c + 1.495, TOP - 0.01, z, 0.012); for (const x of [p, q - 0.042]) box('steel', x, x + 0.042, c - 1.5, c + 1.5, TOP - 0.01, z - 0.004); B.name('cooktop', G, [p, c - 1.5], [q, c + 1.5], TOP - 0.01, z);
+    mark('cooktop', 0.7, 35.3, 1, 20);
+    for (const [u, v, w, d] of [[2.3, 2.1, 8.1, 7.8], [12.55, 2.1, 8.1, 7.8], [2.3, 11.1, 8.1, 7.8], [12.55, 11.1, 8.1, 7.8], [22.6, 2.1, 10.95, 10.65]]) { mark('screen', u, u + w, v, v + d, 0.003); mark('cooktop', u + 0.15, u + w - 0.15, v + 0.15, v + d - 0.15, 0.004); }
+    for (const u of [6.27, 16.52]) mark('screen', u, u + 0.15, 9.85, 11.15, 0.003); // the pairs that join into one large zone
+    mark('screen', 27.3, 33.55, 15.3, 19, 0.004); mark('screen', 25.35, 25.95, 18.35, 18.95, 0.004); mark('zone', 25.5, 25.8, 18.5, 18.8, 0.005);
 
     // Plaster hood between two-tier wall cabinets.
     const h = 2, hood = k - 1.75, low = 5.75, u = face('-x', k - 1.0, 1 - SLAB), z1 = TOP + 20 / 12, z2 = z1 + 3; // 20" above the counter, like the prep kitchen: 36" cabinets with 15" ones above

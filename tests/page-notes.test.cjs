@@ -88,7 +88,7 @@ test('appliance package lists the built-in appliances in the house model, and it
   const { PRODUCTS } = await import(pathToFileURL(path.join(root, 'home-3d/src/products.js')));
   const table = page.match(/<tbody>[\s\S]*?<\/tbody>/)[0];
   for (const id of ['freezer', 'fridge', 'speedOven', 'steamOven', 'cooktop', 'dishDrawers', 'dishwasher', 'waterTap', 'washer', 'dryer']) {
-    const model = PRODUCTS[id][0].replace(/^(Sub-Zero|Thermador|Miele|Fisher & Paykel|GE Profile|InSinkErator|GE) /, '');
+    const model = PRODUCTS[id][0].replace(/^(Sub-Zero|Thermador|Wolf|Fisher & Paykel|GE Profile|InSinkErator|GE) /, '');
     assert.ok(table.includes(model), `${id}: ${model}`);
   }
   const cents = text => [...text.matchAll(/\$([\d,]+\.\d\d)/g)].map(m => Math.round(Number(m[1].replace(/,/g, '')) * 100));

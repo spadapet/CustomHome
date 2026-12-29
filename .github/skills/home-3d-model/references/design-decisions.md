@@ -267,7 +267,7 @@ grids and the tall master bath window.
 
 ## Kitchen and dining
 
-- Island centered, with 5 ft aisles as the goal. Cooktop centered, 36". Oak
+- Island centered, with 5 ft aisles as the goal. Cooktop centered, 36", a Wolf CI36560T/S that he chose, drawn from Wolf's top view. Oak
   Shaker cabinets, fluted pulls, several hardware styles and cabinet colors.
 - The owner wants the same 20" from counter to upper cabinets in the kitchen and the prep
   kitchen. Both use 36" cabinets with 15" ones above, and those doors line up.
@@ -290,7 +290,7 @@ grids and the tall master bath window.
 - **Around the kitchen sink:** the owner asked where to keep the sponge, bottle cleaner and the like. A 10" x 4" bronze caddy with a slatted floor stands right of the faucet, behind the sink, so that they drain and dry: the sponge on its edge, and a dish brush and a bottle brush in a cup. A rack inside the left door under the sink has spare sponges, dishwasher tabs and gloves. She then asked about the dish towel: she turned down a towel bar on the open end of the cabinets, since a towel on a bar has to be kept neat, and prefers hooks. Two bronze ones like the bathrooms' are on the stone wall right of the dish drawers, and spares are in the bottom drawer at the dining end. A 6" pull-out for them was right of the dish drawers until the architect's 12.28.26 plan left only 4 1/2" there; `kitchen.js` draws it again if that corner grows. The dish rack is right of the sink, over the dish drawers, where she asked for it.
 - **Kitchen storage** (`cookware.js`, runs in `kitchen.js`): the owner asked for cabinets that hold everything to cook for 8, with one for trash and recycling and one for "keyboard trays", taken to mean cutting boards and trays, and the appliances left where they are. Every base cabinet is
   a standard width with a separate filler; the cooktop wall had three odd 38" banks before. Trash is left of the sink with the dish drawers on its right, pots are under the cooktop, trays are on the side toward the ovens, and plates are in island drawers and not up high.
-  The drawer under the cooktop is only 3" deep: Miele's sheet for the KM 7745 asks for 3" above a drawer's upper edge when there is no protective base. Double 35 quart bins need a 14 1/2" opening, so 18". Have the cabinet maker confirm both.
+  The drawer under the cooktop is only 3" deep: it was sized for the Miele KM 7745, which asks for 3" above a drawer's upper edge. The Wolf that took its place is 2" deep and asks for 2" under it to anything that burns, which the drawer leaves too. Double 35 quart bins need a 14 1/2" opening, so 18". Have the cabinet maker confirm both.
 - Dining table 6 ft: two chairs on each long side and one at each end, half
   tucked in, set toward the back wall. Side windows centered.
 - Prep kitchen has no microwave; the owner removed it. A 24" three-drawer base

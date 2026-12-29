@@ -6,7 +6,7 @@ export const PRODUCTS = {
   fridge: ['Sub-Zero DEC3650R', 'Refrigerator', `${SUBZERO}36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5`],
   speedOven: ['Thermador MC30WP', 'Speed oven', `${THERMADOR}speed-ovens/MC30WP`],
   steamOven: ['Thermador PODS301B', 'Steam oven', `${THERMADOR}steam-ovens/PODS301B`],
-  cooktop: ['Miele KM 7745 FL', 'Induction cooktop', 'https://www.mieleusa.com/product/12074230/36-inch-induction-cooktop-operated-with-its-own-controls-km-7745-fl'],
+  cooktop: ['Wolf CI36560T/S', 'Induction cooktop', 'https://www.subzero-wolf.com/products/36-transitional-induction-cooktop-5610769/5610769'],
   dishDrawers: ['Fisher & Paykel DD24DT4DX2', 'Dish drawers', 'https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html'],
   dishwasher: ['GE Profile PDP715SYVFS', 'Dishwasher', `${GE}GE-Profile-ENERGY-STAR-Fingerprint-Resistant-Top-Control-Stainless-Interior-Dishwasher-with-Microban-Antimicrobial-Technology-PDP715SYVFS`],
   waterTap: ['InSinkErator FHC3010', 'Hot and cold water tap', 'https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-sku-45394-ise'],

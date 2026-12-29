@@ -360,7 +360,7 @@ Sub-Zero fridge and freezer columns behind oak panels, Thermador PODS301B steam
 oven and MC30WP speed oven, Fisher & Paykel DD24DT4DX2 tall double DishDrawer,
 GE Profile prep dishwasher and upstairs laundry pair, an optional LG WashTower
 for the guest closet that is left out of the total,
-36-inch Miele induction cooktop and InSinkErator FHC3010 hot/cold
+36-inch Wolf CI36560T/S induction cooktop and InSinkErator FHC3010 hot/cold
 drinking-water dispenser. The November 30 stainless panel kits are not counted. Linked models
 and prices are budgeting samples, not installation approvals. No model geometry,
 oven mounting heights or separate guest-closet laundry requirements change.

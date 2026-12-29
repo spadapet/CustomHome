@@ -825,7 +825,7 @@ covers the walls of the kitchen from counter to ceiling.
 - **Sink wall**, rear: counter x 30.13 to 38.75, front at y 2.93. A 3 ft apron sink is centered under the window at x 34.875. Dish drawers (24") are to
   its right, an 18" pull-out with two bins, for trash and recycling, to its left, and then 21" of drawers. The 4 1/2" left in the corner past the dish drawers is a filler. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
   window at 6.15 ft.
-- **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for oils and spices, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" cooktop centered at y 11.17, plaster hood
+- **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for oils and spices, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" x 21" Wolf induction cooktop with five zones centered at y 11.17, plaster hood
   4 ft wide and 1.75 ft deep, its bottom at 5.75 ft. Uppers on both sides of the hood. Doorways on both sides of
   this run: y 3.34 to 6 to the prep kitchen and y 16.34 to 19 to the mud room.
 - **Tall cabinets**, on the wall across from the sink: x 29.75 to 38.75, front at y 19.5, 9 ft wide. Freezer, refrigerator, then ovens by the mud room (freezer and
@@ -1416,7 +1416,7 @@ Positions are in plan feet, z from the first floor, with 0.06 ft of margin added
 | `id` | Model | Page | x | y | z |
 | --- | --- | --- | --- | --- | --- |
 | `dishDrawers` | Fisher & Paykel DD24DT4DX2 Dish drawers | https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html | 36.31 to 38.44 | 0.88 to 3.15 | 0.29 to 2.93 |
-| `cooktop` | Miele KM 7745 FL Induction cooktop | https://www.mieleusa.com/product/12074230/36-inch-induction-cooktop-operated-with-its-own-controls-km-7745-fl | 36.83 to 38.57 | 9.61 to 12.73 | 2.95 to 3.1 |
+| `cooktop` | Wolf CI36560T/S Induction cooktop | https://www.subzero-wolf.com/products/36-transitional-induction-cooktop-5610769/5610769 | 36.72 to 38.59 | 9.61 to 12.73 | 2.95 to 3.11 |
 | `freezer` | Sub-Zero DEC3650FI Freezer | https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a | 29.75 to 32.87 | 19.24 to 21.9 | 0.29 to 7.08 |
 | `fridge` | Sub-Zero DEC3650R Refrigerator | https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5 | 32.81 to 35.93 | 19.24 to 21.9 | 0.29 to 7.08 |
 | `speedOven` | Thermador MC30WP Speed oven | https://www.thermador.com/us/en/mkt-product/ovens/speed-ovens/MC30WP | 36 to 38.62 | 19.04 to 21.9 | 3.49 to 5.24 |
