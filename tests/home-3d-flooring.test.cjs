@@ -22,7 +22,7 @@ test('The flooring areas add up to the rooms, without the stairs', options, asyn
   near(flooring.vinyl, sum(r => !r.floor && !bath(r) && !r.name.startsWith('Storage')) - 10.66 * 4.5 - 6.7 * 4.8, 15, 'vinyl');
 });
 
-test('Aggregate covers the back patio, the front porch and its steps and, with its option, the base of the porch, but not the paths', options, async () => {
+test('Aggregate covers the back patio, the front porch and its steps, but not the paths or the porch\'s stone base', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // The highest point of each paving material inside a part of the plan, in feet, for the yard and the patio.
@@ -35,8 +35,7 @@ test('Aggregate covers the back patio, the front porch and its steps and, with i
     return top;
   };
   const porch = [0.05, 32.95, 52.1, 58.9]; // with its steps, up to the walk
-  assert.deepEqual(Object.keys(paving({}, ...porch)).sort(), ['ashlarStone', 'concretePebble']);
-  for (const more of [{}, { wrapWalk: false }]) assert.deepEqual(Object.keys(paving({ pebblePorch: true, ...more }, ...porch)), ['concretePebble'], JSON.stringify(more));
+  for (const more of [{}, { wrapWalk: false }]) assert.deepEqual(Object.keys(paving(more, ...porch)).sort(), ['ashlarStone', 'concretePebble'], JSON.stringify(more));
   assert.ok(!('walk' in paving({}, 0.1, 15, -13.4, -0.1)), 'pavers on the patio');
   assert.ok(!('concretePebble' in paving({}, -9, -0.2, 1.1, 50)), 'aggregate on the side path');
   // The patio is as wide as the side path above it, out to the pavers by the fence, and does not lie on top of that path.

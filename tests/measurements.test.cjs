@@ -81,26 +81,24 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
 });
 
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {
-  const [{ measure }, { wellsOf }, { FLOOR0, GRADE, PAVER, SKIRT }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
-  for (const recEgress of [true, false]) {
-    const { P, rooms, windows: every } = measure({ recEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
-    assert.equal(windows.length, wells.length);
-    const high = all.filter((w) => !windows.includes(w)), left = P.ext1[0];
-    assert.equal(high.length, recEgress ? 2 : 3);
-    for (const { a, b, s, h } of high) {
-      assert.ok(FLOOR0 + s > PAVER + 0.1 && FLOOR0 + h <= SKIRT + 1e-9 && h - s > 0.8, 'not in the stone base, above the pavers');
-      assert.ok(left.low.some((w) => w.a === a && w.b === b && Math.abs(w.s - FLOOR0 - s) < 1e-9 && Math.abs(w.h - FLOOR0 - h) < 1e-9), 'no opening in the concrete outside');
-    }
-    for (const [name, count] of [['Rec room', 2], ['Bath 5', 1], ['Bedroom 5', 1], ['Game area', 0]]) assert.equal(rooms.find((room) => room.name === name).windows.length, count, name);
-    assert.equal(wells.length, recEgress ? 2 : 1);
-    for (const { a, b, s } of windows) {
-      const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
-      assert.ok(well, `no well around the window at ${a}`);
-      assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
-    }
-    const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells.at(-1);
-    assert.ok(own && well.a < own.a && well.b > own.b && well.side === 'S', 'bedroom 5 needs its own way out');
+  const [{ measure }, { WELLS: wells }, { FLOOR0, GRADE, PAVER, SKIRT }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
+  const { P, rooms, windows: every } = measure(), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
+  assert.equal(windows.length, wells.length);
+  const high = all.filter((w) => !windows.includes(w)), left = P.ext1[0];
+  assert.equal(high.length, 3);
+  for (const { a, b, s, h } of high) {
+    assert.ok(FLOOR0 + s > PAVER + 0.1 && FLOOR0 + h <= SKIRT + 1e-9 && h - s > 0.8, 'not in the stone base, above the pavers');
+    assert.ok(left.low.some((w) => w.a === a && w.b === b && Math.abs(w.s - FLOOR0 - s) < 1e-9 && Math.abs(w.h - FLOOR0 - h) < 1e-9), 'no opening in the concrete outside');
   }
+  for (const [name, count] of [['Rec room', 2], ['Bath 5', 1], ['Bedroom 5', 1], ['Game area', 0]]) assert.equal(rooms.find((room) => room.name === name).windows.length, count, name);
+  assert.equal(wells.length, 1);
+  for (const { a, b, s } of windows) {
+    const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
+    assert.ok(well, `no well around the window at ${a}`);
+    assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
+  }
+  const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells.at(-1);
+  assert.ok(own && well.a < own.a && well.b > own.b && well.side === 'S', 'bedroom 5 needs its own way out');
 });
 
 test('The air conditioners have room to breathe and stay clear of the way out of the basement', options, async () => {
@@ -233,7 +231,7 @@ test('Everything flat outdoors is counted as paving or known not to be', options
   // Off the lot, or standing on ground that is counted by itself, or planted. Add new paving to PAVING in coverage.js, and anything else here.
   const other = /^((street|lot line|fence|gates|cans|firewood|ball locker|porch columns): |air conditioners: (crock|dark|matteBlack|metal)$|yard: ashlar(Joint|Stone)$|(yard|garden): (shrub|mulch|cedarDark|leaf\w+)$)/;
   const flat = ({ geometry }) => { const p = geometry.attributes.position.array; let sum = 0; for (let i = 0; i < p.length; i += 9) sum += Math.max(0, (p[i + 5] - p[i + 2]) * (p[i + 6] - p[i]) - (p[i + 3] - p[i]) * (p[i + 8] - p[i + 2])) / 2; return sum; };
-  for (const chosen of [{}, { recEgress: true, dining: true }]) {
+  for (const chosen of [{}, { dining: true }]) {
     house.update({ ...defaults(), ...chosen }, 45, 38);
     const names = [...house.groups.base.children, ...house.groups.site.children].filter((m) => m.geometry && flat(m) > 2).map((m) => m.name);
     assert.ok(names.filter((name) => PAVING.test(name)).length >= 6);

@@ -22,7 +22,7 @@ function shell(B, { d, dz, ext1 }, o) {
     // Bare concrete on the outer walls of the unfinished room.
     for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);
   });
-  if (o.walk) B.section('basement ceilings', [d, dz, o.recEgress], () => {
+  if (o.walk) B.section('basement ceilings', [d, dz], () => {
     const lay = (x1, y1, x2, y2) => B.box('lids', 'ceiling', x1, x2, y1, y2, CEIL0, CEIL0 + 0.03);
     // The ceilings along the left wall, raised 16 inches deep at each short high window, between the last joist and the wall.
     const left = (y1, y2) => {

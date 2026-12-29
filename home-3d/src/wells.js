@@ -2,19 +2,18 @@ import * as THREE from 'three';
 import { FLOOR0, GRADE } from './plan.js';
 import { dice } from './shapes.js';
 
-// Window wells of the basement, along the wall from `a` to `b`. They are ways out: 36" clear in front of the window, a ladder, and a grate that lifts off from below.
+// Window wells of the basement, along the wall from `a` to `b`. Bedroom 5 has the only one. It is a way out: 36" clear in front of the window, a ladder, and a grate that lifts off from below.
 const RIM = 0.35, TOP = GRADE + 0.1;
 const RIGHT = 56, well = (side, a, b) => ({ side, a, b, out: 3.4, sill: 3.5 }); // `RIGHT` is the brick of the right wall
-const REC = well('N', 2, 7.25), SIDE = well('S', 2.56, 7.97); // of the rec room and the bedroom
 // The short high windows are above the ground and need none.
-export const wellsOf = (P) => [...(P.recEgress ? [REC] : []), SIDE];
+export const WELLS = [well('S', 2.56, 7.97)];
 const place = (side, u, v) => ({ N: [-v, u], E: [u, -v], S: [RIGHT + v, u] })[side]; // u runs along the wall, v out from it
 
 // Outlines to cut from the ground, up to `edge` at the house.
-export const holes = (P, edge, side) => wellsOf(P).filter((w) => !side || w.side === side).map(({ side, a, b, out }) => [[a, -edge], [b, -edge], [b, out - 0.03], [a, out - 0.03]].map(([u, v]) => place(side, u, v)));
+export const holes = (edge, side) => WELLS.filter((w) => !side || w.side === side).map(({ side, a, b, out }) => [[a, -edge], [b, -edge], [b, out - 0.03], [a, out - 0.03]].map(([u, v]) => place(side, u, v)));
 
-export function wells(B, P) {
-  for (const { side, a, b, out, sill } of wellsOf(P)) {
+export function wells(B) {
+  for (const { side, a, b, out, sill } of WELLS) {
     const X = (u, v) => place(side, u, v), box = (m, u1, u2, v1, v2, z1, z2) => { const [p, q] = [X(u1, v1), X(u2, v2)]; B.box('f0', m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), z1, z2); };
     const low = FLOOR0 + sill - 0.6, r = dice(Math.round(a) + 11), end = out - RIM, near = -0.05;
     for (const [m, k, z1, z2] of [['concreteLight', 0, low - 0.4, TOP - 0.2], ['walk', 0.03, TOP - 0.2, TOP]]) { box(m, a - k, a + RIM, near, out + k, z1, z2); box(m, b - RIM, b + k, near, out + k, z1, z2); box(m, a + RIM, b - RIM, end, out + k, z1, z2); }

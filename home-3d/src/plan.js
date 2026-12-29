@@ -49,12 +49,9 @@ export const OPTIONS = [
   { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
-  { id: 'pebblePorch', level: 'all', title: 'Front porch base in aggregate', at: [14, 57, -0.8], from: [8, 73, 6] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'noSpouts', level: 'all', title: 'Gutters without downspouts', at: [30, 0, 9], from: [22, -40, 16] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
-  { id: 'fridgePair', level: '1', title: 'Fridge and freezer together, ovens on the left', on: true, at: [34.75, 19.5, 3.9], from: [33.1, 6, 7.4] },
-  { id: 'recEgress', level: '0', title: 'Egress window in the basement living area', at: [2, 10.5, -7.5], from: [21, 17, 5] },
 ];
 
 const win = (a, b, units = 1, sill = 2.5, head = 8) => ({ kind: 'window', a, b, units, s: sill, h: head });
@@ -84,13 +81,13 @@ const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
 export const BRICKS = -0.9, SKIRT = 0, BAND = 4 / 12; // where the brick would start, on the concrete; the top of the stone base around the house, and the height of the course of stone that caps it
-// Short high windows on the left, in the concrete between the pavers and the brick: two in the rec room, or one when it has an egress window, and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
+// Short high windows on the left, in the concrete between the pavers and the brick: two in the rec room and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
-const slits = (o) => [...(o.recEgress ? [] : [4.665]), 14.665, 35.325].map(slit);
+const slits = [4.665, 14.665, 35.325].map(slit);
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
-    at('N', 0.34, 0.33, 51.66, [...(o.recEgress ? [egress(3.3, 5.95, 1)] : []), ...slits(o)]),
+    at('N', 0.34, 0.33, 51.66, slits),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
     at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
     at('E', 0.33, 31.09 - d, 55.66, [], { e0: -0.92 }),
@@ -123,7 +120,7 @@ export function buildPlan(o) {
   const wide = opens(win(2.17, 11.17, 3, 1.67), SIDES), patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits(o).map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6)), picture(40.67, 48.33, { s: 3.25 })] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6)), picture(40.67, 48.33, { s: 3.25 })] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [wide, patioDoor] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },
@@ -248,5 +245,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 7.01, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, recEgress: o.recEgress, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, garage, rooms1, rooms2, living, windows };
+  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, garage, rooms1, rooms2, living, windows };
 }

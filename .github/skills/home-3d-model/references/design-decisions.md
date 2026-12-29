@@ -42,7 +42,7 @@ anything under "Removed or rejected".
   opens from inside). The rec room and the bath have the drawn high windows (`slits`), 2'-8" wide. They used to be taller and lower, in
   shallow wells. The owner asked for them completely above the ground, so they are only 10 1/2" tall, between the pavers and the brick, with no
   wells, and the ceiling has a raised pocket at each. The builder has to confirm the window, the steel over it and the joists there.
-  `recEgress` gives the rec room the owner's way out with a well instead. The bedroom's well
+  The rec room once had an option for a way out with a well; the owner removed it. The bedroom's well
   sits in the pavers behind the cans, under a flat grate. The builder should confirm all of it.
 - The finished part counts in the whole-house total; the storage and furnace room does not.
 
@@ -113,8 +113,8 @@ anything under "Removed or rejected".
 - **Front porch height:** 6" below the front door, as drawn. The owner called an earlier sill, 3 1/2" up, a trip hazard, so the `flushPorch` option keeps his level one,
   1/2" below the sill with a metal threshold in between.
 - **Porch floors:** exposed aggregate concrete with cut joints, as in the owner's photo of a driveway, on top of the front porch, on its steps and on the whole back patio with its
-  steps. The front steps were pavers until the owner asked for them to match the porch. It has the color of the pavers, as he asked after seeing it gray, and one setting colors both. The paths stay pavers right up to it. The `pebblePorch` option, off by default, asked for by the owner,
-  makes the front porch's base aggregate too. `poured` in `house.js` draws it with its joints; on the front porch one is in the middle of the front door (`CUTS`).
+  steps. The front steps were pavers until the owner asked for them to match the porch. It has the color of the pavers, as he asked after seeing it gray, and one setting colors both. The paths stay pavers right up to it. The front porch's base is stone, like the base of the house. It had an option for aggregate, which the owner
+  used for a while and then removed. `poured` in `house.js` draws it with its joints; on the front porch one is in the middle of the front door (`CUTS`).
 - **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
   door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
   (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
@@ -283,7 +283,7 @@ grids and the tall master bath window.
   for both to be raised 6" for easier opening: steam oven 16.5" to 42.3"
   above the floor, speed oven 42.6" to 62.2". The open microwave door is
   about 43" up; go higher only if the owner asks. Freezer and
-  refrigerator are behind oak panels, with the ovens between them as drawn. The owner's `fridgePair` option puts them together.
+  refrigerator are behind oak panels, side by side, with the ovens at the mud room's end. The owner wants them always together, so the option to have the ovens in between is gone.
 - **Dining lights** (`chandeliers.js`): the owner asked for a choice of chandeliers and wants hers high, so the bottom of every style is 6'-6" from the floor, 4 ft over the table. The brass bar with shades is still the default. She also asked for a wall lamp on each side of
   the big window; they match the ones beside the fireplace.
 - Dining table 6 ft: two chairs on each long side and one at each end, half

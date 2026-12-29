@@ -259,8 +259,8 @@ function poured(B, g, x1, x2, y1, y2, z1, z2, xs = [], ys = []) {
   for (const x of cx) B.box(g, 'concreteCut', x - r, x + r, y1 + 0.008, y2 - 0.008, z1, low);
 }
 
-// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. The front steps stand out from the porch. The steps are aggregate like its top, and with `whole` its base is too.
-function yard(B, P, wrap, size, whole) {
+// Driveway, walks, front porch and planting. With `wrap`, the left walk carries on around the porch to the front walk, and the porch has no side steps. The front steps stand out from the porch. The steps are aggregate like its top, and its base is stone.
+function yard(B, P, wrap, size) {
   const [cut, side] = notch(size), [upper, lower] = treads(P.porch), under = P.porch - 0.34;
   B.box('base', 'drive', ...DRIVE, 47, STREET.walk[0], GRADE - 0.3, GRADE + 0.08);
   // Front walk: out from the porch steps and as wide as they are, then right to the driveway, 3 ft from the porch.
@@ -271,10 +271,10 @@ function yard(B, P, wrap, size, whole) {
   const l = wrap ? w : new THREE.Shape(); if (wrap) l.lineTo(e, far); else { l.moveTo(0, side); l.lineTo(e, side); }
   const c = STRIP.inner.left, gate = STRIP.outer.front; l.lineTo(e, gate); l.lineTo(c, gate); l.lineTo(c, 0); l.lineTo(0, 0);
   if (wrap) { l.lineTo(0, near); l.lineTo(a, near); } // back along the porch, in front of the shrubs
-  for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
+  for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(-0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The plan shows the front steps and the elevations don't, so those are left out of the flat elevations.
-  const base = (x1, x2, y2 = 57, y1 = 52) => (whole ? poured(B, 'site', x1, x2, y1, y2, GRADE - 0.3, under, CUTS) : stonework(B, 'site', x1, x2, y1, y2, GRADE - 0.1, under, true)), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
+  const base = (x1, x2, y2 = 57, y1 = 52) => stonework(B, 'site', x1, x2, y1, y2, GRADE - 0.1, under, true), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
   const paving = 'concretePebble', step = (y1, y2, z) => B.box('base', paving, a, b, y1, y2, GRADE - 0.3, z);
   const front = (x, edge) => { base(x, 32.91); slab(edge, 33.03); };
   if (wrap) front(0, -0.12); else {
@@ -341,11 +341,11 @@ export function createHouse(materials) {
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
-    living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [o.recEgress], () => wells(B, P));
+    living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
     vehicles(B, P.garage);
-    B.section('lawn', [P.dz, o.recEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, o.recEgress, !o.wrapWalk && size, o.pebblePorch, P.porch], () => yard(B, P, o.wrapWalk, size, o.pebblePorch)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
+    B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {

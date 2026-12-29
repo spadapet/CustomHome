@@ -47,7 +47,7 @@ export function kitchen(B, plan, o) {
 
   B.section('sink wall', [P.d, P.sink, o.undermount, o.hardware, open], sinkRun, slide);
   B.section('cooktop wall', [o.hardware], cooktopRun, slide);
-  B.section('ovens and fridge', [o.fridgePair, o.hardware, open], tallBank, slide);
+  B.section('ovens and fridge', [o.hardware, open], tallBank, slide);
   B.section('island', [o.hardware], island, slide);
 
   function sinkRun() {
@@ -144,17 +144,17 @@ export function kitchen(B, plan, o) {
     glow('x', wall - 0.004, [a, b], [TOP, low], [c, low - 0.9], 2.2, 2.1); glow('z', TOP + 0.004, [at - 0.1, wall], [a, b], [k - 1, c], 1.3, 2.4);
   }
 
-  // Freezer and refrigerator behind oak panels, with the ovens between them or at the end by the cooktop wall.
+  // Freezer and refrigerator behind oak panels, side by side, with the ovens at the end by the cooktop wall.
   function tallBank() {
     const at = 19.5, back = 21.84, a = k - 9, e = 0.06, f = face('-y', at, back - at), mid = 2.76, split = 7.02, steam = 42.3125, speed = 62.1875, [low, high] = [1.37, 5.22]; // tops of the two ovens in inches, and the bay around them
     box('oakDark', a, k, at + 0.25, back, 0, TOE); f.put('oakAcross', a, k, 0, 0.075, HIGH - 0.1, HIGH);
-    const pair = o.fridgePair, o1 = a + e * 2 + 3 + (pair ? 3 + e : 0), o2 = o1 + mid, second = pair ? o1 - e - 3 : o2 + e, w = 0.13, works1 = works(f, at, -1);
+    const second = a + e * 2 + 3, o1 = second + 3 + e, o2 = o1 + mid, w = 0.13, works1 = works(f, at, -1);
     B.note('tall', { long: 9, deep: back - at, fridge: [3, split - TOE], ovens: [mid - 2 * w, high - low, low] });
     const inside = open || B.walk, cold = inside ? [a + e, second].map((x) => [x + 0.02, x + 2.98, TOE + 0.02, split - 0.02]) : [], hot = inside ? [[speed, 240, 625], [steam, 240, 805]].map(([top, p, q]) => [(o1 + o2) / 2 - 1, (o1 + o2) / 2 + 1, top / 12 - (q * 29.75) / 12000, top / 12 - (p * 29.75) / 12000]) : [];
     const holes = [...cold, ...hot, ...(B.walk ? [[a + e, a + e + 3, split, HIGH - 0.1], [second, second + 3, split, HIGH - 0.1], [o1, o2, split, HIGH - 0.1], [o1, o2, high, split], [o1, o2, TOE, low]].map(([p, q, s, t]) => [p + 0.03, q - 0.03, s + 0.03, t - 0.03]) : [])];
     cut(f, at, -1, 'oak', [a, k, TOE, HIGH], at - back, 0, holes); cut(f, at, -1, 'gap', [a + e, k - e, TOE, HIGH - 0.1], 0, 0.004, holes);
     cold.forEach((r, i) => works1.cold(r, 2.1, !i, 5 + i * 8)); hot.forEach((r, i) => works1.oven(r, 1.6, i + 1));
-    for (const x of [a, a + e + 3, pair ? o1 - e : o2, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
+    for (const x of [a, a + e + 3, o1 - e, k - e]) f.put('oak', x, x + e, 0, 0.065, TOE, HIGH - 0.1);
     for (const [x, hinge] of [[a + e, 1], [second, -1]]) {
       const door = () => { f.front(x, x + 3, TOE, split); f.pull(hinge > 0 ? x + 3 - GAP : x + GAP, -hinge, 3.7, false, true); if (inside) works1.bins(x, x + 3, TOE, split, hinge > 0, 9 + hinge); };
       works1.side(hinge > 0 ? x + GAP : x + 3 - GAP, 0.07, hinge, door);
