@@ -77,18 +77,18 @@ function gabled(B, WING, { height, bend, steep, bays }) {
   gable(MIDDLE, n2, 38.01, 'brick', MIDDLE.y[0], mid(WING) + 0.05, [1, 0], WING); gable(WING, w2, 56, 'brick', ...WING.y, [1, 1]);
 }
 
-// Gable over a front bay, with short eave returns at its feet. Its front edge is at `edge`. Its ridge runs back to `yBack`, then slopes down like a hip, which
-// shows only where the main roof is lower.
-function frontGable(B, group, [x1, x2], wall, edge, yBack, pitch, face) {
+// Gable over a front bay, with short eave returns at its feet. Its front edge is at `edge`. Its ridge runs back to `yBack`, into the roof behind it. Where it is higher than the
+// ridge there, `over` gives that ridge's height, and the gable ends above it in an upright wall with a small square window.
+function frontGable(B, group, [x1, x2], wall, edge, yBack, pitch, face, over) {
   const m = (x1 + x2) / 2, half = (x2 - x1) / 2 + OVER, H = half * pitch, z = EAVE, t = 0.374 * Math.hypot(1, pitch), s = t - 0.06, yf = edge;
-  const a = [m - half, z], r = [m, z + H], b = [m + half, z];
-  roofing(B, group, [[a[0], yBack - half, a[1]], [a[0], yf, a[1]], [r[0], yf, r[1]], [r[0], yBack, r[1]]]);
-  roofing(B, group, [[r[0], yBack, r[1]], [r[0], yf, r[1]], [b[0], yf, b[1]], [b[0], yBack - half, b[1]]]);
-  roofing(B, group, [[b[0], yBack - half, b[1]], [a[0], yBack - half, a[1]], [r[0], yBack, r[1]]]);
+  const a = [m - half, z], r = [m, z + H], b = [m + half, z], end = over ? yBack - 0.25 : yBack, tail = over ? end : yBack - half;
+  roofing(B, group, [[a[0], tail, a[1]], [a[0], yf, a[1]], [r[0], yf, r[1]], [r[0], end, r[1]]]);
+  roofing(B, group, [[r[0], end, r[1]], [r[0], yf, r[1]], [b[0], yf, b[1]], [b[0], tail, b[1]]]);
+  if (over) backGable(B, group, m, r[1], over, yBack, end, pitch, t, face); else roofing(B, group, [[b[0], tail, b[1]], [a[0], tail, a[1]], [r[0], end, r[1]]]);
   // The undersides and the edge boards stop level with the bottom of the returns, which a steep roof would pass.
   for (const [e, d] of [[a[0], 1], [b[0], -1]]) {
     const base = PLATE2 - 0.02, foot = (deep) => { const cut = Math.max(0, (base + deep - z) / pitch); return [e + d * cut, z + cut * pitch - deep]; }, [ux, uz] = foot(s), [bx, bz] = foot(t);
-    facing(B, group, 'dormerTrim', [[r[0], yBack, r[1] - s], [r[0], yf, r[1] - s], [ux, yf, uz], [ux, yBack, uz]], DOWN);
+    facing(B, group, 'dormerTrim', [[r[0], end, r[1] - s], [r[0], yf, r[1] - s], [ux, yf, uz], [ux, end, uz]], DOWN);
     facing(B, group, 'dormerTrim', [[e, yf, bz], [bx, yf, bz], [r[0], yf, r[1] - t], [r[0], yf, r[1]], [e, yf, z]], [0, 1, 0]);
   }
   const low = PLATE2 - 0.03, top = z + H - 0.2 * pitch - 0.3, wide = (x2 - x1) / 2, foot = top - wide * pitch; // the wall goes up behind the edge boards
@@ -101,17 +101,27 @@ function frontGable(B, group, [x1, x2], wall, edge, yBack, pitch, face) {
   }
 }
 
+// The upright back of a front gable, from the ridge behind it at height `over` up to its own at `top`: a wall at `y`, edge boards at `end`, and a window as big as the wall allows.
+function backGable(B, group, m, top, over, y, end, pitch, t, face) {
+  const low = over - 0.2, rise = top - over, out = (z) => Math.max(0, (z - low) / pitch), w = out(top - t + 0.1);
+  if (w) facing(B, group, face, [[m - w, y, low], [m + w, y, low], [m, y, top - t + 0.1]], [0, -1, 0]);
+  for (const d of [-1, 1]) facing(B, group, 'dormerTrim', [[m + d * out(top), end, low], [m, end, top], [m, end, Math.max(low, top - t)], [m + d * out(top - t), end, low]], [0, -1, 0]);
+  const half = Math.min(0.5, rise * 0.15), z = over + rise * 0.07, e = Math.min(0.087, half * 0.3), box = (mat, x1, x2, z1, z2, d) => B.box(group, mat, m + x1, m + x2, y - d, y + 0.02, z + z1, z + z2);
+  if (half < 0.2) return;
+  box('glass', -half, half, 0, 2 * half, 0.02); box('frame', -half, half, 0, e, 0.07); box('frame', -half, half, 2 * half - e, 2 * half, 0.07); for (const x of [-half, half - e]) box('frame', x, x + e, e, 2 * half - e, 0.07);
+}
+
 // Returns the ridge's height. The slopes always rise 7 in 12, as drawn. When that would pass `maxHeight`, they stop short and a gentle 3 in 12 top carries on to a ridge at the maximum. `dormerAngle` is for the front gables alone, and `rightAngle` for the one over the garage side.
 export function roof(B, P, o, dormerAngle, maxHeight, rightAngle) {
   const WING = wing(P.push), steep = 7 / 12, run = (MAIN.y[1] - MAIN.y[0]) / 2, rise = maxHeight + GRADE - EAVE, gentle = 3 / 12;
   const cap = gentle / steep, knee = run * steep <= rise ? Infinity : (rise - run * gentle) / (1 - cap), height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap;
   const inward = (h) => (h <= knee ? h / steep : (knee + (h - knee) / cap) / steep); // how far in from the eaves the roof is that high
-  // The front gables rise at the chosen angles, and stop at the top of the main roof. A ridge runs back until the roof behind it is that high. The one over the garage can pass the ridge behind it, and then ends there in a hip.
+  // The front gables rise at the chosen angles, and stop at the top of the main roof. A ridge runs back until the roof behind it is that high. The one over the garage can pass the ridge behind it, and then ends there upright.
   const bays = (o.noDormers ? [] : [[P.bay4, MAIN], [P.bay3, MAIN], [P.bay5, WING]]).map(([bay, { y, walls }], i) => {
-    const half = (bay[1] - bay[0]) / 2 + OVER, slope = Math.min(Math.tan(((i < 2 ? dormerAngle : rightAngle) * Math.PI) / 180), height(run) / half); return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: y[1] - Math.min(inward(half * slope), (y[1] - y[0]) / 2) };
+    const deep = (y[1] - y[0]) / 2, half = (bay[1] - bay[0]) / 2 + OVER, slope = Math.min(Math.tan(((i < 2 ? dormerAngle : rightAngle) * Math.PI) / 180), height(run) / half); return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: y[1] - Math.min(inward(half * slope), deep), over: half * slope > height(deep) + 0.02 && EAVE + height(deep) };
   });
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
-  B.section('roof', [dormerAngle, rightAngle, maxHeight, o.roofing, faces, P.push], () => { gabled(B, WING, { height, bend: knee / steep, steep, bays }); bays.forEach(({ bay, front, edge, back, slope }, i) => frontGable(B, 'roof', bay, front, edge + 0.004, back, slope, faces[i])); });
+  B.section('roof', [dormerAngle, rightAngle, maxHeight, o.roofing, faces, P.push], () => { gabled(B, WING, { height, bend: knee / steep, steep, bays }); bays.forEach(({ bay, front, edge, back, slope, over }, i) => frontGable(B, 'roof', bay, front, edge + 0.004, back, slope, faces[i], over)); });
   dormers(B, bays, o.dormer, { ov: OVER, deck: o.deck });
   return EAVE + height(run);
 }

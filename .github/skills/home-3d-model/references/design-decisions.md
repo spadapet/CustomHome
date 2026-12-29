@@ -69,6 +69,8 @@ anything under "Removed or rejected".
   6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own facing, which the owner found missing there. Windows are centered in them.
   The narrow window (`pane`) is 11" by 30" with its frame, measured from the front elevation, and higher over the garage. The owner calls these vents
   and asked for them as drawn, so his saved designs use it instead of the arched `vent`. `louver` is the same size with slats.
+  Where the garage one passes the ridge behind it, its back is an upright gable at that ridge, with edge boards and a small square window, as the
+  rear and side elevations show. The owner pointed this out; it was a sloped hip before.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
   that never need repainting, so the "No repainting" groups use only stone, brick,

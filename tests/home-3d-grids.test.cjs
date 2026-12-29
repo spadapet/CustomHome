@@ -47,6 +47,19 @@ test('Without dormers the front is brick with the same windows, and the roof cov
   assert.deepEqual(look(false), drawn);
 });
 
+test('A garage side dormer that passes the ridge behind it ends there in an upright wall with a small square window', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update(defaults(), 53, 38); const ridge = (10.5 - house.plan.push + 33.83) / 2;
+  const box = (name, near) => { const b = new THREE.Box3(); for (const m of house.groups.roof.children.filter(m => m.name === name)) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) if (Math.abs(p.getZ(i) + 26 - ridge) < near) b.expandByPoint(new THREE.Vector3().fromBufferAttribute(p, i)); } return b; };
+  for (const [angle, height] of [[53, 38], [60, 38], [53, 30]]) {
+    house.update({ ...defaults() }, 53, height, angle);
+    const wall = box('roof: gable', 0.01), glass = box('roof: glass', 0.1).getSize(new THREE.Vector3());
+    assert.ok(!wall.isEmpty() && wall.max.y - wall.min.y > 1, `a wall at ${angle} degrees`); assert.ok(glass.x > 0.4 && Math.abs(glass.x - glass.y) < 0.001, 'a square window');
+  }
+  house.update({ ...defaults() }, 53, 38, 45); assert.ok(box('roof: gable', 0.01).isEmpty()); assert.ok(box('roof: glass', 0.1).isEmpty(), 'nothing to close at 45 degrees');
+});
+
 test('Only the lower half of the master bath window is frosted, as drawn or taller', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

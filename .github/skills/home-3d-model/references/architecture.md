@@ -100,7 +100,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   the three front ones and their valleys.
 - Low roofs: `porch`, `shed` (garage), `hipped` (rear and `diningRoof`) and `deck`.
 - `dormerAngle` is the slope of the three front gables only, up to the top of the main roof. With `rightDormer` on, the laundry one has `rightAngle` instead. Past 45 degrees the laundry one tops the wing's ridge and
-  ends there in a hip. An angle or height change
+  ends there upright (`backGable`). An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do
   not redraw. The porch, garage, dining room and other low roofs keep their own

@@ -678,7 +678,8 @@ each end. The sizes are those of the roof's edges:
 
 They rise 16:12 (53°), or at the angle chosen in the panel, which changes these three and not the main roof. The garage one can have
 an angle of its own. Past 45° the garage one
-rises above the ridge behind it and slopes down to it at the back. Eaves reach out 1 ft.
+rises above the ridge behind it. It ends there in an upright gable facing the rear, in the same stone and edge boards, with a small square window
+that grows with the gable, up to 12". Eaves reach out 1 ft.
 Each has two windows side by side, centered. By default the walls are smooth cut stone, with a narrow window near the
 top, as drawn: 11" by 30" with its frame, one bar down the middle and one across near the top. The one over the garage sits higher. Section 20 lists the other walls and decorations.
 
