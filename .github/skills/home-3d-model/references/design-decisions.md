@@ -379,8 +379,8 @@ grids and the tall master bath window.
   The beams keep their own wood when the front door color changes.
 - **Storage boxes:** the garage had about 15, and the owner said that is far too many. There are four, all clear with white lids: two on the bike shelves and two over the tools. Don't add more.
 - **Garage:** workbench in the left corner in front of the BMW, with nothing else along that wall: the owner found it too busy to work there. The lawn mower and
-  a 24" snow blower stand in front of the truck, and the rakes and snow shovel hang on the left wall of the back storage, so that the floor below the small grocery door is clear. Keep the way
-  to the mud room door clear. The shop vac and the leaf blower are by the side door. The rackets, bat, two mitts and baskets of tennis balls and baseballs, and the car
+  a 24" snow blower stand one behind the other in the back corner, as the owner asked after having them in front of the truck; he is fine with them in front of the small grocery door. The mower faces the wall, so the door still
+  opens, over its deck. The rakes and snow shovel hang on the wall beside them. Keep the way to the mud room door clear. The shop vac and the leaf blower are by the side door. The rackets, bat, two mitts and baskets of tennis balls and baseballs, and the car
   washing things, were on the wall around that door, and the owner had them moved to the pegboard (`gear.js`). Five bikes on the floor of the back storage, two
   adult and three teenager size, none hung. Asked for later: high shelves above them, three 16"
   deep on the back wall, the lowest 5 ft up, with camping

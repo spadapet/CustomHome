@@ -148,11 +148,11 @@ function garage(F, spot) {
     s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); benchTools(s);
   }
-  // Only yard tools hang on the left wall of the back storage, so the way to the raised door for groceries stays clear. The mower and the snow blower stand in front of the truck, clear of the side door and of the way to the mud room.
-  mower(spot(49.55, 23.5, FRONT, g)); shopVac(spot(54.2, 16.65, LEFT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
+  // The mower and the snow blower stand one behind the other in the back corner, in front of the door for groceries. The mower faces the wall, so that door opens over its deck and just clears its handle.
+  mower(spot(48.1, 11.15, REAR, g)); shopVac(spot(54.2, 16.65, LEFT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
   [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i, 12.17, i % 2 ? FRONT : REAR, g), k, c));
-  snowBlower(spot(52.83, 23.25, RIGHT, g));
+  snowBlower(spot(48.1, 15.1, REAR, g));
 }
 
 // Points are [across, along, up from the tires], for a bike 5'-9" long.

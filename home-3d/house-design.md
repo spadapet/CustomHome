@@ -744,8 +744,8 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
   in, about 1 ft inside the doors.
 - Only four storage boxes, clear with white lids: two on the bike shelves and two over the tools.
-- Workbench alone in the rear left corner. The mower and the snow blower stand side by side in front of the truck, y 21.9 to 24.9. Rakes and a snow shovel hang on the left wall of the back storage. On its right wall: the side door, the shop vac and the leaf blower.
-  The floor below the small grocery door stays clear. Five bikes stand to the right of it, 1 ft apart, with three 16" shelves over them at 5.1, 6.7 and 8.3 ft: the lower two 5 ft long, x 50 to 55, and the top one 8 ft, passing over the grocery door.
+- Workbench alone in the rear left corner. The mower and the snow blower stand one behind the other in the rear left corner of the back storage, facing the rear, in front of the small grocery door. The door opens over the mower's deck. Rakes and a snow shovel hang on the left wall of the back storage. On its right wall: the side door, the shop vac and the leaf blower.
+  Five bikes stand to the right of them, 1 ft apart, with three 16" shelves over them at 5.1, 6.7 and 8.3 ft: the lower two 5 ft long, x 50 to 55, and the top one 8 ft, passing over the grocery door.
 - Left wall beside the BMW: five 4 by 4 ft pegboards from 2.2 to 6.2 ft, two 16" shelves at 6.65 and 8.15 ft. From the garage door: car washing bottles, towels, buckets and brush; rackets, bat, mitts, tennis balls and baseballs; then one of each tool. The floor there stays clear.
 - Bike helmets: five, on hooks on a 5 ft rail 4'-9" above the garage floor, under the lowest shelf over the bikes.
 - EV charger inside, on the pillar between the garage doors.
@@ -1095,7 +1095,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Workbench with a pegboard | 32.62 to 38.62 | 22.43 to 24.42 | -1.9 to 4.6 | front |  |
-| Lawn mower | 48.51 to 50.59 | 21.88 to 24.88 | -1.9 to 1.86 | front |  |
+| Lawn mower | 47.06 to 49.14 | 9.77 to 12.77 | -1.9 to 1.86 | rear |  |
 | Shop vac | 53.04 to 54.92 | 15.95 to 17.67 | -1.9 to 0.55 | left |  |
 | Hanging rail with rakes and a snow shovel | 46.26 to 46.75 | 14.3 to 18.06 | -0.4 to 5.62 | right |  |
 | Leaf blower, hung up | 54.18 to 55.07 | 16.3 to 17 | 0.7 to 4 | left |  |
@@ -1104,7 +1104,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bike, adult | 51.38 to 53.02 | 9.3 to 15.04 | -1.91 to 1.25 | rear |  |
 | Bike, teenager | 50.46 to 51.94 | 9.59 to 14.75 | -1.91 to 0.94 | front |  |
 | Bike, teenager | 49.46 to 50.94 | 9.59 to 14.75 | -1.91 to 0.94 | rear |  |
-| Snow blower | 50.62 to 54.97 | 22.18 to 24.32 | -1.9 to 1.36 | right |  |
+| Snow blower | 47.03 to 49.17 | 12.96 to 17.31 | -1.9 to 1.36 | rear |  |
 | Five pegboards with tools, sports and car washing things, and two shelves over them | 32.59 to 33.91 | 24.62 to 44.62 | 0.3 to 7.26 | right |  |
 | Two high shelves over the bikes, with a rail of helmet hooks | 50 to 55 | 9.25 to 10.61 | 1.9 to 5.65 | front |  |
 | Top shelf, over the bikes and the grocery door | 47 to 55 | 9.25 to 10.58 | 5.55 to 7.99 | front |  |
