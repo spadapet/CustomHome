@@ -134,12 +134,12 @@ section 22, and his furniture moves below them. In words:
 
 - **Rooms:** the walls are the drawn ones. The master bath's window is as tall as the bedroom's.
 - **Kitchen:** apron sink.
-- **Front:** porch level with the front door, porch and steps in aggregate on a stone base, walk around the porch.
-- **Dormers:** 54°, the right one 45°, faced with smooth stone blocks in Almond, with the drawn narrow window near the top and Craftsman windows. No part of the roof is over 38 ft above the grass.
+- **Front:** porch 6" below the front door as drawn, porch and steps in aggregate on a stone base, walk around the porch.
+- **Dormers:** all three 53° as drawn, faced with smooth stone blocks in Almond, with a narrow slatted vent near the top and Craftsman windows. No part of the roof is over 38 ft above the grass.
 - **Outside colors:** White oak brick, Charcoal brown shingles, Warm white roof trim, Dark bronze window frames inside and out, stone porch columns, Warm gray walks, a Navy
   arched front door and Ivory plank garage doors. Grids in the windows.
 - **Inside:** Accessible Beige SW 7036 walls, Natural oak cabinets with fluted pulls, Golden oak floor in 7.5" boards, fireplace in honey stacked stone with an oak mantel.
-- **Off:** deeper dining room, lower stair window, deck above the garage, undermount sink.
+- **Off:** porch level with the front door, deeper dining room, lower stair window, deck above the garage, undermount sink.
 
 <!-- data:custom -->
 
@@ -877,6 +877,7 @@ These pieces are not in the tables of section 18.
 - **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.97), turned toward the rear and a bit to the right, and one at (8.55, 15.97), toward the
   rear and a bit to the left.
 - **Lamp table** at the couch's open end, (14.93, 17.9), 1.44 ft across.
+- The page opens without the swivel chairs and the lamp table, because the owner took them out (section 22).
 - No rug here or in any other room, and no coffee table.
 - **Christmas tree** with an angel, 7'-6", in the rear left corner at (2.78, 2.78).
 - **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86).
@@ -1672,7 +1673,7 @@ other saved designs keep their colors and choices on the new house. The owner ca
 
 | Design | Settings that differ from the defaults |
 | --- | --- |
-| Custom home | dormerAngle = 54; rightDormer = true; rightAngle = 45; maxHeight = 38; options.dormer.gable = slabs; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.frameIn = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.roofTrim = Warm white; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.twoTone = true; options.siding = brick; options.roofing = shingles; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = sill; options.columnStyle = stone; options.columnSize = regular; options.lightStyle = lantern; options.fireplace = ledge; options.numberPlace = garage; options.grids = true; options.dining = false; options.stairWindow = false; options.bathWindow = true; options.wrapWalk = true; options.flushPorch = true; options.deck = false; options.undermount = false |
+| Custom home | dormerAngle = 53; rightDormer = true; rightAngle = 53; maxHeight = 38; options.dormer.gable = slabs; options.dormer.decor = louver; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.frameIn = White; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.roofTrim = Warm white; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.twoTone = false; options.siding = brick; options.roofing = shingles; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = sill; options.columnStyle = stone; options.columnSize = regular; options.lightStyle = lantern; options.floorTile = square; options.tileGuest = same; options.tileMud = same; options.tileMaster = same; options.tileBath2 = same; options.tileBath3 = same; options.tileBath4 = same; options.tileLaundry = same; options.tileBasement = same; options.fireplace = ledge; options.chandelier = shades; options.numberPlace = garage; options.grids = true; options.dining = false; options.stairWindow = false; options.bathWindow = true; options.plainFront = false; options.noDormers = false; options.wrapWalk = true; options.flushPorch = false; options.deck = false; options.undermount = false |
 | Navy door | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Almond; dormerColors.gable.stone = Almond; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = White oak; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = groove; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.deck = true; options.undermount = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
 | Stone dormers | dormerAngle = 56; maxHeight = 38; options.dormer.gable = field; options.dormer.decor = round; options.dormer.window = keystone; options.dormer.walls = field; dormerColors.walls.stone = Warm gray blend; dormerColors.gable.stone = Warm gray blend; dormerColors.gable.slate = Bright white; dormerColors.trim = Limestone; colors.brick = Mushroom; colors.entry = Natural pine; colors.garage = Natural pine; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Pewter gray; colors.walk = Limestone; colors.columns = Suits the style; colors.walls = Natural Linen SW 9109; colors.cabinets = Chestnut; colors.floor = Chestnut; floorWidth = 6; options.hardware = ring; options.frontDoor = strapped; options.garageDoor = herringbone; options.windowTrim = joints; options.columnStyle = stone; options.fireplace = ledge; options.dining = false; options.wrapWalk = true; options.deck = false; options.undermount = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
 | Gray bricks | dormerAngle = 54; maxHeight = 38; options.dormer.gable = slabs; options.dormer.window = craftsman; options.dormer.walls = slabs; dormerColors.walls.paint = Soft white; dormerColors.gable.wood = Honey oak; dormerColors.walls.stone = Soft white; dormerColors.gable.stone = Soft white; dormerColors.trim = Cream; dormerColors.shutters = Walnut; colors.brick = Taupe gray; colors.entry = Navy; colors.garage = Ivory; colors.frame = Dark bronze; colors.windowTrim = Suits the style; colors.shingle = Charcoal brown; colors.walk = Warm gray; colors.columns = Ivory; colors.walls = Accessible Beige SW 7036; colors.cabinets = Natural oak; colors.floor = Golden oak; floorWidth = 7.5; options.hardware = fluted; options.frontDoor = arched; options.garageDoor = planks; options.windowTrim = lintel; options.columnStyle = brick; options.fireplace = ledge; options.dining = true; options.wrapWalk = true; options.deck = true; options.undermount = false; options.flushPorch = true; options.grids = false; options.bathWindow = true |
@@ -1803,6 +1804,9 @@ From the spots in the furniture tables of this file, with the options of "Custom
 | library/sofa1 | 77" | -33.3" | 90° |
 | library/standingDesk1 | -52.1" | 0.6" |  |
 | loft/swivel2 | removed |  |  |
+| rug and chairs/swivel1 | removed |  |  |
+| rug and chairs/swivel2 | removed |  |  |
+| sofa/side1 | removed |  |  |
 
 <!-- /data -->
 
@@ -1907,5 +1911,5 @@ such as `1228-1`, so give each set the date of its drawings; plain numbers belon
 | 3 | Another, lower stair window, or this one moved down for the landing | As drawn. The `stairWindow` option moves it down |
 | 4 | Should the office's side window have the row of small panes on top, or match the window to its left? | As drawn, with them |
 
-The 24 comments on the 12.27.26 drawings are all done and off the page. The model differs from two of them, both later choices of his: the mud room shelves are 18" inside instead of 21", for his wire
-baskets, and Custom home's front gables are at 54°, the right one at 45°, instead of 16:12 (53°).
+The 24 comments on the 12.27.26 drawings are all done and off the page. The model differs from one of them, a later choice of his: the mud room shelves are 18" inside instead of 21", for his wire
+baskets.

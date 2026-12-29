@@ -51,7 +51,7 @@ anything under "Removed or rejected".
 - **Roof:** as drawn: 7:12 (30 degrees), ridges from side to side with a gable at each end, 37'-7" to the top, and a lower ridge over
   the garage side. Its angle is fixed: the owner wants the angle slider
   to change the front gables (he calls them dormers) and never the main roof, in the ready-made designs too. Sliders: dormers 20 to 60 degrees, from the
-  drawn 53 (16:12), and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: `rightDormer`, off as drawn and on in "Custom home", where the right one is 45 and the others 54. Its slider starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
+  drawn 53 (16:12), and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: `rightDormer`, off as drawn. It is on in "Custom home", but since December 29, 2026 all three are 53 there. Its slider starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
   a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
   have one slope. The dining room and patio share one roof, held at the patio's corner by a plain 5" post on a pad, as drawn; he had asked for the smallest possible one.
@@ -65,7 +65,7 @@ anything under "Removed or rejected".
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, smooth cut stone with a narrow window near the top, as drawn. Their walls stand out
   6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own facing, which the owner found missing there. Windows are centered in them.
   The narrow window (`pane`) is 11" by 30" with its frame, measured from the front elevation, and higher over the garage. The owner calls these vents
-  and asked for them as drawn, so his saved designs use it instead of the arched `vent`. `louver` is the same size with slats.
+  and asked for them as drawn, so his older saved designs use it instead of the arched `vent`. `louver` is the same size with slats, and Custom home uses it since December 29, 2026.
   Where the garage one passes the ridge behind it, its back is an upright gable at that ridge, with edge boards and a small square window, as the
   rear and side elevations show. The owner pointed this out; it was a sloped hip before.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower
@@ -110,7 +110,7 @@ anything under "Removed or rejected".
 - **Front steps:** they stand out from the porch between the middle columns, two 12" treads and three equal risers, about 9'-4" wide as the plan draws them, and the walk to them is as wide. The owner once drew them as narrow as the door and had an option that set them into the porch;
   with the 12.28.26 set he said to keep the drawn ones and delete that. The flat elevations leave them out.
 - **Front porch height:** 6" below the front door, as drawn. The owner called an earlier sill, 3 1/2" up, a trip hazard, so the `flushPorch` option keeps his level one,
-  1/2" below the sill with a metal threshold in between.
+  1/2" below the sill with a metal threshold in between. Custom home had it on until December 29, 2026; now it is as drawn there too.
 - **Porch floors:** exposed aggregate concrete with cut joints, as in the owner's photo of a driveway, on top of the front porch, on its steps and on the whole back patio with its
   steps. The front steps were pavers until the owner asked for them to match the porch. It has the color of the pavers, as he asked after seeing it gray, and one setting colors both. The paths stay pavers right up to it. The front porch's base is stone, like the base of the house. It had an option for aggregate, which the owner
   used for a while and then removed. `poured` in `house.js` draws it with its joints; on the front porch one is in the middle of the front door (`CUTS`).
@@ -239,6 +239,7 @@ anything under "Removed or rejected".
 
 The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
 the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home has the tall master bath window, and the right dormer's own angle on. Its walls are now the same as Blueprint's.
+On December 29, 2026 he asked again for "LilaFav1" as he had it then: all dormers 53, slatted vents, the porch 6" down as drawn, and no swivel chairs or lamp table in the family room.
 
 Colors as drawn: brick Sand, front gables cut stone, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
