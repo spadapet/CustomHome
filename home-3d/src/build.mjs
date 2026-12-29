@@ -10,4 +10,4 @@ const js = r.outputFiles[0].text.replaceAll('</script', '<\\/script');
 writeFileSync(at('../index.html'), readFileSync(at('./template.html'), 'utf8').replace('/*BUNDLE*/', () => js));
 console.log('Wrote index.html', Math.round(js.length / 1024), 'KB');
 writeDesign(); // the tables of house-design.md
-writePlans(); // the drawings on the site's Floor plan page
+writePlans(); // the drawings on the site's home page

@@ -8,10 +8,10 @@ const { pathToFileURL } = require('node:url');
 const root = path.resolve(__dirname, '..');
 const notesDirectory = path.join(root, 'docs', 'page-notes');
 const archives = fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'));
-const sitePages = ['appliances', 'elevations', 'floor-plan', 'index'];
+const sitePages = ['appliances', 'elevations', 'index'];
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('the site keeps only Home, Floor plan, Appliances and Elevations, while every requirement note stays', () => {
+test('the site keeps only Home, Appliances and Elevations, while every requirement note stays', () => {
   assert.equal(archives.length, 26);
   assert.deepEqual(fs.readdirSync(root).filter(file => file.endsWith('.html') && read(file).includes('class="sidebar"')).sort(), sitePages.map(key => `${key}.html`).sort());
   for (const archive of archives) {
@@ -25,24 +25,19 @@ test('menus list exactly the remaining pages', () => {
   for (const key of sitePages) {
     const source = read(`${key}.html`);
     const menus = [...source.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)].map(menu => [...menu[1].matchAll(/href="([^"]+)"/g)].map(link => link[1]));
-    assert.deepEqual(menus, Array(2).fill(['index.html', 'floor-plan.html', 'appliances.html', 'elevations.html']), `${key}: phone and desktop menus`);
+    assert.deepEqual(menus, Array(2).fill(['index.html', 'appliances.html', 'elevations.html']), `${key}: phone and desktop menus`);
     assert.doesNotMatch(source, /nav-group|side-title/, `${key}: one plain list without section titles`);
   }
 });
 
-test('home page holds only the 3D link and the front elevation', () => {
+test('home page shows the 3D link and picture, then the first floor, second floor, basement and front elevation drawing', () => {
   const article = read('index.html').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  assert.equal(article.replace(/<[^>]+>/g, '').trim(), 'Interactive 3D elevation and floor plan');
-  assert.deepEqual([...new Set([...article.matchAll(/href="([^"]+)"/g)].map(link => link[1]))], ['home-3d/index.html']);
-  assert.deepEqual([...article.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(image => image[1]), ['assets/images/home/front-elevation.png']);
-});
-
-test('floor plan page shows the front elevation drawing, then the first floor, second floor and basement', () => {
-  const article = read('floor-plan.html').match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
-  assert.equal(article.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), 'Floor plan Front elevation First floor Second floor Basement');
-  const images = [...article.matchAll(/<img\b[^>]*src="([^"]+)"[^>]*width="(\d+)" height="(\d+)"/g)];
-  assert.deepEqual(images.map(image => path.basename(image[1])), ['front-elevation-blueprint.png', 'floor-plan-first.svg', 'floor-plan-second.svg', 'floor-plan-basement.svg']);
-  for (const [, file, width, height] of images.slice(1)) assert.deepEqual(read(file).match(/viewBox="\S+ \S+ ([^"]+)"/)[1].split(' ').map(value => String(Math.round(value))), [width, height], file);
+  assert.equal(article.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), 'Interactive 3D elevation and floor plan First floor Second floor Basement Front elevation');
+  const images = [...article.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*><img\b[^>]*src="([^"]+)"[^>]*width="(\d+)" height="(\d+)"/g)], [house, ...drawings] = images;
+  assert.deepEqual(house.slice(1, 3), ['home-3d/index.html', 'assets/images/home/front-elevation.png']);
+  assert.deepEqual(drawings.map(image => path.basename(image[2])), ['floor-plan-first.svg', 'floor-plan-second.svg', 'floor-plan-basement.svg', 'front-elevation-blueprint.png']);
+  for (const [, link, file] of drawings) assert.equal(link, file, 'a click opens the drawing at full size');
+  for (const [, , file, width, height] of drawings.slice(0, 3)) assert.deepEqual(read(file).match(/viewBox="\S+ \S+ ([^"]+)"/)[1].split(' ').map(value => String(Math.round(value))), [width, height], file);
 });
 
 test('content pages stay concise, link their notes and retain their anchors', () => {

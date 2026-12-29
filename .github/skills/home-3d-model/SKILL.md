@@ -134,7 +134,7 @@ commit so the next session starts with the truth.
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `mirrors.js` | Mirrors that show the room during a walk |
 | `measure.mjs` | Rooms, windows, doors and sizes read from the model, for `house-design.md` and the tests |
-| `floorplan.mjs` | Draws the three floor plans on the site's `floor-plan.html` |
+| `floorplan.mjs` | Draws the three floor plans on the site's `index.html` |
 | `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
 | `bricks.js` | Estimate of the bricks and dormer stone the choices need |
 | `floortile.js` | Styles of the tile on the floors that aren't hardwood, and the rooms that have it |

@@ -1,4 +1,4 @@
-// Draws the floor plan of each level at the choices the page opens with, as pictures for the site's Floor plan page.
+// Draws the floor plan of each level at the choices the page opens with, as pictures for the site's home page.
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { measure } from './measure.mjs';
@@ -14,8 +14,8 @@ const LEFT = -3, WIDE = 63, VIEW = [[-6.6, 54], [-15.6, 59.6], [-2, 54]]; // the
 // What a room is called on the drawing, and where its name goes when the middle of the label in the 3D model is taken by furniture.
 const NAMES = { 'Prep kitchen and pantry': 'Pantry / prep', 'Dining area': 'Dining', 'Guest room closet': 'Closet', 'Guest washer and dryer': 'Laundry', 'Foyer and hall': 'Foyer', 'Powder room': 'Powder', 'Coat closet': 'Closet', 'Storage closet': 'Closet', 'Bedroom 2 closet': 'Closet', 'Bedroom 3 closet': 'Closet', 'Bedroom 4 closet': 'Closet', 'Bedroom 5 closet': 'Closet', 'Linen closet': 'Linen', 'Closet under the stairs': 'Closet', 'Storage and furnace room': 'Storage', 'Mechanical room': 'Mech' };
 const SPOTS = {
-  'Family room': [7.2, 11.4], 'Dining area': [23.1, 4.6], Kitchen: [33.2, 17.6], 'Prep kitchen and pantry': [47, 5], 'Mud room': [41.4, 14.2], 'Kids study': [25, 21.6], 'Guest bath': [26, 32.7], 'Guest room': [28.6, 41.2], 'Guest room closet': [28.6, 36.05], Library: [8.2, 45.4], 'Foyer and hall': [16.6, 45], 'Powder room': [2.8, 36.6], 'Coat closet': [10.5, 32.7], Garage: [44.4, 23.6],
-  'Master bedroom': [12.4, 8.5], 'Master bath': [22.6, 9.3], 'Master closet': [32.3, 7.2], 'Storage closet': [30.55, 16.6], Loft: [32.4, 21], 'Bedroom 2': [46.3, 18], 'Bath 2': [51.4, 14.9], 'Bedroom 2 closet': [51.8, 23.6], Laundry: [43.6, 30], 'Mechanical room': [52.5, 31.2], 'Bedroom 3': [25.3, 43.4], 'Bedroom 4': [8, 40.6], 'Bath 3': [28.6, 36.2], 'Bath 4': [4, 35.1], 'Linen closet': [11.87, 34.4], 'Bedroom 4 closet': [16.35, 42.35], 'Bedroom 3 closet': [16.4, 48],
+  'Family room': [7.2, 11.4], 'Dining area': [23.1, 4.6], Kitchen: [33.2, 17.6], 'Prep kitchen and pantry': [47, 5], 'Mud room': [41.4, 14.2], 'Kids study': [25, 21.6], 'Guest bath': [26, 32.7], 'Guest room': [28.6, 40.85], 'Guest room closet': [28.6, 36.05], Library: [8.2, 45.4], 'Foyer and hall': [16.6, 45], 'Powder room': [2.7, 36.6], 'Coat closet': [10.5, 32.7], Garage: [44.4, 23.6],
+  'Master bedroom': [12.4, 8.5], 'Master bath': [22.6, 9.3], 'Master closet': [32.3, 7.2], 'Storage closet': [30.55, 16.6], Loft: [32.4, 21], 'Bedroom 2': [46.3, 18], 'Bath 2': [51.7, 13.6], 'Bedroom 2 closet': [51.9, 23.6], Laundry: [43.6, 30], 'Mechanical room': [52.5, 31.2], 'Bedroom 3': [25.5, 43.4], 'Bedroom 4': [8, 40.6], 'Bath 3': [28.6, 36.2], 'Bath 4': [4, 35.1], 'Linen closet': [11.87, 34.4], 'Bedroom 4 closet': [16.35, 42.35], 'Bedroom 3 closet': [16.4, 48],
   'Rec room': [20.4, 21.5], 'Game area': [18.7, 1.9], 'Bedroom 5': [38.8, 13], 'Bedroom 5 closet': [38.8, 19.4], 'Bath 5': [4, 35.3], 'Closet under the stairs': [4.2, 28.9], 'Storage and furnace room': [13, 45.6],
 };
 
@@ -121,7 +121,7 @@ function furniture(m, level) {
 const shower = (x1, y1, x2, y2, glass) => { const [x, y] = [(x1 + x2) / 2, (y1 + y2) / 2]; return rect(x1, y1, x2, y2, WATER, { stroke: LINE }) + [[x1, y1], [x2, y1], [x1, y2], [x2, y2]].map(([u, v]) => line(u, v, x, y, '#c3d3d9')).join('') + oval(x, y, 0.16) + glass.map((g) => line(...g, GLASS, { 'stroke-width': 3 })).join(''); };
 const bike = (x, y) => piece(x - 0.09, y, x + 0.09, y + 2.2, PAPER, 0.09) + piece(x - 0.09, y + 3.1, x + 0.09, y + 5.3, PAPER, 0.09) + line(x, y + 1.1, x, y + 4.2, LINE, { 'stroke-width': 2 }) + line(x - 0.42, y + 1.5, x + 0.42, y + 1.5, LINE, { 'stroke-width': 1.6 }) + oval(x, y + 3.4, 0.14, 0.32, SHELF);
 const stool = (x, y) => oval(x, y, 0.62, 0.62, SOFT) + tag('path', { d: `M${n(x - 0.35)} ${n(y - 0.5)}A${n(0.62)} ${n(0.62)} 0 0 0 ${n(x - 0.35)} ${n(y + 0.5)}`, stroke: LINE, 'stroke-width': 3 });
-const table = (x, y, r = 0.72) => oval(x, y, r, r, SHELF) + oval(x, y, 0.34), counter = (...at) => piece(...at, PAPER, 0), door = (x1, y1, x2, y2, name) => counter(x1, y1, x2, y2) + words((x1 + x2) / 2, (y1 + y2) / 2 + 0.17, name, 10, { fill: '#59636a' });
+const table = (x, y, r = 0.72) => oval(x, y, r, r, SHELF) + oval(x, y, 0.34), counter = (...at) => piece(...at, PAPER, 0), door = (x1, y1, x2, y2, name) => counter(x1, y1, x2, y2) + words((x1 + x2) / 2, (y1 + y2) / 2 + 0.17, name, 14, { fill: '#59636a' });
 const car = (x, tail, long, wide, pickup) => { const w = wide / 2, y = tail - long; return tag('g', { stroke: FAINT }, tag('path', { d: `M${n(x - w)} ${n(y + 1.7)}Q${n(x - w + 0.1)} ${n(y)} ${n(x)} ${n(y)}T${n(x + w)} ${n(y + 1.7)}V${n(tail - 0.7)}Q${n(x + w)} ${n(tail)} ${n(x + w - 0.8)} ${n(tail)}H${n(x - w + 0.8)}Q${n(x - w)} ${n(tail)} ${n(x - w)} ${n(tail - 0.7)}Z`, fill: '#f8f8f7' })
   + tag('path', { d: `M${n(x - w + 0.35)} ${n(y + 5.2)}Q${n(x)} ${n(y + 4.2)} ${n(x + w - 0.35)} ${n(y + 5.2)}L${n(x + w - 0.75)} ${n(y + 6.9)}Q${n(x)} ${n(y + 6.3)} ${n(x - w + 0.75)} ${n(y + 6.9)}Z`, fill: '#e6eaec' })
   + (pickup ? rect(x - w + 0.45, y + 13.4, x + w - 0.45, tail - 0.4, '#efefee') + rect(x - w + 0.7, y + 12.2, x + w - 0.7, y + 13, '#e6eaec') : tag('path', { d: `M${n(x - w + 0.75)} ${n(tail - 4.2)}H${n(x + w - 0.75)}L${n(x + w - 0.45)} ${n(tail - 2.3)}Q${n(x)} ${n(tail - 1.9)} ${n(x - w + 0.45)} ${n(tail - 2.3)}Z`, fill: '#e6eaec' }))
@@ -130,10 +130,10 @@ const car = (x, tail, long, wide, pickup) => { const w = wide / 2, y = tail - lo
 // Stairs. Seven or eight treads on each side of the wall between the flights, and a landing by the outside wall.
 const TREAD = 10 / 12, X0 = 4.91, TOP = 11.58, BACK = [21.91, 26.41], NEAR = [26.74, 31.24];
 function flight([y1, y2], count, from = X0) { return rect(from, y1, from + count * TREAD, y2, PAPER) + [...Array(count + 1)].map((_, i) => line(from + i * TREAD, y1, from + i * TREAD, y2, FAINT)).join(''); }
-const arrow = (points, text, at) => { const [[a, b], [x, y]] = points.slice(-2), l = Math.hypot(x - a, y - b), [u, v] = [(x - a) / l, (y - b) / l], w = 0.17, t = 0.45; return path(points, { stroke: INK, 'stroke-width': 1.3 }) + tag('path', { d: `M${n(x)} ${n(y)}L${n(x - u * t - v * w)} ${n(y - v * t + u * w)}L${n(x - u * t + v * w)} ${n(y - v * t - u * w)}Z`, fill: INK }) + words(...at, text, 11, { 'font-weight': 600, 'letter-spacing': 1 }); };
+const arrow = (points, text, at) => { const [[a, b], [x, y]] = points.slice(-2), l = Math.hypot(x - a, y - b), [u, v] = [(x - a) / l, (y - b) / l], w = 0.17, t = 0.45; return path(points, { stroke: INK, 'stroke-width': 1.3 }) + tag('path', { d: `M${n(x)} ${n(y)}L${n(x - u * t - v * w)} ${n(y - v * t + u * w)}L${n(x - u * t + v * w)} ${n(y - v * t - u * w)}Z`, fill: INK }) + words(...at, text, 15, { 'font-weight': 600, 'letter-spacing': 1 }); };
 const well = () => rect(0.92, 21.91, TOP, 31.24, PAPER), landing = () => line(X0, BACK[0], X0, NEAR[1], FAINT), rail = (...at) => line(...at, INK, { 'stroke-width': 2.4 });
 const STAIRS = [
-  () => rect(0.92, BACK[0], X0, BACK[1], PAPER, { stroke: FAINT, 'stroke-dasharray': '5 4' }) + flight(BACK, 8) + arrow([[TOP + 0.3, 24.16], [3, 24.16]], 'UP', [12.4, 24.34]),
+  () => rect(0.92, BACK[0], X0, BACK[1], PAPER, { stroke: FAINT, 'stroke-dasharray': '5 4' }) + flight(BACK, 8) + arrow([[TOP + 0.3, 24.16], [3, 24.16]], 'UP', [12.7, 24.34]),
   () => well() + landing() + flight(BACK, 8) + flight(NEAR, 8) + rect(X0, 26.41, TOP, 26.74, INK) + arrow([[10.9, 24.16], [3, 24.16], [3, 28.99], [10.4, 28.99]].slice(0, 2), 'UP', [11.4, 24.34].map((v, i) => (i ? v : 12.35))) + arrow([[10.9, 28.99], [3, 28.99]], 'DN', [12.35, 29.17]) + rail(TOP, BACK[0], X0, BACK[0]) + rail(X0, BACK[0], 0.92, BACK[0]),
   () => well() + landing() + flight(BACK, 8) + flight(NEAR, 7) + rail(X0, 26.57, X0 + 7 * TREAD, 26.57) + arrow([[10.2, 28.99], [2.9, 28.99], [2.9, 24.16], [10.6, 24.16]], 'DN', [12.3, 29.17]) + rail(X0 + 7 * TREAD, 26.57, 11.75, 26.57) + rail(11.75, 26.57, 11.75, BACK[0]),
 ];
@@ -179,11 +179,11 @@ function porches() {
   const post = (x, y, r) => rect(x - r, y - r, x + r, y + r, PAPER, { stroke: INK, 'stroke-width': 1.4 }), [a, b] = [13.835, 19.335], pave = (d) => tag('path', { d, fill: '#f3f3f0', stroke: FAINT }), chair = (x, y) => put(x, y, 0, piece(-1.02, 0, 1.02, 2.2, PAPER, 0.15) + piece(-0.7, 0.45, 0.7, 2.1, SOFT, 0.15));
   const front = pave(`M${n(0)} ${n(51.6)}H${n(33)}V${n(57.1)}H${n(0)}Z`) + [57.1, 58.1].map((y) => rect(a, y, b, y + 1, '#f3f3f0', { stroke: FAINT })).join('') + PLACES.map((x) => post(x, COLUMN, 0.72)).join('') + [4.45, 8.15, 24.9, 28.6].map((x) => chair(x, 52.4)).join('') + [6.3, 26.75].map((x) => oval(x, 53.4, 0.6)).join('');
   const rear = pave(`M${n(0)} ${n(0.4)}V${n(-13.77)}H${n(16.01)}V${n(-5)}H${n(15.16)}V${n(0.4)}Z`) + line(0, -6, 15.16, -6, FAINT, { 'stroke-dasharray': '8 5' }) + [0, 1].map((k) => rect(10.17, -1.17 * (k + 1), 15.16, -1.17 * k, '#f3f3f0', { stroke: FAINT })).join('') + post(1, -4.44, 0.33) + oval(6.5, -1.4, 1.2) + [[4.2, 270], [8.8, 90]].map(([x, way]) => put(x + (way === 90 ? 0.9 : -0.9), -1.4, way, DRAW.chair(1.7, 1.7))).join('') + piece(0.75, -13.29, 5.45, -11.26, PAPER, 0.15) + line(1.7, -13.29, 1.7, -11.26) + line(4.5, -13.29, 4.5, -11.26) + piece(13.66, -4.98, 15.03, -3.02, SHELF);
-  return front + rear + words(16.6, 55.2, 'PORCH', 12, { 'letter-spacing': 1.4, fill: '#59636a' }) + words(8.6, -9, 'PATIO', 12, { 'letter-spacing': 1.4, fill: '#59636a' });
+  return front + rear + words(16.6, 55.2, 'PORCH', 16, { 'letter-spacing': 1.4, fill: '#59636a' }) + words(8.6, -9, 'PATIO', 16, { 'letter-spacing': 1.4, fill: '#59636a' });
 }
 
 const label = (r) => {
-  const [x, y] = SPOTS[r.name] ?? [r.plan ? r.plan[0] : 0, 0], big = r.area > 90, size = r.name !== 'Linen closet' && /^\d+'-\d+" x/.test(r.plan ?? '') ? r.plan.replace(' x ', ' × ') : ''; return words(x, y, (NAMES[r.name] ?? r.name).toUpperCase(), big ? 14.5 : 12, { 'font-weight': 600, 'letter-spacing': 1 }) + (size ? words(x, y + (big ? 0.72 : 0.6), size, big ? 12.5 : 10.5, { fill: '#59636a' }) : '');
+  const [x, y] = SPOTS[r.name] ?? [r.plan ? r.plan[0] : 0, 0], big = r.area > 90, size = r.name !== 'Linen closet' && /^\d+'-\d+" x/.test(r.plan ?? '') ? r.plan.replace(' x ', ' × ') : ''; return words(x, y, (NAMES[r.name] ?? r.name).toUpperCase(), big ? 20 : r.name === 'Linen closet' ? 14 : 16, { 'font-weight': 600, 'letter-spacing': 1 }) + (size ? words(x, y + (big ? 0.92 : 0.75), size, big ? 17 : 14, { fill: '#59636a' }) : '');
 };
 
 export function floorplan(level, m = measure()) {
@@ -194,8 +194,8 @@ export function floorplan(level, m = measure()) {
 <defs><pattern id="wood" width="${n(4)}" height="16" patternUnits="userSpaceOnUse"><path fill="#f8f3ea" d="M0 0H96V16H0Z"/><path stroke="#ece3d3" d="M0 .5H96M0 8.5H96M20.5 0V8M68.5 8V16"/></pattern><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#f0f4f5" d="M0 0H24V24H0Z"/><path stroke="#dbe4e7" d="M0 .5H24M.5 0V24"/></pattern></defs>
 <path fill="${PAPER}" d="M${n(LEFT)} ${n(top)}h${w}v${h}h${-w}Z"/>
 ${[level === 1 ? porches() : '', floors(mine), furniture(m, level), FIXED[level](P), STAIRS[level](), walls(P, level, mine)].join('\n')}
-<g fill="${INK}" paint-order="stroke" stroke="${PAPER}" stroke-width="3.5">${mine.filter((r) => NAMES[r.name] || SPOTS[r.name]).map(label).join('')}</g>
-<text x="${n(LEFT + WIDE - 1)}" y="${n(top + 1.1)}" text-anchor="end" font-size="17" fill="#59636a">${area}</text>
+<g fill="${INK}" paint-order="stroke" stroke="${PAPER}" stroke-width="4.5">${mine.filter((r) => NAMES[r.name] || SPOTS[r.name]).map(label).join('')}</g>
+<text x="${n(LEFT + WIDE - 1)}" y="${n(top + 1.1)}" text-anchor="end" font-size="22" fill="#59636a">${area}</text>
 </svg>
 `;
 }

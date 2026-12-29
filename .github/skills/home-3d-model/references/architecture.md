@@ -285,9 +285,9 @@ room without a label needs a line in `MORE`, and an open boundary one in `partsO
 ## Floor plan drawings
 
 `floorplan.mjs` draws `assets/images/plans/floor-plan-first.svg`, `-second.svg` and `-basement.svg` for
-`floor-plan.html` each time `build.mjs` runs, from the house as drawn (`defaults()`). Walls, openings, floors, room
+`index.html` each time `build.mjs` runs, from the house as drawn (`defaults()`). Walls, openings, floors, room
 sizes and every piece of furniture that reports itself come from `measure()`. By hand there, so check them when
-they change: the places of the room names (`SPOTS`), and in `FIXED`, `STAIRS` and `porches` the kitchen,
+they change: the places of the room names (`SPOTS`), which are lettered large because the page shows the plans at about half size, and in `FIXED`, `STAIRS` and `porches` the kitchen,
 family room furniture, stairs, porches, cars, bicycles, basement stations and equipment, and other `spot` pieces.
 A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, or it is left out.
 
