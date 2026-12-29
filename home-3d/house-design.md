@@ -920,7 +920,7 @@ These pieces are not in the tables of section 18.
 
 - **Fireplace** on the left wall, centered at y 11.42, with a 3 ft window on each side, y 3.47 to 6.47 and 16.38 to 19.38. The surround is 7.5 ft wide, stands out to x 2 and goes up to the
   ceiling. Gas opening 4 ft wide, z 0.95 to 2.35. Mantel at 4.05 to 4.5 ft and a 65" TV above it, its bottom at 4.72 ft
-  (3.72 in styles without a mantel). A wall lamp on each side, 4.27 ft from the middle and 5.5 ft up.
+  (3.72 in styles without a mantel). A wall lamp on the far side of each window, 9.42 ft from the middle and 5.5 ft up: behind the tree, and over the end of the piano.
 - **Sectional,** 11'-3" by 7'-8", 3.66 ft deep, mushroom: its back at x 16.08, from y 5.79 to 17.05, facing the fire. The short side runs along
   y 5.79 to 9.45 toward the fireplace, to x 8.42.
 - **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.97), turned toward the rear and a bit to the right, and one at (8.55, 15.97), toward the

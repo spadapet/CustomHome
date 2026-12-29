@@ -86,12 +86,12 @@ export function living(B, P, o) {
     for (let i = 0; i < count; i++) { uv[i * 2] = p[i * 3 + 1] - p[i * 3]; uv[i * 2 + 1] = p[i * 3 + 2]; }
   }
 
-  // Brass wall lights in the strips between the fireplace and the windows.
+  // Brass wall lights on the far side of each window, in the middle of the wall that is left there.
   function sconces() {
     for (const s of [-1, 1]) {
-      const y = c + s * 4.27, z = 5.5; round('brass', WALL, WALL + 0.05, y - 0.13, y + 0.13, z - 0.42, z + 0.42, 0.02);
+      const y = c + s * 9.42, z = 5.5; round('brass', WALL, WALL + 0.05, y - 0.13, y + 0.13, z - 0.42, z + 0.42, 0.02);
       B.beam(G, 'brass', [WALL + 0.04, y, z - 0.2], [WALL + 0.32, y, z - 0.2], 0.05); rod('brass', WALL + 0.32, y, z - 0.24, z + 0.02, 0.035);
-      lathe('shade', WALL + 0.32, y, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('x', WALL + 0.006, [y - 0.5, y + 0.5], [z - 1.6, z + 2.4], [y, z + 0.35], 0.9, 1.9);
+      lathe('shade', WALL + 0.32, y, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('x', WALL + 0.006, [y - 0.9, y + 0.9], [z - 1.6, z + 2.4], [y, z + 0.35], 0.9, 1.9);
     }
   }
 
