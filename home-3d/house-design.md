@@ -182,6 +182,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |  |
 | `stairWindow` | Lower stair window, across both floors | off |  |
 | `bathWindow` | Master bath window as tall as the bedroom's | off |  |
+| `plainFront` | No front windows in the loft and mechanical room | off |  |
 | `deepBed2` | Bedroom 2 and its closet 1 ft deeper | off |  |
 | `flipLaundry` | Laundry on the rear wall, bedroom 2 closet larger | off |  |
 | `wrapWalk` | Walkway around the front porch | on |  |
@@ -208,6 +209,7 @@ What they do beyond the walls in section 9:
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window as tall as the bedroom's, with its sill at 3.16 ft instead of 3.75. The
   lower half is frosted either way.
+- **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
 - **`deepBed2`** moves the second floor's rear wall behind Bedroom 2 and its bath back 1 ft, from y 11.49 to 10.49, over the low rear roof. The bedroom becomes 12'-2" x 13'-9". The bath moves back with the wall and becomes 5'-0" x 9'-0", which makes
   the walk-in closet 5'-0" x 5'-2". The wing's ridge moves 6" back and is 3 1/2" higher; the main ridge, the first floor and the lot coverage stay the same. The second floor gains 18 sq ft.
 - **`flipLaundry`** puts the upstairs laundry's machines, sink and counter on its rear wall, facing the front window. Both of the room's doors move to the front, y 28.86 to 31.86, and open against the front wall. The wall between Bedroom 2's
@@ -684,6 +686,11 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower half frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.16 to 8 (1 unit; cranks open: 1; lower half frosted)
+
+**`plainFront` turned on**
+
+- Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1; front window)
+- Out: Second floor, window at x 51.95 to 54.8 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; fixed; front window)
 
 **`deepBed2` turned on**
 

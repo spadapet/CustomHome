@@ -92,7 +92,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, deepBed2, flipLaundry, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
+- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, plainFront, deepBed2, flipLaundry, wrapWalk, flushPorch, insetSteps, pebblePorch, lowPatio, deck,
   noSpouts, undermount, fridgePair, guestSuite, guestLong, sideEgress, recEgress. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
   One with `needs` is grayed out while that other option is off, and `buildPlan` ignores it then.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.

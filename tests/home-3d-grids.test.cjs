@@ -27,6 +27,13 @@ test('The window grid option adds bars to the windows upstairs and downstairs an
   assert.deepEqual(size(false), plain);
 });
 
+test('The loft and mechanical room can go without their front windows, and the loft keeps its door to the deck', options, async () => {
+  const [{ buildPlan }, { defaults }] = await Promise.all(['plan.js', 'house.js'].map(load));
+  const plan = chosen => buildPlan({ ...defaults(), ...chosen }), wall = ({ ext2 }) => ext2.filter(({ side, f, skin }) => side === 'W' && f === 32.83 && !skin).map(({ ops }) => ops.map(({ kind }) => kind));
+  assert.deepEqual(wall(plan({})), [['window'], ['window']]); assert.deepEqual(wall(plan({ plainFront: true })), [[], []]); assert.deepEqual(wall(plan({ plainFront: true, deck: true })), [['glassDoor'], []]);
+  assert.equal(plan({}).windows[1] - plan({ plainFront: true }).windows[1], 2, 'only these two');
+});
+
 test('Only the lower half of the master bath window is frosted, as drawn or taller', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

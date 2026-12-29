@@ -45,6 +45,7 @@ export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairWindow', level: 'all', title: 'Lower stair window, across both floors', at: [0, 26.5, 10], from: [-34, 34, 13] },
   { id: 'bathWindow', level: '2', title: 'Master bath window as tall as the bedroom\'s', at: [21.6, 0, 15], from: [21.6, 13, 17] },
+  { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
   { id: 'deepBed2', level: '2', title: 'Bedroom 2 and its closet 1 ft deeper', at: [46, 17.5, 10.3], from: [46, 5, 42] },
   { id: 'flipLaundry', level: '2', title: 'Laundry on the rear wall, bedroom 2 closet larger', at: [47.5, 26.5, 11], from: [46.5, 33.5, 35] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
@@ -199,8 +200,8 @@ export function buildPlan(o) {
     { side: 'S', f: 37.67, a: 0.33, b: rear2 + STUD, e0: 0.34, e1: -0.58, ops: [] },
     { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16))] },
     { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [] },
-    { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : opens(sash(34.1, 36.95, 1, 3.6))] },
-    { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: [sash(51.95, 54.8, 1, 3.6)] },
+    { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : opens(sash(34.1, 36.95, 1, 3.6))].filter((q) => !o.plainFront || q.kind !== 'window') }, // the deck keeps its door
+    { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: o.plainFront ? [] : [sash(51.95, 54.8, 1, 3.6)] },
     { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [opens(win(34.67, 37.33, 1, 3.75))] },
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
     { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [sash(15.1, 18.06, 1)] },
