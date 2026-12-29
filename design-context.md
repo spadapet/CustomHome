@@ -352,16 +352,15 @@ under `docs/page-notes/`; consult those notes before changing the design.
 The images show the current model, not verified products or construction.
 This documentation reorganization does not change geometry or saved layouts.
 
-## Appliance package - November 30
+## Appliance package - December 29
 
 The [appliances page](appliances.html) replaces the old comparison packages
-with the owner's single package: 36-inch Sub-Zero fridge and freezer columns
-budgeted with stainless panels and tubular handles (7025366 RH / 7025367 LH,
-$1,080 each, manufacturer prices checked November 30),
-Thermador steam oven, lower-cost speed oven/microwave, Fisher & Paykel DD24DCTX9 N
-tall double DishDrawer (owner-selected taller top / shorter bottom, not 70/30
-capacity), GE Profile prep dishwasher, LG front-load laundry pair, 36-inch
-Miele induction cooktop and hot/cold drinking-water dispenser. Linked models
+with one package, which the owner asked to match the `home-3d` model: 36-inch
+Sub-Zero fridge and freezer columns behind oak panels, Thermador PODS301B steam
+oven and MC30WP speed oven, Fisher & Paykel DD24DT4DX2 tall double DishDrawer,
+GE Profile prep dishwasher, Bosch guest laundry pair, GE upstairs laundry pair,
+36-inch Miele induction cooktop and InSinkErator FHC3010 hot/cold
+drinking-water dispenser. The November 30 stainless panel kits are not counted. Linked models
 and prices are budgeting samples, not installation approvals. No model geometry,
 oven mounting heights or separate guest-closet laundry requirements change.
 

@@ -4,31 +4,34 @@
 
 # Appliances
 
-Package prices in USD, checked November 30, 2026.
+Package prices in USD, checked December 29, 2026. The list follows the built-in appliances and laundry pairs in the [3D model](../../home-3d/index.html).
 
 | Appliance | Sample model | Price (USD) |
 | --- | --- | --- |
-| 36-inch column fridge | [Sub-Zero DEC3650R](https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5) + [stainless panel & tubular handle](https://www.subzero-wolf.com/store/products/installation/stainless-steel-door-panel-with-tubular-handle-and-4-toe-kick-rh-7025366) | $11,900.00 |
-| 36-inch column freezer | [Sub-Zero DEC3650FI](https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a) + [stainless panel & tubular handle](https://www.subzero-wolf.com/store/products/installation/stainless-steel-door-panel-with-tubular-handle-and-4-toe-kick-lh-7025367) | $12,980.00 |
-| Steam oven | [Thermador MEDS301BS](https://www.thermador.com/us/en/mkt-product/ovens/steam-ovens/MEDS301BS) | $6,249.00 |
-| Speed oven + microwave | [GE Profile Advantium PSB9120SFSS](https://www.abcwarehouse.com/profile-psb9120sfss-advantium-wall-oven) | $2,517.00 |
-| Dishwasher drawers | [Fisher & Paykel DD24DCTX9 N](https://www.fisherpaykel.com/us/dishwashing/built-in/series-7-contemporary-tall-double-dishdrawer-dishwasher-dd24dctx9-n-82331.html) Taller top / shorter bottom. | $1,999.00 |
-| Prep dishwasher | [GE Profile PDP715SYVFS](https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-Fingerprint-Resistant-Top-Control-Stainless-Interior-Dishwasher-with-Microban-Antimicrobial-Technology-PDP715SYVFS) | $699.00 |
-| Front-load washer + dryer | [LG WM4000HWA](https://www.lg.com/us/washers-dryers/lg-wm4000hwa-front-load-washer) + [DLEX4000W electric dryer](https://www.lg.com/us/washers-dryers/lg-dlex4000w-electric-dryer) | $1,798.00 pair |
+| 36-inch column fridge | [Sub-Zero DEC3650R](https://www.subzero-wolf.com/products/36-designer-column-refrigerator-panel-ready-5311108-cdb6befb8690b057e9c7dd9f919294c5/5311108-cdb6befb8690b057e9c7dd9f919294c5) | $10,820.00 |
+| 36-inch column freezer | [Sub-Zero DEC3650FI](https://www.subzero-wolf.com/products/36-designer-column-freezer-with-ice-maker-panel-ready-5311105-69723d8536c5053712757ef75d22951a/5311105-69723d8536c5053712757ef75d22951a) | $11,900.00 |
+| Steam oven | [Thermador PODS301B](https://www.thermador.com/us/en/mkt-product/ovens/steam-ovens/PODS301B) | $6,649.00 |
+| Speed oven + microwave | [Thermador MC30WP](https://www.thermador.com/us/en/mkt-product/ovens/speed-ovens/MC30WP) | $3,549.00 |
+| Dishwasher drawers | [Fisher & Paykel DD24DT4DX2](https://www.fisherpaykel.com/us/dishwashing/built-in/series-9-contemporary-tall-double-dishdrawer-dishwasher-dd24dt4dx2-85754.html) Taller top / shorter bottom. | $2,549.00 |
+| Prep dishwasher | [GE Profile PDP715SYVFS](https://www.ajmadison.com/cgi-bin/ajmadison/PDP715SYVFS.html) | $742.00 |
+| Guest washer + dryer | [Bosch WGB24600UC](https://www.bosch-home.com/us/en/product/WGB24600UC) + [WQB245B0UC heat-pump dryer](https://www.bosch-home.com/us/en/product/WQB245B0UC) | $3,298.00 pair |
+| Upstairs washer + dryer | [GE GFW655SSVWW](https://www.geappliances.com/appliance/GE-ENERGY-STAR-5-0-cu-ft-Capacity-Smart-Front-Load-Steam-Washer-with-SmartDispense-UltraFresh-Vent-System-with-OdorBlock-and-Steam-GFW655SSVWW) + [GFD65ESSVWW electric dryer](https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-8-cu-ft-Capacity-Smart-Front-Load-Electric-Dryer-with-Steam-and-Sanitize-Cycle-GFD65ESSVWW) | $2,248.00 pair |
 | 36-inch induction cooktop | [Miele KM 7745 FL](https://www.ajmadison.com/cgi-bin/ajmadison/KM7745FL.html) | $3,999.00 |
-| Hot/cold water dispenser | [InSinkErator HC250C-SS + F-2000S](https://www.homedepot.com/p/InSinkErator-HOT250-Instant-Hot-and-Cold-Water-Dispenser-2-Handle-Faucet-in-Chrome-with-Tank-and-Premium-Filtration-System-HC250C-SS-w-F-2000S/327636497) Faucet, tank & filter. Cold water not chilled. [![Sample InSinkErator chrome two-handle hot and cold dispenser with under-sink tank and filter](https://images.thdstatic.com/productImages/0d25b7a2-f025-4018-aa19-200bdcff1d64/svn/chrome-insinkerator-instant-hot-water-dispensers-hc250c-ss-w-f-2000s-64_600.jpg)](https://www.homedepot.com/p/InSinkErator-HOT250-Instant-Hot-and-Cold-Water-Dispenser-2-Handle-Faucet-in-Chrome-with-Tank-and-Premium-Filtration-System-HC250C-SS-w-F-2000S/327636497) Photo: Home Depot. | $598.00 |
-| Package subtotal | **$42,739.00** |
-| Estimated Michigan sales tax (6%) | $2,564.34 |
-| Estimated total with tax | **$45,303.34** |
+| Hot/cold water dispenser | [InSinkErator FHC3010 in brushed gold](https://www.kbauthority.com/insinkerator-45394ax-showroom-9-inch-modern-instant-hot-and-cold-double-handle-faucet-brushed-gold.html) + [HWT-F1000S tank & filter](https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-hwtf1000s) Cold water not chilled. | $1,084.59 |
+| Package subtotal | **$46,838.59** |
+| Estimated Michigan sales tax (6%) | $2,810.32 |
+| Estimated total with tax | **$49,648.91** |
 
-Fridge/freezer prices include a $1,080 stainless panel/handle kit each (4-inch toe kick). Prices may change; delivery, installation, joining parts, laundry accessories and hood/utility work are extra.
+The fridge and freezer are panel-ready units behind oak panels, as the 3D model draws them. Sub-Zero's stainless panel and handle kits (7025366 and 7025367, $1,080 each) were in the November 30 package and are no longer counted. Oak panels and handles, delivery, installation, joining parts, laundry accessories and hood/utility work are extra. Prices may change.
 
-Confirm fit, door swings and reachable oven heights before ordering. Budget only; 3D unchanged. Separate guest laundry: [guest-suite notes](bedrooms.md#guest-suite).
+Prices are the makers' own except for three from dealers: the prep dishwasher (AJ Madison), the cooktop (checked at Best Buy and Plesser's; the linked AJ Madison page could not be read) and the brushed gold faucet (Kitchen and Bath Authority). GE's own price for the prep dishwasher was $1,079. The faucet is sold without the tank and filter it needs; the model shows only the faucet, so the HWT-F1000S set is a sample choice.
+
+Confirm fit, door swings and reachable oven heights before ordering. Guest laundry requirements: [guest-suite notes](bedrooms.md#guest-suite).
 
 
 ## Earlier technical references and superseded package comparisons
 
-The following records pre-November-30 research. The current nine-row package above supersedes all earlier brand choices, prices, totals and panel exclusions. Retain the guest-laundry installation holds and source links for review; do not treat earlier sample fits as approval of the current package. Guest laundry is separate from the main package.
+The following records pre-November-30 research. The current ten-row package above supersedes all earlier brand choices, prices and totals. Retain the guest-laundry installation holds and source links for review; do not treat earlier sample fits as approval of the current package. The package now counts the guest laundry pair; its installation holds still apply.
 
 <a id="guest-closet-laundry"></a>
 

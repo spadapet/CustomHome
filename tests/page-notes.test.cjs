@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const root = path.resolve(__dirname, '..');
 const notesDirectory = path.join(root, 'docs', 'page-notes');
 const archives = fs.readdirSync(notesDirectory).filter(file => file.endsWith('.md'));
@@ -82,15 +83,23 @@ test('pages with pictures use the full width without cropping', () =>
   assert.match(styles, /\.image-first \.room-gallery img\{[^}]*width:100%;height:auto;max-height:none;object-fit:contain/);
 });
 
-test('appliance package retains all nine prices, stainless kits and tall dishwasher selection', () => {
+test('appliance package lists the built-in appliances in the house model, and its totals add up', async () => {
   const page = read('appliances.html');
-  for (const price of ['$11,900.00', '$12,980.00', '$6,249.00', '$2,517.00', '$1,999.00', '$699.00', '$1,798.00', '$3,999.00', '$598.00', '$42,739.00', '$2,564.34', '$45,303.34']) {
-    assert.ok(page.includes(price), price);
+  const { PRODUCTS } = await import(pathToFileURL(path.join(root, 'home-3d/src/products.js')));
+  const table = page.match(/<tbody>[\s\S]*?<\/tbody>/)[0];
+  for (const id of ['freezer', 'fridge', 'speedOven', 'steamOven', 'cooktop', 'dishDrawers', 'dishwasher', 'waterTap', 'washer', 'dryer', 'washer2', 'dryer2']) {
+    const model = PRODUCTS[id][0].replace(/^(Sub-Zero|Thermador|Miele|Fisher & Paykel|GE Profile|InSinkErator|Bosch|GE) /, '');
+    assert.ok(table.includes(model), `${id}: ${model}`);
   }
-  assert.equal((page.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) || []).length, 9);
-  for (const token of ['7025366', '7025367', '$1,080', 'DD24DCTX9', 'Taller top / shorter bottom', 'images.thdstatic.com']) assert.ok(page.includes(token), token);
+  const cents = text => [...text.matchAll(/\$([\d,]+\.\d\d)/g)].map(m => Math.round(Number(m[1].replace(/,/g, '')) * 100));
+  const prices = cents(table), subtotal = prices.reduce((a, b) => a + b, 0), tax = Math.round(subtotal * 0.06);
+  assert.equal(prices.length, 10);
+  for (const file of ['appliances.html', 'docs/page-notes/appliances.md']) {
+    const text = read(file), at = text.indexOf('Package subtotal');
+    assert.deepEqual(cents(text.slice(0, at)), prices, file);
+    assert.deepEqual(cents(text.slice(at)).slice(0, 3), [subtotal, tax, subtotal + tax], file);
+  }
   assert.doesNotMatch(page, /room-gallery|assets\/images\/rooms\//, 'No kitchen picture on this page');
-  assert.match(page, /current wood-front refrigeration is not the stainless budget selection/);
 });
 
 test('owner requirements and unresolved safety holds remain in the full notes', () => {

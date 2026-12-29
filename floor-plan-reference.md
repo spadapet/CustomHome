@@ -302,13 +302,14 @@ Their linked `docs/page-notes/` Markdown files retain detailed requirements and 
 Read both before modifying a room; this presentation change does not revise
 the adopted plan or establish product/code approval.
 
-## Appliance budget reference - November 30
+## Appliance budget reference - December 29
 
 Use the single current [appliance package](appliances.html), not earlier package
-comparisons: Sub-Zero 36-inch columns with stainless panels/tubular handles
-included in the budget, Thermador steam, speed oven/microwave,
-Fisher & Paykel DD24DCTX9 N tall-top/short-bottom drawers, GE Profile prep dishwasher, LG front-load laundry,
-Miele 36-inch induction and a hot/cold dispenser. Sample SKUs and prices do not
+comparisons. It lists the built-in appliances of the `home-3d` model: Sub-Zero
+36-inch columns behind oak panels, Thermador PODS301B steam and MC30WP speed ovens,
+Fisher & Paykel DD24DT4DX2 tall drawers, GE Profile prep dishwasher, Bosch guest and
+GE upstairs laundry pairs, Miele 36-inch induction and an InSinkErator FHC3010
+hot/cold dispenser. The furnished-model measurements above keep the earlier products. Sample SKUs and prices do not
 establish cutout fit or authorize layout changes; preserve reachable mounting
 heights and verify selected-product installation requirements.
 
