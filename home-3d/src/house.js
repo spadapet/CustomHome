@@ -50,7 +50,7 @@ export const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big fro
 // White inside trim around an opening: flat boards at the sides, and a header with a thin bead below and a projecting cap.
 // `put` takes a span along the wall, a depth out from the wall face, and heights. `jamb` is how deep to line the opening.
 function casing(put, { a, b, s, h }, jamb, floor, { sill = false, posts = [], rails = [] } = {}) {
-  const w = 3.5 / 12, t = 0.02, p = a - w, q = b + w, d = 1 / 16, foot = sill ? s < floor ? s - w : Math.max(floor, s - w) : s;
+  const w = 3.5 / 12, t = 0.02, p = a - w, q = b + w, d = 1 / 16, foot = sill ? s < floor || sill === 'low' ? s - w : Math.max(floor, s - w) : s;
   const room = floor + CEIL - h - 1 / 12, top = h + (room > 0 ? Math.min(5.5 / 12, room) : 5.5 / 12); // a window that carries on upstairs has its header there
   put(p, a, 0, d, foot, h); put(b, q, 0, d, foot, h);
   put(p - d / 2, q + d / 2, 0, 0.1, h, h + d); put(p, q, 0, d, h, top); put(p - d, q + d, 0, 2 * d, top, top + 1 / 12);
@@ -172,7 +172,7 @@ function interior(B, group, [axis, c1, c2, a, b, ops = []], base) {
     for (const [face, dir, jamb] of [[c1, -1, 0], [c2, 1, c2 - c1]]) if (jamb || o.kind !== 'hatch') casing((p, q, r, u, z, y, mat = 'casing') => {
       const [d, e] = [face + dir * r, face + dir * u].sort((m, n) => m - n);
       axis === 'x' ? B.box(group, mat, p, q, d, e, z, y) : B.box(group, mat, d, e, p, q, z, y);
-    }, o, jamb, base, { sill: o.kind === 'hatch' });
+    }, o, jamb, base, { sill: o.kind === 'hatch' && 'low' }); // its board goes below the sill, since the garage's floor is lower
   }
 }
 

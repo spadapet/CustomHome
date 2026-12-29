@@ -92,7 +92,7 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
       const point = (u, d) => (axis === 'x' ? [at + e * u, face + o.swing * d] : [face + o.swing * d, at + e * u]);
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.hang(place(point(0, flat ? 0.07 : 0)), heading(along.map((v) => v * e)), heading(away), flat ? 175 : 90, open && (flat || !o.only), slant(() => {
-        const w = panels(put, len, z, h, o.glass, o.louvers), k = len - w * 0.5, y = base + (o.s ? (o.s + o.h) / 2 : HANDLE); hinges(B, group, point, z, h, 0.12);
+        const w = panels(put, len, z, h, o.glass, o.louvers), k = len - w * 0.5, y = base + (o.kind === 'hatch' ? (o.s + o.h) / 2 : HANDLE); hinges(B, group, point, z, h, 0.12);
         if (o.pulls) { // square pulls
           for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('bronze', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
           return;

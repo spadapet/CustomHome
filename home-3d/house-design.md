@@ -497,7 +497,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 panes, fixed |
 | 1i1 | open doorway | y 3.33 to 6 | 2'-8" | 0 | 8 |  |
 | 1i1 | open doorway | y 16.33 to 19 | 2'-8" | 0 | 8 |  |
-| 1i2 | small door for passing groceries through | x 46.59 to 49.59 | 3'-0" | 2.55 | 5.05 | hinge at the left end; opens toward the front |
+| 1i2 | small door for passing groceries through | x 46.59 to 49.59 | 3'-0" | 0 | 2.5 | hinge at the left end; opens toward the front |
 | 1i6 | door | y 18.5 to 21.5 | 3'-0" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i9 | open doorway | x 23 to 26.84 | 3'-10" | 0 | 8 |  |
 | 1i10 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
@@ -570,7 +570,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
 - The back door is one 3 ft glass door, x 11.17 to 14.17, hinged at the dining room's side. It opens out against the dining room's wall. Beside it is a three-part window, x 2.17 to 11.17, with sides that crank open.
-- The garage and pantry share a small door for groceries, x 46.59 to 49.59 and 2.55 to 5.05 ft above the first floor, about 4'-5" above the garage floor. It is hinged and opens into the pantry.
+- The garage and pantry share a small door for groceries, x 46.59 to 49.59, 2'-6" high, with its sill at the pantry's floor, about 1'-11" above the garage floor. It is hinged and opens into the garage. The architect drew it 2'-6" higher.
 - Handles are bronze levers with a square plate. The library doors have square pulls.
 - **Front door:** an opening from x 13.835 to 19.335 (5'-6"), centered on the hall. Shapes by style: arched pair (straight up to
   7.35, top of the arch 8.08), square pair, single 3 ft door with a window on each side, or a shorter pair with an
@@ -863,7 +863,7 @@ covers the walls of the kitchen from counter to ceiling.
 From the outside wall: two bays of 31", one of 39" at the grocery door, two of 22", and one for cleaning at the kitchen's end.
 
 - Shelves at 0.2, 1.75, 3.05, 4.2, 5.35, 6.5 and 7.5 ft; the highest stays empty.
-- The bay at the grocery door has a low shelf at its sill, 2.55 ft up, and nothing in front of the door above it. The bay at the outside wall is open below 3.05 ft for the robot vacuum's dock (15" x 18.7" x 19.2").
+- The bay at the grocery door is open to the floor, 3.05 ft high, so groceries can be put down there. The bay at the outside wall is open below 3.05 ft for the robot vacuum's dock (15" x 18.7" x 19.2").
 - The last bay, 3.3 ft wide, is open below 5.22 ft for an upright vacuum, a wet mop and a corn broom on a clip, side by side with about 1 1/4" between them and room to lift them out.
 
 **Mud room** (78" wide, 12'-9" long: x 39.17 to 45.66, y 9.08 to 21.84)
@@ -1000,7 +1000,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Counter along the rear wall, with cabinets under and over it | 39.19 to 55.06 | 0.93 to 3.14 | 0 to 8.96 | front |  |
 | Broom, on a clip in the pantry shelves | 39.38 to 40.28 | 8.26 to 8.63 | 0.5 to 5.09 | rear |  |
-| Pantry shelves along the whole wall, in six bays, with a low shelf at the small door to the garage | 39.19 to 55.06 | 7.06 to 8.67 | 0 to 8.96 | rear |  |
+| Pantry shelves along the whole wall, in six bays, open to the floor at the small door to the garage | 39.19 to 55.06 | 7.06 to 8.67 | 0 to 8.96 | rear |  |
 
 **Mud room**
 
@@ -1905,7 +1905,7 @@ For the architect, engineer, builder or city:
   fireplace bump-out is on the plan but not on the left elevation.
 - New in the 12.28.26 drawings: the rear door sits differently on the plan and on the rear elevation. The dimensions at the rear print 15'-4" and 25'-6" for the dining bump-out's sides, but its walls are drawn at 15'-10" and about 25'-0"; the model follows the walls.
   The front steps are on the plan and not on the elevation. The back steps are two on the plan and three on the elevation. Bedroom 5's closet prints 4'-0" deep and is drawn about 3'-8".
-- The small door for groceries between garage and pantry: fire rating, and a sill about 4'-5" above the garage floor.
+- The small door for groceries between garage and pantry: fire rating, and its new height, with the sill at the pantry's floor instead of 2'-6" above it.
 
 ## 27. The comments for the architect
 

@@ -73,7 +73,7 @@ const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass
 const pocket = (a, b, slide) => ({ kind: 'pocket', a, b, slide, s: 0, h: 8 }); // slides into the wall, toward + or - along it
 const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 8 });
 const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding panels, one in front of the other
-export const HATCH = [46.59, 49.59, 2.55, 5.05]; // the raised door for groceries between the garage and the pantry: from x to x, and its sill and top
+export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only the first does.
 const opens = (w, units = [0]) => ({ ...w, opens: units });

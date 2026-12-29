@@ -92,7 +92,7 @@ function optionChanges(base) {
 const SPOTS = {
   'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
-  pantry: ['Pantry shelves along the whole wall, in six bays, with a low shelf at the small door to the garage'],
+  pantry: ['Pantry shelves along the whole wall, in six bays, open to the floor at the small door to the garage'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
   'kids study': ['Blackboard', 'Floor cushion'],
   library: ['Elliptical trainer'],

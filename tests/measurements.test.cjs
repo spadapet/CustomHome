@@ -311,7 +311,10 @@ test('The pantry shelves span the whole straight wall, the cleaning things fit b
   assert.ok(Math.abs(stack.long + corner.long - (45.66 - left)) < 0.02 && Math.abs(BACK + 0.41 + corner.corner[1] + cubbies.long - (RECESS - 0.5)) < 0.05, 'the built-ins do not reach from the kitchen wall to the garage door');
   assert.ok(cubbies.widths.length === 5 && Math.min(...cubbies.widths) >= 16 / 12);
   const [x1, x2, sill, head] = HATCH, bay = pantry.bays.find((wide) => wide > x2 - x1);
-  assert.ok(bay, 'a bay goes around the raised door for groceries'); assert.ok(!pantry.shelves.some((z) => z > sill + 0.01 && z < head) || bay > x2 - x1 + 0.2);
+  assert.ok(bay, 'a bay goes around the door for groceries'); assert.equal(sill, 0, 'groceries go straight onto the pantry floor');
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load)), house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })); house.update(defaults(), 45, 38);
+  const drawn = Object.values(house.groups).flatMap((g) => g.children).filter((m) => m.isMesh), into = new THREE.Vector3(0, 0, 1);
+  for (const x of [x1 + 0.1, (x1 + x2) / 2, x2 - 0.1]) for (const z of [0.1, 1, head - 0.1]) { const [first] = new THREE.Raycaster(new THREE.Vector3(x - 28, z, BACK - 1.6 - 26), into).intersectObjects(drawn); assert.match(first.object.name, /^doors/, `something is in front of the door at ${x}, ${z}`); }
   const [upright, mop, broom] = tools(10);
   assert.ok(mop - upright >= 0.975 + 0.08 && broom - mop >= 0.95 + 0.08 && broom + 0.45 <= 10 - 0.16);
 });
