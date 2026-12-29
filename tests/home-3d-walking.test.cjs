@@ -47,6 +47,23 @@ test('The stairs lead from the first floor to the basement and back', options, a
   assert.ok(Math.abs(walk([...route].reverse(), FLOOR0)) < 0.1);
 });
 
+test('The garage steps lead up into the mud room and back down, from in front and from the side, with nothing on them', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { GARAGE_FLOOR, RECESS, STEP }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update({ ...defaults(), walk: true }, 45, 38);
+  const solid = new Solid(); solid.build(house.groups);
+  const walk = (points, z) => {
+    for (let i = 1; i < points.length; i++) for (let k = 1; k <= 200; k++) { const [x, y] = [0, 1].map(n => points[i - 1][n] + ((points[i][n] - points[i - 1][n]) * k) / 200); z = solid.floor(x, y, z); assert.ok(solid.free(x, y, z), `blocked at ${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)}`); }
+    return z;
+  };
+  for (const route of [[[48, 20], [43, 20]], [[47.6, 19.2], [45, 20], [43, 20]], [[46, 24], [46, 20], [43, 20]]]) {
+    assert.ok(Math.abs(walk(route, GARAGE_FLOOR)) < 0.05, 'not up in the mud room'); assert.ok(Math.abs(walk([...route].reverse(), 0) - GARAGE_FLOOR) < 0.05, 'not back down in the garage');
+  }
+  const door = 46.25 - house.plan.inset;
+  for (let x = door + 0.05; x < 46.2; x += 0.1) for (let y = RECESS + 0.1; y < 22.4; y += 0.1) assert.ok(Math.abs(solid.floor(x, y, 0) - (x < door + STEP ? -0.58 : -1.17)) < 0.01, `something is on the steps at ${x.toFixed(1)}, ${y.toFixed(1)}`);
+});
+
 test('The back patio is reached from the walkway, the lawn and the left pavers, and its steps lead in at its one door, which nothing blocks', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GRADE, PAVER, STOOP }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);

@@ -193,6 +193,8 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   0.3 ft inside its edge (`SLIM`). The helpers for chairs, couches, benches, desks, nightstands and
   side tables do that themselves; `F.slim(draw)` is the same for a new one. Each piece must be
   over 0.7 ft wide both ways, or he walks through it.
+- A section he walks on or beside that has low edges belongs in `GROUND`. The basement's ceilings are in it, because one
+  comes out just in front of the garage steps and stopped him there.
 - `getReady()` in `main.js` works out the cells and builds the mirror programs in
   idle moments after loading. Without it, starting takes about a second.
 - Indoors the sun is softer, the sky brighter and the glass clearer. `w.stop()`

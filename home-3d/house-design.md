@@ -111,7 +111,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Finished basement | 1532 sq ft |
 | Unfinished basement | 343 sq ft |
 | Windows on the first floor, second floor and in the basement | 25, 22, 5 |
-| Hardwood | 3189 sq ft |
+| Hardwood | 3188 sq ft |
 | Bathroom tile | 420 sq ft |
 | Other tile | 181 sq ft |
 | Luxury vinyl in the basement | 1485 sq ft |
