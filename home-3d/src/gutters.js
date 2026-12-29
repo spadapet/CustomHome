@@ -45,13 +45,13 @@ function spout(B, g, at, out, far, z, z2, drain) {
 
 export function gutters(B, P, o) {
   const { d, dz, over, push } = P;
-  B.section('gutters', [d, dz, o.deck, push, o.noSpouts], () => {
+  B.section('gutters', [d, dz, o.deck, push, o.noSpouts, o.noDormers], () => {
     // Gutters hang on the fascia a little below the shingles, whose edge laps over them.
     // The upper roof has them along its eaves. In front they stop at the gables, and the pieces between those empty onto the low roofs.
     const [w, h] = BIG, edge = PLATE2 + HEEL, z = edge - 0.06, bottom = z - h, mid = w * 0.32 + 0.02, low = CEIL + HEEL, front = 53.19, wing = 33.85;
     const eave = (x1, x2, y) => { const path = [[x1, y], [x2, y]]; gutter(B, 'roof', BIG, z, path); sweep(B, 'roof', path.map((p) => [...p, edge]), [0, 0, 1], [[-0.13, 0.02], [0.09, 0], [0.09, 0.03], [-0.13, 0.055]], 4, 'shingle'); };
     eave(-0.5, 38.47, -1.02); eave(38.02, 56.5, 10.48 - push);
-    eave(1, -0.5, front); eave(20.25, 12.92, front); eave(33.42, 32.18, front); eave(37.64, 32.94, wing); eave(56.5, 51.28, wing);
+    for (const [x1, x2, y] of o.noDormers ? [[33.42, -0.5, front], [56.5, 32.94, wing]] : [[1, -0.5, front], [20.25, 12.92, front], [33.42, 32.18, front], [37.64, 32.94, wing], [56.5, 51.28, wing]]) eave(x1, x2, y);
 
     // Low roofs. The front porch has none.
     const [sw, sh] = SMALL, under = low - 0.11 - sh, m = sw * 0.32;

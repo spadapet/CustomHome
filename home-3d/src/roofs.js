@@ -50,7 +50,7 @@ function gabled(B, WING, { height, bend, steep, bays }) {
   const mid = (k) => k.y[0] + reach(k), [m1, m2] = MAIN.x, [n1, n2] = MIDDLE.x, [w1, w2] = WING.x;
   slope(MAIN, m1, m2, MAIN.y[0], mid(MAIN)); slope(MIDDLE, m2, n2, MIDDLE.y[0], mid(MIDDLE)); slope(WING, w1, w2, WING.y[0], mid(WING));
   slope(MAIN, m1, m2, mid(MAIN), MAIN.y[1] - CLEAR); slope(MIDDLE, n1, n2, mid(MIDDLE), MIDDLE.y[1] - CLEAR); slope(WING, n2, w2, mid(WING), WING.y[1] - CLEAR);
-  const fronts = [[MAIN, [[m1, 1.01], [12.9, 20.26], [32.16, m2]]], [WING, [[n1, 37.66], [51.26, w2]]]]; for (const [k, list] of fronts) for (const [a, b] of list) slope(k, a, b, k.y[1] - CLEAR, k.y[1]);
+  const fronts = bays.length ? [[MAIN, [[m1, 1.01], [12.9, 20.26], [32.16, m2]]], [WING, [[n1, 37.66], [51.26, w2]]]] : [[MAIN, [[m1, m2]]], [WING, [[n1, w2]]]]; for (const [k, list] of fronts) for (const [a, b] of list) slope(k, a, b, k.y[1] - CLEAR, k.y[1]);
   // Beside each front gable, the front slope goes on to the valley between the two.
   for (const [{ bay: [a, b], slope: s }, k] of bays.map((bay, i) => [bay, i < 2 ? MAIN : WING])) for (const [x, e] of [[a - OVER, 1], [b + OVER, -1]]) {
     const y = k.y[1], low = [x, y, EAVE], high = [x, y - CLEAR, z(k, y - CLEAR)], valley = [x + (e * (high[2] - EAVE)) / s, y - CLEAR, high[2]]; roofing(B, g, e > 0 ? [high, low, valley] : [low, high, valley]);
@@ -107,7 +107,7 @@ export function roof(B, P, o, dormerAngle, maxHeight, rightAngle) {
   const cap = gentle / steep, knee = run * steep <= rise ? Infinity : (rise - run * gentle) / (1 - cap), height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap;
   const inward = (h) => (h <= knee ? h / steep : (knee + (h - knee) / cap) / steep); // how far in from the eaves the roof is that high
   // The front gables rise at the chosen angles, and stop at the top of the main roof. A ridge runs back until the roof behind it is that high. The one over the garage can pass the ridge behind it, and then ends there in a hip.
-  const bays = [[P.bay4, MAIN], [P.bay3, MAIN], [P.bay5, WING]].map(([bay, { y, walls }], i) => {
+  const bays = (o.noDormers ? [] : [[P.bay4, MAIN], [P.bay3, MAIN], [P.bay5, WING]]).map(([bay, { y, walls }], i) => {
     const half = (bay[1] - bay[0]) / 2 + OVER, slope = Math.min(Math.tan(((i < 2 ? dormerAngle : rightAngle) * Math.PI) / 180), height(run) / half); return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: y[1] - Math.min(inward(half * slope), (y[1] - y[0]) / 2) };
   });
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');

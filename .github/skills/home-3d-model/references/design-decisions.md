@@ -400,6 +400,7 @@ grids and the tall master bath window.
 - **Guest closet and laundry:** as drawn, one walk-through room 12 ft x 4 ft between the guest room and its bath, with a door on hinges at each side near its left end. The owner had seen it as an option with pocket doors, then the architect drew it, and he said to keep it exactly so and drop the other layouts.
   The washer and dryer stand stacked on the left wall between the two doors, in the open, which gives them the air of the whole room. Both doors swing toward the front and lie flat beside them. The rods are on the right wall and the baskets on the
   front wall. The bath can only be reached through the closet.
+- **No dormers** (`noDormers`, off): the owner asked for it just for fun, to see a basic roof. The windows stay, the walls become brick, and the panel hides the dormer settings, which would do nothing.
 - **No front windows in the loft and mechanical room** (`plainFront`, off): the owner asked for an option without the two windows beside the right dormer. The loft's door to the deck stays, since it is the only way out there.
 - **Bedroom 2 and its closet:** the owner had marked the room 1 ft deeper on the plan and it is drawn that way now, with a bath 9'-6" long. The two floors add up to 3,995 sq ft; he wants to stay just under 4,000.
 - **Laundry on the rear wall:** also his mark, and drawn now. The machines, sink and counter are on the rear wall, and the doors to the laundry and the mechanical room are next to the front wall. The dryer vent has a longer way out.

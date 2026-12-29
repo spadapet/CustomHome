@@ -31,6 +31,22 @@ test('The loft and mechanical room can go without their front windows, and the l
   assert.equal(plan({}).windows[1] - plan({ plainFront: true }).windows[1], 2, 'only these two');
 });
 
+test('Without dormers the front is brick with the same windows, and the roof covers where the gables were', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  const look = noDormers => {
+    house.update({ ...defaults(), noDormers }, 54, 38);
+    const { windows, ext2 } = house.plan, meshes = Object.values(house.groups).flatMap(g => g.children);
+    const shingles = meshes.filter(m => /^roof: shingle/.test(m.name)).flatMap(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => p.getZ(i) + 26); });
+    return { windows, front: ext2.filter(({ side, skin }) => side === 'W' && skin).length, dressed: meshes.filter(m => /^dormer/.test(m.name) && m.geometry.attributes.position.count).length, eave: Math.max(...shingles) };
+  };
+  const drawn = look(false), plain = look(true);
+  assert.equal(drawn.front, 3); assert.ok(drawn.dressed > 0);
+  assert.equal(plain.front, 0); assert.equal(plain.dressed, 0); assert.deepEqual(plain.windows, drawn.windows);
+  assert.ok(plain.eave > 51.66, 'the roof reaches past the front wall');
+  assert.deepEqual(look(false), drawn);
+});
+
 test('Only the lower half of the master bath window is frosted, as drawn or taller', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

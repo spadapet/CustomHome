@@ -301,9 +301,10 @@ function rebuild() {
     const v = state[id]; $('#' + id).value = v; $('#' + id).setAttribute('aria-valuetext', `${v} degrees`);
     $('#' + out).textContent = `${v}\u00b0 (${+(Math.tan((v * Math.PI) / 180) * 12).toFixed(1)}:12 pitch)`;
   }
-  $('#rightDormer').checked = state.rightDormer; $('#rightRow').hidden = !state.rightDormer;
+  const none = state.options.noDormers; for (const id of ['dormerAngle', 'rightDormer']) $('#' + id).parentNode.hidden = none; $('#dormers').parentNode.hidden = none;
+  $('#rightDormer').checked = state.rightDormer; $('#rightRow').hidden = none || !state.rightDormer;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
-  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${state.dormerAngle}\u00b0${state.rightDormer ? `/${state.rightAngle}\u00b0` : ''} dormers, ${state.maxHeight} ft`;
+  $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${none ? 'No' : `${state.dormerAngle}\u00b0${state.rightDormer ? `/${state.rightAngle}\u00b0` : ''}`} dormers, ${state.maxHeight} ft`;
 }
 
 function refresh() {

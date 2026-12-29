@@ -166,6 +166,7 @@ Switches in the panel:
 | `stairWindow` | Lower stair window, across both floors | off |
 | `bathWindow` | Master bath window as tall as the bedroom's | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
+| `noDormers` | No dormers | off |
 | `wrapWalk` | Walkway around the front porch | on |
 | `flushPorch` | Front porch level with the front door | off |
 | `pebblePorch` | Front porch base in aggregate | off |
@@ -186,6 +187,7 @@ What they do beyond the walls in section 9:
 - **`bathWindow`** makes the master bath's window as tall as the bedroom's, with its sill at 3.16 ft instead of 3.75. The
   lower half is frosted either way.
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
+- **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.

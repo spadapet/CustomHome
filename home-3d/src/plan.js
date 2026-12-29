@@ -46,6 +46,7 @@ export const OPTIONS = [
   { id: 'stairWindow', level: 'all', title: 'Lower stair window, across both floors', at: [0, 26.5, 10], from: [-34, 34, 13] },
   { id: 'bathWindow', level: '2', title: 'Master bath window as tall as the bedroom\'s', at: [21.6, 0, 15], from: [21.6, 13, 17] },
   { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
+  { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
   { id: 'pebblePorch', level: 'all', title: 'Front porch base in aggregate', at: [14, 57, -0.8], from: [8, 73, 6] },
@@ -163,7 +164,7 @@ export function buildPlan(o) {
   // The laundry's machines are on its rear wall, and both of its doors at the front, clear of them.
   const push = 1, rear2 = 11.49 - push, bath2 = rear2 + STUD + 9.5, mech = 28.25, BY_FRONT = [28.86, 31.86, 'b'];
 
-  // The front has two gables, on the same wall as everything beside them but standing out from its brick, and a third one over the laundry room.
+  // The front has two gables, on the same wall as everything beside them but standing out from its brick, and a third one over the laundry room. Without them these walls are brick like the rest.
   const bay4 = [2, 11.91], bay3 = [21.25, 31.17], bay5 = [38.65, 50.27];
   const ext2 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), opens(win(33.69, 36.35, 1, 3.75))] },
@@ -177,7 +178,7 @@ export function buildPlan(o) {
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
     { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [sash(15.1, 18.06, 1)] },
     { side: 'W', f: 51.66, a: bay3[1], b: 32.58, e0: 0, ops: [] },
-    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad', ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]))] })),
+    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad' }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]))] })),
   ];
 
   // Doors are 2'-8" wide unless the plan says otherwise. The laundry and mechanical rooms have 3 ft doors.
