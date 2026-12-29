@@ -122,7 +122,7 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
   function place(dt) {
     const down = sat ? smooth(sat.k) : 0, flat = sat ? back(sat.l) : 0, [hx, hy] = sat ? [-Math.sin(sat.along), Math.cos(sat.along)] : [0, 0], c = Math.cos(pitch), look = [Math.sin(yaw) * c, -Math.cos(yaw) * c, Math.sin(pitch)];
     if (w.third) {
-      const from = [at.x + hx * flat * 0.6, at.y + hy * flat * 0.6, Math.min(eye + mix(5.95, (sat?.height ?? 0) + mix(3, 1.6, flat), down), inside() ? (at.z < FLOOR0 + 3 ? CEIL0 : at.z < 5 ? CEIL : PLATE2) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
+      const from = [at.x + hx * flat * 0.6, at.y + hy * flat * 0.6, Math.min(eye + mix(5.95, (sat?.height ?? 0) + mix(3, 1.6, flat), down), inside() ? (at.z < FLOOR0 + 3 ? CEIL0 : at.z < 5 ? CEIL : PLATE2 - 0.35) - 0.5 : 1e3)], room = Math.max(0.15, solid.reach(from, look.map((v) => -v), FOLLOW, 0.2) - 0.15); // comes in close at once when a wall is behind, and eases back out
       away = room < away ? room : away + (room - away) * ease(dt, 4); camera.position.copy(toWorld(...from.map((v, i) => v - look[i] * away)));
     } else { const a = flat * 1.3, l = Math.sin(a) * 2.4; camera.position.copy(toWorld(at.x + hx * l, at.y + hy * l, eye + mix(EYE, (sat?.height ?? 0) + 0.3 + 2.25 * Math.cos(a), down))); }
     camera.rotation.set(pitch, -yaw, 0, 'YXZ'); person.visible = w.third && away > 1.7;

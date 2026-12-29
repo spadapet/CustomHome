@@ -47,6 +47,19 @@ test('The stairs lead from the first floor to the basement and back', options, a
   assert.ok(Math.abs(walk([...route].reverse(), FLOOR0)) < 0.1);
 });
 
+test('Looking up from behind, the view stops at the ceiling and the walls on every floor', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { CEIL0, CEIL, FLOOR0, FLOOR2, PLATE2 }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update({ ...defaults(), walk: true }, 45, 38);
+  const solid = new Solid(); solid.build(house.groups);
+  for (const [name, floor, ceiling, x, y] of [['basement', FLOOR0, CEIL0, 20, 26], ['first', 0, CEIL, 20, 26], ['second', FLOOR2, PLATE2 - 0.35, 20, 26], ['second', FLOOR2, PLATE2 - 0.35, 9, 10], ['second', FLOOR2, PLATE2 - 0.35, 44, 19]]) {
+    const from = floor + 5.95;
+    for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) assert.ok(from + Math.sin(1.1) * solid.reach([x, y, from], [u * Math.cos(1.1), v * Math.cos(1.1), Math.sin(1.1)], 9, 0.2) < ceiling + 0.05, `the view goes through the ${name} floor's ceiling at ${x}, ${y}`);
+  }
+  assert.ok(solid.reach([9, 10, PLATE2 - 0.85], [-1, 0, 0], 20, 0.2) < 9, 'the view goes through an upstairs wall near the ceiling');
+});
+
 test('The garage steps lead up into the mud room and back down, from in front and from the side, with nothing on them', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GARAGE_FLOOR, RECESS, STEP }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);

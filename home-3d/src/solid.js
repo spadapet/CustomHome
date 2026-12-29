@@ -4,7 +4,7 @@
 import { CX, CY } from './builder.js';
 import { FLOOR0, GRADE, STREET } from './plan.js';
 
-const K = 8, X0 = -14, Y0 = -38, Z0 = -10.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 7, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
+const K = 8, X0 = -14, Y0 = -38, Z0 = -10.5, TILES_X = 84, TILES_Y = 116, NX = TILES_X * K, NY = TILES_Y * K, WORDS = 8, TOP = Z0 + (WORDS * 32) / K; // cells and bits per foot, and the space covered
 const RADIUS = 0.56, SLIM = 0.3, HEAD = 5.7, LOW = 0.3, KNEE = 0.8;
 export const STEP_UP = 0.75;
 const GROUND = new Set(['floors', 'basement floors', 'walls 0', 'wells', 'stairs', 'yard', 'patio', 'garden path', 'garage roof', 'basement ceilings', 'ceilings', 'walls 1', 'walls 2']); // sections with surfaces to walk on; their edges can be stepped over

@@ -184,7 +184,7 @@ There are no shadows, so triangles and draw calls are what cost time. A walk has
   the left half walks and the right half looks.
 - `solid.js` cuts the house into 1/8 ft cells with a row of bits for height. Each
   mesh's cells are kept, so an option only works out what was redrawn. The grid ends
-  just past the fence; enlarge it (`X0`, `Y0`, `TILES_X`, `TILES_Y`) for anything farther out.
+  just past the fence; enlarge it (`X0`, `Y0`, `TILES_X`, `TILES_Y`) for anything farther out. Its top (`WORDS`) has to stay above the second floor's ceiling, or the third person camera goes through it.
   Beyond it nothing stops him; the ground is flat, half a foot lower between the curbs.
   `free(x, y, z)` is room to stand, `floor(x, y, z)` the ground within a step,
   `reach` how far a line goes. Under the house (`CELLAR`) the lowest ground
