@@ -50,6 +50,7 @@ export const OPTIONS = [
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
+  { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
 ];
 
@@ -116,6 +117,7 @@ export function buildPlan(o) {
   // How far left the kitchen's wall to the mud room, the dining room and the kitchen sink stand of where the rooms' files measure them from.
   const m = 0.5, d = 1, sink = 0.5;
   const side = opens(win(-4 + dz / 2, -1 + dz / 2, 1, 1.67)); // in each side wall of the dining room
+  const split = !!o.guestSplit, guestBath = split ? 34.42 : 34.25; // the guest room's closet and laundry apart, and the front end of its bath
   const inset = 2 * STEP; // how far the garage door sits inside the mud room
   const west = 39.67 - m; // mud room side of the kitchen wall
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
@@ -150,9 +152,12 @@ export function buildPlan(o) {
     ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
-    ['y', 28.58, 29.0, 29.25, 34.25, [pocket(31.63, 33.96, -1)]], // the toilet's door slides behind the vanity's end; the wall is just long enough
-    ['x', 34.25, 34.67, 20, 32, [door(24.08, 26.75, 'a', 1)]],
-    ['x', 38.67, 39.08, 20, 32, [door(24.06, 26.71, 'a', 1)]], // the closet between the guest room and its bath runs across the whole room, with the washer and dryer in it
+    ['y', 28.58, 29.0, 29.25, guestBath, [pocket(guestBath - 2.62, guestBath - 0.29, -1)]], // the toilet's door slides behind the vanity's end; the wall is just long enough
+    ['x', guestBath, guestBath + (split ? 0.41 : 0.42), 20, 32, [door(24.08, 26.75, 'a', 1)]],
+    ...(split ? [ // as first drawn: a laundry closet without a door on the left, a hall to the bath, and a walk-in closet on the right
+      ['y', 23.34, 23.75, 34.83, 39.09, [cased(35.17, 38.17)]], ['x', 38.66, 39.09, 20, 23.75],
+      ['y', 27.08, 27.5, 34.83, 39.09], ['x', 38.66, 39.09, 27.08, 32, [door(29.0, 31.67, 'b', 1)]],
+    ] : [['x', 38.67, 39.08, 20, 32, [door(24.06, 26.71, 'a', 1)]]]), // one closet across the whole room between the guest room and its bath, with the washer and dryer in it
     ['x', 31.25, 31.66, 0.92, 13.92],
     ['y', 7.0, 7.42, 31.66, 37.67, [door(34.67, 37.33, 'b', -1)]],
     ['x', 33.91, 34.34, 7.42, 13.92, [pair(8.46, 12.46, 1)]],
@@ -228,7 +233,7 @@ export function buildPlan(o) {
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 7 / 12)} x 20'-11"`],
     ['PANTRY / PREP', 47 - m / 2, 5, `${feet(15 + 5 / 12 + m)} x ${feet(BACK - 0.91)}`], ['MUD ROOM', 42.6 - m / 2, 14.5, `6'-6" x ${feet(21.84 - BACK - 0.41)}`],
-    ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x 5'-0"`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ['WIC / W/D', 25.4, 36.7, `12'-0" x 4'-0"`],
+    ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x ${split ? `5'-4"` : `5'-0"`}`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ...(split ? [['WIC', 29.8, 37, `4'-6" x 3'-8"`], ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`]] : [['WIC / W/D', 25.4, 36.7, `12'-0" x 4'-0"`]]),
     ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
   ];
@@ -249,5 +254,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 7.01, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, garage, rooms1, rooms2, living, windows };
+  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, guestBath, split, garage, rooms1, rooms2, living, windows };
 }

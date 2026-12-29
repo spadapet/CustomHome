@@ -170,6 +170,7 @@ Switches in the panel:
 | `wrapWalk` | Walkway around the front porch | on |
 | `flushPorch` | Front porch level with the front door | off |
 | `deck` | Deck above the garage | off |
+| `guestSplit` | Separate guest closet and laundry | off |
 | `undermount` | Undermount kitchen sink | off |
 
 <!-- /data -->
@@ -619,6 +620,25 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1; front window)
 - In: Second floor, glass door, outside at x 33.55 to 36.55 in the wall at y 32.25 to 32.83, z 0 to 8
 
+**`guestSplit` turned on**
+
+- Out: First floor, inner wall x 28.58 to 29, y 29.25 to 34.25
+- Out: First floor, pocket door at y 31.63 to 33.96 in the wall at x 28.58 to 29, z 0 to 8 (slides into the wall toward the rear end)
+- Out: First floor, inner wall x 20 to 32, y 34.25 to 34.67
+- Out: First floor, door at x 24.08 to 26.75 in the wall at y 34.25 to 34.67, z 0 to 8 (hinge at the left end; opens toward the front)
+- Out: First floor, inner wall x 20 to 32, y 38.67 to 39.08
+- Out: First floor, door at x 24.06 to 26.71 in the wall at y 38.67 to 39.08, z 0 to 8 (hinge at the left end; opens toward the front)
+- In: First floor, inner wall x 28.58 to 29, y 29.25 to 34.42
+- In: First floor, pocket door at y 31.8 to 34.13 in the wall at x 28.58 to 29, z 0 to 8 (slides into the wall toward the rear end)
+- In: First floor, inner wall x 20 to 32, y 34.42 to 34.83
+- In: First floor, door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the left end; opens toward the front)
+- In: First floor, inner wall x 23.34 to 23.75, y 34.83 to 39.09
+- In: First floor, open doorway at y 35.17 to 38.17 in the wall at x 23.34 to 23.75, z 0 to 8
+- In: First floor, inner wall x 20 to 23.75, y 38.66 to 39.09
+- In: First floor, inner wall x 27.08 to 27.5, y 34.83 to 39.09
+- In: First floor, inner wall x 27.08 to 32, y 38.66 to 39.09
+- In: First floor, door at x 29 to 31.67 in the wall at y 38.66 to 39.09, z 0 to 8 (hinge at the right end; opens toward the front)
+
 <!-- /data -->
 
 ## 10. Floors, stairs and trim
@@ -954,7 +974,7 @@ The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hoo
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
 The wall cabinets fill the whole wall. They are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
 the same as the pantry's. The furnace is in the mechanical room next to it.
-An LG WashTower, a dryer on a washer in one piece, is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of its own. It is optional and would be bought later. It stands 4" from the wall for the hoses and the dryer's duct.
+An LG WashTower, a dryer on a washer in one piece, is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of its own. With `guestSplit` it stands the same way in its own closet at the left, open to the hall, and the walk-in closet at the right has its shelves on the left and rear walls. It is optional and would be bought later. It stands 4" from the wall for the hoses and the dryer's duct.
 LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from the dryer to the outside, up to 65 ft long and shorter with elbows. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its shelves and rods are on the right and front walls: long clothes on the right and one rod over three pull-out baskets on the front wall.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.

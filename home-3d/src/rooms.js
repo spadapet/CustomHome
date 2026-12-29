@@ -102,17 +102,18 @@ function first(B, F, P, o) {
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
 
-  B.section('guest room', [o.appliances], () => {
-    F.shower(20, 23, 29.25, 34.25, { glass: [['S', 31, 34.25]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, 34.25, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
-    F.washTower(20 + 4 / 12, 36.7, RIGHT, { open: o.appliances, name: 'washTower' }); // 4" behind it for the hoses and the dryer's duct, as LG asks
-    // The closet's shelves are on its right and front walls, clear of both doors.
-    F.closetCorner(32, 38.67, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.42, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.67, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 });
+  B.section('guest room', [o.appliances, P.split], () => {
+    const bath = P.guestBath; F.shower(20, 23, 29.25, bath, { glass: [['S', 31, bath]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, bath, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
+    F.washTower(20 + 4 / 12, P.split ? 36.745 : 36.7, RIGHT, { open: o.appliances, name: 'washTower' }); // 4" behind it for the hoses and the dryer's duct, as LG asks
+    // The closet's shelves are on its right and front walls, clear of both doors, or on the left and rear walls of the separate one.
+    if (P.split) { F.closet(30.865, 34.83, FRONT, [[2, 'combo']], { d: WALK_IN, seed: 21 }); F.closetCorner(27.5, 34.83, RIGHT, FRONT, [3.82, 2.24], { d: WALK_IN, kind: 'dresses', seed: 22, end: true }); }
+    else { F.closetCorner(32, 38.67, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.42, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.67, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 }); }
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream' }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
     F.mediaConsole(20, 46.2, RIGHT, 4.2, 50); F.swivel(23, 49.7, 0, -0.55);
   });
 
-  B.section('guest bath', [o.hardware], () => {
-    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, 34.25, REAR), 0, 4.5);
+  B.section('guest bath', [o.hardware, P.guestBath], () => {
+    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, P.guestBath, REAR), 0, 4.5);
   });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way

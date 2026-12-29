@@ -119,6 +119,18 @@ test('Closet doors open out of the closet or slide into the wall, except where t
   }
 });
 
+test('The separate guest closet and laundry have the sizes of the first blueprint, and the hall leads to the bath', options, async () => {
+  const { measure } = await load('measure.mjs');
+  const normal = measure().rooms, { rooms } = measure({ guestSplit: true }), room = (name) => rooms.find((r) => r.name === name);
+  assert.ok(!normal.some(({ name }) => name === 'Guest washer and dryer'));
+  const [closet, laundry, bath] = ['Guest room closet', 'Guest washer and dryer', 'Guest bath'].map(room);
+  assert.deepEqual([closet, laundry].map(({ area }) => Math.round(area * 10) / 10), [17.2, 12.8]);
+  assert.deepEqual(laundry.notes.filter(({ kind }) => kind === 'washer').length, 1);
+  assert.ok(closet.notes.some(({ kind }) => kind === 'closet') && !closet.notes.some(({ kind }) => kind === 'washer'));
+  const beside = ({ doors }) => doors.map(({ kind, rooms: sides }) => [kind, ...sides.map(({ name }) => name)].join());
+  assert.ok([closet, laundry, bath].every((r) => beside(r).some((s) => s.includes('Guest room,') || s.endsWith('Guest room'))), JSON.stringify([closet, laundry, bath].map(beside)));
+});
+
 test('Upstairs only the laundry and mechanical rooms have 3 ft doors, and bedroom doors are 2\'-8" or 2\'-6"', options, async () => {
   const { measure } = await load('measure.mjs');
   const doors = measure().doors.filter(({ floor, kind }) => floor === 2 && (kind === 'door' || kind === 'pocket')), wide = ({ a, b }) => Math.round((b - a) * 120) / 10;
