@@ -574,7 +574,7 @@ renderer.setAnimationLoop((now) => {
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
   if (!walk.on) { controls.update(); card.tick(); arrange.tick(); if (opener.tick(dt)) redraw(); }
-  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; renderer.render(scene, camera); for (const g of hidden) g.visible = true; }
+  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; }
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.

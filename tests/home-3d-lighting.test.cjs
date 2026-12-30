@@ -20,3 +20,15 @@ test('In the lighting test every first floor lamp belongs to a room, and every r
     assert.equal(lamps.filter(l => l.name === 'can').length, CANS.length);
   }
 });
+
+test('A lamp shines through doors and windows on the squares around it, but not through walls', options, async () => {
+  const { buildPlan } = await load('plan.js'), { defaults } = await load('house.js'), { Bounce, LISTS, reachable } = await load('lighting.js');
+  const room = new Bounce(), air = room.air(buildPlan(defaults()), true), shines = (x, y, type = 1) => {
+    const on = new Set(reachable(air, room, { x, y, at: { y: 7 }, type })); return (u, v) => on.has(Math.floor((v - LISTS.y) / LISTS.step) * LISTS.w + Math.floor((u - LISTS.x) / LISTS.step));
+  };
+  const hall = shines(16.6, 44), kitchen = shines(27.2, 7.2, 0), pantry = shines(51, 5, 0);
+  assert.ok(hall(16.6, 44) && hall(13.6, 50.8) && hall(16.6, 24), 'the whole hall');
+  assert.ok(hall(9, 44), 'the library, through its glass doors'); assert.ok(!hall(26, 32) && !hall(4, 34), 'the baths are behind walls');
+  assert.ok(kitchen(37, 18) && kitchen(18, 2) && kitchen(27, -3), 'the kitchen, and the dining room beside it'); assert.ok(kitchen(26, 23) && !kitchen(31, 23), 'the study, only through its opening');
+  assert.ok(pantry(54.8, 8.7) && pantry(54.8, 1.2), 'the far end of the pantry');
+});

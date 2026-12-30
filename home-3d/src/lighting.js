@@ -52,9 +52,12 @@ const WARM = new THREE.Vector3(1 / 1.4, 0.92 / 1.6, 0.8 / 1.93).multiplyScalar(0
 // Which way the shadow cameras look: right, up and forward. The first faces down.
 const DOWN = [[1, 0, 0], [0, 0, -1], [0, -1, 0]], FACES = [[[0, 0, 1], [0, 1, 0], [1, 0, 0]], [[0, 0, -1], [0, 1, 0], [-1, 0, 0]], [[1, 0, 0], [0, 0, 1], [0, 1, 0]], DOWN, [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], [[1, 0, 0], [0, 1, 0], [0, 0, -1]]];
 
+// Squares of the plan, and the ground around it, that each have a list of the lamps that can shine there.
+export const LISTS = { x: -25, y: -31, step: 0.5, w: 212, h: 216 }, TURN = 720;
+
 const HEAD = /* glsl */`
 uniform highp sampler2D uLamps; uniform highp sampler2D uBounce; uniform highp sampler2DShadow uShadows;
-uniform int uCount; uniform vec2 uAtlas; uniform vec3 uWarm; uniform vec4 uPlan; uniform float uGlows; uniform float uFlat; uniform float uMirror;
+uniform highp usampler2D uCells; uniform highp usampler2D uLists; uniform vec2 uAtlas; uniform vec3 uWarm; uniform vec4 uPlan; uniform float uGlows; uniform float uFlat; uniform float uMirror;
 float lampSeen(vec2 cell, float size, vec2 at, float along, float near) {
   if (along < near) return 1.0;
   vec2 p = cell + clamp(at * 0.5 + 0.5, 2.0 / size, 1.0 - 2.0 / size) * size; float z = ${FAR}.0 * (along - near) / (along * (${FAR}.0 - near)), s = 0.0;
@@ -66,7 +69,9 @@ const BODY = /* glsl */`
 {
   vec3 kept = reflectedLight.indirectSpecular; reflectedLight = ReflectedLight(vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
   vec3 at = (-vViewPosition - viewMatrix[3].xyz) * mat3(viewMatrix), n = normalize(normal * mat3(viewMatrix)); float glows = 0.0;
-  for (int i = 0; i < uCount; i++) {
+  ivec2 cell = ivec2(floor((at.xz + n.xz * 0.05 - vec2(${LISTS.x - CX}, ${LISTS.y - CY})) * ${1 / LISTS.step}.0)); uint list = cell.x < 0 || cell.y < 0 || cell.x >= ${LISTS.w} || cell.y >= ${LISTS.h} ? 0u : texelFetch(uCells, cell, 0).r;
+  for (int e = int(list >> 8), last = e + int(list & 255u); e < last; e++) {
+    int i = int(texelFetch(uLists, ivec2(e & 1023, e >> 10), 0).r);
     vec4 a = texelFetch(uLamps, ivec2(0, i), 0), b = texelFetch(uLamps, ivec2(1, i), 0); vec3 q = at - a.xyz; float far2 = dot(q, q); if (far2 > b.y * b.y) continue;
     vec4 c = texelFetch(uLamps, ivec2(2, i), 0), d = texelFetch(uLamps, ivec2(3, i), 0); vec3 bar = c.xyz;
     if (uGlows > 0.0 && far2 < 16.0) glows = max(glows, 1.0 - smoothstep(b.z * 0.85, b.z, distance(q, bar * clamp(dot(q, bar) / max(dot(bar, bar), 1e-6), -1.0, 1.0))));
@@ -97,8 +102,9 @@ const BODY = /* glsl */`
 
 export function createLighting(materials) {
   const texture = (w, h, format, type, filter) => Object.assign(new THREE.DataTexture(type === THREE.FloatType ? new Float32Array(w * h * 4) : new Uint16Array(w * h), w, h, format, type), { magFilter: filter, minFilter: filter });
+  const whole = (data, w, type, internalFormat) => Object.assign(new THREE.DataTexture(data, w, data.length / w, THREE.RedIntegerFormat, type), { internalFormat, needsUpdate: true, unpackAlignment: 1 });
   const lamps = texture(4, MOST, THREE.RGBAFormat, THREE.FloatType, THREE.NearestFilter), room = new Bounce();
-  const bounce = texture(room.w, room.h, THREE.RedFormat, THREE.HalfFloatType, THREE.LinearFilter), shared = { uLamps: { value: lamps }, uBounce: { value: bounce }, uShadows: { value: null }, uCount: { value: 0 }, uAtlas: { value: new THREE.Vector2(1, 1) }, uWarm: { value: WARM }, uPlan: { value: new THREE.Vector4(room.x - CX, room.y - CY, room.w * room.step, room.h * room.step) } };
+  const bounce = texture(room.w, room.h, THREE.RedFormat, THREE.HalfFloatType, THREE.LinearFilter), cells = whole(new Uint32Array(LISTS.w * LISTS.h), LISTS.w, THREE.UnsignedIntType, 'R32UI'), shared = { uLamps: { value: lamps }, uBounce: { value: bounce }, uShadows: { value: null }, uCells: { value: cells }, uLists: { value: null }, uAtlas: { value: new THREE.Vector2(1, 1) }, uWarm: { value: WARM }, uPlan: { value: new THREE.Vector4(room.x - CX, room.y - CY, room.w * room.step, room.h * room.step) } };
   const u = { on: false, count: 0 }, hooked = new Set(), sky = materials.mirror.envMap, mirror = { value: 0 }, off = { value: 0 };
 
   // Adds the lamps to a material's shader. While the test is off, the shader is the one it always had.
@@ -115,7 +121,7 @@ export function createLighting(materials) {
   for (const { mat } of Object.values(materials.blend)) if (!hooked.has(mat)) u.add(mat);
 
   const stage = new THREE.Scene(), eye = new THREE.PerspectiveCamera(), sphere = new THREE.Sphere(); stage.matrixWorldAutoUpdate = false; stage.overrideMaterial = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); eye.matrixAutoUpdate = false;
-  let all = [], key = '', atlas = null, known = new Map(), solved = '', house = null, furnished = true;
+  let all = [], key = '', atlas = null, known = new Map(), solved = '', looked = '', sorted = '', house = null, furnished = true;
 
   // Everything that can cast a shadow on the first floor.
   function* casters() {
@@ -135,6 +141,14 @@ export function createLighting(materials) {
     }
   }
 
+  // Gives every square of the plan the list of lamps that are on and can shine there. Squares with the same lamps share a list.
+  function sort(lit) {
+    const { w, h } = LISTS, of = Array.from({ length: w * h }, () => ''), found = new Map([['', 0]]), all = [];
+    lit.forEach((l, i) => { const c = String.fromCharCode(i); for (const k of l.sees) of[k] += c; });
+    of.forEach((s, k) => { if (!found.has(s)) { found.set(s, all.length * 256 + s.length); for (const c of s) all.push(c.charCodeAt(0)); } cells.image.data[k] = found.get(s); }); cells.needsUpdate = true;
+    const data = new Uint8Array(1024 * Math.max(1, Math.ceil(all.length / 1024))); data.set(all); shared.uLists.value?.dispose(); shared.uLists.value = whole(data, 1024, THREE.UnsignedByteType, 'R8UI');
+  }
+
   // Sets what is lit, from the panel's choices. Returns whether the test was turned on or off.
   u.show = (on, choices, home, furniture, open) => {
     const turned = on !== u.on; u.on = on; if (turned) { for (const m of hooked) m.needsUpdate = true; for (const k of ['glow', 'fireGlow', 'flame']) materials[k].visible = !on; } if (!on) { u.count = 0; return turned; }
@@ -143,47 +157,88 @@ export function createLighting(materials) {
     if (now !== key) {
       key = now; known = new Map(); all = found.map(({ name, at: [x, y, z], half = [0, 0], lm, room }) => {
         const t = LAMPS[name], long = 2 * Math.hypot(...half), type = t.bar ? 2 : name === 'can' ? 0 : 1, total = (lm ?? t.lm) * (t.bar ? long : 1);
-        return { ...t, type, total, x, y, room, at: new THREE.Vector3(x - CX, z, y - CY), half, power: total * [0.637, 1 / 12.57, 1 / (3 * Math.PI)][type], stale: true };
+        return { ...t, type, total, x, y, room, at: new THREE.Vector3(x - CX, z, y - CY), half, power: total * [0.637, 1 / 12.57, 1 / (3 * Math.PI)][type], stale: 63 };
       }); place(all);
     }
     const lit = all.filter((l) => choices[l.kind] && choices[l.room] && (furnished || l.type === 0)), data = lamps.image.data; for (const l of all) l.on = lit.includes(l);
-    lit.forEach((l, i) => data.set([...l.at, l.type, l.power, RANGE, l.glow, l.soft, l.half[0], 0, l.half[1], l.near, ...l.cell], i * 16)); lamps.needsUpdate = true; u.count = shared.uCount.value = lit.length;
-    const { ext1, int1 } = house.plan, sum = JSON.stringify([ext1, int1, open, lit.map((l) => [l.x, l.y, l.total])]); if (sum !== solved) { solved = sum; room.solve(house.plan, open, lit, bounce.image.data); bounce.needsUpdate = true; }
+    lit.forEach((l, i) => data.set([...l.at, l.type, l.power, RANGE, l.glow, l.soft, l.half[0], 0, l.half[1], l.near, ...l.cell], i * 16)); lamps.needsUpdate = true; u.count = lit.length;
+    const { ext1, int1 } = house.plan, walls = JSON.stringify([ext1, int1]), seen = now + walls; if (seen !== looked) { looked = seen; const air = room.air(house.plan, true); for (const l of all) { l.sees = reachable(air, room, l); l.reach = new Uint8Array(LISTS.w * LISTS.h); for (const k of l.sees) l.reach[k] = 1; } }
+    const among = seen + lit.map((l) => all.indexOf(l)); if (among !== sorted) { sorted = among; sort(lit); }
+    const sum = JSON.stringify([ext1, int1, open, lit.map((l) => [l.x, l.y, l.total])]); if (sum !== solved) { solved = sum; room.solve(house.plan, open, lit, bounce.image.data); bounce.needsUpdate = true; }
     return turned;
   };
 
-  // Brings the shadows up to date just before the picture is drawn. Only lamps that are on and near something that moved are drawn again.
+  // Brings the shadows up to date just before the picture is drawn. Only the sides of lamps that are on and can shine on something that moved are drawn again.
   u.draw = (renderer) => {
     if (!u.on || u.busy) return; mirror.value = materials.mirror.envMap === sky ? 0 : 1;
-    const list = [...casters()], next = new Map(), stir = (s) => { for (const l of all) if (!l.stale && l.at.distanceTo(s.center) < s.radius + 16) l.stale = true; };
+    const list = [...casters()], next = new Map(), stir = (s) => { for (const l of all) if (l.at.distanceTo(s.center) < s.radius + RANGE && meets(l, s)) (l.type === 1 ? FACES : [DOWN]).forEach((f, i) => { if (faces(f, l, s)) l.stale |= 1 << i; }); };
     for (const m of list) { const e = m.matrixWorld.elements, sign = `${m.geometry.id}|${m.userData.moved ?? 0}|${e[0]}|${e[8]}|${e[12]}|${e[13]}|${e[14]}`, was = known.get(m.id); const s = was?.sign === sign ? was : { sign, center: reach(m).center.clone(), radius: sphere.radius }; next.set(m.id, s); if (was !== s) { stir(s); if (was) stir(was); } }
     for (const [id, s] of known) if (!next.has(id)) stir(s); known = next;
     const stale = all.filter((l) => l.on && l.stale); if (!stale.length) return;
     const target = renderer.getRenderTarget(), side = renderer.getActiveCubeFace(), mip = renderer.getActiveMipmapLevel(), clear = renderer.autoClear; renderer.autoClear = true; u.busy = true;
     for (const l of stale) {
-      const [x, y, size, tan] = l.cell; stage.children = list.filter((m) => { const s = next.get(m.id); return l.at.distanceTo(s.center) < s.radius + RANGE; }); l.stale = false;
+      const [x, y, size, tan] = l.cell; stage.children = list.filter((m) => { const s = next.get(m.id); return l.at.distanceTo(s.center) < s.radius + RANGE; }); const which = l.stale; l.stale = 0;
       eye.fov = 2 * Math.atan(tan) * THREE.MathUtils.RAD2DEG; eye.near = l.near; eye.far = FAR; eye.updateProjectionMatrix();
       (l.type === 1 ? FACES : [DOWN]).forEach(([r, up, f], i) => {
+        if (!(which & (1 << i))) return;
         eye.matrix.makeBasis(new THREE.Vector3(...r), new THREE.Vector3(...up), new THREE.Vector3(...f).negate()).setPosition(l.at); eye.matrixWorldNeedsUpdate = true;
         atlas.viewport.set(x + i * size, y, size, size); atlas.scissor.copy(atlas.viewport); renderer.setRenderTarget(atlas); renderer.render(stage, eye);
       });
     }
     stage.children = []; u.busy = false; renderer.autoClear = clear; renderer.setRenderTarget(target, side, mip);
   };
+  // Draws the picture. During the test the shapes go in first without their colors, so that only what can be seen is lit, and not what is behind it.
+  const first = [THREE.FrontSide, THREE.BackSide, THREE.DoubleSide].map((side) => new THREE.MeshBasicMaterial({ side, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 })), shapes = first.map((m) => Object.assign(new THREE.Scene(), { overrideMaterial: m, matrixWorldAutoUpdate: false })), ground = new THREE.Color();
+  u.render = (renderer, scene, camera) => {
+    if (!u.on) return renderer.render(scene, camera);
+    u.draw(renderer); scene.updateMatrixWorld(); const before = scene.background, clear = renderer.autoClear, alpha = renderer.getClearAlpha(); renderer.getClearColor(ground); for (const s of shapes) s.children = [];
+    scene.traverseVisible((m) => { const p = m.material; if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && !Array.isArray(p) && p.visible && p.isMeshStandardMaterial && !p.transparent && !p.alphaTest && p.depthWrite && p.depthTest) shapes[p.side].children.push(m); });
+    renderer.autoClear = false; renderer.setClearColor(before, 1); renderer.clear(); for (const s of shapes) if (s.children.length) renderer.render(s, camera);
+    scene.background = null; u.busy = true; renderer.render(scene, camera); u.busy = false; scene.background = before; renderer.setClearColor(ground, alpha); renderer.autoClear = clear; for (const s of shapes) s.children = [];
+  };
   u.night = NIGHT; return u;
 }
 
+// Whether a lamp can shine on something, by the squares of the plan it stands in, and whether it is on one side of the lamp.
+function meets(l, { center, radius }) {
+  const { x, y, step, w, h } = LISTS, at = (v, most) => Math.min(most - 1, Math.max(0, Math.floor(v / step))), u = center.x + CX - x, v = center.z + CY - y;
+  for (let j = at(v - radius, h); j <= at(v + radius, h); j++) for (let i = at(u - radius, w); i <= at(u + radius, w); i++) if (l.reach[j * w + i]) return true;
+  return false;
+}
+const beside = new THREE.Vector3(), edge = new THREE.Vector3();
+function faces([r, up, f], l, { center, radius }) {
+  beside.copy(center).sub(l.at); const tan = l.cell[3], long = radius * Math.hypot(1, tan);
+  return [r, up].every((a) => [1, -1].every((s) => beside.dot(edge.set(f[0] * tan + a[0] * s, f[1] * tan + a[1] * s, f[2] * tan + a[2] * s)) > -long));
+}
+
+// The squares of the plan that a lamp can shine on: those within its range and not behind a wall. Every door and window counts as open.
+export function reachable(air, room, { x, y, at, type }) {
+  const { w, h, step } = LISTS, high = at.y > CEIL, range = type === 0 && !high ? 18 : RANGE, far = new Float32Array(TURN), out = [];
+  for (let i = 0; i < TURN; i++) { const a = (i * 2 * Math.PI) / TURN, c = Math.cos(a) / 8, s = Math.sin(a) / 8; let k = 0; if (high) k = range * 8; else while (k < range * 8 && (k < 3 || room.free(air, x + c * k, y + s * k))) k++; far[i] = k / 8; }
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const u = LISTS.x + (i + 0.5) * step - x, v = LISTS.y + (j + 0.5) * step - y, d = Math.hypot(u, v); if (d > range + 0.5) continue; if (d < 1.2) { out.push(j * w + i); continue; }
+    const mid = ((Math.atan2(v, u) / (2 * Math.PI)) * TURN + TURN) % TURN, wide = Math.ceil((Math.asin(0.6 / d) / (2 * Math.PI)) * TURN); for (let q = -wide; q <= wide; q++) if (far[(Math.round(mid) + q + TURN) % TURN] > d - 0.6) { out.push(j * w + i); break; }
+  }
+  return out;
+}
+
 // The light that comes back from walls, floors and ceilings, in foot-candles over the plan. It spreads from each lamp through the rooms, and only openings let it by.
-class Bounce {
-  constructor() { Object.assign(this, { x: -0.5, y: -6.5, step: 0.25, w: 212, h: 236 }); this.e = new Float32Array(this.w * this.h); }
+export class Bounce {
+  constructor() { Object.assign(this, { x: -0.5, y: -6.5, step: 0.25, w: 228, h: 236 }); this.e = new Float32Array(this.w * this.h); }
   cell(x, y) { return Math.floor((y - this.y) / this.step) * this.w + Math.floor((x - this.x) / this.step); }
-  solve({ ext1, int1 }, open, lit, out) {
-    const { w, h, step } = this, air = new Uint8Array(w * h).fill(1), e = this.e, src = new Float32Array(w * h), near = [1, -1, w, -w];
+  free(air, x, y) { const i = Math.floor((x - this.x) / this.step), j = Math.floor((y - this.y) / this.step); return i < 1 || j < 1 || i >= this.w - 1 || j >= this.h - 1 || air[j * this.w + i]; }
+  // Which squares are not inside a wall. `all` opens every door and window, and `open` those doors that can be open.
+  air({ ext1, int1 }, all, open = all) {
+    const { w, h, step } = this, air = new Uint8Array(w * h).fill(1);
     const fill = (x1, x2, y1, y2, v) => { for (let j = 0; j < h; j++) { const y = this.y + (j + 0.5) * step; if (y > y1 && y < y2) for (let i = 0; i < w; i++) { const x = this.x + (i + 0.5) * step; if (x > x1 && x < x2) air[j * w + i] = v; } } };
     for (let i = 0; i < w; i++) air[i] = air[(h - 1) * w + i] = 0; for (let j = 0; j < h; j++) air[j * w] = air[j * w + w - 1] = 0;
-    for (const { side, f, a, b } of ext1) { const [c, d] = side === 'N' || side === 'E' ? [f - 0.1, f + 0.58] : [f - 0.58, f + 0.1]; if (side === 'N' || side === 'S') fill(c, d, a, b, 0); else fill(a, b, c, d, 0); }
-    const gaps = []; for (const [axis, c, d, a, b, ops = []] of int1) { if (axis === 'x') fill(a, b, c, d, 0); else fill(c, d, a, b, 0); for (const o of ops) if (o.kind === 'cased' || o.glass || (open && o.kind !== 'hatch')) gaps.push(axis === 'x' ? [o.a, o.b, c - 0.1, d + 0.1] : [c - 0.1, d + 0.1, o.a, o.b]); }
+    const gaps = []; for (const { side, f, a, b, ops } of ext1) { const [c, d] = side === 'N' || side === 'E' ? [f - 0.1, f + 0.58] : [f - 0.58, f + 0.1]; if (side === 'N' || side === 'S') fill(c, d, a, b, 0); else fill(a, b, c, d, 0); if (all) for (const o of ops ?? []) gaps.push(side === 'N' || side === 'S' ? [c - 0.1, d + 0.1, o.a, o.b] : [o.a, o.b, c - 0.1, d + 0.1]); }
+    for (const [axis, c, d, a, b, ops = []] of int1) { if (axis === 'x') fill(a, b, c, d, 0); else fill(c, d, a, b, 0); for (const o of ops) if (all || o.kind === 'cased' || o.glass || (open && o.kind !== 'hatch')) gaps.push(axis === 'x' ? [o.a, o.b, c - 0.1, d + 0.1] : [c - 0.1, d + 0.1, o.a, o.b]); }
     for (const g of gaps) fill(...g, 1);
+    return air;
+  }
+  solve(plan, open, lit, out) {
+    const { w, h, step } = this, air = this.air(plan, false, open), e = this.e, src = new Float32Array(w * h), near = [1, -1, w, -w];
     for (const { x, y, total, room } of lit) {
       const spread = [this.cell(x, y)], far = new Map([[spread[0], 0]]); if (!air[spread[0]]) continue;
       for (const c of spread) { const d = far.get(c) + step; if (d < 3) for (const n of near) if (air[c + n] && !far.has(c + n)) { far.set(c + n, d); spread.push(c + n); } }

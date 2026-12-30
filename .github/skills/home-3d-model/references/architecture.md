@@ -355,9 +355,13 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 - `u.add` puts the lamps into every standard material's shader. A material made outside `createMaterials` needs `materials.lit(m)`, or it is lit by the
   sun in the test. With the test off the shader is the usual one. Turning it on compiles them all; `renderer.compile` starts them together, 0.9 s instead of 4.3.
 - All shadows are in one depth picture: one square for a lamp that shines down, six for one that shines all around. `draw` runs before each picture and
-  redraws only lamps that are on and near something that moved. Shades and glass cast none, and nothing within `near` of a lamp does.
+  redraws only the sides of lamps that are on and can shine on something that moved. Shades and glass cast none, and nothing within `near` of a lamp does.
+- Three things keep it fast, and none changes the picture. `sort` gives each 6" square of the plan (`LISTS`) the lamps that can shine there, by `reachable`: within range
+  and not behind a wall, with every door and window counted as open. `u.render` draws the opaque shapes first without colors, so only what is seen gets lit; draw the page's
+  picture with it, not with `renderer.render`. And doors redraw few shadows, as above. A wall lower than the ceiling still blocks a lamp in `reachable`.
 - `Bounce` spreads the light that walls and floors send back over a 3" grid of the plan. Closed doors stop it, so it is solved again when doors change.
-- The last number in `WARM` is the exposure. It is a study by eye, not a lighting calculation. A frame takes 25 to 45 ms on the owner's laptop, against 7 to 27 without it.
+- The last number in `WARM` is the exposure. It is a study by eye, not a lighting calculation. A frame takes 11 to 20 ms on the owner's laptop at 1920 x 1100, against 6 to 10 without it,
+  and about 10 more while a door moves. Fewer shadow samples, no shine and skipping weak lamps were tried and save 1 ms or less.
 - In pictures use `"set": {"lightTest": true}` with `--gpu`.
 
 ## Page (`main.js`, `template.html`)
