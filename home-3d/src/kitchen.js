@@ -48,7 +48,7 @@ export function kitchen(B, plan, o) {
     box('quartz', ...wx, WALL, WALL + SLAB, 0, 3.5); box('quartz', ...wx, WALL, WALL + SLAB, 8, CEIL);
   }, slide);
 
-  B.section('sink wall', [P.d, P.sink, o.undermount, o.hardware, open], sinkRun, slide);
+  B.section('sink wall', [P.d, P.sink, o.undermount, o.sinkLamps, o.hardware, open], sinkRun, slide);
   B.section('cooktop wall', [o.hardware], cooktopRun, slide);
   B.section('ovens and fridge', [o.hardware, open], tallBank, slide);
   B.section('island', [o.hardware], island, slide);
@@ -89,7 +89,7 @@ export function kitchen(B, plan, o) {
     dishRack(k - SLAB - 1 / 12 - 16.93 / 12, back + 0.08);
 
     // Fabric-shade lights on both sides of the window.
-    for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
+    if (o.sinkLamps) for (const [p, q] of [[x0, wx[0] - 0.29], [wx[1] + 0.29, k - SLAB]]) {
       const x = (p + q) / 2, z = 6.15, yy = back + 0.27, r = Math.min(0.19, (q - p) / 2 - 0.02);
       box('brass', x - 0.06, x + 0.06, back, back + 0.03, z - 0.5, z + 0.42); B.beam(G, 'brass', [x, back, z - 0.36], [x, yy, z - 0.36], 0.035); rod('brass', x, yy, z - 0.38, z + 0.36, 0.018);
       lathe('shade', x, yy, z, [[r * 0.98, -0.28], [r, -0.28], [r, 0.28], [r * 0.98, 0.28], [r * 0.96, -0.28]]);

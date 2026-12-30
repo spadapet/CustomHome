@@ -24,7 +24,7 @@ export const LIT_KINDS = { litWall: 'Wall lights', litLamp: 'Table lamps', litHa
 const LAMPS = {
   sconce: { kind: 'litWall', lm: 450, near: 0.45, glow: 0.8, soft: 0.5 }, vanity: { kind: 'litWall', lm: 350, near: 0.45, glow: 0.6, soft: 0.5 },
   table: { kind: 'litLamp', lm: 550, near: 0.5, glow: 0.9, soft: 0.5 }, desk: { kind: 'litLamp', lm: 400, near: 0.4, glow: 0.7, soft: 0.5 },
-  chandelier: { kind: 'litHang', lm: 2100, near: 1.4, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1, glow: 1.4, soft: 1.2 },
+  chandelier: { kind: 'litHang', lm: 2100, near: 2.3, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1, glow: 1.4, soft: 1.2 },
   pendant: { kind: 'litHang', lm: 650, near: 0.1, glow: 0.35, soft: 0.05 }, // its dome casts a real shadow, so it only shines down
   under: { kind: 'litUnder', bar: true, lm: 220, near: 0.06, glow: 0.2, soft: 0.02 }, hood: { kind: 'litUnder', bar: true, lm: 200, near: 0.06, glow: 0.2, soft: 0.02 },
   can: { kind: 'litCan', lm: 750, near: 0.08, glow: 0.35, soft: 0.02 },

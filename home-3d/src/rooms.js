@@ -71,7 +71,7 @@ function first(B, F, P, o) {
   }, -d);
   B.section('dining light', [dz, o.chandelier], () => chandelier(spot(24.085, dz - 0.12), o.chandelier), -d);
   B.section('island light', [m], () => islandLight(spot(30.09 - m, 11.19, RIGHT)));
-  B.section('dining wall lamps', P.ext1.slice(2, 5), () => diningLamps(B, F, P.ext1.slice(2, 5)));
+  B.section('dining wall lamps', [o.diningLamps, ...P.ext1.slice(2, 5)], () => o.diningLamps && diningLamps(B, F, P.ext1.slice(2, 5)));
 
   B.section('dining room shades', P.ext1.slice(2, 5), () => {
     const [, , left, rear, right] = P.ext1, [a, b] = [left.ops[0], right.ops[0]], w = rear.ops[0], unit = (w.b - w.a) / w.units, wall = rear.f + 0.58;

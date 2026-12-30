@@ -174,6 +174,8 @@ Switches in the panel:
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
 | `undermount` | Undermount kitchen sink | off |
+| `diningLamps` | Dining room wall lamps | on |
+| `sinkLamps` | Kitchen wall lamps | on |
 
 <!-- /data -->
 
@@ -193,6 +195,7 @@ What they do beyond the walls in section 9:
 - **`deck`** puts a concrete deck above the garage (section 12).
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.
+- **`diningLamps`** and **`sinkLamps`** show the wall lamps beside the dining room's big window and beside the kitchen window.
 
 Settings with a value:
 
@@ -854,7 +857,7 @@ covers the walls of the kitchen from counter to ceiling.
 
 - **Sink wall**, rear: counter x 30.13 to 38.75, front at y 2.93. A 3 ft apron sink is centered under the window at x 34.875. Dish drawers (24") are to
   its right, an 18" pull-out with two bins, for trash and recycling, to its left, and then 21" of drawers. The 4 1/2" left in the corner past the dish drawers is a filler. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
-  window at 6.15 ft.
+  window at 6.15 ft, which `sinkLamps` removes.
 - **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for oils and spices, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" x 21" Wolf induction cooktop with five zones centered at y 11.17, plaster hood
   4 ft wide and 1.75 ft deep, its bottom at 5.75 ft. Uppers on both sides of the hood. Doorways on both sides of
   this run: y 3.34 to 6 to the prep kitchen and y 16.34 to 19 to the mud room.
