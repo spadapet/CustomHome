@@ -20,7 +20,7 @@ const HINTS = {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (dt, rate) => 1 - Math.exp(-dt * rate), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k, smooth = (k) => k * k * (3 - 2 * k);
 
 export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, calm, enter, leave, opener }) {
-  const solid = new Solid(), keys = new Set(), at = { x: 0, y: 0, z: 0 }, speed = [0, 0], person = createPerson(scene, redraw, (x, y, z) => solid.floor(x, y, z)), opened = new Map(), clear = { color: new THREE.Color(0xc9d6d8), opacity: 0.13, metalness: 0.1 };
+  const solid = new Solid(), keys = new Set(), at = { x: 0, y: 0, z: 0 }, speed = [0, 0], person = createPerson(scene, redraw, (x, y, z) => solid.floor(x, y, z), materials.lit), opened = new Map(), clear = { color: new THREE.Color(0xc9d6d8), opacity: 0.13, metalness: 0.1 };
   const bright = lights.map(([light, inside]) => [light, light.intensity, inside]); // softer sun and more even light indoors
   const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), button = bar.querySelector('[data-use]'), use = createUse({ house, scene, materials, person, solid, button, redraw, calm }), w = { on: false, third: false, at, solid, person, use }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0, sat = null; // sat: the seat or bed, how far they are into it, and where they stood before
 

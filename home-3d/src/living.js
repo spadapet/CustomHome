@@ -91,7 +91,7 @@ export function living(B, P, o) {
     for (const s of [-1, 1]) {
       const y = c + s * 9.42, z = 5.5; round('brass', WALL, WALL + 0.05, y - 0.13, y + 0.13, z - 0.42, z + 0.42, 0.02);
       B.beam(G, 'brass', [WALL + 0.04, y, z - 0.2], [WALL + 0.32, y, z - 0.2], 0.05); rod('brass', WALL + 0.32, y, z - 0.24, z + 0.02, 0.035);
-      lathe('shade', WALL + 0.32, y, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('x', WALL + 0.006, [y - 0.9, y + 0.9], [z - 1.6, z + 2.4], [y, z + 0.35], 0.9, 1.9);
+      lathe('shade', WALL + 0.32, y, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('x', WALL + 0.006, [y - 0.9, y + 0.9], [z - 1.6, z + 2.4], [y, z + 0.35], 0.9, 1.9); B.light('sconce', [WALL + 0.32, y, z + 0.28]);
     }
   }
 
@@ -154,7 +154,7 @@ export function living(B, P, o) {
     for (let i = 0; i < 3; i++) { const a = 0.6 + (i * Math.PI * 2) / 3; B.beam(G, 'mantel', [x + Math.cos(a) * 0.34, y + Math.sin(a) * 0.34, h - 0.08], [x + Math.cos(a) * 0.6, y + Math.sin(a) * 0.6, 0], 0.085); }
     lathe('mantel', x, y, 0.62, [[0.001, 0], [0.46, 0], [0.46, 0.05], [0.001, 0.05]]);
     lathe('clay', x, y, h, [[0.001, 0], [0.17, 0], [0.19, 0.03], [0.3, 0.2], [0.33, 0.38], [0.27, 0.58], [0.12, 0.75], [0.07, 0.84], [0.07, 0.9], [0.001, 0.9]]); rod('brass', x, y, h + 0.88, h + 1.12, 0.025);
-    lathe('shade', x, y, h + 1.0, [[0.55, 0], [0.42, 0.72], [0.41, 0.72], [0.54, 0]]); glow('z', h + 0.004, [x - 0.5, x + 0.5], [y - 0.5, y + 0.5], [x, y], 1.0);
+    lathe('shade', x, y, h + 1.0, [[0.55, 0], [0.42, 0.72], [0.41, 0.72], [0.54, 0]]); glow('z', h + 0.004, [x - 0.5, x + 0.5], [y - 0.5, y + 0.5], [x, y], 1.0); B.light('table', [x, y, h + 1.35]);
   }
 
   // Woven wood shades, raised to the top of each window.

@@ -93,7 +93,7 @@ export function kitchen(B, plan, o) {
       const x = (p + q) / 2, z = 6.15, yy = back + 0.27, r = Math.min(0.19, (q - p) / 2 - 0.02);
       box('brass', x - 0.06, x + 0.06, back, back + 0.03, z - 0.5, z + 0.42); B.beam(G, 'brass', [x, back, z - 0.36], [x, yy, z - 0.36], 0.035); rod('brass', x, yy, z - 0.38, z + 0.36, 0.018);
       lathe('shade', x, yy, z, [[r * 0.98, -0.28], [r, -0.28], [r, 0.28], [r * 0.98, 0.28], [r * 0.96, -0.28]]);
-      glow('y', back + 0.004, [p, q], [TOP, CEIL], [x, z], 1.7, 2.6);
+      glow('y', back + 0.004, [p, q], [TOP, CEIL], [x, z], 1.7, 2.6); B.light('sconce', [x, yy, z]);
       if (q > k - 0.1) glow('x', k - SLAB - 0.004, [WALL, passages[0][0] - 0.3], [TOP, CEIL], [yy, z], 2.1, 2.5);
       glow('z', TOP + 0.004, [Math.max(x0, x - 1), Math.min(k - SLAB, x + 1)], [back, 2.9], [x, yy], 1, 1.4);
     }
@@ -184,12 +184,12 @@ export function kitchen(B, plan, o) {
     const h = 2, hood = k - 1.75, low = 5.75, u = face('-x', k - 1.0, 1 - SLAB), z1 = TOP + 20 / 12, z2 = z1 + 3; // 20" above the counter, like the prep kitchen: 36" cabinets with 15" ones above
     B.note('hood', { w: 2 * h, deep: k - hood, z: low, gap: low - TOP, cooktop: 3, upper: z1 - TOP });
     round('hood', hood, wall, c - h, c + h, low + 0.24, HIGH, 0.03); round('hood', hood - 0.05, wall, c - h + 0.001, c + h - 0.001, low, low + 0.27, 0.025);
-    box('steel', hood + 0.25, wall - 0.2, c - 1.5, c + 1.5, low - 0.02, low + 0.01);
+    box('steel', hood + 0.25, wall - 0.2, c - 1.5, c + 1.5, low - 0.02, low + 0.01); B.light('hood', [k - 0.95, c, low - 0.03], [0, 1.2]);
     for (const [y1, y2] of [[a, c - h], [c + h, b]]) {
       u.body(y1, y2, z1, HIGH); u.gap(y1 + 0.02, y2 - 0.02, z1, HIGH - 0.1);
       u.doors(y1, y2, z1, z2, z1 + 0.42, 2, undefined, 0, y1 === a ? holds.drinks : holds.table); u.doors(y1, y2, z2, HIGH - 0.1, z2 + 0.38); u.put('oakAcross', y1, y2, 0, 0.075, HIGH - 0.1, HIGH);
       const m = (y1 + y2) / 2;
-      box('lamp', k - 0.62, k - 0.5, y1 + 0.3, y2 - 0.3, z1 - 0.03, z1);
+      box('lamp', k - 0.62, k - 0.5, y1 + 0.3, y2 - 0.3, z1 - 0.03, z1); B.light('under', [k - 0.56, m, z1 - 0.04], [0, (y2 - y1) / 2 - 0.3]);
       glow('z', TOP + 0.004, [at - 0.1, wall], [a, b], [k - 0.75, m], 1.5, 1.9); glow('x', wall - 0.004, [a, b], [TOP, z1], [m, z1 - 0.2], 1.8, 1.7);
     }
     glow('x', wall - 0.004, [a, b], [TOP, low], [c, low - 0.9], 2.2, 2.1); glow('z', TOP + 0.004, [at - 0.1, wall], [a, b], [k - 1, c], 1.3, 2.4);

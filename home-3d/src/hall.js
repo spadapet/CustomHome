@@ -20,5 +20,5 @@ function drum(s) {
     const n = Math.round(r * 56); for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, x = Math.cos(a) * r, y = Math.sin(a) * r; s.beam('crystal', [x, y, z1], [x, y, z2], 0.075, 0.075); }
     ring('brass', r + 0.045, z2 - 0.11, z2 - 0.04, 0.02); ring('brass', r + 0.01, z1 - 0.015, z1 + 0.005, 0.05); ring('shade', r - 0.07, z1 + 0.01, z2 - 0.02, 0.01);
   }
-  for (const a of [0, 1, 2]) { const g = (a * 2 * Math.PI) / 3; s.beam('brass', [0, 0, 8.34], [Math.cos(g), Math.sin(g), 8.22], 0.03); }
+  s.light('drum', 0, 0, 7.95); for (const a of [0, 1, 2]) { const g = (a * 2 * Math.PI) / 3; s.beam('brass', [0, 0, 8.34], [Math.cos(g), Math.sin(g), 8.22], 0.03); }
 }

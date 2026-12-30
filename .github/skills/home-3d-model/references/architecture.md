@@ -65,7 +65,7 @@ These have their own coordinates. Check them after moving a wall:
 
 ### Keeping it fast
 
-There are no shadows, so triangles and draw calls are what cost time. A walk has about
+There are no shadows outside the lighting test, so triangles and draw calls are what cost time. A walk has about
 0.9 million triangles in about 600 draw calls.
 
 - Round shapes take their number of sides from their size: `sides(r)` for tubes and
@@ -344,6 +344,21 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 
 - Window and patio door frames are `frame` outside and `frameIn` inside, split at the middle of the glass (`PANE` in `plan.js`), with grid bars on both
   sides (`BARS`). `paint('frame')` paints both the same unless `twoTone` is on, so switching it needs no rebuild.
+
+## Lighting test (`lighting.js`)
+
+- On with `state.lightTest` on the first floor's view and during a walk; other views look as always. `state.lit` says which rooms (`LIT_ROOMS`)
+  and kinds (`LIT_KINDS`) are on. `lightRooms()` in `main.js` applies them, from `refresh()` and after furniture is edited.
+- Lamps report themselves where they are drawn, with `B.light(name, [x, y, z], half)` or `s.light`; `house.lights` lists them. `half` is half the length of a bar. A lamp on
+  furniture that moves goes along. `LAMPS` has the lumens of each name. `firstFloor` picks those used: the first floor's, and the one over the stair
+  landing. Lamps upstairs and in the basement report themselves too, so those floors need rooms in `LIT_ROOMS`, casters and a bounce of their own.
+- `u.add` puts the lamps into every standard material's shader. A material made outside `createMaterials` needs `materials.lit(m)`, or it is lit by the
+  sun in the test. With the test off the shader is the usual one. Turning it on compiles them all; `renderer.compile` starts them together, 0.9 s instead of 4.3.
+- All shadows are in one depth picture: one square for a lamp that shines down, six for one that shines all around. `draw` runs before each picture and
+  redraws only lamps that are on and near something that moved. Shades and glass cast none, and nothing within `near` of a lamp does.
+- `Bounce` spreads the light that walls and floors send back over a 3" grid of the plan. Closed doors stop it, so it is solved again when doors change.
+- The last number in `WARM` is the exposure. It is a study by eye, not a lighting calculation. A frame takes 25 to 45 ms on the owner's laptop, against 7 to 27 without it.
+- In pictures use `"set": {"lightTest": true}` with `--gpu`.
 
 ## Page (`main.js`, `template.html`)
 

@@ -93,6 +93,7 @@ commit so the next session starts with the truth.
 | `roofs.js` | upper roof, front gables, and the porch, garage and rear roofs |
 | `gutters.js` | Gutters, without downspouts |
 | `lights.js` | Outside light styles and floodlights |
+| `lighting.js` | The lighting test: rooms and kinds of light, the 4" canned lights, how strong each lamp is, its light and shadows |
 | `housenumber.js` | House number, its digits and the places it can go |
 | `cameras.js` | Security cameras: their places, aims and shape |
 | `hosebibs.js` | The three hose bibs, with their hoses and racks |
@@ -192,6 +193,8 @@ commit so the next session starts with the truth.
   list is the default. A new list uses `full()`, and needs a row in `PAINTS` in `main.js`
   and handling in `M.paint`. Its key becomes the dropdown's `id`, so it can't match an
   `id` in `template.html`.
+- **Lamp or canned light:** `F.sconce(spot(...), 0, z)` in `wall lights` in `rooms.js`, or a point in `CANS` in `lighting.js`. Any other new lamp calls
+  `s.light(kind, u, v, z)` or `B.light(...)` where it is drawn, or it stays dark in the lighting test. Update the list in section 15 of `house-design.md`.
 - **Front door, garage door, column or window trim style:** add `[id, name]` to a group in
   `frontdoors.js`, `garage.js`, `columns.js` or `windowtrim.js`, and a drawing under that id in the same file. Look at it up
   close, from the street, in black paint and in a wood color.
@@ -231,7 +234,7 @@ commit so the next session starts with the truth.
 ## Traps
 
 - Two materials in the same plane flicker. Offset one by 0.01 to 0.02 ft.
-- There are no shadows. Grooves and panels need a darker edge to be seen.
+- There are no shadows, except in the lighting test. Grooves and panels need a darker edge to be seen.
 - The light is warm. Pale colors without `TINT` look tan.
 - A new shiny material reflects nothing until it is in the `envMap` list near the end of
   `createMaterials`. Glossy dark ones reflect blue sky; give them a low value there.

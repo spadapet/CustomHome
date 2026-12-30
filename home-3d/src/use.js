@@ -11,7 +11,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   const u = { items: [], target: null, held: null, fire: true }, { fire, ember, fireGlow } = materials, glow = { ember: ember.emissiveIntensity, color: ember.color.clone(), light: ember.emissive.clone(), opacity: fireGlow.opacity };
   const water = new THREE.MeshStandardMaterial({ color: 0xe4eff4, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.6, depthWrite: false }), stream = new THREE.CylinderGeometry(0.03, 0.022, 1, 12).translate(0, -0.5, 0), ripple = new THREE.TorusGeometry(1, 0.12, 6, 28).rotateX(Math.PI / 2).scale(1, 0.25, 1);
   const dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: circle(), depthTest: false, sizeAttenuation: false, fog: false, toneMapped: false })); dot.scale.setScalar(0.02); dot.renderOrder = 20; dot.visible = false; scene.add(dot);
-  let known = new Map(), burn = 1, clock = 0;
+  materials.lit?.(water); let known = new Map(), burn = 1, clock = 0;
 
   function circle() {
     const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), p = c.getContext('2d'); for (const [r, fill] of [[28, '#00000070'], [20, '#fff']]) { p.fillStyle = fill; p.beginPath(); p.arc(32, 32, r, 0, 7); p.fill(); }

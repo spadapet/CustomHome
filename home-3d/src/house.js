@@ -28,6 +28,7 @@ import { isCased, windowTrims } from './windowtrim.js';
 import { frontDoorway } from './frontdoors.js';
 import { columnNumber, houseNumber } from './housenumber.js';
 import { hallBeams } from './hall.js';
+import { cannedLights } from './lighting.js';
 import { basement } from './basement.js';
 import { wells, holes } from './wells.js';
 
@@ -343,7 +344,7 @@ export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', lo
 export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
-  const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
+  const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
   const house = { groups };
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
@@ -358,7 +359,7 @@ export function createHouse(materials) {
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
-    vehicles(B, P.garage);
+    B.section('canned lights', [], () => cannedLights(B)); vehicles(B, P.garage);
     B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
@@ -388,9 +389,9 @@ export function createHouse(materials) {
     house.plan = P; list();
   };
   // Moves or removes furniture, as described at `arrange` in `builder.js`.
-  const list = () => { house.uses = B.uses; house.furniture = B.furniture; house.appliances = B.appliances; };
+  const list = () => { house.uses = B.uses; house.furniture = B.furniture; house.appliances = B.appliances; house.lights = B.lamps; };
   // Makes the cabinets of one section ready to open. Returns whether it was drawn again for that.
   house.wake = (name) => { if (!B.wake(name)) return false; list(); for (const g of Object.values(groups)) g.updateMatrixWorld(); return true; };
-  house.arrange = (edits) => { B.arrange(edits); house.uses = B.uses; };
+  house.arrange = (edits) => { B.arrange(edits); house.uses = B.uses; house.lights = B.lamps; };
   return house;
 }

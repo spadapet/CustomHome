@@ -946,6 +946,13 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55.
 - White glass library doors on the left. A leather bench near the powder room.
 
+**Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
+beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are over both desks in the kids study, along the hall (3), on the library's rear wall (2), in the
+mud room, beside the guest room's TV (2) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 16.2), (34.6, 16.2); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
+(41.6, 18.6); guest shower (21.5, 32.1); kids study (26, 24.4); guest closet (26, 36.9); coat closet (10.46, 33.1); library (5, 45), (9.6, 45); guest room (25.6, 42.4), (25.6, 48.6);
+hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room or powder room. These are a first try, to be settled room by room.
+
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
 
@@ -1049,6 +1056,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Cubbies and bench | 43.61 to 45.64 | 10.54 to 17.67 | 0 to 8.98 | left |  |
 | Closet shelving | 39.17 to 40.92 | 9.08 to 10.5 | 0 to 8.98 | front | in order from the left as you face it: 18" 4 shelves over 5 pull-out baskets; 17" deep |
 | Closet corner, open L shape | 40.92 to 45.66 | 9.08 to 10.55 | 0 to 8.98 | front | shelves 57" along its own wall and 17 3/4" along the next; long hanging; 16" deep |
+| Wall lamp | 39.18 to 39.64 | 12.83 to 13.17 | 5.5 to 6.1 | right | 5'-9 1/2" up |
 
 **Kids study**
 
@@ -1061,6 +1069,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Floor cushion | 26.49 to 28.21 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
 | Bookcase | 28.25 to 29.29 | 19.85 to 22.15 | 0 to 2.6 | left | 2'-3 1/2" wide, 2'-7" high, 2 rows |
+| Wall lamp | 24.68 to 25.02 | 28.37 to 28.83 | 5.4 to 6 | rear | 5'-8 1/2" up |
+| Wall lamp | 28.78 to 29.12 | 28.37 to 28.83 | 5.4 to 6 | rear | 5'-8 1/2" up |
 
 **Guest bath**
 
@@ -1085,6 +1095,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 30.54 to 31.94 | 48.8 to 50.3 | 0 to 3.38 | left |  |
 | Media console with a TV | 20.04 to 21.47 | 44.1 to 48.3 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
 | Round swivel chair | 21.68 to 24.25 | 48.38 to 51.02 | 0.05 to 2.33 | rear right (122°) |  |
+| Wall lamp | 20.01 to 20.47 | 42.93 to 43.27 | 5.3 to 5.9 | right | 5'-7" up |
+| Wall lamp | 20.01 to 20.47 | 49.13 to 49.47 | 5.3 to 5.9 | right | 5'-7" up |
 
 **Guest room closet**
 
@@ -1099,6 +1111,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 5.13 to 5.47 | 38.1 to 38.56 | 5.5 to 6.1 | front | 5'-9 1/2" up |
+| Wall lamp | 10.43 to 10.77 | 38.1 to 38.56 | 5.5 to 6.1 | front | 5'-9 1/2" up |
 | Sit/stand desk | 5.33 to 10.58 | 38.09 to 40.72 | 0 to 3.97 | front | 63" x 31 1/2", two monitors |
 | Desk chair | 6.94 to 8.95 | 40.25 to 42.3 | 0 to 3.5 | rear |  |
 | Sit/stand desk | 0.99 to 3.49 | 44.91 to 50.91 | 0 to 3.97 | right | 72" x 30", three monitors |
@@ -1110,6 +1124,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 13.59 to 14.05 | 39.83 to 40.17 | 5.5 to 6.1 | right | 5'-9 1/2" up |
+| Wall lamp | 19.11 to 19.57 | 28.43 to 28.77 | 5.5 to 6.1 | left | 5'-9 1/2" up |
+| Wall lamp | 19.11 to 19.57 | 36.23 to 36.57 | 5.5 to 6.1 | left | 5'-9 1/2" up |
 | Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |
 | Bench | 13.6 to 14.8 | 38.6 to 41.4 | 0 to 1.6 | right | 2'-9 1/2" wide, leather |
@@ -1218,6 +1235,12 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0.05 to 2.33 | right (104°) |  |
 | Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0.05 to 2.33 | left (256°) |  |
 | Bookcase | 36.02 to 37.06 | 21.8 to 26 | 0 to 2.8 | left | 4'-2 1/2" wide, 2'-9 1/2" high, 2 rows |
+
+**Upstairs hall**
+
+| Piece | x | y | Height above the floor | Faces | Details |
+| --- | --- | --- | --- | --- | --- |
+| Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0.6 to 1.2 | right | 0'-11" up |
 
 **Bedroom 2**
 
@@ -1875,6 +1898,8 @@ and no notes, help text or badges.
   ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor be dragged, turned by 45°, deleted and put back,
   with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
   and goes along in a share link.
+- **Lighting:** a lighting test that turns off the sun and sky and shows the first floor, from above or on a walk, by its own lamps only. Checkboxes for each
+  room and each kind of light (wall, table, hanging, under cabinets, canned), and buttons for all rooms and no rooms. The fire is off in it.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
 - **Roof, Dormers, Colors, Options:** the sliders, styles and switches in this file. Each option has a Show button that moves the camera to it.
 - **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. A click opens a cabinet or drawer, here and in the 3D view. One button uses what a white dot

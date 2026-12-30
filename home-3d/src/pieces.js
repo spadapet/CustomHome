@@ -64,7 +64,9 @@ export function pieces(B, G, base, style) {
     const sit = (u, v, z, feet = [1.45, 0], lean = -0.12, lid = false) => B.use({ kind: 'sit', at: X(u, v), z: h + z, floor: h, face: [s, c], feet, lean, lid }); // a seat that is also a `lid` opens instead when someone looks down at it
     // Marks the space of an appliance in `products.js`.
     const name = (id, u1, u2, v1, v2, z1, z2) => B.name(id, G, X(u1, v1), X(u2, v2), h + z1, h + z2);
-    return { sit, name, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, pic, cab, works };
+    // Notes a lamp for the lighting test. A long one reaches `half` to each side.
+    const light = (id, u, v, z, half = 0) => B.light(id, [...X(u, v), h + z], [half * c, -half * s]);
+    return { sit, light, name, X, up: (z) => h + z, put, box, round, lathe, rod, ball, beam, wire, soft, pic, cab, works };
   };
 
   const legs = (s, m, w, v1, v2, z, r = 0.09) => { for (const u of [-w / 2, w / 2]) for (const v of [v1, v2]) s.beam(m, [u, v, z], [u, v, 0], r); };
@@ -72,7 +74,7 @@ export function pieces(B, G, base, style) {
   // ---- Small things ----
   function lamp(s, u, v, z, m = 'clay', k = 1) {
     s.lathe(m, u, v, z, [[0.001, 0], [0.16, 0], [0.19, 0.03], [0.27, 0.22], [0.25, 0.42], [0.1, 0.62], [0.06, 0.7], [0.001, 0.7]].map(([r, h]) => [r * k, h * k]));
-    s.rod('brass', u, v, z + 0.68 * k, z + 0.95 * k, 0.022, 8); s.lathe('shade', u, v, z + 0.82 * k, [[0.42, 0], [0.32, 0.58], [0.312, 0.58], [0.41, 0]].map(([r, h]) => [r * k, h * k]), 24);
+    s.rod('brass', u, v, z + 0.68 * k, z + 0.95 * k, 0.022, 8); s.lathe('shade', u, v, z + 0.82 * k, [[0.42, 0], [0.32, 0.58], [0.312, 0.58], [0.41, 0]].map(([r, h]) => [r * k, h * k]), 24); s.light(k < 1 ? 'desk' : 'table', u, v, z + 1.12 * k);
   }
   function books(s, u1, u2, v, z, tall, r, deep = 0.62) { // a standing row, with the spines at `v`
     for (let u = u1; u < u2 - 0.05;) { const w = Math.min(0.07 + r() * 0.11, u2 - u), h = tall * (0.72 + r() * 0.28); s.box(COVERS[Math.floor(r() * COVERS.length)], u + 0.004, u + w - 0.004, v - deep, v - r() * 0.06, z, z + h); u += w; }
@@ -80,7 +82,7 @@ export function pieces(B, G, base, style) {
   function folded(s, u, v, z, w, d, n, r, set = CLOTHES) { for (let i = 0; i < n; i++) s.round(set[Math.floor(r() * set.length)], u - w / 2, u + w / 2, v - d / 2, v + d / 2, z + i * 0.13, z + i * 0.13 + 0.125, 0.045); }
   function shoes(s, u, v, z, m) { for (const d of [-0.17, 0.17]) { s.round(m, u + d - 0.14, u + d + 0.14, v - 0.42, v + 0.42, z, z + 0.16, 0.05); s.round(m, u + d - 0.13, u + d + 0.13, v - 0.42, v - 0.02, z + 0.1, z + 0.34, 0.05); } }
   function mirror(s, u, w, z1, z2, frame = 'brass') { s.round(frame, u - w / 2, u + w / 2, 0.01, 0.09, z1, z2, 0.04); s.box('mirror', u - w / 2 + 0.06, u + w / 2 - 0.06, 0.08, 0.1, z1 + 0.06, z2 - 0.06); }
-  function sconce(s, u, z) { s.round('brass', u - 0.08, u + 0.08, 0.01, 0.05, z - 0.3, z + 0.3, 0.02); s.beam('brass', [u, 0.03, z - 0.12], [u, 0.3, z - 0.12], 0.035); s.lathe('shade', u, 0.3, z - 0.14, [[0.17, 0], [0.12, 0.42], [0.115, 0.42], [0.165, 0]]); }
+  function sconce(s, u, z) { s.round('brass', u - 0.08, u + 0.08, 0.01, 0.05, z - 0.3, z + 0.3, 0.02); s.beam('brass', [u, 0.03, z - 0.12], [u, 0.3, z - 0.12], 0.035); s.lathe('shade', u, 0.3, z - 0.14, [[0.17, 0], [0.12, 0.42], [0.115, 0.42], [0.165, 0]]); s.light('sconce', u, 0.3, z + 0.06); }
   // A hand towel pulled through a closed ring, so that it cannot slide off. `z` is the top of the ring.
   function towelRing(s, u, z, m = 'cream') {
     const r = 0.25, v = 0.17, low = z - 2 * r; s.put('bronze', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.015, z); s.beam('bronze', [u, 0.02, z], [u, v + 0.02, z], 0.045); s.put('bronze', new THREE.TorusGeometry(r, 0.018, 10, 40), u, v, z - r);
@@ -307,7 +309,7 @@ export function pieces(B, G, base, style) {
     B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: 3 * boxes.filter(([kind]) => kind === 'drawers').length });
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
     for (const [u] of sinks) {
-      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0; faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); }
+      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0; faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) { s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); s.light('vanity', c + e, 0.2, mirrorTop + 0.3); } }
     }
     return s;
   }

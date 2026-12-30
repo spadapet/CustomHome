@@ -9,7 +9,7 @@ export function counterRow(s, left, right, z) { blender(s, left + 0.38, z); airF
 // Light bar under the front of a run of wall cabinets, 0.6" thick, with its light on the counter and the backsplash.
 // `lo` and `hi` are how far it can spread along the counter.
 export function underLight(F, s, u1, u2, z, counter, lo, hi) {
-  const c = (u1 + u2) / 2, r = (u2 - u1) * 0.62, y = s.X(0, 0)[1]; s.box('casing', u1 + 0.12, u2 - 0.12, 0.86, 0.97, z - 0.042, z); s.box('lamp', u1 + 0.14, u2 - 0.14, 0.875, 0.955, z - 0.05, z - 0.042);
+  const c = (u1 + u2) / 2, r = (u2 - u1) * 0.62, y = s.X(0, 0)[1]; s.box('casing', u1 + 0.12, u2 - 0.12, 0.86, 0.97, z - 0.042, z); s.box('lamp', u1 + 0.14, u2 - 0.14, 0.875, 0.955, z - 0.05, z - 0.042); s.light('under', c, 0.915, z - 0.06, (u2 - u1) / 2 - 0.14);
   for (let i = 0; i < 2; i++) F.glow('z', counter + 0.004 + i * 0.002, [lo, hi], [y + 0.03, y + 2.09], [c, y + 0.8], r, 1.5); F.glow('y', y + 0.034, [u1, u2], [counter, z], [c, z - 0.25], r, 1.7);
 }
 

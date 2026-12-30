@@ -117,6 +117,11 @@ function first(B, F, P, o) {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, P.guestBath, REAR), 0, 4.5);
   });
 
+  // Wall lights where they can do the work of ceiling lights: over the kids' desks, and in the library, hall, mud room and guest room.
+  B.section('wall lights', [m], () => {
+    for (const [x, y, turn, z] of [[24.85, 28.84, REAR, 5.7], [28.95, 28.84, REAR, 5.7], [5.3, 38.09, FRONT, 5.8], [10.6, 38.09, FRONT, 5.8], [13.58, 40, RIGHT, 5.8], [19.58, 28.6, LEFT, 5.8], [19.58, 36.4, LEFT, 5.8], [39.67 - m, 13, RIGHT, 5.8], [20, 43.1, RIGHT, 5.6], [20, 49.3, RIGHT, 5.6]]) F.sconce(spot(x, y, turn), 0, z);
+  });
+
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
     F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR);
     F.standingDesk(0.99, 47.91, RIGHT, 3); F.deskChair(4.2, 47.91, LEFT); F.sofa(0.99, 42.33, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream' }); // front wall, desk, couch, with no gaps
@@ -217,6 +222,8 @@ function second(B, F, P, o) {
     F.closet(37.08, 7.73, LEFT, [[2.2467, 'shelves'], [2.2467, 'dresses'], [2.2467, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 14.25, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.92, RIGHT, [[2.2, 'shelves']], { d: WALK_IN, seed: 56 });
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
+
+  B.section('stair light', [o.stairWindow], () => F.sconce(spot(0.92, o.stairWindow ? 22.65 : 26.52, RIGHT), 0, 0.9)); // 5'-9" over the landing, between the flights and under the window, or beside the lower one
 
   B.section('loft', [], () => {
     F.mediaConsole(24.6, 17.92, FRONT, 6.1, 75); F.sofa(24.6, 28.6, REAR, { w: 6, d: 3.1, n: 2 }); for (const x of [20.75, 28.45]) sideTable(F, spot(x, 27.3)); coffeeTable(F, spot(24.6, 22.85)); F.swivel(20.3, 23.5, up, -0.25); F.swivel(28.9, 23.5, up, -2.9);

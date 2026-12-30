@@ -32,7 +32,7 @@ export function chandelier(s, style) {
       for (const [u, v, d, from] of [[-1.95, 0.3, -0.12, -1.4], [-1.45, -0.55, 0.22, -0.9], [-0.75, 0.6, 0.12, -0.35], [-0.2, -0.6, -0.4, 0], [0.45, 0.55, -0.35, 0.1], [0.95, -0.55, 0.15, 0.5], [1.5, 0.5, 0.2, 0.9], [1.95, -0.25, -0.2, 1.4]]) { s.beam('brass', [from, 0, z], [u, v, z + d], 0.03); s.ball('lanternGlass', u, v, z + d, 0.22); bulb(u, v, z + d, 0.08); s.ball('brass', u - (u - from) * 0.12, v * 0.88, z + d * 0.88, 0.055); }
     },
     rings() { plate('brass'); for (const [r, z, u] of [[1.3, LOW + 0.45, 0], [0.85, LOW + 0.05, 0]]) { ring('brass', r, 0.05, u, 0, z); ring('lamp', r, 0.036, u, 0, z - 0.028); turned(3, r, (a, b) => s.wire('brass', [a, b, z], [a * 0.1, b * 0.1, top], 0.012)); } },
-  })[style]();
+  })[style](); s.light('chandelier', 0, 0, LOW + 0.35);
 }
 
 // One on each side of the big window, like the ones beside the fireplace, in the middle of what is left of the wall.
@@ -40,6 +40,6 @@ export function diningLamps(B, F, [left, rear, right]) {
   const wall = rear.f + 0.58, w = rear.ops[0], z = 5.5, { glow } = shapes(B, 'furn');
   for (const [a, b] of [[left.f + 0.58, w.a - 0.35], [w.b + 0.35, right.f - 0.58]]) {
     const x = (a + b) / 2, s = F.spot(x, wall); s.round('brass', -0.13, 0.13, 0, 0.05, z - 0.42, z + 0.42, 0.02); s.beam('brass', [0, 0.04, z - 0.2], [0, 0.32, z - 0.2], 0.05); s.rod('brass', 0, 0.32, z - 0.24, z + 0.02, 0.035);
-    s.lathe('shade', 0, 0.32, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('y', wall + 0.006, [a + 0.03, b - 0.03], [z - 1.6, z + 2.4], [x, z + 0.35], 0.9, 1.9);
+    s.lathe('shade', 0, 0.32, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('y', wall + 0.006, [a + 0.03, b - 0.03], [z - 1.6, z + 2.4], [x, z + 0.35], 0.9, 1.9); s.light('sconce', 0, 0.32, z + 0.28);
   }
 }

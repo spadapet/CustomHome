@@ -40,7 +40,7 @@ async function unpack() {
 }
 
 // `ground(x, y, z)` gives the floor height under a point.
-export function createPerson(scene, redraw, ground) {
+export function createPerson(scene, redraw, ground, lit = (m) => m) {
   const group = new THREE.Group(), bones = {}, rest = {}; let loading = null, body = null; group.visible = false; group.name = 'person'; scene.add(group);
   const shade = new THREE.CanvasTexture(Object.assign(document.createElement('canvas'), { width: 64, height: 64 })), pen = shade.image.getContext('2d'), fade = pen.createRadialGradient(32, 32, 2, 32, 32, 32); fade.addColorStop(0, 'rgba(20,16,12,0.5)'); fade.addColorStop(0.5, 'rgba(20,16,12,0.22)'); fade.addColorStop(1, 'rgba(20,16,12,0)'); pen.fillStyle = fade; pen.fillRect(0, 0, 64, 64);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); group.add(shadow);
@@ -50,7 +50,7 @@ export function createPerson(scene, redraw, ground) {
     return loading ??= unpack().then(({ head, geometry, map }) => {
       const list = head.bones.map(([name, up, ...at]) => { const b = new THREE.Bone(); b.name = name; bones[name] = b; rest[name] = at; const from = up < 0 ? [0, 0, 0] : head.bones[up].slice(2); b.position.set(...at.map((v, i) => v - from[i])); if (up >= 0) bones[head.bones[up][0]].add(b); return b; });
       const look = { map, roughness: 0.85, metalness: 0, envMapIntensity: 0.3 };
-      body = new THREE.SkinnedMesh(geometry, [new THREE.MeshStandardMaterial(look), new THREE.MeshStandardMaterial({ ...look, transparent: true, alphaTest: 0.12, side: THREE.DoubleSide })]); body.frustumCulled = false; body.add(list[0]); body.bind(new THREE.Skeleton(list)); group.add(body);
+      body = new THREE.SkinnedMesh(geometry, [new THREE.MeshStandardMaterial(look), new THREE.MeshStandardMaterial({ ...look, transparent: true, alphaTest: 0.12, side: THREE.DoubleSide })].map((m) => lit(m))); body.frustumCulled = false; body.add(list[0]); body.bind(new THREE.Skeleton(list)); group.add(body);
       leg = measure(head); for (const k of ['walk', 'run']) curves[k].stride = stride(curves[k]); still = ''; redraw();
     });
   }
