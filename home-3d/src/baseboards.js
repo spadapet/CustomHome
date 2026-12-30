@@ -59,7 +59,11 @@ export function baseboards(B, P) {
   const yard = [-10, -10];
   B.section('baseboards 1', [P.ext1, P.int1], () => {
     for (const f of faces(P.ext1, P.int1, [STEPS.with(1, 11.58), [0.9, DOWN[1], 26.74, STEPS[3]], ...TILED(P)[0]], [yard, [44, 35]])) run('f1', 0, f);
-    run('f1', 0, ['x', STEPS[2] - 0.01, -1, 0.92, STEPS[1] - 0.02]); // side of the stairs, up to the first step
+    // Side of the stairs: the board ends behind the one that slopes up under the steps, and the strip goes on around the first step.
+    run('f1', 0, ['x', STEPS[2] - 0.01, -1, 0.92, 9.6]); B.box('f1', 'casing', 9.58, 10.5, STEPS[2] - 0.01 - DEEP, STEPS[2] - 0.01, 0, TALL);
+    const y = STEPS[2] - 0.055, out = DEEP + SHOE[0] - 0.045;
+    B.box('f1', 'casing', 9.58, 11.59 + out, y - out, y, 0, SHOE[1]); B.box('f1', 'casing', 11.59, 11.59 + out, y, 26.455, 0, SHOE[1]);
+    B.box('f1', 'casingShade', 9.58, 11.592, y - 0.002, y, SHOE[1], SHOE[1] + 0.012); B.box('f1', 'casingShade', 11.59, 11.592, y, 26.455, SHOE[1], SHOE[1] + 0.012);
     run('f1', LAND, ['y', 0.92, 1, STEPS[2], STEPS[3]]);
     // Along the wall beside the upper flight, following the steps.
     const slope = 7.25 / 10, line = (x) => LAND + 7.25 / 12 + 0.4 + (x - 4.82) * slope, meet = (z) => 4.82 + (z - LAND - 7.25 / 12 - 0.4) / slope, x1 = meet(LAND + TALL);

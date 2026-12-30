@@ -340,10 +340,11 @@ grids and the tall master bath window.
   above and six styles. 3 ft windows beside it.
 - 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs.
 - Stairs: solid hardwood treads, horizontal black rails with a wood handrail,
-  on both sides of the lower flight. The owner had the walls of the stairwell cleaned up:
+  on both sides of the lower flight. From a photo, the owner had the risers going up made white, with white boards
+  under the ends of the treads, and the posts stop on the treads instead of going through them. He also had the walls of the stairwell cleaned up:
   no level trim across them, only boards that slope with the steps, no lines or bands between the floors,
   no baseboard past the rail upstairs, and the top riser painted like the others.
-  He also had the wall between the two flights down removed above the first floor, so only the railing stands on it.
+  The wall between the two flights down was removed above the first floor, so only the railing stands on it.
 
 ## Other rooms
 

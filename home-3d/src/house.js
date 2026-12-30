@@ -202,38 +202,45 @@ function basementStairs(B, { rise, run, x0, up, dn, land, nose }) {
 
 function stairs(B) {
   const rise = 7.25 / 12, run = 10 / 12, x0 = 4.91, w = 4.5, land = 9 * rise;
-  const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.04, b + 0.03], nose = 0.09; B.note('stairs', { rise, run, wide: w, risers: 17, landing: 9 }); // treads overhang the sides slightly, and the risers by an inch
+  const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.09, b + (b === 31.24 ? 0.03 : 0.08)], nose = 0.09; B.note('stairs', { rise, run, wide: w, risers: 17, landing: 9 }); // treads overhang the open sides and the risers by an inch
   const under = (x) => Math.max(-0.01, (11.58 - x) * (rise / run) - 0.35); // the inner side of the lower flight stops at the slope under it, so the way down is open above its middle wall
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
     B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
-    B.box('f1', 'plaster', x, x + run, up[0] - 0.01, up[0], -0.01, z - 0.12); B.prism('f1', 'plaster', [[x, under(x)], ...(i ? [] : [[11.58 - 0.34 / 0.725, -0.01]]), [x + run, under(x + run)], [x + run, z - 0.12], [x, z - 0.12]], up[1] - 0.06, up[1]); B.box('f1', 'riser', x + run, x + run + 0.01, ...up, z - rise, z - 0.12);
+    B.box('f1', 'plaster', x, x + run, up[0] - 0.01, up[0], -0.01, z - 0.12); B.prism('f1', 'plaster', [[x, under(x)], ...(i ? [] : [[11.58 - 0.34 / 0.725, -0.01]]), [x + run, under(x + run)], [x + run, z - 0.12], [x, z - 0.12]], up[1] - 0.06, up[1]); B.box('f1', 'casing', x + run, x + run + 0.01, up[0] - 0.01, up[1], z - rise, z - 0.12);
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
-    if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'riser', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
+    if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'casing', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
     B.tread('f0', x - nose, x + run + 0.02, ...dn, -z, i + 18); B.box('f0', 'riser', x, x + 0.06, ...dn, -z - rise - 0.02, -z - 0.12);
     if (i < 7) { const z3 = -(10 + i) * rise; B.tread('f0', x2 - 0.02, x2 + run + nose, 21.91, 26.41, z3, i + 26); B.box('f0', 'riser', x2 + run - 0.05, x2 + run + 0.01, 21.91, 26.41, z3 - rise, z3 - 0.12); }
   }
   basementStairs(B, { rise, run, x0, up, dn, land, nose });
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
   const head = x0 + 7 * run; B.box('f2', 'wood', head + 0.03, 11.58, ...dn, FLOOR2 - 0.9, FLOOR2);
-  B.box('f2', 'riser', head, head + 0.06, ...dn, FLOOR2 - rise - 0.02, FLOOR2 - 0.12); B.box('f2', 'plaster', head - 0.02, head + 0.01, ...dn, CEIL - 0.01, FLOOR2 - rise - 0.3); // the last riser, and the edge of the floor under it
+  B.box('f2', 'casing', head, head + 0.06, ...dn, FLOOR2 - rise - 0.02, FLOOR2 - 0.12); B.box('f2', 'plaster', head - 0.02, head + 0.01, ...dn, CEIL - 0.01, FLOOR2 - rise - 0.3); // the last riser, and the edge of the floor under it
   B.box('f1', 'wood', 0.9, x0, 21.91, 31.24, land - 0.12, land);
   B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
-  B.box('f1', 'plaster', 0.9, x0, 21.9, 31.24, land - 0.9, land - 0.12); B.box('f1', 'riser', x0, x0 + 0.01, ...up, land - rise, land - 0.12);
+  B.box('f1', 'plaster', 0.9, x0, 21.9, 31.24, land - 0.9, land - 0.12); B.box('f1', 'casing', x0, x0 + 0.01, up[0] - 0.01, up[1], land - rise, land - 0.12);
   B.box('f1', 'plaster', 0.9, x0, 21.9, 21.91, -0.01, land - 0.9); // wall under the landing, behind the piano
   for (const r of [[11.56, 11.76, 21.91, dn[0]], [head + 0.02, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
   B.box('f2', 'plaster', 0.92, head, 31.24, 31.28, CEIL - 0.02, FLOOR2 + 0.02); B.box('f2', 'plaster', 0.92, 11.57, 21.88, 21.91, CEIL - 0.0195, FLOOR2 + 0.02); // the walls beside the stairs carry on between the floors
-  // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and the posts drop to the treads.
-  const rail = (p, q, { g = 'f1', drop = 0, past = [0, 0] } = {}) => { // `past` carries the handrail on over the post at either end
+  // White boards under the ends of the treads, cut to the steps above and sloped below. The one on the living room side goes on under the edge of the landing.
+  const board = 0.045, slope = rise / run, low = (x, d) => (11.58 - x) * slope - d, high = (x, d) => land + (x - x0) * slope - d;
+  const steps = Array.from({ length: 8 }, (_, i) => [11.58 - i * run, (i + 1) * rise - 0.12]).flatMap(([x, z], i) => [[x + 0.01, z], [i === 7 ? x0 + 0.01 : x - run + 0.01, z]]);
+  B.prism('f1', 'casing', [[11.59, 0], ...steps, [x0 + 0.01, land - 0.12], [0.92, land - 0.12], [0.92, land - 0.75], [x0, low(x0, 0.75)], [11.58 - 0.75 / slope, 0]], up[0] - 0.01 - board, up[0] - 0.01);
+  B.prism('f1', 'casing', [[11.59, 0], ...steps, [x0, low(x0, 0.46)], [11.58 - 0.46 / slope, 0]], up[1], up[1] + board);
+  B.prism('f1', 'casing', [[x0, high(x0, 0.46)], ...Array.from({ length: 7 }, (_, i) => [x0 + i * run, land + (i + 1) * rise - 0.12]).flatMap(([x, z]) => [[x, z], [x + run, z]]), [head, high(head, 0.46)]], dn[0] - board, dn[0]);
+  B.box('f1', 'wood', 0.92, x0 - 0.25, up[0] - 0.088, up[0], land - 0.12, land); // the landing's floor overhangs its board too
+  // Black posts and seven slim bars under a wood handrail. On the flights p and q follow the tread edges, and `foot` gives the step a post stands on.
+  const rail = (p, q, { g = 'f1', foot, past = [0, 0] } = {}) => { // `past` carries the handrail on over the post at either end
     const up = (v, h) => [v[0], v[1], v[2] + h], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3.6)), k = 0.065;
     const l = Math.hypot(...q.map((v, i) => v - p[i])), on = (t) => up(p.map((v, i) => v + (q[i] - v) * t), 3); B.beam(g, 'handrail', on(-past[0] / l), on(1 + past[1] / l), 0.2, 0.14);
     for (let i = 1; i <= 7; i++) B.beam(g, 'metal', up(p, i * 0.365), up(q, i * 0.365), 0.05);
-    for (let i = 0; i <= n; i++) { const [x, y, z] = p.map((v, j) => v + ((q[j] - v) * i) / n); B.box(g, 'metal', x - k, x + k, y - k, y + k, z - drop, z + 2.97); }
+    for (let i = 0; i <= n; i++) { const [x, y, z] = p.map((v, j) => v + ((q[j] - v) * i) / n); B.box(g, 'metal', x - k, x + k, y - k, y + k, foot ? foot(x) : z, z + 2.97); }
   };
-  const u = up[1] + 0.08, d = dn[0] - 0.08, r = up[0] + 0.09, top = x0 + 7 * run;
-  rail([11.5, u, rise], [x0, u, land], { drop: rise, past: [0, 0.12] }); rail([x0, d, land + rise], [top, d, FLOOR2], { drop: rise, past: [0.12, 0] }); // their posts stand side by side on the landing
-  rail([11.5, r, rise], [x0, r, land], { drop: rise }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
-  rail([11.45, d, 0], [x0, d, 0]);
+  const u = up[1] - 0.06, d = dn[0] + 0.06, r = up[0] + 0.09, top = head, first = (x) => (Math.floor((11.58 - x) / run + 0.01) + 1) * rise, second = (x) => land + (Math.floor((x - x0) / run + 0.01) + 1) * rise;
+  rail([11.5, u, rise], [x0, u, land], { foot: first, past: [0, 0.12] }); rail([x0, d, land + rise], [top, d, FLOOR2], { foot: second, past: [0.12, 0] }); // their posts stand side by side on the landing
+  rail([11.5, r, rise], [x0, r, land], { foot: first }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
+  rail([11.45, dn[0] - 0.08, 0], [x0, dn[0] - 0.08, 0]); // on the middle wall, beside the way down
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
 }
 
