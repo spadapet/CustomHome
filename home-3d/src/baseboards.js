@@ -1,6 +1,7 @@
 import { FLOOR0, FLOOR2, STUD } from './plan.js';
 
 const TALL = 8 / 12, DEEP = 0.033, SHOE = [0.5 / 12, 0.68 / 12], CASING = 3.5 / 12; // the flat board is thinner than the door trim, so it stops cleanly against it. SHOE is the square strip along the floor, as [depth, height]
+const HIDE = 1.15; // a sloping board is this tall, plumb, so its low edge stays an inch below the inner corners of the steps
 const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landing height, and the stairs as [x1, x2, y1, y2]
 const LOW = -LAND, DOWN = [4.36, 11.86], FOOT = [4.635, 11.3], UP = 11.02; // the landing on the way down, where the sloping boards beside its two flights meet the level ones, and where the one beside the upper flight does
 
@@ -68,17 +69,17 @@ export function baseboards(B, P) {
     // Along the wall beside the upper flight, following the steps.
     const slope = 7.25 / 10, line = (x) => LAND + 7.25 / 12 + 0.4 + (x - 4.82) * slope, meet = (z) => 4.82 + (z - LAND - 7.25 / 12 - 0.4) / slope, x1 = meet(LAND + TALL);
     run('f1', LAND, ['x', STEPS[3], -1, 0.92, x1]); run('f1', LAND, ['x', STEPS[3], -1, x1, 4.91], false); run('f2', FLOOR2, ['x', STEPS[3], -1, STEPS[1], UP], false);
-    B.prism('f1', 'casing', [[x1, LAND], [4.91, LAND], [STEPS[1], line(STEPS[1]) - 1.05], [STEPS[1], FLOOR2], [UP, FLOOR2], [UP, FLOOR2 + TALL], [x1, LAND + TALL]], STEPS[3] - DEEP, STEPS[3]);
+    B.prism('f1', 'casing', [[x1, LAND], [4.91, LAND], [4.91, line(4.91) - HIDE], [STEPS[1], line(STEPS[1]) - HIDE], [STEPS[1], FLOOR2], [UP, FLOOR2], [UP, FLOOR2 + TALL], [x1, LAND + TALL]], STEPS[3] - DEEP, STEPS[3]);
   });
   B.section('baseboards 0', [P.ext0, P.int0], () => {
     const [y1, y2] = STEPS.slice(2), mid = [26.41, 26.74], wall = 0.942, x0 = 4.91, slope = 7.25 / 10; // the wall between the flights, the outer wall, and the edge of the landing
     for (const f of faces(P.ext0, P.int0, [[0.92, x0, y1, y2], [0.92, FOOT[1], y1, mid[0]], [0.92, 12.1, mid[1], y2], ...CELLAR], [yard])) run('f0', FLOOR0, f);
     // Down beside the first flight, around the landing, and down both sides of the second.
-    const first = (x) => 0.4 + (x - 11.49) * slope, second = (x) => LOW + 0.4 - (x - x0 - 0.09) * slope, foot = [[10.75, second(10.75) - 1.15], [10.75, FLOOR0], [FOOT[1], FLOOR0], [FOOT[1], FLOOR0 + TALL]];
-    B.prism('f0', 'casing', [[DOWN[0], LOW], [x0, LOW], [11.58, first(11.58) - 1.15], [11.58, first(11.58)], [DOWN[0], LOW + TALL]], y2 - DEEP, y2);
+    const first = (x) => 0.4 + (x - 11.49) * slope, second = (x) => LOW + 0.4 - (x - x0 - 0.09) * slope, foot = [[x0, second(x0) - HIDE], [10.75, second(10.75) - HIDE], [10.75, FLOOR0], [FOOT[1], FLOOR0], [FOOT[1], FLOOR0 + TALL]];
+    B.prism('f0', 'casing', [[DOWN[0], LOW], [x0, LOW], [x0, first(x0) - HIDE], [11.58, first(11.58) - HIDE], [11.58, first(11.58)], [DOWN[0], LOW + TALL]], y2 - DEEP, y2);
     B.prism('f1', 'casing', [[11.58, 0], [DOWN[1], 0], [DOWN[1], TALL], [11.58, first(11.58)]], y2 - DEEP, y2); run('f1', 0, ['x', y2, -1, 11.58, DOWN[1]], false);
     run('f0', LOW, ['x', y2, -1, wall, DOWN[0]]); run('f0', LOW, ['x', y2, -1, DOWN[0], x0], false); run('f0', LOW, ['y', wall, 1, y1, y2]); run('f0', LOW, ['x', y1, 1, wall, FOOT[0]]); run('f0', LOW, ['x', y1, 1, FOOT[0], x0], false);
-    B.prism('f0', 'casing', [[FOOT[0], LOW], [x0, LOW], ...foot, [FOOT[0], LOW + TALL]], y1, y1 + DEEP); B.prism('f0', 'casing', [[x0, LOW], ...foot, [x0, second(x0)]], mid[0] - DEEP, mid[0]);
+    B.prism('f0', 'casing', [[FOOT[0], LOW], [x0, LOW], ...foot, [FOOT[0], LOW + TALL]], y1, y1 + DEEP); B.prism('f0', 'casing', [...foot, [x0, second(x0)]], mid[0] - DEEP, mid[0]);
     for (const [y, side] of [[y1, 1], [mid[0], -1]]) run('f0', FLOOR0, ['x', y, side, 10.75, FOOT[1]], false);
   });
   B.section('baseboards 2', [P.ext2, P.int2, P.angled], () => {

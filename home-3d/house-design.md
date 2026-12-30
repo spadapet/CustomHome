@@ -677,7 +677,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 -1.17 and three equal risers to the garage floor. The door is at their top, in the mud room's wall, y 18.5 to 21.5.
 
 **Trim:** white 8" baseboards with a flat square top, everywhere but in the garage, tiled showers and at the tub, with a small square
-strip (1/2" by 2/3") at the floor. Along the stairs' walls the boards slope with the steps, in line with the level ones at both ends. On the open side
+strip (1/2" by 2/3") at the floor. Along the stairs' walls the boards slope with the steps, in line with the level ones at both ends. They reach an inch below the steps' inner corners, so no wall shows between. On the open side
 upstairs they stop at the rail, and the wall above the stairs is plain from floor to floor. White casing around doors and windows.
 
 ## 11. Roof, dormers and gutters
