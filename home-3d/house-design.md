@@ -668,6 +668,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
   The basement flights have wood risers.
 - Railing: black posts standing on the treads, seven thin horizontal bars and a wood handrail 3 ft up, on both
   sides of the lower flight, and around the opening upstairs.
+  At the bottom the handrails end about 3" past the middle of their last post.
 - The basement stairs are right below, with the same number of steps. The space under them is a closet.
   The wall between their two flights stops at the first floor, with a wood cap and the railing on it; above, it is open up to the underside of the flight going up.
 

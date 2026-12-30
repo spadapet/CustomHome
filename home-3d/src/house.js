@@ -238,9 +238,9 @@ function stairs(B) {
     for (let i = 0; i <= n; i++) { const [x, y, z] = p.map((v, j) => v + ((q[j] - v) * i) / n); B.box(g, 'metal', x - k, x + k, y - k, y + k, foot ? foot(x) : z, z + 2.97); }
   };
   const u = up[1] - 0.06, d = dn[0] + 0.06, r = up[0] + 0.09, top = head, first = (x) => (Math.floor((11.58 - x) / run + 0.01) + 1) * rise, second = (x) => land + (Math.floor((x - x0) / run + 0.01) + 1) * rise;
-  rail([11.5, u, rise], [x0, u, land], { foot: first, past: [0, 0.12] }); rail([x0, d, land + rise], [top, d, FLOOR2], { foot: second, past: [0.12, 0] }); // their posts stand side by side on the landing
-  rail([11.5, r, rise], [x0, r, land], { foot: first }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
-  rail([11.45, dn[0] - 0.08, 0], [x0, dn[0] - 0.08, 0]); // on the middle wall, beside the way down
+  rail([11.5, u, rise], [x0, u, land], { foot: first, past: [0.3, 0.12] }); rail([x0, d, land + rise], [top, d, FLOOR2], { foot: second, past: [0.12, 0] }); // their posts stand side by side on the landing
+  rail([11.5, r, rise], [x0, r, land], { foot: first, past: [0.3, 0] }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
+  rail([11.45, dn[0] - 0.08, 0], [x0, dn[0] - 0.08, 0], { past: [0.25, 0] }); // on the middle wall, beside the way down
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
 }
 
