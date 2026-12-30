@@ -147,7 +147,7 @@ section 22, and his furniture moves below them. In words:
 | --- | --- | --- |
 | First and second floor living area | 3,995 sq ft | 3,995 sq ft |
 | Finished basement | 1,532 sq ft | 1,532 sq ft |
-| Lot covered by buildings | 29.47% (limit 30%) | 29.47% (limit 30%) |
+| Lot covered by buildings | 29.46% (limit 30%) | 29.46% (limit 30%) |
 | Lot covered by roofs and paving | 62.31% (limit 60%) | 62.31% (limit 60%) |
 | Front yard paved | 41.81% (limit 35%) | 41.81% (limit 35%) |
 | Guest bath | 12'-0" x 5'-0" | 12'-0" x 5'-4" |
@@ -662,15 +662,16 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - The lower flight is at y 21.91 to 26.41. It starts at x 11.58 and goes up to the left, to x 4.91.
 - The landing is x 0.9 to 4.91, along the left wall, across both flights. The stair window is high above it.
 - The upper flight is at y 26.74 to 31.24 and goes up to the right, to about x 10.74.
-- Solid hardwood treads that stand out 1" past the open sides, on white risers. White boards cover the ends of the steps on the
-  three open sides: cut to the treads above, and sloped below, 9" under the line of the steps on the living room side
+- Solid hardwood treads that stand out 1" past the open sides, on white risers, in the flights down as well as up. White boards cover the ends of the steps on the
+  four open sides: cut to the treads above, and sloped below, 9" under the line of the steps on the living room side and on the first flight down,
   and 5 1/2" on the other two. The one on the living room side goes on along the edge of the landing, 9" tall and level, and the baseboard runs into its low end.
-  The basement flights have wood risers.
+  The first flight down ends on top of the wall between the basement flights, and its board is on that wall's far side.
 - Railing: black posts standing on the treads, seven thin horizontal bars and a wood handrail 3 ft up, on both
-  sides of the lower flight, and around the opening upstairs.
+  sides of the lower flight, down the open side of the first flight to the basement, and around the opening upstairs.
+  The one going down slopes with the steps and has three posts, the top one on the first floor.
   At the bottom the handrails end about 3" past the middle of their last post.
 - The basement stairs are right below, with the same number of steps. The space under them is a closet.
-  The wall between their two flights stops at the first floor, with a wood cap and the railing on it; above, it is open up to the underside of the flight going up.
+  The wall between their two flights is cut to the steps of the first one; above, it is open up to the underside of the flight going up.
 
 **Garage steps:** down from the mud room in a recess at x 44.25 to 46.25, y 18.17 to 21.84, with 12" treads at z -0.58 and
 -1.17 and three equal risers to the garage floor. The door is at their top, in the mud room's wall, y 18.5 to 21.5.
@@ -837,7 +838,7 @@ How much of the lot is covered, with the city's limits as read from its ordinanc
 
 | Share of the lot | Now, % | Limit, % |
 | --- | --- | --- |
-| Buildings | 29.47 | 30 |
+| Buildings | 29.46 | 30 |
 | Roofs and paving (impervious) | 62.31 | 60 |
 | Paving in the front yard | 41.81 | 35 |
 

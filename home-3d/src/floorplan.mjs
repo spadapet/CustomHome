@@ -146,7 +146,7 @@ const arrow = (points, text, at) => { const [[a, b], [x, y]] = points.slice(-2),
 const well = () => rect(0.92, 21.91, TOP, 31.24, PAPER), landing = () => line(X0, BACK[0], X0, NEAR[1], FAINT), rail = (...at) => line(...at, INK, { 'stroke-width': 2.4 });
 const STAIRS = [
   () => rect(0.92, BACK[0], X0, BACK[1], PAPER, { stroke: FAINT, 'stroke-dasharray': '5 4' }) + flight(BACK, 8) + arrow([[TOP + 0.3, 24.16], [3, 24.16]], 'UP', [12.7, 24.34]),
-  () => well() + landing() + flight(BACK, 8) + flight(NEAR, 8) + rect(X0, 26.41, TOP, 26.74, INK) + arrow([[10.9, 24.16], [3, 24.16], [3, 28.99], [10.4, 28.99]].slice(0, 2), 'UP', [11.4, 24.34].map((v, i) => (i ? v : 12.35))) + arrow([[10.9, 28.99], [3, 28.99]], 'DN', [12.35, 29.17]) + rail(TOP, BACK[0], X0, BACK[0]) + rail(X0, BACK[0], 0.92, BACK[0]),
+  () => well() + landing() + flight(BACK, 8) + flight(NEAR, 8) + rail(TOP, 26.6, X0, 26.6) + arrow([[10.9, 24.16], [3, 24.16], [3, 28.99], [10.4, 28.99]].slice(0, 2), 'UP', [11.4, 24.34].map((v, i) => (i ? v : 12.35))) + arrow([[10.9, 28.99], [3, 28.99]], 'DN', [12.35, 29.17]) + rail(TOP, BACK[0], X0, BACK[0]) + rail(X0, BACK[0], 0.92, BACK[0]),
   () => well() + landing() + flight(BACK, 8) + flight(NEAR, 7) + rail(X0, 26.57, X0 + 7 * TREAD, 26.57) + arrow([[10.2, 28.99], [2.9, 28.99], [2.9, 24.16], [10.6, 24.16]], 'DN', [12.3, 29.17]) + rail(X0 + 7 * TREAD, 26.57, 11.75, 26.57) + rail(11.75, 26.57, 11.75, BACK[0]),
 ];
 
