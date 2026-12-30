@@ -4,7 +4,7 @@ import { counterRow, underLight } from './counter.js';
 import { hall } from './hall.js';
 import { cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
-import { chandelier, diningLamps } from './chandeliers.js';
+import { chandelier, diningLamps, islandLight } from './chandeliers.js';
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
@@ -70,6 +70,7 @@ function first(B, F, P, o) {
     for (const [u, v, turn] of chairs) F.chair(tx + u, 1.38 + ty + v, turn); // half of each seat is under the table
   }, -d);
   B.section('dining light', [dz, o.chandelier], () => chandelier(spot(24.085, dz - 0.12), o.chandelier), -d);
+  B.section('island light', [m], () => islandLight(spot(30.09 - m, 11.19, RIGHT)));
   B.section('dining wall lamps', P.ext1.slice(2, 5), () => diningLamps(B, F, P.ext1.slice(2, 5)));
 
   B.section('dining room shades', P.ext1.slice(2, 5), () => {
@@ -118,8 +119,8 @@ function first(B, F, P, o) {
   });
 
   // Wall lights where they can do the work of ceiling lights: over the kids' desks, and in the library, hall, mud room and guest room.
-  B.section('wall lights', [m], () => {
-    for (const [x, y, turn, z] of [[24.85, 28.84, REAR, 5.7], [28.95, 28.84, REAR, 5.7], [5.3, 38.09, FRONT, 5.8], [10.6, 38.09, FRONT, 5.8], [13.58, 40, RIGHT, 5.8], [19.58, 28.6, LEFT, 5.8], [19.58, 36.4, LEFT, 5.8], [39.67 - m, 13, RIGHT, 5.8], [20, 43.1, RIGHT, 5.6], [20, 49.3, RIGHT, 5.6]]) F.sconce(spot(x, y, turn), 0, z);
+  B.section('wall lights', [], () => {
+    for (const [x, y, turn, z] of [[24.85, 28.84, REAR, 5.7], [28.95, 28.84, REAR, 5.7], [5.3, 38.09, FRONT, 5.8], [10.6, 38.09, FRONT, 5.8], [13.58, 40, RIGHT, 5.8], [19.58, 28.6, LEFT, 5.8], [19.58, 36.4, LEFT, 5.8], [20, 43.1, RIGHT, 5.6], [20, 49.3, RIGHT, 5.6]]) F.sconce(spot(x, y, turn), 0, z);
   });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way

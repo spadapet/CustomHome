@@ -862,7 +862,7 @@ covers the walls of the kitchen from counter to ceiling.
   refrigerator 36" each, behind oak panels to 7 ft). Steam oven with its top at 42.3", speed oven above
   with its top at 62.2", a drawer below.
 - **Island:** x 27.59 to 31.59, y 7.19 to 15.19 (4 by 8 ft). Quartz top that runs down both ends. Three 30" banks of drawers, 24" deep, face the cooktop, with a 1/2" filler at each end; a
-  1.2 ft overhang with four leather stools faces the family room, at y 8.34, 10.24, 12.14 and 14.04. About 5 ft aisles.
+  1.2 ft overhang with four leather stools faces the family room, at y 8.34, 10.24, 12.14 and 14.04. About 5 ft aisles. Over its middle hang three brass domes, 13" across and 1.7 ft apart, on one 3.8 ft ceiling plate, their rims 6'-6" from the floor (3'-6" over the top), with the bulbs set deep inside.
 - **What goes where**, for cooking and eating with 8 (`cookware.js`; drawers from the top down). A click on a cabinet opens it and shows this:
 
   | Cabinet | Holds |
@@ -947,9 +947,8 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - White glass library doors on the left. A leather bench near the powder room.
 
 **Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
-beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are over both desks in the kids study, along the hall (3), on the library's rear wall (2), in the
-mud room, beside the guest room's TV (2) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
-Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 16.2), (34.6, 16.2); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
+beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are over both desks in the kids study, along the hall (3), on the library's rear wall (2), beside the guest room's TV (2) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 16.2), (34.6, 16.2), and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); kids study (26, 24.4); guest closet (26, 36.9); coat closet (10.46, 33.1); library (5, 45), (9.6, 45); guest room (25.6, 42.4), (25.6, 48.6);
 hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room or powder room. These are a first try, to be settled room by room.
 
@@ -1041,6 +1040,12 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp beside the big window | 16.93 to 17.39 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 | Wall lamp beside the big window | 28.78 to 29.24 | -4.09 to -3.54 | 5.08 to 6.05 | front |  |
 
+**Kitchen**
+
+| Piece | x | y | Height above the floor | Faces | Details |
+| --- | --- | --- | --- | --- | --- |
+| Three brass domes over the island | 29.03 to 30.15 | 8.93 to 13.45 | 6.5 to 9 | right |  |
+
 **Prep kitchen and pantry**
 
 | Piece | x | y | Height above the floor | Faces | Details |
@@ -1056,7 +1061,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Cubbies and bench | 43.61 to 45.64 | 10.54 to 17.67 | 0 to 8.98 | left |  |
 | Closet shelving | 39.17 to 40.92 | 9.08 to 10.5 | 0 to 8.98 | front | in order from the left as you face it: 18" 4 shelves over 5 pull-out baskets; 17" deep |
 | Closet corner, open L shape | 40.92 to 45.66 | 9.08 to 10.55 | 0 to 8.98 | front | shelves 57" along its own wall and 17 3/4" along the next; long hanging; 16" deep |
-| Wall lamp | 39.18 to 39.64 | 12.83 to 13.17 | 5.5 to 6.1 | right | 5'-9 1/2" up |
 
 **Kids study**
 

@@ -7,6 +7,8 @@ export const CHANDELIERS = { shades: 'Brass bar with shades', globes: 'Brass bar
 export const CHANDELIER_VIEW = { id: 'chandelier', level: '1', at: [24.1, 0.2, 6.2], from: [24.1, 13.5, 7] };
 const LOW = 6.5; // the bottom of every one, 4 ft over the table. The owner wants it high.
 
+const dome = (s, u) => s.lathe('brass', u, 0, LOW, [[0.56, 0], [0.54, 0.16], [0.44, 0.34], [0.26, 0.47], [0.07, 0.52], [0.07, 0.64], [0.001, 0.64], [0.001, 0.5], [0.25, 0.44], [0.42, 0.32], [0.52, 0.16], [0.54, 0]], 32);
+
 // `s` is the middle of the table, and `u` runs along it.
 export function chandelier(s, style) {
   const top = CEIL - 0.05, bulb = (u, v, z, r = 0.07) => s.ball('lamp', u, v, z, r), ring = (m, r, t, u, v, z) => s.put(m, new THREE.TorusGeometry(r, t, 8, 56).rotateX(Math.PI / 2), u, v, z), rod = (m, u, z) => s.rod(m, u, 0, z, top, 0.022, 8);
@@ -15,7 +17,7 @@ export function chandelier(s, style) {
   ({
     shades() { plate('brass', 0.75); for (const u of [-0.6, 0.6]) rod('brass', u, LOW); s.beam('brass', [-2.05, 0, LOW], [2.05, 0, LOW], 0.08); six((u) => { s.rod('brass', u, 0, LOW, LOW + 0.16, 0.09); s.lathe('shade', u, 0, LOW + 0.14, [[0.24, 0], [0.16, 0.42], [0.155, 0.42], [0.235, 0]]); }); },
     globes() { const z = LOW + 0.85; plate('brass', 0.75); for (const u of [-0.6, 0.6]) rod('brass', u, z); s.beam('brass', [-2.05, 0, z], [2.05, 0, z], 0.07); six((u) => { s.rod('brass', u, 0, z - 0.36, z, 0.03, 8); s.rod('brass', u, 0, z - 0.4, z - 0.3, 0.09); s.ball('lanternGlass', u, 0, LOW + 0.27, 0.27); bulb(u, 0, LOW + 0.27, 0.09); }); },
-    domes() { plate('brass', 1.9); for (const u of [-1.7, 0, 1.7]) { rod('matteBlack', u, LOW + 0.5); s.lathe('brass', u, 0, LOW, [[0.56, 0], [0.54, 0.16], [0.44, 0.34], [0.26, 0.47], [0.07, 0.52], [0.07, 0.64], [0.001, 0.64], [0.001, 0.5], [0.25, 0.44], [0.42, 0.32], [0.52, 0.16], [0.54, 0]], 32); bulb(u, 0, LOW + 0.16, 0.13); } },
+    domes() { plate('brass', 1.9); for (const u of [-1.7, 0, 1.7]) { rod('matteBlack', u, LOW + 0.5); dome(s, u); bulb(u, 0, LOW + 0.16, 0.13); } },
     drum() { plate('brass'); rod('brass', 0, LOW + 0.5); s.lathe('shade', 0, 0, LOW, [[1.15, 0], [1.15, 0.75], [1.14, 0.75], [1.14, 0]], 48); s.rod('linen', 0, 0, LOW + 0.03, LOW + 0.05, 1.13, 48); for (const z of [LOW, LOW + 0.75]) ring('brass', 1.155, 0.016, 0, 0, z); turned(3, 1.14, (u, v) => s.beam('brass', [0, 0, LOW + 0.72], [u, v, LOW + 0.72], 0.025)); s.ball('brass', 0, 0, LOW, 0.05); },
     candles() { plate('bronze'); rod('bronze', 0, 8.1); ring('bronze', 1.35, 0.045, 0, 0, LOW + 0.06); turned(4, 1.35, (u, v) => s.beam('bronze', [u, v, LOW + 0.08], [0, 0, 8.12], 0.022)); turned(8, 1.35, (u, v) => { s.lathe('bronze', u, v, LOW + 0.1, [[0.001, 0], [0.06, 0], [0.13, 0.05], [0.12, 0.05], [0.001, 0.02]]); s.rod('cream', u, v, LOW + 0.12, LOW + 0.5, 0.045, 10); s.lathe('lamp', u, v, LOW + 0.5, [[0.001, 0], [0.04, 0.05], [0.03, 0.11], [0.001, 0.2]], 10); }); },
     lantern() {
@@ -33,6 +35,12 @@ export function chandelier(s, style) {
     },
     rings() { plate('brass'); for (const [r, z, u] of [[1.3, LOW + 0.45, 0], [0.85, LOW + 0.05, 0]]) { ring('brass', r, 0.05, u, 0, z); ring('lamp', r, 0.036, u, 0, z - 0.028); turned(3, r, (a, b) => s.wire('brass', [a, b, z], [a * 0.1, b * 0.1, top], 0.012)); } },
   })[style](); s.light('chandelier', 0, 0, LOW + 0.35);
+}
+
+// Three brass domes on one ceiling plate, over the middle of the kitchen island. They hang as high as the dining room's light, and the bulbs sit deep in them, so that nobody looks into one.
+export function islandLight(s) {
+  s.round('brass', -1.9, 1.9, -0.14, 0.14, CEIL - 0.08, CEIL, 0.02);
+  for (const u of [-1.7, 0, 1.7]) { s.rod('brass', u, 0, LOW + 0.5, CEIL - 0.05, 0.022, 8); dome(s, u); s.ball('lamp', u, 0, LOW + 0.3, 0.11); s.light('pendant', u, 0, LOW + 0.3); }
 }
 
 // One on each side of the big window, like the ones beside the fireplace, in the middle of what is left of the wall.

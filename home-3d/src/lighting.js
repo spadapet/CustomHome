@@ -25,6 +25,7 @@ const LAMPS = {
   sconce: { kind: 'litWall', lm: 450, near: 0.45, glow: 0.8, soft: 0.5 }, vanity: { kind: 'litWall', lm: 350, near: 0.45, glow: 0.6, soft: 0.5 },
   table: { kind: 'litLamp', lm: 550, near: 0.5, glow: 0.9, soft: 0.5 }, desk: { kind: 'litLamp', lm: 400, near: 0.4, glow: 0.7, soft: 0.5 },
   chandelier: { kind: 'litHang', lm: 2100, near: 1.4, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1, glow: 1.4, soft: 1.2 },
+  pendant: { kind: 'litHang', lm: 650, near: 0.1, glow: 0.35, soft: 0.05 }, // its dome casts a real shadow, so it only shines down
   under: { kind: 'litUnder', bar: true, lm: 220, near: 0.06, glow: 0.2, soft: 0.02 }, hood: { kind: 'litUnder', bar: true, lm: 200, near: 0.06, glow: 0.2, soft: 0.02 },
   can: { kind: 'litCan', lm: 750, near: 0.08, glow: 0.35, soft: 0.02 },
 };
@@ -32,7 +33,7 @@ const LAMPS = {
 // 4" recessed lights, 2700 K, only where the wall lights don't reach.
 export const CANS = [
   [5.5, 6.5], [12.5, 6.5], [5.5, 17], [12.5, 17], // family room
-  [27.2, 7.2], [34.6, 7.2], [27.2, 16.2], [34.6, 16.2], // kitchen
+  [27.2, 7.2], [34.6, 7.2], [27.2, 16.2], [34.6, 16.2], [34.875, 2.1], [47.5, 2.1], // kitchen, and over the sinks in the kitchen and the prep kitchen
   [43.2, 5], [51, 5], [41.6, 11.6], [41.6, 18.6], [21.5, 32.1], [26, 24.4], // pantry, mud room, guest shower, kids study
   [26, 36.9], [10.46, 33.1], [5, 45], [9.6, 45], [25.6, 42.4], [25.6, 48.6], // closets, library, guest room
   [16.6, 34], [16.6, 41.2], [14.6, 26.3], // hall
