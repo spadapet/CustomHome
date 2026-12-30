@@ -226,7 +226,7 @@ function stairs(B) {
   // White boards under the ends of the treads, cut to the steps above and sloped below. The one on the living room side goes on under the edge of the landing.
   const board = 0.045, slope = rise / run, low = (x, d) => (11.58 - x) * slope - d, high = (x, d) => land + (x - x0) * slope - d;
   const steps = Array.from({ length: 8 }, (_, i) => [11.58 - i * run, (i + 1) * rise - 0.12]).flatMap(([x, z], i) => [[x + 0.01, z], [i === 7 ? x0 + 0.01 : x - run + 0.01, z]]);
-  B.prism('f1', 'casing', [[11.59, 0], ...steps, [x0 + 0.01, land - 0.12], [0.92, land - 0.12], [0.92, land - 0.75], [x0, low(x0, 0.75)], [11.58 - 0.75 / slope, 0]], up[0] - 0.01 - board, up[0] - 0.01);
+  B.prism('f1', 'casing', [[11.59, 0], ...steps, [x0 + 0.01, land - 0.12], [0.92, land - 0.12], [0.92, land - 0.75], [11.58 - land / slope, land - 0.75], [11.58 - 0.75 / slope, 0]], up[0] - 0.01 - board, up[0] - 0.01);
   B.prism('f1', 'casing', [[11.59, 0], ...steps, [x0, low(x0, 0.46)], [11.58 - 0.46 / slope, 0]], up[1], up[1] + board);
   B.prism('f1', 'casing', [[x0, high(x0, 0.46)], ...Array.from({ length: 7 }, (_, i) => [x0 + i * run, land + (i + 1) * rise - 0.12]).flatMap(([x, z]) => [[x, z], [x + run, z]]), [head, high(head, 0.46)]], dn[0] - board, dn[0]);
   B.box('f1', 'wood', 0.92, x0 - 0.25, up[0] - 0.088, up[0], land - 0.12, land); // the landing's floor overhangs its board too

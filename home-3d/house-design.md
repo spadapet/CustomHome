@@ -664,7 +664,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - The upper flight is at y 26.74 to 31.24 and goes up to the right, to about x 10.74.
 - Solid hardwood treads that stand out 1" past the open sides, on white risers. White boards cover the ends of the steps on the
   three open sides: cut to the treads above, and sloped below, 9" under the line of the steps on the living room side
-  and 5 1/2" on the other two. The one on the living room side goes on along the edge of the landing, and the baseboard runs into its low end.
+  and 5 1/2" on the other two. The one on the living room side goes on along the edge of the landing, 9" tall and level, and the baseboard runs into its low end.
   The basement flights have wood risers.
 - Railing: black posts standing on the treads, seven thin horizontal bars and a wood handrail 3 ft up, on both
   sides of the lower flight, and around the opening upstairs.
