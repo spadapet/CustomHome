@@ -121,7 +121,7 @@ function paintDormers() {
   for (const k of [...BY_KIND, ...Object.keys(DRESSING)]) $(`#dormer-${k}`).value = d[k];
   $('#dormer-boxes').checked = d.boxes;
   const look = Object.keys(LOOKS).find((id) => { const { choices, colors } = LOOKS[id]; return Object.keys(choices).every((k) => choices[k] === d[k]) && Object.keys(colors).every((k) => dormerColor(k).name === (colors[k] ?? dormerList(k)[0].name)); });
-  tint('dormer', real(dormerColor('walls'))); tint('gable', real(dormerColor(gable ? 'gable' : 'walls'))); $('#now-dormers').textContent = look ? LOOKS[look].name : 'Custom';
+  tint('dormer', real(dormerColor('walls'))); tint('gable', real(dormerColor(gable ? 'gable' : 'walls')));
   $('#dormer-look').value = look ?? ''; $('#dormer-look option[value=""]').hidden = !!look;
 }
 function setLook(id) {
@@ -142,15 +142,15 @@ function dormerPanel() {
     + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
     + [['left', 'Left dormer'], ['middle', 'Middle dormer']].map(([k, label]) => field(k, label, `<option value="same">Same as the others</option>${groups}`) + color(k)).join('')
     + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
-    + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim') + '<button data-reset="dormers" aria-label="Reset dormers">Reset</button>';
+    + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim');
 }
 
 // Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
-  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight'],
-  dormers: [...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
+  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
+    ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
@@ -185,7 +185,7 @@ function reset(section) {
 
 // The Design list holds the ready-made designs, the owner's own, and Custom: the last choices that are in no design, so trying a design never loses them.
 // A design covers the house itself, and not how it is being looked at. The house number stays the same in every design.
-const HOUSE = ['roof', 'dormers', 'colors', 'tile', 'options'].flatMap((k) => settings.sections[k]).filter((path) => path !== NUMBER), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
+const HOUSE = ['roof', 'colors', 'tile', 'options'].flatMap((k) => settings.sections[k]).filter((path) => path !== NUMBER), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
 const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.settings === 'object';
 const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
 let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
@@ -304,8 +304,8 @@ function rebuild() {
     const v = state[id]; $('#' + id).value = v; $('#' + id).setAttribute('aria-valuetext', `${v} degrees`);
     $('#' + out).textContent = `${v}\u00b0 (${+(Math.tan((v * Math.PI) / 180) * 12).toFixed(1)}:12 pitch)`;
   }
-  const none = state.options.noDormers; for (const id of ['dormerAngle', 'rightDormer']) $('#' + id).parentNode.hidden = none; $('#dormers').parentNode.hidden = none;
-  $('#rightDormer').checked = state.rightDormer; $('#rightRow').hidden = none || !state.rightDormer;
+  const none = state.options.noDormers; $('#dormerParts').hidden = none;
+  $('#rightDormer').checked = state.rightDormer; $('#rightRow').hidden = !state.rightDormer;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
   $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${none ? 'No' : `${state.dormerAngle}\u00b0${state.rightDormer ? `/${state.rightAngle}\u00b0` : ''}`} dormers, ${state.maxHeight} ft`;
 }

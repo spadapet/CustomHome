@@ -29,7 +29,7 @@ button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid 
 .c input:disabled+label{opacity:.5}.c input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--on)}:is(.c, .field, .check) button{font-weight:400;padding:1px 8px;min-height:26px;font-size:13px}
 .field{display:block;margin:12px 0}.field>span{display:flex;justify-content:space-between;margin-bottom:4px}input[type=range]{width:100%;accent-color:var(--on)}
 .check{display:flex;gap:8px;align-items:center;margin:8px 0}.check button{margin-left:auto}.check input{width:16px;height:16px;accent-color:var(--on)}
-fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:10px 0;padding:0;border:0}fieldset .check{margin:4px 0}legend{padding:0;margin-bottom:2px;color:var(--soft)}
+fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:10px 0;padding:0;border:0}fieldset .check{margin:4px 0}fieldset[hidden]{display:none}#dormerParts:not([hidden]){display:block;margin-top:16px}legend{padding:0;margin-bottom:2px;color:var(--soft)}
 .paint{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;margin:10px 0}.paint[hidden],.field[hidden],.check[hidden],option[hidden]{display:none}.paint>span,:is(#floorWidth, #hardware){grid-column:1/3}
 .paint i{display:block;width:28px;height:28px;border:1px solid #aab2b8;border-radius:5px}
 @supports(appearance:base-select){select,::picker(select){appearance:base-select}select{display:flex;justify-content:space-between;align-items:center}::picker(select){max-height:min(440px,60vh);margin:4px 0;padding:4px;border:1px solid #aab2b8;border-radius:6px;background:#fff;box-shadow:0 6px 20px #0003}
@@ -69,6 +69,13 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   <label class="check"><input type="checkbox" id="grid">1' x 1' floor grid</label>
   <button data-reset="inside" aria-label="Reset inside">Reset</button>
   </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4.5M15 8v3"/></svg><h2 id="sizeTitle">House Stats</h2><span class="now" id="now-size"></span></summary><div>
+  <table aria-labelledby="sizeTitle"><thead><tr><td></td><th scope="col">Living area</th><th scope="col">Windows</th></tr></thead><tbody id="size"></tbody></table>
+  <table class="more"><thead><tr><th scope="col">Flooring</th><th scope="col">Floor area</th></tr></thead><tbody id="floors"></tbody></table>
+  <table class="more"><thead><tr><th scope="col">Bricks</th><th scope="col">Wall area</th><th scope="col">With 10% extra</th></tr></thead><tbody id="bricks"></tbody></table>
+  <table class="more" hidden><thead><tr><th scope="col">Dormer stone</th><th scope="col">Wall area</th><th scope="col">With 10% extra</th></tr></thead><tbody id="stones"></tbody></table>
+  <table id="lot" class="more"><thead><tr><th scope="col">Lot coverage</th><th scope="col">Area</th><th scope="col">Share</th><th scope="col">Limit</th></tr></thead><tbody id="cover"></tbody></table>
+  </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0v.5h-7z"/></svg><h2>Lighting</h2><span class="now" id="now-lighting"></span></summary><div>
   <label class="check"><input type="checkbox" id="lightTest">Lighting test</label>
   <table class="lights"><thead><tr><th scope="col">Lights</th><th scope="col">Bsmt</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">All</th></tr></thead><tbody id="litKinds"></tbody></table>
@@ -78,21 +85,15 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   <div class="row"><button data-lit="1">All rooms</button><button data-lit="">No rooms</button></div>
   <button data-reset="lighting" aria-label="Reset lighting">Reset</button>
   </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4.5M15 8v3"/></svg><h2 id="sizeTitle">House Stats</h2><span class="now" id="now-size"></span></summary><div>
-  <table aria-labelledby="sizeTitle"><thead><tr><td></td><th scope="col">Living area</th><th scope="col">Windows</th></tr></thead><tbody id="size"></tbody></table>
-  <table class="more"><thead><tr><th scope="col">Flooring</th><th scope="col">Floor area</th></tr></thead><tbody id="floors"></tbody></table>
-  <table class="more"><thead><tr><th scope="col">Bricks</th><th scope="col">Wall area</th><th scope="col">With 10% extra</th></tr></thead><tbody id="bricks"></tbody></table>
-  <table class="more" hidden><thead><tr><th scope="col">Dormer stone</th><th scope="col">Wall area</th><th scope="col">With 10% extra</th></tr></thead><tbody id="stones"></tbody></table>
-  <table id="lot" class="more"><thead><tr><th scope="col">Lot coverage</th><th scope="col">Area</th><th scope="col">Share</th><th scope="col">Limit</th></tr></thead><tbody id="cover"></tbody></table>
-  </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v5h12v-5"/><path style="fill:var(--shingle)" d="M4 16l8-4.7 8 4.7z"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--shingle)" d="M2 20L7 5h10l5 15z"/><path style="fill:var(--dormer)" d="M8 13h8v7H8z"/><path style="fill:var(--gable)" d="M6.5 13L12 7.5l5.5 5.5z"/><path style="fill:var(--frame)" d="M10.5 15h3v3h-3z"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
+  <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="38"></label>
+  <fieldset id="dormerParts"><legend>Dormers</legend>
   <label class="field"><span>Dormer angle <output id="angleOut"></output></span><input type="range" id="dormerAngle" min="20" max="60" step="1" value="53"></label>
   <label class="check"><input type="checkbox" id="rightDormer">Right dormer at its own angle</label>
   <label class="field" id="rightRow" hidden><span>Right dormer angle <output id="rightOut"></output></span><input type="range" id="rightAngle" min="20" max="60" step="1" value="53"></label>
-  <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="38"></label>
+  <div id="dormers"></div></fieldset>
   <button data-reset="roof" aria-label="Reset roof">Reset</button>
   </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--gable)" d="M3 12l9-9 9 9z"/><path style="fill:var(--dormer)" d="M5 12h14v9H5z"/><path style="fill:var(--frame)" d="M9 14.5h6V19H9z"/></svg><h2>Dormers</h2><span class="now" id="now-dormers"></span></summary><div id="dormers"></div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3v5h-9V15M9.5 15h3v6h-3z"/></svg><h2>Colors</h2><span class="now" id="now-colors"></span></summary><div>
   <div id="paints"></div>
   <button data-reset="colors" aria-label="Reset colors">Reset</button>

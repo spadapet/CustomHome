@@ -1,6 +1,6 @@
 import { LOOKS, STYLES } from './dormers.js';
 
-// Ready-made designs for the whole house, by group. Each one sets everything in Roof, Dormers, Colors and Options, and what it leaves out is at its start.
+// Ready-made designs for the whole house, by group. Each one sets everything in Roof, Colors, Floor tile and Options, and what it leaves out is at its start.
 // Pairs are a style and its color, and a style alone takes the color that is first in its list. `dormers` is one of the LOOKS, then changes to its choices and
 // colors. `also` turns on checkboxes in Options.
 const BY_GROUP = {
