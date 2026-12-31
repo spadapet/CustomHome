@@ -167,7 +167,7 @@ commit so the next session starts with the truth.
   `furn2`, `roof`, `site` and others). Use the group for the right floor.
 - **Upstairs:** `spot` and the furniture in `pieces.js` add the floor height
   themselves. `B.box` and the basic shapes that `pieces(...)` passes along from
-  `shapes.js` (`box`, `round`, `swivel`, `wovenShade`) do not, so add `FLOOR2`.
+  `shapes.js` (`box`, `round`, `glow`, `swivel`, `wovenShade`) do not, so add `FLOOR2`.
 
 ## Recipes
 

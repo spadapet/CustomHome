@@ -55,3 +55,15 @@ test('A lamp shines through doors and windows on the squares around it, but not 
   const rec = shines(13.9, 33.6, 1, below), bed = shines(38.95, 9.4, 1, below);
   assert.ok(rec(9, 38) && rec(24, 22) && !rec(4, 33), 'the open basement, but not the bath'); assert.ok(bed(54, 5) && !bed(28, 9), 'bedroom 5 around its corner, but not the rec room');
 });
+
+test('Every glow lies on a surface of its own floor, and none hangs in the air', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster(); house.update({ ...defaults(), diningLamps: true, sinkLamps: true }, 45, 38);
+  const all = Object.values(house.groups).flatMap(g => g.children.filter(m => m.isMesh)), glows = all.filter(m => /: (glow|fireGlow)$/.test(m.name)), rest = all.filter(m => !glows.includes(m)); for (const m of all) m.updateMatrixWorld(true);
+  assert.ok(glows.some(m => m.name.startsWith('laundry')) && glows.some(m => m.name.startsWith('prep kitchen')));
+  for (const { name, matrixWorld, geometry: { attributes: { position: p } } } of glows) for (let i = 0; i < p.count; i += 6) {
+    const c = [0, 1, 2].map(k => new THREE.Vector3().fromBufferAttribute(p, i + k).applyMatrix4(matrixWorld)), way = c[1].clone().sub(c[0]).cross(c[2].clone().sub(c[0])).normalize(), middle = c[0].clone().lerp(c[2], 0.45);
+    assert.ok([1, -1].some(s => { ray.set(middle, way.clone().multiplyScalar(s)); ray.far = 0.08; return ray.intersectObjects(rest, false).length; }), `${name} hangs in the air at ${[middle.x + 28, middle.z + 26, middle.y].map(v => v.toFixed(2))}`);
+  }
+});
