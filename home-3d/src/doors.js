@@ -1,23 +1,25 @@
 import * as THREE from 'three';
 import { FLOOR0, FLOOR2, BRICK, STUCCO, GARAGE_FLOOR, colonial, PANE, BARS, turned } from './plan.js';
-import { CY, roundedBox } from './builder.js';
+import { CY } from './builder.js';
+import { lever, pairPull, flushPull } from './doorhandles.js';
 import { frontDoors } from './frontdoors.js';
 import { steamDoor, steamVent, STEAM_DOOR, STEAM_AT } from './steam.js';
 
 // Every hinged or sliding door in the house, closed or open. Each is drawn closed, then turned around its hinges or slid into its wall.
 // They are kept apart from the walls, so opening them all redraws only the doors.
-export function doors(B, P, { doors: open, walk }) {
+export function doors(B, P, { doors: open, walk, doorHandles }) {
+  B.handles = doorHandles;
   if (walk) return moving(B, P);
-  B.section('doors 0', [P.ext0, P.int0, open], () => P.int0.forEach((w) => inside(B, 'f0', w, FLOOR0, open)));
-  B.section('doors 1', [P.ext1, P.int1, open, B.grids], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
-  B.section('doors 2', [P.ext2, P.int2, P.angled, open, B.grids], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); inside(B, 'f2', P.angled.wall, FLOOR2, open, P.angled); steamDoor(B, open); steamVent(B, open); });
+  B.section('doors 0', [P.ext0, P.int0, open, B.handles], () => P.int0.forEach((w) => inside(B, 'f0', w, FLOOR0, open)));
+  B.section('doors 1', [P.ext1, P.int1, open, B.grids, B.handles], () => { P.ext1.forEach((w) => outside(B, 'f1', w, 0, open)); P.int1.forEach((w) => inside(B, 'f1', w, 0, open)); });
+  B.section('doors 2', [P.ext2, P.int2, P.angled, open, B.grids, B.handles], () => { P.ext2.forEach((w) => outside(B, 'f2', w, FLOOR2, open)); P.int2.forEach((w) => inside(B, 'f2', w, FLOOR2, open)); inside(B, 'f2', P.angled.wall, FLOOR2, open, P.angled); steamDoor(B, open); steamVent(B, open); });
 }
 
 // The same doors as separate sections, each with the middle of its doorway, for `openDoor` to move. The leaf that "Doors open" leaves closed is listed by itself, with its own middle as `shut`.
 function moving(B, P) {
   const list = [];
   for (const [n, group, base, ext, int] of [[0, 'f0', FLOOR0, P.ext0, P.int0], [1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
-    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = [op, at]; B.leaves = []; try { draw(); } finally { const spot = [...at, base + (op.kind === 'hatch' ? 0 : op.s)], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves, faced: op.faced }); B.leaves = null; } };
+    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = [op, at, B.handles]; B.leaves = []; try { draw(); } finally { const spot = [...at, base + (op.kind === 'hatch' ? 0 : op.s)], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves, faced: op.faced }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, o.kind === 'hatch' ? c2 + 1.6 : (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
     if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); add('steam', STEAM_DOOR, STEAM_AT, () => steamDoor(B, false)); }
@@ -49,14 +51,7 @@ function panels(put, len, z, h, glass, louvers) {
   return w;
 }
 
-// Door handle after Kwikset's Halifax lever: a square plate with a flat, straight lever 4 3/8" long that stands 2 1/2" out. `u` runs along the door toward the hinges, which is where the lever points, and `d` is out from its face.
-// A glass door has a narrow frame, so it gets a tall, narrow plate.
-const PLATE = 0.108, HANDLE = 3.12;
-function lever(piece, tall) {
-  if (tall) piece(-0.06, 0.06, 0, 0.025, -0.52, 0.2, 0.012); else piece(-PLATE, PLATE, 0, 0.026, -PLATE, PLATE, 0.012);
-  piece(-0.032, 0.032, 0.02, 0.17, -0.032, 0.032, 0.02); piece(-0.036, 0.33, 0.155, 0.205, -0.034, 0.034, 0.012);
-  if (tall) piece(-0.02, 0.02, 0.02, 0.06, -0.42, -0.34, 0.01); // the lock
-}
+const HANDLE = 3.12; // height of a handle's middle
 // Hinges on the edge of a door from `z` to `h`: a barrel in the corner and a plate that shows when the door is open. `at` gives the plan point for a distance along the door and out from its face.
 function hinges(B, group, at, z, h, thick) {
   const n = h - z > 4 ? 4 : 2, end = n > 2 ? 0.6 : 0.4; for (let i = 0; i < n; i++) {
@@ -73,7 +68,7 @@ function sliding(B, group, axis, c1, c2, { a, b, h, slide, glass }, base, open, 
   const move = (draw) => (slide ? B.glide(axis === 'x' ? [far, 0, 0] : [0, far, 0], open, draw) : shut(B, { a, b, h }, draw));
   move(() => {
     const w = panels(put, len, base + 0.03, base + h - 0.025, glass), k = !slide || slide > 0 && !shift ? w / 2 : len - w / 2, y = base + HANDLE;
-    for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('bronze', k - 0.075, k + 0.075, d1, d2, y - 0.2, y + 0.2); // flush pulls
+    for (const [face, s] of [[0, 1], [-0.12, -1]]) flushPull(B, group, (u, d) => (axis === 'x' ? [a + k + u, mid + face + s * d] : [mid + face + s * d, a + k + u]), y);
   });
 }
 
@@ -94,11 +89,7 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
       const put = (m, u1, u2, d1, d2, s, t) => { const [p, q] = [point(u1, d1), point(u2, d2)]; B.box(group, m, Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), s, t); };
       B.hang(place(point(0, flat ? 0.07 : 0)), heading(along.map((v) => v * e)), heading(away), flat ? 175 : 90, open && (flat || !o.only), slant(() => {
         const w = panels(put, len, z, h, o.glass, o.louvers), k = len - w * 0.5, y = base + (o.kind === 'hatch' ? (o.s + o.h) / 2 : HANDLE); hinges(B, group, point, z, h, 0.12);
-        if (o.pulls) { // square pulls
-          for (const [n, f] of [[0, 1], [-0.12, -1]]) { const pull = (i, j, r, u) => put('bronze', k - 0.035, k + 0.035, n + f * i, n + f * j, r, u); pull(0.15, 0.2, y - 0.33, y + 0.33); pull(0, 0.15, y - 0.33, y - 0.27); pull(0, 0.15, y + 0.27, y + 0.33); }
-          return;
-        }
-        for (const s of [1, -1]) lever((u1, u2, d1, d2, z1, z2, r) => { const [w, d] = [u2 - u1, d2 - d1]; B.place(group, 'bronze', roundedBox(axis === 'x' ? w : d, z2 - z1, axis === 'x' ? d : w, 3, r), ...point(k - (u1 + u2) / 2, (s > 0 ? 0 : -0.12) + (s * (d1 + d2)) / 2), y + (z1 + z2) / 2); });
+        for (const [face, s] of [[0, 1], [-0.12, -1]]) (o.pulls ? pairPull : lever)(B, group, (u, d) => point(k - u, face + s * d), y);
       }));
     };
     if (o.kind === 'pair') { const w = (o.b - o.a) / 2 - 0.024; leaf(o.a + 0.02, 1, w); leaf(o.b - 0.02, -1, w); } else o.hinge === 'a' ? leaf(o.a + 0.02, 1, o.b - o.a - 0.04) : leaf(o.b - 0.02, -1, o.b - o.a - 0.04);
@@ -111,7 +102,7 @@ function outside(B, group, w, base, open) {
   const at = (u, y) => (x ? [w.f + out * y, u] : [u, w.f + out * y]), along = (e) => (x ? [0, e] : [e, 0]), away = (e) => (x ? [out * e, 0] : [0, out * e]);
   const put = (m, a, b, p, q, s, h) => { const [i, j] = [at(a, p), at(b, q)]; B.box(group, m, Math.min(i[0], j[0]), Math.max(i[0], j[0]), Math.min(i[1], j[1]), Math.max(i[1], j[1]), s, h); };
   // A lever on both faces of a door, at `k` along the wall and pointing toward `e`.
-  const handles = (k, e, front, rear, z, tall) => { for (const [f, s] of [[front, 1], [rear, -1]]) lever((u1, u2, d1, d2, z1, z2, r) => { const [l, d] = [u2 - u1, d2 - d1]; B.place(group, 'bronze', roundedBox(x ? d : l, z2 - z1, x ? l : d, 3, r), ...at(k + (e * (u1 + u2)) / 2, f + (s * (d1 + d2)) / 2), z + (z1 + z2) / 2); }, tall); };
+  const handles = (k, e, front, rear, z, tall) => { for (const [f, s] of [[front, 1], [rear, -1]]) lever(B, group, (u, d) => at(k + e * u, f + s * d), z, tall); };
   for (const o of w.ops) {
     const { kind, a, b, s: s0, h: h0 } = o, far = o.hinge === 'b';
     const s = s0 + base, h = h0 + base;

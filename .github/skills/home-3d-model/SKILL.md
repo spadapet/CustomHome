@@ -107,6 +107,7 @@ commit so the next session starts with the truth.
 | `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |
 | `stations.js` | The rec room's sewing table and haircut station |
 | `doors.js` | Every hinged, sliding or pocket door, closed or open, and lifting the garage doors |
+| `doorhandles.js` | Styles of the levers, and the pulls that go with them |
 | `garage.js` | Garage door styles |
 | `frontdoors.js` | Front door styles, their opening, frame and hardware |
 | `hall.js` | Front hall: back opening, beams, wall frames and light |

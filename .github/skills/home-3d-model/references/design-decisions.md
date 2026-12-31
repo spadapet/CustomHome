@@ -266,9 +266,12 @@ grids and the tall master bath window.
   `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel rings and hooks, closet rods,
   window cranks, and the hardware on the garage doors and gates. Lights, mirror frames and decor stay brass, the mailbox,
   house number and stair rails black, and the handles on stainless appliances steel.
-  Doors have levers instead of knobs: the Kwikset Halifax (https://www.amazon.com/dp/B0CPQYTL6V), `lever` in `doors.js`. The page could not be
-  opened, so the square plate and Venetian Bronze (720HFL SQT 11P) are assumed. It also comes with a round plate. Doors to the outside have the same
-  lever on the inside and outside, but it is made for inside doors; those need a matching lock set. The office glass doors keep square pulls.
+  Doors have levers instead of knobs. The owner picked Baldwin's Tube lever with the contemporary round rose (PS.TUB.CRR,
+  https://www.fergusonhome.com/baldwin-ps-tub-crr/s893352?uid=4274680) and asked for a choice of handles, which is `doorHandles` in `doorhandles.js`, under
+  Colors. From Baldwin's pages: the lever is 4 1/4" long and stands out 2 3/16", on a 2 9/16" plate. His earlier choice, the Kwikset Halifax
+  (https://www.amazon.com/dp/B0CPQYTL6V) with a square plate, is `square`. All styles are levers. The office doors' pulls and the pocket doors' flush pulls
+  are round or square like the plate, and the front door's handle comes with its own style. Doors to the outside have the same
+  lever on the inside and outside, but it is made for inside doors; those need a matching lock set.
 
 ## Kitchen and dining
 

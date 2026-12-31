@@ -236,6 +236,20 @@ test("The kids study's glass pocket doors meet in the middle, and slide clear of
   assert.ok(l[0] > from + 0.42 && r[1] < to - 0.42 && [l, r].every(([, , p, q]) => p > c1 && q < c2), 'the doors do not fit in their wall between the walls at its ends');
 });
 
+test('Every door handle style changes the handles during a walk and stands out less than 2 3/4"', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { DOOR_HANDLES }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doorhandles.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), seen = new Set();
+  for (const [doorHandles] of Object.values(DOOR_HANDLES).flat()) {
+    house.update({ ...defaults(), walk: true, doorHandles }, 45, 38);
+    // The door from the hall to the guest room side, in the wall at x 19.58 to 20.
+    const door = house.moving.find(({ at: [x, y, z] }) => Math.abs(x - 19.79) < 0.01 && Math.abs(y - 40.745) < 0.01 && Math.abs(z) < 0.1), box = new THREE.Box3(), list = [];
+    for (const { geometry: { attributes: { position: p }, drawRange } } of door.leaves[0].meshes) for (let i = 0; i < Math.min(p.count, drawRange.count); i++) if (p.getZ(i) + 26 > 41.6 && p.getY(i) > 2.5 && p.getY(i) < 3.5) { const v = new THREE.Vector3().fromBufferAttribute(p, i); box.expandByPoint(v); list.push(v.toArray().map((c) => c.toFixed(3))); }
+    const wide = (box.max.x - box.min.x - 0.12) / 2; assert.ok(wide > 0.15 && wide < 2.75 / 12, `${doorHandles} stands out ${wide * 12}"`); seen.add(list.join());
+  }
+  assert.equal(seen.size, Object.values(DOOR_HANDLES).flat().length);
+});
+
 test('The steam shower is closed all around, and its door opens out far enough to walk in', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { openDoor }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('doors.js'), load('plan.js')]);

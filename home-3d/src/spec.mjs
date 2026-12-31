@@ -14,6 +14,7 @@ import { GARAGE_DOORS } from './garage.js';
 import { COLUMN_SIZES, COLUMNS, PLACES } from './columns.js';
 import { WINDOW_TRIMS } from './windowtrim.js';
 import { HARDWARE } from './hardware.js';
+import { DOOR_HANDLES } from './doorhandles.js';
 import { LIGHT_STYLES } from './lights.js';
 import { NUMBER_PLACES } from './housenumber.js';
 import { DRESSING, LOOKS, STYLES } from './dormers.js';
@@ -217,7 +218,7 @@ function tables() {
     ]),
     cameras: table(['Camera', 'x, y, z', 'Turned from the right toward the street', 'Tilted down'], cameras(P).map((c) => [c.id, c.at.map(num).join(', '), `${num(c.turn)}°`, `${num(c.down)}°`])),
     roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': titled(FIREPLACES), 'Dining room chandelier (`chandelier`)': titled(CHANDELIERS), 'Floor tile (`floorTile`, for every tiled floor)': Object.values(FLOOR_TILES).flat(), 'Tiled rooms (each is `same`, or has a floor tile of its own)': Object.entries(TILE_ROOMS).map(([k, [name]]) => [k, name]), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
-    frontDoors: byGroup(FRONT_DOORS), garageDoors: byGroup(GARAGE_DOORS), columns: byGroup(COLUMNS), windowTrims: byGroup(WINDOW_TRIMS), hardware: byGroup(HARDWARE),
+    frontDoors: byGroup(FRONT_DOORS), garageDoors: byGroup(GARAGE_DOORS), columns: byGroup(COLUMNS), windowTrims: byGroup(WINDOW_TRIMS), hardware: byGroup(HARDWARE), doorHandles: byGroup(DOOR_HANDLES),
     dormerWalls: table(['Group', '`id` name'], [...new Set(Object.values(STYLES).map((s) => s.group))].map((g) => [g, small(Object.entries(STYLES).filter(([, s]) => s.group === g).map(([k, s]) => [k, s.name]))])),
     dressing: table(['Part', 'Name', 'Choices'], Object.entries(DRESSING).map(([k, [title, all]]) => [`\`${k}\``, title, small(Object.entries(all))])),
     looks: table(['Group', 'Look', 'Choices', 'Colors'], Object.entries(LOOKS).map(([k, l]) => [l.group, `\`${k}\` ${l.name}`, Object.entries(l.choices).map(setting).join(', '), Object.entries(l.colors).map(([a, v]) => `${a} = ${v && typeof v === 'object' ? JSON.stringify(v).replaceAll('"', '') : v ?? 'suits the walls'}`).join(', ')])),
