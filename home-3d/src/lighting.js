@@ -73,9 +73,9 @@ export const cans2 = (P) => [
   [52.58, P.bath2 - 1.5], [24, 35.16], [8.92, 34.16], // showers of baths 2, 3 and 4
   ...[21.4, 28.6].flatMap((y) => [21.3, 27.9, 34.5].map((x) => [x, y])), [14.7, 25], // loft, evenly on both sides of its television and sofa, and beside the stairs
 ];
-// The basement's. The rec room has no other ceiling lights: an even grid about 7 1/2 ft apart, and one over the card table.
+// The basement's. The rec room has no other ceiling lights: a grid about 7 1/2 ft apart, with the front row in the middle between the walls there, and one over the card table.
 export const cans0 = (P) => [
-  ...[4.2, 11.6, 19].flatMap((y) => [4.5, 12, 19.5, 27].map((x) => [x, y])), [19.5, 26.6], [27, 26.6], [12, 34.4], [19.5, 34.4], [27, 34.4], [24.1 - P.d, P.dz - 1.25],
+  ...[4.2, 11.6, 19].flatMap((y) => [4.5, 12, 19.5, 27].map((x) => [x, y])), [19.5, 26.6], [27, 26.6], [12, 35.86], [19.5, 35.86], [27, 35.86], [24.1 - P.d, P.dz - 1.25],
   [48.3, 4.7], [52.3, 4.7], [35.8, 19.5], [42.1, 19.5, P.longMud ? CEIL0 - UNDER.z : 0], [4, 38.58], // bedroom 5's sitting area and its closet, behind the two sliding panels, and the shower
 ];
 export function cannedLights(B, group, list, ceiling) {
