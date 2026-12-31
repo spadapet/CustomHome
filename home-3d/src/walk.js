@@ -108,12 +108,12 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
     solid.build(house.groups); stale = false; at.z = solid.floor(at.x, at.y, at.z);
     for (let r = 0; r < 12; r += 0.25) for (let a = 0; a < 6.28; a += r ? 0.5 / Math.max(r, 0.5) : 7) { const x = at.x + r * Math.cos(a), y = at.y + r * Math.sin(a), z = solid.floor(x, y, at.z); if (Math.abs(z - at.z) < STEP_UP + 0.1 && solid.free(x, y, z)) { Object.assign(at, { x, y, z }); return; } }
   }
-  // Doors open for someone who walks or looks toward them from close by, and close again behind them.
+  // Doors open for someone who walks or looks toward them from close by, and close again behind them. A `faced` one stays shut for someone who only passes it in a hall.
   function swing(dt, all) {
     let moving = false; const go = Math.hypot(...speed), [hx, hy] = go > 0.5 ? speed.map((v) => v / go) : [Math.sin(yaw), -Math.cos(yaw)];
     for (const d of house.moving) {
       const alone = all && d.shut, [dx, dy] = alone || d.at, x = dx - at.x, y = dy - at.y, l = Math.hypot(x, y), was = opened.get(d.name) ?? { t: 0, want: false }, near = Math.abs(d.at[2] - at.z) < 3, size = d.garage ? 2 : 1;
-      if (alone) was.want = near && l < 2.2; else if (all) was.want = true; else if (!near || l > (was.want ? 7.5 : 5 + go * 0.25) * size) was.want = false;
+      if (alone) was.want = near && l < 2.2; else if (all) was.want = true; else if (d.faced) was.want = near && l < (was.want ? 3.6 : 2.9) && (x * Math.sin(yaw) - y * Math.cos(yaw)) / l > (was.want ? 0.3 : 0.8); else if (!near || l > (was.want ? 7.5 : 5 + go * 0.25) * size) was.want = false;
       else if (l < 1.6 * size) was.want = true; else { const toward = (x * hx + y * hy) / l > (l < 3.5 * size ? 0.5 : 0.75); was.want = was.want ? toward || l < 4 * size : toward && solid.reach([at.x, at.y, at.z + 4], [x / l, y / l, 0], l) > l - 0.9; }
       const t = clamp(was.t + (was.want ? dt : -dt) * (d.garage ? 0.45 : 1.7), 0, 1); if (t !== was.t || was.leaves !== d.leaves) { openDoor(d, t * t * (3 - 2 * t)); moving = true; } was.t = t; was.leaves = d.leaves; opened.set(d.name, was);
     }

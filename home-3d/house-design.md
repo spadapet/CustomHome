@@ -132,7 +132,7 @@ Windows side by side count separately. The areas of the two floors are the ones 
 **The owner's own choice, "Custom home".** The page opens with it, and it comes from the design he saved as "LilaFav1". The exact settings are in
 section 22, and his furniture moves below them. In words:
 
-- **Rooms:** the walls are the drawn ones except behind the guest room, where `guestSplit` is on: a laundry closet on the left, a hall to the bath, a walk-in closet on the right, and a bath 5'-4" deep. The master bath's window is as tall as the bedroom's.
+- **Rooms:** the walls are the drawn ones except behind the guest room, where `guestSplit` is on: a laundry closet with double doors on the left, a hall to the bath, a walk-in closet on the right, and a bath 5'-4" deep. The master bath's window is as tall as the bedroom's.
 - **Kitchen:** apron sink.
 - **Front:** porch 6" below the front door as drawn, porch and steps in aggregate on a stone base, walk around the porch.
 - **Dormers:** all three 53° as drawn, faced with smooth stone blocks in Almond, with a narrow slatted vent near the top and Craftsman windows. No part of the roof is over 38 ft above the grass.
@@ -639,7 +639,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, inner wall x 20 to 32, y 34.42 to 34.83
 - In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (slides into the wall toward the right end)
 - In: First floor, inner wall x 23.34 to 23.75, y 34.83 to 39.09
-- In: First floor, open doorway at y 35.17 to 38.17 in the wall at x 23.34 to 23.75, z 0 to 8
+- In: First floor, double door at y 35.17 to 38.17 in the wall at x 23.34 to 23.75, z 0 to 8 (opens toward the right)
 - In: First floor, inner wall x 20 to 23.75, y 38.66 to 39.09
 - In: First floor, inner wall x 27.08 to 27.5, y 34.83 to 39.09
 - In: First floor, inner wall x 27.08 to 32, y 38.66 to 39.09
@@ -997,7 +997,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 **Lights on the first floor:** all light is warm, 2700 K. The hall has canned lights and the front hall's round one, and no wall lamps: the owner had them removed. Besides the lamps
 beside mirrors, windows and beds, the only small brass wall lamp is over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
 Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (33, 6.67), (35.2, 6.67), (33, 11.17), (35.2, 11.17), (33, 15.67), (35.2, 15.67), centered between the island and the cooktop wall's counter, and on the cooktop, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
-(41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9), which is the hall to the bath with `guestSplit`, where the walk-in closet has its own (30.4, 37.4); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
+(41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9), which is the hall to the bath with `guestSplit`, where the walk-in closet has its own (30.4, 37.4) and so has the laundry (21.7, 36.75); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
 hall (16.6, 34), (16.6, 41.2), (16.6, 26.3), in one line. None in the dining room.
 
 **One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands and desks stay, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
@@ -1055,7 +1055,7 @@ The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hoo
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
 The wall cabinets fill the whole wall. They are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
 the same as the pantry's. The furnace is in the mechanical room next to it.
-An LG WashTower, a dryer on a washer in one piece, is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of its own. With `guestSplit`, which Custom home has on, it stands the same way in its own closet at the left, open to the hall, and the walk-in closet at the right has its shelves on the left and rear walls. It is optional and would be bought later. It stands 4" from the wall for the hoses and the dryer's duct.
+An LG WashTower, a dryer on a washer in one piece, is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of its own. With `guestSplit`, which Custom home has on, it stands the same way in its own closet at the left, behind two 18" doors that open into the hall and have slats, so that the dryer gets air. Open, one of them stands across half of the bath's doorway. The walk-in closet at the right has its shelves on the left and rear walls. It is optional and would be bought later. It stands 4" from the wall for the hoses and the dryer's duct.
 LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from the dryer to the outside, up to 65 ft long and shorter with elbows. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its shelves and rods are on the right and front walls: long clothes on the right and one rod over three pull-out baskets on the front wall.
 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.

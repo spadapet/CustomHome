@@ -17,7 +17,7 @@ export function doors(B, P, { doors: open, walk }) {
 function moving(B, P) {
   const list = [];
   for (const [n, group, base, ext, int] of [[0, 'f0', FLOOR0, P.ext0, P.int0], [1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
-    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = [op, at]; B.leaves = []; try { draw(); } finally { const spot = [...at, base + (op.kind === 'hatch' ? 0 : op.s)], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
+    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = [op, at]; B.leaves = []; try { draw(); } finally { const spot = [...at, base + (op.kind === 'hatch' ? 0 : op.s)], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves, faced: op.faced }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, o.kind === 'hatch' ? c2 + 1.6 : (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
     if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); add('steam', STEAM_DOOR, STEAM_AT, () => steamDoor(B, false)); }
@@ -43,7 +43,7 @@ function panels(put, len, z, h, glass, louvers) {
   for (const [s, t] of rails) put('leaf', w, len - w, -0.12, 0, s, t);
   for (let i = 1; i < rails.length; i++) {
     const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (glass) { put('glass', w, len - w, -0.08, -0.04, s, t); continue; }
-    if (louvers) { const n = Math.round((t - s) / 0.15), p = (t - s) / n; for (let j = 0; j < n; j++) for (const [d, e] of [[0, 0], [0.032, 0.42]]) put('leaf', w, len - w, -0.1 + d, -0.052 + d, s + p * (j + 0.42 - e), Math.min(t, s + p * (j + 1.04 - e))); continue; } // each slat is in two steps, lower in front
+    if (louvers) { const n = Math.round((t - s) / 0.15), p = (t - s) / n; for (let j = 0; j < n; j++) { for (const [d, e] of [[0, 0], [0.032, 0.42]]) put('leaf', w, len - w, -0.1 + d, -0.052 + d, s + p * (j + 0.42 - e), Math.min(t, s + p * (j + 1.04 - e))); for (const [d, e] of [[-0.05, 0.62], [-0.07, 0.28]]) put('riser', w, len - w, d - 0.002, d, s + p * (j + e), s + p * (j + e + 0.14)); } continue; } // each slat is in two steps, lower in front, with a line of shade
     put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
   }
   return w;

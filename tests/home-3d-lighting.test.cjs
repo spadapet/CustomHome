@@ -23,7 +23,7 @@ test('In the lighting test every lamp belongs to a room, and every room has one,
     assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0, 0], litLamp: [0, 0, 2], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 7], litFlood: [0, 0, 0] }, 'the loft has canned lights and no fixtures or wall lamps');
     assert.deepEqual(['litStairs0', 'litStairs'].map(id => lamps.filter(l => l.room === id && l.floors.length > 1).map(l => l.floors)), [[[0, 1]], [[1, 2]]], 'each stair landing has a lamp for the floors below and above it');
     assert.deepEqual(countLamps(house.lights, { litGarage: true }).litHang, [0, strips(house.plan).length, 0], 'the garage has its 4 ft lights'); assert.equal(countLamps(house.lights, { litMud: true }).litCan[1], chosen.longMud ? 3 : 2, 'the mud room has its own canned lights');
-    assert.equal(countLamps(house.lights, { litCloset: true }).litCan[1], chosen.guestSplit ? 2 : 1, 'the separate guest closet has its own canned light, besides the hall to the bath');
+    assert.equal(countLamps(house.lights, { litCloset: true }).litCan[1], chosen.guestSplit ? 3 : 1, 'the separate guest closet and laundry have their own canned lights, besides the hall to the bath');
     assert.deepEqual(countLamps(house.lights, { litRec: true }).litHang, [0, 0, 0], 'the main basement has canned lights and no ceiling fixtures');
   }
 });
