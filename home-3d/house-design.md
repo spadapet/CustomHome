@@ -950,10 +950,10 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - White glass library doors on the left. A leather bench near the powder room.
 
 **Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
-beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are over both desks in the kids study, along the hall (3), on the library's rear wall (2), beside the guest room's TV (2) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
-Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 16.2), (34.6, 16.2), and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
-(41.6, 18.6); guest shower (21.5, 32.1); kids study (26, 24.4); guest closet (26, 36.9); coat closet (10.46, 33.1); library (5, 45), (9.6, 45); guest room (25.6, 42.4), (25.6, 48.6);
-hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room or powder room. These are a first try, to be settled room by room.
+beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are over both desks in the kids study, along the hall (3) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 11.7), (34.6, 11.7), (27.2, 16.2), (34.6, 16.2), and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
+(41.6, 18.6); guest shower (21.5, 32.1); kids study (26, 24.4); guest closet (26, 36.9); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
+hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room, library or guest room. The library and the guest room each have one ceiling light in the middle instead, at (7.1, 44.65) and (26, 44.95): the front hall's round one again, with 3000 lumens. These are a first try, to be settled room by room.
 
 **Lights on the second floor**, in the same way and also a first try. Wall lamps, 5'-8 1/2" up, at (x, y): master bedroom beside the TV (16.92, 3.6), (16.92, 16.2) and over the sofa (2.6, 21.5), (7.8, 21.5);
 loft at the top of the stairs (12.4, 21.91), beside the TV (19.9, 17.92), between the closet doors (32.75, 17.92), over the bookcase (37.08, 23.9) and behind the sofa (25.2, 32.25); hall (22.08, 34.5); Bedroom 2 (49.67, 17.8), (44.5, 24.83);
@@ -1107,8 +1107,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 30.54 to 31.94 | 48.8 to 50.3 | 0 to 3.38 | left |  |
 | Media console with a TV | 20.04 to 21.47 | 44.1 to 48.3 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
 | Round swivel chair | 21.68 to 24.25 | 48.38 to 51.02 | 0.05 to 2.33 | rear right (122°) |  |
-| Wall lamp | 20.01 to 20.47 | 42.93 to 43.27 | 5.3 to 5.9 | right | 5'-7" up |
-| Wall lamp | 20.01 to 20.47 | 49.13 to 49.47 | 5.3 to 5.9 | right | 5'-7" up |
+| Two-tier ceiling light | 24.95 to 27.04 | 43.91 to 46 | 7.51 to 8.96 | front |  |
 
 **Guest room closet**
 
@@ -1123,8 +1122,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Wall lamp | 5.13 to 5.47 | 38.1 to 38.56 | 5.5 to 6.1 | front | 5'-9 1/2" up |
-| Wall lamp | 10.43 to 10.77 | 38.1 to 38.56 | 5.5 to 6.1 | front | 5'-9 1/2" up |
+| Two-tier ceiling light | 6.06 to 8.15 | 43.6 to 45.69 | 7.51 to 8.96 | front |  |
 | Sit/stand desk | 5.33 to 10.58 | 38.09 to 40.72 | 0 to 3.97 | front | 63" x 31 1/2", two monitors |
 | Desk chair | 6.94 to 8.95 | 40.25 to 42.3 | 0 to 3.5 | rear |  |
 | Sit/stand desk | 0.99 to 3.49 | 44.91 to 50.91 | 0 to 3.97 | right | 72" x 30", three monitors |

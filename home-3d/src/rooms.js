@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, STUD } from './plan.js';
 import { counterRow, underLight } from './counter.js';
-import { hall } from './hall.js';
+import { drum, hall } from './hall.js';
 import { cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps, islandLight } from './chandeliers.js';
@@ -118,10 +118,11 @@ function first(B, F, P, o) {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, P.guestBath, REAR), 0, 4.5);
   });
 
-  // Wall lights where they can do the work of ceiling lights: over the kids' desks, and in the library, hall, mud room and guest room.
+  // Wall lights where they can do the work of ceiling lights: over the kids' desks and in the hall. The library and the guest room have one light in the middle of the ceiling instead, as the owner asked.
   B.section('wall lights', [], () => {
-    for (const [x, y, turn, z] of [[24.85, 28.84, REAR, 5.7], [28.95, 28.84, REAR, 5.7], [5.3, 38.09, FRONT, 5.8], [10.6, 38.09, FRONT, 5.8], [13.58, 40, RIGHT, 5.8], [19.58, 28.6, LEFT, 5.8], [19.58, 36.4, LEFT, 5.8], [20, 43.1, RIGHT, 5.6], [20, 49.3, RIGHT, 5.6]]) F.sconce(spot(x, y, turn), 0, z);
+    for (const [x, y, turn, z] of [[24.85, 28.84, REAR, 5.7], [28.95, 28.84, REAR, 5.7], [13.58, 40, RIGHT, 5.8], [19.58, 28.6, LEFT, 5.8], [19.58, 36.4, LEFT, 5.8]]) F.sconce(spot(x, y, turn), 0, z);
   });
+  B.section('ceiling lights', [], () => { for (const [x, y] of [[7.1, 44.65], [26, 44.95]]) drum(spot(x, y), 'bigDrum'); });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
     F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR);
