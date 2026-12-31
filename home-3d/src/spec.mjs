@@ -54,7 +54,7 @@ const opsOf = (w) => (Array.isArray(w) ? w[5] : w.ops) ?? [];
 const TOWARD = { x: { 1: 'front', '-1': 'rear' }, y: { 1: 'right', '-1': 'left' } }, ALONG = { x: ['left', 'right'], y: ['rear', 'front'] };
 function opening(w, o) {
   const axis = axisOf(w), notes = [];
-  if (o.kind === 'window') notes.push(`${o.units} side by side`.replace(/^1 side by side/, '1 unit'), o.opens ? `cranks open: ${o.opens.map((i) => `${i + 1}`).join(' and ')}` : 'fixed');
+  if (o.kind === 'window') notes.push(`${o.units} side by side`.replace(/^1 side by side/, '1 unit') + (o.posts ? ' with a white post between' : ''), o.opens ? `cranks open: ${o.opens.map((i) => `${i + 1}`).join(' and ')}` : 'fixed');
   if (o.kind === 'picture') notes.push('3 panes, fixed'); if (o.bar) notes.push('doors 6\'-8" high, arched window above');
   if (o.hinge) notes.push(`hinge at the ${ALONG[axis][o.hinge === 'a' ? 0 : 1]} end`);
   if (o.slide) notes.push(`slides into the wall toward the ${ALONG[axis][o.slide < 0 ? 0 : 1]} end`);

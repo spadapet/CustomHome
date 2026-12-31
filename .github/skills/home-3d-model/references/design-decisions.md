@@ -181,6 +181,7 @@ anything under "Removed or rejected".
   windows keep the dark casing on the architect's elevation. Brick follows the house
   unless a color is chosen, and with stone parts the color changes only the stone.
 - **Living room window and patio door:** they touch, and the owner saw the window's trim hanging over the door. One slim white post now stands between them inside, over the window's frame and none of the door. Outside, trim and sills stop at the line between them, so the sill can't stop the door.
+- **The three windows beside it:** the owner wants three separate windows that stand together, so that each has its own smaller shade. They were drawn that way, but only their dark frames met, so they looked like one. A white post like the one at the door now stands between each two inside (`posts` in `plan.js`). Outside, their frames still meet. The dining room's rear windows have no posts.
 - **Lights:** on the two middle columns and beside the garage doors. None
   between the garage doors. At the back, one like them on the brick between the patio door and the dining room, where the owner moved it. It was on the door's handle side, as he first asked, but the window there now joins the door and leaves no wall. The door opens outward to 90 degrees and clears it by about 2".
   The owner found the first ones, 14" tall, too small, and asked for "bigger lights or something else". The default is now a tapered lantern about 25" tall, with other styles and the

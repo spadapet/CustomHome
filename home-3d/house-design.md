@@ -487,7 +487,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N1 | window | y 16.38 to 19.38 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 3.6 | 8 | 1 unit; cranks open: 1 |
 | 1N1 | front picture window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 panes, fixed |
-| 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side; cranks open: 1 and 3 |
+| 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | glass door, outside | x 11.17 to 14.17 | 3'-0" | 0 | 8 | hinge at the right end |
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side; fixed |
@@ -562,7 +562,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
   and a bar across at 6.4 ft.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
   under a brick header by default. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of a window; between its parts there is just the dark frame.
-  The family room's rear window touches the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
+  The family room's rear window is three separate windows side by side, each with its own shade and a white post, 2" wide, between each two, inside only.
+  It touches the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
   `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the patio door, as the owner asked, though the patio door is drawn without. Never

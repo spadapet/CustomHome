@@ -106,6 +106,7 @@ export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries betwe
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only the first does.
 const opens = (w, units = [0]) => ({ ...w, opens: units });
+// `posts` gives a row of windows a post between each two, POST wide as well.
 // The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
 export const POST = 0.17, joined = (ops, o) => { const meets = (p, q) => ops.find((n) => !n.slit && Math.abs(n[p] - o[q]) < 0.01); return { left: meets('b', 'a'), right: meets('a', 'b') }; };
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
@@ -150,7 +151,8 @@ export function buildPlan(o) {
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
   const landing = win(23.52, 29.52, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
   // The one door to the back porch is beside the dining room and opens against its wall, with a window to its left.
-  const wide = opens(win(2.17, 11.17, 3, 1.67), SIDES), patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
+  const wide = { ...opens(win(2.17, 11.17, 3, 1.67), SIDES), posts: true }, // three separate windows, with a white post between them inside
+     patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6)), picture(40.67, 48.33, { s: 3.25 })] },

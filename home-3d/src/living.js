@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { roundedBox, sphere, lathed } from './builder.js';
-import { CEIL, HEARTH } from './plan.js';
+import { CEIL, HEARTH, POST } from './plan.js';
 import { shapes, cushion, dice } from './shapes.js';
 
 const G = 'furn', WALL = 0.92, REAR = 0.91, HIGH = CEIL - 0.04; // inside faces of the left and rear walls, top of the fireplace
@@ -161,8 +161,8 @@ export function living(B, P, o) {
   function shades() {
     const [left, rear] = P.ext1, ops = left.ops.filter((w) => w.kind === 'window').slice(0, 2);
     for (const w of ops) wovenShade('y', WALL - 0.28, w.a + 0.05, w.b - 0.05, w.h);
-    const w = rear.ops[0], u = (w.b - w.a) / w.units, post = 0.17;
-    for (let i = 0; i < w.units; i++) wovenShade('x', WALL - 0.28, w.a + i * u + (i ? post : 0.05), w.a + (i + 1) * u - (i < w.units - 1 ? post : 0.05), w.h);
+    const w = rear.ops[0], u = (w.b - w.a) / w.units, gap = 0.05, post = POST / 2 + gap;
+    for (let i = 0; i < w.units; i++) wovenShade('x', WALL - 0.28, w.a + i * u + (i ? post : gap), w.a + (i + 1) * u - (i < w.units - 1 ? post : POST + gap), w.h); // the last one stops at the patio door's post
   }
 
   // Christmas tree in the rear corner, 7'-6" tall, with an angel on top.

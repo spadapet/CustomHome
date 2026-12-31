@@ -136,6 +136,7 @@ function exterior(B, group, w, base, z1, z2) {
       if (isWin) put(mat, a - c, b + c, y, t + tr, s - c, s + k);
     }
     if (o.kind !== 'garage' && !o.spring) casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), { ...o, ...joined(ops, o) }, STUD - ({ entry: 0.5, slabDoor: 0.3 }[o.kind] ?? inner), base, isWin); // an arched opening has its own trim
+    if (o.posts) for (let i = 1; i < o.units; i++) { const m = a + ((b - a) * i) / o.units; put('casing', m - POST / 2, m + POST / 2, -STUD - 1 / 16, -inner, s, h); }
     for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {
