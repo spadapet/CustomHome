@@ -1005,8 +1005,8 @@ Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
 **Lights on the second floor**, in the same way and also a first try. There are no wall lamps outside the baths, except the one over the stair landing, and none in the hall by the bedroom doors. The loft has only canned lights, seven: x 21.3, 27.9 and 34.5 at y 21.4 and 28.6, evenly on both sides of the TV and sofa, and (14.7, 25) beside the stairs. The laundry has one round ceiling light like the bedrooms', at (43.6, 29.35), midway between the wall cabinets and the window wall, and lights under the cabinets over both counters. Canned lights: two in the
 master closet, and one in every shower, over the master tub, and in the master toilet room, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`. Both linen closets and the storage closet off the loft have no light.
 
-**Lights in the basement**, a first try as well. The rec room has only canned lights on its ceiling, 18: x 4.5, 12, 19.5 and 27 at y 4.2, 11.6 and 19; (19.5, 26.6), (27, 26.6); (12, 35.86), (19.5, 35.86), (27, 35.86), midway between the walls in front of and behind them; and one over the card table. Its table lamps and
-the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
+**Lights in the basement**, a first try as well. The rec room has only canned lights on its ceiling, 18: x 4.5, 12, 19.5 and 27 at y 4.2, 11.6 and 19; (19.5, 26.6), (27, 26.6); (12, 35.86), (19.5, 35.86), (27, 35.86), midway between the walls in front of and behind them; and one over the card table. Its table lamps stay, and
+it has no wall lamps, also none beside the haircut mirror. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
 where the ceiling slopes, and one on the left wall over the lower stair landing, at y 26.52, 5'-9" above it. The storage room has three bare bulbs of 1500 lumens on porcelain holders between the joists: (5.5, 47.6), (16.4, 48) and (26.2, 46.6).
 
 **Lights in the garage:** six flat lights on the ceiling, 4 ft long, 5" wide and 2" high, with about 2500 lumens each, 2700 K. Middles (x, y): (44.46, 30) and (44.46, 41.5) between the cars, (34.2, 34.6) along the pegboard and (54.5, 34.6) along the right wall, all four front to back;
@@ -1067,7 +1067,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - **Rec room:** TV on the left wall at y 9.65 with a sofa facing it, foosball in the middle, a sewing table and a haircut station on the right wall.
   The middle stays open. The card table is in the game area under the dining bump-out.
 - **Sewing table** 4.1 by 2 ft at y 37.9, with a pegboard above, a chair and a dress form. **Haircut station** at y 30: mirror 2.5 ft wide, a
-  shelf 3.9 ft wide under it, two lamps, barber chair 3 ft from the wall.
+  shelf 3.9 ft wide under it, barber chair 3 ft from the wall.
 - **Bedroom 5:** queen bed against the rear wall at x 40.3, desk and love seat by the window on the garage side, closet 13'-1" x 3'-8" across the front end, y 18.17 to 21.83, with two sliding panels at x 36.75 to 41.75.
 - **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, shower, vanity with the sink off to one side.
 - **Storage and furnace room:** concrete, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
@@ -1425,8 +1425,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Dress form | 30.4 to 31.7 | 33.94 to 35.66 | 0 to 5.36 | left |  |
 | Haircut shelf | 30.8 to 31.99 | 28.05 to 32.77 | 2.42 to 5.75 | left |  |
 | Mirror | 31.9 to 31.99 | 28.75 to 31.25 | 3.5 to 6.8 | left | 2'-6" wide, from 3'-6" to 6'-9 1/2" up |
-| Wall lamp | 31.53 to 31.99 | 28.18 to 28.52 | 5.2 to 5.8 | left | 5'-6" up |
-| Wall lamp | 31.53 to 31.99 | 31.48 to 31.82 | 5.2 to 5.8 | left | 5'-6" up |
 | Barber chair | 27.3 to 30.5 | 28.05 to 31.95 | 0 to 4.16 | right |  |
 | Bench | 13.6 to 17.6 | 38.65 to 40.05 | 0 to 1.6 | rear | 4'-0" wide, leather |
 

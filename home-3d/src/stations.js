@@ -67,8 +67,8 @@ function dressForm(B, s) {
 }
 
 function haircut(F, s) {
-  // Mirror between two lights, over a hanging shelf with drawers. Feet fit below it.
-  F.mirror(s, 0, 2.5, 3.5, 6.8, 'matteBlack'); for (const u of [-1.65, 1.65]) F.sconce(s, u, 5.5);
+  // Mirror over a hanging shelf with drawers. Feet fit below it.
+  F.mirror(s, 0, 2.5, 3.5, 6.8, 'matteBlack');
   s.round('walnut', -1.95, 1.95, 0.02, 1.2, 2.98, 3.1, 0.02); s.round('walnut', -1.9, 1.9, 0.02, 1.12, 2.42, 2.98, 0.02);
   for (const u of [-1.26, 0, 1.26]) { s.box('slatBack', u - 0.61, u + 0.61, 1.11, 1.126, 2.46, 2.95); s.round('walnut', u - 0.59, u + 0.59, 1.11, 1.15, 2.48, 2.93, 0.01); s.beam('bronze', [u - 0.2, 1.18, 2.72], [u + 0.2, 1.18, 2.72], 0.035); }
   const z = 3.1;
