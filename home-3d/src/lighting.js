@@ -66,6 +66,7 @@ export const cans2 = (P) => [
   [41.4, 29.2], [46.1, 29.2], [51.3, (P.mech + 32.25) / 2], // laundry and mechanical room, where open doors cover the walls
   [51.8, (P.bath2 + P.mech) / 2 - 0.3], [16.7, 49], [15.7, 43.2], // closets of bedrooms 2, 3 and 4
   [52.58, P.bath2 - 1.5], [24, 35.16], [8.92, 34.16], // showers of baths 2, 3 and 4
+  ...[21.4, 28.6].flatMap((y) => [21.3, 27.9, 34.5].map((x) => [x, y])), [14.7, 25], // loft, evenly on both sides of its television and sofa, and beside the stairs
 ];
 // The basement's. The rec room has no other ceiling lights: an even grid about 7 1/2 ft apart, and one over the card table.
 export const cans0 = (P) => [

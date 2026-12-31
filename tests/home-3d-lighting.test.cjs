@@ -20,7 +20,7 @@ test('In the lighting test every lamp belongs to a room, and every room has one,
     assert.deepEqual(countLamps(house.lights, rooms).litCan, [cans0(house.plan).length, CANS.length, cans2(house.plan).length]); assert.deepEqual(Object.keys(countLamps(house.lights, rooms)), Object.keys(LIT_KINDS));
     assert.equal(sum(countLamps(house.lights, rooms)), lamps.length, 'every lamp is counted once'); assert.equal(sum(countLamps(house.lights, {})), 0);
     assert.deepEqual(countLamps(house.lights, { litBath4: true }), { litWall: [0, 0, 2], litLamp: [0, 0, 0], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 1] });
-    assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0, 0], litLamp: [0, 0, 2], litHang: [0, 0, 3], litUnder: [0, 0, 0], litCan: [0, 0, 0] }, 'the loft has ceiling fixtures and no wall lamps');
+    assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0, 0], litLamp: [0, 0, 2], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 7] }, 'the loft has canned lights and no fixtures or wall lamps');
     assert.deepEqual(['litStairs0', 'litStairs'].map(id => lamps.filter(l => l.room === id && l.floors.length > 1).map(l => l.floors)), [[[0, 1]], [[1, 2]]], 'each stair landing has a lamp for the floors below and above it');
     assert.deepEqual(countLamps(house.lights, { litRec: true }).litHang, [0, 0, 0], 'the main basement has canned lights and no ceiling fixtures');
   }

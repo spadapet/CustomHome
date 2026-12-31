@@ -90,7 +90,7 @@ function optionChanges(base) {
 // ---- Furniture ----
 // What the pieces drawn by hand are, in the order they are drawn. Null leaves out small things that stand on another piece.
 const SPOTS = {
-  'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'island light': ['Three brass domes over the island'], ...Object.fromEntries([['', 3], [' 2', 7], [' 0', 1]].map(([k, n]) => [`ceiling lights${k}`, Array(n).fill('Two-tier ceiling light')])), 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
+  'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'island light': ['Three brass domes over the island'], ...Object.fromEntries([['', 3], [' 2', 4], [' 0', 1]].map(([k, n]) => [`ceiling lights${k}`, Array(n).fill('Two-tier ceiling light')])), 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
   pantry: ['Pantry shelves along the whole wall, in six bays, open to the floor at the small door to the garage'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
