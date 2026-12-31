@@ -1,4 +1,4 @@
-import { FLIGHT0, FLOOR0, FLOOR2, STUD } from './plan.js';
+import { FLIGHT0, FLOOR0, FLOOR2, POST, STUD, joined } from './plan.js';
 
 const TALL = 8 / 12, DEEP = 0.033, SHOE = [0.5 / 12, 0.68 / 12], CASING = 3.5 / 12; // the flat board is thinner than the door trim, so it stops cleanly against it. SHOE is the square strip along the floor, as [depth, height]
 const HIDE = 1.15; // a sloping board is this tall, plumb, so its low edge stays an inch below the inner corners of the steps
@@ -18,7 +18,7 @@ function faces(ext, int, bare, outside) {
   const walls = [], cuts = []; // cuts: openings that reach the floor, on both faces of their wall
   const add = (axis, c1, c2, a, b, ops = []) => {
     walls.push(axis === 'x' ? [a, b, c1, c2] : [c1, c2, a, b]);
-    for (const o of ops) if (o.s < TALL + CASING) for (const c of [c1, c2]) cuts.push([axis, c, o.a - CASING, o.b + CASING]);
+    for (const o of ops) if (o.s < TALL + CASING) for (const c of [c1, c2]) { const { left, right } = joined(ops, o); cuts.push([axis, c, o.a - (left ? POST : CASING), o.b + (right ? POST : CASING)]); }
   };
   for (const w of ext) { const out = w.side === 'N' || w.side === 'E' ? -1 : 1, [c1, c2] = [w.f, w.f - out * STUD].sort((p, q) => p - q); add(w.side === 'N' || w.side === 'S' ? 'y' : 'x', c1, c2, w.a, w.b, w.ops); }
   for (const w of int) add(...w);

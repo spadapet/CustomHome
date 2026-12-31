@@ -89,6 +89,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 
 - `createHouse` runs all sections. `exterior()` and `interior()` draw walls with
   openings, frames, glass and `casing()` (3.5" trim). They do not draw doors.
+  Openings that touch (`joined()` in `plan.js`) share one post, `POST` wide, and `windowtrim.js` cuts its trim where they meet.
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.

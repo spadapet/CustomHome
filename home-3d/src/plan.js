@@ -106,6 +106,8 @@ export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries betwe
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only the first does.
 const opens = (w, units = [0]) => ({ ...w, opens: units });
+// The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
+export const POST = 0.17, joined = (ops, o) => { const meets = (p, q) => ops.find((n) => !n.slit && Math.abs(n[p] - o[q]) < 0.01); return { left: meets('b', 'a'), right: meets('a', 'b') }; };
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
 
 const garageDoors = [[34.91, 43.92], [45, 54]];

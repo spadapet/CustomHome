@@ -1,4 +1,4 @@
-import { BRICK, CEIL, FLOOR2, GRADE, PLATE2 } from './plan.js';
+import { BRICK, CEIL, FLOOR2, GRADE, PLATE2, joined } from './plan.js';
 
 // Styles by group, for the windows and doors in the brick on the sides and back. The front ones have only their frames, as on the elevation.
 export const WINDOW_TRIMS = {
@@ -25,16 +25,22 @@ export const isCased = (w, o) => o.plain || (w.side === 'E' || w.side === 'W') &
 // Everything stays within 0.3 ft to each side, 0.62 above and 0.26 below an opening. The patio door, porch roof and low roofs leave no more.
 const SIDE = 0.3, HEAD = 0.62, FOOT = 0.26, COURSE = 5.33 / 24, JOINT = 0.013;
 
+// The part of an outline to the right of `u`, or to its left when `s` is -1.
+const cut = (pts, u, s) => pts.flatMap((p, i) => { const q = pts[(i + 1) % pts.length], e = (p[0] - u) * s, f = (q[0] - u) * s, k = e / (e - f); return [...(e >= 0 ? [p] : []), ...(e * f < 0 ? [[u, p[1] + (q[1] - p[1]) * k]] : [])]; });
+
 function opening(B, group, w, o, base, [low, high], style) {
   const alongX = w.side === 'E' || w.side === 'W', out = w.side === 'W' || w.side === 'S' ? 1 : -1, flip = w.side === 'E' || w.side === 'S', face = w.f + out * BRICK;
-  const { a, b } = o, s = o.s + base, h = o.h + base, mid = (a + b) / 2, isWin = o.kind === 'window', IN = -BRICK;
+  const { a, b } = o, s = o.s + base, h = o.h + base, mid = (a + b) / 2, isWin = o.kind === 'window', IN = -BRICK, { left, right } = joined(w.ops, o), beside = (n) => n.s + base - FOOT;
   // `u` runs along the wall, `d` out from the face of the brick. A window that carries on into the other floor's wall is cut where the floors meet.
+  // Beside an opening that touches this one, nothing goes past the line between them, so a sill can't stop the patio door.
   const box = (mat, u1, u2, d1, d2, z1, z2) => {
+    for (const [n, past, p, q] of [[left, u1 < a, Math.max(u1, a), u2], [right, u2 > b, u1, Math.min(u2, b)]]) if (n && past && z2 > beside(n)) { const under = z1 < beside(n) && box(mat, u1, u2, d1, d2, z1, beside(n)); return p < q && box(mat, p, q, d1, d2, Math.max(z1, beside(n)), z2) || under; }
     z1 = Math.max(z1, low); z2 = Math.min(z2, high); if (z1 >= z2) return false; const [p, q] = [face + out * d1, face + out * d2].sort((m, n) => m - n);
     alongX ? B.box(group, mat, u1, u2, p, q, z1, z2) : B.box(group, mat, p, q, u1, u2, z1, z2); return true;
   };
   // A block with any outline, listed counterclockwise as [u, z] with `u` to the right.
   const block = (mat, pts, d1, d2) => {
+    if (left) pts = cut(pts, a, 1); if (right) pts = cut(pts, b, -1); if (pts.length < 3) return false;
     const m = pts.reduce((t, [, z]) => t + z, 0) / pts.length; if (m < low || m > high) return false;
     const at = ([u, z], d) => (alongX ? [u, face + out * d, z] : [face + out * d, u, z]), tris = [], add = (...p) => tris.push(...(flip ? p.toReversed() : p).map(([p2, d]) => at(p2, d)));
     for (let i = 1; i < pts.length - 1; i++) add([pts[0], d2], [pts[i], d2], [pts[i + 1], d2]);

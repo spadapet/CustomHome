@@ -562,6 +562,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   and a bar across at 6.4 ft.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
   under a brick header by default. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of a window; between its parts there is just the dark frame.
+  The family room's rear window touches the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
   `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the patio door, as the owner asked, though the patio door is drawn without. Never

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { NICHE, buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
+import { NICHE, POST, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
 import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
@@ -51,12 +51,13 @@ export const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big fro
 
 // White inside trim around an opening, and only around the outside of a window with several parts: flat boards at the sides, and a header with a thin bead below and a projecting cap.
 // `put` takes a span along the wall, a depth out from the wall face, and heights. `jamb` is how deep to line the opening.
-function casing(put, { a, b, s, h }, jamb, floor, sill = false) {
-  const w = 3.5 / 12, t = 0.02, p = a - w, q = b + w, d = 1 / 16, foot = sill ? s < floor || sill === 'low' ? s - w : Math.max(floor, s - w) : s;
+// `left` and `right` are openings that touch this one: the one on the right draws the post between them.
+function casing(put, { a, b, s, h, left, right }, jamb, floor, sill = false) {
+  const w = 3.5 / 12, t = 0.02, p = a - (left ? POST : w), q = b + (right ? 0 : w), d = 1 / 16, foot = sill ? s < floor || sill === 'low' ? s - w : Math.max(floor, s - w) : s;
   const room = floor + CEIL - h - 1 / 12, top = h + (room > 0 ? Math.min(5.5 / 12, room) : 5.5 / 12); // a window that carries on upstairs has its header there
-  put(p, a, 0, d, foot, h); put(b, q, 0, d, foot, h);
+  put(p, left ? a + t : a, 0, d, foot, h); if (!right) put(b, q, 0, d, foot, h);
   put(p - d / 2, q + d / 2, 0, 0.1, h, h + d); put(p, q, 0, d, h, top); put(p - d, q + d, 0, 2 * d, top, top + 1 / 12);
-  if (jamb) { put(a, a + t, -jamb, 0, s, h); put(b - t, b, -jamb, 0, s, h); put(a, b, -jamb, 0, h - t, h); }
+  if (jamb) { put(a, a + t, -jamb, 0, s, h); put(b - (right ? POST : t), b, -jamb, 0, s, h); put(a, b, -jamb, 0, h - t, h); }
   if (!sill) return;
   put(a, b, 0, d, foot, s); put(a, b, -jamb, d, s, s + t);
 }
@@ -134,7 +135,7 @@ function exterior(B, group, w, base, z1, z2) {
       put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);
       if (isWin) put(mat, a - c, b + c, y, t + tr, s - c, s + k);
     }
-    if (o.kind !== 'garage' && !o.spring) casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), o, STUD - ({ entry: 0.5, slabDoor: 0.3 }[o.kind] ?? inner), base, isWin); // an arched opening has its own trim
+    if (o.kind !== 'garage' && !o.spring) casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), { ...o, ...joined(ops, o) }, STUD - ({ entry: 0.5, slabDoor: 0.3 }[o.kind] ?? inner), base, isWin); // an arched opening has its own trim
     for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {

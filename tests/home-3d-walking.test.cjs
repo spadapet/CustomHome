@@ -192,6 +192,17 @@ test('A walk leaves out only furniture that nobody can see', options, async () =
   for (const [name, ...at] of [['top of the stairs', 13, 27, 5.3], ['on the stairs', 6, 27, -3], ['far end of the backyard', 30, -34, 3.4], ['left side yard', -5, 20, 3.4], ['right side yard', 60, 20, 3.4], ['low camera in the backyard', 30, -20, -1.8]]) assert.deepEqual(left(...at), [], name);
 });
 
+test('No trim of the living room window hangs over the patio door beside it, inside or outside', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  for (const windowTrim of ['sill', 'surround', 'fan', 'frame']) {
+    house.update({ ...defaults(), windowTrim }, 45, 38); const door = house.plan.ext1[1].ops[1], over = []; assert.equal(door.kind, 'glassDoor');
+    for (const m of house.groups.f1.children) if (/^window trim 1|^walls 1.*casing/.test(m.name)) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const [x, y, z] = [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i)]; if (x > door.a + 0.03 && x < door.b - 0.03 && y > -0.6 && y < 1.2 && z > 0.1 && z < 7.9) over.push([m.name, x, y, z]); } }
+    assert.deepEqual(over.slice(0, 3), [], windowTrim);
+  }
+});
+
 test('"Doors open" opens one office door flat against the wall, clear of the desk, and leaves the one by the elliptical closed', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js')]);

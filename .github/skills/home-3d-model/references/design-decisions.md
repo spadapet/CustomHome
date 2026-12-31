@@ -180,6 +180,7 @@ anything under "Removed or rejected".
   and back. Default is a stone sill under a brick header, as drawn; "Plain brick wall, no trim" has none. Front
   windows keep the dark casing on the architect's elevation. Brick follows the house
   unless a color is chosen, and with stone parts the color changes only the stone.
+- **Living room window and patio door:** they touch, and the owner saw the window's trim hanging over the door. One slim white post now stands between them inside, over the window's frame and none of the door. Outside, trim and sills stop at the line between them, so the sill can't stop the door.
 - **Lights:** on the two middle columns and beside the garage doors. None
   between the garage doors. At the back, one like them on the brick between the patio door and the dining room, where the owner moved it. It was on the door's handle side, as he first asked, but the window there now joins the door and leaves no wall. The door opens outward to 90 degrees and clears it by about 2".
   The owner found the first ones, 14" tall, too small, and asked for "bigger lights or something else". The default is now a tapered lantern about 25" tall, with other styles and the
