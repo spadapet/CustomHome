@@ -93,7 +93,7 @@ function first(B, F, P, o) {
   B.section('broom', [m, long], () => { broom(hung); B.use({ kind: 'broom', at: hung.X(0, 0.2), z: BROOM, out: [0, -1] }); });
 
   B.section('mud room', [m, long], () => {
-    if (long) { const y = LONG[0] - 0.02; cubbies(spot(0, y, REAR), (u, v, k) => spot(-u, y - v, k > 0 ? LEFT : RIGHT), F, -50.19); beside(F, 50.24, 55.06, y, WALK_IN); return; }
+    if (long) { const y = BACK + 0.43; cubbies(spot(0, y, FRONT), (u, v, k) => spot(u, y + v, k > 0 ? RIGHT : LEFT), F, 43.1, true); beside(F, 50.24, 55.06, y, WALK_IN); return; }
     cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F);
     wrap(F, 39.67 - m, 45.66, BACK + 0.41, WALK_IN);
   });

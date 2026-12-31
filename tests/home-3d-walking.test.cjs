@@ -89,7 +89,7 @@ test('The long mud room leads from the garage to the prep kitchen, with every do
   };
   const route = [[54, 20], [53, 21.9], [42.3, 21.9], [41.5, 19], [41.5, 13], [41.3, 11], [41.3, 7], [41.3, 4.7], [36.5, 4.7]];
   assert.ok(Math.abs(walk(route, GARAGE_FLOOR)) < 0.05, 'not up from the side door to the kitchen'); assert.ok(Math.abs(walk([...route].reverse(), 0) - GARAGE_FLOOR) < 0.05, 'not back down in the garage');
-  assert.ok(Math.abs(walk([[41.5, 11], [53.5, 11]], 0)) < 0.05, 'the way to the window is blocked');
+  assert.ok(Math.abs(walk([[41.5, 12.9], [53.5, 12.9]], 0)) < 0.05, 'the way to the window is blocked');
   assert.ok(!solid.free(38.95, 17.7, 0), 'the kitchen opening is still there');
   assert.ok(Math.abs(walk([[37.5, 14], [37.5, 18.9], [44, 18.9]], FLOOR0) - FLOOR0) < 0.05, "bedroom 5's closet can't be walked into");
   assert.ok(UNDER.z - FLOOR0 >= 7, 'the lowered ceiling leaves 7 ft');

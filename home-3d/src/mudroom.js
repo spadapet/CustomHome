@@ -60,11 +60,11 @@ const BASKETS = ['socks', 'gloves', 'gloves', 'hats', 'hats'];
 
 const COUNT = 5, CORNER = 10.58; // how many cubbies, and where they start, so that each is 16" wide inside
 
-// The storage wall. `s` looks along it, so `u` is the plan's y, from the corner to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1). `start` is where they begin.
-export function cubbies(s, side, F, start = CORNER) {
+// The storage wall. `s` looks along it, so `u` is the plan's y, from the corner to the garage door. `side(u, v, k)` faces across it instead, out from a cubby's left wall (1) or right wall (-1). `start` is where they begin, and with `cut` the other end is only as deep as the shelves above the bench too.
+export function cubbies(s, side, F, start = CORNER, cut = false) {
   const end = start + RECESS - 0.5 - CORNER, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, tall = end - t, w = (tall - start) / COUNT;
   const edge = Array.from({ length: COUNT + 1 }, (_, i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'sage';
-  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, tall, end, 0, D - 0.01, 0, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
+  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, tall, end, 0, D - 0.01, 0, cut ? 1.6 : top); if (cut) s.box(m, tall, end, 0, UP, 1.6, top); s.box(m, start, tall, 0, D - 0.12, 0, 0.18);
   s.box(m, start - 0.03, start + 0.04, 0, D - 0.03, 0, 1.46); s.box(m, start - 0.03, start + 0.04, 0, UP, 1.6, top); // the corner's end is only as deep as the shelves above the bench, like the walls between the cubbies
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
   s.round('board', start - 0.04, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', start - 0.04, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
@@ -101,7 +101,7 @@ export function wrap(F, west, east, back, d) {
   const wide = 18 / 12 + 2 * PANEL, look = { d, m: 'sage', set: JACKETS, high: false };
   F.closet(west + wide / 2, back, FACING.FRONT, [[18 / 12, 'narrow']], { ...look, d: d + 1 / 12, fill: BINS }); F.closetCorner(east, back, FACING.FRONT, FACING.LEFT, [east - west - wide, CORNER - 0.03 - back], { ...look, kind: 'long', seed: 67 });
 }
-// The same in the long mud room, beside the cubbies along its front wall: the baskets, then the rod for jackets with shoes under it, from `x1` to the outer wall.
-export function beside(F, x1, x2, front, d) {
-  F.closet((x1 + x2) / 2, front, FACING.REAR, [[x2 - x1 - 18 / 12 - 3 * PANEL, 'long'], [18 / 12, 'narrow']], { d: d + 1 / 12, m: 'sage', set: JACKETS, high: false, seed: 67, fill: BINS });
+// The same in the long mud room, beside the cubbies along the pantry's wall: the baskets, then the rod for jackets with shoes under it, from `x1` to the outer wall.
+export function beside(F, x1, x2, back, d) {
+  F.closet((x1 + x2) / 2, back, FACING.FRONT, [[18 / 12, 'narrow'], [x2 - x1 - 18 / 12 - 3 * PANEL, 'long']], { d: d + 1 / 12, m: 'sage', set: JACKETS, high: false, seed: 67, fill: BINS });
 }

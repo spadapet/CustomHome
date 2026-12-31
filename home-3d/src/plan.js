@@ -137,7 +137,7 @@ export function buildPlan(o) {
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.33)), opens(win(44.33, 50.66, 2, 3.33))] },
-    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(9.5, 12.16, 1, 1.67))] : [])] },
+    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor), picture(22.59, 30.17)] },
@@ -242,7 +242,7 @@ export function buildPlan(o) {
   ];
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 7 / 12)} x 20'-11"`],
-    ['PANTRY / PREP', 47 - m / 2, 5, `${feet(15 + 5 / 12 + m)} x ${feet(BACK - 0.91)}`], longMud ? ['MUD ROOM', 47.1, 10.9, `${feet(55.08 - west)} x ${feet(LONG[0] - BACK - 0.41)}`] : ['MUD ROOM', 42.6 - m / 2, 14.5, `6'-6" x ${feet(21.84 - BACK - 0.41)}`],
+    ['PANTRY / PREP', 47 - m / 2, 5, `${feet(15 + 5 / 12 + m)} x ${feet(BACK - 0.91)}`], longMud ? ['MUD ROOM', 47.1, 12.85, `${feet(55.08 - west)} x ${feet(LONG[0] - BACK - 0.41)}`] : ['MUD ROOM', 42.6 - m / 2, 14.5, `6'-6" x ${feet(21.84 - BACK - 0.41)}`],
     ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x ${split ? `5'-4"` : `5'-0"`}`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ...(split ? [['WIC', 29.8, 37, `4'-6" x 3'-8"`], ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`]] : [['WIC / W/D', 25.4, 36.7, `12'-0" x 4'-0"`]]),
     ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],

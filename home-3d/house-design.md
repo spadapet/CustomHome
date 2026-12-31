@@ -669,7 +669,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: Basement, inner wall x 32.41 to 39.05, y 17.75 to 18.17
 - In: Basement, two sliding doors that pass each other at x 33.7 to 38.7 in the wall at y 17.75 to 18.17, z 0 to 8
 - In: Basement, inner wall x 39.05 to 45.5, y 17.75 to 18.17
-- In: First floor, window at y 9.5 to 12.16 in the wall at x 55.08 to 55.66, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: First floor, window at y 11.21 to 13.87 in the wall at x 55.08 to 55.66, z 1.67 to 8 (1 unit; cranks open: 1)
 - In: First floor, inner wall x 38.75 to 39.17, y 0.91 to 14.58
 - In: First floor, inner wall x 38.75 to 39.33, y 14.58 to 22.42
 - In: First floor, inner wall x 39.17 to 55.08, y 8.67 to 9.08
@@ -955,11 +955,11 @@ From the outside wall: two bays of 31", one of 39" at the grocery door, two of 2
 
 **Long mud room** (`longMud`, off; its walls and doors are in section 9's list of options): 15'-11" x 5'-6", x 39.17 to 55.08, y 9.08 to 14.58, behind the whole pantry, with a window in the right wall. It joins the garage, through a door, and the prep kitchen, through an open doorway 2'-8" wide. The kitchen's opening to the mud room is closed.
 
-- Along the front wall from the garage door to the window: the same five cubbies, x 43.1 to 50.2, the stack of five wire baskets, and one high rod for jackets, 3 ft long. The way past the bench is about 3'-6" wide.
+- Along the pantry's wall, from the doorway to the outer wall: the same five cubbies, x 43.1 to 50.2, the stack of five wire baskets, and one high rod for jackets, 3 ft long. The way past the bench is about 3'-5" wide. The wall across, with the garage door, is empty. The window is in line with the way, clear of the 17" deep shelves.
 - Two steps down to the garage in front of the door, x 39.33 to 42.95, y 15.16 to 17.16. The mud room's old front part belongs to the garage: yard tools and shop vacuum at the kitchen's wall, then the bicycles under their shelves, the snow blower and the mower along the mud room's wall. The workbench is centered at x 35.96.
 - The pantry has no grocery door, four bays of the same width and the one for cleaning, x 42.84 to 55.06, about 3'-7" shorter.
 - The garage's floor is then over part of Bedroom 5 and its closet. The ceiling there is 7'-4" high, from x 39.05 and y 14.9, instead of 9 ft. The closet's doors move left, x 33.7 to 38.7, where the ceiling stays high, and its right part has lower shelves. That floor has to be a structural slab, and the fire separation needs the architect.
-- Lights: mud room cans (42.3, 10.9), (47.1, 10.9), (51.9, 10.9); garage lights (36.9, 24.7) and (47, 19) instead of the two across.
+- Lights: mud room cans (42.3, 12.85), (47.1, 12.85), (51.9, 12.85); garage lights (36.9, 24.7) and (47, 19) instead of the two across.
 
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
 
