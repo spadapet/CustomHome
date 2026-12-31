@@ -67,7 +67,7 @@ test('The page opens with a house of its own, and a design, an older link or old
   t.after(() => delete globalThis.localStorage);
   const visit = hash => {
     const state = { deck: false, angle: 45, trim: undefined, level: 'all' };
-    const settings = createSettings(state, { inside: ['level'], house: ['deck', 'angle', 'trim'] }, { pack: (_, value) => value, unpack: (_, value) => value }, { angle: 54, trim: 'Cream' });
+    const settings = createSettings(state, { view: ['level'], house: ['deck', 'angle', 'trim'] }, { pack: (_, value) => value, unpack: (_, value) => value }, { angle: 54, trim: 'Cream' });
     settings.load(hash && settings.shared(hash)); return { state, settings };
   };
   const drawn = { deck: false, angle: 45, trim: undefined, level: 'all' }, opening = { ...drawn, angle: 54, trim: 'Cream' };

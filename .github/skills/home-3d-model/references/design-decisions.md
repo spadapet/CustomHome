@@ -139,7 +139,7 @@ anything under "Removed or rejected".
   Stones are counted at the sizes drawn: about 1 per sq ft for cut stone and fieldstone, 3.4 for ledgestone, and one 32" x 18" block per 4 sq ft. Stone trim, corner blocks, columns and the stone base of the walls are not in it. The base is taken out of the bricks.
 - **Flooring areas:** the owner asked for hardwood, bathroom tile and the basement's luxury vinyl. `flooring.js` measures the drawn floors between the walls, doorways included, so it follows the options.
   The tile in the mud room, laundry and mechanical room is on its own line. What is under cabinets, tubs and showers counts; stairs, wall tile and cutting waste do not. The powder room is drawn in hardwood.
-- **Room sizes:** the checkbox in Look inside shows only each room's size. The owner had the room names removed from it.
+- **Room sizes:** the checkbox in View shows only each room's size. The owner had the room names removed from it.
 - **Appliance card:** a click on an appliance opens a small card with its brand, model and a link to its page. The owner asked for this in place of names switched on by a checkbox, so do not bring the names back. `products.js` holds the ones he chose; `B.name()` marks where each one is.
   An appliance with no chosen model has no card; do not make one up.
   The Ninja page is the maker's Canadian one, because its US page is gone. Clicks work on a chosen floor only, not in the outside views or on a walk.
@@ -256,7 +256,7 @@ porch and walkway take a wood's color without grain ("Wood colors"), and so does
 Design list, as asked: above all the sections, one choice sets everything; a large set such
 as a talented designer would pick; the owner saves the present choices under a name and
 removes only his own. Chosen here: 53 in 8 groups. Blueprint is
-the architect's drawings; View and Look inside are left alone and room sizes go back to their start; Custom
+the architect's drawings; View is left alone and room sizes go back to their start; Custom
 keeps choices not saved yet; a removed design can be brought back until the next change. The first saved design (`SAVED`), Custom home, is what the page opens with. The other four keep the owner's choices on the new house: all brick, level porch, no
 grids and the tall master bath window.
 - **Hardware:** the owner wants every handle, hinge, faucet and other fitting in bronze, never black. It is the material

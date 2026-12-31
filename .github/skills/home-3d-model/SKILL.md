@@ -172,7 +172,7 @@ commit so the next session starts with the truth.
 - **On/off option:** add it to `OPTIONS` in `plan.js`. `main.js` makes the
   checkbox and its Show button from that list, so add no markup. Read `o.id`
   where it is drawn and include it in that section's inputs. If it moves walls, change `buildPlan`.
-- **"Look inside" checkbox:** add an `id` checkbox beside `doors` in
+- **Checkbox in View:** add an `id` checkbox beside `doors` in
   `template.html`, a default in `state.options`, and the id to the line for
   `doors` and `appliances` in `main.js`'s change handler. In `house.js` pass
   `o.id` only to the sections it changes, and list it in their inputs; that is
@@ -181,8 +181,8 @@ commit so the next session starts with the truth.
 - **Panel section:** copy a `<details>` block in `template.html`, then set its
   `now-…` summary text in `refresh()` or `rebuild()`. Give it a `data-reset` button.
 - **Any new control:** list its place in `state` under its section in `settings` in
-  `main.js`, so it is saved between visits, reset with the section and, outside View and
-  Look inside, part of every design. `control(path)` must find it. Consider using it in
+  `main.js`, so it is saved between visits, reset with the section and, outside View,
+  part of every design. `control(path)` must find it. Consider using it in
   some of the ready-made designs, with a field in `settings()` in `designs.js`.
 - **Floor tile style:** add `[id, name]` to a group in `floortile.js` and its picture to `DRAWN` under that id, drawn in feet on a sheet that repeats.
 - **Ready-made design:** add a line to a group in `designs.js`, naming colors and styles as

@@ -385,7 +385,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 - To change the opening house, take the owner's share link, or the design he saved in his browser (`home3d-designs`, with the furniture in `home3d-2`), and update "Custom home" and the layout. Leave
   out the house number, and the floor and open doors he was looking at.
 - The Design list covers Roof, Colors, Floor tile and Options (`HOUSE` in `main.js`), not View
-  or Look inside. The owner's own designs are full copies in `home3d-designs`, listed under
+  or Lighting. The owner's own designs are full copies in `home3d-designs`, listed under
   My designs in that browser only. Those he asked to keep for everyone are full copies in
   `SAVED` in `designs.js`, listed first, under Saved designs. The last
   choices that match no design show as Custom and are kept in `home3d-custom`, so trying a
@@ -403,8 +403,8 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   on `change`, or pinch zoom shows nothing until the next move.
 - Panel sections are `<details>` with an icon, a heading and `now-…` text showing
   the current setting. They open without animation, for speed. Width 340 px.
-  The owner asked for the dormers to be in Roof, with its one Reset, and for Lighting to
-  come after House Stats.
+  The owner asked for the floors and their checkboxes to be in View and the dormers in
+  Roof, each with one Reset, and for Lighting to come after House Stats.
 - In Design, Colors and Roof's dormers, Up and Down on a dropdown apply each choice at once and
   Alt+Down opens the list. Other dropdowns behave as the browser does.
 - `window.home3d` (for scripts): `state, setView, setLevel, rebuild, look, paint,

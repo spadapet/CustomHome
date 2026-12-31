@@ -21,7 +21,7 @@ export function createSettings(state, sections, { pack, unpack }, first = {}) {
   const drawn = read(all), opening = { ...drawn, ...first }, changes = () => Object.fromEntries(Object.entries(read(all)).filter(([path, v]) => v !== opening[path]).map(([path, v]) => [path, v ?? null])), kinds = Object.fromEntries(all.map((path) => [path, typeof pack(path, start[path])]));
   const asDrawn = (saved) => ({ ...Object.fromEntries(Object.entries(drawn).map(([path, v]) => [path, v ?? null])), ...saved });
   // Someone who had only looked around, without changing the house, gets the new opening house.
-  const saved = () => { const old = stored(BEFORE), look = [...(sections.view ?? []), ...(sections.inside ?? [])]; return stored(KEY) ?? (old && all.some((path) => !look.includes(path) && Object.hasOwn(old, path)) ? asDrawn(old) : old); };
+  const saved = () => { const old = stored(BEFORE), look = sections.view ?? []; return stored(KEY) ?? (old && all.some((path) => !look.includes(path) && Object.hasOwn(old, path)) ? asDrawn(old) : old); };
   // The end of a link that shows this house on any computer, and the choices in such a link, or null for any other link.
   const link = () => `#${new URLSearchParams([[SHARED, SINCE], ...Object.entries(changes()).map(([path, v]) => [path, v ?? ''])])}`;
   const shared = (hash) => {

@@ -149,7 +149,7 @@ function dormerPanel() {
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
-  view: ['view'], inside: ['level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
+  view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
@@ -178,9 +178,8 @@ function apply(paths, saved) {
   return changed;
 }
 function reset(section) {
-  const changed = apply(settings.sections[section], settings.opening);
+  apply(settings.sections[section], settings.opening);
   if (section === 'view') setView('3d');
-  if (changed.includes('level') && !walk.on) setLevel(state.level);
 }
 
 // The Design list holds the ready-made designs, the owner's own, and Custom: the last choices that are in no design, so trying a design never loses them.
@@ -335,7 +334,7 @@ function refresh() {
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
-  $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent; $('#now-inside').textContent = $(`[data-level="${L}"]`).textContent;
+  $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent + (elev || walking ? '' : `, ${$(`[data-level="${L}"]`).textContent}`);
   $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
 }
 
