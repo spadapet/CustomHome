@@ -209,6 +209,19 @@ test('"Doors open" opens one office door flat against the wall, clear of the des
   assert.ok(!near.some(([, y]) => y > 42.3), 'the way in is not clear');
 });
 
+test('A shut garage door stands straight during a walk, so no light comes in over it, and still lifts all the way', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true }, 45, 38);
+  const doors = house.moving.filter(({ garage }) => garage); assert.ok(doors.length > 1);
+  const box = (door) => { const b = new THREE.Box3(); for (const m of door.leaves.flatMap((l) => l.meshes)) { m.updateMatrixWorld(); b.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrixWorld)); } return b; };
+  for (const door of doors) {
+    openDoor(door, 0); const shut = box(door); openDoor(door, 1); const open = box(door); openDoor(door, 0); const again = box(door);
+    const deep = (b) => Math.min(b.max.x - b.min.x, b.max.z - b.min.z);
+    assert.ok(deep(shut) < 0.3, `a shut door leans ${deep(shut)} ft`); assert.ok(open.min.y > shut.min.y + 5, 'the door does not lift'); assert.ok(Math.abs(deep(again) - deep(shut)) < 1e-4);
+  }
+});
+
 test("The guest closet's door clears the washer and shelves, and leaves a straight way from the bedroom to the bath", options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }, { measure }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js'), load('measure.mjs')]);

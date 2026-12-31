@@ -131,7 +131,7 @@ export const raise = (B, face, open, draw) => (open ? B.swing([0, face, GARAGE_F
 const LIFT = 8.3, PANELS = 4, TALL = 8.02 / PANELS;
 function rollUp(m, face, t) {
   const g = m.geometry, bottom = GARAGE_FLOOR; if (!g.userData.closed) cut(g, bottom);
-  const p = g.attributes.position, n = g.attributes.normal, { closed, facing } = g.userData, bend = 1;
+  const p = g.attributes.position, n = g.attributes.normal, { closed, facing } = g.userData, bend = 0.25 + 0.75 * Math.min(1, t * 4); // small at first, because a shut door stands straight and leaves no gap over it
   // A point on the tracks, `s` feet along them: straight up, around a bend, then level toward the back of the garage.
   const track = (s) => { const up = LIFT - bend, arc = (bend * Math.PI) / 2; if (s < up) return [0, s]; if (s > up + arc) return [bend + s - up - arc, LIFT]; const a = (s - up) / bend; return [bend * (1 - Math.cos(a)), up + bend * Math.sin(a)]; };
   const path = Array.from({ length: PANELS }, (_, i) => { const a = track(i * TALL + t * LIFT * 1.07), b = track((i + 1) * TALL + t * LIFT * 1.07), l = Math.hypot(b[0] - a[0], b[1] - a[1]); return { a, along: [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }; });

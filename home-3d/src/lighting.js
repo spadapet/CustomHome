@@ -146,7 +146,7 @@ const BODY = /* glsl */`
   for (int e = int(list >> 8), last = e + int(list & 255u); e < last; e++) {
     int i = int(texelFetch(uLists, ivec2(e & 1023, e >> 10), 0).r);
     vec4 a = texelFetch(uLamps, ivec2(0, i), 0), b = texelFetch(uLamps, ivec2(1, i), 0); vec3 q = at - a.xyz; float far2 = dot(q, q); if (far2 > b.y * b.y || (b.y < ${REACH}.0 && at.y > ${(FLOOR2 + CEIL + 0.3).toFixed(2)})) continue;
-    vec4 c = texelFetch(uLamps, ivec2(2, i), 0), d = texelFetch(uLamps, ivec2(3, i), 0); bool aimed = a.w > 2.8, yard = b.y > ${RANGE}.5; if (yard) fill += b.x * (1.0 - smoothstep(b.y * 0.5, b.y, sqrt(far2))) / (far2 + 30.0); vec3 bar = aimed ? vec3(0.0) : c.xyz, aim = aimed ? c.xyz : vec3(0.0, -1.0, 0.0);
+    vec4 c = texelFetch(uLamps, ivec2(2, i), 0), d = texelFetch(uLamps, ivec2(3, i), 0); bool aimed = a.w > 2.8, yard = b.y > ${RANGE}.5; if (yard) fill += b.x * (1.0 - smoothstep(b.y * 0.5, b.y, sqrt(far2))) / (far2 + 30.0) * (1.0 - clamp(n.y * 2.0, 0.0, 1.0) * smoothstep(0.0, 1.0, q.y)); vec3 bar = aimed ? vec3(0.0) : c.xyz, aim = aimed ? c.xyz : vec3(0.0, -1.0, 0.0);
     if (uGlows > 0.0 && far2 < 16.0) glows = max(glows, 1.0 - smoothstep(b.z * 0.85, b.z, distance(q, bar * clamp(dot(q, bar) / max(dot(bar, bar), 1e-6), -1.0, 1.0))));
     int points = a.w > 1.5 && !aimed ? 3 : 1; if (points == 1 && dot(n, q) >= 0.0) continue; if (a.w != 1.0 && dot(q, aim) <= 0.0) continue;
     vec3 s = q + n * (0.03 + 0.013 * sqrt(far2)); float seen;
@@ -160,13 +160,14 @@ const BODY = /* glsl */`
     } else { float along = max(-s.y, 1e-3); vec2 uv = vec2(s.x, -s.z) / (along * d.w); seen = lampSeen(d.xy, d.z, uv, along, c.w) * (1.0 - smoothstep(a.w > 2.2 ? 0.45 : 0.88, 0.99, max(abs(uv.x), abs(uv.y)))); }
     if (yard) seen *= 1.0 - smoothstep(b.y * 0.6, b.y, sqrt(far2)); if (seen < 0.004) continue;
     for (int k = 0; k < points; k++) {
-      vec3 l = (points == 3 ? bar * (float(k) - 1.0) * 0.67 : vec3(0.0)) - q; float d2 = dot(l, l); l /= sqrt(d2); if (dot(n, l) <= 0.0) continue;
+      vec3 l = (points == 3 ? bar * (float(k) - 1.0) * 0.67 : vec3(0.0)) - q; float d2 = dot(l, l); l /= sqrt(d2);
       float across = -dot(l, aim), power = aimed ? across * smoothstep(0.36, 0.52, across) : a.w == 1.0 ? (yard ? 1.0 - 0.6 * smoothstep(0.5, 0.95, -l.y) - 0.3 * smoothstep(0.8, 0.98, l.y) : 0.6 + 1.2 * l.y * l.y) : a.w > 1.5 ? max(l.y, 0.0) : l.y * l.y * l.y * smoothstep(0.55, 0.7, l.y);
+      if (dot(n, l) > 0.0) { // no early "continue" in here: with one, Direct3D leaves out the lamps that follow
       IncidentLight lamp; lamp.color = warm * (b.x * power * seen / (d2 + b.w)); lamp.direction = normalize(mat3(viewMatrix) * l); lamp.visible = true;
-      RE_Direct(lamp, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
+      RE_Direct(lamp, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }
     }
   }
-  float stairs = step(-27.2, at.x) * step(at.x, -16.2) * step(-4.2, at.z) * step(at.z, 5.4), up = at.y;
+  float stairs = step(-27.2, at.x) * step(at.x, -16.2) * step(-4.2, at.z) * step(at.z, 5.4) * step(at.y, ${(FLOOR2 + CEIL + 0.1).toFixed(2)}), up = at.y; // not the roof over them
   float level = max(step(up, ${SPLITS[0].toFixed(2)}) + step(-0.4, up) * step(up, 9.15) + upper * step(up, ${(FLOOR2 + CEIL + 0.1).toFixed(2)}), max(stairs, min(1.0, garage) * step(up, 9.15))) * step(${(FLOOR0 - 0.1).toFixed(2)}, up);
   vec2 spot = clamp((at.xz + n.xz * 0.55 - uPlan.xy) / uPlan.zw, 0.0, 1.0) / vec2(1.0, 3.0), next = vec2(0.0, 1.0 / 3.0); float share = mix(floorAt, smoothstep(-6.0, 0.0, up) + smoothstep(6.0, 13.0, up), stairs), low = min(floor(share), 1.0);
   vec3 around = uWarm * (level * mix(texture2D(uBounce, spot + next * low).r, texture2D(uBounce, spot + next * (low + 1.0)).r, share - low) * (1.0 - 0.12 * abs(n.y)));
