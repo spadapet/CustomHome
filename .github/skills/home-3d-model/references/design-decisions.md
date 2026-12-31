@@ -25,7 +25,7 @@ anything under "Removed or rejected".
 ## Basement
 
 - Same extent as the house without the garage and porch, 9 ft ceilings, the wall color of the other floors, white trim.
-  Luxury vinyl with the look of the hardwood upstairs, so it uses the same `wood` material. Bath in tile.
+  Luxury vinyl in the color of the hardwood upstairs, which the owner asked for twice: while it shared the hardwood's material it looked like hardwood. So `vinyl` has its own planks, 9" by 5 ft, even and beveled without knots, painted with the hardwood's color. The stairs stay hardwood. Bath in tile.
 - **Rec room** with a TV on the left wall, foosball, a card table in the
   bump-out under the dining room and a bench. The furnishing was chosen here; the owner had the arcade cabinets, the low bookcase and the one on the front wall removed.
   Instead of a ping-pong table the owner wants a sewing table and a haircut station (`STATIONS`). Both are on

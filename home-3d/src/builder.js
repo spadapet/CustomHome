@@ -122,7 +122,7 @@ function write(part, p, index, smooth, turned) {
 }
 
 // Pieces of one material that lie in every direction. Their grain runs along the longest side.
-const GRAINED = new Set(['frame', 'frameIn', 'dormerTrim', 'shutter']), low = [0, 0, 0], high = [0, 0, 0];
+const BOARDS = new Set(['wood', 'vinyl']), GRAINED = new Set(['frame', 'frameIn', 'dormerTrim', 'shutter']), low = [0, 0, 0], high = [0, 0, 0];
 function alongSide(part) {
   const { start, n, position: p } = part; low.fill(Infinity); high.fill(-Infinity);
   for (let i = start * 3; i < n * 3; i++) { const k = i % 3; if (p[i] < low[k]) low[k] = p[i]; if (p[i] > high[k]) high[k] = p[i]; }
@@ -298,11 +298,11 @@ export class Builder {
   }
   // Draws something moved by [x, y, z] feet, like an open drawer.
   slide(move, draw) { this.swing([0, 0, 0], [1, 0, 0], [0, 1, 0], 0, draw, move); }
-  add(group, mat, geo, smooth = false) { this.write(group, mat, geo.attributes.position.array, geo.index?.array, smooth, mat === 'wood'); } // floor boards run front to back
+  add(group, mat, geo, smooth = false) { this.write(group, mat, geo.attributes.position.array, geo.index?.array, smooth, BOARDS.has(mat)); } // floor boards run front to back
   box(group, mat, x1, x2, y1, y2, z1, z2) {
     if (x2 - x1 < 1e-4 || y2 - y1 < 1e-4 || z2 - z1 < 1e-4) return;
     for (let i = 0; i < corners.length; i += 3) { corners[i] = (CUBE[i] < 0 ? x1 : x2) - CX; corners[i + 1] = CUBE[i + 1] < 0 ? z1 : z2; corners[i + 2] = (CUBE[i + 2] < 0 ? y1 : y2) - CY; }
-    this.write(group, mat, corners, null, false, mat === 'wood');
+    this.write(group, mat, corners, null, false, BOARDS.has(mat));
   }
   cyl(group, mat, x, y, z1, z2, r1, r2 = r1, seg = 20) {
     const g = new THREE.CylinderGeometry(r2, r1, z2 - z1, seg);
@@ -326,7 +326,7 @@ export class Builder {
     const list = [0, 1, 2, 0, 2, 3].map((i) => corners[i]);
     this.write(group, mat, Float32Array.from(list.flatMap(({ p: [x, y, z] }) => [x - CX, z, y - CY])), null, false); this.last(group, mat).uv.set(list.flatMap((c) => c.uv));
   }
-  tris(group, mat, pts) { this.write(group, mat, Float32Array.from(pts.flatMap(([x, y, z]) => [x - CX, z, y - CY])), null, false, mat === 'wood'); }
+  tris(group, mat, pts) { this.write(group, mat, Float32Array.from(pts.flatMap(([x, y, z]) => [x - CX, z, y - CY])), null, false, BOARDS.has(mat)); }
   poly(group, mat, pts) { for (let i = 1; i < pts.length - 1; i++) this.tris(group, mat, [pts[0], pts[i], pts[i + 1]]); }
   beam(group, mat, p, q, w, h = w) {
     const a = toWorld(...p), b = toWorld(...q), d = b.clone().sub(a);

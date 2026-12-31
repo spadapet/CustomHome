@@ -31,7 +31,7 @@ function tops(group, test) {
 export function flooring({ plan: P, groups }) {
   const sum = { hardwood: 0, bath: 0, tile: 0, vinyl: 0 };
   for (const [n, section] of [[0, 'basement floors'], [1, 'floors'], [2, 'floors']]) {
-    const wood = tops(groups[`f${n}`], new RegExp(`^${section}: wood$`)), tile = tops(groups[`f${n}`], new RegExp(`^${section}: tile`)), baths = P[`rooms${n}`].filter(([name]) => name.includes('BATH'));
+    const wood = tops(groups[`f${n}`], new RegExp(`^${section}: (wood|vinyl)$`)), tile = tops(groups[`f${n}`], new RegExp(`^${section}: tile`)), baths = P[`rooms${n}`].filter(([name]) => name.includes('BATH'));
     const walls = [...P[`ext${n}`].map((w) => outside(w)), ...P[`int${n}`].flatMap((w) => {
       const [axis, c1, c2, a, b, ops = []] = w, doors = [...ops].sort((p, q) => p.a - q.a); // the stretches between its doorways
       return [a, ...doors.map((d) => d.b)].map((from, i) => inside([axis, c1, c2, from, doors[i]?.a ?? b]));

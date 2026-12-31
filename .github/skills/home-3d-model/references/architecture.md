@@ -60,7 +60,7 @@ These have their own coordinates. Check them after moving a wall:
   something that can be opened. Asking `B.walk` in a section's drawing makes it
   redraw when a walk starts or ends. Cabinets ask `B.opens` instead, and pass `cabinet: true`: see "Opening cabinets".
 - `hang(...)` is a room door on hinges and `glide(move, open, draw)` a pocket door. In a walk each leaf is its own section, which `openDoor` in `doors.js` moves.
-- Texture positions are in feet, from each face's own plane. `wood` runs front
+- Texture positions are in feet, from each face's own plane. `wood` and the basement's `vinyl` run front
   to back on level faces.
 
 ### Keeping it fast

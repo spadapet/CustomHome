@@ -689,7 +689,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 11.07, 55.08, 20.57; Bath 4
   0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 28.25,
   55.08, 32.25.
-- Basement: vinyl planks that look like the oak, tile in the bath, and in the storage room the same epoxy floor as the garage: tan, with vinyl flakes in tans, browns, black and cream, 1/4" to 5/8" long, that nearly cover it, under a slightly glossy clear coat (`FLAKES` in `materials.js`).
+- Basement: luxury vinyl planks 9" wide and 5 ft long with beveled edges and no knots, always in the hardwood's color but not its board width, tile in the bath, and in the storage room the same epoxy floor as the garage: tan, with vinyl flakes in tans, browns, black and cream, 1/4" to 5/8" long, that nearly cover it, under a slightly glossy clear coat (`FLAKES` in `materials.js`).
 - The first floor is about 0.95 ft thick and the second 1.15 ft.
 
 **Main stairs**, on the left wall between the family room and the library:

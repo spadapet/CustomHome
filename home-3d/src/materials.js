@@ -52,8 +52,8 @@ const sheets = (col) => canvas(384, 64, (g, w, h) => {
 });
 // Hardwood boards, mixing paler and darker wood as hickory does. Covers 20 ft of length and a whole number of boards.
 const BOARD_TONES = ['#ccae86', '#c6a67b', '#bf9b70', '#b78f64', '#ac8359', '#a0764e', '#946a44'].map((t) => over(new THREE.Color(t), new THREE.Color('#b78f64')));
-// Painted boards hide nearly all of the grain.
-const boards = (hex, vary, rows, wood = true) => canvas(2048, 2048, (g, w, h) => {
+// Painted boards hide nearly all of the grain. With `vinyl` they are the basement's luxury vinyl planks in the same tones: all 5 ft long, printed without knots, with beveled edges.
+const boards = (hex, vary, rows, wood = true, vinyl = false) => canvas(2048, 2048, (g, w, h) => {
   const base = new THREE.Color(hex), k = h / rows, ft = w / 20;
   const tones = BOARD_TONES.map((t) => `#${new THREE.Color(1, 1, 1).lerp(t, vary).multiply(base).getHexString()}`);
   const board = (l) => canvas(Math.ceil(l), Math.ceil(k), (b, bw) => {
@@ -67,16 +67,18 @@ const boards = (hex, vary, rows, wood = true) => canvas(2048, 2048, (g, w, h) =>
     };
     if (rnd() < 0.35 && wood) streak(rnd() * k, k * (0.25 + rnd() * 0.35), t < 3 ? tones[5] : tones[1], 0.4); // heartwood and sapwood in one board
     for (let n = 0; n < k / 5; n++) streak(rnd() * k, 0.8 + rnd() * 2.4, shade(col, rnd() < 0.75 ? 0.68 : 1.18), 0.16 + rnd() * 0.24);
-    if (rnd() < 0.22 && wood) {
+    if (!vinyl && rnd() < 0.22 && wood) {
       const x = bw * (0.15 + rnd() * 0.7), y = k * (0.25 + rnd() * 0.5), r = Math.min(k / 12, 3 + rnd() * 5);
       for (const [s, a] of [[2.6, 0.18], [1.7, 0.3], [1, 0.75]]) { b.globalAlpha = a; b.fillStyle = shade(col, 0.16); b.beginPath(); b.ellipse(x, y, r * s * 0.8, r * s, 0, 0, 7); b.fill(); }
     }
     b.globalAlpha = 0.55; b.fillStyle = shade(col, 0.1); b.fillRect(0, k - 2, bw, 2); b.fillRect(bw - 1.5, 0, 1.5, k);
+    if (vinyl) { b.globalAlpha = 0.3; b.fillStyle = shade(col, 1.35); b.fillRect(0, 0, bw, 2.5); b.fillRect(0, 0, 2.5, k); b.fillStyle = shade(col, 0.45); b.fillRect(0, k - 5, bw, 3); b.fillRect(bw - 4.5, 0, 3, k); }
   });
+  let joint = 0; // of the row before, which a vinyl row's joints stay 14" away from
   for (let r = 0; r < rows; r++) {
-    const start = rnd() * w;
+    const start = vinyl ? (joint = (joint + (1.2 + rnd() * 2.6) * ft) % (5 * ft)) : rnd() * w;
     for (let x = 0; x < w;) {
-      let l = (2.5 + rnd() * 4.5) * ft; if (w - x - l < 2.5 * ft) l = w - x;
+      let l = vinyl ? 5 * ft : (2.5 + rnd() * 4.5) * ft; if (w - x - l < 2.5 * ft) l = w - x;
       const c = board(l), at = (start + x) % w; g.drawImage(c, at, r * k, l, k); if (at + l > w) g.drawImage(c, at - w, r * k, l, k);
       x += l;
     }
@@ -250,7 +252,7 @@ export function createMaterials(aniso, env) {
     concrete: std({ map: tex(speckle('#a9a7a1', 0.08), [8, 8], aniso) }), concreteLight: std({ map: tex(speckle('#bcbab4', 0.06), [8, 8], aniso) }), drive: std({ map: tex(speckle('#a3a29d', 0.09), [9, 9], aniso) }),
     road: std({ map: tex(speckle('#808182', 0.08), [9, 9], aniso) }), lotLine: std({ map: tex(speckle('#48602c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
     walk: std({}), grass: std({ map: tex(speckle('#6f8a4c', 0.17, 14000), [16, 16], aniso), roughness: 1 }),
-    wood: std({ roughness: 0.6 }), tread: std({ roughness: 0.6 }), handrail: std({ roughness: 0.6 }), casing: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.6 }), casingShade: std({ color: new THREE.Color('#a9a59c').multiply(TINT) }), tile: std({ map: tex(tile('#cdd2d2'), [4, 4], aniso), roughness: 0.4 }), tileLight: std({ color: 0xe8ecec, roughness: 0.4 }),
+    wood: std({ roughness: 0.6 }), vinyl: std({ roughness: 0.7 }), tread: std({ roughness: 0.6 }), handrail: std({ roughness: 0.6 }), casing: std({ color: new THREE.Color('#f7f6f2').multiply(TINT), roughness: 0.6 }), casingShade: std({ color: new THREE.Color('#a9a59c').multiply(TINT) }), tile: std({ map: tex(tile('#cdd2d2'), [4, 4], aniso), roughness: 0.4 }), tileLight: std({ color: 0xe8ecec, roughness: 0.4 }),
     metal: std({ color: 0x2b2d2f, roughness: 0.4, metalness: 0.6 }), steel: std({ color: 0xb9bdc0, roughness: 0.35, metalness: 0.6 }), dark: std({ color: 0x1f2123, roughness: 0.5 }),
     cabinet: std({ color: 0xe9e6de, roughness: 0.6 }), counter: std({ color: 0x8d8f90, roughness: 0.3 }), ceramic: std({ color: 0xfbfbf9, roughness: 0.25 }), water: std({ color: 0xa9cfdc, roughness: 0.1 }),
     sofa: std({ color: 0x7c8b98, roughness: 1 }), chair: std({ color: 0x54483d }), table: std({ color: 0x7a5233, roughness: 0.6 }), bed: std({ color: 0xaebccb, roughness: 1 }),
@@ -326,7 +328,7 @@ export function createMaterials(aniso, env) {
   M.clearBox = std({ color: 0xe6f0f2, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false });
   for (const k of Object.keys(TILE_ROOMS)) M[k] = std({ map: M.tile.map, color: TINT });
   M.epoxy = std({ map: tex(flakes(), [3, 3], aniso), color: TINT, roughness: 0.35 }); // the garage's floor and the storage room's
-  for (const k of ['wood', ...Object.keys(TILE_ROOMS), 'tileLight', 'epoxy']) M[k].onBeforeCompile = addGrid;
+  for (const k of ['wood', 'vinyl', ...Object.keys(TILE_ROOMS), 'tileLight', 'epoxy']) M[k].onBeforeCompile = addGrid;
   // Lays the tile in every room. `styles` has the style of each. Rooms with the same tile share one picture.
   const laid = new Map();
   M.layTile = (styles) => {
@@ -360,7 +362,7 @@ export function createMaterials(aniso, env) {
     else if (part === 'walk') { setMap('walk', tile(c.hex), [6, 6]); const stone = c.base ?? c.hex; setMap('ashlar', ashlar(stone), [8, 4]); setMap('ashlarStone', stoneTones(stone), [1, 1]); flat('ashlarJoint', shade(stone, 0.5)); flat('concretePebble', c.hex, PEBBLE); M.concreteCut.color.copy(M.concretePebble.color).multiplyScalar(0.22); }
     else if (part === 'floor') {
       const rows = Math.round(120 / c.width), art = boards(c.hex, c.vary, rows, c.grain), ft = [20, (rows * c.width) / 12];
-      setMap('wood', art, ft); setMap('tread', treads(c.hex, c.grain), [10, 7.2]);
+      setMap('wood', art, ft); setMap('tread', treads(c.hex, c.grain), [10, 7.2]); setMap('vinyl', boards(c.hex, c.vary, 16, c.grain, true), [20, 12]); // 9" planks, whatever the hardwood's width
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
     else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
