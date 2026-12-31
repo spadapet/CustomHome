@@ -27,11 +27,12 @@ import { createOpener } from './opener.js';
 import { createArrange, format, parse } from './arrange.js';
 import { unseen } from './sight.js';
 import { createLighting, countLamps, LIT_ROOMS, LIT_KINDS } from './lighting.js';
+import { createRings } from './rings.js';
 import { createSettings, stored, store } from './settings.js';
 import { DESIGNS, OPENING } from './designs.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 53, rightDormer: false, rightAngle: 53, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '', lightTest: false, lit: Object.fromEntries([...LIT_ROOMS.map(([id]) => id), ...Object.keys(LIT_KINDS)].map((id) => [id, true])) };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 53, rightDormer: false, rightAngle: 53, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '', lightTest: false, lightRings: false, lit: Object.fromEntries([...LIT_ROOMS.map(([id]) => id), ...Object.keys(LIT_KINDS)].map((id) => [id, true])) };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -62,7 +63,7 @@ let camera = persp;
 const controls = new OrbitControls(persp, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.maxDistance = 220; controls.minDistance = 6;
 
-const materials = createMaterials(renderer.capabilities.getMaxAnisotropy(), scene.userData.env), lighting = createLighting(materials); materials.lit = lighting.add; scene.onBeforeRender = (r) => lighting.draw(r);
+const materials = createMaterials(renderer.capabilities.getMaxAnisotropy(), scene.userData.env), lighting = createLighting(materials); materials.lit = lighting.add; const rings = createRings(scene); scene.onBeforeRender = (r, s, c) => { lighting.draw(r); rings.draw(c); };
 
 // The picture is drawn only when something in it changes. Sliders can move many times per frame, so the house waits for the next one.
 let drawn = false, waiting = false, afterRebuild = null;
@@ -152,7 +153,7 @@ const settings = createSettings(state, {
   view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'siding', 'roofing', 'hardware', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
-  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -330,7 +331,7 @@ function refresh() {
   const d = elev ? VIEWS[state.view].dir : null;
   sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
-  const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || (lit && L === String(i)))); if (lit) scene.background = lighting.night; scene.fog.color.copy(lit ? lighting.night : SKY);
+  const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || ((lit || state.lightRings) && L === String(i)))); if (lit) scene.background = lighting.night; scene.fog.color.copy(lit ? lighting.night : SKY);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
@@ -342,7 +343,7 @@ function refresh() {
 function lightRooms() {
   const walking = state.view === 'walk', on = state.lightTest && (walking || (state.level !== 'all' && !VIEWS[state.view])), rooms = LIT_ROOMS.filter(([id]) => state.lit[id]);
   if (lighting.show(on, state.lit, house, state.furniture, state.options.doors, walking ? [0, 1, 2] : [+state.level])) renderer.compile(scene, camera); // starts all the new shaders together, which is much faster than one at a time
-  redraw();
+  rings.show(state.lightRings && (walking || (state.level !== 'all' && !VIEWS[state.view])), house, state.lit, state.furniture, walking ? [0, 1, 2] : [+state.level], walking); redraw();
   for (const [id, n] of Object.entries(countLamps(house.lights, state.lit))) [...n, n[0] + n[1] + n[2]].forEach((v, i) => ($(`#${id}`).closest('tr').cells[i + 1].textContent = v));
   $('#now-lighting').textContent = !state.lightTest ? 'Off' : rooms.length === LIT_ROOMS.length ? 'All rooms' : !rooms.length ? 'No rooms' : rooms.length === 1 ? rooms[0][1] : `${rooms.length} rooms`; return on;
 }
@@ -524,7 +525,7 @@ function ui() {
     if (t.id === 'twoTone') { state.options.twoTone = t.checked; paint('frame', state.colors.frame); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
-    if (t.id === 'lightTest') { state.lightTest = t.checked; if (t.checked && !walk.on && (state.level === 'all' || VIEWS[state.view])) setLevel('1'); else refresh(); }
+    if (t.id === 'lightTest' || t.id === 'lightRings') { state[t.id] = t.checked; if (t.checked && !walk.on && (state.level === 'all' || VIEWS[state.view])) setLevel('1'); else refresh(); }
     if ('light' in t.dataset) { state.lit[t.id] = t.checked; refresh(); }
     if (t.id === 'grid') { state.grid = t.checked; refresh(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }

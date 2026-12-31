@@ -135,6 +135,7 @@ commit so the next session starts with the truth.
 | `solid.js` | What a walker stands on and bumps into |
 | `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
+| `rings.js` | Red circles around the lights |
 | `mirrors.js` | Mirrors that show the room during a walk |
 | `measure.mjs` | Rooms, windows, doors and sizes read from the model, for `house-design.md` and the tests |
 | `floorplan.mjs` | Draws the three floor plans on the site's `index.html`, always from the design the page opens with |
