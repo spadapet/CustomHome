@@ -175,6 +175,7 @@ Switches in the panel:
 | `slimEntry` | 2 ft wide front doors | off |
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
+| `officeMoved` | Office doors at the rear wall | off |
 | `studyWall` | Wall between the hall and the kids study | off |
 | `studyDoors` | Glass pocket doors to the kids study | off |
 | `longMud` | Long mud room with a window | off |
@@ -574,7 +575,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - The kids' study has two open doorways, one to the hall and one facing the kitchen. `studyWall` closes the first with plain wall. `studyDoors` puts two glass pocket doors, each 1'-11" wide, in the second; one slides into the wall on each side.
 - Closet doors open out of the closet, except as drawn at Bedrooms 3 and 4 and from the loft into the master closet. The guest closet's door to the guest room swings toward the front and lies flat beside the washer, and the one to the bath is a pocket door. The one
   between bath and master closet opens into the bath.
-- Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed. `officeDoor` can make them pocket doors in the same 5'-4" opening, and both then slide away: with flush pulls all the way into the wall, or with the same pulls as the swinging doors, which stop 4" short on each side so the pulls stay out of the wall and leave about 4'-8" clear. The wall has 3'-10" toward the front and 4'-3" toward the rear for doors 2'-8" wide. The outward choices swing into the hall instead, and there both open: the rear one back against the wall, the front one straight out, 2'-8" into the hall, because the open front door stands against the wall behind it. Each kind also comes with a grid, two panes wide and five high, instead of one large pane.
+- Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed. `officeDoor` can make them pocket doors in the same 5'-4" opening, and both then slide away: with flush pulls all the way into the wall, or with the same pulls as the swinging doors, which stop 4" short on each side so the pulls stay out of the wall and leave about 4'-8" clear. The wall has 3'-10" toward the front and 4'-3" toward the rear for doors 2'-8" wide. The outward choices swing into the hall instead, and there both open: the rear one back against the wall, the front one straight out, 2'-8" into the hall, because the open front door stands against the wall behind it. Each kind also comes with a grid, two panes wide and five high, instead of one large pane. `officeMoved` moves the swinging doors 3'-6" toward the rear, to y 38.42 to 43.76, which leaves just their trim beside the rear wall. The rear door then opens only 90 degrees, along that wall, and the front one all the way back against its own wall; both open. The rear desk and its chair move 2'-8" left to make room. Pocket doors have no wall to slide into there, so they stay where they are.
 - The back door is one 3 ft glass door, x 11.17 to 14.17, hinged at the dining room's side. It opens out against the dining room's wall. Beside it is a three-part window, x 2.17 to 11.17, with sides that crank open.
 - The garage and pantry share a small door for groceries, x 46.59 to 49.59, 2'-6" high, with its sill at the pantry's floor, about 1'-11" above the garage floor. It is hinged and opens into the garage. The architect drew it 2'-6" higher.
 - Handles are bronze levers, chosen with `doorHandles` for the whole house except the front door: at first a round lever on a round plate. Glass doors have a tall, narrow plate. The library doors have pulls and the pocket doors flush pulls, round or square like the plate.
@@ -662,6 +663,11 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, inner wall x 27.08 to 27.5, y 34.83 to 39.09
 - In: First floor, inner wall x 27.08 to 32, y 38.66 to 39.09
 - In: First floor, door at x 29 to 31.67 in the wall at y 38.66 to 39.09, z 0 to 8 (hinge at the right end; opens toward the front)
+
+**`officeMoved` turned on**
+
+- Out: First floor, double door at y 41.91 to 47.25 in the wall at x 13.17 to 13.58, z 0 to 8 (opens toward the left; glass)
+- In: First floor, double door at y 38.42 to 43.76 in the wall at x 13.17 to 13.58, z 0 to 8 (opens toward the left, all the way back against the wall; glass)
 
 **`studyWall` turned on**
 
@@ -1021,7 +1027,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 
 - A plain ceiling. The owner had its two wood beams removed.
 - Plain painted walls. The owner had the three white frames across from the library removed.
-- A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55. When the office doors open outward it is at y 44.58, in the middle between them, because it hangs lower than their tops and the front one would hit it.
+- A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55. When the office doors open outward it is at y 44.58, in the middle between them, because it hangs lower than their tops and the front one would hit it. With `officeMoved` it stays at y 46.55.
 - White glass library doors on the left, in the style of `officeDoor`. No furniture.
 
 **Lights on the first floor:** all light is warm, 2700 K. The hall has canned lights and the front hall's round one, and no wall lamps: the owner had them removed. Besides the lamps

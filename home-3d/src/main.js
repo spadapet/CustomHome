@@ -12,7 +12,7 @@ import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
 import { CHANDELIERS, CHANDELIER_VIEW } from './chandeliers.js';
 import { NUMBER_PLACES, numberView } from './housenumber.js';
-import { OPTIONS, OFFICE_DOORS, OFFICE_DOOR_VIEW, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
+import { OPTIONS, OFFICE_DOORS, officeDoorView, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
@@ -334,7 +334,7 @@ function refresh() {
   const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || (lit && L === 'all') || ((lit || state.lightRings) && L === String(i)))); if (lit) { scene.background = lighting.night; marks.visible = false; } materials.xmasGlow.uniforms.night.value = +lit; scene.fog.color.copy(lit ? lighting.night : SKY); $('#title').style.color = lit ? '#fff' : '';
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
-  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
+  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); $('#c-officeMoved').disabled = !state.options.officeDoor.startsWith('swing');
   $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent + (elev || walking ? '' : `, ${$(`[data-level="${L}"]`).textContent}`);
   $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
 }
@@ -510,7 +510,7 @@ function ui() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, CHANDELIER_VIEW, OFFICE_DOOR_VIEW, ...TILE_VIEWS, DORMER_VIEW, DOOR_HANDLE_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, CHANDELIER_VIEW, officeDoorView(state.options), ...TILE_VIEWS, DORMER_VIEW, DOOR_HANDLE_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
     else if (b.id === 'edit') editFurniture(); else if (b.dataset.reset) reset(b.dataset.reset); else if ('lit' in b.dataset) { for (const [id] of LIT_ROOMS) state.lit[id] = $(`#${id}`).checked = !!b.dataset.lit; refresh(); } else if (b.dataset.design) designButton(b.dataset.design);
     else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
     settings.save(); showDesign();

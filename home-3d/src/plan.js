@@ -61,6 +61,7 @@ export const OPTIONS = [
   { id: 'slimEntry', level: 'all', title: '2 ft wide front doors', at: [16.585, 52, 4.2], from: [16.585, 70, 5] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
+  { id: 'officeMoved', level: '1', title: 'Office doors at the rear wall', at: [12.6, 41.2, 3.5], from: [19.2, 44, 5.4] },
   { id: 'studyWall', level: '1', title: 'Wall between the hall and the kids study', at: [20, 24, 2.5], from: [10.5, 26.5, 17] },
   { id: 'studyDoors', level: '1', title: 'Glass pocket doors to the kids study', at: [24.9, 20, 3.5], from: [27.5, 10.5, 9] },
   { id: 'longMud', level: '1', title: 'Long mud room with a window', at: [47, 13, 0], from: [47, 18.5, 25] },
@@ -95,8 +96,10 @@ export const OFFICE_DOORS = {
   'Large glass': [['swing', 'Swinging doors'], ['swingOut', 'Swinging doors, outward'], ['pocket', 'Pocket doors'], ['pulls', 'Pocket doors with handles']],
   'Glass grid': [['swingGrid', 'Swinging doors, grid'], ['swingOutGrid', 'Swinging doors, outward, grid'], ['pocketGrid', 'Pocket doors, grid'], ['pullsGrid', 'Pocket doors with handles, grid']],
 };
-export const OFFICE_DOOR_VIEW = { id: 'officeDoor', level: '1', at: [12.2, 44.58, 3.8], from: [19.1, 45.6, 5.3] };
-const office = (style = 'swing', a = 41.91, b = 47.25) => ({ ...(style.startsWith('swingOut') ? { ...pair(a, b, 1, true), flat: 'a' } : style.startsWith('swing') ? { ...pair(a, b, -1, true), only: 'a' } : pockets(a, b)), pulls: !style.startsWith('pocket'), grid: style.endsWith('Grid') });
+// Whether they stand at the office's rear wall, with just room for their trim. The rear one then opens straight out, along that wall, and the other all the way. Pocket doors have no wall to slide into there.
+export const officeMoved = ({ officeMoved: moved, officeDoor: style = 'swing' }) => !!moved && style.startsWith('swing');
+export const officeDoorView = (o) => { const y = officeMoved(o) ? 41.09 : 44.58; return { id: 'officeDoor', level: '1', at: [12.2, y, 3.8], from: [19.1, y + 1, 5.3] }; };
+const office = (o, style = o.officeDoor ?? 'swing', moved = officeMoved(o), a = moved ? 38.42 : 41.91, b = a + 5.34) => ({ ...(moved ? { ...pair(a, b, style.startsWith('swingOut') ? 1 : -1, true), flat: 'b' } : style.startsWith('swingOut') ? { ...pair(a, b, 1, true), flat: 'a' } : style.startsWith('swing') ? { ...pair(a, b, -1, true), only: 'a' } : pockets(a, b)), pulls: !style.startsWith('pocket'), grid: style.endsWith('Grid') });
 const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 8 });
 const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding panels, one in front of the other
 export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top
@@ -190,7 +193,7 @@ export function buildPlan(o) {
     ['x', 33.91, 34.34, 7.42, 13.92, [pair(8.46, 12.46, 1)]],
     ['y', 13.5, 13.92, 31.24, 34.34],
     ['x', 37.67, 38.08, 0.92, 13.58],
-    ['y', 13.17, 13.58, 37.67, 51.08, [office(o.officeDoor)]],
+    ['y', 13.17, 13.58, 37.67, 51.08, [office(o)]],
   ];
 
   // `push` is how far back bedroom 2's rear wall stands of where the rooms' files measure it from, `rear2` that wall, `bath2` the front wall of its bath and `mech` the mechanical room's rear wall.

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, PORCH_SEATS } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, PORCH_SEATS, officeMoved } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { drum } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
@@ -123,13 +123,14 @@ function first(B, F, P, o) {
   // Rooms with a door that people live in, on every floor, have one light in the middle of the ceiling, as the owner asked. The halls have no wall lights: he had them removed.
   B.section('ceiling lights', [], () => { for (const [x, y] of [[7.1, 44.65], [26, 44.95], [26, 24.35]]) drum(spot(x, y), 'bigDrum'); });
 
-  B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
-    F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR);
+  const moved = officeMoved(o), desk = moved ? 5.26 : 7.95; // in the owner's layout the back desk stands 30" farther right, up to the wall with the doors, so it makes room for the one that opens along the rear wall
+  B.section('library', [moved], () => { // two desks on different walls, so nobody sits side by side
+    F.standingDesk(desk, 38.09, FRONT); F.deskChair(desk, 41.3, REAR);
     F.standingDesk(0.99, 47.91, RIGHT, 3); F.deskChair(4.2, 47.91, LEFT); F.sofa(0.99, 42.33, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream' }); // front wall, desk, couch, with no gaps
     B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT)));
   });
 
-  const outward = o.officeDoor?.startsWith('swingOut'); // the office doors would hit the hall's light, which is then centered between them, 4" clear of both
+  const outward = !moved && o.officeDoor?.startsWith('swingOut'); // the office doors would hit the hall's light, which is then centered between them, 4" clear of both
   B.section('foyer', [o.hardware, outward], () => {
     drum(spot(16.58, outward ? 44.58 : 46.55));
     F.toilet(2.7, 31.66, FRONT); F.gavino(5.48, 31.66, FRONT); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');

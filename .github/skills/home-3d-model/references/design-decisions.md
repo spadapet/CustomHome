@@ -237,7 +237,7 @@ anything under "Removed or rejected".
 - Inside doors have one tall recessed panel, not two. The garage's side door to the outside is the same white door as the one from the garage to the mud room, with a white frame, as the owner asked; it was plain navy.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
-  the way against the wall. The one near the elliptical stays closed, as the owner asked. As pocket doors both open.
+  the way against the wall. The one near the elliptical stays closed, as the owner asked. As pocket doors both open, and so they do at the rear wall (`officeMoved`).
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
@@ -429,6 +429,7 @@ grids and the tall master bath window.
   monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical and loveseat. No plant. The owner wants the couch next to a desk: it is on the left wall,
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
 - **Office doors** (`officeDoor`, under Options): the owner asked for pocket doors, pocket doors with handles, and a grid instead of the big glass panel. Then he asked for doors that open outward, into the hall. A grid goes with each kind, so there are eight choices; the swinging doors that open into the office, with large glass, are the first. Outward, both open, since the elliptical isn't in their way, and the hall's light moves back 2 ft so the 8 ft doors clear it. Handles can't go into the wall, so those doors stop 4" short on each side.
+- **Office doors at the rear wall** (`officeMoved`, off by default): the owner wanted the doors close enough to the office's end wall that the right one, seen from the hall, can only open 90 degrees. There is room for the 3" trim and for the open door's pull to clear the wall by 2". The front door opens flat, short of the elliptical, so both open. In his layout the back desk stands against the wall with the doors, so its usual spot and its chair's move 2'-8" left with this option. It is grayed out for pocket doors, which need the wall there.
 - **Entry:** after the owner's photo, but without its three tall wall frames, which he had removed: a two-tier
   brass and ribbed glass light, and white
   glass library doors with square bronze pulls, in white trim like every other door (the owner
