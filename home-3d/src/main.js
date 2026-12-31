@@ -325,7 +325,7 @@ function refresh() {
     s.visible = String(s.userData.floor) === L;
     const h = state.view === '3d' ? 0.0165 : 1.55; s.scale.set(h * s.userData.aspect, h, 1);
   });
-  const open = state.furniture && L !== 'all' && !elev; arrange.show(L, open); card.show(L, open && !arrange.on); $('#edit').setAttribute('aria-pressed', arrange.on);
+  const open = state.furniture && !elev && !walking, inside = L !== 'all'; arrange.show(inside ? L : '1', open); card.show(L, open && inside && !arrange.on); // the whole house shows what stands outside, which is all first floor $('#edit').setAttribute('aria-pressed', arrange.on);
   marks.visible = elev || (state.view === 'top' && L === 'all');
   // Elevations are lit from over the viewer's shoulder so every side reads clearly.
   const d = elev ? VIEWS[state.view].dir : null;
@@ -420,7 +420,7 @@ function fly(pos, target) { flight = { t: 0, p0: camera.position.clone(), t0: co
 function useCamera(c) { camera = c; controls.object = c; }
 
 function setView(name, instant) {
-  if (name === 'walk') return startWalk(); if (stopWalk()) instant = true;
+  if (name === 'walk') return startWalk(); if (arrange.on && VIEWS[name]) return turnTo(name); if (stopWalk()) instant = true;
   state.view = name; framed = true; if (VIEWS[name]) state.level = 'all'; // elevations show the whole outside
   const v = VIEWS[name], w = innerWidth, h = innerHeight - panelHeight(), pad = panelWidth();
   if (v || name === 'top') {
@@ -438,10 +438,15 @@ function setView(name, instant) {
   }
   controls.update(); refresh(); drawMarks();
 }
-const home = () => {
+// The 3D view from the side of an elevation. Furniture can't be dragged over a floor seen edge on, so it is edited from here.
+function turnTo(side) {
+  const { dir } = VIEWS[side]; setView('3d', true); const { pos, target } = home('all'); // far enough back for the yard
+  persp.position.copy(pos.sub(target).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(dir[0], dir[2])).add(target)); controls.update(); framed = false; redraw();
+}
+const home = (level = state.level) => {
   const z = Math.max(1, (innerWidth < 760 ? 1.45 : 1.25) / Math.max(0.45, (innerWidth - panelWidth()) / innerHeight));
-  const tall = state.level === 'all' ? Math.max(0, house.ridge - 31) : 0, up = tall * 0.35; // back up for steep roofs
-  const pos = state.level === 'all' ? [54, 33 + up, 112] : state.level === '2' ? [9, 92, 45] : state.level === '0' ? [9, 74, 45] : [9, 84, 45], t = new THREE.Vector3(0, state.level === 'all' ? 5 + up : state.level === '2' ? 8 : state.level === '0' ? -10 : 0, state.level === 'all' ? 9 : 1);
+  const tall = level === 'all' ? Math.max(0, house.ridge - 31) : 0, up = tall * 0.35; // back up for steep roofs
+  const pos = level === 'all' ? [54, 33 + up, 112] : level === '2' ? [9, 92, 45] : level === '0' ? [9, 74, 45] : [9, 84, 45], t = new THREE.Vector3(0, level === 'all' ? 5 + up : level === '2' ? 8 : level === '0' ? -10 : 0, level === 'all' ? 9 : 1);
   return { pos: new THREE.Vector3(...pos).sub(t).multiplyScalar(z * (1 + tall * 0.012)).add(t), target: t };
 };
 // Keeps a taller or lower roof in the picture, unless the camera has been moved.
@@ -464,10 +469,11 @@ function look(c) {
   state.level = c.level; refresh(); drawMarks(); fly(toWorld(...c.from), toWorld(...c.at));
 }
 
-// Furniture is edited on one floor at a time, so from outside this goes to the first floor.
+// From outside this goes to the first floor, and keeps looking from the same side.
 function editFurniture() {
   if (arrange.on) return arrange.stop(); state.furniture = $('#furniture').checked = true;
-  if (walk.on || state.level === 'all' || VIEWS[state.view]) setLevel(state.level === 'all' ? '1' : state.level); opener.close(); arrange.start(); refresh();
+  const side = VIEWS[state.view] && state.view, turned = state.view === '3d' && !framed;
+  if (state.level === 'all' && (side || turned)) { state.level = '1'; if (side) turnTo(side); } else if (walk.on || state.level === 'all') setLevel(state.level === 'all' ? '1' : state.level); opener.close(); arrange.start(); refresh();
 }
 
 function ui() {

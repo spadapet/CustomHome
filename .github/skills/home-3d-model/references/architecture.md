@@ -204,6 +204,8 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 
 ### Editing furniture (`arrange.js`)
 
+- Edit stays on in every view but a walk. Exterior edits what can be seen outside, all first floor. Front, Rear, Left and Right are flat, so while editing they
+  turn the 3D view to that side (`turnTo` in `main.js`). Edit keeps the side being looked at: it used to jump to the front, which hid the patio, and Rear or Exterior switched it off.
 - `B.item(kind, draw)` makes what is drawn inside one movable piece; the helpers in `LOOSE` in
   `builder.js` do it themselves. Its name is the section, the kind and a number, such as
   `guest room/bed1`, so adding a piece of the same kind before another renames that one, and
