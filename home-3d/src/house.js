@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { NICHE, buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET } from './plan.js';
+import { NICHE, buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
+import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
@@ -261,7 +262,7 @@ function stairs(B) {
 
 function shrub(B, x, y, r) {
   const s = new THREE.IcosahedronGeometry(r, 2), p = s.attributes.position;
-  for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), k = 1 + 0.07 * Math.sin(a * 9 + x) * Math.cos(b * 8 + y) + 0.05 * Math.sin(c * 13); p.setXYZ(i, a * k, b * k * 0.85, c * k); }
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, ...lump(x, y, p.getX(i), p.getY(i), p.getZ(i)));
   const w = toWorld(x, y, GRADE + r * 0.55); s.translate(w.x, w.y, w.z); B.add('base', 'shrub', s, true);
 }
 
@@ -302,7 +303,7 @@ function yard(B, P, wrap, size) {
   }
   const door = entryDoor(P); B.box('f1', 'brick', door.a, door.b, 51.6, 52, P.porch - 0.01, -0.08); B.box('f1', 'stone', door.a - 0.06, door.b + 0.06, 51.6, 52.14, -0.08, 0.006); // brick under the front door, and its sill
   step(57, from, lower); step(57, from - 0.99, upper);
-  for (const x of [2.4, 5, 7.6, 10.2, 23, 25.5, 28, 30.5]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
+  for (const s of SHRUBS) shrub(B, ...s);
   shrub(B, -6.4, 45, 1.47);
 }
 
@@ -350,7 +351,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans0', 'cans', 'cans2'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -371,7 +372,7 @@ export function createHouse(materials) {
     B.section('canned lights 0', [P.d, P.dz, P.longMud], () => cannedLights0(B, P)); B.section('canned lights', [P.longMud, P.split], () => cannedLights1(B, P)); B.section('garage lights', [P.longMud], () => stripLights(B, P)); B.section('canned lights 2', [P.bath2, P.mech, P.steam], () => cannedLights2(B, P)); vehicles(B, P.garage);
     B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch, entryDoor(P).a], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => B.item('rack', () => firewood(B))); B.section('ball locker', [], () => B.item('locker', () => ballLocker(B))); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
-    house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
+    house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle); if (o.christmas) christmasLights(B, P, B.gables);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.

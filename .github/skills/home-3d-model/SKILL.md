@@ -93,6 +93,7 @@ commit so the next session starts with the truth.
 | `roofs.js` | upper roof, front gables, and the porch, garage and rear roofs |
 | `gutters.js` | Gutters, without downspouts |
 | `lights.js` | Outside light styles and floodlights |
+| `christmas.js` | Christmas lights: their strings, bulbs, shine, outlets and cords |
 | `lighting.js` | The lighting test: rooms and kinds of light, the 4" canned lights, how strong each lamp is, its light and shadows |
 | `housenumber.js` | House number, its digits and the places it can go |
 | `cameras.js` | Security cameras: their places, aims and shape |

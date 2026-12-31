@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { christmasMaterials } from './christmas.js';
 import { FLOOR0, FLOOR2, GARAGE_FLOOR } from './plan.js';
 import { canvas, rnd, reseed, shade } from './art.js';
 import { siding, BASE } from './siding.js';
@@ -404,6 +405,7 @@ export function createMaterials(aniso, env) {
   // Materials that differ only in color and shine. `Builder.section` draws each kind as one mesh, much quicker than one for every color, and keeps the
   // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
+  Object.assign(M, christmasMaterials()); M.xmasCord = std({ color: 0x1c3a22, roughness: 0.8 });
   M.lampMetal = M.metal.clone(); // the frame of a lantern, which casts no shadow from its own light
   const APART = /^(lampMetal|brick|pier|seam|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap)/; M.blend = {};
   for (const [kind, map] of [['plain'], ['shiny'], ['cloth', cloth], ['grain', grain]]) {

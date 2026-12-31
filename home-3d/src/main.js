@@ -153,7 +153,7 @@ const settings = createSettings(state, {
   view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'entryInside', 'siding', 'roofing', 'hardware', 'doorHandles', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
-  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', 'options.christmas', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -331,7 +331,7 @@ function refresh() {
   const d = elev ? VIEWS[state.view].dir : null;
   sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
-  const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || (lit && L === 'all') || ((lit || state.lightRings) && L === String(i)))); if (lit) { scene.background = lighting.night; marks.visible = false; } scene.fog.color.copy(lit ? lighting.night : SKY); $('#title').style.color = lit ? '#fff' : '';
+  const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || (lit && L === 'all') || ((lit || state.lightRings) && L === String(i)))); if (lit) { scene.background = lighting.night; marks.visible = false; } materials.xmasGlow.uniforms.night.value = +lit; scene.fog.color.copy(lit ? lighting.night : SKY); $('#title').style.color = lit ? '#fff' : '';
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
@@ -529,7 +529,7 @@ function ui() {
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'twoTone') { state.options.twoTone = t.checked; paint('frame', state.colors.frame); }
-    if (['doors', 'appliances', 'entryInside'].includes(t.id)) { state.options[t.id] = t.checked; rebuild(); }
+    if (['doors', 'appliances', 'entryInside', 'christmas'].includes(t.id)) { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'lightTest' || t.id === 'lightRings') { state[t.id] = t.checked; refresh(); }
     if ('light' in t.dataset) { state.lit[t.id] = t.checked; refresh(); }

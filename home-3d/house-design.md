@@ -1043,6 +1043,10 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
 
 **Lights outside**, 2700 K as well: each floodlight head gives 1300 lumens in a wide beam, 2600 for the pair. The four large lanterns in front give 800 each; the one by the patio door is the same style, smaller. The tall style has two lamps of 400, one down and one up, and the small lantern gives 450.
 
+**Christmas lights** (`christmas`, off, just for fun): red, green, blue, amber and purple bulbs, 3" high and 1 ft apart, on a dark green cord. They follow the front eaves and up over the three gables, the front porch roof with its arch, the garage roof, and the low roofs behind the dining
+room, back porch and kitchen. The eight shrubs in front of the porch have small ones. They have eight weatherproof outlets with covers that close over the plug. Six are under the eaves, one for each run: over the middle upstairs window (16.58, 52.85), beside the laundry's gable (35.3, 33.5),
+right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55), behind the dining room (17.5, -5.5) and behind the kitchen (38.7, -0.55). Two are on the front of the porch's base, 1 ft above the ground, on both sides of the steps at x 11.5 and 21.66. All of them should be on one switch inside with a timer, and GFCI protected.
+
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
 

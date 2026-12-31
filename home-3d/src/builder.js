@@ -177,7 +177,7 @@ export class Builder {
     }
     for (const list of kinds.values()) {
       const [{ part, group, mat, blend }] = list, one = list.length === 1, m = new THREE.Mesh(one ? part.geometry() : blended(list), one ? this.materials[mat] : blend.mat);
-      m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; this.groups[group].add(m); meshes.push(m); for (const e of list) at.set(e.k, [m, e.from]);
+      m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; m.renderOrder = m.material.userData.order ?? 0; this.groups[group].add(m); meshes.push(m); for (const e of list) at.set(e.k, [m, e.from]);
     }
     const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, opens: this.askedOpen ? opens : null, cabinets: this.cabinets, inputs, draw, found: this.found, named: this.named, items: this.items, lights: this.lights }; this.sections.set(name, done); this.parts = null;
     for (const { part, from, to } of this.slims) { const [m, n] = at.get(part); (m.userData.slim ??= []).push([from + n, to + n]); }

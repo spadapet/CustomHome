@@ -25,6 +25,8 @@ export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 41], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 15.16, right: 16.01, y: -13.67, roof: -6 }; // back porch, level with the pavers: the brick of the dining room beside it, its right edge behind that room, its rear edge, and the edge of the roof over the part by the house
 export const PORCH_SEATS = [6.3, 26.75]; // middle of each pair of chairs on the front porch, with a heater above
+export const SHRUBS = [2.4, 5, 7.6, 10.2, 23, 25.5, 28, 30.5].map((x) => [x, 58.4, 1.0 + 0.12 * Math.sin(x * 3)]); // in front of the porch: middle and radius
+export const lump = (x, y, a, b, c) => { const k = 1 + 0.07 * Math.sin(a * 9 + x) * Math.cos(b * 8 + y) + 0.05 * Math.sin(c * 13); return [a * k, b * k * 0.85, c * k]; }; // makes a round shrub at (x, y) uneven
 export const BENCH_DEEP = 1.33; // depth of the shoe bench
 export const PAVER = GRADE + 0.07, STOOP = { x: 10.17, tread: 1.17 }; // top of the pavers on the ground; and the left edge of the steps at the back door, and their depth
 // The lot is 75 by 130 ft, with the fence on its side and back lines. The street in front is as in the county's map and aerial photo: a 5 ft sidewalk 1 ft outside the lot,
