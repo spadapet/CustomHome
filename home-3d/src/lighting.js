@@ -49,6 +49,7 @@ const LAMPS = {
   table: { kind: 'litLamp', lm: 550, near: 0.5, glow: 0.9, soft: 0.5 }, desk: { kind: 'litLamp', lm: 400, near: 0.4, glow: 0.7, soft: 0.5 },
   chandelier: { kind: 'litHang', lm: 2100, near: 2.3, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1.15, glow: 1.4, soft: 1.2 }, bigDrum: { kind: 'litHang', lm: 3000, near: 1.15, glow: 1.4, soft: 1.2 }, wideDrum: { kind: 'litHang', lm: 5000, near: 1.5, glow: 1.8, soft: 1.5 },
   pendant: { kind: 'litHang', lm: 650, near: 0.1, glow: 0.35, soft: 0.05 }, // its dome casts a real shadow, so it only shines down
+  globes: { kind: 'litHang', lm: 2400, near: 2.9, glow: 2.2, soft: 1.2 }, // the five over the stairs, as one light. `near` ends just before the wall, so their rods leave no shadows on the ceiling
   bulb: { kind: 'litHang', fixed: true, lm: 1500, near: 0.25, glow: 0.3, soft: 0.2 }, // the storage room's bare ones
   strip: { kind: 'litHang', fixed: true, bar: true, wide: true, lm: 650, near: 0.12, glow: 0.45, soft: 0.05 }, // the garage's 4 ft lights. They light a whole room, so their shadows are finer and their light fades out softly toward the ceiling
   under: { kind: 'litUnder', bar: true, lm: 220, near: 0.06, glow: 0.2, soft: 0.02 }, hood: { kind: 'litUnder', bar: true, lm: 200, near: 0.06, glow: 0.2, soft: 0.02 },

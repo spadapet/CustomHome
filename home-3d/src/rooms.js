@@ -4,7 +4,7 @@ import { counterRow, underLight } from './counter.js';
 import { drum, hall } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
-import { chandelier, diningLamps, islandLight } from './chandeliers.js';
+import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers.js';
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
@@ -228,6 +228,7 @@ function second(B, F, P, o) {
   // Each bedroom has one light in the middle of its ceiling, and so has the laundry, clear of the doors of its wall cabinets. The loft has canned lights.
   B.section('ceiling lights 2', [P.push], () => { const top = CEIL - 0.37; drum(spot(8.9, 11.2), 'wideDrum', top, 4 / 3); for (const [x, y] of [[43.55, (36.94 - P.push) / 2], [25.75, 44.6], [7, 44.1], [43.6, 29.35]]) drum(spot(x, y), 'bigDrum', top); });
 
+  B.section('stair globes', [], () => stairGlobes(spot(3.9, 26.52), CEIL - 0.37)); // in the middle of the window
   B.section('stair light', [o.stairWindow], () => F.sconce(spot(0.92, o.stairWindow ? 22.65 : 26.52, RIGHT), 0, 0.9)); // 5'-9" over the landing, between the flights and under the window, or beside the lower one
 
   B.section('loft', [], () => {

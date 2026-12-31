@@ -43,6 +43,13 @@ export function islandLight(s) {
   for (const u of [-1.7, 0, 1.7]) { s.rod('brass', u, 0, LOW + 0.5, CEIL - 0.05, 0.022, 8); dome(s, u); s.ball('lamp', u, 0, LOW + 0.3, 0.11); s.light('pendant', u, 0, LOW + 0.3); }
 }
 
+// Five white glass globes at different heights over the stair landing, which nobody can bump into: the lowest is 7'-7" above it. `top` is the ceiling, above the second floor.
+export function stairGlobes(s, top) {
+  s.rod('brass', 0, 0, top - 0.09, top, 0.76, 40);
+  [3.1, 5.5, 3.9, 6.3, 4.7].forEach((z, i) => { const a = (i * Math.PI * 2) / 5, u = Math.cos(a) * 0.55, v = Math.sin(a) * 0.55; s.rod('brass', u, v, z + 0.3, top - 0.05, 0.018, 8); s.rod('brass', u, v, z + 0.26, z + 0.38, 0.09, 20); s.ball('shade', u, v, z, 0.3); });
+  s.light('globes', 0, 0, 4.7);
+}
+
 // One on each side of the big window, like the ones beside the fireplace, in the middle of what is left of the wall.
 export function diningLamps(B, F, [left, rear, right]) {
   const wall = rear.f + 0.58, w = rear.ops[0], z = 5.5, { glow } = shapes(B, 'furn');
