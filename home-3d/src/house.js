@@ -268,7 +268,8 @@ function shrub(B, x, y, r) {
 
 const notch = (size) => [2.3, COLUMNS - 0.85 * size]; // the porch's side steps are cut this far in, and forward to the corner column
 const treads = (top) => [1, 2].map((k) => top - ((top - PAVER) * k) / 3); // the steps up to the porch have three equal risers
-const ENTRY = { a: 11.93, b: 21.24, y: 58.96 }, DOOR = [13.835, 19.335]; // the front steps' ends, and how far out they reach; and the front door's opening
+const ENTRY = { a: 11.93, b: 21.24, y: 58.96 }; // the front steps' ends, and how far out they reach
+const entryDoor = (P) => P.ext1.flatMap((w) => w.ops).find((o) => o.kind === 'entry');
 const CUTS = [-2, -1, 0, 1, 2].map((k) => (ENTRY.a + ENTRY.b) / 2 + 5.5 * k); // joints cut across the porch's concrete, one in the middle of the front door
 // Exposed aggregate concrete, with joints cut across it at each of `xs` and `ys` that crosses it.
 function poured(B, g, x1, x2, y1, y2, z1, z2, xs = [], ys = []) {
@@ -300,7 +301,7 @@ function yard(B, P, wrap, size) {
     front(cut, cut - 0.06); base(0, cut, 57, side); slab(-0.12, cut - 0.06, 57.12, side - 0.06);
     B.box('site', paving, cut / 2 - 0.03, cut, 52, side, GRADE - 0.3, upper); B.box('site', paving, 0, cut / 2 - 0.03, 52, side, GRADE - 0.3, lower); // side steps, set into the porch between the house and the corner column
   }
-  B.box('f1', 'brick', ...DOOR, 51.6, 52, P.porch - 0.01, -0.08); B.box('f1', 'stone', DOOR[0] - 0.06, DOOR[1] + 0.06, 51.6, 52.14, -0.08, 0.006); // brick under the front door, and its sill
+  const door = entryDoor(P); B.box('f1', 'brick', door.a, door.b, 51.6, 52, P.porch - 0.01, -0.08); B.box('f1', 'stone', door.a - 0.06, door.b + 0.06, 51.6, 52.14, -0.08, 0.006); // brick under the front door, and its sill
   step(57, from, lower); step(57, from - 0.99, upper);
   for (const x of [2.4, 5, 7.6, 10.2, 23, 25.5, 28, 30.5]) shrub(B, x, 58.4, 1.0 + 0.12 * Math.sin(x * 3));
   shrub(B, -6.4, 45, 1.47);
@@ -369,7 +370,7 @@ export function createHouse(materials) {
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
     B.section('canned lights 0', [P.d, P.dz, P.longMud], () => cannedLights0(B, P)); B.section('canned lights', [P.longMud, P.split], () => cannedLights1(B, P)); B.section('garage lights', [P.longMud], () => stripLights(B, P)); B.section('canned lights 2', [P.bath2, P.mech, P.steam], () => cannedLights2(B, P)); vehicles(B, P.garage);
-    B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => B.item('rack', () => firewood(B))); B.section('ball locker', [], () => B.item('locker', () => ballLocker(B))); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
+    B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch, entryDoor(P).a], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => B.item('rack', () => firewood(B))); B.section('ball locker', [], () => B.item('locker', () => ballLocker(B))); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {

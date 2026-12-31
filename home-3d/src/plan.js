@@ -55,6 +55,7 @@ export const OPTIONS = [
   { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
+  { id: 'slimEntry', level: 'all', title: '2 ft wide front doors', at: [16.585, 52, 4.2], from: [16.585, 70, 5] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
   { id: 'studyWall', level: '1', title: 'Wall between the hall and the kids study', at: [20, 24, 2.5], from: [10.5, 26.5, 17] },
@@ -146,7 +147,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor), picture(22.59, 30.17)] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor, o.slimEntry), picture(22.59, 30.17)] },
   ];
 
   const int1 = [

@@ -135,6 +135,23 @@ test('The front steps lead to the door, with 3 ft in front of the door, 6 inches
   }
 });
 
+test('The narrower front doors are 2 ft each, centered on the hall, and a walker gets through them in every style', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { FRONT_DOORS, frontDoor }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('frontdoors.js'), load('doors.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), solid = new Solid();
+  for (const style of Object.values(FRONT_DOORS).flat().map(([id]) => id)) {
+    const wide = frontDoor(style), slim = frontDoor(style, true);
+    if (wide.single) { assert.deepEqual(slim, wide); continue; }
+    assert.ok(Math.abs((slim.a + slim.b) / 2 - (wide.a + wide.b) / 2) < 1e-9 && slim.h === wide.h, style);
+    house.update({ ...defaults(), frontDoor: style, slimEntry: true, walk: true }, 45, 38);
+    const door = house.moving.find(({ at: [x, y], leaves }) => Math.abs(x - 16.585) < 0.01 && y > 51 && leaves.length === 2), [p, q] = door.leaves.map((l) => l.pin.x).sort((a, b) => a - b);
+    assert.ok(Math.abs(q - p - 4.008) < 1e-6 && Math.abs((p + q) / 2 + 28 - 16.585) < 1e-6, `${style}: ${[p, q]}`); // two doors and the joint between them
+    openDoor(door, 1); solid.build(house.groups);
+    for (let y = 54; y > 48; y -= 0.1) assert.ok(solid.free(16.585, y, solid.floor(16.585, y, 0)), `${style} is blocked at ${y.toFixed(1)}`);
+  }
+  for (const x of [14.2, 19]) assert.ok(!solid.free(x, 51.5, 0), `open wall at ${x}`);
+});
+
 test('Merged materials keep their own colors, and furniture in them its smaller hit box', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Builder }, { Solid }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('builder.js'), load('solid.js')]);

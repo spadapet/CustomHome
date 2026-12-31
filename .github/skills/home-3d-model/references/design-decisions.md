@@ -86,7 +86,9 @@ anything under "Removed or rejected".
 - **Front doors:** by default the drawn pair, 6'-8" high under an arched window. The owner's own pick from before is a style: a dark walnut arched pair, six panes over a
   panel, lever with a deadbolt above it, white arched trim, 8 ft at the top of the arch. 14 styles in four groups. The opening is 5'-6" wide. Each
   door of a pair is about 2'-8", so the builder should confirm which door is the
-  required exit. Colors are the shared lists; see Colors.
+  required exit. The owner later asked for an option with 2 ft doors, `slimEntry`, off by default. It is for the pairs only: one 2 ft door would be too narrow. With one of them open there
+  is about 1'-10" to walk through, so both have to open for furniture, and neither can be the required exit by itself.
+  Colors are the shared lists; see Colors.
   The inside is always white to match the trim, whatever the color outside (`halves` in `frontdoors.js`).
 - **Garage doors:** 34 styles in three groups, some without windows. Default is "Plain", as drawn. Wood colors show grain.
 - **Garage side:** pavers from the house to the fence behind the gate, with no grass or shrubs.

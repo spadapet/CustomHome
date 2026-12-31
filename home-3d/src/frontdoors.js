@@ -17,8 +17,11 @@ const SHAPES = [{ spring: 7.35, crown: 8.08, h: 8.13 }, { h: 8.08 }, { h: 8.08, 
 const INSIDE = { entry: 'casing', entryAcross: 'casing', entryShade: 'casingShade' };
 const halves = (mat, d1, d2, draw) => { if (!INSIDE[mat]) return draw(mat, d1, d2); if (d1 < MID) draw(INSIDE[mat], d1, Math.min(d2, MID)); if (d2 > MID) draw(mat, Math.max(d1, MID), d2); };
 
-// The opening for a style. It fits between the hall's side walls with trim on both sides, so the doors can open all the way.
-export const frontDoor = (style) => ({ kind: 'entry', style, a: 13.835, b: 19.335, s: 0, ...SHAPES[Object.values(FRONT_DOORS).findIndex((l) => l.some(([id]) => id === style))] });
+// The opening for a style, centered on the hall. It fits between the hall's side walls with trim on both sides, so the doors can open all the way. `slim` makes each door of a pair 2 ft wide, with an arch over them that is as much flatter as it is narrower. A single door stays as wide as it is.
+export const frontDoor = (style, slim = false) => {
+  const s = { ...SHAPES[Object.values(FRONT_DOORS).findIndex((l) => l.some(([id]) => id === style))] }, wide = 2.75, half = slim && !s.single ? 2 + FRAME + 0.008 : wide;
+  return { kind: 'entry', style, a: 16.585 - half, b: 16.585 + half, s: 0, ...s, ...(s.spring && { spring: s.crown - ((s.crown - s.spring) * half) / wide }) };
+};
 
 // Outlines that follow the top of the opening, `inset` feet in from it.
 function shape({ a, b, h, spring, crown }) {
@@ -89,16 +92,16 @@ export function frontDoors(B, w, o, open) {
   const leaf = (x1, x2, e) => B.hang([e > 0 ? x1 : x2, y(IN)], [e, 0], [0, -1], 90, open, () => {
     const d = parts(B, w, inner, x1, x2, z0), main = e < 0, lock = main ? x1 : x2, wide = x2 - x1, at = (u) => lock - e * u, span = (u1, u2) => [at(u1), at(u2)].sort((i, j) => i - j); // `at` measures from the edge with the handle
     const iron = (p, q, r, u, d1, d2) => d.sides((f) => d.box('bronze', p, q, r, u, ...f(d1, d2)));
-    let long = false;
+    let long = false; const thin = Math.min(1, wide / 2.65); // narrow doors have narrower sides, which leaves more glass
     if (style === 'arched' || style === 'panes' || style === 'transom') {
-      const k = 0.5, z = bar ? 1.95 : 2.1, u = bar ? 1.5 : 1.64, deep = bar ? 0.45 : 0.56, rise = inner.top(x1 + wide / 2, deep) - z;
+      const k = 0.5 * thin, z = bar ? 1.95 : 2.1, u = bar ? 1.5 : 1.64, deep = bar ? 0.45 : 0.56, rise = inner.top(x1 + wide / 2, deep) - z;
       d.stiles(k); d.top(k, deep); d.rail(k, z0, 0.74); d.rail(k, u, z); d.panel(x1 + k, x2 - k, 0.74, u); d.glass(x1 + k, x2 - k, z, deep, 2, [z + rise * 0.345, z + rise * 0.685]);
     } else if (style === 'drawn') {
       const k = wide * 0.15, [p, q, r, t] = [x1 + k, x2 - k, 1, inner.top(x1)], arch = shape({ a: p, b: q, spring: 5.9, crown: 6.2 });
       d.stiles(k); d.rail(k, z0, r); d.slab('entryAcross', [[p, t], [q, t], ...arch.edge(p, q).toReversed()]); d.slab('glass', arch.under(p, q, r), MID - 0.012, MID + 0.012);
       d.slab('entry', arch.under((p + q) / 2 - 0.035, (p + q) / 2 + 0.035, r), IN + 0.03, OUT - 0.03); for (const z of [2.25, 3.5, 4.75]) d.box('entryAcross', p, q, z - 0.035, z + 0.035, IN + 0.034, OUT - 0.034);
     } else if (style === 'tall') {
-      const k = 0.44, z = 0.85, rise = inner.top(x1 + wide / 2, 0.45) - z; d.stiles(k); d.top(k, 0.45); d.rail(k, z0, z); d.glass(x1 + k, x2 - k, z, 0.45, 2, [0.2, 0.4, 0.6, 0.8].map((t) => z + rise * t), 0.04);
+      const k = 0.44 * thin, z = 0.85, rise = inner.top(x1 + wide / 2, 0.45) - z; d.stiles(k); d.top(k, 0.45); d.rail(k, z0, z); d.glass(x1 + k, x2 - k, z, 0.45, 2, [0.2, 0.4, 0.6, 0.8].map((t) => z + rise * t), 0.04);
     } else if (style === 'iron') {
       const k = 0.36; d.stiles(k); d.top(k, 0.36); d.rail(k, z0, 0.7); d.glass(x1 + k, x2 - k, 0.7, 0.36); scrolls(B, w, (x1 + x2) / 2, (wide - 2 * k) / 2, 0.7, (x) => inner.top(x, 0.36));
     } else if (style === 'strapped') {
@@ -111,8 +114,8 @@ export function frontDoors(B, w, o, open) {
       for (const t of [0.25, 0.5, 0.75]) d.box('bronze', p + (q - p) * t - 0.022, p + (q - p) * t + 0.022, r, u, OUT - 0.07, OUT - 0.025); d.box('bronze', p, q, (r + u) / 2 - 0.022, (r + u) / 2 + 0.022, OUT - 0.074, OUT - 0.021);
       const back = (v) => at(wide - v); // measured from the hinges
       for (const z of [1.1, 4.3, 6.85]) { d.sides((f) => d.slab('bronze', [[back(0.03), z + 0.085], [back(1.62), z + 0.06], [back(1.85), z], [back(1.62), z - 0.06], [back(0.03), z - 0.085]], ...f(0, 0.025))); for (const v of [0.2, 0.7, 1.2, 1.6]) iron(back(v) - 0.028, back(v) + 0.028, z - 0.028, z + 0.028, 0.025, 0.045); }
-    } else if (style === 'solid') { const k = 0.46; d.stiles(k); d.top(k, 0.5); d.rail(k, z0, 0.76); d.rail(k, 2.75, 3.25); d.panel(x1 + k, x2 - k, 0.76, 2.75); d.archPanel(x1 + k, x2 - k, 3.25, 0.5); }
-    else if (style === 'panels') { const k = 0.44; d.stiles(k); d.top(k, 0.42); d.rail(k, z0, 0.76); d.rail(k, 2.72, 3.2); d.rail(k, 5.75, 6.15); for (const [r, u] of [[0.76, 2.72], [3.2, 5.75], [6.15, inner.top(0, 0.42)]]) d.panel(x1 + k, x2 - k, r, u); }
+    } else if (style === 'solid') { const k = 0.46 * thin; d.stiles(k); d.top(k, 0.5); d.rail(k, z0, 0.76); d.rail(k, 2.75, 3.25); d.panel(x1 + k, x2 - k, 0.76, 2.75); d.archPanel(x1 + k, x2 - k, 3.25, 0.5); }
+    else if (style === 'panels') { const k = 0.44 * thin; d.stiles(k); d.top(k, 0.42); d.rail(k, z0, 0.76); d.rail(k, 2.72, 3.2); d.rail(k, 5.75, 6.15); for (const [r, u] of [[0.76, 2.72], [3.2, 5.75], [6.15, inner.top(0, 0.42)]]) d.panel(x1 + k, x2 - k, r, u); }
     else if (style === 'slim') { const k = 0.2, z = 0.75, t = inner.top(0, 0.2); long = true; d.stiles(k); d.top(k, 0.2); d.rail(k, z0, z); d.glass(x1 + k, x2 - k, z, 0.2, 2, [1, 2, 3].map((i) => z + ((t - z) * i) / 4), 0.028); }
     else if (style === 'planks' || style === 'modern') {
       const slot = style === 'modern' ? span(0.75, 1.2) : null, t = inner.top(0), n = 8, bh = (t - z0) / n; long = true;
@@ -145,7 +148,7 @@ function scrolls(B, w, m, half, z1, top) {
   const d = w.f + OUT - 0.045, tube = (pts, r = 0.02) => B.add(G, 'matteBlack', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x - CX, z, d - CY))), pts.length * 2, r, 6), true);
   const curl = (x, z, r, e, up, turns = 1.4) => tube(Array.from({ length: 26 }, (_, i) => { const t = i / 25, k = r * (1 - 0.8 * t), g = t * turns * 2 * Math.PI; return [x + e * (r - k * Math.cos(g)), z + up * k * Math.sin(g)]; }));
   for (const u of [-half * 0.5, 0, half * 0.5]) tube([[m + u, z1], [m + u, (z1 + top(m + u)) / 2], [m + u, top(m + u)]], u ? 0.014 : 0.024);
-  for (const e of [-1, 1]) for (const [z, r] of [[1.9, 0.42], [3.95, 0.5], [6, 0.42]]) for (const up of [-1, 1]) {
+  for (const e of [-1, 1]) for (const [z, r] of [[1.9, 0.42], [3.95, 0.5], [6, 0.42]].map(([z, r]) => [z, r * Math.min(1, half / 0.96)])) for (const up of [-1, 1]) {
     curl(m, z + up * 0.12, r, e, up); curl(m + e * half, z + up * 0.55, r * 0.55, -e, -up);
   }
   for (const z of [2.95, 5]) tube([[m - half, z], [m, z], [m + half, z]], 0.016);
