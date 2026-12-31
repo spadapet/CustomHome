@@ -6,7 +6,7 @@ import { defaults } from './house.js';
 import { OPENING, opening as chosen } from './designs.js';
 import { parse } from './arrange.js';
 import { inside, outside } from './flooring.js';
-import { turned } from './plan.js';
+import { FLIGHT0, turned } from './plan.js';
 import { PLACES, Y as COLUMN } from './columns.js';
 import { WELLS } from './wells.js';
 
@@ -145,7 +145,7 @@ function flight([y1, y2], count, from = X0) { return rect(from, y1, from + count
 const arrow = (points, text, at) => { const [[a, b], [x, y]] = points.slice(-2), l = Math.hypot(x - a, y - b), [u, v] = [(x - a) / l, (y - b) / l], w = 0.17, t = 0.45; return path(points, { stroke: INK, 'stroke-width': 1.3 }) + tag('path', { d: `M${n(x)} ${n(y)}L${n(x - u * t - v * w)} ${n(y - v * t + u * w)}L${n(x - u * t + v * w)} ${n(y - v * t - u * w)}Z`, fill: INK }) + words(...at, text, 15, { 'font-weight': 600, 'letter-spacing': 1 }); };
 const well = () => rect(0.92, 21.91, TOP, 31.24, PAPER), landing = () => line(X0, BACK[0], X0, NEAR[1], FAINT), rail = (...at) => line(...at, INK, { 'stroke-width': 2.4 });
 const STAIRS = [
-  () => rect(0.92, BACK[0], X0, BACK[1], PAPER, { stroke: FAINT, 'stroke-dasharray': '5 4' }) + flight(BACK, 8) + arrow([[TOP + 0.3, 24.16], [3, 24.16]], 'UP', [12.7, 24.34]),
+  () => rect(...[0, 2].map((i) => FLIGHT0[i]), X0, BACK[1], PAPER, { stroke: FAINT, 'stroke-dasharray': '5 4' }) + flight(FLIGHT0.slice(2), 7) + rail(FLIGHT0[1], FLIGHT0[2], 0.92, FLIGHT0[2]) + arrow([[TOP + 0.3, 24.16], [3, 24.16]], 'UP', [12.7, 24.34]),
   () => well() + landing() + flight(BACK, 8) + flight(NEAR, 8) + rail(TOP, 26.6, X0, 26.6) + arrow([[10.9, 24.16], [3, 24.16], [3, 28.99], [10.4, 28.99]].slice(0, 2), 'UP', [11.4, 24.34].map((v, i) => (i ? v : 12.35))) + arrow([[10.9, 28.99], [3, 28.99]], 'DN', [12.35, 29.17]) + rail(TOP, BACK[0], X0, BACK[0]) + rail(X0, BACK[0], 0.92, BACK[0]),
   () => well() + landing() + flight(BACK, 8) + flight(NEAR, 7) + rail(X0, 26.57, X0 + 7 * TREAD, 26.57) + arrow([[10.2, 28.99], [2.9, 28.99], [2.9, 24.16], [10.6, 24.16]], 'DN', [12.3, 29.17]) + rail(X0 + 7 * TREAD, 26.57, 11.75, 26.57) + rail(11.75, 26.57, 11.75, BACK[0]),
 ];

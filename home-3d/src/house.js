@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { NICHE, buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, BAND, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET } from './plan.js';
+import { NICHE, buildPlan, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, BAND, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET } from './plan.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
@@ -196,21 +196,23 @@ function middleWall(B, [, c1, c2, x0, b]) {
   B.box('cap0', 'cap', x1, b, c1, c2, CEIL0, CEIL0 + 0.03);
 }
 
-// Landing, walls and handrails of the flights going down. The steps themselves are drawn with the ones going up.
+// Landing and walls of the flights going down. The steps themselves are drawn with the ones going up.
 function basementStairs(B, { rise, run, x0, up, dn, land, nose }) {
   const x1 = 11.58, low = -9 * rise, slope = rise / run, mid = ([a, b]) => (a + b) / 2, p = 'plaster';
   B.beam('f1', p, [x1, mid(up), -0.35], [x0, mid(up), land - rise - 0.35], up[1] - up[0], 0.15); B.beam('f0', p, [x1, mid(dn), -rise - 0.35], [x0, mid(dn), low - 0.35], dn[1] - dn[0], 0.15); // undersides
-  B.box('f0', 'wood', 0.9, x0, 21.91, 31.24, low - 0.12, low); B.box('f0', p, 0.9, x0, 21.91, 31.24, low - 0.9, low - 0.12);
-  B.tread('f0', x0 - 0.3, x0 + nose, 21.91, 26.41, low + 0.004, 25); B.box('f0', 'casing', x0 - 0.05, x0 + 0.01, 21.91, 26.41, low - rise, low - 0.12);
+  B.box('f0', 'wood', 0.9, x0, 21.91, 31.24, low - 0.12, low); B.box('f0', 'wood', 0.92, x0 - 0.25, FLIGHT0[2] - 0.088, 21.91, low - 0.12, low); B.box('f0', p, 0.9, x0, 21.91, 31.24, low - 0.9, low - 0.12);
+  B.tread('f0', x0 - 0.3, x0 + nose, FLIGHT0[2] - 0.09, 26.41, low + 0.004, 25); B.box('f0', 'casing', x0 - 0.05, x0 + 0.01, FLIGHT0[2], 26.41, low - rise, low - 0.12);
   B.box('f0', p, 7.2, 7.6, dn[0], 31.25, FLOOR0, -rise - (x1 - 7.6) * slope - 0.3); // low side of the closet under the stairs
   // A white board under the open ends of the first flight's treads, on the middle wall, and the edge of the first floor above them.
   const board = [[x1 + 0.01, -rise - 0.12], ...under({ rise, run, x0, x1 }), [x0, low], [x1 - (-low - 0.75) / slope, low], [x1 + 0.01, -0.75]]; B.prism('f0', 'casing', board, up[1] - 0.045, up[1]);
   B.box('f1', 'casing', x1 - 0.04, x1 + 0.01, up[1] - 0.045, dn[1], -rise - 0.02, -0.12); B.tread('f1', x1 - nose, x1 + 0.3, up[1] + 0.05, dn[1], 0.004, 33);
   // Thin plates cover the edges of that floor, flush with the walls above and below.
-  B.box('f1', p, 0.92, x1, 21.9, 21.91, CEIL0 - 0.01, -0.005); B.box('f1', p, 0.92, x1 + 0.5, 31.24, 31.26, CEIL0 - 0.01, 0.01); B.box('f1', p, 0.9, 0.942, 21.91, 31.24, low, land - 0.9);
+  B.box('f1', p, 0.92, x1, 21.9, 21.91, CEIL0, -0.005); B.box('f1', p, 0.92, x1 + 0.5, 31.24, 31.26, CEIL0 - 0.01, 0.01); B.box('f1', p, 0.9, 0.942, 21.91, 31.24, low, land - 0.9);
   B.box('f1', p, x1 - 0.03, x1 + 0.005, 21.91, up[1], CEIL0 - 0.01, -0.3); B.box('f1', p, x1 - 0.03, x1 + 0.005, ...dn, CEIL0 - 0.01, -0.12);
-  const rail = (y, wall, a, b) => { B.beam('f0', 'handrail', a, b, 0.13, 0.15); for (const k of [0.08, 0.5, 0.92]) { const [x, , z] = a.map((v, i) => v + (b[i] - v) * k); B.box('f0', 'metal', x - 0.03, x + 0.03, Math.min(y, wall), Math.max(y, wall), z - 0.14, z - 0.08); } };
-  rail(31.02, 31.24, [x1 - 0.1, 31.02, 2.9 - rise * 0.2], [x0 + 0.1, 31.02, low + rise + 2.9]); rail(22.13, 21.91, [x0 + 0.1, 22.13, low + 2.85], [x1 - 0.6, 22.13, FLOOR0 + rise + 2.7]);
+  // The rec room's side of the second flight is open like the first floor's: a low wall cut to the steps, with the treads and the landing over it and a white board under their ends.
+  const [, end, side] = FLIGHT0, steps = Array.from({ length: 7 }, (_, k) => 6 - k).flatMap((i) => [[x0 + (i + 1) * run, -(10 + i) * rise - 0.12], [x0 + i * run, -(10 + i) * rise - 0.12]]), out = steps.map(([x, z]) => [x + 0.01, z]);
+  B.prism('f0', p, [[end, FLOOR0], ...steps, [x0, low - 0.12], [0.92, low - 0.12], [0.92, FLOOR0]], side, 21.91);
+  B.prism('f0', 'casing', [[end + 0.01, FLOOR0], ...out, [x0 + 0.01, low - 0.12], [0.92, low - 0.12], [0.92, low - 0.75], [x0 - run, low - 0.75], [end - 0.75 / slope, FLOOR0]], side - 0.045, side);
 }
 
 function stairs(B) {
@@ -224,7 +226,7 @@ function stairs(B) {
     const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
     if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'casing', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
     B.tread('f0', x - nose, x + run + 0.02, up[1] - 0.09, dn[1], -z, i + 18); B.box('f0', 'casing', x, x + 0.06, up[1], dn[1], -z - rise - 0.02, -z - 0.12); // these reach over the middle wall, to its far side
-    if (i < 7) { const z3 = -(10 + i) * rise; B.tread('f0', x2 - 0.02, x2 + run + nose, 21.91, 26.41, z3, i + 26); B.box('f0', 'casing', x2 + run - 0.05, x2 + run + 0.01, 21.91, 26.41, z3 - rise, z3 - 0.12); }
+    if (i < 7) { const z3 = -(10 + i) * rise; B.tread('f0', x2 - 0.02, x2 + run + nose, FLIGHT0[2] - 0.09, 26.41, z3, i + 26); B.box('f0', 'casing', x2 + run - 0.05, x2 + run + 0.01, FLIGHT0[2], 26.41, z3 - rise, z3 - 0.12); }
   }
   basementStairs(B, { rise, run, x0, up, dn, land, nose });
   B.beam('f1', 'plaster', [x0, (dn[0] + dn[1]) / 2, land - 0.35], [x0 + 7 * run, (dn[0] + dn[1]) / 2, land + 7 * rise - 0.35], dn[1] - dn[0], 0.15);
@@ -254,6 +256,7 @@ function stairs(B) {
   rail([11.5, u, rise], [x0, u, land], { foot: first, past: [0.3, 0.12] }); rail([x0, d, land + rise], [top, d, FLOOR2], { foot: second, past: [0.12, 0] }); // their posts stand side by side on the landing
   rail([11.5, r, rise], [x0, r, land], { foot: first, past: [0.3, 0] }); rail([x0, r, land], [1, r, land]); // living room side, then along the landing to the outside wall
   const down = up[1] + 0.19, at = (x) => [x, down, (x - 11.58) * slope]; rail(at(11.66), at(5.05), { g: 'f0', past: [0.3, 0.3], foot: (x) => (x > 11.58 ? 0 : -(Math.floor((11.58 - x) / run + 0.01) + 1) * rise) }); // beside the first flight down
+  const [, end, side] = FLIGHT0, s = side + 0.1; rail([end - 0.08, s, FLOOR0 + rise], [x0, s, -land], { g: 'f0', past: [0.3, 0], foot: (x) => FLOOR0 + (Math.floor((end - x) / run + 0.01) + 1) * rise }); rail([x0, s, -land], [1, s, -land], { g: 'f0' }); // beside the second flight down, on the rec room's side, and along its landing
   rail([11.7, 22.0, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' }); rail([top, d, FLOOR2], [11.7, d, FLOOR2], { g: 'f2' });
 }
 

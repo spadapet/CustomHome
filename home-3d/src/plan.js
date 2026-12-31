@@ -13,6 +13,7 @@ export const PLATE2 = FLOOR2 + CEIL;
 export const HEEL = 0.51; // how far a roof's face is above the wall's top at the edge of its eaves
 export const FLOOR0 = -FLOOR2; // the basement stairs have as many steps as the ones going up
 export const CEIL0 = FLOOR0 + CEIL;
+export const FLIGHT0 = [0.92, 4.91 + 70 / 12, 21.5, 26.41]; // the second flight down with its landing, as [x1, x2, y1, y2]. It has no wall in the plan on its open side, y1
 export const GRADE = -2;
 export const PORCHES = -0.5, FLUSH = -0.04; // top of both porches as drawn, and of the front one half an inch below the front door's sill, where nobody trips
 export const GARAGE_FLOOR = -1.9;
@@ -105,7 +106,6 @@ function basement(o, d, dz) {
   ], [
     ['y', 32, 32.41, 0.91, 21.83, [door(1.85, 4.51, 'a', 1)]], // in line with the outer wall in front of it
     ...(o.longMud ? [['x', 17.75, 18.17, 32.41, UNDER.x, [bypass(33.7, 38.7)]], ['x', 17.75, 18.17, UNDER.x, 45.5, [], [], UNDER.top]] : [['x', 17.75, 18.17, 32.41, 45.5, [bypass(36.75, 41.75)]]]), // bedroom 5's closet
-    ['x', 21.5, 21.91, 0.92, 11.58],
     ['x', 26.41, 26.74, 4.91, 12.5],
     ['y', 12.1, 12.5, 26.74, 31.24, [door(27.8, 30.47, 'b', 1)]],
     ['x', 31.24, 31.66, 0.92, 12.5],

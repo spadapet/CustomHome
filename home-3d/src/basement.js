@@ -34,7 +34,7 @@ function shell(B, { d, dz, longMud, ext1 }, o) {
       }
       lay(0.4, at, 32.3, y2);
     };
-    left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(45.9, 0.4, 55.5, 8.82);
+    left(0.4, 21.9); left(31.45, 40.25); lay(11.58, 21.9, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(45.9, 0.4, 55.5, 8.82);
     if (longMud) { // lower under the garage's floor
       const { x, y, z } = UNDER, t = 0.04; lay(32.3, 0.4, 45.9, y + t / 2); lay(32.3, y + t / 2, x + t / 2, 21.9); B.box('lids', 'ceiling', x, 45.52, y, 21.85, z, -2.42); B.box('lids', 'ceiling', x, 45.52, y, y + t, -2.42, CEIL0 + 0.02); B.box('lids', 'ceiling', x, x + t, y + t, 21.85, -2.42, CEIL0 + 0.02);
     } else { lay(32.3, 0.4, 45.9, 21.9); B.box('lids', 'ceiling', 44.08, 45.52, 17.9, 21.85, -1.95, CEIL0 + 0.02); } // under the mud room's garage steps, from inside the closet's front wall

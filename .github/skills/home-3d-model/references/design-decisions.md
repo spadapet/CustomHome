@@ -362,6 +362,8 @@ grids and the tall master bath window.
   no level trim across them, only boards that slope with the steps, no lines or bands between the floors,
   no baseboard past the rail upstairs, and the top riser painted like the others.
   The wall between the two flights down was cut to the steps of the first one, and he had the railing there slope down with them instead of running level.
+  Later he drew the same on the wall between the lower basement flight and the rec room: cut to the steps and the landing, with a metal rail on it like the living room side above.
+  No wall handrail where the flight has a metal rail on its other side, he said. Every flight has one now, so there are no wall handrails; don't suggest or add any.
 
 ## Other rooms
 
@@ -525,10 +527,10 @@ the separate vertical wood trim checkbox.
 
 ## Not settled
 
-- Suggested to the owner, no answer: a wall handrail on
-  the upper stairs, updating the room notes to match these appliances, evening
+- Suggested to the owner, no answer: updating the room notes to match these appliances, evening
   out light on the shaded sides.
 - `docs/page-notes/flooring.md` says 7" boards; the model uses 7.5".
+- For the engineer: whether the wall beside the lower basement flight held up the first floor. It is now cut down to the steps, so the floor's edge there may need a beam.
 - For the architect or builder: the rear low roofs are about 2:12, the least that is usual for shingles. A concrete deck needs structural design,
   waterproofing and drainage. Basement posts are drawn but not modeled.
 - The front pair is 6'-8" as drawn; the owner's rule is 8 ft doors. The other front door styles are 8 ft.

@@ -32,7 +32,7 @@ Check the source when a number matters; it wins over this page.
 These have their own coordinates. Check them after moving a wall:
 
 - `roofs.js`: the upper roof's blocks (`MAIN`, `MIDDLE`, `WING`) and the low roofs
-- `house.js`: floor slabs and tile, lawn, porch and stairs
+- `house.js`: floor slabs and tile, lawn, porch and stairs. The low wall beside the second flight down is part of the stairs, not of `P.int0`, so light and views pass over it; `FLIGHT0` is that flight's outline
 - `kitchen.js`: the openings in its cabinet runs. All of it is slid by `slide`
   (`-m`), so its numbers are 0.5 ft more than the real ones.
 - `gutters.js`: the eaves

@@ -4,7 +4,7 @@ import { Builder, CX, CY } from './builder.js';
 import { createHouse, defaults } from './house.js';
 import { coverage } from './coverage.js';
 import { flooring, inside, outside, strips } from './flooring.js';
-import { FLOOR2, turned } from './plan.js';
+import { FLIGHT0, FLOOR2, turned } from './plan.js';
 import { record } from './record.mjs';
 
 // The rooms of the basement, first floor and second floor, in the order of the plan's labels.
@@ -18,7 +18,7 @@ const MORE = [[], [['Guest toilet room', 30.5, 32, 'Guest bath']], [['Master toi
 // Better places than the label to measure a room from, clear of an entry or a wide opening.
 const from = ({ d }) => ({ 'Guest room': [30.5, 45], 'Dining area': [23 - d, -2] });
 // Lines that part rooms with no wall between them, as [x1, x2, y1, y2]. Those around the dining area move with it.
-const partsOf = ({ d }) => [[[11.58, 11.58, 21.91, 26.41], [17.08 - d, 31.1 - d, 0.91, 0.91]], [[17.08 - d, 17.08 - d, 0.9, 21.84], [17.08 - d, 19.6, 19.34, 19.34], [0.9, 17.08 - d, 21.84, 21.84], [27.17 - d, 27.17 - d, 0.91, 19.4], [27.17 - d, 31.1 - d, 0.91, 0.91]], [[17.34, 17.34, 17.9, 37.1]]];
+const partsOf = ({ d }) => [[[FLIGHT0[1], FLIGHT0[1], ...FLIGHT0.slice(2)], [0.9, FLIGHT0[1], FLIGHT0[2], FLIGHT0[2]], [17.08 - d, 31.1 - d, 0.91, 0.91]], [[17.08 - d, 17.08 - d, 0.9, 21.84], [17.08 - d, 19.6, 19.34, 19.34], [0.9, 17.08 - d, 21.84, 21.84], [27.17 - d, 27.17 - d, 0.91, 19.4], [27.17 - d, 31.1 - d, 0.91, 0.91]], [[17.34, 17.34, 17.9, 37.1]]];
 const EPS = 1e-6, JOIN = 0.03; // walls that meet can stop a hair apart
 
 // Fills each room from its label. Doorways count as wall, so that a room ends at its doors.

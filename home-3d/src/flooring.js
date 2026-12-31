@@ -1,5 +1,5 @@
 import { CX, CY } from './builder.js';
-import { STUD, turned } from './plan.js';
+import { FLIGHT0, STUD, turned } from './plan.js';
 
 // Plan rectangles of an outer and an inner wall, as [x1, x2, y1, y2]. `j` makes them longer at both ends.
 export const outside = ({ side, f, a, b }, j = 0) => ({ N: [f, f + STUD, a - j, b + j], S: [f - STUD, f, a - j, b + j], E: [a - j, b + j, f, f + STUD], W: [a - j, b + j, f - STUD, f] })[side];
@@ -11,7 +11,7 @@ export const strips = ({ pin, degrees, wall: [, c1, c2, a, b, ops] }, gaps) => {
 };
 
 // The basement's stairs, which stand where its vinyl is drawn. The other floors are open there.
-const STEPS = [[0.9, 11.58, 21.91, 26.41], [0.9, 7.6, 26.41, 31.24]];
+const STEPS = [FLIGHT0, [0.9, 7.6, 26.41, 31.24]];
 
 // Tops of the boxes in the meshes with these names, as plan rectangles.
 function tops(group, test) {

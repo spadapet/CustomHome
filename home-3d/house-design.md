@@ -114,7 +114,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Hardwood | 3188 sq ft |
 | Bathroom tile | 420 sq ft |
 | Other tile | 181 sq ft |
-| Luxury vinyl in the basement | 1485 sq ft |
+| Luxury vinyl in the basement | 1489 sq ft |
 
 <!-- /data -->
 
@@ -290,7 +290,7 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 
 | Room | Name on the plan | A point in it (x, y) | Clear width (x) | Clear depth (y) | Area | Printed size |
 | --- | --- | --- | --- | --- | --- | --- |
-| Rec room | REC ROOM | 23, 13 | 31'-1" | 39'-1 1/2" | 1048 sq ft | 31'-1" x 39'-2" |
+| Rec room | REC ROOM | 23, 13 | 31'-1" | 39'-1 1/2" | 1052 sq ft | 31'-1" x 39'-2" |
 | Game area | GAME AREA | 23, 0.6 | 13'-11 1/2" | 5'-0" | 70 sq ft | 14'-0" wide |
 | Bedroom 5 | BEDROOM 5 | 38.9, 12 | 13'-1" | 16'-10" | 292 sq ft | 13'-1" x 16'-10" |
 | Bedroom 5 closet | CLOSET | 38.9, 20 | 13'-1" | 3'-8" | 48 sq ft | 13'-1" x 3'-8" |
@@ -343,12 +343,11 @@ above it, and each floor's wall has its part of the hole.
 | 0W12 | 0.34 to 32.58 | 51.08 to 51.66 | outer, faces the front; concrete, no brick |
 | 0i1 | 32 to 32.41 | 0.91 to 21.83 |  |
 | 0i2 | 32.41 to 45.5 | 17.75 to 18.17 |  |
-| 0i3 | 0.92 to 11.58 | 21.5 to 21.91 |  |
-| 0i4 | 4.91 to 12.5 | 26.41 to 26.74 |  |
-| 0i5 | 12.1 to 12.5 | 26.74 to 31.24 |  |
-| 0i6 | 0.92 to 12.5 | 31.24 to 31.66 |  |
-| 0i7 | 7.1 to 7.5 | 31.66 to 40.05 |  |
-| 0i8 | 0.92 to 32 | 40.05 to 40.46 |  |
+| 0i3 | 4.91 to 12.5 | 26.41 to 26.74 |  |
+| 0i4 | 12.1 to 12.5 | 26.74 to 31.24 |  |
+| 0i5 | 0.92 to 12.5 | 31.24 to 31.66 |  |
+| 0i6 | 7.1 to 7.5 | 31.66 to 40.05 |  |
+| 0i7 | 0.92 to 32 | 40.05 to 40.46 |  |
 
 ### First floor
 
@@ -469,9 +468,9 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 0S7 | window | y 3.26 to 7.27 | 4'-0" | 3.5 | 8 | 2 side by side; cranks open: 1 and 2 |
 | 0i1 | door | y 1.85 to 4.51 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 0i2 | two sliding doors that pass each other | x 36.75 to 41.75 | 5'-0" | 0 | 8 |  |
-| 0i5 | door | y 27.8 to 30.47 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
-| 0i7 | door | y 34.2 to 36.87 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
-| 0i8 | door | x 12.31 to 15.31 | 3'-0" | 0 | 8 | hinge at the left end; opens toward the front |
+| 0i4 | door | y 27.8 to 30.47 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
+| 0i6 | door | y 34.2 to 36.87 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
+| 0i7 | door | x 12.31 to 15.31 | 3'-0" | 0 | 8 | hinge at the left end; opens toward the front |
 
 ### First floor
 
@@ -700,13 +699,15 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - The landing is x 0.9 to 4.91, along the left wall, across both flights. The stair window is high above it.
 - The upper flight is at y 26.74 to 31.24 and goes up to the right, to about x 10.74.
 - Solid hardwood treads that stand out 1" past the open sides, on white risers, in the flights down as well as up. White boards cover the ends of the steps on the
-  four open sides: cut to the treads above, and sloped below, 9" under the line of the steps on the living room side and on the first flight down,
+  five open sides: cut to the treads above, and sloped below, 9" under the line of the steps on the living room side and on the two flights down,
   and 5 1/2" on the other two. The one on the living room side goes on along the edge of the landing, 9" tall and level, and the baseboard runs into its low end.
   The first flight down ends on top of the wall between the basement flights, and its board is on that wall's far side.
 - Railing: black posts standing on the treads, seven thin horizontal bars and a wood handrail 3 ft up, on both
   sides of the lower flight, down the open side of the first flight to the basement, and around the opening upstairs.
   The one going down slopes with the steps and has three posts, the top one on the first floor.
   At the bottom the handrails end about 3" past the middle of their last post.
+- The second flight down, x 4.91 to 10.74, is open to the rec room like the lower flight above it: the wall there, y 21.5 to 21.91, is cut to the steps and the landing, whose treads reach over it,
+  with the same board, and a railing at y 21.6 that goes on level along the landing to the outside wall. No flight has a handrail on a wall.
 - The basement stairs are right below, with the same number of steps. The space under them is a closet.
   The wall between their two flights is cut to the steps of the first one; above, it is open up to the underside of the flight going up.
 
@@ -2015,7 +2016,6 @@ For the owner:
 - The stair window is drawn far above the landing. `stairWindow` lowers it.
 - Towel rings by the sinks, like the powder room's, in the upstairs and basement baths.
 - Whether lights and mirrors should turn from brass to bronze.
-- A wall handrail on the upper stairs.
 - Whether the heating equipment and the room to service it fit the mechanical room, which is 4'-0" deep, the laundry dryer vent's longer way out from the rear wall, and the way out for the guest closet's dryer duct.
 - Cubbies: five of 16", as his comment asks. That leaves about 7 1/2" beside the jacket rod's corner, so the last 17" of the rod are reached by sliding the jackets. Four cubbies of 17 3/4" would leave 18".
 - Where his comments and "Custom home" say different things: see section 27.
@@ -2023,7 +2023,7 @@ For the owner:
 For the architect, engineer, builder or city:
 
 - Zone, height limit, setbacks and side yards. Lot coverage is slightly over the limits as drawn (section 13).
-- Basement posts and beams, and what carries the ceiling at the high windows, which stand in raised pockets of it.
+- Basement posts and beams, what carries the first floor's edge over the open side of the lower basement flight, and what carries the ceiling at the high windows, which stand in raised pockets of it.
 - The rear low roofs' slope (about 2:12) needs special care under shingles.
 - A concrete deck over the garage needs its own structure, waterproofing and drainage.
 - Window wells and ways out of the basement. Which door of the front pair is the required exit.
