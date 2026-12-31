@@ -39,6 +39,16 @@ test('The lights outside are lamps too, and the floodlights shine down and away 
   }
 });
 
+test('The porch lanterns reach the wall and door behind them, and cast no shadow of their own frames', options, async () => {
+  const { createHouse, defaults } = await load('house.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { litLamps, shell } = await load('lighting.js');
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new MeshBasicMaterial()) })); house.update({ ...defaults(), lightStyle: 'lantern' }, 53, 38);
+  const porch = litLamps(house.lights).filter(l => l.room === 'litOutside' && l.at[1] > 54 && l.at[0] < 30); assert.equal(porch.length, 2);
+  for (const { at: [, y], back } of porch) assert.ok(y - back < 51.6, 'to the front wall');
+  const frames = Object.values(house.groups).flatMap(g => g.children).filter(m => m.name.startsWith('porch columns') && /etal$/.test(m.name)).map(m => m.name); assert.deepEqual(frames, ['porch columns: lampMetal']);
+  const boxes = shell(house.plan), inside = (x, y, floor) => boxes.slice(floor * 3, floor * 3 + 3).some(([a, b, c, d]) => x > a && x < c && y > b && y < d);
+  for (const [x, y, floor, indoors] of [[16.6, 51, 0, true], [16.6, 52, 0, false], [48, 46, 0, true], [48, 47, 0, false], [23, -4, 0, true], [8, -1, 0, false], [48, 32, 1, true], [48, 40, 1, false], [48, 5, 1, false], [16, 1, 1, true]]) assert.equal(inside(x, y, floor), indoors, `${x}, ${y} on floor ${floor + 1}`);
+});
+
 test('A lamp shines through doors and windows on the squares around it, but not through walls', options, async () => {
   const { buildPlan } = await load('plan.js'), { defaults } = await load('house.js'), { Bounce, LISTS, reachable } = await load('lighting.js');
   const room = new Bounce(), { ext0, int0, ext1, int1, ext2, int2, angled } = buildPlan(defaults()), first = room.air(ext1, int1, true), second = room.air(ext2, int2, true, true, angled), below = room.air(ext0, int0, true, true), shines = (x, y, type = 1, air = first) => {

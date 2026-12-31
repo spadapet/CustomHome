@@ -380,7 +380,7 @@ export function createHouse(materials) {
       hipped(B, [37.97, 56.47], 11.5 - P.push, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
     B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o);
-    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), o.numberPlace === 'column', (x, y, face) => columnNumber(B, x, y, face, size), P.porch);
+    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z, 1, 1, 6), o.numberPlace === 'column', (x, y, face) => columnNumber(B, x, y, face, size), P.porch);
     B.section('garage roof', [o.roofing, o.deck, o.lightStyle, P.garage.doors], () => {
       // The garage roof reaches a foot past the garage doors, like the other low roofs.
       shed(B, [32.9, 56.51], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B, P.over.back);

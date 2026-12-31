@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CX, CY, lathed, roundedBox, toWorld } from './builder.js';
-import { CEIL, CEIL0, FLOOR0, FLOOR2, UNDER } from './plan.js';
+import { CEIL, CEIL0, FLOOR0, FLOOR2, PANE, UNDER } from './plan.js';
 
 // The lighting test: the sun, the sky and every reflection of them are off, and only the lamps the house really has give light.
 // Each lamp's light and shadows are worked out in the materials' own shaders, so any number of them can be on. The strengths are real
@@ -55,7 +55,7 @@ const LAMPS = {
   under: { kind: 'litUnder', bar: true, lm: 220, near: 0.06, glow: 0.2, soft: 0.02 }, hood: { kind: 'litUnder', bar: true, lm: 200, near: 0.06, glow: 0.2, soft: 0.02 },
   can: { kind: 'litCan', lm: 750, near: 0.08, glow: 0.35, soft: 0.02 },
   // Outside. A floodlight's lumens are for each of its two heads, and the tall light that shines up and down has two lamps. Each `pair` is counted as one light.
-  lantern: { kind: 'litWall', outside: true, fixed: true, lm: 800, glow: 0.8, soft: 0.3 }, smallLantern: { kind: 'litWall', outside: true, fixed: true, lm: 450, glow: 0.6, soft: 0.2 }, barnLight: { kind: 'litWall', outside: true, fixed: true, lm: 800, glow: 0.3, soft: 0.05 },
+  lantern: { kind: 'litWall', outside: true, fixed: true, lm: 800, glow: 0.8, soft: 1 }, smallLantern: { kind: 'litWall', outside: true, fixed: true, lm: 450, glow: 0.6, soft: 0.6 }, barnLight: { kind: 'litWall', outside: true, fixed: true, lm: 800, glow: 0.3, soft: 0.05 },
   upDown: { kind: 'litWall', pair: true, outside: true, fixed: true, wide: true, lm: 400, glow: 0.3, soft: 0.03 }, flood: { kind: 'litFlood', pair: true, outside: true, fixed: true, wide: true, lm: 1300, near: 0.06, glow: 0.3, soft: 0.03 },
 };
 
@@ -118,10 +118,16 @@ const toward = (aim) => { const r = new THREE.Vector3().crossVectors(aim, new TH
 export const LISTS = { x: -35, y: -45, step: 0.5, w: 260, h: 252 }, TURN = 720, WELL = [0, 21.4, 12, 31.8];
 const CELLAR = [[0, 0, 32.6, 52], [15, -6, 32, 1], [32, 0, 46.2, 22.5], [46, 0, 55.8, 9]];
 
+// The outline of the lower floors, then the second floor's, along the middle of the outside walls. Outside of it everything is drawn `DARK` times as bright, from wherever it is seen, with faint moonlight and some light that comes back from the ground and walls.
+export function shell({ ext1, ext2 }) {
+  const [left, rear, d1, dRear, d2, , right, garage, side, front] = ext1.map((w) => w.f), [, , mid, back, , over] = ext2.map((w) => w.f), e = -PANE;
+  return [[left + e, rear + e, side - e, front - e], [side - 1, rear + e, right - e, garage - e], [d1 + e, dRear + e, d2 - e, rear + 1], [left + e, rear + e, side - e, front - e], [side - 1, back + e, right - e, over - e], [side - 1, rear + e, mid - e, back + 1]];
+}
+const DARK = 5, MOON = new THREE.Vector3(0.15, 0.16, 0.19);
 const box = ([a, b, c, d]) => `step(${(a - CX).toFixed(2)}, at.x) * step(at.x, ${(c - CX).toFixed(2)}) * step(${(b - CY).toFixed(2)}, at.z) * step(at.z, ${(d - CY).toFixed(2)})`;
 const HEAD = /* glsl */`
 uniform highp sampler2D uLamps; uniform highp sampler2D uBounce; uniform highp sampler2DShadow uShadows;
-uniform highp usampler2D uCells; uniform highp usampler2D uLists; uniform vec2 uAtlas; uniform vec3 uWarm; uniform vec4 uPlan; uniform float uGlows; uniform float uFlat; uniform float uMirror; uniform float uLong; uniform vec3 uMoon;
+uniform highp usampler2D uCells; uniform highp usampler2D uLists; uniform vec2 uAtlas; uniform vec3 uWarm; uniform vec4 uPlan; uniform float uGlows; uniform float uFlat; uniform float uMirror; uniform float uLong; uniform vec3 uMoon; uniform float uDark; uniform vec4 uShell[6];
 float lampSeen(vec2 cell, float size, vec2 at, float along, float near) {
   if (along < near) return 1.0;
   vec2 p = cell + clamp(at * 0.5 + 0.5, 2.0 / size, 1.0 - 2.0 / size) * size; float z = ${FAR}.0 * (along - near) / (along * (${FAR}.0 - near)), s = 0.0;
@@ -132,14 +138,15 @@ float lampSeen(vec2 cell, float size, vec2 at, float along, float near) {
 const BODY = /* glsl */`
 {
   vec3 kept = reflectedLight.indirectSpecular; reflectedLight = ReflectedLight(vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
-  vec3 at = (-vViewPosition - viewMatrix[3].xyz) * mat3(viewMatrix), n = normalize(normal * mat3(viewMatrix)); float glows = 0.0;
-  float upper = step(${SPLITS[1].toFixed(2)}, at.y), garage = (1.0 - upper) * max(${GARAGE.map(box)}, mix(${NOOK.map(box).join(', ')}, uLong)) * step(-2.0, at.y) + (1.0 - upper) * (1.0 - uLong) * ${box([44.2, 18.1, 46.199, 22.399])} * step(-1.22, at.y); // and its steps
+  vec3 at = (-vViewPosition - viewMatrix[3].xyz) * mat3(viewMatrix), n = normalize(normal * mat3(viewMatrix)); float glows = 0.0, fill = 0.0;
+  vec2 by = at.xz + n.xz * 0.25; float open = 1.0, upper = step(${SPLITS[1].toFixed(2)}, at.y); if (at.y < ${(FLOOR2 + CEIL + 0.3).toFixed(2)}) for (int i = 0; i < 3; i++) { vec4 r = uShell[i + 3 * int(upper)]; if (all(greaterThan(by, r.xy)) && all(lessThan(by, r.zw))) open = 0.0; } vec3 warm = uWarm * mix(1.0, uDark, open); // outside, where eyes are used to the dark
+  float garage = (1.0 - upper) * max(${GARAGE.map(box)}, mix(${NOOK.map(box).join(', ')}, uLong)) * step(-2.0, at.y) + (1.0 - upper) * (1.0 - uLong) * ${box([44.2, 18.1, 46.199, 22.399])} * step(-1.22, at.y); // and its steps
   float floorAt = min(1.0, garage) + (1.0 - min(1.0, garage)) * (upper + step(${SPLITS[0].toFixed(2)}, at.y));
   ivec2 cell = ivec2(floor((at.xz + n.xz * 0.05 - vec2(${LISTS.x - CX}, ${LISTS.y - CY})) * ${1 / LISTS.step}.0)); uint list = cell.x < 0 || cell.y < 0 || cell.x >= ${LISTS.w} || cell.y >= ${LISTS.h} ? 0u : texelFetch(uCells, cell + ivec2(0, int(floorAt) * ${LISTS.h}), 0).r;
   for (int e = int(list >> 8), last = e + int(list & 255u); e < last; e++) {
     int i = int(texelFetch(uLists, ivec2(e & 1023, e >> 10), 0).r);
     vec4 a = texelFetch(uLamps, ivec2(0, i), 0), b = texelFetch(uLamps, ivec2(1, i), 0); vec3 q = at - a.xyz; float far2 = dot(q, q); if (far2 > b.y * b.y || (b.y < ${REACH}.0 && at.y > ${(FLOOR2 + CEIL + 0.3).toFixed(2)})) continue;
-    vec4 c = texelFetch(uLamps, ivec2(2, i), 0), d = texelFetch(uLamps, ivec2(3, i), 0); bool aimed = a.w > 2.8; vec3 bar = aimed ? vec3(0.0) : c.xyz, aim = aimed ? c.xyz : vec3(0.0, -1.0, 0.0);
+    vec4 c = texelFetch(uLamps, ivec2(2, i), 0), d = texelFetch(uLamps, ivec2(3, i), 0); bool aimed = a.w > 2.8, yard = b.y > ${RANGE}.5; if (yard) fill += b.x * (1.0 - smoothstep(b.y * 0.5, b.y, sqrt(far2))) / (far2 + 30.0); vec3 bar = aimed ? vec3(0.0) : c.xyz, aim = aimed ? c.xyz : vec3(0.0, -1.0, 0.0);
     if (uGlows > 0.0 && far2 < 16.0) glows = max(glows, 1.0 - smoothstep(b.z * 0.85, b.z, distance(q, bar * clamp(dot(q, bar) / max(dot(bar, bar), 1e-6), -1.0, 1.0))));
     int points = a.w > 1.5 && !aimed ? 3 : 1; if (points == 1 && dot(n, q) >= 0.0) continue; if (a.w != 1.0 && dot(q, aim) <= 0.0) continue;
     vec3 s = q + n * (0.03 + 0.013 * sqrt(far2)); float seen;
@@ -151,11 +158,11 @@ const BODY = /* glsl */`
       seen = lampSeen(d.xy + vec2(face * d.z, 0.0), d.z, uv / (along * d.w), along, c.w);
     } else if (aimed) { float along = max(dot(s, aim), 1e-3); vec3 r = normalize(vec3(-aim.z, 0.0, aim.x)); vec2 uv = vec2(dot(s, r), dot(s, cross(r, aim))) / (along * d.w); seen = lampSeen(d.xy, d.z, uv, along, c.w) * (1.0 - smoothstep(0.94, 0.99, max(abs(uv.x), abs(uv.y)))) ;
     } else { float along = max(-s.y, 1e-3); vec2 uv = vec2(s.x, -s.z) / (along * d.w); seen = lampSeen(d.xy, d.z, uv, along, c.w) * (1.0 - smoothstep(a.w > 2.2 ? 0.45 : 0.88, 0.99, max(abs(uv.x), abs(uv.y)))); }
-    if (b.y > ${RANGE}.5) seen *= 1.0 - smoothstep(b.y * 0.6, b.y, sqrt(far2)); if (seen < 0.004) continue;
+    if (yard) seen *= 1.0 - smoothstep(b.y * 0.6, b.y, sqrt(far2)); if (seen < 0.004) continue;
     for (int k = 0; k < points; k++) {
       vec3 l = (points == 3 ? bar * (float(k) - 1.0) * 0.67 : vec3(0.0)) - q; float d2 = dot(l, l); l /= sqrt(d2); if (dot(n, l) <= 0.0) continue;
-      float across = -dot(l, aim), power = aimed ? across * smoothstep(0.36, 0.52, across) : a.w == 1.0 ? 0.6 + 1.2 * l.y * l.y : a.w > 1.5 ? max(l.y, 0.0) : l.y * l.y * l.y * smoothstep(0.55, 0.7, l.y);
-      IncidentLight lamp; lamp.color = uWarm * (b.x * power * seen / (d2 + b.w)); lamp.direction = normalize(mat3(viewMatrix) * l); lamp.visible = true;
+      float across = -dot(l, aim), power = aimed ? across * smoothstep(0.36, 0.52, across) : a.w == 1.0 ? (yard ? 1.0 - 0.6 * smoothstep(0.5, 0.95, -l.y) - 0.3 * smoothstep(0.8, 0.98, l.y) : 0.6 + 1.2 * l.y * l.y) : a.w > 1.5 ? max(l.y, 0.0) : l.y * l.y * l.y * smoothstep(0.55, 0.7, l.y);
+      IncidentLight lamp; lamp.color = warm * (b.x * power * seen / (d2 + b.w)); lamp.direction = normalize(mat3(viewMatrix) * l); lamp.visible = true;
       RE_Direct(lamp, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
     }
   }
@@ -163,7 +170,7 @@ const BODY = /* glsl */`
   float level = max(step(up, ${SPLITS[0].toFixed(2)}) + step(-0.4, up) * step(up, 9.15) + upper * step(up, ${(FLOOR2 + CEIL + 0.1).toFixed(2)}), max(stairs, min(1.0, garage) * step(up, 9.15))) * step(${(FLOOR0 - 0.1).toFixed(2)}, up);
   vec2 spot = clamp((at.xz + n.xz * 0.55 - uPlan.xy) / uPlan.zw, 0.0, 1.0) / vec2(1.0, 3.0), next = vec2(0.0, 1.0 / 3.0); float share = mix(floorAt, smoothstep(-6.0, 0.0, up) + smoothstep(6.0, 13.0, up), stairs), low = min(floor(share), 1.0);
   vec3 around = uWarm * (level * mix(texture2D(uBounce, spot + next * low).r, texture2D(uBounce, spot + next * (low + 1.0)).r, share - low) * (1.0 - 0.12 * abs(n.y)));
-  around += uMoon * (0.7 + 0.3 * n.y); reflectedLight.indirectDiffuse = around * BRDF_Lambert(material.diffuseContribution); reflectedLight.indirectSpecular = mix(around * RECIPROCAL_PI * material.specularColorBlended, kept, uMirror);
+  around += mix(uMoon, vec3(${MOON.toArray()}), open) * (0.7 + 0.3 * n.y) + warm * (0.3 * fill * open); reflectedLight.indirectDiffuse = around * BRDF_Lambert(material.diffuseContribution); reflectedLight.indirectSpecular = mix(around * RECIPROCAL_PI * material.specularColorBlended, kept, uMirror);
   totalEmissiveRadiance = totalEmissiveRadiance * uGlows * glows + diffuseColor.rgb * uFlat;
 }
 `;
@@ -172,7 +179,7 @@ export function createLighting(materials) {
   const texture = (w, h, format, type, filter) => Object.assign(new THREE.DataTexture(type === THREE.FloatType ? new Float32Array(w * h * 4) : new Uint16Array(w * h), w, h, format, type), { magFilter: filter, minFilter: filter });
   const whole = (data, w, type, internalFormat) => Object.assign(new THREE.DataTexture(data, w, data.length / w, THREE.RedIntegerFormat, type), { internalFormat, needsUpdate: true, unpackAlignment: 1 });
   const lamps = texture(4, MOST, THREE.RGBAFormat, THREE.FloatType, THREE.NearestFilter), room = new Bounce();
-  const bounce = texture(room.w, room.h * 3, THREE.RedFormat, THREE.HalfFloatType, THREE.LinearFilter), cells = whole(new Uint32Array(LISTS.w * LISTS.h * 3), LISTS.w, THREE.UnsignedIntType, 'R32UI'), shared = { uLamps: { value: lamps }, uBounce: { value: bounce }, uShadows: { value: null }, uCells: { value: cells }, uLists: { value: null }, uAtlas: { value: new THREE.Vector2(1, 1) }, uWarm: { value: WARM.clone() }, uMoon: { value: new THREE.Vector3() }, uLong: { value: 0 }, uPlan: { value: new THREE.Vector4(room.x - CX, room.y - CY, room.w * room.step, room.h * room.step) } };
+  const bounce = texture(room.w, room.h * 3, THREE.RedFormat, THREE.HalfFloatType, THREE.LinearFilter), cells = whole(new Uint32Array(LISTS.w * LISTS.h * 3), LISTS.w, THREE.UnsignedIntType, 'R32UI'), shared = { uLamps: { value: lamps }, uBounce: { value: bounce }, uShadows: { value: null }, uCells: { value: cells }, uLists: { value: null }, uAtlas: { value: new THREE.Vector2(1, 1) }, uWarm: { value: WARM.clone() }, uMoon: { value: new THREE.Vector3() }, uDark: { value: 1 }, uShell: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, uLong: { value: 0 }, uPlan: { value: new THREE.Vector4(room.x - CX, room.y - CY, room.w * room.step, room.h * room.step) } };
   const u = { on: false, count: 0, left: Infinity, behind: false }, hooked = new Set(), sky = materials.mirror.envMap, mirror = { value: 0 }, off = { value: 0 };
 
   // Adds the lamps to a material's shader. While the test is off, the shader is the one it always had.
@@ -193,7 +200,7 @@ export function createLighting(materials) {
 
   // Everything that can cast a shadow. The `outer` things do so only for the lights outside.
   function* casters(outer) {
-    const { f0, furn0, f1, furn, f2, furn2, lids, ground, site, base, roof, roofLow } = house.groups, solid = (m) => m.isMesh && !m.material.transparent && !/: (lamp|shade|crystal|glow|fireGlow|flame)$/.test(m.name);
+    const { f0, furn0, f1, furn, f2, furn2, lids, ground, site, base, roof, roofLow } = house.groups, solid = (m) => m.isMesh && !m.material.transparent && !/: (lamp|lampMetal|shade|crystal|glow|fireGlow|flame)$/.test(m.name);
     for (const g of outer ? [ground, site, base, roof, roofLow] : furnished ? [f0, f1, f2, lids, furn0, furn, furn2] : [f0, f1, f2, lids]) for (const m of g.children) if (solid(m)) yield m;
   }
   const reach = (m) => { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); return sphere.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); };
@@ -231,13 +238,13 @@ export function createLighting(materials) {
   // Sets what is lit, from the panel's choices, on the floors that are in view. Returns whether the test was turned on or off.
   u.show = (on, choices, home, furniture, open, floors = [0, 1, 2], from = 'above') => {
     const turned = on !== u.on; u.on = on; u.from = from; if (turned) { for (const m of hooked) m.needsUpdate = true; for (const k of ['glow', 'fireGlow', 'flame']) materials[k].visible = !on; } if (!on) { u.count = 0; return turned; }
-    house = home; furnished = furniture; shared.uLong.value = +house.plan.longMud;
+    house = home; furnished = furniture; shared.uLong.value = +house.plan.longMud; shell(house.plan).forEach(([a, b, c, d], i) => shared.uShell.value[i].set(a - CX, b - CY, c - CX, d - CY));
     const found = litLamps(house.lights).slice(0, MOST), now = JSON.stringify(found);
     if (now !== key) {
-      key = now; known = new Map(); all = found.map(({ name, at: [x, y, z], half = [0, 0], lm, room, floor, floors, out, aim, near = LAMPS[name].near }) => {
+      key = now; known = new Map(); all = found.map(({ name, at: [x, y, z], half = [0, 0], lm, room, floor, floors, out, back, aim, near = LAMPS[name].near }) => {
         const t = LAMPS[name], long = 2 * Math.hypot(...half), type = aim ? 3 : t.bar ? 2 : name === 'can' ? 0 : 1, total = (lm ?? t.lm) * (t.bar ? long : 1);
         aim &&= new THREE.Vector3(aim[0], aim[2], aim[1]).normalize();
-        return { ...t, name, near, out, aim, range: t.outside ? REACH : RANGE, sides: type === 1 ? FACES : [aim ? toward(aim) : DOWN], type, total, x, y, room, floor, floors, at: new THREE.Vector3(x - CX, z, y - CY), half, power: total * [0.637, 1 / 12.57, 1 / (3 * Math.PI), 0.36][type], stale: type === 1 ? 63 : 1, ready: false, waited: 0 };
+        return { ...t, name, near, out, back, aim, range: t.outside ? REACH : RANGE, sides: type === 1 ? FACES : [aim ? toward(aim) : DOWN], type, total, x, y, room, floor, floors, at: new THREE.Vector3(x - CX, z, y - CY), half, power: total * [0.637, 1 / 12.57, 1 / (3 * Math.PI), 0.36][type], stale: type === 1 ? 63 : 1, ready: false, waited: 0 };
       }); place(all);
     }
     const lit = all.filter((l) => l.floors.some((f) => floors.includes(f)) && shown(l, choices, furnished)), data = lamps.image.data; for (const l of all) l.on = lit.includes(l);
@@ -277,7 +284,7 @@ export function createLighting(materials) {
     stage.children = []; u.busy = false; renderer.autoClear = clear; renderer.setRenderTarget(target, side, mip);
   };
   // Sets how bright the picture is, from where it is seen.
-  u.expose = (camera) => { if (!u.on || u.busy) return; const out = u.from === 'outside' ? 1 : u.from === 'walk' ? outdoors(camera.getWorldPosition(beside)) : 0; shared.uWarm.value.copy(WARM).multiplyScalar(1 + 2 * out); shared.uMoon.value.copy(MOON).multiplyScalar(out); };
+  u.expose = (camera) => { if (!u.on || u.busy) return; const out = u.from === 'outside' ? 1 : u.from === 'walk' ? outdoors(camera.getWorldPosition(beside)) : 0; shared.uWarm.value.copy(WARM).multiplyScalar(1 + 2 * out); shared.uDark.value = DARK / (1 + 2 * out); shared.uMoon.value.copy(MOON).multiplyScalar(out); };
   // Draws the picture. During the test the shapes go in first without their colors, so that only what can be seen is lit, and not what is behind it.
   const first = [THREE.FrontSide, THREE.BackSide, THREE.DoubleSide].map((side) => new THREE.MeshBasicMaterial({ side, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 })), shapes = first.map((m) => Object.assign(new THREE.Scene(), { overrideMaterial: m, matrixWorldAutoUpdate: false })), ground = new THREE.Color();
   u.render = (renderer, scene, camera) => {
@@ -300,7 +307,7 @@ function meets(l, { center, radius }) {
   return false;
 }
 // How far outside someone stands, from 0 in the house to 1 a few steps away from it. There the picture is brighter, as eyes get used to the dark, and what no lamp shines on can just be seen.
-const MOON = new THREE.Vector3(0.05, 0.053, 0.062), HOUSE = [[0, 0, 56, 52], [15, -6, 32, 0]];
+const HOUSE = [[0, 0, 56, 52], [15, -6, 32, 0]];
 const away = ({ x, z }) => Math.min(...HOUSE.map(([a, b, c, d]) => Math.hypot(Math.max(a - x - CX, 0, x + CX - c), Math.max(b - z - CY, 0, z + CY - d)))), outdoors = (p) => THREE.MathUtils.smoothstep(away(p), 0, 5);
 const beside = new THREE.Vector3(), edge = new THREE.Vector3();
 function faces([r, up, f], l, { center, radius }) {
@@ -329,9 +336,9 @@ export function lineOfSight(plan) {
   } };
 }
 
-// The squares that a light on the outside of a wall can shine on: all in front of it.
-function facing({ x, y, out: [u, v], range }) {
-  const { w, h, step } = LISTS, list = []; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const a = LISTS.x + (i + 0.5) * step - x, b = LISTS.y + (j + 0.5) * step - y; if (Math.hypot(a, b) < range + 0.5 && a * u + b * v > -1.5) list.push(j * w + i); } return list;
+// The squares that a light on the outside of a wall can shine on: all in front of it, and `back` feet behind it.
+function facing({ x, y, out: [u, v], back = 1.5, range }) {
+  const { w, h, step } = LISTS, list = []; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const a = LISTS.x + (i + 0.5) * step - x, b = LISTS.y + (j + 0.5) * step - y; if (Math.hypot(a, b) < range + 0.5 && a * u + b * v > -back) list.push(j * w + i); } return list;
 }
 
 // The light that comes back from walls, floors and ceilings, in foot-candles over the plan. It spreads from each lamp through the rooms, and only openings let it by.
