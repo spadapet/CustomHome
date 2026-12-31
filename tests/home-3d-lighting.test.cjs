@@ -20,6 +20,7 @@ test('In the lighting test every lamp belongs to a room, and every room has one,
     assert.deepEqual(countLamps(house.lights, rooms).litCan, [CANS.length, cans2(house.plan).length]); assert.deepEqual(Object.keys(countLamps(house.lights, rooms)), Object.keys(LIT_KINDS));
     assert.equal(sum(countLamps(house.lights, rooms)), lamps.length, 'every lamp is counted once'); assert.equal(sum(countLamps(house.lights, {})), 0);
     assert.deepEqual(countLamps(house.lights, { litBath4: true }), { litWall: [0, 2], litLamp: [0, 0], litHang: [0, 0], litUnder: [0, 0], litCan: [0, 1] });
+    assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0], litLamp: [0, 2], litHang: [0, 3], litUnder: [0, 0], litCan: [0, 0] }, 'the loft has ceiling fixtures and no wall lamps');
   }
 });
 
@@ -33,7 +34,7 @@ test('A lamp shines through doors and windows on the squares around it, but not 
   assert.ok(hall(9, 44), 'the library, through its glass doors'); assert.ok(!hall(26, 32) && !hall(4, 34), 'the baths are behind walls');
   assert.ok(kitchen(37, 18) && kitchen(18, 2) && kitchen(27, -3), 'the kitchen, and the dining room beside it'); assert.ok(kitchen(26, 23) && !kitchen(31, 23), 'the study, only through its opening');
   assert.ok(pantry(54.8, 8.7) && pantry(54.8, 1.2), 'the far end of the pantry');
-  const sofa = shines(2.6, 21.3, 1, second), loft = shines(25.2, 32, 1, second);
+  const sofa = shines(2.6, 21.3, 1, second), loft = shines(24.6, 25.05, 1, second);
   assert.ok(sofa(8, 3) && sofa(15, 10) && !sofa(4, 26), 'the master bedroom, but not the stairs behind its wall');
   assert.ok(loft(35, 30) && loft(5, 26) && !loft(25.7, 14), 'the loft and the space over the stairs, but not the master bath');
 });

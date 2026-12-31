@@ -225,11 +225,11 @@ function second(B, F, P, o) {
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
 
-  // Wall lights around the loft and the upstairs hall, clear of the doors, windows and televisions, and one light in the middle of each bedroom.
+  // A wall light in the upstairs hall. Each bedroom has one light in the middle of its ceiling, and the loft has a row of three, the middle one in line with its television and sofa.
   B.section('wall lights 2', [], () => {
-    for (const [x, y, turn] of [[12.4, 21.91, FRONT], [19.9, 17.92, FRONT], [32.75, 17.92, FRONT], [37.08, 23.9, LEFT], [25.2, 32.25, REAR], [22.08, 34.5, LEFT]]) F.sconce(spot(x, y, turn), 0, 5.7);
+    F.sconce(spot(22.08, 34.5, LEFT), 0, 5.7);
   });
-  B.section('ceiling lights 2', [P.push], () => { const top = CEIL - 0.37; drum(spot(8.9, 11.2), 'wideDrum', top, 4 / 3); for (const [x, y] of [[43.55, (36.94 - P.push) / 2], [25.75, 44.6], [7, 44.1]]) drum(spot(x, y), 'bigDrum', top); });
+  B.section('ceiling lights 2', [P.push], () => { const top = CEIL - 0.37; drum(spot(8.9, 11.2), 'wideDrum', top, 4 / 3); for (const [x, y] of [[43.55, (36.94 - P.push) / 2], [25.75, 44.6], [7, 44.1], [15, 25.05], [24.6, 25.05], [34.2, 25.05]]) drum(spot(x, y), 'bigDrum', top); });
 
   B.section('stair light', [o.stairWindow], () => F.sconce(spot(0.92, o.stairWindow ? 22.65 : 26.52, RIGHT), 0, 0.9)); // 5'-9" over the landing, between the flights and under the window, or beside the lower one
 
