@@ -228,10 +228,7 @@ function second(B, F, P, o) {
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
 
-  // A wall light in the upstairs hall. Each bedroom has one light in the middle of its ceiling, and the loft has canned lights.
-  B.section('wall lights 2', [], () => {
-    F.sconce(spot(22.08, 34.5, LEFT), 0, 5.7);
-  });
+  // Each bedroom has one light in the middle of its ceiling, and the loft has canned lights.
   B.section('ceiling lights 2', [P.push], () => { const top = CEIL - 0.37; drum(spot(8.9, 11.2), 'wideDrum', top, 4 / 3); for (const [x, y] of [[43.55, (36.94 - P.push) / 2], [25.75, 44.6], [7, 44.1]]) drum(spot(x, y), 'bigDrum', top); });
 
   B.section('stair light', [o.stairWindow], () => F.sconce(spot(0.92, o.stairWindow ? 22.65 : 26.52, RIGHT), 0, 0.9)); // 5'-9" over the landing, between the flights and under the window, or beside the lower one
