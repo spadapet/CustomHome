@@ -41,8 +41,9 @@ function shell(B, { d, dz, ext1 }, o) {
     B.box('lids', 'bar', 5, 31, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 27.9, 29.6, BEAM, 50.35, -2.55, -1.8); // main duct
     for (const x of [8, 12, 16, 20, 24]) B.box('lids', 'steel', x - 0.02, x + 0.02, BEAM - 0.72, BEAM + 0.72, -2.57, -1.78);
     for (const [m, y] of [['amber', 41.35], ['denim', 41.6], ['pearl', 42]]) B.beam('lids', m, [1.4, y, -1.84], [31.4, y, -1.84], m === 'pearl' ? 0.2 : 0.07, m === 'pearl' ? 0.2 : 0.07); // copper, water and drain pipes
-    for (const [x, y] of [[5.5, 47.6], [16.4, 48], [26.2, 46.6]]) { B.cyl('lids', 'porcelain', x, y, -1.88, -1.75, 0.2, 0.2, 16); B.place('lids', 'glow', new THREE.SphereGeometry(0.13, 12, 8), x, y, -1.98); }
   });
+  // Three bare bulbs under the joists.
+  B.section('storage lights', [], () => { for (const [x, y] of [[5.5, 47.6], [16.4, 48], [26.2, 46.6]]) { B.cyl('cans0', 'porcelain', x, y, -1.88, -1.75, 0.2, 0.2, 16); B.place('cans0', 'lamp', new THREE.SphereGeometry(0.13, 16, 12), x, y, -1.98); B.light('bulb', [x, y, -1.98]); } });
 }
 
 // Furnace, water heater, electric panel, floor drain and sump.
@@ -74,11 +75,13 @@ function recRoom(B, F, { d, dz, int0 }, o) {
       s.put('pearl', new THREE.BoxGeometry(0.2, 0.12, 0.29), 0.1, 0.05, 2.52, false);
     }));
     for (const t of [0, 1, 2, 3].map((k) => Math.PI / 4 + (k * Math.PI) / 2)) { const [x, y] = s.X(Math.sin(t) * 2.35, Math.cos(t) * 2.35); F.chair(x, y, t + Math.PI, { m: 'leather' }); }
-    s.rod('brass', 0, 0, CEIL - 0.06, CEIL, 0.28); s.rod('brass', 0, 0, 6.2, CEIL, 0.022, 8); s.lathe('shade', 0, 0, 5.65, [[0.85, 0], [0.6, 0.55], [0.595, 0.55], [0.84, 0]], 32);
+    s.rod('brass', 0, 0, CEIL - 0.06, CEIL, 0.28); s.rod('brass', 0, 0, 6.2, CEIL, 0.022, 8); s.lathe('shade', 0, 0, 5.65, [[0.85, 0], [0.6, 0.55], [0.595, 0.55], [0.84, 0]], 32); s.light('card', 0, 0, 5.85);
     F.bookcase(16.08, dz - 1.6, RIGHT, { w: 3.6, h: 6.5, rows: 5, cols: 1, seed: 85 });
   }, 1 - d);
+  // One light in the middle of bedroom 5, and six across the open room, 8 to 11 ft apart: over the television's corner, the middle, the foosball table, and in front of the stairs, the haircut station and the bench.
+  B.section('ceiling lights 0', [], () => { drum(spot(38.95, 9.4), 'wideDrum', 8.96, 4 / 3); for (const [x, y] of [[8.4, 12.2], [16.5, 12.2], [24.6, 12.2], [24.6, 22.9], [24.6, 33.6], [13.9, 33.6]]) drum(spot(x, y), 'bigDrum'); });
   B.section('basement closet', [int0], () => {
-    const y1 = int0.find((w) => w[0] === 'x' && w[1] === 26.41)[2], w = 31.24 - y1; F.closet(7.6, y1 + w / 2, RIGHT, [[w - 2 * PANEL, 'empty']], { d: WALK_IN, h: 6.3, seed: 91 });
+    const y1 = int0.find((w) => w[0] === 'x' && w[1] === 26.41)[2], w = 31.24 - y1; F.closet(7.6, y1 + w / 2, RIGHT, [[w - 2 * PANEL, 'empty']], { d: WALK_IN, h: 6.3, seed: 91 }); F.sconce(F.spot(10.4, 31.24, REAR), 0, 5.7); // a canned light would not fit in the slope under the stairs
   });
 }
 
@@ -101,7 +104,6 @@ function bedroom(B, F, o) {
     F.sofa(49.6, 8.42, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch');
     for (const y of [3.26, 5.265]) F.wovenShade('y', 55.36, y + 0.07, y + 1.94, FLOOR0 + 7.5);
   });
-  B.section('ceiling lights 0', [], () => drum(spot(38.95, 9.4), 'bigDrum'));
   B.section('bedroom 5 closet', [], () => {
     F.closetCorner(32.41, 21.83, REAR, RIGHT, [4.28, 2.42], { d: WALK_IN, seed: 101 }); F.closet(32.41, 18.79, RIGHT, [[1.24 - 2 * PANEL, 'shoes']], { d: WALK_IN, seed: 102 });
     F.closet(40.37, 21.83, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { d: WALK_IN, reach: REACH, seed: 103 }); F.closet(44.775, 21.83, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); // the last one fits below the garage steps

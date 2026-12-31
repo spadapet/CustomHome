@@ -122,6 +122,7 @@ function first(B, F, P, o) {
   B.section('wall lights', [], () => {
     for (const [x, y, turn] of [[13.58, 40, RIGHT], [19.58, 28.6, LEFT], [19.58, 36.4, LEFT]]) F.sconce(spot(x, y, turn), 0, 5.8);
   });
+  B.section('stair light 0', [], () => F.sconce(spot(0.92, 26.52, RIGHT), 0, 0.3)); // 5'-9" over the landing on the way down, which is as high as the first floor
   B.section('ceiling lights', [], () => { for (const [x, y] of [[7.1, 44.65], [26, 44.95], [26, 24.35]]) drum(spot(x, y), 'bigDrum'); });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way

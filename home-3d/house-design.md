@@ -957,11 +957,15 @@ Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitc
 hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
 
 **One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands and desks stay, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
-library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), Bedroom 4 (7, 44.1) and Bedroom 5 (38.95, 9.4). The master bedroom's, at (8.9, 11.2), is 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
+library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), and Bedroom 4 (7, 44.1). The largest two, the master bedroom at (8.9, 11.2) and Bedroom 5 at (38.95, 9.4), have it 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
 Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
 
 **Lights on the second floor**, in the same way and also a first try. Wall lamps, 5'-8 1/2" up, at (x, y): only one, in the hall (22.08, 34.5). The loft has three of the round ceiling lights with 3000 lumens and no wall lamps or canned lights, in a row at (15, 25.05), (24.6, 25.05) and (34.2, 25.05), the middle one in line with the TV and sofa. Lights under the cabinets over both laundry counters. Canned lights: two in the
 master closet and the laundry, and one in every shower, over the master tub, and in the master toilet room, linen closets, storage closet, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`.
+
+**Lights in the basement**, a first try as well. The rec room has six of the round ceiling lights with 3000 lumens: (8.4, 12.2), (16.5, 12.2), (24.6, 12.2), (24.6, 22.9), (24.6, 33.6) and (13.9, 33.6), and the shade over the card table has 1100. Its table lamps and
+the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light. Canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
+where the ceiling slopes, and one on the left wall over the lower stair landing, at y 26.52, 5'-9" above it. The storage room has three bare bulbs of 1500 lumens on porcelain holders between the joists: (5.5, 47.6), (16.4, 48) and (26.2, 46.6).
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
@@ -1139,6 +1143,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp | 13.59 to 14.05 | 39.83 to 40.17 | 5.5 to 6.1 | right | 5'-9 1/2" up |
 | Wall lamp | 19.11 to 19.57 | 28.43 to 28.77 | 5.5 to 6.1 | left | 5'-9 1/2" up |
 | Wall lamp | 19.11 to 19.57 | 36.23 to 36.57 | 5.5 to 6.1 | left | 5'-9 1/2" up |
+| Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0 to 0.6 | right | 0'-3 1/2" up |
 | Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |
 | Bench | 13.6 to 14.8 | 38.6 to 41.4 | 0 to 1.6 | right | 2'-9 1/2" wide, leather |
@@ -1386,6 +1391,12 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp | 31.53 to 31.99 | 31.48 to 31.82 | 5.2 to 5.8 | left | 5'-6" up |
 | Barber chair | 27.3 to 30.5 | 28.05 to 31.95 | 0 to 4.16 | right |  |
 | Bench | 13.6 to 17.6 | 38.65 to 40.05 | 0 to 1.6 | rear | 4'-0" wide, leather |
+| Two-tier ceiling light | 7.35 to 9.44 | 11.15 to 13.24 | 7.5 to 8.96 | front |  |
+| Two-tier ceiling light | 15.45 to 17.55 | 11.15 to 13.24 | 7.5 to 8.96 | front |  |
+| Two-tier ceiling light | 23.55 to 25.64 | 11.15 to 13.24 | 7.5 to 8.96 | front |  |
+| Two-tier ceiling light | 23.55 to 25.64 | 21.86 to 23.94 | 7.5 to 8.96 | front |  |
+| Two-tier ceiling light | 23.55 to 25.64 | 32.55 to 34.64 | 7.5 to 8.96 | front |  |
+| Two-tier ceiling light | 12.86 to 14.94 | 32.55 to 34.64 | 7.5 to 8.96 | front |  |
 
 **Game area**
 
@@ -1402,6 +1413,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Two-tier ceiling light | 37.57 to 40.33 | 8.02 to 10.78 | 7.5 to 8.96 | front |  |
 | Bed | 37.64 to 42.96 | 0.96 to 8.16 | 0 to 4.3 | front | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 36.1 to 37.6 | 0.97 to 2.37 | 0 to 3.38 | front |  |
 | Nightstand | 43 to 44.5 | 0.97 to 2.37 | 0 to 3.38 | front |  |
@@ -1409,7 +1421,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Love seat | 47.38 to 51.82 | 5.64 to 8.42 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
-| Two-tier ceiling light | 37.9 to 39.99 | 8.35 to 10.44 | 7.5 to 8.96 | front |  |
 
 **Bedroom 5 closet**
 
@@ -1434,6 +1445,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Closet shelving | 7.6 to 8.97 | 26.74 to 31.24 | 0 to 6.3 | right | in order from the left as you face it: 51" open shelves; 16" deep |
+| Wall lamp | 10.23 to 10.57 | 30.77 to 31.23 | 5.4 to 6 | rear | 5'-8 1/2" up |
 
 **Storage and furnace room**
 
