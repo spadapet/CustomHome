@@ -98,7 +98,7 @@ const SPOTS = {
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
   'kids study': ['Floor cushion'],
   library: ['Elliptical trainer'],
-  foyer: ['Three wall frames', 'Two-tier drum light'],
+  foyer: ['Two-tier drum light'],
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager', 'Snow blower'],
   'tool wall': ['Five pegboards with tools, sports and car washing things, and two shelves over them'],
   'bike shelves': ['Two high shelves over the bikes, with a rail of helmet hooks', 'Top shelf, over the bikes and the grocery door'],

@@ -1020,7 +1020,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 **Hall:** 6 ft wide from the front door straight through to the family room.
 
 - A plain ceiling. The owner had its two wood beams removed.
-- Three tall white wall frames on the right wall, across from the library: 2.24 ft wide, 1.2 to 8.05 ft high, 2.78 ft apart.
+- Plain painted walls. The owner had the three white frames across from the library removed.
 - A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55. When the office doors open outward it is at y 44.58, in the middle between them, because it hangs lower than their tops and the front one would hit it.
 - White glass library doors on the left, in the style of `officeDoor`. No furniture.
 
@@ -1233,7 +1233,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0 to 0.6 | right | 0'-3 1/2" up |
-| Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |
 
 **Powder room**
@@ -2091,7 +2090,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest bath's and its toilet's and the options for the kids' study and the office; cushions on the cubby bench; library shelves and plant; entry table,
+Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest bath's and its toilet's and the options for the kids' study and the office; cushions on the cubby bench; library shelves and plant; the entry's three white wall frames; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;

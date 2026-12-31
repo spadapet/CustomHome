@@ -429,7 +429,7 @@ grids and the tall master bath window.
   monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical and loveseat. No plant. The owner wants the couch next to a desk: it is on the left wall,
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
 - **Office doors** (`officeDoor`, under Options): the owner asked for pocket doors, pocket doors with handles, and a grid instead of the big glass panel. Then he asked for doors that open outward, into the hall. A grid goes with each kind, so there are eight choices; the swinging doors that open into the office, with large glass, are the first. Outward, both open, since the elliptical isn't in their way, and the hall's light moves back 2 ft so the 8 ft doors clear it. Handles can't go into the wall, so those doors stop 4" short on each side.
-- **Entry:** after the owner's photo: three tall wall frames, a two-tier
+- **Entry:** after the owner's photo, but without its three tall wall frames, which he had removed: a two-tier
   brass and ribbed glass light, and white
   glass library doors with square bronze pulls, in white trim like every other door (the owner
   dropped the dark trim, dark door frames, the ceiling beams (first dark, then light oak) and the opening at the back, so the

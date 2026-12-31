@@ -1,13 +1,4 @@
-// The front hall, after the owner's photo: a drum light overhead, and framed panels on the wall across from the library.
-
-// `wall` is a spot on the wall across from the library, with u measured along it and v out from it.
-export function hall(F, wall, light) {
-  for (const u of [-2.78, 0, 2.78]) for (const [k, t, d] of [[0, 0.1, 0.035], [0.02, 0.05, 0.06]]) {
-    const w = 1.12 - k, z1 = 1.2 + k, z2 = 8.05 - k; for (const e of [-1, 1]) { const [p, q] = [u + e * w, u + e * (w - t)].sort((i, j) => i - j); wall.box('casing', p, q, 0, d, z1, z2); }
-    for (const [r, s] of [[z1, z1 + t], [z2 - t, z2]]) wall.box('casing', u - w + t, u + w - t, 0, d, r, s);
-  }
-  drum(light);
-}
+// The front hall's light, after the owner's photo.
 
 // Two rings of ribbed glass with brass bands, 24" across. Bedrooms, the office and the kids' study have the same one with stronger bulbs, since it lights the whole room there. `top` is the height of the ceiling, and `k` makes it wider.
 export function drum(s, lamp = 'drum', top = 8.96, k = 1) {

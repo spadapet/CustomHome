@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, PORCH_SEATS } from './plan.js';
 import { counterRow, underLight } from './counter.js';
-import { drum, hall } from './hall.js';
+import { drum } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers.js';
@@ -131,7 +131,7 @@ function first(B, F, P, o) {
 
   const outward = o.officeDoor?.startsWith('swingOut'); // the office doors would hit the hall's light, which is then centered between them, 4" clear of both
   B.section('foyer', [o.hardware, outward], () => {
-    hall(F, spot(19.58, 46.73, LEFT), spot(16.58, outward ? 44.58 : 46.55));
+    drum(spot(16.58, outward ? 44.58 : 46.55));
     F.toilet(2.7, 31.66, FRONT); F.gavino(5.48, 31.66, FRONT); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
