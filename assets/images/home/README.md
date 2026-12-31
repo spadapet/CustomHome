@@ -1,8 +1,9 @@
 # Home gallery captures
 
-The home page now shows only `front-elevation.png`, a picture the owner took
-December 29, 2026 of [the 3D elevation model](../../../home-3d/index.html) with its opening
-design, from the front right and above, 2119 x 1203. The other pictures here
+The home page now shows only `front-elevation.png`, a picture of
+[the 3D elevation model](../../../home-3d/index.html) with its opening design, from the front
+right and above, 2119 x 1203. `site-views.cjs` in the home-3d-model skill takes it again, from
+the angle of the picture the owner sent December 29, 2026. The other pictures here
 are no longer on the home page; the text below describes the earlier gallery.
 
 Captured November 30, 2026 from the local furnished Three.js viewer in Night
