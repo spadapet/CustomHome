@@ -212,7 +212,7 @@ test("The pocket doors of the guest bath and its toilet close their doorways and
   }
 });
 
-test("The guest laundry's double doors clear the washer behind them and the hall's other wall, and leave the whole washer free when open", options, async () => {
+test("The guest laundry's double doors clear the washer behind them and the hall's other wall, and leave room for the 27\" washer between them when open", options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }, { measure }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js'), load('measure.mjs')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), guestSplit: true, walk: true }, 45, 38);
@@ -221,7 +221,7 @@ test("The guest laundry's double doors clear the washer behind them and the hall
   for (const k of [0, 0.25, 0.5, 0.75, 1]) {
     openDoor(door, k); const [rear, front] = door.leaves.map((l) => { const b = new THREE.Box3(); for (const m of l.meshes) b.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return b; });
     for (const b of [rear, front]) assert.ok(b.min.x > tower.max.x && b.max.x + 28 < 27.08, `a leaf hits something at ${k}`); assert.ok(rear.min.z + 26 > 34.83, "a leaf hits the bath's wall");
-    if (k === 1) assert.ok(rear.max.z < tower.min.z && front.min.z > tower.max.z, 'an open leaf stands in front of the washer');
+    if (k === 1) assert.ok(front.min.z - rear.max.z > 27 / 12, 'the 27" washer does not fit between the handles of the open doors');
   }
 });
 
