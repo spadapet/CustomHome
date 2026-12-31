@@ -574,7 +574,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - **Front door:** an opening from x 13.835 to 19.335 (5'-6"), centered on the hall. Shapes by style: arched pair (straight up to
   7.35, top of the arch 8.08), square pair, single 3 ft door with a window on each side, or a shorter pair with an
   arched window over it (bar at 6.67, top 8.4). The default is the drawn one: a shorter dark walnut pair under
-  an arched window.
+  an arched window. The color is only for the outside: the inside of the doors, their frame, bars and side windows is always
+  the trim's white, in every style and color. The two meet in the middle of the door's thickness, at the glass.
 - **Garage doors:** two, about 9 ft wide and 8 ft tall. Default: plain soft white panels, as drawn.
 
 ## 9. What each option changes in the walls

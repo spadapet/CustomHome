@@ -13,6 +13,10 @@ export const FRONT_DOOR_VIEW = { id: 'frontDoor', level: 'all', at: [16.585, 52,
 const G = 'f1', CASING = 3.5 / 12, FRAME = 0.085, IN = -0.42, OUT = -0.23, MID = (IN + OUT) / 2, SOLO = 3; // SOLO: how wide a single door is
 const SHAPES = [{ spring: 7.35, crown: 8.08, h: 8.13 }, { h: 8.08 }, { h: 8.08, single: true }, { spring: 7.55, crown: 8.4, h: 8.45, bar: 6.67 }];
 
+// The door and its frame have the chosen color outside, but inside they are always white like the trim. The colors meet at the glass.
+const INSIDE = { entry: 'casing', entryAcross: 'casing', entryShade: 'casingShade' };
+const halves = (mat, d1, d2, draw) => { if (!INSIDE[mat]) return draw(mat, d1, d2); if (d1 < MID) draw(INSIDE[mat], d1, Math.min(d2, MID)); if (d2 > MID) draw(mat, Math.max(d1, MID), d2); };
+
 // The opening for a style. It fits between the hall's side walls with trim on both sides, so the doors can open all the way.
 export const frontDoor = (style) => ({ kind: 'entry', style, a: 13.835, b: 19.335, s: 0, ...SHAPES[Object.values(FRONT_DOORS).findIndex((l) => l.some(([id]) => id === style))] });
 
@@ -29,18 +33,18 @@ function shape({ a, b, h, spring, crown }) {
 
 // The wall around the doors, their frame, and any fixed glass. The inside of the wall is `stud` feet in.
 export function frontDoorway(B, w, o, skin, brick, stud) {
-  const y = (d) => w.f + d, { a, b, h, bar } = o, s = shape(o), slab = (mat, pts, d1, d2) => B.prism(G, mat, pts, y(d1), y(d2));
+  const y = (d) => w.f + d, { a, b, h, bar } = o, s = shape(o), slab = (mat, pts, d1, d2) => halves(mat, d1, d2, (k, i, j) => B.prism(G, k, pts, y(i), y(j))), box = (mat, x1, x2, d1, d2, z1, z2) => halves(mat, d1, d2, (k, i, j) => B.box(G, k, x1, x2, y(i), y(j), z1, z2));
   if (o.spring) {
     const corners = [...s.edge(a, b), [b, h], [a, h]]; slab(skin, corners, 0, brick); slab('plaster', corners, -stud, 0);
     slab('casing', s.ring(-CASING, 0), -stud - 1 / 16, -stud); slab('casing', s.ring(-CASING, 0.05 - CASING), -stud - 0.1, -stud - 1 / 16); slab('casing', s.ring(0, 0.02), -stud, -0.5);
   }
   slab('entry', s.ring(0, FRAME), -0.5, 0.05);
   if (bar) {
-    B.box(G, 'entryAcross', a + FRAME, b - FRAME, y(-0.5), y(0.03), bar, bar + 0.16); slab('glass', s.under(a + FRAME, b - FRAME, bar + 0.16, FRAME), MID - 0.015, MID + 0.015);
+    box('entryAcross', a + FRAME, b - FRAME, -0.5, 0.03, bar, bar + 0.16); slab('glass', s.under(a + FRAME, b - FRAME, bar + 0.16, FRAME), MID - 0.015, MID + 0.015);
     for (const k of [0.25, 0.5, 0.75]) { const x = a + (b - a) * k; slab('entry', s.under(x - 0.035, x + 0.035, bar + 0.16, FRAME), MID - 0.05, MID + 0.05); }
   }
   if (o.single) for (const e of [-1, 1]) {
-    const post = s.m + e * (SOLO / 2 + 0.004), [p, q] = [post, post + e * 0.12].sort((i, j) => i - j), [x1, x2] = (e < 0 ? [a + FRAME, p] : [q, b - FRAME]); B.box(G, 'entry', p, q, y(-0.5), y(0.03), 0, h - FRAME);
+    const post = s.m + e * (SOLO / 2 + 0.004), [p, q] = [post, post + e * 0.12].sort((i, j) => i - j), [x1, x2] = (e < 0 ? [a + FRAME, p] : [q, b - FRAME]); box('entry', p, q, -0.5, 0.03, 0, h - FRAME);
     const d = parts(B, w, shape({ a, b, h: h - FRAME }), x1, x2, 0.02), look = { craftsman: [2.1, [6.1]], half: [3.3, []], modern: [0.3, []], full: [0.3, []] }[o.style], z = Math.max(look[0], 0.45);
     d.stiles(0.15); d.top(0.15, 0.2); d.rail(0.15, 0, 0.45); if (look[0] > 0.5) { d.rail(0.15, z - 0.25, z); d.panel(x1 + 0.15, x2 - 0.15, 0.45, z - 0.25); }
     d.glass(x1 + 0.15, x2 - 0.15, z, 0.2, 1, look[1]);
@@ -49,13 +53,13 @@ export function frontDoorway(B, w, o, skin, brick, stud) {
 
 // Pieces of one door or side window from x1 to x2, standing at z0. `s` gives the shape of the top.
 function parts(B, w, s, x1, x2, z0) {
-  const y = (d) => w.f + d, slab = (mat, pts, d1 = IN, d2 = OUT) => { B.prism(G, mat, pts, y(d1), y(d2)); if (mat.startsWith('entry')) B.shiftGrain(G, mat, pts[0][0] * 1.7 + pts.at(-1)[1] * 0.6, pts[0][0] * 2.9 + pts.at(-1)[1] * 2.3); };
+  const y = (d) => w.f + d, slab = (mat, pts, d1 = IN, d2 = OUT) => halves(mat, d1, d2, (k, i, j) => { B.prism(G, k, pts, y(i), y(j)); if (k.startsWith('entry')) B.shiftGrain(G, k, pts[0][0] * 1.7 + pts.at(-1)[1] * 0.6, pts[0][0] * 2.9 + pts.at(-1)[1] * 2.3); });
   const box = (mat, p, q, r, u, d1 = IN, d2 = OUT) => slab(mat, [[p, u], [q, u], [q, r], [p, r]], d1, d2);
   const sides = (draw) => { draw((d1, d2) => [OUT + d1, OUT + d2], 1); draw((d1, d2) => [IN - d2, IN - d1], -1); }; // the same on both faces, with depths measured out from the face
   // Faces that step in from an outline, the same on both sides. `outline(k)` gives it `k` feet in.
   const carve = (outline, steps) => {
     for (const t of [1, -1]) {
-      const list = steps.map(([k, d]) => outline(k).map(([x, z]) => [x, y((t > 0 ? OUT : IN) + t * d), z])), put = (mat, pts) => B.poly(G, mat, t > 0 ? pts.toReversed() : pts), n = list[0].length;
+      const list = steps.map(([k, d]) => outline(k).map(([x, z]) => [x, y((t > 0 ? OUT : IN) + t * d), z])), put = (mat, pts) => B.poly(G, t > 0 ? mat : INSIDE[mat], t > 0 ? pts.toReversed() : pts), n = list[0].length;
       for (let i = 1; i < list.length; i++) for (let j = 0; j < n; j++) put(i === 1 ? 'entryShade' : 'entry', [list[i - 1][j], list[i - 1][(j + 1) % n], list[i][(j + 1) % n], list[i][j]]);
       put('entry', list.at(-1));
     }

@@ -85,6 +85,7 @@ anything under "Removed or rejected".
   panel, lever with a deadbolt above it, white arched trim, 8 ft at the top of the arch. 14 styles in four groups. The opening is 5'-6" wide. Each
   door of a pair is about 2'-8", so the builder should confirm which door is the
   required exit. Colors are the shared lists; see Colors.
+  The inside is always white to match the trim, whatever the color outside (`halves` in `frontdoors.js`).
 - **Garage doors:** 34 styles in three groups, some without windows. Default is "Plain", as drawn. Wood colors show grain.
 - **Garage side:** pavers from the house to the fence behind the gate, with no grass or shrubs.
   In front of the gate the owner wanted about half of that, so the walk there is as wide as the gate opening.
