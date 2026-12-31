@@ -18,7 +18,7 @@ function shell(B, { d, dz, longMud, ext1 }, o) {
   const [y1, y2] = UNFINISHED;
   B.section('basement floors', [d, dz], () => {
     const slab = (m, x1, y1, x2, y2, thick = 0.05) => B.box('f0', m, x1, x2, y1, y2, FLOOR0 - thick, FLOOR0), vinyl = (...a) => { slab('wood', ...a); const [x1, y1, x2, y2] = a; B.box('f0', 'concrete', x1, x2, y1, y2, FLOOR0 - 0.38, FLOOR0 - 0.05); };
-    vinyl(0.4, 0.4, 32.3, 40.25); vinyl(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); vinyl(32.3, 0.4, 45.9, 21.9); vinyl(45.9, 0.4, 55.5, 8.82); slab('concreteLight', 0.4, 40.25, 32.4, 51.5, 0.38);
+    vinyl(0.4, 0.4, 32.3, 40.25); vinyl(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); vinyl(32.3, 0.4, 45.9, 21.9); vinyl(45.9, 0.4, 55.5, 8.82); B.box('f0', 'concreteLight', 0.4, 32.4, 40.25, 51.5, FLOOR0 - 0.38, FLOOR0 - 0.01); slab('epoxy', 0.4, 40.25, 32.4, 51.5, 0.01);
     B.box('f0', 'tileBasement', 0.92, 7.1, 31.66, 40.05, FLOOR0, FLOOR0 + 0.02);
     // Bare concrete on the outer walls of the unfinished room.
     for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);

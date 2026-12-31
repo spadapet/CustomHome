@@ -690,7 +690,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 11.07, 55.08, 20.57; Bath 4
   0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 28.25,
   55.08, 32.25.
-- Basement: vinyl planks that look like the oak, tile in the bath, bare concrete in the storage room.
+- Basement: vinyl planks that look like the oak, tile in the bath, and in the storage room the same epoxy floor as the garage: tan, with vinyl flakes in tans, browns, black and cream, 1/4" to 5/8" long, that nearly cover it, under a slightly glossy clear coat (`FLAKES` in `materials.js`).
 - The first floor is about 0.95 ft thick and the second 1.15 ft.
 
 **Main stairs**, on the left wall between the family room and the library:
@@ -789,7 +789,7 @@ thirds of its width and at y -5; the walks that meet it are pavers. The small ta
 **Deck option:** over the garage, x 32.92 to 55.66 and y 33.17 to 41, concrete at z 10.17 with a curb to 10.77 and a 3 ft
 rail, empty. A glass door from the upstairs hall leads to it, at x 33.55 to 36.55 instead of the window there.
 
-**Garage:** floor at z -1.9, with a storage area behind it (x 46.25 to 55.08, from y 9.25). The doors are at x 34.91 to 43.92 and 45 to 54,
+**Garage:** concrete floor at z -1.9 with the flaked epoxy of section 10 on it, and plain concrete steps to the house, with a storage area behind it (x 46.25 to 55.08, from y 9.25). The doors are at x 34.91 to 43.92 and 45 to 54,
 in the front wall at y 46.66 to 47. No windows, as drawn.
 
 - A white BMW i4 M50 on the left (188" x 73" x 57") and a white GMC Sierra EV Denali on the right (233" x 84" x 78"), nose
@@ -1070,9 +1070,9 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
   shelf 3.9 ft wide under it, barber chair 3 ft from the wall.
 - **Bedroom 5:** queen bed against the rear wall at x 40.3, desk and love seat by the window on the garage side, closet 13'-1" x 3'-8" across the front end, y 18.17 to 21.83, with two sliding panels at x 36.75 to 41.75.
 - **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, shower, vanity with the sink off to one side.
-- **Storage and furnace room:** concrete, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
+- **Storage and furnace room:** flaked epoxy on the concrete floor, bare concrete outer walls, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
   outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
-  large duct crosses at y 44.6.
+  large duct crosses at y 47.9.
 - The corner behind the stairs stays empty, for a kitchen later. The architect draws steel posts
   under the beams; the model does not show them.
 

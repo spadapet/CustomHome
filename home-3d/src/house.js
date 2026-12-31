@@ -313,7 +313,7 @@ function patio(B, P) {
 function floors(B, o, P) {
   const slab = (g, m, x1, y1, x2, y2, z, t) => B.box(g, m, x1, x2, y1, y2, z - t, z);
   const f1 = (x1, y1, x2, y2) => slab('f1', 'wood', x1, y1, x2, y2, 0, 0.95);
-  const garage = (x1, y1, x2, y2) => slab('f1', 'concreteLight', x1, y1, x2, y2, GARAGE_FLOOR, 0.5), skirt = (x1, x2, y1, y2) => B.box('f1', 'plaster', x1, x2, y1, y2, GARAGE_FLOOR, 0); // the garage-side walls continue down to the lower garage floor
+  const garage = (x1, y1, x2, y2) => { slab('f1', 'concreteLight', x1, y1, x2, y2, GARAGE_FLOOR - 0.01, 0.49); slab('f1', 'epoxy', x1, y1, x2, y2, GARAGE_FLOOR, 0.01); }, skirt = (x1, x2, y1, y2) => B.box('f1', 'plaster', x1, x2, y1, y2, GARAGE_FLOOR, 0); // the garage-side walls continue down to the lower garage floor
   const step = (x1, x2, y1, y2, z) => B.box('f1', 'concrete', x1, x2, y1, y2, GARAGE_FLOOR, z);
   const x = 46.25 - P.inset, y = RECESS - 0.25, k = P.longMud ? 39.2 : 39.67; // the door wall and the wall beside the garage steps stand on the edges of the floor
   f1(0.4, 0.4, 17.08, 21.9); f1(17.08, 0.4, k, 21.91); f1(16.6 - P.d, -4.6 + P.dz, 31.6 - P.d, 0.4); f1(k, 0.4, 55.6, BACK + 0.43); f1(11.58, 21.89, 32.3, 31.26); f1(0.4, 31.26, 32.5, 51.6);

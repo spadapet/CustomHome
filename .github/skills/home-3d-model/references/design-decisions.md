@@ -34,7 +34,7 @@ anything under "Removed or rejected".
   is 13'-1" x 3'-8", all the way across the front end, with two sliding panels. The closet follows the closet rules below.
   **Bath 5** has the shower that is drawn, where the owner once had a tub, and a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
-  the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Concrete floor and outer walls, open joists, shelves on the long wall.
+  the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Epoxy floor, concrete outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.
 - **Kept empty:** the corner behind the stairs, for a kitchen later. The owner had the closet there removed; put nothing in it.
 - **Posts:** the architect draws steel posts and footings under the beams. The model leaves them out, because the owner wanted to try without; the engineer decides.
@@ -393,7 +393,8 @@ grids and the tall master bath window.
   heavy or deep-screwed can go on that wall. The seat was a chair at first, then a built-in stool in the front left corner, which was
   removed. He marked where he wants it: a bench all the way across the rear end, but not a big one, so it is 12" deep. The handle and the hand shower are on the left wall beside it, where he circled,
   in reach from the bench. The shower head stayed on the front wall. She then had the bottle niche moved from there to the long left wall, between the handle and the head.
-- **Floor tile** (`floortile.js`): the owner asked for various tiles to choose from wherever the floor isn't hardwood. One dropdown sets every tiled floor, and each room can have its own. Light gray squares are still the default. Shower floors, wall tile, the basement's vinyl and the garage's concrete are not part of it.
+- **Floor tile** (`floortile.js`): the owner asked for various tiles to choose from wherever the floor isn't hardwood. One dropdown sets every tiled floor, and each room can have its own. Light gray squares are still the default. Shower floors, wall tile, the basement's vinyl and the epoxy floors are not part of it.
+- **Epoxy floors:** the owner sent a photo of a flaked epoxy floor for the garage's and the basement storage room's concrete: tan with brown, black and cream chips and a clear coat. The colors in `FLAKES` were matched to that photo's lights and darks. The steps from the garage stay plain concrete.
 - **Shower bottles** (`bottleNiche` in `pieces.js`, `NICHE` and `niche` in `plan.js`): a niche built into the wall in every shower, 12" wide, 13" high and 3 1/2" deep, lined with the counter's stone. The owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. For a while they stood on a shelf that stuck out, and she
   rejected that: it has to be inset. The loofah hangs on a hook under the niche. All of them are in inside walls, between studs; Bath 2's moved off the outside wall for that, where it would take the insulation's place.
 - **Wall tile:** in every shower and at the master tub it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.

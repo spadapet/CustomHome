@@ -106,6 +106,17 @@ const pegs = (col) => canvas(384, 384, (g, w, h) => { g.fillStyle = col; g.fillR
 
 const speckle = (col, amt, n = 9000) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { g.fillStyle = shade(col, 1 - amt + rnd() * amt * 2); g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } });
 
+// Epoxy floor with vinyl flakes from a photo of the owner's, 3 ft square: angular chips about 1/4" to 5/8" long that nearly cover the tan coat. Each color has its share of them. Those over an edge are drawn again on the other side.
+const FLAKES = [['#947b52', 30], ['#a58c62', 15], ['#a07a48', 8], ['#7d5836', 15], ['#643f26', 8], ['#3f2a19', 6], ['#120e0b', 10], ['#cdbb98', 9], ['#dcd2bf', 4]];
+const flakes = () => canvas(1024, 1024, (g, w) => {
+  g.fillStyle = '#8a7048'; g.fillRect(0, 0, w, w); const bag = FLAKES.flatMap(([c, n]) => Array(n).fill(c)), edge = 14;
+  for (let i = 0; i < 14000; i++) {
+    const x = rnd() * w, y = rnd() * w, r = 4 + rnd() * 5, turn = rnd() * 6.28, long = 1 + rnd() * 0.35, n = 4 + Math.floor(rnd() * 3), chip = Array.from({ length: n }, (_, k) => { const a = ((k + rnd() * 0.7) / n) * 6.28, q = r * (0.7 + rnd() * 0.45), u = Math.cos(a) * q * long, v = (Math.sin(a) * q) / long; return [u * Math.cos(turn) - v * Math.sin(turn), u * Math.sin(turn) + v * Math.cos(turn)]; });
+    g.fillStyle = shade(bag[Math.floor(rnd() * bag.length)], 0.9 + rnd() * 0.2);
+    for (const a of x < edge ? [x, x + w] : x > w - edge ? [x, x - w] : [x]) for (const b of y < edge ? [y, y + w] : y > w - edge ? [y, y - w] : [y]) { g.beginPath(); for (const [u, v] of chip) g.lineTo(a + u, b + v); g.fill(); }
+  }
+});
+
 // Exposed aggregate concrete, 4 ft square: pebbles about 1/4" to 1/2" long, which `paint` tints from their average, `PEBBLE`. Those over an edge are drawn again on the other side, so it repeats cleanly.
 const PEBBLE = '#8c8b88';
 const pebbles = () => canvas(1024, 1024, (g, w) => {
@@ -314,7 +325,8 @@ export function createMaterials(aniso, env) {
   };
   M.clearBox = std({ color: 0xe6f0f2, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false });
   for (const k of Object.keys(TILE_ROOMS)) M[k] = std({ map: M.tile.map, color: TINT });
-  for (const k of ['wood', ...Object.keys(TILE_ROOMS), 'tileLight', 'concreteLight']) M[k].onBeforeCompile = addGrid;
+  M.epoxy = std({ map: tex(flakes(), [3, 3], aniso), color: TINT, roughness: 0.35 }); // the garage's floor and the storage room's
+  for (const k of ['wood', ...Object.keys(TILE_ROOMS), 'tileLight', 'epoxy']) M[k].onBeforeCompile = addGrid;
   // Lays the tile in every room. `styles` has the style of each. Rooms with the same tile share one picture.
   const laid = new Map();
   M.layTile = (styles) => {
@@ -376,7 +388,7 @@ export function createMaterials(aniso, env) {
   };
   M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;
   // Smooth things reflect the sky a little.
-  for (const k of [...COVERED, 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass'].includes(k) ? 0.06 : 0.25; }
+  for (const k of [...COVERED, 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror', 'epoxy']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass', 'epoxy'].includes(k) ? 0.06 : 0.25; }
   // Materials that differ only in color and shine. `Builder.section` draws each kind as one mesh, much quicker than one for every color, and keeps the
   // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
