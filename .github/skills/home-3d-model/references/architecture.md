@@ -346,6 +346,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   along each piece. Inside walls in a wood color use the upright boards picture.
 - `siding.js` draws grain over panels, siding and tiles for a wood color, and hides most of
   the drawn grain for a painted board.
+- Built-ins have their own materials: `built` for closets and pantry, `builtMud`, each with an `Across` whose grain runs along shelves.
 - `M.paint('roofTrim')` recolors gutters, fascia, soffits, porch ceilings and garage casings.
   `paint()` in `main.js` then repaints what is set to match the roof trim (`roof: true`).
 - Dormers use `M.cover` for the wall and gable material and `M.tone` for trim and

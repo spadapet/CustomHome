@@ -141,6 +141,9 @@ export const COLORS = {
   )) }),
 };
 
+// Closets, pantry shelves and mud room. At first each has its own: white closets and pantry, and the sage mud room.
+COLORS.builtins = [{ name: 'Suits each room', rooms: true, hex: '#f7f6f2' }, ...[...COLORS.cabinets].sort((a, b) => (a.group !== 'Paint') - (b.group !== 'Paint'))];
+
 // Porch columns and dormers have their own shade of some colors.
 const TRIM = {
   paint: list(

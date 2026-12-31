@@ -284,6 +284,7 @@ grids and the tall master bath window.
 
 - Island centered, with 5 ft aisles as the goal. Cooktop centered, 36", a Wolf CI36560T/S that he chose, drawn from Wolf's top view. Oak
   Shaker cabinets, fluted pulls, several hardware styles and cabinet colors.
+- **Color of the built-ins** (`builtins` in Colors): one dropdown for all closets, the pantry shelves and the mud room. The owner first asked for the prep kitchen too, then said that its cabinets must not change, only the pantry shelves. They stay like the kitchen's, as the laundry's do. The first choice, "Suits each room", keeps the looks he already had: white closets and pantry, sage mud room. The mud room's wood bench stays wood.
 - The owner wants the same 20" from counter to upper cabinets in the kitchen and the prep
   kitchen. Both use 36" cabinets with 15" ones above, and those doors line up.
 - Apron sink, or undermount as an option. Bronze faucet with a matching

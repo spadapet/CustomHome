@@ -39,3 +39,13 @@ test('The inside window color stays behind the glass', options, async () => {
   assert.ok(inside.length && outside.length);
   assert.ok(Math.max(...inside) < PANE + 1e-4 && Math.min(...outside) > PANE - 1e-4, `${Math.max(...inside)}, ${Math.min(...outside)}`);
 });
+
+test('Closets, pantry shelves and mud room are drawn in the built-ins color, and the cabinets in the prep kitchen and laundry are not', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update(defaults(), 54, 34);
+  const used = {}; for (const g of Object.values(house.groups)) g.traverse(m => { const [section, material] = m.name.split(': '); if (material) (used[section] ??= new Set()).add(material); });
+  const has = (section, ...names) => names.forEach(n => assert.ok(used[section].has(n), `${section} has no ${n}`)), lacks = (section, ...names) => names.forEach(n => assert.ok(!used[section].has(n), `${section} has ${n}`));
+  has('pantry', 'built', 'builtAcross'); has('mud room', 'builtMud', 'builtMudAcross'); has('master bedroom', 'built', 'builtAcross'); has('bedroom 5 closet', 'built');
+  for (const section of ['prep kitchen', 'laundry']) { has(section, 'oak'); lacks(section, 'built', 'builtMud'); }
+});

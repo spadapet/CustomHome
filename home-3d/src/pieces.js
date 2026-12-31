@@ -226,11 +226,12 @@ export function pieces(B, G, base, style) {
   // Closet a carpenter can build: painted panels and fixed shelves against the wall, dark rods, no doors or drawers. Each section is [clear width, kind],
   // with a panel at both ends and between sections. 'narrow' is five baskets 18" wide, and `fill(i, s, r)` says what is in each. 'baskets' and 'combo' (clothes above baskets) must be as wide as the pull-outs.
   // With `high` off, the two shelves near the ceiling stay empty. `reach` puts the high rod at that height, with one more shelf over it, and long clothes then hang clear to the floor.
-  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true, reach, m = 'casing', fill } = {}) {
-    const t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, rod = rodAt(d), full = h > HIGH + 1, top = reach ?? ROD, over = top + 0.24; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h, rods: rodHeights(sections, reach), below: reach ? 0 : SHOES }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
-    s.box(m, a, a + t, 0.005, d, 0, h); s.box(m, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
+  const level = (m, turn) => (Math.abs(Math.cos(turn)) > 0.5 ? m + 'Across' : m); // the grain of a shelf runs along it
+  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true, reach, m = 'built', fill } = {}) {
+    const lie = level(m, turn), t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, rod = rodAt(d), full = h > HIGH + 1, top = reach ?? ROD, over = top + 0.24; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h, rods: rodHeights(sections, reach), below: reach ? 0 : SHOES }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
+    s.box(m, a, a + t, 0.005, d, 0, h); s.box(lie, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
-      const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(m, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
+      const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(lie, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
       const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
       const pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
       const pull = (size = BASKET, n = 3, under = SHELF) => { const [bw, bd, bh] = size, step = (under - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < bh + 0.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, size, fill?.(i, s, r) ?? ((e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); })); };
@@ -251,10 +252,10 @@ export function pieces(B, G, base, style) {
   }
   // The open corner where two closet runs meet at (x, y): L-shaped shelves, and rods on one wall only, so nothing is shut in behind the next run.
   // `turn` is the way the wall with the rods faces and `other` the way the other wall does. `arms` is how far the corner goes along each, up to the end panels of the runs beside it.
-  function closetCorner(x, y, turn, other, [long, side], { d, kind = 'double', h = CEIL - 0.02, seed = 5, set, end = false, high = true, m = 'casing' }) {
+  function closetCorner(x, y, turn, other, [long, side], { d, kind = 'double', h = CEIL - 0.02, seed = 5, set, end = false, high = true, m = 'built' }) {
     const s = spot(x, y, turn), o = spot(x, y, other), r = dice(seed * 131 + 7), t = PANEL, along = (a, b) => Math.sign([0, 1].reduce((n, i) => n + (a.X(1, 0)[i] - a.X(0, 0)[i]) * (b.X(0, 1)[i] - b.X(0, 0)[i]), 0)), k = along(s, o), far = end ? long - t : long;
     B.note('closet', { floor: G, at: s.X(k * d / 2, d / 2), corner: [long, side], sections: [[far, kind]], long, deep: d, high: h, rods: rodHeights([[far, kind]]) });
-    const between = (a, b) => [Math.min(k * a, k * b), Math.max(k * a, k * b)], box = (a, b, v1, v2, z1, z2) => s.box(m, ...between(a, b), v1, v2, z1, z2), shelf = (z, front = d - 0.015, thick = t * 0.8) => { box(0.005, far, 0.005, front, z - thick, z); box(0.005, front, front, side, z - thick, z); };
+    const between = (a, b) => [Math.min(k * a, k * b), Math.max(k * a, k * b)], box = (a, b, v1, v2, z1, z2, mat = m) => s.box(mat, ...between(a, b), v1, v2, z1, z2), shelf = (z, front = d - 0.015, thick = t * 0.8) => { box(0.005, far, 0.005, front, z - thick, z, level(m, turn)); box(0.005, front, front, side, z - thick, z, level(m, other)); };
     const pile = (p, v, z, w, deep) => folded(s, k * p, v, z, w, deep, 3 + Math.floor(r() * 3), r, set), rod = (z, len) => hang(s, ...between(0.02, far), rodAt(d), z, len, r, set, kind === 'dresses'), open = side - d, mid = d + open / 2;
     if (end) box(far, long, 0.005, d, 0, h);
     shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(ROD, { long: 4.1, dresses: 4.85 }[kind] ?? 2.6);

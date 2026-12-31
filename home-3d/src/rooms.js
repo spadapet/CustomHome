@@ -219,7 +219,7 @@ function second(B, F, P, o) {
     F.television(spot(16.92, 8.4, LEFT), 55);
     F.sofa(5.2, 21.5, REAR, { w: 6.6, d: 2.8, n: 2, m: 'couch' }); sideTable(F, spot(9.6, 20.6));
 
-    F.closet(32.49, 0.91, FRONT, [[2, 'baskets'], [2, 'baskets']], { d: WALK_IN, h: 3.62, seed: 52 }); { const s = spot(32.49, 0.91); for (const e of [-2.1875, 2.0625]) s.box('casing', e, e + PANEL, 0.005, WALK_IN, 3.62, CEIL - 0.02); } // baskets under the window, between the two corners
+    F.closet(32.49, 0.91, FRONT, [[2, 'baskets'], [2, 'baskets']], { d: WALK_IN, h: 3.62, seed: 52 }); { const s = spot(32.49, 0.91); for (const e of [-2.1875, 2.0625]) s.box('built', e, e + PANEL, 0.005, WALK_IN, 3.62, CEIL - 0.02); } // baskets under the window, between the two corners
     F.closetCorner(28.09, 0.91, RIGHT, FRONT, [3.785, 2.2125], { d: WALK_IN, seed: 51 }); F.closetCorner(37.08, 0.91, LEFT, FRONT, [3.2, 2.4025], { d: WALK_IN, seed: 53 }); F.closetCorner(37.08, 14.25, REAR, LEFT, [3.1, 2.9], { d: WALK_IN, seed: 58 });
     F.closetCorner(28.09, 14.25, RIGHT, REAR, [3.52 - moved, 3], { d: WALK_IN, seed: 59, end: true }); // up to the trim of the bath door
     F.closet(37.08, 7.73, LEFT, [[2.2467, 'shelves'], [2.2467, 'dresses'], [2.2467, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 14.25, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.92 + moved / 2, RIGHT, [[2.2 + moved, 'shelves']], { d: WALK_IN, seed: 56 });

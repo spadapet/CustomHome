@@ -349,6 +349,7 @@ export function createMaterials(aniso, env) {
   const setMap = (part, c, ft) => { const m = M[part], old = m.map; m.map = tex(c, ft, aniso); m.color.copy(TINT); if (old) old.dispose(); else m.needsUpdate = true; };
   const flat = (part, hex, map = '#ffffff') => M[part].color.copy(over(new THREE.Color(hex), new THREE.Color(map))).multiply(TINT);
   const CABINET = ['oak', 'oakAcross', 'oakPanel'], grains = CABINET.map((k) => M[k].map), TOEKICK = over(new THREE.Color('#4a3622'), new THREE.Color(OAK)), SEAM = over(new THREE.Color('#2c2016'), new THREE.Color(OAK));
+  for (const [k, m] of [['built', 'casing'], ['builtMud', 'sage']]) for (const way of ['', 'Across']) M[k + way] = M[m].clone();
   const cabinets = ({ hex, grain: stained }) => {
     const c = new THREE.Color(hex), tint = stained ? TINT : PAINT_TINT, face = (stained ? over(c, new THREE.Color(OAK)) : c.clone()).multiply(tint);
     CABINET.forEach((k, i) => { const map = stained ? grains[i] : null; if (!map !== !M[k].map) M[k].needsUpdate = true; M[k].map = map; M[k].color.copy(face).multiplyScalar(k === 'oakPanel' ? (stained ? 0.72 : 0.9) : 1); });
@@ -376,6 +377,7 @@ export function createMaterials(aniso, env) {
       setMap('wood', art, ft); setMap('tread', treads(c.hex, c.grain), [10, 7.2]); setMap('vinyl', boards(c.hex, c.vary, 16, c.grain, true), [20, 12]); // 9" planks, whatever the hardwood's width
       flat('handrail', c.hex);
     } else if (part === 'cabinets') cabinets(c);
+    else if (part === 'builtins') for (const [k, m] of [['built', 'casing'], ['builtMud', 'sage']]) { paintable([k, k + 'Across'], '', 0, c); if (c.rooms) for (const way of ['', 'Across']) M[k + way].color.copy(M[m].color); }
     else if (part === 'garage') paintable(['garage', 'garageAcross'], 'garageShade', 0.42, c);
     else if (part === 'entry') paintable(['entry', 'entryAcross'], 'entryShade', 0.42, c);
     else if (part === 'roofTrim') { paintable(['trim'], 'trimShade', 0.45, c); if (c.start) { M.trim.color.copy(plainTrim); M.trimShade.color.copy(plainTrim).multiplyScalar(0.45); } }
@@ -407,7 +409,7 @@ export function createMaterials(aniso, env) {
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
   Object.assign(M, christmasMaterials()); M.xmasCord = std({ color: 0x1c3a22, roughness: 0.8 });
   M.lampMetal = M.metal.clone(); // the frame of a lantern, which casts no shadow from its own light
-  const APART = /^(lampMetal|brick|pier|seam|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap)/; M.blend = {};
+  const APART = /^(lampMetal|brick|pier|seam|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap|built)/; M.blend = {};
   for (const [kind, map] of [['plain'], ['shiny'], ['cloth', cloth], ['grain', grain]]) {
     const shiny = kind === 'shiny', all = Object.entries(M).filter(([k, m]) => m.isMeshStandardMaterial && !APART.test(k) && (map ? m.map?.image === map && m.map.rotation === 0 : !m.map) && (shiny ? m.envMap || m.metalness : !m.envMap && !m.metalness) && !m.transparent && m.side === THREE.FrontSide && !m.emissive.getHex() && !Object.hasOwn(m, 'onBeforeCompile'));
     const top = Math.max(...all.flatMap(([, { color: { r, g, b } }]) => [r, g, b])), mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(top, top, top), map: all[0][1].map, envMap: shiny ? env : null, vertexColors: true });
