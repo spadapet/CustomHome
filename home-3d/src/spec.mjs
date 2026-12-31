@@ -109,6 +109,7 @@ const SPOTS = {
   'patio furniture': ['Round table, 30"', 'Armchair', 'Armchair', 'Gas grill'],
   'shoe bench': ['Cedar shoe bench'],
   'patio heater': ['Electric heater, set into the porch ceiling'],
+  'porch heaters': ['Electric heater, set into the porch ceiling', 'Electric heater, set into the porch ceiling'],
   furnace: ['Furnace', 'Water heater', 'Electric panel', 'Floor drain', 'Sump pit'],
   'rec room': ['Coffee table', 'Side table with a lamp', 'Foosball table', 'Sewing table with a pegboard', 'Dress form', 'Haircut shelf', 'Barber chair'],
   'game table': ['Round card table'],

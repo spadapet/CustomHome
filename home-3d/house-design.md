@@ -803,7 +803,8 @@ gables. There are no downspouts, as the owner asked, so where the water goes is 
 - Four stone columns at x 1, 12.58, 20.58 and 31.92, y 55.9. The middle two frame the door. Their rounded stones are of mixed sizes, on a plain foot and
   under a slim cap, and the porch's base has the same stone.
 - Under the front door is brick with a thin stone sill, 2" high, no board.
-- Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall.
+- Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall. An electric heater like the back porch's is in
+  the ceiling over each pair, at (6.3, 54.4) and (26.75, 54.4).
 - Lanterns on the two middle columns and beside the garage doors, none between the garage doors. A smaller one at the back, in the middle of the brick between the patio door and the dining room.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door as drawn, and between the garage doors in "Custom home".
 - Shrubs at y 58.4 and x 2.4, 5, 7.6, 10.2, 23, 25.5, 28 and 30.5.
@@ -1542,6 +1543,8 @@ Heights here are above the first floor.
 | Gas grill | 0.75 to 5.45 | -13.29 to -11.26 | -1.93 to 2.05 | front |  |
 | Cedar shoe bench | 13.66 to 15.03 | -4.98 to -3.02 | -1.93 to -0.43 | left |  |
 | Electric heater, set into the porch ceiling | 3.95 to 9.05 | -3.84 to -3.16 | 8.89 to 8.96 | front |  |
+| Electric heater, set into the porch ceiling | 3.75 to 8.85 | 54.06 to 54.74 | 8.89 to 8.96 | front |  |
+| Electric heater, set into the porch ceiling | 24.2 to 29.3 | 54.06 to 54.74 | 8.89 to 8.96 | front |  |
 | Garbage can | 56.12 to 58.39 | 15.35 to 17.45 | -1.93 to 1.43 | right |  |
 | Recycling can | 56.12 to 58.39 | 13.13 to 15.23 | -1.93 to 1.43 | right |  |
 | Yard waste can | 56.12 to 58.39 | 10.91 to 13.01 | -1.93 to 1.43 | right |  |

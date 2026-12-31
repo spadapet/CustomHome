@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BENCH_DEEP, CEIL, PATIO, PAVER } from './plan.js';
+import { BENCH_DEEP, CEIL, PATIO, PAVER, PORCH_SEATS } from './plan.js';
 import { pieces, FACING } from './pieces.js';
 import { LAST, loft } from './mudroom.js';
 
@@ -11,7 +11,9 @@ export function patioFurniture(B, P, o) {
   const F = pieces(B, 'furn', PAVER, o.hardware);
   B.section('patio furniture', [], () => { smallTable(B, F, ...TABLE); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
   B.section('shoe bench', [], () => B.item('box', () => shoeBench(B, F.spot(PATIO.x - 0.13, BENCH.y, LEFT), BENCH.wide / 2, [-1, 0])));
-  B.section('patio heater', [], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(TABLE[0], HEATER, FRONT)));
+  const over = pieces(B, 'roofLow', CEIL - 0.04, o.hardware);
+  B.section('patio heater', [], () => heater(over.spot(TABLE[0], HEATER, FRONT)));
+  B.section('porch heaters', [], () => { for (const x of PORCH_SEATS) heater(over.spot(x, 54.4, FRONT)); }); // over the chairs' front edges, clear of the beams
 }
 
 // Five pairs in the bench, standing on their heels in two rows: [size, footbed, straps, kind, how far they are turned, across, out].

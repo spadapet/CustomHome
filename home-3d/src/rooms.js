@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, PORCH_SEATS } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { drum, hall } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
@@ -305,7 +305,7 @@ function tub(B, F, s, u1, u2, front = 3) {
 
 // Two pairs of chairs against the front wall, one on each side of the door, each with a small table between them. All of it is solid plastic lumber with no cushions, to stay out all year.
 function porch(B, F) {
-  for (const x of [6.3, 26.75]) { for (const e of [-1, 1]) B.item('chair', () => adirondack(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut')); B.item('table', () => slatTable(F.spot(x, 52.75, FRONT), 'walnut')); }
+  for (const x of PORCH_SEATS) { for (const e of [-1, 1]) B.item('chair', () => adirondack(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut')); B.item('table', () => slatTable(F.spot(x, 52.75, FRONT), 'walnut')); }
 }
 // An upright Adirondack chair on four straight legs, with a fanned back that leans toward the wall and wide, flat arms.
 function adirondack(B, s, m) {

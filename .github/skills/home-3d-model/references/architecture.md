@@ -122,7 +122,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   ceilings are in `lids`, so they appear only during a walk.
 - `wells.js`: the window wells (`WELLS`, only Bedroom 5's; `slits` in `plan.js` are the high windows above the ground, which have none: `low` cuts them out of the first floor's concrete, where `exterior` draws them, and `basement.js` raises the ceiling at each). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
-- `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio, and the heater in the porch ceiling (`roofLow`).
+- `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio, and the heaters in the ceilings of both porches (`roofLow`).
 - `firewood.js`: the firewood rack and its split logs, also in group `base`. Each log takes the space nearest its middle, so none overlap.
 - `fence.js`: the fence, gates and cans, in group `base` so the flat elevations leave
   them out. `gates` follows the doors: fixed in the 'gates' section, or one section each

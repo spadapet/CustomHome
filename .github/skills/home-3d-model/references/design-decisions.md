@@ -123,6 +123,7 @@ anything under "Removed or rejected".
 - **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
   door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
   (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
+  An electric heater in the ceiling over each pair matches the one on the back porch, as he asked.
 - **Back patio furniture:** a 30" round table between two armchairs, with their backs to the wide window, since the owner wants the furniture against the wall and the glass as much as possible. The glass door to the right of it stays free. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling; it is part of the roof, not furniture.
