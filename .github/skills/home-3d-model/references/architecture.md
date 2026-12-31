@@ -363,6 +363,8 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 - Lamps report themselves where they are drawn, with `B.light(name, [x, y, z], half)` or `s.light`; `house.lights` lists them. `half` is half the length of a bar. A lamp on
   furniture that moves goes along. `LAMPS` has the lumens of each name. `litLamps` picks those used, with their room and floor; the ones over the two stair
   landings light the floors below and above, and belong to the lower one. `fixed` in `LAMPS` keeps a light that isn't a can on while the furniture is hidden, like the storage room's bulbs. `countLamps` makes the panel's counts, of the chosen rooms and also of kinds that are off.
+- `step`, the LED strips on the stairs (`led` in `house.js`), is `thin`: the shader lights from the nearest point of the bar and lets it fall off with the distance instead of its square, as a line does. Its shadow is looked up across the bar's middle,
+  so it is even along the step. `near` must be far less than the way to the riser, or light slips over the riser's top as a line on the wall across. By day `glow` draws the light. Lamps are numbered in bytes, so there can be at most 256 (`MOST`); the house has about 193.
 - `u.add` puts the lamps into every standard material's shader. A material made outside `createMaterials` needs `materials.lit(m)`, or it is lit by the
   sun in the test. With the test off the shader is the usual one. Turning it on compiles them all; `renderer.compile` starts them together, 0.9 s instead of 4.3.
 - All shadows are in one depth picture: one square for a lamp that shines down (a larger one for `wide` lamps, the garage's), six for one that shines all around. `draw` runs before each picture and

@@ -734,6 +734,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
   At the bottom the handrails end about 3" past the middle of their last post.
 - The second flight down, x 4.91 to 10.74, is open to the rec room like the lower flight above it: the wall there, y 21.5 to 21.91, is cut to the steps and the landing, whose treads reach over it,
   with the same board, and a railing at y 21.6 that goes on level along the landing to the outside wall. No flight has a handrail on a wall.
+- An LED strip under the front edge of every tread, landing and floor edge, right in front of the riser and as wide as the step: 17 going up and 17 going down.
 - The basement stairs are right below, with the same number of steps. The space under them is a closet.
   The wall between their two flights is cut to the steps of the first one; above, it is open up to the underside of the flight going up.
 
@@ -1027,6 +1028,8 @@ beside mirrors, windows and beds, and on both sides of the family room's firepla
 Middles (x, y): family room, six: x 5.5 and 12.5 at y 6.5, 11.75 and 17; the open floor between it and the dining area, four: x 18.96 and 24.71 at y 5.5 and 14.75, evenly between the couch and the island and between the dining area and the kids' study; kitchen (33, 6.67), (35.2, 6.67), (33, 11.17), (35.2, 11.17), (33, 15.67), (35.2, 15.67), centered between the island and the cooktop wall's counter, and on the cooktop, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9), or with `guestSplit` only the walk-in closet (30.4, 37.4), and none in the laundry or the hall to the bath; coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
 hall (16.6, 34), (16.6, 41.2), (16.6, 26.3), in one line. None in the dining room.
+
+**Step lights:** the LED strips on the stairs, 2700 K, give 15 lumens per foot. They light the riser and the tread below, not the room, and are always there. The garage steps, porch and patio steps have none.
 
 **One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands and desks stay, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
 library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), and Bedroom 4 (7, 44.1). The largest two, the master bedroom at (8.9, 11.2) and Bedroom 5 at (38.95, 9.4), have it 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
@@ -2050,7 +2053,7 @@ and no notes, help text or badges.
   and goes along in a share link.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
 - **Lighting:** a lighting test that turns off the sun and sky and shows one floor from above, or all of them from outside and on a walk, by their own lamps only. Checkboxes for each
-  room and each kind of light (wall, table, hanging, under cabinets, canned, floodlights), buttons for all rooms and no rooms, and how many lights of each kind the chosen rooms have on each floor. The fire is off in it.
+  room and each kind of light (wall, table, hanging, under cabinets, step, canned, floodlights), buttons for all rooms and no rooms, and how many lights of each kind the chosen rooms have on each floor. The fire is off in it.
 - **Roof, Colors, Floor tile, Options:** the sliders, styles and switches in this file. The dormers are in Roof. Each option has a Show button that moves the camera to it.
 - **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. A click opens a cabinet or drawer, here and in the 3D view. One button uses what a white dot
   marks: appliances, seats, beds, sinks, fire, broom. The person is bald with a short beard shadow, a Visual Studio T-shirt and jeans.

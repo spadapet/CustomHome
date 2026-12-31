@@ -304,6 +304,8 @@ grids and the tall master bath window.
   the big window; they match the ones on the fireplace wall, which the owner moved from beside the fireplace to the far side of each window.
 - **Christmas lights:** an option in Lighting, off by default, just for fun. He asked for strings of colored lights where they would really go, without any effect on the lighting, and to think about where they are plugged in.
   He then had the ones on the upper roof removed, since he can't reach them; don't bring them back. I chose big classic bulbs a foot apart on the porch roof, the garage roof and the low roofs behind, and small ones in the shrubs in front. Each run has its own outlet under the eave, so no cord hangs down a wall, and an outlet on each side of the front steps, so none crosses them.
+- **Step lights:** the builder will put strip LED lighting on each stair of all stairways, so every riser of all four flights has one, without an option. I chose the place, hidden under the tread's front edge, and
+  a dim 15 lumens per foot; 40 washed the risers out. The garage, porch and patio steps have none, since he said stairways.
 - **Lighting test** (`lighting.js`): the owner wants to decide together, room by room, which lights the house needs, with all ambient light off. He prefers wall lights and wants
   canned ones only where needed: 4" recessed, warm (2700 K), without glare. The first round, on the first floor, added 11 wall lamps and 23 canned lights; expect him to move, add and remove them.
   Then he had the mud room's wall lamp removed, a canned light added over the sinks (one over the kitchen's and one over the prep kitchen's) and a hanging light over the island, and kept the kitchen's other four canned lights. The island's is

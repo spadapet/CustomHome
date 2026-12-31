@@ -5,6 +5,7 @@ import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
+import { shapes } from './shapes.js';
 import { rooms } from './rooms.js';
 import { LOOKS } from './dormers.js';
 import { deck, diningRoof, hipped, patioPost, porch, roof, shed } from './roofs.js';
@@ -218,12 +219,15 @@ function basementStairs(B, { rise, run, x0, up, dn, land, nose }) {
 function stairs(B) {
   const rise = 7.25 / 12, run = 10 / 12, x0 = 4.91, w = 4.5, land = 9 * rise;
   const up = [21.91, 21.91 + w], dn = [31.24 - w, 31.24], wide = ([a, b]) => [a - 0.09, b + (b === 31.24 ? 0.03 : 0.08)], nose = 0.09; B.note('stairs', { rise, run, wide: w, risers: 17, landing: 9 }); // treads overhang the open sides and the risers by an inch
+  // An LED strip under the front edge of each step, against its riser. `face` is the riser's front, which looks toward `dir`, and z the top of the step.
+  const led = (g, face, dir, [a, b], z) => { const [p, q] = [face + dir * 0.012, face + dir * 0.048].sort((i, j) => i - j); B.box(g, 'lamp', p, q, a + 0.1, b - 0.1, z - 0.142, z - 0.12); B.light('step', [face + dir * 0.03, (a + b) / 2, z - 0.15], [0, (b - a) / 2 - 0.1]); const m = (a + b) / 2, foot = z - rise; shapes(B, g).glow('x', face + dir * 0.004, [a + 0.05, b - 0.05], [foot, z - 0.12], [m, z - 0.12], 6, 0.6); shapes(B, z > 0 ? 'f1' : 'f0').glow('z', foot + 0.004, [face, face + dir * 0.72].sort((i, j) => i - j), [a + 0.05, b - 0.05], [face, m], 0.72, 6); }, deep = [FLIGHT0[2], up[1]];
+  led('f1', x0 + 0.01, 1, up, land); led('f2', x0 + 7 * run, -1, dn, FLOOR2); led('f1', 11.54, -1, [up[1], dn[1]], 0); led('f0', x0 + 0.01, 1, deep, -land);
   const below = (x) => (11.58 - x) * (rise / run) - 0.35; // the inner side of the lower flight stops at the slope under it, so the way down is open
   for (let i = 0; i < 8; i++) {
     const x = 11.58 - (i + 1) * run, z = (i + 1) * rise;
     B.tread('f1', x - 0.02, x + run + nose, ...wide(up), z, i);
     B.box('f1', 'plaster', x, x + run, up[0] - 0.01, up[0], -0.01, z - 0.12); B.prism('f1', 'plaster', [[x, below(x)], [x + run, below(x + run)], [x + run, z - 0.12], [x, z - 0.12]], up[1] - 0.06, up[1]); B.box('f1', 'casing', x + run, x + run + 0.01, up[0] - 0.01, up[1], z - rise, z - 0.12);
-    const x2 = x0 + i * run, z2 = land + (i + 1) * rise;
+    const x2 = x0 + i * run, z2 = land + (i + 1) * rise; led('f1', x + run + 0.01, 1, up, z); led('f0', x, -1, [up[1], dn[1]], -z); if (i < 7) { led('f1', x2, -1, dn, z2); led('f0', x2 + run + 0.01, 1, deep, -(10 + i) * rise); }
     if (i < 7) { B.tread('f1', x2 - nose, x2 + run + 0.02, ...wide(dn), z2, i + 9); B.box('f1', 'casing', x2, x2 + 0.06, ...dn, z2 - rise - 0.02, z2 - 0.12); }
     B.tread('f0', x - nose, x + run + 0.02, up[1] - 0.09, dn[1], -z, i + 18); B.box('f0', 'casing', x, x + 0.06, up[1], dn[1], -z - rise - 0.02, -z - 0.12); // these reach over the middle wall, to its far side
     if (i < 7) { const z3 = -(10 + i) * rise; B.tread('f0', x2 - 0.02, x2 + run + nose, FLIGHT0[2] - 0.09, 26.41, z3, i + 26); B.box('f0', 'casing', x2 + run - 0.05, x2 + run + 0.01, FLIGHT0[2], 26.41, z3 - rise, z3 - 0.12); }
