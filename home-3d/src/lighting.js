@@ -89,7 +89,7 @@ export function cannedLights(B, group, list, ceiling) {
 export const cannedLights0 = (B, P) => cannedLights(B, 'cans0', cans0(P), CEIL0), cannedLights1 = (B, P) => cannedLights(B, 'cans', cans1(P), CEIL - 0.02), cannedLights2 = (B, P) => cannedLights(B, 'cans2', cans2(P), HIGH2);
 
 // The garage's 4 ft lights, flat on its ceiling so that they leave its fire-rated drywall whole, as [x, y, along the house's depth]. Raised garage doors pass beside them.
-export const strips = (P) => [[44.46, 30, true], [44.46, 41.5, true], [34.2, 34.6, true], [54.5, 34.6, true], ...(P.longMud ? [[36.9, 24.7], [47, 19]] : [[40.6, 24.7], [50.7, 15.5]])]; // between the cars, along the pegboard and the right wall, over the workbench's front edge, and between the bicycles and the steps
+export const strips = (P) => [[44.46, 30, true], [44.46, 41.5, true], ...(P.longMud ? [[36.9, 24.7], [47, 19]] : [[40.6, 24.7], [50.7, 15.5]])]; // between the cars, over the workbench's front edge, and between the bicycles and the steps
 export function stripLights(B, P, group = 'cans', z = CEIL - 0.02) {
   for (const [x, y, deep] of strips(P)) {
     const put = (m, long, wide, high, at) => { const p = toWorld(x, y, at); B.add(group, m, roundedBox(deep ? wide : long, high, deep ? long : wide, 3, high * 0.45).translate(p.x, p.y, p.z)); };
