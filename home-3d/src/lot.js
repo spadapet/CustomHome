@@ -20,7 +20,7 @@ export function lawn(B, P) {
 export function street(B) {
   const { walk: [w1, w2], curb: [c1, c2], far: [f1, f2], road, dip } = STREET, [d1, d2] = DRIVE, a = CX - EDGE, b = CX + EDGE, top = GRADE + 0.08;
   B.box(G, 'drive', a, b, w1, w2, GRADE - 0.3, GRADE + 0.05);
-  for (let x = a; x < b; x += 5) B.box(G, 'concrete', x + 0.03, x + 4.97, w1, w2, GRADE, top);
+  for (let x = a; x < b; x += 5) B.box(G, 'concreteLight', x + 0.04, x + 4.96, w1, w2, GRADE, top); // lighter than the driveway, so it is seen to go on across it
   B.box(G, 'drive', d1, d2, w2, c1 - dip, GRADE - 0.3, top);
   B.poly(G, 'drive', [[d1, c2 + 0.1, road - 0.01], [d2, c2 + 0.1, road - 0.01], [d2, c1 - dip, top], [d1, c1 - dip, top]]); // meets the road at the curb cut
   for (const x of [d1, d2]) B.box(G, 'concrete', x - 0.06, x + 0.06, c1 - dip, c1, road, GRADE + 0.02);

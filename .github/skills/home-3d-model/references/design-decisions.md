@@ -130,6 +130,7 @@ anything under "Removed or rejected".
   The model has the lot centered on the fence, which leaves about 43 ft from the front wall to the front line. The boards stand on the line and
   the posts reach 2 to 3" over it. The sidewalk (5 ft wide, 1 ft outside the line), grass, curbs and road come from the county's map and aerial photo, and the driveway
   runs out to the road. Do not write the address in the project. The Top view shows the lot's size and the setbacks as modeled (below), but they have not been checked against the city's rules.
+- **Sidewalk across the driveway:** it is sidewalk there, not driveway, the owner says. It is a lighter concrete with its own joints, and counts in no paving total, since it is outside the lot.
 - **Sizes of the lot:** asked for on the Top view, in feet: the lot's width and depth, and the front, rear, left and right setbacks (`lotSizes` in `dimensions.js`). They go from the property line to the brick, not to the eaves or the stone base.
   The rear one is to the dining room, the nearest wall, with the main wall beside it; the front one is to the front wall, with the porch beside it. They show only with the whole house, not on a chosen floor.
 - **Sizes on the elevations:** the owner wants the house's own sizes there, not the patio or pavers. `dimensions.js` gives them, on the outside of the brick:
