@@ -6,7 +6,7 @@ import { dice } from './shapes.js';
 import { stations } from './stations.js';
 import { drum } from './hall.js';
 
-const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 44.6; // the unfinished room from y to y, and the middle of the duct that crosses it
+const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 47.9; // the unfinished room from y to y, and the middle of the duct that crosses it, between the bulbs and the shelves without shading them
 
 // The basement below the house: a rec room, bedroom 5 with its closet and bath, a closet under the stairs, and one unfinished room for storage and the furnace. The empty corner beside the stairs is kept for a kitchen later.
 export function basement(B, P, o) {
@@ -44,8 +44,8 @@ function shell(B, { d, dz, longMud, ext1 }, o) {
     for (const x of [8, 12, 16, 20, 24]) B.box('lids', 'steel', x - 0.02, x + 0.02, BEAM - 0.72, BEAM + 0.72, -2.57, -1.78);
     for (const [m, y] of [['amber', 41.35], ['denim', 41.6], ['pearl', 42]]) B.beam('lids', m, [1.4, y, -1.84], [31.4, y, -1.84], m === 'pearl' ? 0.2 : 0.07, m === 'pearl' ? 0.2 : 0.07); // copper, water and drain pipes
   });
-  // Three bare bulbs under the joists.
-  B.section('storage lights', [], () => { for (const [x, y] of [[5.5, 47.6], [16.4, 48], [26.2, 46.6]]) { B.cyl('cans0', 'porcelain', x, y, -1.88, -1.75, 0.2, 0.2, 16); B.place('cans0', 'lamp', new THREE.SphereGeometry(0.13, 16, 12), x, y, -1.98); B.light('bulb', [x, y, -1.98]); } });
+  // Three bare bulbs, each under a joist, along the middle of the open floor between the rear wall and the shelves.
+  B.section('storage lights', [], () => { for (const [x, y] of [[5.6, 44.9], [16.27, 44.9], [26.93, 44.9]]) { B.cyl('cans0', 'porcelain', x, y, -1.88, -1.75, 0.2, 0.2, 16); B.place('cans0', 'lamp', new THREE.SphereGeometry(0.13, 16, 12), x, y, -1.98); B.light('bulb', [x, y, -1.98]); } });
 }
 
 // Furnace, water heater, electric panel, floor drain and sump.
