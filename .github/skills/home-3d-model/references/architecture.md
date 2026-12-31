@@ -8,7 +8,7 @@ Check the source when a number matters; it wins over this page.
   `GARAGE_FLOOR` -1.9, `PORCHES` -0.5 and `FLUSH` -0.04 (tops of the porches), `HEEL` 0.51 (roof edge above the wall), `BAYS` (how far
   the front gables stand out), `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
   to 56, front wall y 52, garage front y 47, porch to y 57. `BACK` is the pantry's side of the wall it shares with the garage and mud room, `RECESS` the near side of the garage steps' recess, `HEARTH` the middle of the fireplace. `LONG` is the front wall of the long mud room, and `UNDER` where the garage's floor lowers the basement's ceiling with it.
-  `SKIRT` is the top of the stone base and `BAND` the height of the course of stone on it.
+  `SKIRT` is the top of the stone base.
 - `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
   `bay3, bay4, bay5` (front gables), `porch` and `porch0`, `garage`, `living`, `windows` and
   offsets: `m`, `d`, `sink`, `push` and `inset` are how far the mud room's wall, dining room, kitchen sink,

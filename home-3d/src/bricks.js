@@ -1,5 +1,5 @@
 import { CX, CY } from './builder.js';
-import { BAND, BRICK, CEIL, FLOOR2, PLATE2, SKIRT, STUCCO } from './plan.js';
+import { BRICK, CEIL, FLOOR2, PLATE2, SKIRT, STUCCO } from './plan.js';
 
 // How many bricks the choices need: the outside brick, with windows, doors and what the lower roofs hide taken out.
 // Standard 8" x 2 1/4" bricks with 3/8" joints, as drawn, and long thin ones in their own size. EXTRA is for cuts and breakage.
@@ -58,7 +58,7 @@ export const stones = (house, { dormer }) => Object.entries(dormerWalls(house, d
 export function bricks(house, { siding, dormer }) {
   const { plan: P, groups: { f1, roof, roofLow, site } } = house, roofs = lowRoofs(house), area = dormerWalls(house, dormer, PER_FOOT, roofs), add = (style, a) => (area[style] = (area[style] ?? 0) + a);
   if (siding.startsWith('brick')) {
-    add('brick', sum(P.ext1.map((w) => face(w, BRICK, 0, w.f === 51.66 ? SKIRT : SKIRT + BAND, CEIL))) + sum(P.ext2.filter((w) => !w.skin).map((w) => face(w, BRICK, FLOOR2, w.bottom ?? CEIL, PLATE2, roofs))));
+    add('brick', sum(P.ext1.map((w) => face(w, BRICK, 0, SKIRT, CEIL))) + sum(P.ext2.filter((w) => !w.skin).map((w) => face(w, BRICK, FLOOR2, w.bottom ?? CEIL, PLATE2, roofs))));
     add('brick', sum(named(roofLow, /: brick$/).filter(({ n }) => n[0] > 0.9).map((f) => f.area))); // ends of the lower roofs, and the deck's curb
     add('brick', sum(named(roof, /: brick$/).map((f) => f.area))); // the main roof's gables
     add('brick', sum(named(f1, /^porch: brick$/).filter(({ n }) => Math.abs(n[1]) > 0.9).map((f) => f.area))); // sides of the fireplace; its front stands for the wall behind it
