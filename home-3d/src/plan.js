@@ -90,13 +90,13 @@ const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, 
 const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 8 });
 const pocket = (a, b, slide) => ({ kind: 'pocket', a, b, slide, s: 0, h: 8 }); // slides into the wall, toward + or - along it
 const pockets = (a, b) => ({ kind: 'pockets', a, b, glass: true, s: 0, h: 8 }); // two glass ones that meet in the middle
-// The double doors between the office and the hall. Those with handles stay out of the wall far enough to reach them.
+// The double doors between the office and the hall. Outward, both open: the rear one back against the wall, and the other only halfway, since the open front door stands behind it. Pocket doors with handles stay out of the wall far enough to reach them.
 export const OFFICE_DOORS = {
-  'Large glass': [['swing', 'Swinging doors'], ['pocket', 'Pocket doors'], ['pulls', 'Pocket doors with handles']],
-  'Glass grid': [['swingGrid', 'Swinging doors, grid'], ['pocketGrid', 'Pocket doors, grid'], ['pullsGrid', 'Pocket doors with handles, grid']],
+  'Large glass': [['swing', 'Swinging doors'], ['swingOut', 'Swinging doors, outward'], ['pocket', 'Pocket doors'], ['pulls', 'Pocket doors with handles']],
+  'Glass grid': [['swingGrid', 'Swinging doors, grid'], ['swingOutGrid', 'Swinging doors, outward, grid'], ['pocketGrid', 'Pocket doors, grid'], ['pullsGrid', 'Pocket doors with handles, grid']],
 };
 export const OFFICE_DOOR_VIEW = { id: 'officeDoor', level: '1', at: [12.2, 44.58, 3.8], from: [19.1, 45.6, 5.3] };
-const office = (style = 'swing', a = 41.91, b = 47.25) => ({ ...(style.startsWith('swing') ? { ...pair(a, b, -1, true), only: 'a' } : pockets(a, b)), pulls: !style.startsWith('pocket'), grid: style.endsWith('Grid') });
+const office = (style = 'swing', a = 41.91, b = 47.25) => ({ ...(style.startsWith('swingOut') ? { ...pair(a, b, 1, true), flat: 'a' } : style.startsWith('swing') ? { ...pair(a, b, -1, true), only: 'a' } : pockets(a, b)), pulls: !style.startsWith('pocket'), grid: style.endsWith('Grid') });
 const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 8 });
 const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding panels, one in front of the other
 export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top

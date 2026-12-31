@@ -129,8 +129,9 @@ function first(B, F, P, o) {
     B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT)));
   });
 
-  B.section('foyer', [o.hardware], () => {
-    hall(F, spot(19.58, 46.73, LEFT), spot(16.58, 46.55));
+  const outward = o.officeDoor?.startsWith('swingOut'); // the office doors would hit the hall's light, which is then centered between them, 4" clear of both
+  B.section('foyer', [o.hardware, outward], () => {
+    hall(F, spot(19.58, 46.73, LEFT), spot(16.58, outward ? 44.58 : 46.55));
     F.toilet(2.7, 31.66, FRONT); F.gavino(5.48, 31.66, FRONT); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });

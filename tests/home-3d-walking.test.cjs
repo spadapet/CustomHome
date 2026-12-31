@@ -232,6 +232,25 @@ test('Office pocket doors slide into the wall on both sides, and those with hand
   for (const style of ['swing', 'pocket', 'pulls']) assert.ok(points(`${style}Grid`, false).length > points(style, false).length, `${style} has no grid`);
 });
 
+test('Office doors that open outward stay out of the office and clear the hall light and the open front door', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), v = new THREE.Vector3();
+  const points = (meshes) => meshes.flatMap((m) => { m.updateMatrixWorld(); const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); return [v.x + 28, v.z + 26, v.y]; }); });
+  for (const officeDoor of ['swingOut', 'swingOutGrid']) {
+    house.update({ ...defaults(), officeDoor, walk: true }, 45, 38);
+    const light = []; for (const g of Object.values(house.groups)) g.traverse((m) => { if (m.name === 'foyer: crystal') light.push(...points([m])); });
+    const [x, y] = [0, 1].map((k) => (Math.min(...light.map((p) => p[k])) + Math.max(...light.map((p) => p[k]))) / 2), low = Math.min(...light.map((p) => p[2])), wide = Math.max(...light.map((p) => Math.hypot(p[0] - x, p[1] - y)));
+    const near = house.moving.filter(({ at, garage }) => !garage && at[0] > 13 && at[0] < 20 && at[1] > 38 && Math.abs(at[2]) < 4), office = near.find(({ at }) => Math.abs(at[1] - 44.58) < 0.1), entry = near.find(({ at }) => at[1] > 51);
+    assert.ok(office?.leaves.length === 2 && entry);
+    for (const door of near) for (let t = 0; t <= 1; t += 0.05) { openDoor(door, t); for (const p of points(door.leaves.flatMap((l) => l.meshes))) if (p[2] > low - 0.05) assert.ok(Math.hypot(p[0] - x, p[1] - y) > wide + 0.2, `${door.name} hits the hall light`); }
+    openDoor(office, 1); openDoor(entry, 1); const [rear, front] = office.leaves.map((l) => points(l.meshes)).sort((a, b) => a[0][1] - b[0][1]);
+    assert.ok([...rear, ...front].every((p) => p[0] > 13.4), 'they reach into the office');
+    assert.ok(rear.every((p) => p[0] < 14.4 && p[1] < 42.1), 'the rear one is not back against the wall'); assert.ok(front.every((p) => p[1] > 46.8), 'the front one is in the way');
+    assert.ok(Math.min(...points(entry.leaves.flatMap((l) => l.meshes)).map((p) => p[1])) > Math.max(...front.map((p) => p[1])) + 0.3, 'the front door hits it');
+  }
+});
+
 test('A shut garage door stands straight during a walk, so no light comes in over it, and still lifts all the way', options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js')]);
