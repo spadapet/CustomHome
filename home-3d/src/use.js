@@ -1,14 +1,15 @@
-// Using the house while walking around: one button opens appliances, sits down, takes the broom, and turns on water and the fire.
+// Using the house while walking around: one button opens appliances and the grill, sits down, takes the broom, and turns on water and the fire.
 import * as THREE from 'three';
 import { CX, CY, toWorld } from './builder.js';
 import { moveLeaves } from './opener.js';
+import { createSmoke } from './smoke.js';
 
 const WORDS = { open: ['Open', 'Close'], sit: ['Sit down', 'Stand up'], lie: ['Lie down', 'Get up'], broom: ['Take broom', 'Put broom away'], sink: ['Water on', 'Water off'], fire: ['Fire on', 'Fire off'] };
 const REACH = 3.4, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (k) => k * k * (3 - 2 * k), ease = (dt, rate) => 1 - Math.exp(-dt * rate);
 export const heading = ([x, y]) => Math.atan2(x, -y); // which way a plan direction faces
 
 export function createUse({ house, scene, materials, person, solid, button, redraw, calm }) {
-  const u = { items: [], target: null, held: null, fire: true }, { fire, ember, fireGlow } = materials, glow = { ember: ember.emissiveIntensity, color: ember.color.clone(), light: ember.emissive.clone(), opacity: fireGlow.opacity };
+  const u = { items: [], target: null, held: null, fire: true, smoke: createSmoke({ scene, calm }) }, { fire, ember, fireGlow, grillFire } = materials, glow = { ember: ember.emissiveIntensity, color: ember.color.clone(), light: ember.emissive.clone(), opacity: fireGlow.opacity };
   const water = new THREE.MeshStandardMaterial({ color: 0xe4eff4, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.6, depthWrite: false }), stream = new THREE.CylinderGeometry(0.03, 0.022, 1, 12).translate(0, -0.5, 0), ripple = new THREE.TorusGeometry(1, 0.12, 6, 28).rotateX(Math.PI / 2).scale(1, 0.25, 1);
   const dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: circle(), depthTest: false, sizeAttenuation: false, fog: false, toneMapped: false })); dot.scale.setScalar(0.02); dot.renderOrder = 20; dot.visible = false; scene.add(dot);
   materials.lit?.(water); let known = new Map(), burn = 1, clock = 0;
@@ -33,7 +34,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   };
   const shut = (it) => { it.on = false; for (const m of it.water ?? []) { m.removeFromParent(); } it.water = null; };
   // Back to how everything was, when the walk ends.
-  u.stop = () => { if (u.held) store(); for (const it of u.items) { shut(it); if (it.t) move(it, (it.t = 0)); } u.items = []; known = new Map(); u.target = null; u.fire = true; burn = 1; clock = 0; fire.time.value = 0; blaze(1); dot.visible = false; button.hidden = true; };
+  u.stop = () => { if (u.held) store(); for (const it of u.items) { shut(it); if (it.t) move(it, (it.t = 0)); } u.items = []; known = new Map(); u.target = null; u.fire = true; burn = 1; clock = 0; fire.time.value = 0; blaze(1); grillFire.time.value = grillFire.power.value = 0; u.smoke.stop(); dot.visible = false; button.hidden = true; };
 
   const move = (it, t) => moveLeaves(it.use, t, it.way?.side);
 
@@ -46,11 +47,12 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     return best;
   }
 
+  const shown = () => house.groups.furn.visible; // the furniture can be hidden
   // Finds what the walker faces: the thing nearest to where they look. In third person the camera looks down from behind, so the aim follows its tilt more strongly.
   function aim({ at, yaw, pitch, third }) {
     const dir = [Math.sin(yaw), -Math.cos(yaw)], from = at.z + (third ? 4.8 : 5.3), slope = Math.tan(clamp(third ? pitch * 2 : pitch, -1.35, 1.35)), list = [];
     for (const it of u.items) {
-      let x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held || it.use.cabinet) continue; // a click opens cabinets, wherever someone stands
+      let x = it.at[0] - at.x, y = it.at[1] - at.y; if (Math.abs(x) + Math.abs(y) > 11 || it === u.held || it.use.cabinet || (it.use.grill && !shown())) continue; // a click opens cabinets, wherever someone stands
       const [a, b] = it.z, mid = (a + b) / 2 - at.z; if (mid < -0.5 || mid > 9.5) continue;
       if (it.kind === 'lie') { const near = way(it, at); if (!near) continue; it.way = near; it.at = near.at; x = it.at[0] - at.x; y = it.at[1] - at.y; }
       let score, l; if (it.use.lid && slope < -0.7) continue; // look down to lift the lid, or level to sit
@@ -78,6 +80,12 @@ export function createUse({ house, scene, materials, person, solid, button, redr
     group.position.copy(toWorld(it.at[0], it.at[1], use.z)); scene.add(group); it.water = [group]; flow(it);
   }
   const flow = (it) => { const [down, ...rings] = it.water[0].children, w = 1 + 0.12 * Math.sin(clock * 23) * Math.sin(clock * 7.3); down.scale.x = down.scale.z = w; rings.forEach((r, i) => r.scale.setScalar(0.05 + 0.13 * ((clock * 1.6 + i / 2) % 1))); };
+
+  // The grill burns while its lid is up, and smokes. Nothing moves while the walker is far away or looks elsewhere.
+  function cook(it, dt, { at, yaw }) {
+    const x = it.at[0] - at.x, y = it.at[1] - at.y, l = Math.hypot(x, y), near = l < 60 && (l < 8 || (x * Math.sin(yaw) - y * Math.cos(yaw)) / l > 0.2), [a, b] = it.out; grillFire.power.value = smooth(it.t); if (!near && it.on) return false;
+    if (it.t && !calm) grillFire.time.value = clock; const smoking = u.smoke.tick(dt, it.on && it.t > 0.35 && shown() ? { x: it.at[0] - a * 1.15, y: it.at[1] - b * 1.15, z: it.z[0] + 0.05, out: it.out } : null); return smoking || (it.t > 0 && !calm);
+  }
 
   // The broom goes back to its clip on the wall.
   const meshes = () => u.held.use.section.meshes;
@@ -108,6 +116,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
         if (it.fresh) { it.fresh = false; it.on = true; move(it, (it.t = 1)); moved = true; }
         if (it.back > 0) { it.back -= dt; const far = (at.x - it.at[0]) * it.out[0] + (at.y - it.at[1]) * it.out[1], side = Math.abs(it.out[0] ? at.y - it.at[1] : at.x - it.at[0]); if (!seated && far > -0.4 && far < it.reach + 0.75 && side < it.half + 0.7) step(it.out[0] * dt * 4.5, it.out[1] * dt * 4.5); }
         const t = clamp(it.t + (it.on ? dt : -dt) * (calm ? 99 : 1.9), 0, 1); if (t !== it.t) { move(it, smooth((it.t = t))); moved = true; }
+        if (it.use.grill && cook(it, dt, view)) moved = true;
       } else if (it.water) { if (Math.hypot(at.x - it.at[0], at.y - it.at[1]) > 9 || Math.abs(at.z - it.use.z) > 6) { shut(it); moved = true; } else if (!calm) { flow(it); moved = true; } }
       else if (it.kind === 'fire') {
         const k = clamp(burn + (u.fire ? dt : -dt) * (calm ? 99 : 1.4), 0, 1), x = it.at[0] - at.x, y = it.at[1] - at.y, l = Math.hypot(x, y), near = at.z < 5 && l < 34 && (l < 5 || (x * Math.sin(yaw) - y * Math.cos(yaw)) / l > 0.2);

@@ -201,7 +201,7 @@ export function createLighting(materials) {
 
   // Everything that can cast a shadow. The `outer` things do so only for the lights outside.
   function* casters(outer) {
-    const { f0, furn0, f1, furn, f2, furn2, lids, ground, site, base, roof, roofLow } = house.groups, solid = (m) => m.isMesh && !m.name.startsWith('christmas') && !m.material.transparent && !/: (lamp|lampMetal|shade|crystal|glow|fireGlow|flame)$/.test(m.name);
+    const { f0, furn0, f1, furn, f2, furn2, lids, ground, site, base, roof, roofLow } = house.groups, solid = (m) => m.isMesh && !m.name.startsWith('christmas') && !m.material.transparent && !/: (lamp|lampMetal|shade|crystal|glow|fireGlow|flame|grillFlame)$/.test(m.name);
     for (const g of outer ? [ground, site, base, roof, roofLow] : furnished ? [f0, f1, f2, lids, furn0, furn, furn2] : [f0, f1, f2, lids]) for (const m of g.children) if (solid(m)) yield m;
   }
   const reach = (m) => { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); return sphere.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); };

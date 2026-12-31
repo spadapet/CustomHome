@@ -813,6 +813,7 @@ gables. There are no downspouts, as the owner asked, so where the water goes is 
 reaches left to the pavers by the fence. No railing. Two steps lead straight down to it from the one glass door: x 10.17 to 15.16, 1.17 ft treads, three equal risers. An electric
 heater 61" long is in the porch ceiling at (6.5, -3.5). The floor and its steps are the same aggregate as the front porch, with joints at
 thirds of its width and at y -5; the walks that meet it are pavers. The small table and its chairs stand under the wide window, the shoe bench against the dining room's wall at y -4, and the grill at the rear edge. Sizes are in section 18.
+During a walk the grill's lid turns back 85° about its rear edge, over four burners, 8 to 11 in flames and a grate of thin bars, with gray smoke that rises about 7 ft and fades within 5 seconds. Its two doors open 105° to a white propane tank, 12 in across and 18 in tall.
 
 **Deck option:** over the garage, x 32.92 to 55.66 and y 33.17 to 41, concrete at z 10.17 with a curb to 10.77 and a 3 ft
 rail, empty. A glass door from the upstairs hall leads to it, at x 33.55 to 36.55 instead of the window there.

@@ -127,6 +127,8 @@ anything under "Removed or rejected".
 - **Back patio furniture:** a 30" round table between two armchairs, with their backs to the wide window, since the owner wants the furniture against the wall and the glass as much as possible. The glass door to the right of it stays free. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,
   61" long, set into the porch ceiling; it is part of the roof, not furniture.
+  Someone walking around can use the grill, as the owner asked: look at the lid to open it, with fire and smoke
+  that fades as it rises, or lower down at its two doors, with a propane tank behind them. No food on it.
 - **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
   anything that burns, so it cannot be on the patio.
 - **Lot:** 75 by 130 ft, as the owner said and the county's parcel map shows. He asked for the lot line around it and the sidewalk in front. The line is a strip of darker grass, as he asked, instead of red, and stops at the driveway.

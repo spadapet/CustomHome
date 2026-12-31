@@ -9,7 +9,7 @@ const BENCH = { wide: 1.9, deep: BENCH_DEEP, high: 1.5, y: -4 }; // the shoe ben
 
 export function patioFurniture(B, P, o) {
   const F = pieces(B, 'furn', PAVER, o.hardware);
-  B.section('patio furniture', [], () => { smallTable(B, F, ...TABLE); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
+  B.section('patio furniture', [], () => { smallTable(B, F, ...TABLE); B.item('grill', () => grill(B, F.spot(3.1, PATIO.y + 0.1, FRONT))); });
   B.section('shoe bench', [], () => B.item('box', () => shoeBench(B, F.spot(PATIO.x - 0.13, BENCH.y, LEFT), BENCH.wide / 2, [-1, 0])));
   const over = pieces(B, 'roofLow', CEIL - 0.04, o.hardware);
   B.section('patio heater', [], () => heater(over.spot(TABLE[0], HEATER, FRONT)));
@@ -70,23 +70,46 @@ function armchair(s) {
   s.soft('linen', -0.76, 0.76, -0.66, 0.74, 1.34, 1.58, 0.08, 0.04); s.sit(0, -0.3, 1.58, [1.5, 0], -0.1);
 }
 
-// Gas grill on a cart, with a shelf on each side.
-function grill(s) {
-  const w = 1.3, disc = (m, u, v, z, r, t) => s.put(m, new THREE.CylinderGeometry(r, r, t, 20).rotateX(Math.PI / 2), u, v, z);
+// Gas grill on a cart, with a shelf on each side. Someone walking around can lift the lid off the fire and open the doors, and only then is there anything inside.
+function grill(B, s) {
+  const w = 1.3, disc = (m, u, v, z, r, t) => s.put(m, new THREE.CylinderGeometry(r, r, t, 20).rotateX(Math.PI / 2), u, v, z), inside = B.walk, [a, b] = [s.X(0, 0), s.X(0, 1)], out = [b[0] - a[0], b[1] - a[1]], across = [out[1], -out[0]];
   for (const u of [-w + 0.15, w - 0.15]) for (const v of [0.45, 1.85]) s.put('matteBlack', new THREE.CylinderGeometry(0.13, 0.13, 0.1, 16).rotateZ(Math.PI / 2), u, v, 0.13);
-  s.box('matteBlack', -w, w, 0.3, 2, 0.26, 2.6);
-  for (const e of [-1, 1]) {
-    s.round('stainless', Math.min(e * 0.015, e * w), Math.max(e * 0.015, e * w), 2, 2.05, 0.32, 2.56, 0.02); s.beam('metal', [e * 0.14, 2.13, 1.5], [e * 0.14, 2.13, 2.35], 0.05); for (const z of [1.55, 2.3]) s.beam('metal', [e * 0.14, 2.04, z], [e * 0.14, 2.13, z], 0.04);
-    s.round('stainless', Math.min(e * (w + 0.02), e * 2.35), Math.max(e * (w + 0.02), e * 2.35), 0.35, 2.05, 2.8, 2.92, 0.03); s.beam('matteBlack', [e * w, 1.2, 2.3], [e * 2.1, 1.2, 2.8], 0.08);
-  }
-  s.round('stainless', -w - 0.02, w + 0.02, 0.28, 2.16, 2.6, 2.98, 0.03);
+  if (inside) {
+    const m = 'matteBlack'; for (const e of [-1, 1]) s.box(m, Math.min(e * w, e * (w - 0.05)), Math.max(e * w, e * (w - 0.05)), 0.3, 2, 0.26, 2.6); s.box(m, -w, w, 0.3, 0.35, 0.26, 2.6); s.box(m, -w, w, 0.3, 2, 0.26, 0.32); s.box(m, -w, w, 0.3, 2, 2.42, 2.5);
+    propane(s, -0.45, 1.12, 0.32); firebox(B, s, w);
+  } else s.box('matteBlack', -w, w, 0.3, 2, 0.26, 2.6);
+  B.pair(() => {
+    for (const e of [-1, 1]) B.leaf({ pin: [...s.X(e * w, 2.05), 0], from: [-e * across[0], -e * across[1]], to: out, degrees: 105 }, false, () => {
+      s.round('stainless', Math.min(e * 0.015, e * w), Math.max(e * 0.015, e * w), 2, 2.05, 0.32, 2.56, 0.02); s.beam('metal', [e * 0.14, 2.13, 1.5], [e * 0.14, 2.13, 2.35], 0.05); for (const z of [1.55, 2.3]) s.beam('metal', [e * 0.14, 2.04, z], [e * 0.14, 2.13, z], 0.04);
+    });
+  });
+  for (const e of [-1, 1]) { s.round('stainless', Math.min(e * (w + 0.02), e * 2.35), Math.max(e * (w + 0.02), e * 2.35), 0.35, 2.05, 2.8, 2.92, 0.03); s.beam('matteBlack', [e * w, 1.2, 2.3], [e * 2.1, 1.2, 2.8], 0.08); }
+  if (!inside) s.round('stainless', -w - 0.02, w + 0.02, 0.28, 2.16, 2.6, 2.98, 0.03);
   for (const u of [-0.9, -0.3, 0.3, 0.9]) { disc('matteBlack', u, 2.19, 2.79, 0.1, 0.1); disc('bar', u, 2.17, 2.79, 0.13, 0.04); }
-  // Lid, rounded at the front.
-  const p = new THREE.Shape(); p.moveTo(-0.3, 0); p.lineTo(-2.08, 0); p.lineTo(-2.08, 0.18); p.quadraticCurveTo(-2, 0.95, -1.15, 0.98); p.lineTo(-0.7, 0.98); p.quadraticCurveTo(-0.32, 0.94, -0.3, 0.5); p.closePath();
-  const lid = (m, u1, u2, grow = 1) => s.put(m, new THREE.ExtrudeGeometry(p, { depth: u2 - u1, bevelEnabled: false, curveSegments: 10 }).rotateY(Math.PI / 2).translate(u1, 0, 0).scale(1, grow, 1), 0, 0, 2.99, false);
-  lid('stainless', -w + 0.08, w - 0.08); lid('matteBlack', -w, -w + 0.08, 1.015); lid('matteBlack', w - 0.08, w, 1.015);
-  s.beam('metal', [-0.95, 2.27, 3.33], [0.95, 2.27, 3.33], 0.075); for (const e of [-0.85, 0.85]) s.beam('matteBlack', [e, 2.02, 3.33], [e, 2.27, 3.33], 0.06);
-  s.put('bar', new THREE.CylinderGeometry(0.15, 0.15, 0.05, 20).rotateX(Math.PI / 2 - 0.45), 0, 1.93, 3.62); s.put('matteBlack', new THREE.CylinderGeometry(0.12, 0.12, 0.05, 20).rotateX(Math.PI / 2 - 0.45), 0, 1.937, 3.624);
+  // Lid, rounded at the front. `edge` is its outline from the front over the top to the back, `t` inside its outer face.
+  const edge = (t) => { const p = new THREE.Path(); p.moveTo(-2.08 + t, 0); p.lineTo(-2.08 + t, 0.18); p.quadraticCurveTo(-2 + t, 0.95 - t, -1.15, 0.98 - t); p.lineTo(-0.7, 0.98 - t); p.quadraticCurveTo(-0.32 - t, 0.94 - t, -0.3 - t, 0.5); p.lineTo(-0.3 - t, 0); return p.getPoints(10); };
+  const bent = (m, points, u1, u2, grow = 1) => s.put(m, new THREE.ExtrudeGeometry(new THREE.Shape(points), { depth: u2 - u1, bevelEnabled: false }).rotateY(Math.PI / 2).translate(u1, 0, 0).scale(1, grow, 1), 0, 0, 2.99, false);
+  B.pair(() => B.leaf({ pin: [...s.X(0, 0.42), s.up(3.2)], from: [0, 0, -1], to: out, degrees: 85 }, false, () => {
+    bent('stainless', inside ? [...edge(0), ...edge(0.05).reverse()] : edge(0), -w + 0.08, w - 0.08); if (inside) bent('char', [...edge(0.052), ...edge(0.065).reverse()], -w + 0.08, w - 0.08);
+    bent('matteBlack', edge(0), -w, -w + 0.08, 1.015); bent('matteBlack', edge(0), w - 0.08, w, 1.015);
+    s.beam('metal', [-0.95, 2.27, 3.33], [0.95, 2.27, 3.33], 0.075); for (const e of [-0.85, 0.85]) s.beam('matteBlack', [e, 2.02, 3.33], [e, 2.27, 3.33], 0.06);
+    s.put('bar', new THREE.CylinderGeometry(0.15, 0.15, 0.05, 20).rotateX(Math.PI / 2 - 0.45), 0, 1.93, 3.62); s.put('matteBlack', new THREE.CylinderGeometry(0.12, 0.12, 0.05, 20).rotateX(Math.PI / 2 - 0.45), 0, 1.937, 3.624);
+  }), { kind: 'open', grill: true });
+}
+// The box under the lid: its rim, four burners, the flames and the grate over them.
+function firebox(B, s, w) {
+  const [u, v1, v2] = [w - 0.16, 0.44, 1.96], low = 2.5, rim = 2.98; s.round('stainless', -w - 0.02, w + 0.02, v2, 2.16, 2.6, rim, 0.03); s.box('stainless', -w - 0.02, w + 0.02, 0.28, v1, 2.6, rim); for (const e of [-1, 1]) s.box('stainless', Math.min(e * u, e * (w + 0.02)), Math.max(e * u, e * (w + 0.02)), v1, v2, 2.6, rim);
+  s.box('char', -u, u, v1, v2, low, low + 0.02); for (const [a, b] of [[v1, v1 + 0.02], [v2 - 0.02, v2]]) s.box('char', -u, u, a, b, low, rim - 0.01); for (const e of [-1, 1]) s.box('char', Math.min(e * u, e * (u - 0.02)), Math.max(e * u, e * (u - 0.02)), v1, v2, low, rim - 0.01);
+  for (const x of [-0.84, -0.28, 0.28, 0.84]) s.beam('graphite', [x, v1 + 0.04, 2.64], [x, v2 - 0.04, 2.64], 0.09, 0.09);
+  for (let i = 0; i < 24; i++) { const x = -u + 0.05 + (i * (2 * u - 0.1)) / 23; s.beam('matteBlack', [x, v1 + 0.02, 2.93], [x, v2 - 0.02, 2.93], 0.026, 0.03); } for (const v of [v1 + 0.3, (v1 + v2) / 2, v2 - 0.3]) s.beam('matteBlack', [-u + 0.02, v, 2.905], [u - 0.02, v, 2.905], 0.03, 0.03);
+  // Rows of flames, each piece with tongues of its own.
+  const n = 4, each = (2 * u - 0.1) / n; [0.7, 1.05, 1.4, 1.72].forEach((v, r) => { for (let i = 0; i < n; i++) { const a = -u + 0.05 + i * each, k = r * n + i; B.decal('furn', 'grillFlame', [[a, 2.67, k, 0], [a + each, 2.67, k + 1, 0], [a + each, 3.62, k + 1, 1], [a, 3.62, k, 1]].map(([x, z, p, q]) => ({ p: [...s.X(x, v), s.up(z)], uv: [p, q] }))); } });
+}
+// The usual 20 lb tank, 12" across and 18" tall, with its collar, valve and hose.
+function propane(s, u, v, z) {
+  s.lathe('ceramic', u, v, z, [[0.001, 0.08], [0.33, 0.1], [0.46, 0.2], [0.505, 0.34], [0.505, 0.86], [0.46, 1], [0.33, 1.1], [0.001, 1.13]], 28); s.lathe('ceramic', u, v, z, [[0.36, 0], [0.38, 0], [0.38, 0.14], [0.36, 0.14]], 24);
+  s.put('ceramic', new THREE.CylinderGeometry(0.33, 0.33, 0.36, 24, 1, true, 0.7, Math.PI * 2 - 1.4), u, v, z + 1.24); s.rod('brass', u, v, z + 1.1, z + 1.3, 0.05); s.rod('matteBlack', u, v, z + 1.3, z + 1.36, 0.1);
+  s.put('matteBlack', new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.04, 1.24, 0], [0.34, 1.3, 0.02], [0.6, 1.1, 0], [0.72, 1.5, -0.05], [0.6, 2.12, -0.1]].map((p) => new THREE.Vector3(...p))), 30, 0.03, 8), u, v, z);
 }
 
 // Electric infrared heater set into the ceiling, 61 by 8 inches. Heights go down from the ceiling.

@@ -131,7 +131,8 @@ commit so the next session starts with the truth.
 | `vehicles.js` | The two cars and the EV charger |
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
 | `opener.js` | Opening cabinets and drawers with a click |
-| `use.js` | The use button: opens appliances, sits, lies down, takes the broom, runs water, lights the fire |
+| `use.js` | The use button: opens appliances, sits, lies down, takes the broom, runs water, lights the fire and the grill |
+| `smoke.js` | Smoke that rises from the open grill and fades away |
 | `notes.js` | Musical notes that float out of the piano while someone sits at it |
 | `screen.js` | The cartoon on a TV while someone sits or lies in front of it |
 | `solid.js` | What a walker stands on and bumps into |

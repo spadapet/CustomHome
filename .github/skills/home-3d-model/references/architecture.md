@@ -247,6 +247,9 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   then swings his legs up and lies back (`l`). Its pillows are leaves, moved with `l`.
 - `M.fire` has the flames' `time` and `power`; 0 and 1 are the still picture. The page
   redraws steadily only while the fire or running water is near.
+- The grill (`patio.js`) is solid until `B.walk`; then it has a hollow lid and cabinet, burners, flames and a
+  propane tank. Its lid is an `open` use with `grill`, which makes `cook` in `use.js` run `M.grillFire` (flames of
+  its own, material `grillFlame`, power 0 while shut) and `smoke.js`: puffs in the scene that rise, grow and fade.
 - `notes.js` floats notes out of the piano once someone is seated at a seat with `music`
   (how far in front of it the lid is, and how high). They are sprites straight in the scene,
   made at the first sitting. When he gets up no more start, and the last ones fade.

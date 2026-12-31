@@ -374,7 +374,7 @@ test('A click opens the cabinet or drawer under it and another closes it, and th
   see([32, 11.17, 6], [37.2, 11.17, 0.85]); const low = find(); assert.ok(low && low !== drawer); opener.toggle(low); wait(); opener.close(); assert.ok(Math.abs(reach(low) - shut) < 1e-4, 'all closed at once');
   see([34, 11.17, 9], [30, 11.17, 3.02]); assert.equal(find(), null, 'the island\'s top is not a cabinet');
   const pen = new Proxy({}, { get: () => () => {}, set: () => true }), before = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => pen }) }; t.after(() => { globalThis.document = before; });
-  house.update({ ...defaults(), walk: true }, 54, 34); const button = {}, use = createUse({ house, scene: new THREE.Scene(), materials: { fire: { time: {}, power: {} }, ember: new THREE.MeshStandardMaterial(), fireGlow: {} }, person: {}, solid: { reach: () => 99, free: () => true }, button, redraw() {}, calm: true }); use.changed();
+  house.update({ ...defaults(), walk: true }, 54, 34); const button = {}, use = createUse({ house, scene: new THREE.Scene(), materials: { fire: { time: {}, power: {} }, ember: new THREE.MeshStandardMaterial(), fireGlow: {}, grillFire: { time: {}, power: {} } }, person: {}, solid: { reach: () => 99, free: () => true }, button, redraw() {}, calm: true }); use.changed();
   const view = { at: { x: 34.5 - house.plan.m, y: 11.17, z: 0 }, yaw: Math.PI / 2, pitch: -0.7 }; use.tick(0.1, view, () => {}); assert.ok(!use.target?.use.cabinet, 'looking at a cabinet does nothing');
   const [clicked] = house.uses.filter((u) => u.cabinet); use.toggle(clicked); use.tick(1, view, () => {}); assert.equal(use.items.find((i) => i.use === clicked).t, 1, 'a click opens it during a walk');
 });
@@ -392,6 +392,25 @@ test('Notes float up out of the piano only while someone sits at it, wherever it
     for (const [x, y, z] of seen) assert.ok(x > 1 && x < 7 && y > 19.5 && y < 21.9 && z > 3.6 && z < 8, `over the piano: ${[x, y, z]}`);
     assert.equal(run(4, null), false, 'nothing left to draw'); assert.equal(floating(scene).length, 0);
     const turned = { ...use, face: [1, 0] }; run(5, { use: turned, at: [20, 10] }); for (const [x, y] of floating(scene)) assert.ok(x > 20.9 && x < 23 && Math.abs(y - 10) < 2.6, 'follows a piano that was moved and turned'); notes.stop(); assert.equal(floating(scene).length, 0);
+  }
+});
+
+test('The grill opens for someone in front of it, burns and smokes only while its lid is up, and has working doors', options, async (t) => {
+  const [THREE, { createHouse, defaults }, { createUse }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'use.js'].map((file) => import(pathToFileURL(path.join(src, file)).href)));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 54, 34); const flames = () => { let n = 0; house.groups.furn.traverse((m) => { n += / grillFlame$/.test(m.name); }); return n; }; assert.equal(flames(), 0, 'solid outside of a walk');
+  house.update({ ...defaults(), walk: true }, 54, 34); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); assert.equal(flames(), 1);
+  const pen = new Proxy({}, { get: (t, k) => (k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}), set: () => true }), before = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => pen }) }; t.after(() => { globalThis.document = before; });
+  for (const calm of [false, true]) {
+    const scene = new THREE.Scene(), grillFire = { time: { value: 0 }, power: { value: 0 } }, button = {}, use = createUse({ house, scene, materials: { fire: { time: {}, power: {} }, ember: new THREE.MeshStandardMaterial(), fireGlow: {}, grillFire }, person: {}, solid: { reach: () => 99, free: () => true }, button, redraw() {}, calm }); use.changed();
+    const lid = use.items.find((i) => i.use.grill), stand = { x: lid.at[0], y: lid.at[1] + 1.8, z: lid.z[0] - 3 }, view = (pitch) => ({ at: stand, yaw: 0, pitch }), run = (seconds, pitch) => { let moved; for (let i = 0; i < seconds * 30; i++) moved = use.tick(1 / 30, view(pitch), () => {}); return moved; };
+    const puffs = () => scene.children.filter((s) => s.isSprite && s.visible && s.material.depthWrite === false && s.scale.x > 0.1), top = () => { const b = new THREE.Box3(), v = new THREE.Vector3(); for (const s of lid.use.leaves[0].spans) for (let i = s.from; i < s.to; i++) b.expandByPoint(v.fromBufferAttribute(s.mesh.geometry.attributes.position, i)); return b.max.y; };
+    run(0.1, -0.35); assert.equal(use.target, lid, 'someone looks at the lid'); assert.equal(button.textContent, 'Open'); assert.equal(puffs().length, 0); const low = top();
+    use.press(); run(6, -0.35); assert.equal(button.textContent, 'Close'); assert.ok(top() > low + 0.6, 'the lid stands up'); assert.equal(grillFire.power.value, 1);
+    const seen = puffs().filter((s) => s.material.opacity > 0.01).sort((a, b) => a.scale.x - b.scale.x).slice(calm ? 0 : 3); assert.ok(seen.length > 6, 'smoke over it'); assert.ok(seen.at(-1).position.y > seen[0].position.y + 3 && seen.at(-1).material.opacity < seen[0].material.opacity / 2 && seen.at(-1).scale.x > 1.5, 'it spreads and fades as it rises');
+    for (const s of seen) assert.ok(Math.abs(s.position.x + 28 - lid.at[0]) < 2, 'over the grill');
+    use.press(); run(1, -0.35); assert.equal(grillFire.power.value, 0, 'out under the lid'); if (!calm) assert.ok(puffs().length, 'the last of it still floats'); assert.equal(run(6, -0.35), false, 'nothing left to draw'); assert.equal(puffs().length, 0); assert.ok(Math.abs(top() - low) < 1e-4);
+    run(0.1, -1.1); const doors = use.target; assert.ok(doors && doors !== lid && doors.use.section === lid.use.section && doors.use.leaves.length === 2, 'and lower down at its two doors'); use.press(); run(1, -1.1); assert.equal(doors.t, 1);
+    run(0.1, -0.35); assert.equal(use.target, lid); use.press(); run(2, -0.35); use.stop(); assert.equal(puffs().length, 0, 'gone with the walk'); assert.equal(grillFire.power.value, 0); assert.ok(Math.abs(top() - low) < 1e-4);
   }
 });
 
