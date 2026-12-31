@@ -63,10 +63,10 @@ export const cans1 = (P) => [
   [26, 36.9], ...(P.split ? [[30.4, 37.4]] : []), [10.46, 33.1], [4, 34.4], [30.5, 31.8], // the guest room's closet, or the hall and the walk-in closet in its place, coat closet, powder room, guest toilet
   [16.6, 34], [16.6, 41.2], [14.6, 26.3], // hall
 ];
-// The second floor's, some of them with how far below the ceiling they are. The showers and closets have no other light.
+// The second floor's, some of them with how far below the ceiling they are. The showers and closets have no other light, and the master bath's linen closet has none.
 const HIGH2 = FLOOR2 + CEIL - 0.35; // its ceiling, as a walk draws it
 export const cans2 = (P) => [
-  [(STEAM.x[0] + STEAM.x[1]) / 2, (STEAM.y[0] + STEAM.y[1]) / 2, STEAM.drop / 2 + 0.02], [20.6, 16], [26.2, 4], [18.6, 2.3], // master bath: steam shower, tub, toilet room, linen closet
+  [(STEAM.x[0] + STEAM.x[1]) / 2, (STEAM.y[0] + STEAM.y[1]) / 2, STEAM.drop / 2 + 0.02], [20.6, 16], [26.2, 4], // master bath: steam shower, tub, toilet room
   [32.5, 4.9], [32.5, 10.4], [30.6, 16.1], [12.3, 34.1], // master closet, storage closet, linen closet
   [41.4, 29.2], [46.1, 29.2], [51.3, (P.mech + 32.25) / 2], // laundry and mechanical room, where open doors cover the walls
   [51.8, (P.bath2 + P.mech) / 2 - 0.3], [16.7, 49], [15.7, 43.2], // closets of bedrooms 2, 3 and 4
