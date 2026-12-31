@@ -143,7 +143,7 @@ anything under "Removed or rejected".
 - **Appliance card:** a click on an appliance opens a small card with its brand, model and a link to its page. The owner asked for this in place of names switched on by a checkbox, so do not bring the names back. `products.js` holds the ones he chose; `B.name()` marks where each one is.
   An appliance with no chosen model has no card; do not make one up.
   The Ninja page is the maker's Canadian one, because its US page is gone. Clicks work on a chosen floor only, not in the outside views or on a walk.
-- **Editing furniture:** the owner asked for a way to select a piece of furniture and move or delete it. Edit has to be switched on, so an ordinary click never moves anything. Only loose furniture moves: not cabinets, plumbing, closets, machines or what hangs on a wall.
+- **Editing furniture:** the owner asked for a way to select a piece of furniture and move or delete it. Edit has to be switched on, so an ordinary click never moves anything. Only loose furniture moves: not cabinets, plumbing, closets, machines or what hangs on a wall. He asked for the storage bench outside to move too, so the ball locker, the firewood rack and each garbage can do as well.
   A lamp goes with its table and a TV with its console; chairs move one at a time. Overlaps turn red and are not refused. There is no adding of furniture. Turning by 45°, snapping by the inch and the arrow keys were chosen here.
 - **Lot coverage:** the owner asked for it under House Stats. `coverage.js` measures the drawn roofs, walls and paving from above, so it follows the options.
   The limits come from the city's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31, and are the same in R1 and R2; which one the lot is in is not known.

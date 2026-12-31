@@ -216,7 +216,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - Pieces snap to whole inches, or to a wall within 4". Red means more than `MOST` points of it
   are inside something else, after pulling it in by `PULL`.
 - A click takes the piece only when nothing is in front of it. The appliance card is off while editing.
-- On the first floor a piece can go out on the porch, the patio and the ground, and drops to it.
+- On the first floor a piece can go out on the porch, the patio and the ground, as far as the fence, and drops to it.
 
 ### Opening cabinets (`opener.js`)
 

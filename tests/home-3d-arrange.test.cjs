@@ -66,6 +66,17 @@ test('Furniture is dragged, turned, deleted and put back, and only while editing
   arrange.stop(); assert.equal(key('Delete'), false);
 });
 
+test('The bench, ball locker, firewood rack and garbage cans outside can be moved', options, async () => {
+  const { canvas, saved, arrange, spot, above, at } = await setUp(); arrange.show('1', true); arrange.start();
+  for (const [id, dx, dz] of [['shoe bench/box1', -2, -3], ['ball locker/locker1', 2, -3], ['firewood/rack1', -2, 0], ['cans/can1', 2, 0], ['cans/can3', 2, 0]]) {
+    const start = spot(id); arrange.pick(id); assert.equal(arrange.blocked, false, `${id} where it stands`);
+    above(id); const p = spot(id), to = p.clone(); to.x += dx; to.z += dz; canvas.send('pointerdown', at(p)); assert.equal(arrange.id, id); canvas.send('pointermove', at(to)); canvas.send('pointerup', at(to));
+    for (const [k, d] of [['x', dx], ['z', dz]]) assert.ok(Math.abs(spot(id)[k] - start[k] - d) < 0.4, `${id} ${k}: ${(spot(id)[k] - start[k]).toFixed(2)}`);
+    near(spot(id).y, start.y, `${id} height`); assert.ok(saved.at(-1).includes(id));
+  }
+  arrange.pick('firewood/rack1'); arrange.load('firewood/rack1:12'); assert.equal(arrange.blocked, true, 'into the fence');
+});
+
 test('Moved furniture stays moved when the house is drawn again, and follows its room', options, async () => {
   const { draw, arrange, piece, spot } = await setUp(), chair = 'dining room/chair1', bed = 'guest room/bed1', from = spot(chair), home = spot(bed);
   arrange.load(`${chair}:12;${bed}:-6;dining room/chair2:x`);

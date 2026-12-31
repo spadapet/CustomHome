@@ -54,7 +54,7 @@ export function gates(B, open, walk) {
 // Three 64 gallon rolling cans, 2'-1" wide, along the wall behind the garage's side door.
 export function cans(B) {
   const { spot } = pieces(B, G, GRADE);
-  [['canGray', 'garbage'], ['canBlue', 'recycle'], ['canGreen', 'yardWaste']].forEach(([m, sign], i) => {
+  [['canGray', 'garbage'], ['canBlue', 'recycle'], ['canGreen', 'yardWaste']].forEach(([m, sign], i) => B.item('can', () => {
     const s = spot(56.12, 16.4 - i * 2.22, Math.PI / 2, 0.07), w = 1.0, d = 2.1; // `v` runs out from the wall, so the lids open toward the walk
     const at = (t) => [w * (0.8 + 0.2 * t), 0.42 - 0.12 * t, d - 0.24 + 0.24 * t], ring = (t, z) => { const [h, p, q] = at(t); return [[-h, p, z], [h, p, z], [h, q, z], [-h, q, z]].map(([u, v, k]) => [...s.X(u, v), s.up(k)]); };
     const low = ring(0, 0.16), high = ring(1, 3.02); for (let j = 0; j < 4; j++) { const k = (j + 1) % 4; B.poly(G, m, [low[k], low[j], high[j], high[k]]); } B.poly(G, m, low);
@@ -62,5 +62,5 @@ export function cans(B) {
     s.beam('dark', [-w * 0.75, 0.1, 3.0], [w * 0.75, 0.1, 3.0], 0.09); for (const e of [-0.7, 0.7]) s.beam(m, [e * w, 0.1, 3.0], [e * w, 0.34, 2.9], 0.1);
     for (const e of [-0.86, 0.86]) { s.put('tire', new THREE.CylinderGeometry(0.42, 0.42, 0.16, 24).rotateZ(Math.PI / 2), e, 0.42, 0.42); s.put('dark', new THREE.CylinderGeometry(0.2, 0.2, 0.18, 16).rotateZ(Math.PI / 2), e, 0.42, 0.42); }
     const f = (z) => { const t = (z - 0.16) / 2.86; return at(t)[2] + 0.006; }; const [z1, z2] = [1.75, 2.35], corner = (u, z, a, b) => ({ p: [...s.X(u, f(z)), s.up(z)], uv: [a, b] }); B.decal(G, sign, [corner(-0.8, z1, 0, 0), corner(0.8, z1, 1, 0), corner(0.8, z2, 1, 1), corner(-0.8, z2, 0, 1)]);
-  });
+  }));
 }

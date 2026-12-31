@@ -3,10 +3,11 @@
 import * as THREE from 'three';
 import { CX, CY, placed } from './builder.js';
 import { STUD } from './plan.js';
+import { YARD } from './fence.js';
 
 const INCH = 1 / 12, TURN = 45, SNAP = 4 * INCH, GAP = 0.06; // pieces stop just off a wall, clear of its baseboard
-const GROUPS = { 0: ['furn0', 'f0'], 1: ['furn', 'f1', 'site'], 2: ['furn2', 'f2'] };
-const IN_THE_WAY = /^(walls|stairs|porch|patio|fireplace)\b/, SOFT = /: (glow|flame|grass|lamplight)$/, UNDERFOOT = /^(floors|patio|porch|yard|garden path|lawn):/;
+const GROUPS = { 0: ['furn0', 'f0'], 1: ['furn', 'f1', 'site', 'base'], 2: ['furn2', 'f2'] };
+const IN_THE_WAY = /^(walls|stairs|porch|patio|fireplace|fence|air conditioners)\b/, SOFT = /: (glow|flame|grass|lamplight)$/, UNDERFOOT = /^(floors|patio|porch|yard|garden path|lawn):/;
 const BLUE = 0x1f7fd1, RED = 0xe02818;
 
 // The text: `name:right,back,turn,up;name:x`, where x stands for deleted and zeros at the end are left out.
@@ -103,10 +104,10 @@ export function createArrange({ house, scene, canvas, bar, camera, controls, red
     for (const [k, c, side, a, b] of faces()) { const d = c + side * GAP - (side > 0 ? lo : hi)[k]; if (Math.abs(d) < best[k] && lo[1 - k] < b && hi[1 - k] > a) { best[k] = Math.abs(d); to[k] = [x, y][k] + d; } }
     return to;
   }
-  // Pieces stay on their floor. Outside the first floor they can stand on the porch, the patio and the ground.
+  // Pieces stay on their floor. Outside the first floor they can stand on the porch, the patio and the ground, as far as the fence.
   function within(it, x, y) {
-    const [mx, my] = middle(it), ext = house.plan[`ext${level}`], out = level === '1' ? 8 : 0, xs = ext.flatMap((e) => ('NS'.includes(e.side) ? [e.f] : [e.a, e.b])), ys = ext.flatMap((e) => ('NS'.includes(e.side) ? [e.a, e.b] : [e.f])), hold = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    return [hold(x, Math.min(...xs) - out - mx, Math.max(...xs) + out - mx), hold(y, Math.min(...ys) - out * 2 - my, Math.max(...ys) + out - my)];
+    const [mx, my] = middle(it), ext = house.plan[`ext${level}`], yard = level === '1', xs = ext.flatMap((e) => ('NS'.includes(e.side) ? [e.f] : [e.a, e.b])), ys = ext.flatMap((e) => ('NS'.includes(e.side) ? [e.a, e.b] : [e.f])), hold = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    return [hold(x, (yard ? YARD.left : Math.min(...xs)) - mx, (yard ? YARD.right : Math.max(...xs)) - mx), hold(y, (yard ? YARD.back : Math.min(...ys)) - my, Math.max(...ys) + (yard ? 8 : 0) - my)];
   }
   function ground(x, y) {
     down.set(new THREE.Vector3(x - CX, 3, y - CY), new THREE.Vector3(0, -1, 0));

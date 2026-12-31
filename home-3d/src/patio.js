@@ -10,7 +10,7 @@ const BENCH = { wide: 1.9, deep: BENCH_DEEP, high: 1.5, y: -4 }; // the shoe ben
 export function patioFurniture(B, P, o) {
   const F = pieces(B, 'furn', PAVER, o.hardware);
   B.section('patio furniture', [], () => { smallTable(B, F, ...TABLE); B.item('grill', () => grill(F.spot(3.1, PATIO.y + 0.1, FRONT))); });
-  B.section('shoe bench', [], () => shoeBench(B, F.spot(PATIO.x - 0.13, BENCH.y, LEFT), BENCH.wide / 2, [-1, 0]));
+  B.section('shoe bench', [], () => B.item('box', () => shoeBench(B, F.spot(PATIO.x - 0.13, BENCH.y, LEFT), BENCH.wide / 2, [-1, 0])));
   B.section('patio heater', [], () => heater(pieces(B, 'roofLow', CEIL - 0.04, o.hardware).spot(TABLE[0], HEATER, FRONT)));
 }
 

@@ -184,7 +184,7 @@ export class Builder {
     for (const m of meshes) m.userData.slim?.sort((a, b) => a[0] - b[0]);
     for (const f of done.found) { f.section = done; if (f.leaves) { f.box = new THREE.Box3(); for (const l of f.leaves) for (const s of l.spans) { const [m, n] = at.get(s.part); s.mesh = m; s.from += n; s.to += n; const p = s.mesh.geometry.attributes.position; for (let i = s.from; i < s.to; i++) f.box.expandByPoint(spot.fromBufferAttribute(p, i)); } } }
     for (const it of done.items) {
-      it.section = done; it.id = `${name}/${it.kind}${done.items.filter((o) => o.kind === it.kind).indexOf(it) + 1}`; it.floor = +(it.spans[0]?.part.match(/^\D+(\d)/)?.[1] ?? 1); it.box = new THREE.Box3();
+      it.section = done; it.id = `${name}/${it.kind}${done.items.filter((o) => o.kind === it.kind).indexOf(it) + 1}`; it.floor = +(it.spans[0]?.part.match(/^[a-z]+(\d)/)?.[1] ?? 1); it.box = new THREE.Box3();
       for (const s of it.spans) { const [m, n] = at.get(s.part); s.mesh = m; s.from += n; s.to += n; const p = m.geometry.attributes.position; for (let i = s.from; i < s.to; i++) it.box.expandByPoint(spot.fromBufferAttribute(p, i)); }
       this.shift(it);
     }
