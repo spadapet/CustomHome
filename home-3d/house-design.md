@@ -778,7 +778,7 @@ gables. There are no downspouts, as the owner asked, so where the water goes is 
   under a slim cap, and the porch's base has the same stone.
 - Under the front door is brick with a thin stone sill, 2" high, no board.
 - Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall.
-- Lanterns on the two middle columns and beside the garage doors, none between the garage doors.
+- Lanterns on the two middle columns and beside the garage doors, none between the garage doors. A smaller one at the back, in the middle of the brick between the patio door and the dining room.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door as drawn, and above the garage doors, between the two, in "Custom home".
 - Shrubs at y 58.4 and x 2.4, 5, 7.6, 10.2, 23, 25.5, 28 and 30.5.
 
