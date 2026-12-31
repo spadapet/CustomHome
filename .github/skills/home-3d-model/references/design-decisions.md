@@ -407,7 +407,7 @@ grids and the tall master bath window.
   glass library doors with square bronze pulls, in white trim like every other door (the owner
   dropped the dark trim, dark door frames, dark beams and the opening at the back, so the
   hall runs straight through). The hardwood floor stays: the owner does not
-  want the photo's tiles. Leather bench; no picture, mirror, rug, basket, table or lamp.
+  want the photo's tiles. He had the leather bench removed; no picture, mirror, rug, basket, table or lamp.
   The beams keep their own wood when the front door color changes.
 - **Storage boxes:** the garage had about 15, and the owner said that is far too many. There are four, all clear with white lids: two on the bike shelves and two over the tools. Don't add more.
 - **Garage:** workbench in the middle of the wall in front of the BMW, where the owner moved it from the corner. She wanted the leaf blower or the shop vac next to it in that corner: it is the shop vac, for the sawdust. Nothing else goes along that wall, since she found it too busy to work there. The lawn mower and
@@ -514,7 +514,7 @@ grids and the tall master bath window.
 
 ## Removed or rejected
 
-Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves and plant, entry table and lamp, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs and framed pictures in any room, loft game table,
+Fabric drapes, wicker baskets, staging decoration, a separate brick color for the outside of the fireplace (it matches the house), the chest freezer and folding tables in the basement storage room, the hipped roof of the earlier plan, mud room bench cushion, office library shelves and plant, entry table and lamp, entry hall bench, mud room closet with a door, mud room shelving tower at the garage door, mud room low jacket rod, rugs and framed pictures in any room, loft game table,
 water heater upstairs, coffee tables (except the loft's), dressers, bookcases in bedrooms, floor lamps,
 built-ins beside the fireplace, burning-fire animation outside a walk, outdoor
 trees, shadows, panel title, notes in the page, "garage doors 8 inches left" and

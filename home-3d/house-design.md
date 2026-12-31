@@ -990,7 +990,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - Two light oak beams across the ceiling at y 44.2 and 48.9, 6" wide and about 5" deep.
 - Three tall white wall frames on the right wall, across from the library: 2.24 ft wide, 1.2 to 8.05 ft high, 2.78 ft apart.
 - A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55.
-- White glass library doors on the left. A leather bench near the powder room.
+- White glass library doors on the left. No furniture.
 
 **Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
 beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are at the back of the hall (one, at y 28.6) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
@@ -1189,7 +1189,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0 to 0.6 | right | 0'-3 1/2" up |
 | Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |
-| Bench | 13.6 to 14.8 | 38.6 to 41.4 | 0 to 1.6 | right | 2'-9 1/2" wide, leather |
 
 **Powder room**
 
