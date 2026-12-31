@@ -17,6 +17,14 @@ const WALK_IN = 16 / 12; // depth of the bedrooms' walk-in closet shelves
 
 // Furniture for every room except the family room and the kitchen, which have their own files.
 // Measurements are plan feet. A piece against a wall is placed by the middle of its back and the way it faces.
+// 6 x 4 ft in a wood frame, with a tray for the chalk and an eraser, on the part of the rear wall that the desk leaves free in the owner's layout.
+function blackboard(s) {
+  const w = 3, z1 = 3.1, z2 = 7.1, f = 0.13; s.box('dark', -w + 0.05, w - 0.05, 0.005, 0.05, z1 + 0.05, z2 - 0.05); s.pic('chalk', -w + f, w - f, 0.055, z1 + f, z2 - f);
+  for (const [u1, u2, a, b] of [[-w, w, z1, z1 + f], [-w, w, z2 - f, z2], [-w, -w + f, z1 + f, z2 - f], [w - f, w, z1 + f, z2 - f]]) s.box('walnut', u1, u2, 0.005, 0.09, a, b);
+  s.box('walnut', -1.5, 1.5, 0.09, 0.32, z1, z1 + 0.04); s.box('walnut', -1.5, 1.5, 0.3, 0.32, z1 + 0.04, z1 + 0.08);
+  for (const [u, m] of [[-1.2, 'pearl'], [-0.85, 'pearl'], [-0.5, 'lemon'], [-0.15, 'rust']]) s.beam(m, [u, 0.19, z1 + 0.06], [u + 0.24, 0.2, z1 + 0.06], 0.036); s.round('oak', 0.7, 1.15, 0.12, 0.28, z1 + 0.09, z1 + 0.15, 0.02); s.box('charcoal', 0.71, 1.14, 0.125, 0.275, z1 + 0.04, z1 + 0.09);
+}
+
 export function rooms(B, P, o) {
   first(B, pieces(B, 'furn', 0, o.hardware), P, o);
   second(B, pieces(B, 'furn2', FLOOR2, o.hardware), P, o);
@@ -127,7 +135,7 @@ function first(B, F, P, o) {
   B.section('library', [moved], () => { // two desks on different walls, so nobody sits side by side
     F.standingDesk(desk, 38.09, FRONT); F.deskChair(desk, 41.3, REAR);
     F.standingDesk(0.99, 47.91, RIGHT, 3); F.deskChair(4.2, 47.91, LEFT); F.sofa(0.99, 42.33, RIGHT, { w: 5, d: 2.8, n: 2, m: 'cream' }); // front wall, desk, couch, with no gaps
-    B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT)));
+    B.item('elliptical', () => elliptical(spot(10.3, 49.95, LEFT))); B.item('blackboard', () => blackboard(spot(4.4, 38.09, FRONT)));
   });
 
   const outward = !moved && o.officeDoor?.startsWith('swingOut'); // the office doors would hit the hall's light, which is then centered between them, 4" clear of both

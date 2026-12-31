@@ -1234,6 +1234,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Desk chair | 3.15 to 5.2 | 46.91 to 48.92 | 0 to 3.5 | left |  |
 | Love seat | 0.99 to 3.82 | 39.81 to 44.85 | 0 to 2.83 | right | 5'-0" x 2'-9 1/2", 2 seats, cream |
 | Elliptical trainer | 7.82 to 12.92 | 49.1 to 50.8 | 0 to 5.37 | left |  |
+| Blackboard, 6 ft x 4 ft | 1.4 to 7.4 | 38.1 to 38.41 | 3.1 to 7.1 | front |  |
 
 **Foyer and hall**
 

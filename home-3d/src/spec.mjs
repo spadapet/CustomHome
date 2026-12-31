@@ -97,7 +97,7 @@ const SPOTS = {
   pantry: ['Pantry shelves along the whole wall, in six bays, open to the floor at the small door to the garage'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
   'kids study': ['Floor cushion'],
-  library: ['Elliptical trainer'],
+  library: ['Elliptical trainer', 'Blackboard, 6 ft x 4 ft'],
   foyer: ['Two-tier drum light'],
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager', 'Snow blower'],
   'tool wall': ['Five pegboards with tools, sports and car washing things, and two shelves over them'],

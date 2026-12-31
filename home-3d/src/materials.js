@@ -251,6 +251,13 @@ const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
 const TINT = new THREE.Color().setRGB(1.4, 1.6, 1.93), PAINT_TINT = new THREE.Color().setRGB(1.36, 1.44, 1.55), SHINY_TINT = new THREE.Color().setRGB(1.48, 1.59, 1.78); // the full tint turns pale paint blue in the kitchen, and metal and glaze blue outside
+// The office blackboard: black, with the soft gray that an eraser leaves.
+function chalkboard(g, w, h) {
+  g.fillStyle = '#25292a'; g.fillRect(0, 0, w, h); g.lineCap = 'round'; g.filter = 'blur(9px)';
+  for (let i = 0; i < 46; i++) { const x = rnd() * w, y = rnd() * h, r = 60 + rnd() * 130, a = -0.35 + rnd() * 0.5; g.strokeStyle = `rgba(214, 220, 216, ${0.012 + rnd() * 0.03})`; g.lineWidth = 26 + rnd() * 34; g.beginPath(); g.moveTo(x - r * Math.cos(a), y - r * Math.sin(a)); g.quadraticCurveTo(x, y - 20 + rnd() * 40, x + r * Math.cos(a), y + r * Math.sin(a)); g.stroke(); }
+  g.filter = 'none';
+}
+
 export function createMaterials(aniso, env) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
@@ -408,6 +415,7 @@ export function createMaterials(aniso, env) {
   // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
   Object.assign(M, christmasMaterials()); M.xmasCord = std({ color: 0x1c3a22, roughness: 0.8 });
+  M.chalk = mapped('#ffffff', '#ffffff', canvas(768, 512, chalkboard), [1, 1], { roughness: 0.92 });
   M.lampMetal = M.metal.clone(); // the frame of a lantern, which casts no shadow from its own light
   const APART = /^(lampMetal|brick|pier|seam|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap|built)/; M.blend = {};
   for (const [kind, map] of [['plain'], ['shiny'], ['cloth', cloth], ['grain', grain]]) {
