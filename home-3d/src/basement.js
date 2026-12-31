@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BRICKS, CEIL, CEIL0, FLOOR0 } from './plan.js';
+import { BRICKS, CEIL0, FLOOR0 } from './plan.js';
 import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
@@ -75,11 +75,9 @@ function recRoom(B, F, { d, dz, int0 }, o) {
       s.put('pearl', new THREE.BoxGeometry(0.2, 0.12, 0.29), 0.1, 0.05, 2.52, false);
     }));
     for (const t of [0, 1, 2, 3].map((k) => Math.PI / 4 + (k * Math.PI) / 2)) { const [x, y] = s.X(Math.sin(t) * 2.35, Math.cos(t) * 2.35); F.chair(x, y, t + Math.PI, { m: 'leather' }); }
-    s.rod('brass', 0, 0, CEIL - 0.06, CEIL, 0.28); s.rod('brass', 0, 0, 6.2, CEIL, 0.022, 8); s.lathe('shade', 0, 0, 5.65, [[0.85, 0], [0.6, 0.55], [0.595, 0.55], [0.84, 0]], 32); s.light('card', 0, 0, 5.85);
     F.bookcase(16.08, dz - 1.6, RIGHT, { w: 3.6, h: 6.5, rows: 5, cols: 1, seed: 85 });
   }, 1 - d);
-  // One light in the middle of bedroom 5, and six across the open room, 8 to 11 ft apart: over the television's corner, the middle, the foosball table, and in front of the stairs, the haircut station and the bench.
-  B.section('ceiling lights 0', [], () => { drum(spot(38.95, 9.4), 'wideDrum', 8.96, 4 / 3); for (const [x, y] of [[8.4, 12.2], [16.5, 12.2], [24.6, 12.2], [24.6, 22.9], [24.6, 33.6], [13.9, 33.6]]) drum(spot(x, y), 'bigDrum'); });
+  B.section('ceiling lights 0', [], () => drum(spot(38.95, 9.4), 'wideDrum', 8.96, 4 / 3)); // bedroom 5; the open room has canned lights
   B.section('basement closet', [int0], () => {
     const y1 = int0.find((w) => w[0] === 'x' && w[1] === 26.41)[2], w = 31.24 - y1; F.closet(7.6, y1 + w / 2, RIGHT, [[w - 2 * PANEL, 'empty']], { d: WALK_IN, h: 6.3, seed: 91 }); F.sconce(F.spot(10.4, 31.24, REAR), 0, 5.7); // a canned light would not fit in the slope under the stairs
   });

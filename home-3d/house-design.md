@@ -963,8 +963,8 @@ Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
 **Lights on the second floor**, in the same way and also a first try. Wall lamps, 5'-8 1/2" up, at (x, y): only one, in the hall (22.08, 34.5). The loft has three of the round ceiling lights with 3000 lumens and no wall lamps or canned lights, in a row at (15, 25.05), (24.6, 25.05) and (34.2, 25.05), the middle one in line with the TV and sofa. Lights under the cabinets over both laundry counters. Canned lights: two in the
 master closet and the laundry, and one in every shower, over the master tub, and in the master toilet room, linen closets, storage closet, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`.
 
-**Lights in the basement**, a first try as well. The rec room has six of the round ceiling lights with 3000 lumens: (8.4, 12.2), (16.5, 12.2), (24.6, 12.2), (24.6, 22.9), (24.6, 33.6) and (13.9, 33.6), and the shade over the card table has 1100. Its table lamps and
-the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light. Canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
+**Lights in the basement**, a first try as well. The rec room has only canned lights on its ceiling, 18: x 4.5, 12, 19.5 and 27 at y 4.2, 11.6 and 19; (19.5, 26.6), (27, 26.6); (12, 34.4), (19.5, 34.4), (27, 34.4); and one over the card table. Its table lamps and
+the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
 where the ceiling slopes, and one on the left wall over the lower stair landing, at y 26.52, 5'-9" above it. The storage room has three bare bulbs of 1500 lumens on porcelain holders between the joists: (5.5, 47.6), (16.4, 48) and (26.2, 46.6).
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
@@ -1391,18 +1391,12 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Wall lamp | 31.53 to 31.99 | 31.48 to 31.82 | 5.2 to 5.8 | left | 5'-6" up |
 | Barber chair | 27.3 to 30.5 | 28.05 to 31.95 | 0 to 4.16 | right |  |
 | Bench | 13.6 to 17.6 | 38.65 to 40.05 | 0 to 1.6 | rear | 4'-0" wide, leather |
-| Two-tier ceiling light | 7.35 to 9.44 | 11.15 to 13.24 | 7.5 to 8.96 | front |  |
-| Two-tier ceiling light | 15.45 to 17.55 | 11.15 to 13.24 | 7.5 to 8.96 | front |  |
-| Two-tier ceiling light | 23.55 to 25.64 | 11.15 to 13.24 | 7.5 to 8.96 | front |  |
-| Two-tier ceiling light | 23.55 to 25.64 | 21.86 to 23.94 | 7.5 to 8.96 | front |  |
-| Two-tier ceiling light | 23.55 to 25.64 | 32.55 to 34.64 | 7.5 to 8.96 | front |  |
-| Two-tier ceiling light | 12.86 to 14.94 | 32.55 to 34.64 | 7.5 to 8.96 | front |  |
 
 **Game area**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Round card table with a light over it | 21.08 to 25.12 | -3.27 to 0.77 | 0 to 9 | front |  |
+| Round card table | 21.08 to 25.12 | -3.27 to 0.77 | 0 to 2.62 | front |  |
 | Chair | 23.74 to 25.88 | -0.61 to 1.53 | -0.01 to 3.02 | rear left | leather |
 | Chair | 23.74 to 25.88 | -4.03 to -1.89 | -0.01 to 3.02 | front left | leather |
 | Chair | 20.32 to 22.46 | -4.03 to -1.89 | -0.01 to 3.02 | front right | leather |

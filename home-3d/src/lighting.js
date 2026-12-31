@@ -45,7 +45,7 @@ const LAMPS = {
   table: { kind: 'litLamp', lm: 550, near: 0.5, glow: 0.9, soft: 0.5 }, desk: { kind: 'litLamp', lm: 400, near: 0.4, glow: 0.7, soft: 0.5 },
   chandelier: { kind: 'litHang', lm: 2100, near: 2.3, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1.15, glow: 1.4, soft: 1.2 }, bigDrum: { kind: 'litHang', lm: 3000, near: 1.15, glow: 1.4, soft: 1.2 }, wideDrum: { kind: 'litHang', lm: 5000, near: 1.5, glow: 1.8, soft: 1.5 },
   pendant: { kind: 'litHang', lm: 650, near: 0.1, glow: 0.35, soft: 0.05 }, // its dome casts a real shadow, so it only shines down
-  card: { kind: 'litHang', lm: 1100, near: 0.4, glow: 1.1, soft: 0.5 }, bulb: { kind: 'litHang', fixed: true, lm: 1500, near: 0.25, glow: 0.3, soft: 0.2 }, // over the card table, and the storage room's bare ones
+  bulb: { kind: 'litHang', fixed: true, lm: 1500, near: 0.25, glow: 0.3, soft: 0.2 }, // the storage room's bare ones
   under: { kind: 'litUnder', bar: true, lm: 220, near: 0.06, glow: 0.2, soft: 0.02 }, hood: { kind: 'litUnder', bar: true, lm: 200, near: 0.06, glow: 0.2, soft: 0.02 },
   can: { kind: 'litCan', lm: 750, near: 0.08, glow: 0.35, soft: 0.02 },
 };
@@ -67,8 +67,11 @@ export const cans2 = (P) => [
   [51.8, (P.bath2 + P.mech) / 2 - 0.3], [16.7, 49], [15.7, 43.2], // closets of bedrooms 2, 3 and 4
   [52.58, P.bath2 - 1.5], [24, 35.16], [8.92, 34.16], // showers of baths 2, 3 and 4
 ];
-// The basement's: the shower, and bedroom 5's closet, behind its two sliding panels.
-export const CANS0 = [[4, 38.58], [35.8, 19.5], [42.1, 19.5]];
+// The basement's. The rec room has no other ceiling lights: an even grid about 7 1/2 ft apart, and one over the card table.
+export const cans0 = (P) => [
+  ...[4.2, 11.6, 19].flatMap((y) => [4.5, 12, 19.5, 27].map((x) => [x, y])), [19.5, 26.6], [27, 26.6], [12, 34.4], [19.5, 34.4], [27, 34.4], [24.1 - P.d, P.dz - 1.25],
+  [48.3, 4.7], [52.3, 4.7], [35.8, 19.5], [42.1, 19.5], [4, 38.58], // bedroom 5's sitting area and its closet, behind the two sliding panels, and the shower
+];
 export function cannedLights(B, group, list, ceiling) {
   const ring = (m, x, y, z, pts) => B.place(group, m, lathed(pts, 28), x, y, z);
   for (const [x, y, drop = 0] of list) {
@@ -77,7 +80,7 @@ export function cannedLights(B, group, list, ceiling) {
     B.light('can', [x, y, z - 0.02]);
   }
 }
-export const cannedLights0 = (B) => cannedLights(B, 'cans0', CANS0, CEIL0), cannedLights1 = (B) => cannedLights(B, 'cans', CANS, CEIL - 0.02), cannedLights2 = (B, P) => cannedLights(B, 'cans2', cans2(P), HIGH2);
+export const cannedLights0 = (B, P) => cannedLights(B, 'cans0', cans0(P), CEIL0), cannedLights1 = (B) => cannedLights(B, 'cans', CANS, CEIL - 0.02), cannedLights2 = (B, P) => cannedLights(B, 'cans2', cans2(P), HIGH2);
 
 const NIGHT = new THREE.Color('#0b0d10'), ACROSS = 8192, CONE = 512, FACE = 256, FAR = 40, RANGE = 24, MOST = 192;
 const WARM = new THREE.Vector3(1 / 1.4, 0.92 / 1.6, 0.8 / 1.93).multiplyScalar(0.21); // 2700 K as the eye sees it at night, undoing the tint that paints have for the sun. The last number is the exposure.

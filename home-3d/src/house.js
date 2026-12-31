@@ -359,7 +359,7 @@ export function createHouse(materials) {
     living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => { ceilings(B, P); hallBeams(B, CEIL); });
-    B.section('canned lights 0', [], () => cannedLights0(B)); B.section('canned lights', [], () => cannedLights1(B)); B.section('canned lights 2', [P.bath2, P.mech], () => cannedLights2(B, P)); vehicles(B, P.garage);
+    B.section('canned lights 0', [P.d, P.dz], () => cannedLights0(B, P)); B.section('canned lights', [], () => cannedLights1(B)); B.section('canned lights 2', [P.bath2, P.mech], () => cannedLights2(B, P)); vehicles(B, P.garage);
     B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => firewood(B)); B.section('ball locker', [], () => ballLocker(B)); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle);

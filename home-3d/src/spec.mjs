@@ -90,7 +90,7 @@ function optionChanges(base) {
 // ---- Furniture ----
 // What the pieces drawn by hand are, in the order they are drawn. Null leaves out small things that stand on another piece.
 const SPOTS = {
-  'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'island light': ['Three brass domes over the island'], ...Object.fromEntries([['', 3], [' 2', 7], [' 0', 7]].map(([k, n]) => [`ceiling lights${k}`, Array(n).fill('Two-tier ceiling light')])), 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
+  'dining room': ['Dining table, 6 ft x 3\'-4"'], 'dining light': ['Light over the dining table'], 'island light': ['Three brass domes over the island'], ...Object.fromEntries([['', 3], [' 2', 7], [' 0', 1]].map(([k, n]) => [`ceiling lights${k}`, Array(n).fill('Two-tier ceiling light')])), 'dining wall lamps': ['Wall lamp beside the big window', 'Wall lamp beside the big window'],
   'prep kitchen': ['Counter along the rear wall, with cabinets under and over it'],
   pantry: ['Pantry shelves along the whole wall, in six bays, open to the floor at the small door to the garage'],
   'mud room': ['Cubbies and bench', ...Array(10).fill(null)],
@@ -110,7 +110,7 @@ const SPOTS = {
   'patio heater': ['Electric heater, set into the porch ceiling'],
   furnace: ['Furnace', 'Water heater', 'Electric panel', 'Floor drain', 'Sump pit'],
   'rec room': ['Coffee table', 'Side table with a lamp', 'Foosball table', 'Sewing table with a pegboard', 'Dress form', 'Haircut shelf', 'Barber chair'],
-  'game table': ['Round card table with a light over it'],
+  'game table': ['Round card table'],
   'storage room': ['Storage shelves, 18 ft'],
   cans: ['Garbage can', 'Recycling can', 'Yard waste can'],
   firewood: ['Firewood rack with a roof'], 'ball locker': ['Cedar ball locker with a roof and a front of elastic cords'],
