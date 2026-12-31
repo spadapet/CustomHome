@@ -397,7 +397,7 @@ grids and the tall master bath window.
   (https://www.fergusonhome.com/altair-557036-gw-nm/s1959461): 36" x 22" x 34", with the sink in the middle. `gavino` in `pieces.js` follows the maker's photos:
   two doors on the left, a small drawer over a deep one with two pulls, and a front below the sink that tips out.
   The color is not confirmed; it is drawn in Light Brown (557036-LB-GW-NM), the page's own title. It is sold with black pulls, drawn in bronze, so bronze ones are bought separately. It also comes in blue, white, and natural ash with gold pulls.
-  Faucet and mirror are sold separately, so the faucet is bronze and the mirror brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them.
+  Faucet and mirror are sold separately, so the faucet is bronze and the mirror brass like the rest. The owner wants wall lamps beside the powder room mirror, not a light above it; these four all have them. The master bath's two mirrors share one lamp between them; there were two side by side, and he wanted only one.
   The others are made of standard cabinets (12", 18" and 21" drawers, 18" and 24" sink bases) with filler at the walls.
   In the basement bath the sink is off to one side, at least 15" from any wall, under a mirror as wide as the vanity.
 - **Guest bath:** the owner asked for a place to sit and a door for the toilet, a pocket door if possible. The wall beside the toilet room is just long enough for a 2'-4" one, which slides to the rear behind the vanity's end, so nothing

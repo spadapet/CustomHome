@@ -1036,7 +1036,7 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
 
 **Master bath** (x 17.34 to 27.67, y 0.91 to 17.5)
 
-- Vanity on the left wall with two sinks, mirror above. No plant on it, and no rug. Toilet room and linen closet at the rear.
+- Vanity on the left wall with two sinks, a mirror over each. Three wall lamps: one in the middle between the mirrors and one on each outer side. No plant on it, and no rug. Toilet room and linen closet at the rear.
 - **Window** in the rear wall between those two: 3 ft wide, x 20.07 to 23.07, 3.75 to 8 ft up. Its lower half is frosted
   glass. `bathWindow` lowers the sill to 3.16 ft, like the bedroom's.
 - **Tub:** 60" x 32" x 19", dropped into a stone deck along the front wall, starting at the left wall. Behind its far end the stone goes on 10" as a

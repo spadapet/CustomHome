@@ -308,8 +308,8 @@ export function pieces(B, G, base, style) {
     if (h - at > 0.02) f.put('oak', at, h, -0.06, 0.05, 0.36, z);
     B.note('vanity', { floor: G, at: s.X(0, d), w: w + 0.04, d: d + 0.03, top: z + 0.13, sinks: sinks.length, drawers: 3 * boxes.filter(([kind]) => kind === 'drawers').length });
     stoneTop(s, -h - 0.02, h + 0.02, 0.02, d + 0.03, z, sinks.map(([u, bowl]) => [u, d * 0.56, bowl, 0.95])); s.box('quartz', -h, h, 0.01, 0.05, z + 0.13, z + 0.48);
-    for (const [u] of sinks) {
-      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0; faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) for (const e of [-1, 1]) sconce(s, c + e * (mw / 2 + 0.27), 5.4); else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) { s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); s.light('vanity', c + e, 0.2, mirrorTop + 0.3); } }
+    for (const [i, [u]] of sinks.entries()) { // two mirrors share the lamp between them
+      const wide = w > 4, mw = wide ? 2.1 : w - 0.5, c = wide ? u : 0; faucet(s, u, 0.24, z + 0.13); mirror(s, c, mw, 3.55, mirrorTop); if (wide) { sconce(s, i ? (sinks[i - 1][0] + u) / 2 : c - mw / 2 - 0.27, 5.4); if (i === sinks.length - 1) sconce(s, c + mw / 2 + 0.27, 5.4); } else { s.beam('brass', [c - 0.7, 0.05, mirrorTop + 0.3], [c + 0.7, 0.05, mirrorTop + 0.3], 0.07); for (const e of [-0.5, 0.5]) { s.lathe('shade', c + e, 0.2, mirrorTop + 0.14, [[0.15, 0], [0.1, 0.34], [0.095, 0.34], [0.145, 0]]); s.light('vanity', c + e, 0.2, mirrorTop + 0.3); } }
     }
     return s;
   }
