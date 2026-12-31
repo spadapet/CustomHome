@@ -233,11 +233,11 @@ anything under "Removed or rejected".
   The dark bronze is Andersen's now, a little lighter than the one guessed before.
 - The stair window is upstairs only, as drawn, with its sill 3 ft above the second floor. The `stairWindow` option is the earlier one, centered on the second floor level, clear of the stairs.
 - Doors are 8 ft, except the drawn front pair. Office doors open into the room. Closet doors open out
-  of the closet, except where the plan draws them opening in: Bedrooms 3 and 4 and the master closet's from the loft. The guest closet's door to the guest room swings toward the front. The only pocket doors are the guest bath's and its toilet's.
+  of the closet, except where the plan draws them opening in: Bedrooms 3 and 4 and the master closet's from the loft. The guest closet's door to the guest room swings toward the front. The only pocket doors are the guest bath's and its toilet's, and those of the options `studyDoors` and `officeDoor`.
 - Inside doors have one tall recessed panel, not two. The garage's side door to the outside is the same white door as the one from the garage to the mud room, with a white frame, as the owner asked; it was plain navy.
 - **"Doors open"** covers every hinged door, inside and out, and lifts the
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
-  the way against the wall. The one near the elliptical stays closed, as the owner asked.
+  the way against the wall. The one near the elliptical stays closed, as the owner asked. As pocket doors both open.
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
@@ -428,6 +428,7 @@ grids and the tall master bath window.
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
   monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical and loveseat. No plant. The owner wants the couch next to a desk: it is on the left wall,
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
+- **Office doors** (`officeDoor`, under Options): the owner asked for pocket doors, pocket doors with handles, and a grid instead of the big glass panel. A grid goes with each kind, so there are six choices; today's swinging doors with large glass are the first. Handles can't go into the wall, so those doors stop 4" short on each side.
 - **Entry:** after the owner's photo: three tall wall frames, a two-tier
   brass and ribbed glass light, and white
   glass library doors with square bronze pulls, in white trim like every other door (the owner

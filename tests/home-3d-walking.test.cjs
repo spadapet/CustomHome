@@ -209,6 +209,29 @@ test('"Doors open" opens one office door flat against the wall, clear of the des
   assert.ok(!near.some(([, y]) => y > 42.3), 'the way in is not clear');
 });
 
+test('Office pocket doors slide into the wall on both sides, and those with handles keep the handles out of it', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  // Everything of the office doors, without the front door that opens beside them: the opening is y = 41.91 to 47.25 in the wall from y = 37.67 to 51.08, and x = 13.17 to 13.58.
+  const points = (officeDoor, doors) => {
+    house.update({ ...defaults(), officeDoor, doors }, 45, 38); const found = [];
+    for (const m of house.groups.f1.children) if (m.name.startsWith('doors 1') && !m.name.includes('casing')) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 28, y = p.getZ(i) + 26; if (x > 12.8 && x < 13.95 && y > 37.7 && y < 51) found.push([x, y]); } }
+    return found;
+  };
+  for (const [style, left] of [['pocket', 0.05], ['pulls', 0.35], ['pocketGrid', 0.05], ['pullsGrid', 0.35]]) {
+    const shut = points(style, false), open = points(style, true);
+    assert.ok(shut.every(([, y]) => y > 41.9 && y < 47.26) && shut.some(([, y]) => Math.abs(y - 44.58) < 0.03), `${style} does not close the opening`);
+    assert.equal(open.length, shut.length, `${style} leaves its wall`);
+    assert.ok(open.some(([, y]) => y < 41) && open.some(([, y]) => y > 48), `${style} opens on one side only`);
+    assert.ok(open.every(([, y]) => y < 41.91 + left || y > 47.25 - left), `${style} is in the way`);
+    const handles = open.filter(([x]) => x < 13.16 || x > 13.59);
+    assert.equal(handles.length > 0, style.startsWith('pulls'), `${style} has the wrong handles`);
+    assert.ok(handles.every(([, y]) => y > 41.91 && y < 47.25), `${style} pushes its handles into the wall`);
+  }
+  for (const style of ['swing', 'pocket', 'pulls']) assert.ok(points(`${style}Grid`, false).length > points(style, false).length, `${style} has no grid`);
+});
+
 test('A shut garage door stands straight during a walk, so no light comes in over it, and still lifts all the way', options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js')]);
