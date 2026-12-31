@@ -1002,8 +1002,8 @@ hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
 library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), and Bedroom 4 (7, 44.1). The largest two, the master bedroom at (8.9, 11.2) and Bedroom 5 at (38.95, 9.4), have it 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
 Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
 
-**Lights on the second floor**, in the same way and also a first try. There are no wall lamps outside the baths, except the one over the stair landing, and none in the hall by the bedroom doors. The loft has only canned lights, seven: x 21.3, 27.9 and 34.5 at y 21.4 and 28.6, evenly on both sides of the TV and sofa, and (14.7, 25) beside the stairs. Lights under the cabinets over both laundry counters. Canned lights: two in the
-master closet and the laundry, and one in every shower, over the master tub, and in the master toilet room, the hall's linen closet, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`. The master bath's linen closet and the storage closet off the loft have no light.
+**Lights on the second floor**, in the same way and also a first try. There are no wall lamps outside the baths, except the one over the stair landing, and none in the hall by the bedroom doors. The loft has only canned lights, seven: x 21.3, 27.9 and 34.5 at y 21.4 and 28.6, evenly on both sides of the TV and sofa, and (14.7, 25) beside the stairs. The laundry has one round ceiling light like the bedrooms', at (43.6, 29.35), midway between the wall cabinets and the window wall, and lights under the cabinets over both counters. Canned lights: two in the
+master closet, and one in every shower, over the master tub, and in the master toilet room, the hall's linen closet, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`. The master bath's linen closet and the storage closet off the loft have no light.
 
 **Lights in the basement**, a first try as well. The rec room has only canned lights on its ceiling, 18: x 4.5, 12, 19.5 and 27 at y 4.2, 11.6 and 19; (19.5, 26.6), (27, 26.6); (12, 34.4), (19.5, 34.4), (27, 34.4); and one over the card table. Its table lamps and
 the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
@@ -1334,6 +1334,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Two-tier ceiling light | 42.56 to 44.65 | 28.31 to 30.39 | 7.5 to 8.63 | front |  |
 | Sink counter, folding counter over the machines, wall cabinets | 37.5 to 49.67 | 25.25 to 27.87 | 0 to 8.96 | front |  |
 | Washer | 44.77 to 47.11 | 25.47 to 28.28 | 0.05 to 3.31 | front | 28" x 34" x 39-3/4" |
 | Dryer | 47.14 to 49.48 | 25.47 to 28.28 | 0.05 to 3.31 | front | 28" x 34" x 39-3/4" |

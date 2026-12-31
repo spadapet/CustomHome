@@ -68,7 +68,7 @@ const HIGH2 = FLOOR2 + CEIL - 0.35; // its ceiling, as a walk draws it
 export const cans2 = (P) => [
   [(STEAM.x[0] + STEAM.x[1]) / 2, (STEAM.y[0] + STEAM.y[1]) / 2, STEAM.drop / 2 + 0.02], [20.6, 16], [26.2, 4], // master bath: steam shower, tub, toilet room
   [32.5, 4.9], [32.5, 10.4], [12.3, 34.1], // master closet, linen closet
-  [41.4, 29.2], [46.1, 29.2], [51.3, (P.mech + 32.25) / 2], // laundry and mechanical room, where open doors cover the walls
+  [51.3, (P.mech + 32.25) / 2], // mechanical room, where open doors cover the walls
   [51.8, (P.bath2 + P.mech) / 2 - 0.3], [16.7, 49], [15.7, 43.2], // closets of bedrooms 2, 3 and 4
   [52.58, P.bath2 - 1.5], [24, 35.16], [8.92, 34.16], // showers of baths 2, 3 and 4
   ...[21.4, 28.6].flatMap((y) => [21.3, 27.9, 34.5].map((x) => [x, y])), [14.7, 25], // loft, evenly on both sides of its television and sofa, and beside the stairs
