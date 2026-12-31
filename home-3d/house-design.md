@@ -939,7 +939,7 @@ These pieces are not in the tables of section 18.
 - The page opens without the swivel chairs and the lamp table, because the owner took them out (section 22).
 - No rug here or in any other room, and no coffee table.
 - **Christmas tree** with an angel, 7'-6", in the rear left corner at (2.78, 2.78).
-- **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86).
+- **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86). While someone sits there, musical notes in four colors float up out of the lid and fade away within 4 seconds.
 
 Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between oak slats; "plaster" has a long hearth of 9.44 ft.
 

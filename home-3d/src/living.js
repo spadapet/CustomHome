@@ -215,7 +215,7 @@ export function living(B, P, o) {
     box('rust', a, x2 - 0.24, y1 + 0.6, y1 + 0.62, 2.28, key + 0.03); round(m, x1 + 0.2, x2 - 0.2, y1 + 0.62, yb + 0.05, 2.25, 2.62, 0.04);
     const desk = roundedBox(2.6, 0.95, 0.05, 2, 0.02); desk.rotateX(-0.18); put(m, desk, 4, yb - 0.12, 3.12);
     for (const dx of [-0.24, 0, 0.24]) round('brass', 4 + dx - 0.045, 4 + dx + 0.045, yb - 0.3, yb + 0.02, 0.16, 0.2, 0.015);
-    B.use({ kind: 'sit', at: [4, 18.8], z: 1.65, floor: 0, face: [0, 1], feet: [1.35, 0], lean: 0 });
+    B.use({ kind: 'sit', at: [4, 18.8], z: 1.65, floor: 0, face: [0, 1], feet: [1.35, 0], lean: 0, music: { deep: 2.45, top: 4.02 } }); // `music`: how far in front of the seat the lid is, and how high, where the notes float out
     B.slim(() => { // bench
       put('leather', cushion(3.3, 0.3, 1.08, 0.09, 0.04), 4, 18.86, 1.5); round(m, 2.42, 5.58, 18.37, 19.35, 1.18, 1.37, 0.02);
       for (const x of [2.55, 5.45]) for (const y of [18.5, 19.22]) B.beam(G, m, [x, y, 1.2], [x, y, 0], 0.13);

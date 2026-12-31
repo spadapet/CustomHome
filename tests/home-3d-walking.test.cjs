@@ -255,3 +255,19 @@ test('A click opens the cabinet or drawer under it and another closes it, and th
   const view = { at: { x: 34.5 - house.plan.m, y: 11.17, z: 0 }, yaw: Math.PI / 2, pitch: -0.7 }; use.tick(0.1, view, () => {}); assert.ok(!use.target?.use.cabinet, 'looking at a cabinet does nothing');
   const [clicked] = house.uses.filter((u) => u.cabinet); use.toggle(clicked); use.tick(1, view, () => {}); assert.equal(use.items.find((i) => i.use === clicked).t, 1, 'a click opens it during a walk');
 });
+
+test('Notes float up out of the piano only while someone sits at it, wherever it stands, and then disappear', options, async (t) => {
+  const [THREE, { createHouse, defaults }, { createNotes }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'notes.js'].map((file) => import(pathToFileURL(path.join(src, file)).href)));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 54, 34);
+  const seats = house.uses.filter((u) => u.music); assert.equal(seats.length, 1, 'one piano');
+  const pen = new Proxy({}, { get: () => () => {}, set: () => true }), before = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => pen }) }; t.after(() => { globalThis.document = before; });
+  const use = seats[0], floating = (scene) => scene.children.filter((s) => s.visible).map((s) => [s.position.x + 28, s.position.z + 26, s.position.y]);
+  for (const calm of [false, true]) {
+    const scene = new THREE.Scene(), notes = createNotes({ scene, calm }), run = (seconds, seat) => { let moved; for (let i = 0; i < seconds * 30; i++) moved = notes.tick(1 / 30, seat); return moved; };
+    run(2, null); assert.equal(scene.children.length, 0, 'nothing is made before someone plays');
+    run(20, { use, at: use.at }); const seen = floating(scene); assert.ok(seen.length > 3, 'several at once');
+    for (const [x, y, z] of seen) assert.ok(x > 1 && x < 7 && y > 19.5 && y < 21.9 && z > 3.6 && z < 8, `over the piano: ${[x, y, z]}`);
+    assert.equal(run(4, null), false, 'nothing left to draw'); assert.equal(floating(scene).length, 0);
+    const turned = { ...use, face: [1, 0] }; run(5, { use: turned, at: [20, 10] }); for (const [x, y] of floating(scene)) assert.ok(x > 20.9 && x < 23 && Math.abs(y - 10) < 2.6, 'follows a piano that was moved and turned'); notes.stop(); assert.equal(floating(scene).length, 0);
+  }
+});

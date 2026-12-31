@@ -7,6 +7,7 @@ import { openDoor } from './doors.js';
 import { createPerson } from './person.js';
 import { createMirrors } from './mirrors.js';
 import { createUse, heading } from './use.js';
+import { createNotes } from './notes.js';
 
 const EYE = 5.3, WALK = 5.2, RUN = 12, TURN = 2.5, FAR = 130; // feet, feet per second, turns in radians per second, and how far from the house the walk goes
 const FOLLOW = 7.5, FOV = 64, DROP = 3;
@@ -22,13 +23,13 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (dt, rate) => 1 -
 export function createWalk({ house, materials, renderer, lights, scene, camera, canvas, bar, hint, redraw, calm, enter, leave, opener }) {
   const solid = new Solid(), keys = new Set(), at = { x: 0, y: 0, z: 0 }, speed = [0, 0], person = createPerson(scene, redraw, (x, y, z) => solid.floor(x, y, z), materials.lit), opened = new Map(), clear = { color: new THREE.Color(0xc9d6d8), opacity: 0.13, metalness: 0.1 };
   const bright = lights.map(([light, inside]) => [light, light.intensity, inside]); // softer sun and more even light indoors
-  const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), button = bar.querySelector('[data-use]'), use = createUse({ house, scene, materials, person, solid, button, redraw, calm }), w = { on: false, third: false, at, solid, person, use }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0, sat = null; // sat: the seat or bed, how far they are into it, and where they stood before
+  const mirrors = createMirrors({ renderer, scene, house, material: materials.mirror }), button = bar.querySelector('[data-use]'), use = createUse({ house, scene, materials, person, solid, button, redraw, calm }), notes = createNotes({ scene, calm }), w = { on: false, third: false, at, solid, person, use, notes }; let yaw = 0, pitch = 0, eye = 0, facing = 0, stale = true, away = FOLLOW, indoors = 0, dark = null, held = [], drag = null, freed = 0, touch = null, shown = '', fade = 0, sat = null; // sat: the seat or bed, how far they are into it, and where they stood before
 
   w.start = (level) => {
     if (w.on) return; const [x, y, z, h] = STARTS[level]; Object.assign(at, { x, y, z }); yaw = facing = h; pitch = 0; eye = z; speed.fill(0); keys.clear(); opened.clear(); away = FOLLOW; indoors = level === 'all' ? 0 : 1;
     w.on = true; stale = true; w.fresh = false; const { color, opacity, metalness } = materials.glass; dark ??= { color: color.clone(), opacity, metalness }; bar.hidden = false; show(); tell(matchMedia('(pointer: coarse)').matches ? 'touch' : pads().length ? 'pad' : 'keys', true);
   };
-  w.stop = () => { if (!w.on) return; w.on = false; bar.hidden = true; person.visible = false; leaveSeat(); use.stop(); mirrors.stop(); if (document.pointerLockElement) document.exitPointerLock(); glass(0); opened.clear(); camera.rotation.set(0, 0, 0); };
+  w.stop = () => { if (!w.on) return; w.on = false; bar.hidden = true; person.visible = false; leaveSeat(); use.stop(); notes.stop(); mirrors.stop(); if (document.pointerLockElement) document.exitPointerLock(); glass(0); opened.clear(); camera.rotation.set(0, 0, 0); };
   w.changed = () => { stale = true; if (!w.on) return; mirrors.changed(); if (sat) { Object.assign(at, sat.from); leaveSeat(); } use.changed(); }; // the house was drawn again
   const leaveSeat = () => { if (sat) use.pillows(sat.seat, 0); sat = null; };
   w.view = (third) => { w.third = third; if (third) pitch = Math.min(pitch, -0.12); else if (sat) yaw = mix(sat.heading, sat.heading + wrap(sat.along - sat.heading), smooth(sat.l)); show(); redraw(); };
@@ -149,6 +150,7 @@ export function createWalk({ house, materials, renderer, lights, scene, camera, 
     [move[0] * c + move[1] * s, move[0] * s - move[1] * c].forEach((v, i) => { speed[i] += (v * top - speed[i]) * k; if (Math.abs(speed[i]) < 0.03) speed[i] = 0; });
     const want = Math.hypot(...speed), n = Math.max(1, Math.ceil((want * dt) / 0.25)); let went = 0; for (let i = 0; i < n && want; i++) went += step((speed[0] * dt) / n, (speed[1] * dt) / n);
     if (use.tick(dt, { at, yaw, pitch, third: w.third, seated: sat?.seat.kind }, step)) redraw();
+    if (notes.tick(dt, sat?.k === 1 && !sat.leaving && sat.seat.use.music ? sat.seat : null)) redraw();
     const real = dt ? went / dt : 0, rise = at.z - eye; eye = Math.abs(rise) < 0.004 ? at.z : eye + rise * ease(dt, 10);
     if (want > 0.3) { const d = wrap(Math.atan2(speed[0], -speed[1]) - facing); facing = wrap(facing + d * ease(dt, 9)); if (Math.abs(d) > 0.01) redraw(); }
     const inn = clamp(indoors + (inside() ? dt : -dt) * 3, 0, 1); if (inn !== indoors || w.fresh !== true) { indoors = inn; glass(indoors); w.fresh = true; redraw(); }

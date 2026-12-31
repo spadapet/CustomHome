@@ -130,6 +130,7 @@ commit so the next session starts with the truth.
 | `walk.js` | Walking around: controller, keys, mouse and touch, doors that open by themselves, camera |
 | `opener.js` | Opening cabinets and drawers with a click |
 | `use.js` | The use button: opens appliances, sits, lies down, takes the broom, runs water, lights the fire |
+| `notes.js` | Musical notes that float out of the piano while someone sits at it |
 | `solid.js` | What a walker stands on and bumps into |
 | `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
