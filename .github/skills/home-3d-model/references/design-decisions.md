@@ -52,7 +52,7 @@ anything under "Removed or rejected".
 - **Roof:** as drawn: 7:12 (30 degrees), ridges from side to side with a gable at each end, 37'-7" to the top, and a lower ridge over
   the garage side. Its angle is fixed: the owner wants the angle slider
   to change the front gables (he calls them dormers) and never the main roof, in the ready-made designs too. Sliders: dormers 20 to 60 degrees, from the
-  drawn 53 (16:12), and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: `rightDormer`, off as drawn. It is on in "Custom home", but since December 29, 2026 all three are 53 there. Its slider starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
+  drawn 53 (16:12), and 30 to 38 ft. He also asked for a right dormer angle unlike the other two: `rightDormer`, off as drawn. It is off in "Custom home" too, where all three are 53. Its slider starts at the angle of the others. Shingles to start; metal everywhere or only on the low roofs is
   a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
   have one slope. The dining room and patio share one roof, held at the patio's corner by a plain 5" post on a pad, as drawn; he had asked for the smallest possible one.
@@ -198,7 +198,7 @@ anything under "Removed or rejected".
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **House number:** the owner asked for an option for where to put it: eight places, or None, above the front
-  door to start with. In "Custom home" it is above the garage doors, where the owner moved it. The number is typed in the panel. The "123" in the source is a stand-in; never replace it
+  door to start with. In "Custom home" it is between the garage doors, where the owner moved it from above them. The number is typed in the panel. The "123" in the source is a stand-in; never replace it
   with the real one. Light digits on a black plate stand out on every wall. They are 4" to 8" tall, and Michigan's code
   (R319.1) asks for at least 4", strokes 1/2" wide, contrast, and a place seen from the street. Beside the door
   and on a column, the porch can hide it from some angles.
@@ -245,6 +245,7 @@ anything under "Removed or rejected".
 The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
 the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home has the tall master bath window, and the right dormer's own angle on. Its walls are now the same as Blueprint's.
 On December 29, 2026 he asked again for "LilaFav1" as he had it then: all dormers 53, slatted vents, the porch 6" down as drawn, and no swivel chairs or lamp table in the family room.
+Then once more ("livefav1"), after the furniture could be moved everywhere: slab fireplace, narrow floor tile, number between the garage doors, the lower stair window, the kids' study closed to the hall with glass pocket doors to the kitchen, no wall lamps in the dining room or beside the kitchen window, and his arrangement of the basement, loft, office, kids' study, porch and patio.
 
 Colors as drawn: brick Sand, front gables cut stone, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls
@@ -308,7 +309,7 @@ grids and the tall master bath window.
   He asked for a can in the guest room's closet like the ones in the closets upstairs: with `guestSplit` the walk-in closet had none, only the hall beside it.
   He also had the two wall lamps in the entrance hall removed, and later the third one, farther back past the guest hall. No hall on either floor has a wall lamp now, so do not add any. The can in front of the stairs is in line with the two in the entry, as he drew it.
   He asked for the outside lights to be part of the test, "to test outdoor lighting": the four floodlights and the wall lanterns, as the place `Outside` and the kind `Floodlights`. Turning the test on keeps the view of the whole house, where it once jumped to the first floor.
-  He isn't sold on the wall lamps yet, so the ones in the dining room (`diningLamps`) and beside the kitchen window (`sinkLamps`) each have a checkbox in Options, on to start.
+  He isn't sold on the wall lamps yet, so the ones in the dining room (`diningLamps`) and beside the kitchen window (`sinkLamps`) each have a checkbox in Options. They are off in his Custom home now.
 - **Around the kitchen sink:** the owner asked where to keep the sponge, bottle cleaner and the like. A 10" x 4" bronze caddy with a slatted floor stands right of the faucet, behind the sink, so that they drain and dry: the sponge on its edge, and a dish brush and a bottle brush in a cup. A rack inside the left door under the sink has spare sponges, dishwasher tabs and gloves. She then asked about the dish towel: she turned down a towel bar on the open end of the cabinets, since a towel on a bar has to be kept neat, and prefers hooks. She had two on the stone wall right of the dish drawers for a day, then chose the handle of the upper dish drawer instead. The towel lies over it loosely, moves with that drawer and ends above the lower one. Spares are in the bottom drawer at the dining end. A 6" pull-out for them was right of the dish drawers until the architect's 12.28.26 plan left only 4 1/2" there; `kitchen.js` draws it again if that corner grows. The dish rack is right of the sink, over the dish drawers, where she asked for it. It stood right beside the sink until she wanted it closer to the wall, so now it is in the corner. It is the Jouzevic one she linked (Amazon B0D8VJK817), white with wooden handles and two cutlery cups. Its tray catches the water and has to be emptied: the bronze one drawn before drained into the sink.
 - **Kitchen storage** (`cookware.js`, runs in `kitchen.js`): the owner asked for cabinets that hold everything to cook for 8, with one for trash and recycling and one for "keyboard trays", taken to mean cutting boards and trays, and the appliances left where they are. Every base cabinet is
   a standard width with a separate filler; the cooktop wall had three odd 38" banks before. Trash is left of the sink with the dish drawers on its right, pots are under the cooktop, trays are on the side toward the ovens, and plates are in island drawers and not up high.
@@ -493,7 +494,7 @@ grids and the tall master bath window.
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
   removed and asked for the couch next to the desk. Both now follow his plan picture: the bed is under the front window with its head at the right wall;
   in Bedroom 4 the desk and love seat share the left wall, in Bedroom 3 they face each other. No bookcases in any bedroom. Closets reach the ceiling.
-- **Kids' study:** two desks. The owner had the blackboard removed. He asked for an option to close its opening to the hall (`studyWall`, off), which leaves the one facing the kitchen, and one for double glass pocket doors in that one (`studyDoors`, off): two 23" doors like the office's, for which the wall has room on both sides.
+- **Kids' study:** two desks. The owner had the blackboard removed. He asked for an option to close its opening to the hall (`studyWall`, off as drawn, on in Custom home), which leaves the one facing the kitchen, and one for double glass pocket doors in that one (`studyDoors`, off as drawn, on in Custom home): two 23" doors like the office's, for which the wall has room on both sides.
 - **Loft:** sofa facing the TV with an end table on each side, two swivel chairs facing each other, and the coffee table he drew.
 - **Laundry:** GE Profile PFW955SPWDS and PFD95ESPWDS, which he chose, in dark graphite, 28 x 34 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it

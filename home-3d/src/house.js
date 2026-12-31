@@ -207,7 +207,7 @@ function basementStairs(B, { rise, run, x0, up, dn, land, nose }) {
   const board = [[x1 + 0.01, -rise - 0.12], ...under({ rise, run, x0, x1 }), [x0, low], [x1 - (-low - 0.75) / slope, low], [x1 + 0.01, -0.75]]; B.prism('f0', 'casing', board, up[1] - 0.045, up[1]);
   B.box('f1', 'casing', x1 - 0.04, x1 + 0.01, up[1] - 0.045, dn[1], -rise - 0.02, -0.12); B.tread('f1', x1 - nose, x1 + 0.3, up[1] + 0.05, dn[1], 0.004, 33);
   // Thin plates cover the edges of that floor, flush with the walls above and below.
-  B.box('f1', p, 0.92, x1, 21.9, 21.91, CEIL0, -0.005); B.box('f1', p, 0.92, x1 + 0.5, 31.24, 31.26, CEIL0 - 0.01, 0.01); B.box('f1', p, 0.9, 0.942, 21.91, 31.24, low, land - 0.9);
+  B.box('f1', p, 0.92, x1, 21.9, 21.91, CEIL0, -0.005); B.box('f1', p, 0.92, x1 + 0.5, 31.24, 31.26, CEIL0 - 0.01, 0.01); B.box('f1', p, 0.9, 0.942, 21.91, 31.24, CEIL0, land - 0.9); B.box('f0', p, 0.9, 0.942, 21.91, 31.24, low, CEIL0);
   B.box('f1', p, x1 - 0.03, x1 + 0.005, 21.91, up[1], CEIL0 - 0.01, -0.3); B.box('f1', p, x1 - 0.03, x1 + 0.005, ...dn, CEIL0 - 0.01, -0.12);
   // The rec room's side of the second flight is open like the first floor's: a low wall cut to the steps, with the treads and the landing over it and a white board under their ends.
   const [, end, side] = FLIGHT0, steps = Array.from({ length: 7 }, (_, k) => 6 - k).flatMap((i) => [[x0 + (i + 1) * run, -(10 + i) * rise - 0.12], [x0 + i * run, -(10 + i) * rise - 0.12]]), out = steps.map(([x, z]) => [x + 0.01, z]);
