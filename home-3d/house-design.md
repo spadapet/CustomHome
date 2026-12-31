@@ -993,7 +993,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - White glass library doors on the left. A leather bench near the powder room.
 
 **Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
-beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are along the hall (3) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are at the back of the hall (one, at y 28.6) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
 Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 11.7), (34.6, 11.7), (27.2, 16.2), (34.6, 16.2), and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
 hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
@@ -1185,9 +1185,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Wall lamp | 13.59 to 14.05 | 39.83 to 40.17 | 5.5 to 6.1 | right | 5'-9 1/2" up |
 | Wall lamp | 19.11 to 19.57 | 28.43 to 28.77 | 5.5 to 6.1 | left | 5'-9 1/2" up |
-| Wall lamp | 19.11 to 19.57 | 36.23 to 36.57 | 5.5 to 6.1 | left | 5'-9 1/2" up |
 | Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0 to 0.6 | right | 0'-3 1/2" up |
 | Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |

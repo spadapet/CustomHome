@@ -119,9 +119,9 @@ function first(B, F, P, o) {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, P.guestBath, REAR), 0, 4.5);
   });
 
-  // Wall lights where they can do the work of ceiling lights: in the hall. Rooms with a door that people live in, on every floor, have one light in the middle of the ceiling instead, as the owner asked.
+  // One wall light at the back of the hall. The owner had the two by the entrance removed. Rooms with a door that people live in, on every floor, have one light in the middle of the ceiling instead, as the owner asked.
   B.section('wall lights', [], () => {
-    for (const [x, y, turn] of [[13.58, 40, RIGHT], [19.58, 28.6, LEFT], [19.58, 36.4, LEFT]]) F.sconce(spot(x, y, turn), 0, 5.8);
+    F.sconce(spot(19.58, 28.6, LEFT), 0, 5.8);
   });
   B.section('stair light 0', [], () => F.sconce(spot(0.92, 26.52, RIGHT), 0, 0.3)); // 5'-9" over the landing on the way down, which is as high as the first floor
   B.section('ceiling lights', [], () => { for (const [x, y] of [[7.1, 44.65], [26, 44.95], [26, 24.35]]) drum(spot(x, y), 'bigDrum'); });
