@@ -532,11 +532,11 @@ function ui() {
     settings.save(); showDesign();
   });
   // Styled dropdowns open on an arrow key, so step the choice here. Alt+Down still opens the list.
-  for (const box of ['#designs', '#paints', '#tiles', '#dormers']) $(box).addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', (e) => {
     const t = e.target, step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
     if (!step || t.tagName !== 'SELECT' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    let i = t.selectedIndex + step; if (t.options[i]?.hidden) i += step;
+    let i = t.selectedIndex + step; while (t.options[i]?.hidden || t.options[i]?.disabled) i += step;
     if (i >= 0 && i < t.options.length) { t.selectedIndex = i; t.dispatchEvent(new Event('change', { bubbles: true })); }
   });
   let kept = null; // the right dormer's angle when it was last turned off. It starts at the angle of the others.
