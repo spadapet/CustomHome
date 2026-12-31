@@ -951,14 +951,16 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - White glass library doors on the left. A leather bench near the powder room.
 
 **Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
-beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are over both desks in the kids study, along the hall (3) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are along the hall (3) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
 Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 11.7), (34.6, 11.7), (27.2, 16.2), (34.6, 16.2), and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
-(41.6, 18.6); guest shower (21.5, 32.1); kids study (26, 24.4); guest closet (26, 36.9); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
-hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room, library or guest room. The library and the guest room each have one ceiling light in the middle instead, at (7.1, 44.65) and (26, 44.95): the front hall's round one again, with 3000 lumens. These are a first try, to be settled room by room.
+(41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
+hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
 
-**Lights on the second floor**, in the same way and also a first try. Wall lamps, 5'-8 1/2" up, at (x, y): master bedroom beside the TV (16.92, 3.6), (16.92, 16.2) and over the sofa (2.6, 21.5), (7.8, 21.5);
-loft at the top of the stairs (12.4, 21.91), beside the TV (19.9, 17.92), between the closet doors (32.75, 17.92), over the bookcase (37.08, 23.9) and behind the sofa (25.2, 32.25); hall (22.08, 34.5); Bedroom 2 (49.67, 17.8), (44.5, 24.83);
-Bedroom 3 (32, 43.2), (26.5, 38.09); Bedroom 4 (0.92, 48.2), (8.3, 37.09). Lights under the cabinets over both laundry counters. Canned lights: two in the middle of the master bedroom, the loft and each of the other bedrooms, two in the
+**One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands and desks stay, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
+library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), Bedroom 4 (7, 44.1) and Bedroom 5 (38.95, 9.4). The master bedroom's, at (8.9, 11.2), is 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
+Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
+
+**Lights on the second floor**, in the same way and also a first try. Wall lamps, 5'-8 1/2" up, at (x, y): loft at the top of the stairs (12.4, 21.91), beside the TV (19.9, 17.92), between the closet doors (32.75, 17.92), over the bookcase (37.08, 23.9) and behind the sofa (25.2, 32.25); hall (22.08, 34.5). Lights under the cabinets over both laundry counters. Canned lights: two in the middle of the loft, two in the
 master closet and the laundry, and one in every shower, over the master tub, and in the master toilet room, linen closets, storage closet, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
@@ -1082,8 +1084,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Floor cushion | 26.49 to 28.21 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
 | Bookcase | 28.25 to 29.29 | 19.85 to 22.15 | 0 to 2.6 | left | 2'-3 1/2" wide, 2'-7" high, 2 rows |
-| Wall lamp | 24.68 to 25.02 | 28.37 to 28.83 | 5.4 to 6 | rear | 5'-8 1/2" up |
-| Wall lamp | 28.78 to 29.12 | 28.37 to 28.83 | 5.4 to 6 | rear | 5'-8 1/2" up |
+| Two-tier ceiling light | 24.95 to 27.04 | 23.31 to 25.39 | 7.51 to 8.96 | front |  |
 
 **Guest bath**
 
@@ -1187,10 +1188,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
 | Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom |
 | Side table with a lamp | 8.8 to 10.4 | 19.8 to 21.4 | 0 to 3.22 | front |  |
-| Wall lamp | 16.45 to 16.91 | 3.43 to 3.77 | 5.4 to 6 | left | 5'-8 1/2" up |
-| Wall lamp | 16.45 to 16.91 | 16.03 to 16.37 | 5.4 to 6 | left | 5'-8 1/2" up |
-| Wall lamp | 2.43 to 2.77 | 21.03 to 21.49 | 5.4 to 6 | rear | 5'-8 1/2" up |
-| Wall lamp | 7.63 to 7.97 | 21.03 to 21.49 | 5.4 to 6 | rear | 5'-8 1/2" up |
+| Two-tier ceiling light | 7.52 to 10.28 | 9.82 to 12.58 | 7.5 to 8.63 | front |  |
 
 **Master bath**
 
@@ -1267,8 +1265,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Wall lamp | 49.2 to 49.66 | 17.63 to 17.97 | 5.4 to 6 | left | 5'-8 1/2" up |
-| Wall lamp | 44.33 to 44.67 | 24.36 to 24.82 | 5.4 to 6 | rear | 5'-8 1/2" up |
+| Two-tier ceiling light | 42.51 to 44.59 | 16.93 to 19.01 | 7.5 to 8.63 | front |  |
 | Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
 | Desk | 39.16 to 42.84 | 11.11 to 12.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
@@ -1312,8 +1309,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Wall lamp | 31.53 to 31.99 | 43.03 to 43.37 | 5.4 to 6 | left | 5'-8 1/2" up |
-| Wall lamp | 26.33 to 26.67 | 38.1 to 38.56 | 5.4 to 6 | front | 5'-8 1/2" up |
+| Two-tier ceiling light | 24.7 to 26.79 | 43.56 to 45.65 | 7.5 to 8.63 | front |  |
 | Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen |
 | Nightstand | 30.54 to 31.94 | 46 to 47.5 | 0 to 3.38 | left |  |
 | Desk | 19.54 to 21.3 | 42.51 to 46.18 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
@@ -1324,8 +1320,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Wall lamp | 0.93 to 1.39 | 48.03 to 48.37 | 5.4 to 6 | right | 5'-8 1/2" up |
-| Wall lamp | 8.13 to 8.47 | 37.1 to 37.56 | 5.4 to 6 | front | 5'-8 1/2" up |
+| Two-tier ceiling light | 5.95 to 8.05 | 43.06 to 45.15 | 7.5 to 8.63 | front |  |
 | Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 11.63 to 13.03 | 46 to 47.5 | 0 to 3.38 | left |  |
 | Desk | 0.96 to 2.72 | 42.07 to 45.74 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
@@ -1416,6 +1411,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Love seat | 47.38 to 51.82 | 5.64 to 8.42 | 0 to 2.83 | rear | 4'-5" x 2'-9", 2 seats, cream boucle |
 | Desk | 47.76 to 51.43 | 0.95 to 2.71 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
 | Desk chair | 48.59 to 50.6 | 2.41 to 4.46 | 0 to 3.5 | rear | mushroom |
+| Two-tier ceiling light | 37.9 to 39.99 | 8.35 to 10.44 | 7.5 to 8.96 | front |  |
 
 **Bedroom 5 closet**
 

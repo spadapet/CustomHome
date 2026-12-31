@@ -118,11 +118,11 @@ function first(B, F, P, o) {
     F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, P.guestBath, REAR), 0, 4.5);
   });
 
-  // Wall lights where they can do the work of ceiling lights: over the kids' desks and in the hall. The library and the guest room have one light in the middle of the ceiling instead, as the owner asked.
+  // Wall lights where they can do the work of ceiling lights: in the hall. Rooms with a door that people live in, on every floor, have one light in the middle of the ceiling instead, as the owner asked.
   B.section('wall lights', [], () => {
-    for (const [x, y, turn, z] of [[24.85, 28.84, REAR, 5.7], [28.95, 28.84, REAR, 5.7], [13.58, 40, RIGHT, 5.8], [19.58, 28.6, LEFT, 5.8], [19.58, 36.4, LEFT, 5.8]]) F.sconce(spot(x, y, turn), 0, z);
+    for (const [x, y, turn] of [[13.58, 40, RIGHT], [19.58, 28.6, LEFT], [19.58, 36.4, LEFT]]) F.sconce(spot(x, y, turn), 0, 5.8);
   });
-  B.section('ceiling lights', [], () => { for (const [x, y] of [[7.1, 44.65], [26, 44.95]]) drum(spot(x, y), 'bigDrum'); });
+  B.section('ceiling lights', [], () => { for (const [x, y] of [[7.1, 44.65], [26, 44.95], [26, 24.35]]) drum(spot(x, y), 'bigDrum'); });
 
   B.section('library', [], () => { // two desks on different walls, so nobody sits side by side; the back one is 2" clear of the glass door that opens all the way
     F.standingDesk(7.95, 38.09, FRONT); F.deskChair(7.95, 41.3, REAR);
@@ -225,11 +225,11 @@ function second(B, F, P, o) {
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
 
-  // Wall lights do most of the work upstairs too: facing the master bed and over its sofa, around the loft and hall, and in the kids' bedrooms. They clear the doors, windows and televisions.
+  // Wall lights around the loft and the upstairs hall, clear of the doors, windows and televisions, and one light in the middle of each bedroom.
   B.section('wall lights 2', [], () => {
-    for (const [x, y, turn] of [[16.92, 3.6, LEFT], [16.92, 16.2, LEFT], [2.6, 21.5, REAR], [7.8, 21.5, REAR], [12.4, 21.91, FRONT], [19.9, 17.92, FRONT], [32.75, 17.92, FRONT], [37.08, 23.9, LEFT], [25.2, 32.25, REAR], [22.08, 34.5, LEFT],
-      [49.67, 17.8, LEFT], [44.5, 24.83, REAR], [32, 43.2, LEFT], [26.5, 38.09, FRONT], [0.92, 48.2, RIGHT], [8.3, 37.09, FRONT]]) F.sconce(spot(x, y, turn), 0, 5.7);
+    for (const [x, y, turn] of [[12.4, 21.91, FRONT], [19.9, 17.92, FRONT], [32.75, 17.92, FRONT], [37.08, 23.9, LEFT], [25.2, 32.25, REAR], [22.08, 34.5, LEFT]]) F.sconce(spot(x, y, turn), 0, 5.7);
   });
+  B.section('ceiling lights 2', [P.push], () => { const top = CEIL - 0.37; drum(spot(8.9, 11.2), 'wideDrum', top, 4 / 3); for (const [x, y] of [[43.55, (36.94 - P.push) / 2], [25.75, 44.6], [7, 44.1]]) drum(spot(x, y), 'bigDrum', top); });
 
   B.section('stair light', [o.stairWindow], () => F.sconce(spot(0.92, o.stairWindow ? 22.65 : 26.52, RIGHT), 0, 0.9)); // 5'-9" over the landing, between the flights and under the window, or beside the lower one
 

@@ -4,6 +4,7 @@ import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
 import { stations } from './stations.js';
+import { drum } from './hall.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40.46, 51.08], BEAM = 44.6; // the unfinished room from y to y, and the middle of the duct that crosses it
 
@@ -100,6 +101,7 @@ function bedroom(B, F, o) {
     F.sofa(49.6, 8.42, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch');
     for (const y of [3.26, 5.265]) F.wovenShade('y', 55.36, y + 0.07, y + 1.94, FLOOR0 + 7.5);
   });
+  B.section('ceiling lights 0', [], () => drum(spot(38.95, 9.4), 'bigDrum'));
   B.section('bedroom 5 closet', [], () => {
     F.closetCorner(32.41, 21.83, REAR, RIGHT, [4.28, 2.42], { d: WALK_IN, seed: 101 }); F.closet(32.41, 18.79, RIGHT, [[1.24 - 2 * PANEL, 'shoes']], { d: WALK_IN, seed: 102 });
     F.closet(40.37, 21.83, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { d: WALK_IN, reach: REACH, seed: 103 }); F.closet(44.775, 21.83, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); // the last one fits below the garage steps

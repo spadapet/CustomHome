@@ -36,7 +36,7 @@ export const LIT_KINDS = { litWall: 'Wall lights', litLamp: 'Table lamps', litHa
 const LAMPS = {
   sconce: { kind: 'litWall', lm: 450, near: 0.45, glow: 0.8, soft: 0.5 }, vanity: { kind: 'litWall', lm: 350, near: 0.45, glow: 0.6, soft: 0.5 },
   table: { kind: 'litLamp', lm: 550, near: 0.5, glow: 0.9, soft: 0.5 }, desk: { kind: 'litLamp', lm: 400, near: 0.4, glow: 0.7, soft: 0.5 },
-  chandelier: { kind: 'litHang', lm: 2100, near: 2.3, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1.15, glow: 1.4, soft: 1.2 }, bigDrum: { kind: 'litHang', lm: 3000, near: 1.15, glow: 1.4, soft: 1.2 },
+  chandelier: { kind: 'litHang', lm: 2100, near: 2.3, glow: 2.6, soft: 1.5 }, drum: { kind: 'litHang', lm: 1500, near: 1.15, glow: 1.4, soft: 1.2 }, bigDrum: { kind: 'litHang', lm: 3000, near: 1.15, glow: 1.4, soft: 1.2 }, wideDrum: { kind: 'litHang', lm: 5000, near: 1.5, glow: 1.8, soft: 1.5 },
   pendant: { kind: 'litHang', lm: 650, near: 0.1, glow: 0.35, soft: 0.05 }, // its dome casts a real shadow, so it only shines down
   under: { kind: 'litUnder', bar: true, lm: 220, near: 0.06, glow: 0.2, soft: 0.02 }, hood: { kind: 'litUnder', bar: true, lm: 200, near: 0.06, glow: 0.2, soft: 0.02 },
   can: { kind: 'litCan', lm: 750, near: 0.08, glow: 0.35, soft: 0.02 },
@@ -46,15 +46,14 @@ const LAMPS = {
 export const CANS = [
   [5.5, 6.5], [12.5, 6.5], [5.5, 17], [12.5, 17], // family room
   [27.2, 7.2], [34.6, 7.2], [27.2, 11.7], [34.6, 11.7], [27.2, 16.2], [34.6, 16.2], [34.875, 2.1], [47.5, 2.1], // kitchen, and over the sinks in the kitchen and the prep kitchen
-  [43.2, 5], [51, 5], [41.6, 11.6], [41.6, 18.6], [21.5, 32.1], [26, 24.4], // pantry, mud room, guest shower, kids study
+  [43.2, 5], [51, 5], [41.6, 11.6], [41.6, 18.6], [21.5, 32.1], // pantry, mud room, guest shower
   [26, 36.9], [10.46, 33.1], [4, 34.4], [30.5, 31.8], // closets, powder room, guest toilet
   [16.6, 34], [16.6, 41.2], [14.6, 26.3], // hall
 ];
-// The second floor's, some of them with how far below the ceiling they are. The large rooms have two each, and the showers and closets have no other light.
+// The second floor's, some of them with how far below the ceiling they are. The showers and closets have no other light.
 const HIGH2 = FLOOR2 + CEIL - 0.35; // its ceiling, as a walk draws it
 export const cans2 = (P) => [
-  [11.8, 5.6], [11.8, 14.6], [15, 26.6], [31.6, 25.4], // master bedroom, loft
-  [43.6, 14.8], [43.6, 20.6], [25.8, 42], [25.8, 47.4], [7, 41.4], [7, 46.8], // bedrooms 2, 3 and 4
+  [15, 26.6], [31.6, 25.4], // loft
   [(STEAM.x[0] + STEAM.x[1]) / 2, (STEAM.y[0] + STEAM.y[1]) / 2, STEAM.drop / 2 + 0.02], [20.6, 16], [26.2, 4], [18.6, 2.3], // master bath: steam shower, tub, toilet room, linen closet
   [32.5, 4.9], [32.5, 10.4], [30.6, 16.1], [12.3, 34.1], // master closet, storage closet, linen closet
   [41.4, 29.2], [46.1, 29.2], [51.3, (P.mech + 32.25) / 2], // laundry and mechanical room, where open doors cover the walls
