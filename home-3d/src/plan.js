@@ -147,7 +147,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor, o.slimEntry), picture(22.59, 30.17)] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), picture(22.59, 30.17)] },
   ];
 
   const int1 = [

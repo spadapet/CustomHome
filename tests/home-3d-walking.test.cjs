@@ -152,6 +152,18 @@ test('The narrower front doors are 2 ft each, centered on the hall, and a walker
   for (const x of [14.2, 19]) assert.ok(!solid.free(x, 51.5, 0), `open wall at ${x}`);
 });
 
+test('The front door is white inside, or the same color as outside, in every style', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { FRONT_DOORS }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('frontdoors.js')]);
+  const mats = {}, house = createHouse(new Proxy(mats, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), ray = new THREE.Raycaster();
+  // What a look at the bottom of the door shows, from the porch or from the hall.
+  const seen = (y, way) => { ray.set(new THREE.Vector3(15.6 - 28, 0.35, y - 26), new THREE.Vector3(0, 0, way)); const { material } = ray.intersectObject(house.groups.f1)[0].object; return Object.keys(mats).find((k) => mats[k] === material); };
+  for (const frontDoor of Object.values(FRONT_DOORS).flat().map(([id]) => id)) for (const entryInside of [false, true]) {
+    house.update({ ...defaults(), frontDoor, entryInside }, 45, 38); house.groups.f1.updateMatrixWorld(true);
+    assert.match(seen(53, -1), /^entry/, frontDoor); assert.match(seen(49, 1), entryInside ? /^entry/ : /^casing/, frontDoor);
+  }
+});
+
 test('Merged materials keep their own colors, and furniture in them its smaller hit box', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Builder }, { Solid }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('builder.js'), load('solid.js')]);

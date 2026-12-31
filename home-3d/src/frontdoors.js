@@ -13,14 +13,14 @@ export const FRONT_DOOR_VIEW = { id: 'frontDoor', level: 'all', at: [16.585, 52,
 const G = 'f1', CASING = 3.5 / 12, FRAME = 0.085, IN = -0.42, OUT = -0.23, MID = (IN + OUT) / 2, SOLO = 3; // SOLO: how wide a single door is
 const SHAPES = [{ spring: 7.35, crown: 8.08, h: 8.13 }, { h: 8.08 }, { h: 8.08, single: true }, { spring: 7.55, crown: 8.4, h: 8.45, bar: 6.67 }];
 
-// The door and its frame have the chosen color outside, but inside they are always white like the trim. The colors meet at the glass.
+// The door and its frame have the chosen color outside. Inside they are white like the trim, unless the opening is `painted` on both sides. The colors meet at the glass.
 const INSIDE = { entry: 'casing', entryAcross: 'casing', entryShade: 'casingShade' };
-const halves = (mat, d1, d2, draw) => { if (!INSIDE[mat]) return draw(mat, d1, d2); if (d1 < MID) draw(INSIDE[mat], d1, Math.min(d2, MID)); if (d2 > MID) draw(mat, Math.max(d1, MID), d2); };
+const halves = (mat, d1, d2, draw, painted) => { if (painted || !INSIDE[mat]) return draw(mat, d1, d2); if (d1 < MID) draw(INSIDE[mat], d1, Math.min(d2, MID)); if (d2 > MID) draw(mat, Math.max(d1, MID), d2); };
 
 // The opening for a style, centered on the hall. It fits between the hall's side walls with trim on both sides, so the doors can open all the way. `slim` makes each door of a pair 2 ft wide, with an arch over them that is as much flatter as it is narrower. A single door stays as wide as it is.
-export const frontDoor = (style, slim = false) => {
+export const frontDoor = (style, slim = false, painted = false) => {
   const s = { ...SHAPES[Object.values(FRONT_DOORS).findIndex((l) => l.some(([id]) => id === style))] }, wide = 2.75, half = slim && !s.single ? 2 + FRAME + 0.008 : wide;
-  return { kind: 'entry', style, a: 16.585 - half, b: 16.585 + half, s: 0, ...s, ...(s.spring && { spring: s.crown - ((s.crown - s.spring) * half) / wide }) };
+  return { kind: 'entry', style, a: 16.585 - half, b: 16.585 + half, s: 0, ...s, ...(s.spring && { spring: s.crown - ((s.crown - s.spring) * half) / wide }), ...(painted && { painted }) };
 };
 
 // Outlines that follow the top of the opening, `inset` feet in from it.
@@ -36,7 +36,7 @@ function shape({ a, b, h, spring, crown }) {
 
 // The wall around the doors, their frame, and any fixed glass. The inside of the wall is `stud` feet in.
 export function frontDoorway(B, w, o, skin, brick, stud) {
-  const y = (d) => w.f + d, { a, b, h, bar } = o, s = shape(o), slab = (mat, pts, d1, d2) => halves(mat, d1, d2, (k, i, j) => B.prism(G, k, pts, y(i), y(j))), box = (mat, x1, x2, d1, d2, z1, z2) => halves(mat, d1, d2, (k, i, j) => B.box(G, k, x1, x2, y(i), y(j), z1, z2));
+  const y = (d) => w.f + d, { a, b, h, bar, painted } = o, s = shape(o), slab = (mat, pts, d1, d2) => halves(mat, d1, d2, (k, i, j) => B.prism(G, k, pts, y(i), y(j)), painted), box = (mat, x1, x2, d1, d2, z1, z2) => halves(mat, d1, d2, (k, i, j) => B.box(G, k, x1, x2, y(i), y(j), z1, z2), painted);
   if (o.spring) {
     const corners = [...s.edge(a, b), [b, h], [a, h]]; slab(skin, corners, 0, brick); slab('plaster', corners, -stud, 0);
     slab('casing', s.ring(-CASING, 0), -stud - 1 / 16, -stud); slab('casing', s.ring(-CASING, 0.05 - CASING), -stud - 0.1, -stud - 1 / 16); slab('casing', s.ring(0, 0.02), -stud, -0.5);
@@ -48,21 +48,21 @@ export function frontDoorway(B, w, o, skin, brick, stud) {
   }
   if (o.single) for (const e of [-1, 1]) {
     const post = s.m + e * (SOLO / 2 + 0.004), [p, q] = [post, post + e * 0.12].sort((i, j) => i - j), [x1, x2] = (e < 0 ? [a + FRAME, p] : [q, b - FRAME]); box('entry', p, q, -0.5, 0.03, 0, h - FRAME);
-    const d = parts(B, w, shape({ a, b, h: h - FRAME }), x1, x2, 0.02), look = { craftsman: [2.1, [6.1]], half: [3.3, []], modern: [0.3, []], full: [0.3, []] }[o.style], z = Math.max(look[0], 0.45);
+    const d = parts(B, w, shape({ a, b, h: h - FRAME }), x1, x2, 0.02, painted), look = { craftsman: [2.1, [6.1]], half: [3.3, []], modern: [0.3, []], full: [0.3, []] }[o.style], z = Math.max(look[0], 0.45);
     d.stiles(0.15); d.top(0.15, 0.2); d.rail(0.15, 0, 0.45); if (look[0] > 0.5) { d.rail(0.15, z - 0.25, z); d.panel(x1 + 0.15, x2 - 0.15, 0.45, z - 0.25); }
     d.glass(x1 + 0.15, x2 - 0.15, z, 0.2, 1, look[1]);
   }
 }
 
 // Pieces of one door or side window from x1 to x2, standing at z0. `s` gives the shape of the top.
-function parts(B, w, s, x1, x2, z0) {
-  const y = (d) => w.f + d, slab = (mat, pts, d1 = IN, d2 = OUT) => halves(mat, d1, d2, (k, i, j) => { B.prism(G, k, pts, y(i), y(j)); if (k.startsWith('entry')) B.shiftGrain(G, k, pts[0][0] * 1.7 + pts.at(-1)[1] * 0.6, pts[0][0] * 2.9 + pts.at(-1)[1] * 2.3); });
+function parts(B, w, s, x1, x2, z0, painted) {
+  const y = (d) => w.f + d, slab = (mat, pts, d1 = IN, d2 = OUT) => halves(mat, d1, d2, (k, i, j) => { B.prism(G, k, pts, y(i), y(j)); if (k.startsWith('entry')) B.shiftGrain(G, k, pts[0][0] * 1.7 + pts.at(-1)[1] * 0.6, pts[0][0] * 2.9 + pts.at(-1)[1] * 2.3); }, painted);
   const box = (mat, p, q, r, u, d1 = IN, d2 = OUT) => slab(mat, [[p, u], [q, u], [q, r], [p, r]], d1, d2);
   const sides = (draw) => { draw((d1, d2) => [OUT + d1, OUT + d2], 1); draw((d1, d2) => [IN - d2, IN - d1], -1); }; // the same on both faces, with depths measured out from the face
   // Faces that step in from an outline, the same on both sides. `outline(k)` gives it `k` feet in.
   const carve = (outline, steps) => {
     for (const t of [1, -1]) {
-      const list = steps.map(([k, d]) => outline(k).map(([x, z]) => [x, y((t > 0 ? OUT : IN) + t * d), z])), put = (mat, pts) => B.poly(G, t > 0 ? mat : INSIDE[mat], t > 0 ? pts.toReversed() : pts), n = list[0].length;
+      const list = steps.map(([k, d]) => outline(k).map(([x, z]) => [x, y((t > 0 ? OUT : IN) + t * d), z])), put = (mat, pts) => B.poly(G, t > 0 || painted ? mat : INSIDE[mat], t > 0 ? pts.toReversed() : pts), n = list[0].length;
       for (let i = 1; i < list.length; i++) for (let j = 0; j < n; j++) put(i === 1 ? 'entryShade' : 'entry', [list[i - 1][j], list[i - 1][(j + 1) % n], list[i][(j + 1) % n], list[i][j]]);
       put('entry', list.at(-1));
     }
@@ -90,7 +90,7 @@ export function frontDoors(B, w, o, open) {
   const inner = { ...s, ...Object.fromEntries(['edge', 'under'].map((k) => [k, k === 'edge' ? (p, q, i = 0) => s.edge(p, q, i + lift) : (p, q, r, i = 0) => s.under(p, q, r, i + lift)])), top: (x, i = 0) => s.top(x, i + lift) };
   // Hinged at x1 when `e` is 1, or at x2 when it is -1.
   const leaf = (x1, x2, e) => B.hang([e > 0 ? x1 : x2, y(IN)], [e, 0], [0, -1], 90, open, () => {
-    const d = parts(B, w, inner, x1, x2, z0), main = e < 0, lock = main ? x1 : x2, wide = x2 - x1, at = (u) => lock - e * u, span = (u1, u2) => [at(u1), at(u2)].sort((i, j) => i - j); // `at` measures from the edge with the handle
+    const d = parts(B, w, inner, x1, x2, z0, o.painted), main = e < 0, lock = main ? x1 : x2, wide = x2 - x1, at = (u) => lock - e * u, span = (u1, u2) => [at(u1), at(u2)].sort((i, j) => i - j); // `at` measures from the edge with the handle
     const iron = (p, q, r, u, d1, d2) => d.sides((f) => d.box('bronze', p, q, r, u, ...f(d1, d2)));
     let long = false; const thin = Math.min(1, wide / 2.65); // narrow doors have narrower sides, which leaves more glass
     if (style === 'arched' || style === 'panes' || style === 'transom') {

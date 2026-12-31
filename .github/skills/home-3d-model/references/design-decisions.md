@@ -89,7 +89,7 @@ anything under "Removed or rejected".
   required exit. The owner later asked for an option with 2 ft doors, `slimEntry`, off by default. It is for the pairs only: one 2 ft door would be too narrow. With one of them open there
   is about 1'-10" to walk through, so both have to open for furniture, and neither can be the required exit by itself.
   Colors are the shared lists; see Colors.
-  The inside is always white to match the trim, whatever the color outside (`halves` in `frontdoors.js`).
+  The inside is white to match the trim, whatever the color outside (`halves` in `frontdoors.js`). The owner later asked for a choice: "Same front door color inside" (`entryInside`), off by default.
 - **Garage doors:** 34 styles in three groups, some without windows. Default is "Plain", as drawn. Wood colors show grain.
 - **Garage side:** pavers from the house to the fence behind the gate, with no grass or shrubs.
   In front of the gate the owner wanted about half of that, so the walk there is as wide as the gate opening.
