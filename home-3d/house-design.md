@@ -125,7 +125,7 @@ Windows side by side count separately. The areas of the two floors are the ones 
 - **Mud room:** the walls are the drawn ones, but the built-ins are the owner's: they wrap around its rear like in a walk-in closet, with pull-out baskets and one high rod for jackets.
 - **Guest bath:** the shower has a built-in bench.
 - **Basement:** the small windows on the left are high and short, 10 1/2" tall and all above the ground, without wells. The front is one large storage
-  and furnace room. The drawn posts are not shown.
+  and furnace room. Of the drawn steel posts only the one in the open is shown.
 - **Outside:** the patio's concrete reaches left to the pavers by the fence, as the owner asked before, and there are gutters.
 - **Kitchen:** the tall cabinets have the freezer at the family room's end and the refrigerator in the middle; the plan draws those two the other way around.
 
@@ -1126,8 +1126,9 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - **Storage and furnace room:** flaked epoxy on the concrete floor, bare concrete outer walls, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
   outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
   large duct crosses at y 47.9.
-- The corner behind the stairs stays empty, for a kitchen later. The architect draws steel posts
-  under the beams; the model does not show them.
+- The corner behind the stairs stays empty, for a kitchen later.
+- **Pole:** a round steel pipe 3 1/2" thick, painted white, from floor to ceiling at (19.74, 18), as drawn under the middle of the
+  beam. The next one drawn, 22'-3" in front of it, is inside the storage room's wall.
 
 ## 18. Furniture and fixtures, room by room
 

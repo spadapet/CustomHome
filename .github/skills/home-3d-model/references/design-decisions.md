@@ -37,7 +37,7 @@ anything under "Removed or rejected".
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Epoxy floor, concrete outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.
 - **Kept empty:** the corner behind the stairs, for a kitchen later. The owner had the closet there removed; put nothing in it.
-- **Posts:** the architect draws steel posts and footings under the beams. The model leaves them out, because the owner wanted to try without; the engineer decides.
+- **Posts:** the architect draws steel posts and footings under the beams. The owner first wanted to try without, then asked for the one in the middle of the rec room as a thin pole: the drawn 3 1/2" round pipe at its drawn spot, (19.74, 18), white. The next one is inside the storage room's wall. The engineer decides.
 - **Windows:** by default only Bedroom 5 has a way out (sill 3'-6", well 36" clear, ladder, grate that
   opens from inside). The rec room and the bath have the drawn high windows (`slits`), 2'-8" wide. They used to be taller and lower, in
   shallow wells. The owner asked for them completely above the ground, so they are only 10 1/2" tall, between the pavers and the brick, with no

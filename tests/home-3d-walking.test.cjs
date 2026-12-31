@@ -27,7 +27,7 @@ test('A walker can brush past chairs, couches and tables, but not through them',
   assert.ok(solid.reach([18, 11, 1], [1, 0, 0], 5) < 2.2, 'furniture still blocks the view');
 });
 
-test('The stairs lead from the first floor to the basement and back', options, async () => {
+test('The stairs lead from the first floor to the basement and back, where the pole stands in the way', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { FLOOR0 }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
@@ -45,6 +45,7 @@ test('The stairs lead from the first floor to the basement and back', options, a
   const route = [[13.5, 29], [3.2, 29], [3.2, 24.2], [14, 24.2]];
   assert.ok(Math.abs(walk(route, 0) - FLOOR0) < 0.1);
   assert.ok(Math.abs(walk([...route].reverse(), FLOOR0)) < 0.1);
+  walk([[14, 24.2], [18, 18], [18, 15], [21.5, 15], [21.5, 21]], FLOOR0); assert.throws(() => walk([[18, 18], [21.5, 18]], FLOOR0), /blocked at 19/);
 });
 
 test('Looking up from behind, the view stops at the ceiling and the walls on every floor', options, async () => {

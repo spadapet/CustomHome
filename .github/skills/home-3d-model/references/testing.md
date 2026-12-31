@@ -17,7 +17,7 @@ top of the script. The common ones:
   over to later shots. `opt` skips the panel's own handler, so after changing
   `columnStyle` add `"paint": { "columns": 0 }`.
 
-- `walk`: `[x, y, floor, heading, pitch]`, seen by someone walking. `third` shows
+- `walk`: `[x, y, floor, heading, pitch]`, angles in radians with 0 toward the rear and more to the right, seen by someone walking. `third` shows
   the person, `keys` and `ticks` walk first, for example
   `{"walk":[16.6,70,-1.9,0,0],"third":true,"keys":["KeyW"],"ticks":40}`. Add `at`
   and `from`, or `beside` (feet from the person), to watch from elsewhere.
