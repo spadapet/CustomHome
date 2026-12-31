@@ -75,7 +75,7 @@ export const cans1 = (P) => [
 // The second floor's, some of them with how far below the ceiling they are. The showers and closets have no other light, and the linen closets and the storage closet have none.
 const HIGH2 = FLOOR2 + CEIL - 0.35; // its ceiling, as a walk draws it
 export const cans2 = (P) => [
-  [(P.steam.x[0] + P.steam.x[1]) / 2, (P.steam.y[0] + P.steam.y[1]) / 2, P.steam.drop / 2 + 0.02], [20.6, 16], [26.2, 4], // master bath: steam shower, tub, toilet room
+  [(P.steam.x[0] + P.steam.x[1]) / 2, (P.steam.y[0] + P.steam.y[1]) / 2, 0.04], [20.6, 16], [26.2, 4], // master bath: steam shower, tub, toilet room
   [32.5, 4.9], [32.5, 10.4], // master closet
   [51.3, (P.mech + 32.25) / 2], // mechanical room, where open doors cover the walls
   [51.8, (P.bath2 + P.mech) / 2 - 0.3], [16.7, 49], [15.7, 43.2], // closets of bedrooms 2, 3 and 4

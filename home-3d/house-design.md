@@ -1075,7 +1075,7 @@ right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55),
   - The main shower head is in the middle of the front wall, at (25.67, 17.5), 6.6 ft up and 1 ft out. Its handle (y 14.9, 3.9 ft up) and a bottle
     shelf are on the right wall, the handle across from the door.
   - Steam outlet near the floor in the front left corner.
-  - Glass and tile go up to the 9 ft ceiling with no bare wall. The ceiling is tiled and drops 4" toward the right wall. The door ends at 8 ft with a
+  - Glass and tile go up to the 9 ft ceiling with no bare wall. The ceiling is tiled and level with the room's. The door ends at 8 ft with a
     sealed glass panel over it that tilts open. Seals on all four sides of the door.
   - The steam generator (17" x 18" x 8") is in the storage closet behind the front wall, with 12" free at both ends and above.
 - The door to the closet is at y 7.67 to 10.33, between toilet room (y 7.33) and shower. `shortShower` moves it to y 8.085 to 10.745, the middle of the two, and the closet's shelves on both sides of it with it. A full length mirror hangs on the toilet
@@ -2069,7 +2069,7 @@ and no notes, help text or badges.
 - Closets only as the builder can make them: white panels, fixed shelves, rods. No closet drawers.
 - Dresses in the kids' closets hang within reach. High shelves out of reach stay empty.
 - Wall tile up to the ceiling in every shower and at the tubs, and shower heads in the middle of their wall.
-- No bare wall inside the steam shower: tile and glass to the ceiling, a tiled sloped ceiling, a sealed door that opens out.
+- No bare wall inside the steam shower: tile and glass to the ceiling, a tiled level ceiling, a sealed door that opens out.
 - Vegetables, not flowers. Paver corners are square. A paver strip inside the fence for mowing.
 - No hose or cans in sight of the street. No gas grill or gas heater under a roof.
 - `flushPorch` makes the porch level with the front door's sill, so that nobody trips. The drawings put it 6" lower.

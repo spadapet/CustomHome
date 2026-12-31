@@ -7,8 +7,8 @@ import { frontDoor } from './frontdoors.js';
 
 export const FLOOR2 = (17 * 7.25) / 12;
 export const CEIL = 9;
-// The master bath's steam shower: its walls, where the half wall beside the tub starts and how thick it is, its door, the front edge of the seat at the rear end, the half wall behind the seat as [thickness, height], which is also the height of the one beside the tub, the middle of the steam outlet on the front wall, the top of the door, the ceiling's height at the glass, and how far it drops to the far wall. Glass and tile go all the way up.
-export const STEAM = { x: [23.67, 27.67], y: [11, 17.5], tub: 14.7, thick: 0.35, door: [12.6, 14.65], seat: 12.6, half: [0.375, 3.5], outlet: 24.3, doorTop: 8, high: CEIL, drop: 4 / 12 };
+// The master bath's steam shower: its walls, where the half wall beside the tub starts and how thick it is, its door, the front edge of the seat at the rear end, the half wall behind the seat as [thickness, height], which is also the height of the one beside the tub, the middle of the steam outlet on the front wall, the top of the door, and the ceiling's height. Glass and tile go all the way up.
+export const STEAM = { x: [23.67, 27.67], y: [11, 17.5], tub: 14.7, thick: 0.35, door: [12.6, 14.65], seat: 12.6, half: [0.375, 3.5], outlet: 24.3, doorTop: 8, high: CEIL };
 // The same shower 6" shorter, for a wider way to the closet. Its door stays, so the seat's corner beside the door is cut back to the door's edge. `cut` is how far along the seat that goes.
 const SHORT_STEAM = { ...STEAM, y: [11.5, 17.5], seat: 13.1, cut: 0.85 };
 export const PLATE2 = FLOOR2 + CEIL;

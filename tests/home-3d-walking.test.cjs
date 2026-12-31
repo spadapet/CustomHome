@@ -313,6 +313,8 @@ test('The steam shower is closed all around, and its door opens out far enough t
     house.update({ ...defaults(), walk }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
     for (let z = STEAM.doorTop + 0.05; z < top - 0.05; z += 0.05) { ray.set(new THREE.Vector3(x1 + 1 - 28, FLOOR2 + z, middle - 26), new THREE.Vector3(-1, 0, 0)); assert.ok(ray.intersectObject(house.groups.f2).concat(ray.intersectObject(house.groups.furn2)).some(h => h.distance < 1.05), `steam gets out over the door at ${z.toFixed(2)}`); }
     for (const x of [x1 + 0.1, STEAM.x[1] - 0.1]) for (const y of [y1 + 0.1, STEAM.y[1] - 0.1]) assert.equal(hit(x, y, 7.2, 1)[0], 'bathStone', `no tile overhead at ${x}, ${y}`);
+    // It is level, right under the room's ceiling, so that nothing is open over the glass.
+    for (const x of [x1 + 0.1, STEAM.x[1] - 0.1]) for (const y of [y1 + 0.1, STEAM.y[1] - 0.1]) { ray.set(new THREE.Vector3(x - 28, FLOOR2 + 7.2, y - 26), new THREE.Vector3(0, 1, 0)); const [h] = ray.intersectObjects([house.groups.furn2, house.groups.lids]); assert.ok(Math.abs(7.2 + h.distance - top) < 0.03, `the ceiling hangs down at ${x}, ${y}`); }
     // Tile and glass go all the way up to it, with no bare wall.
     for (let z = 7; z < top - 0.1; z += 0.1) for (const [m, y, dx, dy] of [['bathStone', 14, 1, 0], ['bathStone', 17, 0, 1], ['showerGlass', 17, -1, 0], ['showerGlass', 12, -1, 0], ['showerGlass', 12, 0, -1]]) {
       ray.set(new THREE.Vector3(x1 + 0.4 - 28, FLOOR2 + z, y - 26), new THREE.Vector3(dx, 0, dy)); const [h] = ray.intersectObjects([house.groups.furn2, house.groups.f2, house.groups.lids]);

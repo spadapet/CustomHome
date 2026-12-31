@@ -16,14 +16,14 @@ export function layStone(B, group, draw) {
   }
 }
 
-// The master bath's shower, closed on every side so that it holds steam: tile on two walls, and glass on half walls and a door on the other two sides, all of it up to the room's ceiling, which is tiled and sloped here.
+// The master bath's shower, closed on every side so that it holds steam: tile on two walls, and glass on half walls and a door on the other two sides, all of it up to the room's ceiling, which is tiled here and level like the rest.
 // The seat is at the glass end, against a tiled half wall with the glass on top of it, and beside the door. The main shower is at the other end, behind the glass beside the tub, so that it sprays neither the seat nor the door.
 // The steam comes out in the corner there, near the floor and as far from the seat as it gets.
 export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
-  const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - STEAM.drop; // the ceilings of a walk hang a little lower, clear of the roof
+  const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - 0.02; // the tile's underside. The ceilings of a walk hang a little lower, clear of the roof
   const { spot, valve } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a), tile = (...a) => layStone(B, G, (m) => F.box(m, ...a));
   const end = D1 - 0.06, wx = X1 + HALF, wy = Y1 + HALF, cap = z + CAP;
-  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [seat - wy, 1.5], over: TALL - OVER, ceiling: [LOW, TALL], bar: SEATED } });
+  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [seat - wy, 1.5], over: TALL - OVER, ceiling: TALL, bar: SEATED } });
   F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => tile(X2 - 0.03, X2, a, b, s, t), Y1, Y2, z, z + TALL, Y2 - 0.65); tile(X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
   tile(X1, X2, Y1, wy, z, cap - 0.08); tile(X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
@@ -38,7 +38,7 @@ export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   slab(0.04, z + 0.05, z + 1.44, 0); slab(0, z + 1.42, z + 1.5, 1 / 48);
 
   F.box('quartz', X1, X1 + 0.24, end, STEAM.tub, z + 0.02, z + CURB);
-  F.box('showerGlass', X1, X1 + 0.045, Y1, D1 - 0.03, cap, z + TALL); F.box('showerGlass', X1 + 0.045, X2, Y1, Y1 + 0.045, cap, z + TALL);
+  F.box('showerGlass', X1 + 0.012, X1 + 0.057, Y1 + 0.012, D1 - 0.03, cap, z + TALL - 0.04); F.box('showerGlass', X1 + 0.057, X2, Y1 + 0.012, Y1 + 0.057, cap, z + TALL - 0.04); // set back from the frame's faces
   bar(X1, X1 + 0.07, Y1, D2, z + TALL - 0.08, z + TALL); bar(gx, X1 + 0.07, D2, D2 + POST, z + 0.02, z + TALL); // the door hangs on this post, from the floor to the ceiling
   bar(X1 + 0.07, X2, Y1, Y1 + 0.07, z + TALL - 0.08, z + TALL);
   for (const [a, b, low] of [[Y1, Y1 + 0.06, cap], [end, D1, z + CURB]]) bar(X1, X1 + 0.07, a, b, low, z + TALL - 0.08); bar(X2 - 0.06, X2, Y1, Y1 + 0.07, cap, z + TALL - 0.08);
@@ -56,10 +56,9 @@ export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   const o = spot(STEAM.outlet, Y2, REAR); o.round('bronze', -0.17, 0.17, 0.03, 0.1, 0.62, 0.88, 0.02); o.box('dark', -0.12, 0.12, 0.09, 0.103, 0.645, 0.67);
   const c = spot(X2, seat, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
 
-  // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid.
-  if (!B.walk) { for (const [a, b] of [[Y1, Y2], [Y2, Y1]]) layStone(B, G, (m) => B.tris(G, m, a < b ? [[X1, a, z + TALL], [X2, a, z + LOW], [X2, b, z + LOW]] : [[X2, a, z + LOW], [X1, a, z + TALL], [X1, b, z + TALL]])); return; }
-  const mid = (Y1 + Y2) / 2;
-  layStone(B, 'lids', (m) => B.beam('lids', m, [X1, mid, z + TALL + 0.05], [X2, mid, z + LOW + 0.05], Y2 - Y1, 0.1));
+  // Outside of a walk the tiled ceiling shows only from below, so that the shower can still be seen from above. In a walk it is solid.
+  if (!B.walk) { for (const [a, b] of [[Y1, Y2], [Y2, Y1]]) layStone(B, G, (m) => B.tris(G, m, a < b ? [[X1, a, z + LOW], [X2, a, z + LOW], [X2, b, z + LOW]] : [[X2, a, z + LOW], [X1, a, z + LOW], [X1, b, z + LOW]])); return; }
+  layStone(B, 'lids', (m) => B.box('lids', m, X1 + 0.01, X2, Y1 + 0.01, Y2, z + LOW, z + TALL + 0.05));
 }
 const SEATED = [2.9, 5.9]; // bottom and top of the seat shower's bar
 
