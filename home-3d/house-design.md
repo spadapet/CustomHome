@@ -968,6 +968,9 @@ master closet and the laundry, and one in every shower, over the master tub, and
 the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
 where the ceiling slopes, and one on the left wall over the lower stair landing, at y 26.52, 5'-9" above it. The storage room has three bare bulbs of 1500 lumens on porcelain holders between the joists: (5.5, 47.6), (16.4, 48) and (26.2, 46.6).
 
+**Lights in the garage:** six flat lights on the ceiling, 4 ft long, 5" wide and 2" high, with 2600 lumens each, 2700 K. Middles (x, y): (44.46, 30) and (44.46, 41.5) between the cars, (34.2, 34.6) along the pegboard and (54.5, 34.6) along the right wall, all four front to back;
+(40.6, 24.7) over the workbench's front edge and (50.7, 15.5) between the bicycles and the steps, both across. They clear the raised garage doors by about 3". No wall lamps or canned lights.
+
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
 

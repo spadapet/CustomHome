@@ -11,7 +11,7 @@ const load = file => import(pathToFileURL(path.join(src, file)).href);
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
 test('In the lighting test every lamp belongs to a room, and every room has one, also with the options that move them', options, async () => {
-  const { createHouse, defaults } = await load('house.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { LIT_ROOMS, LIT_KINDS, cans0, CANS, cans2, litLamps, countLamps } = await load('lighting.js');
+  const { createHouse, defaults } = await load('house.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { LIT_ROOMS, LIT_KINDS, cans0, CANS, cans2, STRIPS, litLamps, countLamps } = await load('lighting.js');
   for (const chosen of [{}, { stairWindow: true, dining: true }]) {
     const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new MeshBasicMaterial()) })); house.update({ ...defaults(), ...chosen }, 53, 38);
     const lamps = litLamps(house.lights), rooms = Object.fromEntries(LIT_ROOMS.map(([id]) => [id, true])), sum = n => Object.values(n).flat().reduce((a, b) => a + b, 0);
@@ -22,6 +22,7 @@ test('In the lighting test every lamp belongs to a room, and every room has one,
     assert.deepEqual(countLamps(house.lights, { litBath4: true }), { litWall: [0, 0, 2], litLamp: [0, 0, 0], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 1] });
     assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0, 0], litLamp: [0, 0, 2], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 7] }, 'the loft has canned lights and no fixtures or wall lamps');
     assert.deepEqual(['litStairs0', 'litStairs'].map(id => lamps.filter(l => l.room === id && l.floors.length > 1).map(l => l.floors)), [[[0, 1]], [[1, 2]]], 'each stair landing has a lamp for the floors below and above it');
+    assert.deepEqual(countLamps(house.lights, { litGarage: true }).litHang, [0, STRIPS.length, 0], 'the garage has its 4 ft lights');
     assert.deepEqual(countLamps(house.lights, { litRec: true }).litHang, [0, 0, 0], 'the main basement has canned lights and no ceiling fixtures');
   }
 });
