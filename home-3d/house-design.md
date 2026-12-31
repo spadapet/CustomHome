@@ -673,7 +673,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, inner wall x 38.75 to 39.17, y 0.91 to 14.58
 - In: First floor, inner wall x 38.75 to 39.33, y 14.58 to 22.42
 - In: First floor, inner wall x 39.17 to 55.08, y 8.67 to 9.08
-- In: First floor, door at x 39.75 to 42.42 in the wall at y 8.67 to 9.08, z 0 to 8 (hinge at the left end; opens toward the rear)
+- In: First floor, open doorway at x 39.75 to 42.42 in the wall at y 8.67 to 9.08, z 0 to 8
 - In: First floor, inner wall x 39.17 to 55.08, y 14.58 to 15.16
 - In: First floor, door at x 39.75 to 42.75 in the wall at y 14.58 to 15.16, z 0 to 8 (hinge at the left end; opens toward the rear)
 - In: First floor, inner wall x 29.33 to 39.33, y 21.84 to 22.42
@@ -953,7 +953,7 @@ From the outside wall: two bays of 31", one of 39" at the grocery door, two of 2
 - From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 4'-9" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
-**Long mud room** (`longMud`, off; its walls and doors are in section 9's list of options): 15'-11" x 5'-6", x 39.17 to 55.08, y 9.08 to 14.58, behind the whole pantry, with a window in the right wall. It joins the garage and the prep kitchen, and the kitchen's opening to the mud room is closed.
+**Long mud room** (`longMud`, off; its walls and doors are in section 9's list of options): 15'-11" x 5'-6", x 39.17 to 55.08, y 9.08 to 14.58, behind the whole pantry, with a window in the right wall. It joins the garage, through a door, and the prep kitchen, through an open doorway 2'-8" wide. The kitchen's opening to the mud room is closed.
 
 - Along the front wall from the garage door to the window: the same five cubbies, x 43.1 to 50.2, the stack of five wire baskets, and one high rod for jackets, 3 ft long. The way past the bench is about 3'-6" wide.
 - Two steps down to the garage in front of the door, x 39.33 to 42.95, y 15.16 to 17.16. The mud room's old front part belongs to the garage: yard tools and shop vacuum at the kitchen's wall, then the bicycles under their shelves, the snow blower and the mower along the mud room's wall. The workbench is centered at x 35.96.

@@ -146,7 +146,7 @@ export function buildPlan(o) {
   const int1 = [
     ...(longMud ? [
       ['y', 39.25 - m, west, 0.91, LONG[0], [cased(3.33, 6.0)]], ['y', 39.25 - m, 39.33, LONG[0], 22.42],
-      ['x', BACK, BACK + 0.41, west, 55.08, [door(39.75, 42.42, 'a', -1)]], ['x', ...LONG, west, 55.08, [door(39.75, 42.75, 'a', -1)]], ['x', 21.84, 22.42, 29.83 - m, 39.33],
+      ['x', BACK, BACK + 0.41, west, 55.08, [cased(39.75, 42.42)]], ['x', ...LONG, west, 55.08, [door(39.75, 42.75, 'a', -1)]], ['x', 21.84, 22.42, 29.83 - m, 39.33],
     ] : [
     ['y', 39.25 - m, 39.67 - m, 0.91, 21.84, [cased(3.33, 6.0), cased(16.33, 19.0)]],
     ['x', BACK, BACK + STUD, 45.67, 55.08, [{ kind: 'hatch', a: HATCH[0], b: HATCH[1], s: HATCH[2], h: HATCH[3], hinge: 'a', swing: 1 }]],
