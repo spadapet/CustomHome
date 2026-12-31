@@ -457,7 +457,7 @@ grids and the tall master bath window.
   - **Steam generator** (`steamGenerator`): on the back wall of the storage closet behind the shower, 17" x 18" x 8" like MrSteam's 10 to 15 kW units, with the 12" clear at both ends and above that MrSteam asks for.
     It took the place of the closet's left shelves below 7 ft. No model is chosen, so it has no product card. At the owner's request the Appliances page lists a 10 kW MrSteam MSSUPER1R as an optional sample, outside the total. It needs 240 V, water, a drain and a way to reach it. The builder must size it for about 245 cu ft of tile and
     glass, waterproof behind all the tile with a vapor barrier, and keep the bath's exhaust fan outside the shower.
-  - **Mirror:** full length, on the toilet room's outside wall beside the closet door. The door to the closet is where the new plan draws it. The owner had asked for it centered on the wall between
+  - **Mirror:** full length, on the toilet room's outside wall beside the closet door, 3" above the baseboard, which the owner did not want it to touch. The door to the closet is where the new plan draws it. The owner had asked for it centered on the wall between
     the toilet room and the shower, which is a few inches away. The towel hook did not fit beside the door. A towel bar on the outside of the shower's half wall took its place, and the owner had it removed.
   - **No rug, and no plant on the vanity:** the owner had both removed.
   - **Window:** 3 ft wide with its sill at 3.75 ft, as drawn. The owner asked for one as tall as the bedroom's: the `bathWindow` option, on in his saved designs. The lower half is frosted either way (`frosted` on the opening).

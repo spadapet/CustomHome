@@ -1042,7 +1042,7 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
     sealed glass panel over it that tilts open. Seals on all four sides of the door.
   - The steam generator (17" x 18" x 8") is in the storage closet behind the front wall, with 12" free at both ends and above.
 - The door to the closet is at y 7.67 to 10.33, between toilet room and shower. A full length mirror hangs on the toilet
-  room's outside wall. No towel bar or hook by the shower.
+  room's outside wall, 3" above the baseboard. No towel bar or hook by the shower.
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
 guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The niche for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. Every shower has a niche set into an inside wall, 12" wide, 13" high and 3 1/2" deep, from 3.9 to 5 ft up and lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
@@ -1244,7 +1244,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Vanity | 17.35 to 19.29 | 3.99 to 11.13 | 0 to 7 | right | 7'-1" x 1'-10"; in order from the left as you face it: 12" drawers, 24" sink, 12" drawers, 24" sink, 12" drawers |
-| Mirror | 24.86 to 27.06 | 7.34 to 7.43 | 0.45 to 6.95 | front | 2'-2 1/2" wide, from 0'-5 1/2" to 6'-11 1/2" up |
+| Mirror | 24.86 to 27.06 | 7.34 to 7.43 | 0.92 to 7.42 | front | 2'-2 1/2" wide, from 0'-11" to 7'-5" up |
 | Main shower head, on the end wall | 25.31 to 26.03 | 16.14 to 17.47 | 6.57 to 6.87 | rear |  |
 | Shower handle and bottle niche | 27.29 to 27.96 | 14.7 to 17.35 | 3.09 to 5 | left |  |
 | Hand shower on a slide bar, beside the seat | 27.23 to 27.64 | 11.73 to 12.8 | 2.14 to 5.9 | left |  |
