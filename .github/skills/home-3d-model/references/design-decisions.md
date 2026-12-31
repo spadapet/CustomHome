@@ -56,6 +56,8 @@ anything under "Removed or rejected".
   a choice. Under a lower height limit the roof bends to a gentle 3:12 top. On the earlier hipped roof the owner tried
   other tops, disliked them all and asked for this one back: do not offer them again. The lot's zone and height limit are not confirmed. The rear low roofs
   have one slope. The dining room and patio share one roof, held at the patio's corner by a plain 5" post on a pad, as drawn; he had asked for the smallest possible one.
+- **Under the eaves** the wall goes right up, with no flat board. The garage side had one on each floor and the owner
+  said something was wrong with them: no other wall has one, and they stayed when the roof was hidden.
 - **Gutters:** on every straight eave, in the roof trim color, 6" on the main roof and
   5" on the low ones. They stop at the front gables, and the
   front porch has none. They hang just below the shingles, which lap over

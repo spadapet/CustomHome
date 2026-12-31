@@ -388,12 +388,6 @@ export function createHouse(materials) {
     });
     B.section('dining roof', [o.roofing, P.dz], () => diningRoof(B, P)); B.section('patio post', [P.dz], () => patioPost(B, P));
     gutters(B, P, o); rearLights(B, P, o.lightStyle); house.cameras = cameras(P); securityCameras(B, house.cameras); drawHoseBibs(B, P); meters(B);
-    // Frieze boards under the garage and wing eaves.
-    B.section('frieze', [B.sided], () => {
-      const board = B.sided ? 'dormerTrim' : 'trim';
-      B.box('f1', board, 32.9, 56.05, 46.9, 47.06, 8.45, CEIL - 0.015);
-      B.box('f2', board, 32.9, 56.06, 33.1, 33.24, 18.55, PLATE2 - 0.02);
-    });
     B.end();
     house.plan = P; list();
   };
