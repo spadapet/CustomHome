@@ -24,7 +24,7 @@ const ROOMS1 = [
 ];
 const ROOMS2 = [
   ['litMaster', 'Master bed', [[0.9, 0.9, 17, 21.6]]], ['litMasterBath', 'Master bath', [[17.3, 0.9, 27.9, 17.6]]], ['litWardrobe', 'Master closet', [[28, 0.9, 37.2, 14.4]]],
-  ['litLoft', 'Loft', [[17, 17.8, 37.2, 32.3], [11.8, 21.8, 17, 31.3]]], ['litLanding', 'Upstairs hall', [[13.2, 31.3, 22.1, 36.8], [10.8, 31.6, 12.9, 36.8]]], ['litLaundry', 'Laundry', [[37.4, 25.2, 49.7, 32.3]]], ['litMech', 'Mechanical', [[50, 27.9, 55.2, 32.3]]],
+  ['litLoft', 'Loft', [[17, 17.8, 37.2, 32.3], [11.8, 21.8, 17, 31.3]]], ['litLaundry', 'Laundry', [[37.4, 25.2, 49.7, 32.3]]], ['litMech', 'Mechanical', [[50, 27.9, 55.2, 32.3]]],
   ['litBed2', 'Bedroom 2', [[37.4, 10, 49.7, 24.9], [50, 20.4, 55.2, 27.9], [33.5, 14.6, 37.4, 17.6]]], ['litBath2', 'Bath 2', [[50, 10, 55.2, 20.4]]], ['litBed3', 'Bedroom 3', [[19.4, 38, 32.1, 51.2], [13.4, 45.8, 19.2, 51.2]]], ['litBath3', 'Bath 3', [[22.4, 32.6, 32.4, 37.8]]],
   ['litBed4', 'Bedroom 4', [[0.9, 37, 13.2, 51.2], [13.4, 40.4, 19.2, 45.7]]], ['litBath4', 'Bath 4', [[0.9, 31.6, 10.5, 36.8]]],
 ];
@@ -63,11 +63,11 @@ export const cans1 = (P) => [
   [26, 36.9], ...(P.split ? [[30.4, 37.4]] : []), [10.46, 33.1], [4, 34.4], [30.5, 31.8], // the guest room's closet, or the hall and the walk-in closet in its place, coat closet, powder room, guest toilet
   [16.6, 34], [16.6, 41.2], [14.6, 26.3], // hall
 ];
-// The second floor's, some of them with how far below the ceiling they are. The showers and closets have no other light, and the master bath's linen closet and the storage closet have none.
+// The second floor's, some of them with how far below the ceiling they are. The showers and closets have no other light, and the linen closets and the storage closet have none.
 const HIGH2 = FLOOR2 + CEIL - 0.35; // its ceiling, as a walk draws it
 export const cans2 = (P) => [
   [(STEAM.x[0] + STEAM.x[1]) / 2, (STEAM.y[0] + STEAM.y[1]) / 2, STEAM.drop / 2 + 0.02], [20.6, 16], [26.2, 4], // master bath: steam shower, tub, toilet room
-  [32.5, 4.9], [32.5, 10.4], [12.3, 34.1], // master closet, linen closet
+  [32.5, 4.9], [32.5, 10.4], // master closet
   [51.3, (P.mech + 32.25) / 2], // mechanical room, where open doors cover the walls
   [51.8, (P.bath2 + P.mech) / 2 - 0.3], [16.7, 49], [15.7, 43.2], // closets of bedrooms 2, 3 and 4
   [52.58, P.bath2 - 1.5], [24, 35.16], [8.92, 34.16], // showers of baths 2, 3 and 4
