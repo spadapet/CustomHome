@@ -17,7 +17,7 @@ export function doors(B, P, { doors: open, walk }) {
 function moving(B, P) {
   const list = [];
   for (const [n, group, base, ext, int] of [[0, 'f0', FLOOR0, P.ext0, P.int0], [1, 'f1', 0, P.ext1, P.int1], [2, 'f2', FLOOR2, P.ext2, P.int2]]) {
-    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = op; B.leaves = []; try { draw(); } finally { const spot = [...at, base + (op.kind === 'hatch' ? 0 : op.s)], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
+    const add = (id, op, at, draw) => { B.door = `door ${n}-${id}`; B.doorway = [op, at]; B.leaves = []; try { draw(); } finally { const spot = [...at, base + (op.kind === 'hatch' ? 0 : op.s)], [first, last] = B.leaves; if (op.only) list.push({ name: B.door, at: spot, leaves: [first] }, { name: `${B.door} shut`, at: spot, leaves: [last], shut: [at[0], (op.a + 3 * op.b) / 4] }); else if (first) list.push({ name: B.door, at: spot, leaves: B.leaves }); B.leaves = null; } };
     ext.forEach((w, i) => w.ops.forEach((o, j) => add(`e${i}.${j}`, o, w.side === 'N' || w.side === 'S' ? [w.f, (o.a + o.b) / 2] : [(o.a + o.b) / 2, w.f], () => outside(B, group, { ...w, ops: [o] }, base, false))));
     int.forEach(([axis, c1, c2, a, b, ops = []], i) => ops.forEach((o, j) => add(`i${i}.${j}`, o, axis === 'x' ? [(o.a + o.b) / 2, o.kind === 'hatch' ? c2 + 1.6 : (c1 + c2) / 2] : [(c1 + c2) / 2, (o.a + o.b) / 2], () => inside(B, group, [axis, c1, c2, a, b, [o]], base, false))));
     if (n === 2) { const [, c1, c2, , , [o]] = P.angled.wall; add('angled', o, turned(P.angled, [(o.a + o.b) / 2, (c1 + c2) / 2]), () => inside(B, group, P.angled.wall, base, false, P.angled)); add('steam', STEAM_DOOR, STEAM_AT, () => steamDoor(B, false)); }
@@ -66,7 +66,7 @@ function hinges(B, group, at, z, h, thick) {
 }
 
 // A panel that someone doesn't walk through, or that something stands against. While someone walks around it is a section of its own, which is not named as a door, so it is in the way.
-const shut = (B, o, draw) => (B.leaves ? B.section(`shut ${B.door}`, [o], draw) : draw());
+const shut = (B, o, draw) => (B.leaves ? B.section(`shut ${B.door}`, [o, B.doorway], draw) : draw());
 // A pocket door runs in the middle of its wall. Open, its edge still shows by half an inch. Two that pass each other run `shift` to each side of the middle, and the one at the back stays, with no `slide`.
 function sliding(B, group, axis, c1, c2, { a, b, h, slide }, base, open, shift = 0) {
   const mid = (c1 + c2) / 2 + 0.06 + shift, far = slide * (b - a - 0.04), len = b - a, put = (m, u1, u2, d1, d2, s, t) => (axis === 'x' ? B.box(group, m, a + u1, a + u2, mid + d1, mid + d2, s, t) : B.box(group, m, mid + d1, mid + d2, a + u1, a + u2, s, t));

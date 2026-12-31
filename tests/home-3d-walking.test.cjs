@@ -180,13 +180,13 @@ test('"Doors open" opens one office door flat against the wall, clear of the des
   assert.ok(!near.some(([, y]) => y > 42.3), 'the way in is not clear');
 });
 
-test('Both doors of the guest closet clear the washer and shelves, and leave a straight way from the bedroom to the bath', options, async () => {
+test("The guest closet's door clears the washer and shelves, and leaves a straight way from the bedroom to the bath", options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { openDoor }, { measure }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js'), load('measure.mjs')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true }, 45, 38);
   const { notes } = measure().rooms.find(({ name }) => name === 'Guest room closet'), machines = notes.filter(({ kind }) => kind === 'washer'), shelves = notes.filter(({ kind }) => kind === 'closet');
   assert.equal(machines.length, 1); const right = Math.max(...machines.map(({ at }) => at[0] + 0.15)), left = Math.min(...shelves.map(({ at, long }) => at[0] - long / 2));
-  for (const y of [34.46, 38.875]) { // the bath's and the bedroom's
+  for (const y of [38.875]) { // the bedroom's
     const door = house.moving.find(({ at }) => Math.abs(at[0] - 25.4) < 0.05 && Math.abs(at[1] - y) < 0.01); assert.ok(door, `no door at ${y}`);
     for (const k of [0, 0.25, 0.5, 0.75, 1]) {
       openDoor(door, k); const b = new THREE.Box3(); for (const m of door.leaves.flatMap((l) => l.meshes)) b.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix));
@@ -195,14 +195,21 @@ test('Both doors of the guest closet clear the washer and shelves, and leave a s
   }
 });
 
-test("The guest toilet's pocket door closes its doorway and slides clear of it, inside its wall", options, async () => {
+test("The pocket doors of the guest bath and its toilet close their doorways and slide clear of them, inside their walls and clear of the shower's pipes", options, async () => {
   const load = (file) => import(pathToFileURL(path.join(src, file)).href);
-  const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js'), load('doors.js')]);
-  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true }, 45, 38);
-  const [, c1, c2, from, , [{ a, b }]] = house.plan.int1.find(([axis, c]) => axis === 'y' && c === 28.58), door = house.moving.find(({ at }) => Math.abs(at[0] - (c1 + c2) / 2) < 0.01 && Math.abs(at[1] - (a + b) / 2) < 0.01); assert.ok(door);
-  const box = () => { const v = new THREE.Box3(); for (const m of door.leaves.flatMap((l) => l.meshes)) v.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return v; };
-  openDoor(door, 0); const shut = box(); assert.ok(shut.min.z + 26 < a + 0.03 && shut.max.z + 26 > b - 0.03, 'the closed door leaves a gap');
-  openDoor(door, 1); const open = box(); assert.ok(open.max.z + 26 < a + 0.05, 'the open door is in the way'); assert.ok(open.min.z + 26 > from && open.min.x + 28 > c1 && open.max.x + 28 < c2, 'the door does not fit in its wall');
+  const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  for (const guestSplit of [false, true]) {
+    house.update({ ...defaults(), guestSplit, walk: true }, 45, 38);
+    const walls = house.plan.int1.filter(([, , , , , ops = []]) => ops.some(({ kind }) => kind === 'pocket')); assert.equal(walls.length, 2);
+    for (const [axis, c1, c2, from, to, ops] of walls) {
+      const { a, b, slide } = ops.find(({ kind }) => kind === 'pocket'), k = axis === 'x' ? 0 : 1, middle = [(a + b) / 2, (c1 + c2) / 2], door = house.moving.find(({ at }) => Math.abs(at[k] - middle[0]) < 0.01 && Math.abs(at[1 - k] - middle[1]) < 0.01); assert.ok(door);
+      const box = () => { const v = new THREE.Box3(); for (const m of door.leaves.flatMap((l) => l.meshes)) v.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); const x = [v.min.x + 28, v.max.x + 28], y = [v.min.z + 26, v.max.z + 26]; return axis === 'x' ? [x, y] : [y, x]; };
+      openDoor(door, 0); const [shut] = box(); assert.ok(shut[0] < a + 0.03 && shut[1] > b - 0.03, 'the closed door leaves a gap');
+      openDoor(door, 1); const [open, across] = box(); assert.ok(slide < 0 ? open[1] < a + 0.05 : open[0] > b - 0.05, 'the open door is in the way');
+      assert.ok(open[0] > from && open[1] < to && across[0] > c1 && across[1] < c2, 'the door does not fit in its wall'); if (axis === 'x') assert.ok(open[0] > 23, "the door slides into the shower's pipes");
+    }
+  }
 });
 
 test('The steam shower is closed all around, and its door opens out far enough to walk in', options, async () => {

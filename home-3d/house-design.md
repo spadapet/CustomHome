@@ -502,7 +502,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1i10 | open doorway | y 22.25 to 25.58 | 3'-4" | 0 | 8 |  |
 | 1i10 | door | y 39.41 to 42.08 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 1i14 | pocket door | y 31.63 to 33.96 | 2'-4" | 0 | 8 | slides into the wall toward the rear end |
-| 1i15 | door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
+| 1i15 | pocket door | x 24.08 to 26.75 | 2'-8" | 0 | 8 | slides into the wall toward the right end |
 | 1i16 | door | x 24.06 to 26.71 | 2'-8" | 0 | 8 | hinge at the left end; opens toward the front |
 | 1i18 | door | y 34.67 to 37.33 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the left |
 | 1i19 | double door | x 8.46 to 12.46 | 4'-0" | 0 | 8 | opens toward the front |
@@ -564,8 +564,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 - All are 8 ft tall, except the front pair, drawn 6'-8" under an arched window. Bedrooms, Baths 2 to 4 and the master closet have
   2'-8" doors, the laundry and mechanical room 3 ft, the guest closet's two doors and the guest room's also 2'-8", the storage closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
-  doors are white with one tall recessed panel, all on hinges. The only pocket door is the guest toilet's, 2'-4" wide, and Bedroom 5's closet has two sliding panels in a 5 ft opening.
-- Closet doors open out of the closet, except as drawn at Bedrooms 3 and 4 and from the loft into the master closet. The guest closet's two doors both swing toward the front and lie flat beside the washer. The one
+  doors are white with one tall recessed panel, all on hinges. The only pocket doors are the guest bath's, 2'-8" wide, which slides to the right, away from the shower's pipes, and its toilet's, 2'-4" wide. Bedroom 5's closet has two sliding panels in a 5 ft opening.
+- Closet doors open out of the closet, except as drawn at Bedrooms 3 and 4 and from the loft into the master closet. The guest closet's door to the guest room swings toward the front and lies flat beside the washer, and the one to the bath is a pocket door. The one
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
 - The back door is one 3 ft glass door, x 11.17 to 14.17, hinged at the dining room's side. It opens out against the dining room's wall. Beside it is a three-part window, x 2.17 to 11.17, with sides that crank open.
@@ -631,13 +631,13 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: First floor, inner wall x 28.58 to 29, y 29.25 to 34.25
 - Out: First floor, pocket door at y 31.63 to 33.96 in the wall at x 28.58 to 29, z 0 to 8 (slides into the wall toward the rear end)
 - Out: First floor, inner wall x 20 to 32, y 34.25 to 34.67
-- Out: First floor, door at x 24.08 to 26.75 in the wall at y 34.25 to 34.67, z 0 to 8 (hinge at the left end; opens toward the front)
+- Out: First floor, pocket door at x 24.08 to 26.75 in the wall at y 34.25 to 34.67, z 0 to 8 (slides into the wall toward the right end)
 - Out: First floor, inner wall x 20 to 32, y 38.67 to 39.08
 - Out: First floor, door at x 24.06 to 26.71 in the wall at y 38.67 to 39.08, z 0 to 8 (hinge at the left end; opens toward the front)
 - In: First floor, inner wall x 28.58 to 29, y 29.25 to 34.42
 - In: First floor, pocket door at y 31.8 to 34.13 in the wall at x 28.58 to 29, z 0 to 8 (slides into the wall toward the rear end)
 - In: First floor, inner wall x 20 to 32, y 34.42 to 34.83
-- In: First floor, door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (hinge at the left end; opens toward the front)
+- In: First floor, pocket door at x 24.08 to 26.75 in the wall at y 34.42 to 34.83, z 0 to 8 (slides into the wall toward the right end)
 - In: First floor, inner wall x 23.34 to 23.75, y 34.83 to 39.09
 - In: First floor, open doorway at y 35.17 to 38.17 in the wall at x 23.34 to 23.75, z 0 to 8
 - In: First floor, inner wall x 20 to 23.75, y 38.66 to 39.09
@@ -2001,7 +2001,7 @@ and no notes, help text or badges.
 
 ## 25. Removed or rejected
 
-Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest toilet's; cushions on the cubby bench; library shelves and plant; entry table,
+Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest bath's and its toilet's; cushions on the cubby bench; library shelves and plant; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
 prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;

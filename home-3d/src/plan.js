@@ -163,7 +163,7 @@ export function buildPlan(o) {
     ['x', 28.84, 29.25, 20, 32],
     ['y', 23.0, 23.42, 29.25, 31.0],
     ['y', 28.58, 29.0, 29.25, guestBath, [pocket(guestBath - 2.62, guestBath - 0.29, -1)]], // the toilet's door slides behind the vanity's end; the wall is just long enough
-    ['x', guestBath, guestBath + (split ? 0.41 : 0.42), 20, 32, [door(24.08, 26.75, 'a', 1)]],
+    ['x', guestBath, guestBath + (split ? 0.41 : 0.42), 20, 32, [pocket(24.08, 26.75, 1)]], // slides to the right, because the shower's pipes are in the wall to the left
     ...(split ? [ // as first drawn: a laundry closet without a door on the left, a hall to the bath, and a walk-in closet on the right
       ['y', 23.34, 23.75, 34.83, 39.09, [cased(35.17, 38.17)]], ['x', 38.66, 39.09, 20, 23.75],
       ['y', 27.08, 27.5, 34.83, 39.09], ['x', 38.66, 39.09, 27.08, 32, [door(29.0, 31.67, 'b', 1)]],
