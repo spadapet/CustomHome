@@ -84,7 +84,7 @@ export const cans2 = (P) => [
 // The basement's. The rec room has no other ceiling lights: a grid about 7 1/2 ft apart, with the front row in the middle between the walls there, and one over the card table.
 export const cans0 = (P) => [
   ...[4.2, 11.6, 19].flatMap((y) => [4.5, 12, 19.5, 27].map((x) => [x, y])), [19.5, 26.6], [27, 26.6], [12, 35.86], [19.5, 35.86], [27, 35.86], [24.1 - P.d, P.dz - 1.25],
-  [48.3, 4.7], [52.3, 4.7], [35.8, 19.5], [42.1, 19.5, P.longMud ? CEIL0 - UNDER.z : 0], [4, 38.58], // bedroom 5's sitting area and its closet, behind the two sliding panels, and the shower
+  [48.3, 4.7], [52.3, 4.7], [35.8, 19.5], [42.1, 19.5, P.longMud ? CEIL0 - UNDER.z : 0], [4.6, 38.72], // bedroom 5's sitting area and its closet, behind the two sliding panels, and the bath's tub
 ];
 export function cannedLights(B, group, list, ceiling) {
   const ring = (m, x, y, z, pts) => B.place(group, m, lathed(pts, 28), x, y, z);

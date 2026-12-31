@@ -5,8 +5,8 @@ const HIDE = 1.15; // a sloping board is this tall, plumb, so its low edge stays
 const LAND = (9 * 7.25) / 12, STEPS = [0.9, 10.74, 21.91, 31.24]; // stair landing height, and the stairs as [x1, x2, y1, y2]
 const LOW = -LAND, DOWN = [4.36, 11.86], FOOT = 11.3, UP = 11.02; // the landing on the way down, where the sloping boards beside its two flights meet the level ones, and where the one beside the upper flight does
 
-// Tiled showers and the tub, which have no baseboard. Match these to rooms.js and basement.js.
-const CELLAR = [[0.92, 7.1, 37.1, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement shower and the unfinished room
+// Tiled showers and tubs, which have no baseboard. Match these to rooms.js and basement.js.
+const CELLAR = [[0.92, 7.1, 40.05 - 8 / 3, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement tub and the unfinished room
 const TILED = ({ bath2, guestBath }) => [
   [[20, 23, 29.25, guestBath]],
   [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, bath2 - 3, bath2]],

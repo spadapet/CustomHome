@@ -32,7 +32,7 @@ anything under "Removed or rejected".
   the right wall, the sewing table in the front corner where the bean bags were. The middle of the room stays open.
 - **Bedroom 5** has a queen bed, desk and love seat (as in the kids' rooms). As drawn, its window is on the garage side, so that the garden can be larger, and its closet
   is 13'-1" x 3'-8", all the way across the front end, with two sliding panels. The closet follows the closet rules below.
-  **Bath 5** has the shower that is drawn, where the owner once had a tub, and a high window.
+  **Bath 5** has a tub and shower in one, where a shower is drawn, and a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Epoxy floor, concrete outer walls, open joists, shelves on the long wall.
 - **Read from the marks or assumed:** the space under the stairs is a closet.
@@ -236,7 +236,7 @@ anything under "Removed or rejected".
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the
-  door trim, everywhere except the garage, tiled showers and the tub. Their top
+  door trim, everywhere except the garage, tiled showers and the tubs. Their top
   is square and flat, with no profile. A small square-edged white strip, 1/2" by
   2/3", runs along the floor instead of quarter round.
 
@@ -403,7 +403,7 @@ grids and the tall master bath window.
 - **Epoxy floors:** the owner sent a photo of a flaked epoxy floor for the garage's and the basement storage room's concrete: tan with brown, black and cream chips and a clear coat. The colors in `FLAKES` were matched to that photo's lights and darks. The steps from the garage stay plain concrete.
 - **Shower bottles** (`bottleNiche` in `pieces.js`, `NICHE` and `niche` in `plan.js`): a niche built into the wall in every shower, 12" wide, 13" high and 3 1/2" deep, lined with the counter's stone. The owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. For a while they stood on a shelf that stuck out, and she
   rejected that: it has to be inset. The loofah hangs on a hook under the niche. All of them are in inside walls, between studs; Bath 2's moved off the outside wall for that, where it would take the insulation's place.
-- **Wall tile:** in every shower and at the master tub it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
+- **Wall tile:** in every shower and at both tubs it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
 - **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
 - **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different
@@ -448,7 +448,7 @@ grids and the tall master bath window.
 - **Master suite:** queen bed under a high picture window; sofa by the stairs wall. The owner had the cabinet under the TV, the plant, the bench at the foot of the bed and the books on the nightstands removed. The TV stays on the wall.
 - **Master bath:** the owner found the old tub too long and asked for a standard size, a shower that is also a steam room, a seat that goes all the way
   across, a pull-down shower at the seat, a shower door, one hook with the hand shower by the tub instead of a towel bar, and the long mirror out of the closet.
-  - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and nothing else on it. The owner had the hand shower and its hook, the wood tray across the tub, and the bottle shelf in the wall over it removed. The basement bath has a shower.
+  - **Tub:** 60" x 32" x 19", after Kohler's Archer K-1123 drop-in. The stone goes on 10" past it as a ledge, with the faucet and nothing else on it. The owner had the hand shower and its hook, the wood tray across the tub, and the bottle shelf in the wall over it removed. The basement bath has a tub and shower in one (`alcoveTub`, the `tub` option of `shower`): a standard 60" x 32" alcove tub, which the owner asked for instead of the drawn shower. It has a short fixed glass panel, like the glass of the other showers, instead of a curtain.
   - **Steam shower** (`steam.js`, sizes in `STEAM` in `plan.js`): same footprint as before. The owner moved the seat to the glass end (it was at the end behind the tub). It is about 14 3/4" deep, against a tiled 42" half wall with the glass on top of it.
     The seat's hand shower, handle and steam control are on the closet wall beside it. The owner had the grab bar there removed. The main shower, its shelf and the steam outlet moved to the other end, behind the wall beside the tub, away from the seat and door. The owner later asked for glass instead of tile on that wall: it is now a 42" half wall like the one behind the seat, with glass to the ceiling, and the door hangs on a bronze post. The owner then had the head moved from the closet wall to the middle of the end wall; its handle stayed on the closet wall, across from the door, so that it can be turned on from outside the spray. Glass, door panel and tile all go up to the room's 9 ft ceiling; the owner turned down a lowered 8 ft one, since no bare wall may show. The tiled ceiling drops from 108" at the
     glass to 104" at the closet wall, 1" per foot, so that drips run to the wall. The owner asked for tile on the ceiling and all the way up: no drywall inside. Outside of a walk the ceiling shows only from below. The steam outlet is 9" up in the corner farthest from the seat.

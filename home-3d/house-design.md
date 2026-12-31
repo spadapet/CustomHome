@@ -714,7 +714,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **Garage steps:** down from the mud room in a recess at x 44.25 to 46.25, y 18.17 to 21.84, with 12" treads at z -0.58 and
 -1.17 and three equal risers to the garage floor. The door is at their top, in the mud room's wall, y 18.5 to 21.5.
 
-**Trim:** white 8" baseboards with a flat square top, everywhere but in the garage, tiled showers and at the tub, with a small square
+**Trim:** white 8" baseboards with a flat square top, everywhere but in the garage, tiled showers and at the tubs, with a small square
 strip (1/2" by 2/3") at the floor. Along the stairs' walls the boards slope with the steps, in line with the level ones at both ends. They reach an inch below the steps' inner corners, so no wall shows between. On the open side
 upstairs they stop at the rail, and the wall above the stairs is plain from floor to floor. White casing around doors and windows.
 
@@ -1007,7 +1007,7 @@ Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
 master closet, and one in every shower, over the master tub, and in the master toilet room, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`. Both linen closets and the storage closet off the loft have no light.
 
 **Lights in the basement**, a first try as well. The rec room has only canned lights on its ceiling, 18: x 4.5, 12, 19.5 and 27 at y 4.2, 11.6 and 19; (19.5, 26.6), (27, 26.6); (12, 35.86), (19.5, 35.86), (27, 35.86), midway between the walls in front of and behind them; and one over the card table. Its table lamps stay, and
-it has no wall lamps, also none beside the haircut mirror. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
+it has no wall lamps, also none beside the haircut mirror. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: over Bath 5's tub (4.6, 38.72) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
 where the ceiling slopes, and one on the left wall over the lower stair landing, at y 26.52, 5'-9" above it. The storage room has three bare bulbs of 1500 lumens on porcelain holders under the joists, in one row along the middle of the open floor between the rear wall and the shelves: x 5.6, 16.27 and 26.93 at y 44.9. The main duct runs in front of them, y 47.2 to 48.6.
 
 **Lights in the garage:** four flat lights on the ceiling, 4 ft long, 5" wide and 2" high, with about 2500 lumens each, 2700 K. Middles (x, y): (44.46, 30) and (44.46, 41.5) between the cars, both front to back;
@@ -1046,7 +1046,8 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
 guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The niche for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. Every shower has a niche set into an inside wall, 12" wide, 13" high and 3 1/2" deep, from 3.9 to 5 ft up and lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
-upstairs are 3 by 5 ft with one glass side; the basement bath has a tiled one across its left end, x 0.92 to 7.1 and y 37.1 to 40.05, with glass on its rear side.
+upstairs are 3 by 5 ft with one glass side; the basement bath has a tub and shower in one instead, across its front end, x 0.92 to 7.1 and y 37.38 to 40.05: a standard white 60" x 32" x 19" alcove tub against
+the right wall, with the drain, spout, handle at 3.2 ft, shower head and hand shower at that end, and a tiled ledge with a stone top in the 14" left over at the other end. A fixed glass panel 30" long stands on the rim from the right wall, up to 6.9 ft; the rest is open to climb in. Its niche is in the long wall behind the tub, at x 5.2.
 The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
@@ -1072,7 +1073,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - **Sewing table** 4.1 by 2 ft at y 37.9, with a pegboard above, a chair and a dress form. **Haircut station** at y 30: mirror 2.5 ft wide, a
   shelf 3.9 ft wide under it, barber chair 3 ft from the wall.
 - **Bedroom 5:** queen bed against the rear wall at x 40.3, desk and love seat by the window on the garage side, closet 13'-1" x 3'-8" across the front end, y 18.17 to 21.83, with two sliding panels at x 36.75 to 41.75.
-- **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, shower, vanity with the sink off to one side.
+- **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, tub and shower in one, vanity with the sink off to one side.
 - **Storage and furnace room:** flaked epoxy on the concrete floor, bare concrete outer walls, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
   outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
   large duct crosses at y 47.9.
@@ -1470,7 +1471,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 1.64 to 3.16 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
-| Shower | 0.92 to 7.4 | 37.1 to 40.05 | 0 to 9 |  | 6'-2" x 2'-11 1/2"; glass: rear; tile: left, right, front; head at 7.1, 38.58 |
+| Tub and shower in one | 0.92 to 7.1 | 37.37 to 40.35 | 0 to 9 |  | 6'-2" x 2'-8"; tub 60" x 32" x 19" at the end with the head, then a ledge 14 1/4" long; glass: 30" on the tub's rim from the head's wall; tile: left, right, front; head at 7.1, 38.72; bottle niche at 5.2, 40.05 |
 | Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
 
 **Closet under the stairs**
@@ -1984,7 +1985,7 @@ and no notes, help text or badges.
 - The speed oven is the only microwave.
 - Closets only as the builder can make them: white panels, fixed shelves, rods. No closet drawers.
 - Dresses in the kids' closets hang within reach. High shelves out of reach stay empty.
-- Wall tile up to the ceiling in every shower and at the tub, and shower heads in the middle of their wall.
+- Wall tile up to the ceiling in every shower and at the tubs, and shower heads in the middle of their wall.
 - No bare wall inside the steam shower: tile and glass to the ceiling, a tiled sloped ceiling, a sealed door that opens out.
 - Vegetables, not flowers. Paver corners are square. A paver strip inside the fence for mowing.
 - No hose or cans in sight of the street. No gas grill or gas heater under a roof.

@@ -110,7 +110,7 @@ function bedroom(B, F, { longMud }, o) {
     F.closet(40.37, 21.83, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { d: WALK_IN, reach: REACH, seed: 103 }); F.closet(44.775, 21.83, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); // the last one fits below the garage steps
   });
   B.section('bath 5', [o.hardware], () => {
-    F.toilet(2.4, 31.66, FRONT); F.vanity(5.52, 31.66, FRONT, 3.14, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); F.shower(0.92, 7.1, 37.1, 40.05, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [7.1, 38.58, LEFT] }); F.towelHook(spot(0.92, 35.3, RIGHT), 0, 5);
+    F.toilet(2.4, 31.66, FRONT); F.vanity(5.52, 31.66, FRONT, 3.14, 1.75, [['sink', 24], ['drawers', 12]], { wall: 1 }); F.shower(0.92, 7.1, 40.05 - 8 / 3, 40.05, { tub: 2.5, tiled: ['N', 'S', 'W'], head: [7.1, 40.05 - 4 / 3, LEFT], bottles: [5.2, 40.05, REAR] }); F.towelHook(spot(0.92, 35.3, RIGHT), 0, 5);
   });
 }
 

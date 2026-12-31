@@ -351,11 +351,23 @@ export function pieces(B, G, base, style) {
     if (mid === undefined) return put(a, b, z1, z2); const p = mid - NICHE.w / 2, q = mid + NICHE.w / 2, low = base + NICHE.low, high = base + NICHE.high;
     for (const r of [[a, p, z1, z2], [q, b, z1, z2], [p, q, z1, low], [p, q, high, z2]]) if (r[1] - r[0] > 1e-3) put(...r);
   }
-  // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to]. `seat` is a built-in bench, [x1, x2, y1, y2], tiled with a stone top, 18" high. `controls` is where the hand shower is when it isn't beside the head, with the handle to its right, and `bottles` where the niche for them is when that isn't beside the head.
-  function shower(x1, x2, y1, y2, { glass, tiled, head, seat, controls, bottles }) {
+  // Standard alcove tub, 60" x 32" and 19" high, with its drain at the wall behind `s` and its open side toward -u. A tiled ledge with a stone top fills what is left of the alcove, up to `end`. The rim and basin are one skin through rounded rectangles, each [half its width, start, end, corner, height].
+  function alcoveTub(s, end) {
+    const e = 4 / 3, l = 5, h = 19 / 12, m = 'porcelain', n = 7, rings = [[e, 0, l, 0.03, h - 0.1], [e, 0, l, 0.03, h - 0.03], [e - 0.01, 0.01, l - 0.01, 0.03, h - 0.008], [e - 0.03, 0.03, l - 0.03, 0.03, h], [1.1, 0.32, 4.72, 0.4, h], [1.085, 0.335, 4.705, 0.4, h - 0.008], [1.072, 0.348, 4.692, 0.39, h - 0.04], [1.02, 0.42, 4.45, 0.36, 1], [0.95, 0.48, 4.15, 0.34, 0.55], [0.88, 0.55, 4, 0.32, 0.4], [0.78, 0.68, 3.85, 0.28, 0.35]];
+    const points = rings.flatMap(([a, v1, v2, r, z]) => [[a - r, v2 - r], [r - a, v2 - r], [r - a, v1 + r], [a - r, v1 + r]].flatMap(([u, v], k) => Array.from({ length: n }, (_, i) => { const t = (k + i / (n - 1)) * Math.PI / 2; return [u + r * Math.cos(t), z, v + r * Math.sin(t)]; }))), c = n * 4, last = (rings.length - 1) * c, faces = [];
+    for (let i = 0; i < c; i++) { const j = (i + 1) % c; for (let k = 0; k < last; k += c) faces.push(k + i, k + c + i, k + j, k + j, k + c + i, k + c + j); faces.push(points.length, last + j, last + i); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...points, [0, 0.345, 2.2]].flat(), 3)); g.setIndex(faces); s.put(m, g, 0, 0, 0);
+    s.box(m, 0.04 - e, 0.1 - e, 0.01, l - 0.01, 0, h - 0.06); s.round(m, 0.015 - e, 0.06 - e, 0.3, l - 0.3, 0.2, h - 0.26, 0.02); // the apron
+    s.rod('bronze', 0, 1, 0.34, 0.362, 0.09); s.beam('bronze', [0, 0.36, 1.15], [0, 0.425, 1.15], 0.2); // drain and overflow
+    s.box('wallTile', 0.02 - e, e, l, end, 0, h + 0.01); s.box('quartz', -e - 0.01, e, l - 0.02, end, h + 0.01, h + 0.11);
+    const z = 2.15, [a, b] = [s.X(0, 0), s.X(-1, 0)]; s.beam('bronze', [0, 0.03, z], [0, 0.05, z], 0.24); s.beam('bronze', [0, 0.03, z], [0, 0.52, z], 0.13); s.rod('bronze', 0, 0.46, z - 0.12, z, 0.05); s.rod('bronze', 0, 0.44, z + 0.06, z + 0.13, 0.02);
+    B.use({ kind: 'sink', at: s.X(0, 0.46), z: s.up(z - 0.12), low: s.up(0.35), out: [b[0] - a[0], b[1] - a[1]] });
+  }
+  // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to]. `seat` is a built-in bench, [x1, x2, y1, y2], tiled with a stone top, 18" high. `controls` is where the hand shower is when it isn't beside the head, with the handle to its right, and `bottles` where the niche for them is when that isn't beside the head. `tub` is how far a glass panel reaches from the head's wall along the rim of a tub under the shower, which takes the place of the floor and the other glass.
+  function shower(x1, x2, y1, y2, { glass = [], tiled, head, seat, controls, bottles, tub }) {
     const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w) => [m, x1, x1 + w, a, b], S: (a, b, m, w) => [m, x2 - w, x2, a, b], E: (a, b, m, w) => [m, a, b, y1, y1 + w], W: (a, b, m, w) => [m, a, b, y2 - w, y2] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
     B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: seat && [seat[1] - seat[0], seat[3] - seat[2]] });
-    S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); const [nx, ny, way] = bottles ?? [...spot(...head).X(-0.9, 0), head[2]], hole = { [FRONT]: 'E', [REAR]: 'W', [RIGHT]: 'N', [LEFT]: 'S' }[way];
+    if (!tub) S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); const [nx, ny, way] = bottles ?? [...spot(...head).X(-0.9, 0), head[2]], hole = { [FRONT]: 'E', [REAR]: 'W', [RIGHT]: 'N', [LEFT]: 'S' }[way];
     for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); tiledWall((c, d, s, u) => S.box(...side[q](c, d, 'wallTile', 0.03), s, u), a ?? p0, b ?? p1, z, z + CEIL, q === hole ? ('NS'.includes(q) ? ny : nx) : undefined); } // tile goes all the way up
     for (const k of glass) {
       const [q, a0, b0] = [].concat(k), [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1; S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, z + 0.26); S.box(...side[q](a, b, 'showerGlass', t), z + 0.26, z + h); S.box(...side[q](a, b, 'bronze', 0.07), z + h, z + h + 0.08);
@@ -363,7 +375,11 @@ export function pieces(B, G, base, style) {
     }
     if (seat) { const [a, b, c, d] = seat, lip = 0.03; S.box('wallTile', a, b, c, d, z + 0.05, z + 1.42); S.box('quartz', a > x1 ? a - lip : a, b < x2 ? b + lip : b, c > y1 ? c - lip : c, d < y2 ? d + lip : d, z + 1.42, z + 1.5); }
     const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24);
-    if (controls) { const c = spot(...controls); seatShower(c, 2.9, 5.9, 4.45); valve(c, -0.65, 3.5); } else { valve(s, 0, 3.9); s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); }
+    if (tub) {
+      const u = -1.21, k = 19 / 12, bar = (v1, v2, z1, z2) => s.box('bronze', u - 0.035, u + 0.035, v1, v2, z1, z2); alcoveTub(s, x2 - x1);
+      s.box('showerGlass', u - t / 2, u + t / 2, 0.03, tub, k, h); bar(0.03, tub, h, h + 0.08); bar(0.03, tub, k, k + 0.03); for (const v of [0.03, tub - 0.06]) bar(v, v + 0.06, k + 0.03, h);
+    }
+    if (controls) { const c = spot(...controls); seatShower(c, 2.9, 5.9, 4.45); valve(c, -0.65, 3.5); } else { valve(s, 0, tub ? 3.2 : 3.9); s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); }
     bottleNiche(spot(nx, ny, way), 0);
   }
   // The body of one front loader, from `z1` to `z2`, and its round door of radius `r` with the middle at `c`. `rings` are its front, each [material, points of radius and depth from the outside in]. `inset` is how far in from the door's edge it turns.
