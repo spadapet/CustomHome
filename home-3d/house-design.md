@@ -939,7 +939,8 @@ covers the walls of the kitchen from counter to ceiling.
 **Pantry:** white shelves 1.6 ft deep along the whole wall across from the counter, x 39.19 to 55.06, y 7.06 to 8.67, in six bays. The wall behind them is one straight line, y 8.67, shared with the garage and the mud room.
 From the outside wall: two bays of 31", one of 39" at the grocery door, two of 22", and one for cleaning at the kitchen's end.
 
-- Shelves at 0.2, 1.75, 3.05, 4.2, 5.35, 6.5 and 7.5 ft; the highest stays empty.
+- Shelves at 0.2, 2.2, 3.05, 4.2, 5.35, 6.5 and 7.5 ft; the highest stays empty.
+- Under the 2.2 ft shelf is 23" of height, for a 25 lb bag of rice standing up (13" x 19") and for two square 22 quart containers of flour and rice (11 1/4" x 12 1/4" x 15 3/4") with room to open their lids. In the bay after the grocery door the lowest shelf is at 0.95 ft instead, with bottles on it, and the floor under it is open for an IKEA BOLMEN plastic step stool (17 3/8" x 13 3/4" x 9 7/8"), which stands 1" out past the shelves.
 - The bay at the grocery door is open to the floor, 3.05 ft high, so groceries can be put down there. The bay at the outside wall is open below 3.05 ft for the robot vacuum's dock (15" x 18.7" x 19.2").
 - The last bay, 3.3 ft wide, is open below 5.22 ft for an upright vacuum, a wet mop and a corn broom on a clip, side by side with about 1 1/4" between them and room to lift them out.
 

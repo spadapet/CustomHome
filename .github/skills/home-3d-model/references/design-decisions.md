@@ -385,6 +385,7 @@ grids and the tall master bath window.
   floor over Bedroom 5's closet (`UNDER` in `plan.js`), which costs headroom there and needs a structural slab and fire separation. Tell him that whenever it comes up.
 - **Pantry:** white shelves along the whole wall across from the counter, in six bays. The drawings have a small door for groceries from the garage in that wall ("Costco door"), 2'-6" above the pantry's floor. The owner had it moved down to that floor, about 1'-11" above the garage's, so that groceries can be put on the pantry floor. One bay is as wide as its
   trim and open below 3 ft. Keep that floor clear: no shelf, crate or toe kick in front of the door.
+  The owner buys rice in 25 lb bags and asked for room at the bottom for big containers of rice and flour, and for IKEA's plastic step stool. A 25 lb container is 16" to 17" tall and the lowest shelves had only 17 3/4", so they have 23" now, and the stool goes on the floor under a low shelf of bottles (`LOW` in `pantry.js`).
 - **Bathroom vanities:** the owner wants drawers in every one, and the trash can under the sink, never out in the room.
   Each has an
   8 quart can on the inside of a sink door (after Rev-A-Shelf 4SOWC-8-1). It shows when the door is opened on a walk.
