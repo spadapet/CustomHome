@@ -996,7 +996,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 beside mirrors, windows and beds, the only small brass wall lamp is over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
 Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (33, 6.67), (35.2, 6.67), (33, 11.17), (35.2, 11.17), (33, 15.67), (35.2, 15.67), centered between the island and the cooktop wall's counter, and on the cooktop, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9), which is the hall to the bath with `guestSplit`, where the walk-in closet has its own (30.4, 37.4); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
-hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
+hall (16.6, 34), (16.6, 41.2), (16.6, 26.3), in one line. None in the dining room.
 
 **One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands and desks stay, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
 library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), and Bedroom 4 (7, 44.1). The largest two, the master bedroom at (8.9, 11.2) and Bedroom 5 at (38.95, 9.4), have it 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
