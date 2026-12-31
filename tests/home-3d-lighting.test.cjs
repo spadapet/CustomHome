@@ -78,18 +78,16 @@ test('Every glow lies on a surface of its own floor, and none hangs in the air',
   }
 });
 
-test('Christmas lights follow the roofs with any dormers, and are not lamps', options, async () => {
+test('Christmas lights follow the lower roofs, leave out the upper one, and are not lamps', options, async () => {
   const { createHouse, defaults } = await load('house.js'), { strings, outlets } = await load('christmas.js'), { CX, CY } = await load('builder.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new MeshBasicMaterial()) })), named = n => Object.values(house.groups).flatMap(g => g.children).filter(m => m.name.startsWith(n + ':'));
   for (const [chosen, ...angles] of [[{}, 53, 38], [{}, 25, 38, 60], [{ noDormers: true, deck: true }, 53, 34]]) {
     const o = { ...defaults(), ...chosen }; house.update(o, ...angles); const lamps = JSON.stringify(house.lights); assert.equal(named('christmas lights').length, 0);
     house.update({ ...o, christmas: true }, ...angles); assert.equal(JSON.stringify(house.lights), lamps, 'they add no lamps');
-    const cords = named('christmas lights').filter(m => m.name.endsWith('xmasCord')), roofs = ['roof', 'gutters', 'porch', 'garage roof', 'dining roof'].flatMap(n => named(n)).map(m => m.geometry.attributes.position.array);
+    const cords = named('christmas lights').filter(m => m.name.endsWith('xmasCord')), roofs = ['gutters', 'porch', 'garage roof', 'dining roof'].flatMap(n => named(n)).map(m => m.geometry.attributes.position.array);
     const near = ([x, y, z]) => Math.min(...roofs.map(p => { let d = Infinity; for (let i = 0; i < p.length; i += 3) d = Math.min(d, Math.hypot(p[i] - x + CX, p[i + 1] - z, p[i + 2] - y + CY)); return d; }));
-    // The gables in use are the ones whose peaks the cords pass.
-    const gables = ['bay4', 'bay3', 'bay5'].map((k, i) => ({ bay: house.plan[k], edge: i < 2 ? 53.51 : 34.17, slope: Math.tan(((i < 2 ? angles[0] : angles[2] ?? angles[0]) * Math.PI) / 180) })).filter(() => !chosen.noDormers);
-    for (const [, run] of strings(house.plan, gables)) for (const p of run) assert.ok(near(p) < 0.6, `a string is off the roof at ${p.map(v => v.toFixed(1))}`);
-    const top = Math.max(...cords.map(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox.max.y; })), peak = Math.max(...strings(house.plan, gables).flatMap(([, run]) => run.map(p => p[2]))); assert.ok(Math.abs(top - peak) < 0.05, 'the cords reach the top of the highest gable');
-    for (const [, , end] of outlets(house.plan)) assert.ok(strings(house.plan, gables).some(([, run]) => run.slice(1).some((b, i) => { const a = run[i], v = b.map((k, j) => k - a[j]), l2 = v.reduce((s, k) => s + k * k, 0), t = Math.max(0, Math.min(1, v.reduce((s, k, j) => s + k * (end[j] - a[j]), 0) / l2)); return Math.hypot(...a.map((k, j) => k + v[j] * t - end[j])) < 0.1; })), 'each outlet\'s cord meets a string');
+    for (const [, run] of strings(house.plan)) for (const p of run) assert.ok(near(p) < 0.6, `a string is off the roof at ${p.map(v => v.toFixed(1))}`);
+    const top = Math.max(...cords.map(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox.max.y; })); assert.ok(top < 13, `a string is ${top} ft up, on the upper roof`);
+    for (const [, , end] of outlets(house.plan)) assert.ok(strings(house.plan).some(([, run]) => run.slice(1).some((b, i) => { const a = run[i], v = b.map((k, j) => k - a[j]), l2 = v.reduce((s, k) => s + k * k, 0), t = Math.max(0, Math.min(1, v.reduce((s, k, j) => s + k * (end[j] - a[j]), 0) / l2)); return Math.hypot(...a.map((k, j) => k + v[j] * t - end[j])) < 0.1; })), 'each outlet\'s cord meets a string');
   }
 });

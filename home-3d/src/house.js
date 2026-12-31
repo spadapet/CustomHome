@@ -372,7 +372,7 @@ export function createHouse(materials) {
     B.section('canned lights 0', [P.d, P.dz, P.longMud], () => cannedLights0(B, P)); B.section('canned lights', [P.longMud, P.split], () => cannedLights1(B, P)); B.section('garage lights', [P.longMud], () => stripLights(B, P)); B.section('canned lights 2', [P.bath2, P.mech, P.steam], () => cannedLights2(B, P)); vehicles(B, P.garage);
     B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch, entryDoor(P).a], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => B.item('rack', () => firewood(B))); B.section('ball locker', [], () => B.item('locker', () => ballLocker(B))); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
 
-    house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle); if (o.christmas) christmasLights(B, P, B.gables);
+    house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle); if (o.christmas) christmasLights(B, P);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {
       porch(B, size);
       // Fireplace bump-out on the left wall.

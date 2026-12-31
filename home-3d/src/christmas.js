@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { toWorld } from './builder.js';
-import { CEIL, GRADE, HEEL, PLATE2, SHRUBS, lump } from './plan.js';
-import { EAVE, OVER, archEdge } from './roofs.js';
+import { CEIL, GRADE, HEEL, SHRUBS, lump } from './plan.js';
+import { archEdge } from './roofs.js';
 
 // Strings of colored bulbs for Christmas, with the outlets that feed them. They are for looks: they aren't lamps, and the lighting test leaves them out.
 const COLORS = ['#ff2a1f', '#1fd44a', '#2f6bff', '#ffb01f', '#c04bff'], SOCKET = '#123d1d', CORD = 0.022;
@@ -35,14 +35,10 @@ export function christmasMaterials() {
   };
 }
 
-// The runs along the roofs, each as [group, points]. They follow the gutters' front edges and the front gables. `gables` comes from `roof`.
-export function strings({ d, dz, push, over }, gables) {
-  const low = CEIL + HEEL - 0.1, lip = 0.43, top = EAVE - 0.05;
-  const front = (x1, x2, y, list) => [[x1, y, top], ...list.toSorted((a, b) => a.bay[0] - b.bay[0]).flatMap(({ bay: [p, q], edge, slope }) => {
-    const m = (p + q) / 2, half = (q - p) / 2 + OVER, e = edge + 0.03, foot = EAVE + 0.02; return [[m - half, y, top], [m - half, e, foot], [m, e, foot + half * slope], [m + half, e, foot], [m + half, y, top]];
-  }), [x2, y, top]];
+// The runs along the roofs, each as [group, points]. They follow the front edges of the gutters. Only the first floor's roofs have them, since the owner can't reach the upper one.
+export function strings({ d, dz, push, over }) {
+  const low = CEIL + HEEL - 0.1, lip = 0.43;
   return [
-    ['roof', front(-0.5, 33.42, 53.19 + 0.52, gables.filter((g) => g.edge > 50))], ['roof', front(32.94, 56.5, 33.85 + 0.52, gables.filter((g) => g.edge < 50))],
     ['roofLow', archEdge().map(([x, z]) => [x, 57.05, z + 0.01])], ['roofLow', [[32.94, over.edge + 0.02 + lip, low], [56.51, over.edge + 0.02 + lip, low]]],
     ['roofLow', [[-1.05 - lip, -0.02, low], [-1.05 - lip, dz - 6.02 - lip, low], [33 - d + lip, dz - 6.02 - lip, low], [33 - d + lip, -0.02, low]]],
     ['roofLow', [[37.97, -1.02 - lip, low], [56.49 + lip, -1.02 - lip, low], [56.49 + lip, 11.12 - push, low]]],
@@ -52,14 +48,13 @@ export function strings({ d, dz, push, over }, gables) {
 // Where they are plugged in: under the eaves at each run, as [group, the outlet, where its cord meets the string], so that no cord hangs down a wall; and low on the porch's
 // base on both sides of the steps, so that none crosses them.
 export const outlets = ({ dz, over }) => [
-  ['roof', [16.58, 52.85, PLATE2 - 0.04], [16.58, 53.73, EAVE - 0.05]], ['roof', [35.3, 33.5, PLATE2 - 0.04], [35.3, 34.39, EAVE - 0.05]],
   ['roofLow', [21.6, 56.76, CEIL - 0.04], [21.6, 57.06, CEIL + HEEL]], ['roofLow', [44.6, over.edge - 0.45, CEIL - 0.04], [44.6, over.edge + 0.46, CEIL + HEEL - 0.1]],
   ['roofLow', [17.5, dz - 5.5, CEIL - 0.04], [17.5, dz - 6.46, CEIL + HEEL - 0.1]], ['roofLow', [38.7, -0.55, CEIL - 0.04], [38.7, -1.46, CEIL + HEEL - 0.1]],
 ];
 const BASE = [[11.5, 10.2], [21.66, 23]]; // each low outlet, and the shrub beside it
 
-export function christmasLights(B, P, gables) {
-  B.section('christmas lights', [P.d, P.dz, P.push, P.over.edge, gables.map(({ bay, edge, slope }) => [bay, edge, slope])], () => {
+export function christmasLights(B, P) {
+  B.section('christmas lights', [P.d, P.dz, P.push, P.over.edge], () => {
     let n = 0;
     const paint = (g, group, mat, uv) => { B.add(group, mat, g); const l = B.last(group, mat); for (let i = 0; i < l.count; i++) l.uv.set(uv(i, l.position), i * 2); };
     const glow = (group, at, c, r) => B.decal(group, 'xmasGlow', [[0, -r], [2, -r], [2, r], [0, r]].map(([u, v]) => ({ p: at, uv: [u + 4 * c, v] })));
@@ -69,7 +64,7 @@ export function christmasLights(B, P, gables) {
       paint(bulb.clone().applyQuaternion(turn).translate(w.x, w.y, w.z), group, 'xmasBulb', (i, p) => [x, (p[i * 3] - w.x) * o.x + (p[i * 3 + 1] - w.y) * o.y + (p[i * 3 + 2] - w.z) * o.z < 0.08 ? 0.25 : 0.75]);
       const e = o.multiplyScalar(0.15); glow(group, [at[0] + e.x, at[1] + e.z, at[2] + e.y], c, 0.42);
     };
-    for (const [group, path] of strings(P, gables)) {
+    for (const [group, path] of strings(P)) {
       let left = EVERY / 2;
       for (let i = 1; i < path.length; i++) {
         const a = path[i - 1], b = path[i], v = b.map((k, j) => k - a[j]), long = Math.hypot(...v), u = v.map((k) => k / long); if (long < 0.01) continue; B.wire(group, 'xmasCord', a, b, CORD);
