@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, PORCH_SEATS, officeMoved } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, GUEST_SHOWER, PORCH_SEATS, officeMoved } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { drum } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
@@ -114,7 +114,7 @@ function first(B, F, P, o) {
   });
 
   B.section('guest room', [o.appliances, P.split], () => {
-    const bath = P.guestBath; F.shower(20, 23, 29.25, bath, { glass: [['S', 31, bath]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, bath, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
+    const bath = P.guestBath; F.shower(20, 23, 29.25, bath, { glass: [['S', 31, bath, GUEST_SHOWER.door]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, bath, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
     F.washTower(20 + 4 / 12, P.split ? 36.745 : 36.7, RIGHT, { open: o.appliances, name: 'washTower' }); // 4" behind it for the hoses and the dryer's duct, as LG asks
     // The closet's shelves are on its right and front walls, clear of both doors, or on the left and rear walls of the separate one.
     if (P.split) { F.closet(30.865, 34.83, FRONT, [[2, 'combo']], { d: WALK_IN, seed: 21 }); F.closetCorner(27.5, 34.83, RIGHT, FRONT, [3.82, 2.24], { d: WALK_IN, kind: 'dresses', seed: 22, end: true }); }

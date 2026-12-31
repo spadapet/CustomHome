@@ -421,6 +421,21 @@ test('The steam shower is closed all around, and its door opens out far enough t
   assert.ok(wall([x1 + 1, y1 + 0.8], [0, -1, 0], 1.5) && wall([x1 + 1, y1 + 0.8], [-1, 0, 0], 1.5));
 });
 
+test("The guest shower's glass door closes its doorway and opens clear of the vanity and the bath's own door", options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { openDoor }, { GUEST_SHOWER: { x, door: [a, b] } }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('doors.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  for (const guestSplit of [false, true]) {
+    house.update({ ...defaults(), guestSplit, walk: true }, 45, 38); const solid = new Solid(), middle = (a + b) / 2; solid.build(house.groups);
+    for (let at = x - 1.5; at < x + 2; at += 0.1) assert.ok(solid.free(at, middle, solid.floor(at, middle, 0)), `the way in is blocked at ${at.toFixed(1)}`);
+    const door = house.moving.find((d) => d.name === 'door 1-guest shower'), box = (t) => { openDoor(door, t); const v = new THREE.Box3(); for (const m of door.leaves[0].meshes) v.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return [v.min.x + 28, v.max.x + 28, v.min.z + 26, v.max.z + 26]; };
+    const shut = box(0); assert.ok(shut[2] < a + 0.03 && shut[3] > b - 0.03, 'the closed door leaves a gap');
+    const vanity = 29.25 + 1.85 + 0.16, entry = house.plan.guestBath; // the front of its pulls
+    for (const t of [0.25, 0.5, 0.75, 1]) { const v = box(t); assert.ok(v[2] > vanity && v[3] < entry - 0.2, `the door hits something at ${t}: ${v}`); }
+    const open = box(1); assert.ok(open[1] > x + 2 && open[3] < a + 0.25, 'the open door is in the way');
+  }
+});
+
 test('The shorter master shower leaves its own door free and centers the closet door in the wider way', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);

@@ -11,6 +11,7 @@ export const CEIL = 9;
 export const STEAM = { x: [23.67, 27.67], y: [11, 17.5], tub: 14.7, thick: 0.35, door: [12.6, 14.65], seat: 12.6, half: [0.375, 3.5], outlet: 24.3, doorTop: 8, high: CEIL };
 // The same shower 6" shorter, for a wider way to the closet. Its door stays, so the seat's corner beside the door is cut back to the door's edge. `cut` is how far along the seat that goes.
 const SHORT_STEAM = { ...STEAM, y: [11.5, 17.5], seat: 13.1, cut: 0.85 };
+export const GUEST_SHOWER = { x: 23, door: [31.5, 33.85], curb: 0.2, top: 6.9 }; // the glass side of the guest bath's shower: its door, hinged at the rear end, where it clears the vanity and doesn't stand in front of the bath's door
 export const PLATE2 = FLOOR2 + CEIL;
 export const HEEL = 0.51; // how far a roof's face is above the wall's top at the edge of its eaves
 export const FLOOR0 = -FLOOR2; // the basement stairs have as many steps as the ones going up
