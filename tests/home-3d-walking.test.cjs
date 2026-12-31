@@ -225,6 +225,17 @@ test("The guest laundry's double doors clear the washer behind them and the hall
   }
 });
 
+test("The kids study's glass pocket doors meet in the middle, and slide clear of the doorway inside its wall", options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { openDoor }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('doors.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), studyDoors: true, walk: true }, 45, 38);
+  const [, c1, c2, from, to, [{ a, b }]] = house.plan.int1.find(([, , , , , ops = []]) => ops.some(({ kind }) => kind === 'pockets')), door = house.moving.find(({ at }) => Math.abs(at[0] - (a + b) / 2) < 0.01 && Math.abs(at[1] - (c1 + c2) / 2) < 0.01);
+  const boxes = (t) => { openDoor(door, t); return door.leaves.map((l) => { const v = new THREE.Box3(); for (const m of l.meshes) v.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); return [v.min.x + 28, v.max.x + 28, v.min.z + 26, v.max.z + 26]; }); };
+  const [left, right] = boxes(0); assert.ok(left[0] < a + 0.03 && right[1] > b - 0.03 && right[0] - left[1] < 0.03 && right[0] > left[1], 'the closed doors leave a gap or overlap');
+  const [l, r] = boxes(1); assert.ok(l[1] < a + 0.05 && r[0] > b - 0.05, 'the open doors are in the way');
+  assert.ok(l[0] > from + 0.42 && r[1] < to - 0.42 && [l, r].every(([, , p, q]) => p > c1 && q < c2), 'the doors do not fit in their wall between the walls at its ends');
+});
+
 test('The steam shower is closed all around, and its door opens out far enough to walk in', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { openDoor }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('doors.js'), load('plan.js')]);

@@ -49,7 +49,9 @@ function opening(o, along, lo, hi, out, floor0) {
   const floor = box(a, b, lo, hi, out ? PAPER : floor0((a + b) / 2, lo, hi, along)), jambs = [a, b].map((u) => line(...at(u, lo), ...at(u, hi), INK)).join('');
   if (kind === 'garage') return box(a, b, lo, hi, BARE) + box(a, b, mid - 0.1, mid + 0.1, PAPER, { stroke: LINE });
   if (kind === 'cased') return floor + [lo, hi].map((v) => line(...at(a, v), ...at(b, v), FAINT, { 'stroke-dasharray': '5 4' })).join('');
-  if (kind === 'pocket') { const [p, q] = o.slide < 0 ? [a - long + 0.1, a + long * 0.3] : [b - long * 0.3, b + long - 0.1]; return floor + jambs + box(p, q, mid - 0.07, mid + 0.07, PAPER, { stroke: INK, 'stroke-width': 0.8 }); }
+  const pocket = (a, b, slide, l = b - a) => { const [p, q] = slide < 0 ? [a - l + 0.1, a + l * 0.3] : [b - l * 0.3, b + l - 0.1]; return box(p, q, mid - 0.07, mid + 0.07, PAPER, { stroke: INK, 'stroke-width': 0.8 }); };
+  if (kind === 'pocket') return floor + jambs + pocket(a, b, o.slide);
+  if (kind === 'pockets') return floor + jambs + pocket(a, (a + b) / 2, -1) + pocket((a + b) / 2, b, 1);
   if (kind === 'bypass') { const m = (a + b) / 2; return floor + jambs + box(a, m + 0.1, mid - 0.13, mid - 0.01, PAPER, { stroke: INK, 'stroke-width': 0.8 }) + box(m - 0.1, b, mid + 0.01, mid + 0.13, PAPER, { stroke: INK, 'stroke-width': 0.8 }); }
   if (kind === 'hatch') return box(a, b, lo, hi, PAPER) + jambs + line(...at(a, mid), ...at(b, mid), INK, { 'stroke-dasharray': '4 3' }); // a pass-through above the floor
   if (kind === 'entry') { const m = (a + b) / 2, side = 0.35, back = -out; return floor + jambs + swing(a + side, m, back, lo) + swing(b - side, m, back, lo); }

@@ -68,11 +68,11 @@ function hinges(B, group, at, z, h, thick) {
 // A panel that someone doesn't walk through, or that something stands against. While someone walks around it is a section of its own, which is not named as a door, so it is in the way.
 const shut = (B, o, draw) => (B.leaves ? B.section(`shut ${B.door}`, [o, B.doorway], draw) : draw());
 // A pocket door runs in the middle of its wall. Open, its edge still shows by half an inch. Two that pass each other run `shift` to each side of the middle, and the one at the back stays, with no `slide`.
-function sliding(B, group, axis, c1, c2, { a, b, h, slide }, base, open, shift = 0) {
+function sliding(B, group, axis, c1, c2, { a, b, h, slide, glass }, base, open, shift = 0) {
   const mid = (c1 + c2) / 2 + 0.06 + shift, far = slide * (b - a - 0.04), len = b - a, put = (m, u1, u2, d1, d2, s, t) => (axis === 'x' ? B.box(group, m, a + u1, a + u2, mid + d1, mid + d2, s, t) : B.box(group, m, mid + d1, mid + d2, a + u1, a + u2, s, t));
   const move = (draw) => (slide ? B.glide(axis === 'x' ? [far, 0, 0] : [0, far, 0], open, draw) : shut(B, { a, b, h }, draw));
   move(() => {
-    const w = panels(put, len, base + 0.03, base + h - 0.025), k = !slide || slide > 0 && !shift ? w / 2 : len - w / 2, y = base + HANDLE;
+    const w = panels(put, len, base + 0.03, base + h - 0.025, glass), k = !slide || slide > 0 && !shift ? w / 2 : len - w / 2, y = base + HANDLE;
     for (const [d1, d2] of [[0, 0.008], [-0.128, -0.12]]) put('bronze', k - 0.075, k + 0.075, d1, d2, y - 0.2, y + 0.2); // flush pulls
   });
 }
@@ -82,6 +82,7 @@ function inside(B, group, [axis, c1, c2, , , ops = []], base, open, angled) {
   const place = (p) => (angled ? turned(angled, p) : p), heading = (v) => (angled ? turned({ degrees: angled.degrees }, v) : v), slant = (draw) => (angled ? () => B.swing(angled.pin, [1, 0], [0, -1], angled.degrees, draw) : draw);
   for (const o of ops) {
     if (o.kind === 'pocket') sliding(B, group, axis, c1, c2, o, base, open);
+    if (o.kind === 'pockets') { const m = (o.a + o.b) / 2; sliding(B, group, axis, c1, c2, { ...o, b: m - 0.005, slide: -1 }, base, open); sliding(B, group, axis, c1, c2, { ...o, a: m + 0.005, slide: 1 }, base, open); }
     if (o.kind === 'bypass') { const m = (o.a + o.b) / 2; sliding(B, group, axis, c1, c2, { ...o, b: m + 0.06 }, base, open, 0.065); sliding(B, group, axis, c1, c2, { ...o, a: m - 0.06, slide: -0.95 }, base, open, -0.065); }
     if (!['door', 'pair', 'hatch'].includes(o.kind)) continue;
     const face = o.swing > 0 ? c2 : c1, z = base + o.s + 0.03, h = base + o.h - 0.025, along = axis === 'x' ? [1, 0] : [0, 1], away = axis === 'x' ? [0, o.swing] : [o.swing, 0];

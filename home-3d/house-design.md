@@ -174,6 +174,7 @@ Switches in the panel:
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
 | `studyWall` | Wall between the hall and the kids study | off |
+| `studyDoors` | Glass pocket doors to the kids study | off |
 | `longMud` | Long mud room with a window | off |
 | `undermount` | Undermount kitchen sink | off |
 | `diningLamps` | Dining room wall lamps | on |
@@ -566,7 +567,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - All are 8 ft tall, except the front pair, drawn 6'-8" under an arched window. Bedrooms, Baths 2 to 4 and the master closet have
   2'-8" doors, the laundry and mechanical room 3 ft, the guest closet's two doors and the guest room's also 2'-8", the storage closet and Bedroom 2's closet 2'-6", the master linen closet 2 ft. Inside
   doors are white with one tall recessed panel, all on hinges. The only pocket doors are the guest bath's, 2'-8" wide, which slides to the right, away from the shower's pipes, and its toilet's, 2'-4" wide. Bedroom 5's closet has two sliding panels in a 5 ft opening.
-- The kids' study has two open doorways, one to the hall and one facing the kitchen. `studyWall` closes the first with plain wall.
+- The kids' study has two open doorways, one to the hall and one facing the kitchen. `studyWall` closes the first with plain wall. `studyDoors` puts two glass pocket doors, each 1'-11" wide, in the second; one slides into the wall on each side.
 - Closet doors open out of the closet, except as drawn at Bedrooms 3 and 4 and from the loft into the master closet. The guest closet's door to the guest room swings toward the front and lies flat beside the washer, and the one to the bath is a pocket door. The one
   between bath and master closet opens into the bath.
 - Library doors are white framed glass. Only the one near the rear desk opens; the other stays closed.
@@ -650,6 +651,11 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **`studyWall` turned on**
 
 - Out: First floor, open doorway at y 22.25 to 25.58 in the wall at x 19.58 to 20, z 0 to 8
+
+**`studyDoors` turned on**
+
+- Out: First floor, open doorway at x 23 to 26.84 in the wall at y 19.34 to 19.75, z 0 to 8
+- In: First floor, two pocket doors that meet in the middle at x 23 to 26.84 in the wall at y 19.34 to 19.75, z 0 to 8 (glass)
 
 **`longMud` turned on**
 

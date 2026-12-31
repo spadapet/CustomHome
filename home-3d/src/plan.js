@@ -55,6 +55,7 @@ export const OPTIONS = [
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
   { id: 'studyWall', level: '1', title: 'Wall between the hall and the kids study', at: [20, 24, 2.5], from: [10.5, 26.5, 17] },
+  { id: 'studyDoors', level: '1', title: 'Glass pocket doors to the kids study', at: [24.9, 20, 3.5], from: [27.5, 10.5, 9] },
   { id: 'longMud', level: '1', title: 'Long mud room with a window', at: [47, 13, 0], from: [47, 18.5, 25] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
   { id: 'diningLamps', level: '1', title: 'Dining room wall lamps', on: true, at: [23.1, -4, 4.6], from: [23.1, 9, 5.6] },
@@ -81,6 +82,7 @@ const sash = (a, b, units, sill = 1.7) => ({ ...win(a, b, units, sill, 8), plain
 const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 8 });
 const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 8 });
 const pocket = (a, b, slide) => ({ kind: 'pocket', a, b, slide, s: 0, h: 8 }); // slides into the wall, toward + or - along it
+const pockets = (a, b) => ({ kind: 'pockets', a, b, glass: true, s: 0, h: 8 }); // two glass ones that meet in the middle
 const cased = (a, b) => ({ kind: 'cased', a, b, s: 0, h: 8 });
 const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding panels, one in front of the other
 export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top
@@ -158,7 +160,7 @@ export function buildPlan(o) {
     ['x', 21.84, 22.42, 29.83 - m, 46.25 - inset],
     ]),
     ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
-    ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
+    ['x', 19.34, 19.75, 19.58, 30.25 - m, [o.studyDoors ? pockets(23.0, 26.84) : cased(23.0, 26.84)]],
     ['y', 19.58, 20.0, 19.34, 51.08, [...(o.studyWall ? [] : [cased(22.25, 25.58)]), door(39.41, 42.08, 'a', 1)], [niche(32, 1)]],
     ['y', 32.0, 32.58, 21.84, 46.66],
     ['x', 28.84, 29.25, 20, 32],
