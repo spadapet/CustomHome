@@ -299,6 +299,24 @@ test('The steam shower is closed all around, and its door opens out far enough t
   assert.ok(wall([x1 + 1, y1 + 0.8], [0, -1, 0], 1.5) && wall([x1 + 1, y1 + 0.8], [-1, 0, 0], 1.5));
 });
 
+test('The shorter master shower leaves its own door free and centers the closet door in the wider way', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), solid = new Solid(), ray = new THREE.Raycaster();
+  const hit = (x, y, z, dx, dy, dz) => { ray.set(new THREE.Vector3(x - 28, FLOOR2 + z, y - 26), new THREE.Vector3(dx, dz, dy)); return ray.intersectObjects([house.groups.f2, house.groups.furn2])[0]?.distance; };
+  const across = () => { const y = 9.4, x = 27.2 /* over the open door */, toilet = y - hit(x, y, 8.5, 0, -1, 0), shower = y + hit(x, y, 8.5, 0, 1, 0), rear = y - hit(27.9, y, 3, 0, -1, 0), front = y + hit(27.9, y, 3, 0, 1, 0); return { way: shower - toilet, off: (rear + front - toilet - shower) / 2 }; };
+  house.update({ ...defaults(), doors: true }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); const before = across();
+  house.update({ ...defaults(), shortShower: true, doors: true }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); const after = across();
+  assert.ok(Math.abs(after.way - before.way - 0.5) < 0.01 && Math.abs(after.off) < 0.1, JSON.stringify({ before, after }));
+
+  // The seat keeps its depth, except in the corner by the door.
+  const seat = (x, y) => 2.5 - hit(x, y, 2.5, 0, 0, -1);
+  for (const [x, y] of [[24.2, 12], [24.2, 12.5], [25.2, 13], [27.5, 13]]) assert.ok(Math.abs(seat(x, y) - 1.5) < 0.06, `no seat at ${x}, ${y}`);
+  assert.ok(seat(24.1, STEAM.door[0] + 0.1) < 0.2, 'the seat is in the way of the door');
+  house.update({ ...defaults(), shortShower: true, walk: true }, 45, 38); solid.build(house.groups); const middle = (STEAM.door[0] + STEAM.door[1]) / 2;
+  for (let x = STEAM.x[0] - 2; x < STEAM.x[0] + 2; x += 0.1) assert.ok(solid.free(x, middle, solid.floor(x, middle, FLOOR2)), `the way in is blocked at ${x.toFixed(1)}`);
+});
+
 test('A click opens the cabinet or drawer under it and another closes it, and the walking button leaves cabinets alone', options, async (t) => {
   const [THREE, { createHouse, defaults }, { createOpener }, { createUse }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'opener.js', 'use.js'].map((file) => import(pathToFileURL(path.join(src, file)).href)));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update(defaults(), 54, 34); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);

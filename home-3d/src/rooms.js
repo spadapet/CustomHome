@@ -213,15 +213,16 @@ function yardTools(s) {
 function second(B, F, P, o) {
   const { spot } = F, up = FLOOR2;
 
-  B.section('master bedroom', [], () => {
+  const moved = P.toCloset - 7.67; // how far the option moves the door between the master bath and its closet. The shelves on both sides of it follow
+  B.section('master bedroom', [moved], () => {
     F.bed(0.92, 8.87, RIGHT, { w: 5, l: 6.67, cover: 'cream' }); for (const y of [5.07, 12.67]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
     F.television(spot(16.92, 8.4, LEFT), 55);
     F.sofa(5.2, 21.5, REAR, { w: 6.6, d: 2.8, n: 2, m: 'couch' }); sideTable(F, spot(9.6, 20.6));
 
     F.closet(32.49, 0.91, FRONT, [[2, 'baskets'], [2, 'baskets']], { d: WALK_IN, h: 3.62, seed: 52 }); { const s = spot(32.49, 0.91); for (const e of [-2.1875, 2.0625]) s.box('casing', e, e + PANEL, 0.005, WALK_IN, 3.62, CEIL - 0.02); } // baskets under the window, between the two corners
     F.closetCorner(28.09, 0.91, RIGHT, FRONT, [3.785, 2.2125], { d: WALK_IN, seed: 51 }); F.closetCorner(37.08, 0.91, LEFT, FRONT, [3.2, 2.4025], { d: WALK_IN, seed: 53 }); F.closetCorner(37.08, 14.25, REAR, LEFT, [3.1, 2.9], { d: WALK_IN, seed: 58 });
-    F.closetCorner(28.09, 14.25, RIGHT, REAR, [3.52, 3], { d: WALK_IN, seed: 59, end: true }); // up to the trim of the bath door
-    F.closet(37.08, 7.73, LEFT, [[2.2467, 'shelves'], [2.2467, 'dresses'], [2.2467, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 14.25, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.92, RIGHT, [[2.2, 'shelves']], { d: WALK_IN, seed: 56 });
+    F.closetCorner(28.09, 14.25, RIGHT, REAR, [3.52 - moved, 3], { d: WALK_IN, seed: 59, end: true }); // up to the trim of the bath door
+    F.closet(37.08, 7.73, LEFT, [[2.2467, 'shelves'], [2.2467, 'dresses'], [2.2467, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 14.25, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.92 + moved / 2, RIGHT, [[2.2 + moved, 'shelves']], { d: WALK_IN, seed: 56 });
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
 
@@ -244,9 +245,9 @@ function second(B, F, P, o) {
     F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain - 0.375, 'dresses'], [2, 'folded']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'folded']], { d: WALK_IN, seed: 62, reach: REACH });
   });
 
-  B.section('master bath and bath 2', [o.hardware, push], () => {
+  B.section('master bath and bath 2', [o.hardware, push, P.steam], () => {
     F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.92, 7.42); // full length, on the toilet room's wall, 3" over the baseboard
-    steamShower(B, F); tub(F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
+    steamShower(B, F, P.steam); tub(F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
     F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 

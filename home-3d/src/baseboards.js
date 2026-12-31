@@ -7,9 +7,9 @@ const LOW = -LAND, DOWN = [4.36, 11.86], FOOT = 11.3, UP = 11.02; // the landing
 
 // Tiled showers and tubs, which have no baseboard. Match these to rooms.js and basement.js.
 const CELLAR = [[0.92, 7.1, 40.05 - 8 / 3, 40.05], [0.92, 32, 40.46, 51.08]]; // the basement tub and the unfinished room
-const TILED = ({ bath2, guestBath }) => [
+const TILED = ({ bath2, guestBath, steam }) => [
   [[20, 23, 29.25, guestBath]],
-  [[17.34, 23.67, 14.5, 17.5], [23.67, 27.67, 11, 17.5], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, bath2 - 3, bath2]],
+  [[17.34, 23.67, 14.5, 17.5], [...steam.x, ...steam.y], [22.5, 25.5, 32.66, 37.66], [7.42, 10.42, 31.66, 36.66], [50.08, 55.08, bath2 - 3, bath2]],
 ];
 
 // Inside faces of a floor's walls, found on a grid made from the walls' own edges, so any change to the plan is followed.

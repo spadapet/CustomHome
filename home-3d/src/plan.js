@@ -9,6 +9,8 @@ export const FLOOR2 = (17 * 7.25) / 12;
 export const CEIL = 9;
 // The master bath's steam shower: its walls, where the half wall beside the tub starts and how thick it is, its door, the front edge of the seat at the rear end, the half wall behind the seat as [thickness, height], which is also the height of the one beside the tub, the middle of the steam outlet on the front wall, the top of the door, the ceiling's height at the glass, and how far it drops to the far wall. Glass and tile go all the way up.
 export const STEAM = { x: [23.67, 27.67], y: [11, 17.5], tub: 14.7, thick: 0.35, door: [12.6, 14.65], seat: 12.6, half: [0.375, 3.5], outlet: 24.3, doorTop: 8, high: CEIL, drop: 4 / 12 };
+// The same shower 6" shorter, for a wider way to the closet. Its door stays, so the seat's corner beside the door is cut back to the door's edge. `cut` is how far along the seat that goes.
+const SHORT_STEAM = { ...STEAM, y: [11.5, 17.5], seat: 13.1, cut: 0.85 };
 export const PLATE2 = FLOOR2 + CEIL;
 export const HEEL = 0.51; // how far a roof's face is above the wall's top at the edge of its eaves
 export const FLOOR0 = -FLOOR2; // the basement stairs have as many steps as the ones going up
@@ -48,6 +50,7 @@ export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairWindow', level: 'all', title: 'Lower stair window, across both floors', at: [0, 26.5, 10], from: [-34, 34, 13] },
   { id: 'bathWindow', level: '2', title: 'Taller master bath window', at: [21.6, 0, 15], from: [21.6, 13, 17] },
+  { id: 'shortShower', level: '2', title: 'Shorter master bath shower', at: [25.6, 10.4, 11.5], from: [19.8, 8.4, 20.5] },
   { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
   { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
@@ -200,6 +203,8 @@ export function buildPlan(o) {
     ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad' }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]))] })),
   ];
 
+  const steam = o.shortShower ? SHORT_STEAM : STEAM, toCloset = o.shortShower ? (7.33 + steam.y[0] - 2.66) / 2 : 7.67; // the closet's door is where it is drawn, or in the middle between the toilet room and the shorter shower
+
   // Doors are 2'-8" wide unless the plan says otherwise. The laundry and mechanical rooms have 3 ft doors.
   const int2 = [
     ['y', 16.92, 17.34, 0.91, 18.5, [door(11.41, 14.08, 'b', 1)]],
@@ -208,7 +213,7 @@ export function buildPlan(o) {
     ['y', 18.75, 19.17, 0.91, 4, [door(1.25, 3.25, 'a', 1)]],
     ['y', 24.25, 24.67, 0.91, 7.33, [door(4.08, 6.58, 'b', 1)]],
     ['x', 6.91, 7.33, 24.25, 27.67],
-    ['y', 27.67, 28.09, 0.91, 17.91, [door(7.67, 10.33, 'a', -1)], [niche(16.85, 0)]],
+    ['y', 27.67, 28.09, 0.91, 17.91, [door(toCloset, toCloset + 2.66, 'a', -1)], [niche(16.85, 0)]],
     ['x', 17.5, 17.91, 17, 37.5, [door(29.09, 31.59, 'a', 1), door(33.91, 36.58, 'a', -1)]],
     ['x', 14.25, 14.67, 28.09, 37.5],
     ['y', 33.17, 33.58, 14.67, 17.5],
@@ -267,5 +272,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 7.01, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, guestBath, split, longMud, garage, rooms1, rooms2, living, windows };
+  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, steam, toCloset, sink, inset, guestBath, split, longMud, garage, rooms1, rooms2, living, windows };
 }

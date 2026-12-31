@@ -1,17 +1,19 @@
+import * as THREE from 'three';
+import { CX, CY } from './builder.js';
 import { FLOOR2, STEAM } from './plan.js';
 import { FACING } from './pieces.js';
 
-const { REAR, LEFT } = FACING, [X1, X2] = STEAM.x, [Y1, Y2] = STEAM.y, [D1, D2] = STEAM.door, [HALF, CAP] = STEAM.half, POST = 0.1;
+const { REAR, LEFT } = FACING, [X1, X2] = STEAM.x, [D1, D2] = STEAM.door, [HALF, CAP] = STEAM.half, POST = 0.1;
 const CURB = 0.2, OVER = STEAM.doorTop; // a taller curb stops someone walking in
 
 // The master bath's shower, closed on every side so that it holds steam: tile on two walls, and glass on half walls and a door on the other two sides, all of it up to the room's ceiling, which is tiled and sloped here.
 // The seat is at the glass end, against a tiled half wall with the glass on top of it, and beside the door. The main shower is at the other end, behind the glass beside the tub, so that it sprays neither the seat nor the door.
 // The steam comes out in the corner there, near the floor and as far from the seat as it gets.
-export function steamShower(B, F) {
+export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - STEAM.drop; // the ceilings of a walk hang a little lower, clear of the roof
   const { spot, valve } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a);
   const end = D1 - 0.06, wx = X1 + HALF, wy = Y1 + HALF, cap = z + CAP;
-  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [STEAM.seat - wy, 1.5], over: TALL - OVER, ceiling: [LOW, TALL], bar: SEATED } });
+  F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [seat - wy, 1.5], over: TALL - OVER, ceiling: [LOW, TALL], bar: SEATED } });
   F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => F.box('wallTile', X2 - 0.03, X2, a, b, s, t), Y1, Y2, z, z + TALL, Y2 - 0.65); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
   F.box('wallTile', X1, X2, Y1, wy, z, cap - 0.08); F.box('wallTile', X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
@@ -19,7 +21,11 @@ export function steamShower(B, F) {
   const tx = X1 - STEAM.thick, gx = X1 - 0.07; F.box('wallTile', tx, X1, STEAM.tub, Y2, z, cap - 0.08); F.box('quartz', tx - 0.02, X1 + 0.02, STEAM.tub - 0.02, Y2, cap - 0.08, cap);
   F.box('showerGlass', X1 - 0.055, X1 - 0.01, D2 + POST, Y2 - 0.06, cap, z + TALL - 0.08); bar(gx, X1, D2 + POST, Y2, z + TALL - 0.08, z + TALL); bar(gx, X1, D2 + POST, Y2 - 0.07, cap, cap + 0.05); bar(gx, X1, Y2 - 0.07, Y2, cap, z + TALL - 0.08);
   // The seat's top drains toward the floor, 1/4" per foot.
-  const sx = (wx + X2) / 2; F.box('quartz', wx, X2, wy, STEAM.seat - 0.04, z + 0.05, z + 1.44); B.beam(G, 'quartz', [sx, STEAM.seat, z + 1.46], [sx, wy, z + 1.487], X2 - wx, 0.08);
+  const slab = (lip, z1, z2, slope) => {
+    const front = seat - lip, pts = [[wx, wy], [X2, wy], [X2, front], ...(cut ? [[wx + cut, front], [wx, D1 - lip]] : [[wx, front]])], g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x - CX, CY - y))), { depth: z2 - z1, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, z1, 0);
+    const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + (seat - CY - p.getZ(i)) * slope); B.add(G, 'quartz', g);
+  };
+  slab(0.04, z + 0.05, z + 1.44, 0); slab(0, z + 1.42, z + 1.5, 1 / 48);
 
   F.box('quartz', X1, X1 + 0.24, end, STEAM.tub, z + 0.02, z + CURB);
   F.box('showerGlass', X1, X1 + 0.045, Y1, D1 - 0.03, cap, z + TALL); F.box('showerGlass', X1 + 0.045, X2, Y1, Y1 + 0.045, cap, z + TALL);
@@ -34,11 +40,11 @@ export function steamShower(B, F) {
   r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
   F.bottleNiche(s, 0.95);
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
-  const a = spot(X2, STEAM.seat - 0.6, LEFT);
+  const a = spot(X2, seat - 0.6, LEFT);
   F.seatShower(a, ...SEATED, 4.45); valve(a, 0.6, 3.85);
   // The steam outlet, and its control beside the seat.
   const o = spot(STEAM.outlet, Y2, REAR); o.round('bronze', -0.17, 0.17, 0.03, 0.1, 0.62, 0.88, 0.02); o.box('dark', -0.12, 0.12, 0.09, 0.103, 0.645, 0.67);
-  const c = spot(X2, STEAM.seat, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
+  const c = spot(X2, seat, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
 
   // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid.
   if (!B.walk) { B.poly(G, 'wallTile', [[X1, Y1, z + TALL], [X2, Y1, z + LOW], [X2, Y2, z + LOW], [X1, Y2, z + TALL]]); return; }

@@ -184,7 +184,7 @@ const FIXED = [
   (P, own) => {
     const side = (x) => piece(x, 26.5, x + 1.6, 28.1, SHELF, 0.8) + oval(x + 0.8, 27.3, 0.34);
     return own('loft/table1', piece(23.1, 22.85, 26.1, 24.65, SHELF, 0.15)) + own('loft/side1', side(19.95)) + own('loft/side2', side(27.65)) + own('master bedroom/side1', piece(8.8, 19.8, 10.4, 21.4, SHELF, 0.8) + oval(9.6, 20.6, 0.34))
-      + piece(17.36, 14.47, 23.62, 17.5, PAPER, 0) + piece(17.8, 14.8, 23.2, 17.2, WATER, 1.1) + oval(18.5, 16, 0.1) + shower(23.67, 11, 27.67, 17.5, [[23.67, 11, 23.67, 17.5], [23.67, 11, 27.67, 11]])
+      + piece(17.36, 14.47, 23.62, 17.5, PAPER, 0) + piece(17.8, 14.8, 23.2, 17.2, WATER, 1.1) + oval(18.5, 16, 0.1) + shower(23.67, P.steam.y[0], 27.67, 17.5, [[23.67, P.steam.y[0], 23.67, 17.5], [23.67, P.steam.y[0], 27.67, P.steam.y[0]]])
       + counter(37.5, 25.25, 44.58, 27.3) + piece(38, 25.6, 39.9, 26.95, WATER, 0.12) + oval(38.95, 25.72, 0.09, 0.09, LINE) + rect(28.09, 14.68, 31.59, 16.06, SHELF, { stroke: FAINT }) + piece(52.55, 28.65, 54.96, 30.55, PAPER) + line(53.2, 28.65, 53.2, 30.55);
   },
 ];
