@@ -994,7 +994,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 
 **Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
 beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are at the back of the hall (one, at y 28.6) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
-Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (27.2, 7.2), (34.6, 7.2), (27.2, 11.7), (34.6, 11.7), (27.2, 16.2), (34.6, 16.2), and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
+Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (32.4, 7.2), (34.6, 7.2), (32.4, 11.7), (34.6, 11.7), (32.4, 16.2), (34.6, 16.2), all on the cooktop side of the island lights, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
 hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
 
