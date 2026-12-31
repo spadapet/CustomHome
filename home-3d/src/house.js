@@ -351,7 +351,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', houseNumber: '123', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', chandelier: 'shades', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans0', 'cans', 'cans2'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -380,8 +380,8 @@ export function createHouse(materials) {
       B.box('f1', 'ashlar', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, GRADE - 0.15, SKIRT); B.box('f1', 'ashlarJoint', -0.27, 0.1, HEARTH - 3.1, HEARTH + 3.1, SKIRT, SKIRT + 0.012);
       hipped(B, [37.97, 56.47], 11.5 - P.push, -1, 0.178, [0, 0.178], [0, 56, 0]);
     });
-    B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o); const number = o.numberPlace === 'column' ? o.houseNumber : '';
-    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), number, (x, y, face) => columnNumber(B, number, x, y, face, size), P.porch);
+    B.section('mailbox', [P.porch], () => mailbox(B, P.porch)); houseNumber(B, P, o);
+    columns(B, o.columnStyle, size, o.lightStyle, (x, y, z) => lantern(B, 'site', o.lightStyle, x, y, z), o.numberPlace === 'column', (x, y, face) => columnNumber(B, x, y, face, size), P.porch);
     B.section('garage roof', [o.roofing, o.deck, o.lightStyle, P.garage.doors], () => {
       // The garage roof reaches a foot past the garage doors, like the other low roofs.
       shed(B, [32.9, 56.51], P.over.back, 47, P.over.edge, P.over.pitch, [[56, 'brick']]); if (o.deck) deck(B, P.over.back);

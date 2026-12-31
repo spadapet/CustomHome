@@ -200,8 +200,8 @@ anything under "Removed or rejected".
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **House number:** the owner asked for an option for where to put it: eight places, or None, above the front
-  door to start with. In "Custom home" it is between the garage doors, where the owner moved it from above them. The number is typed in the panel. The "123" in the source is a stand-in; never replace it
-  with the real one. Light digits on a black plate stand out on every wall. They are 4" to 8" tall, and Michigan's code
+  door to start with. In "Custom home" it is between the garage doors, where the owner moved it from above them. The number was typed in the panel at first. Then he had the text box removed and the number fixed (`NUMBER` in `housenumber.js`); the street
+  still stays out of the project. Light digits on a black plate stand out on every wall. They are 4" to 8" tall, and Michigan's code
   (R319.1) asks for at least 4", strokes 1/2" wide, contrast, and a place seen from the street. Beside the door
   and on a column, the porch can hide it from some angles.
 - **Site:** the walkway turns to the driveway. A walk runs from the
@@ -244,7 +244,7 @@ anything under "Removed or rejected".
 
 ## Colors
 
-The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out: his house number, and
+The owner asked for his own house as the default, from a share link: the page opens with "Custom home" and the furniture where he put it. Left out:
 the floor and open doors he was looking at. The house as drawn stays in Blueprint. He later made his saved design "LilaFav1" the default for everything, so Custom home has the tall master bath window, and the right dormer's own angle on. Its walls are now the same as Blueprint's.
 On December 29, 2026 he asked again for "LilaFav1" as he had it then: all dormers 53, slatted vents, the porch 6" down as drawn, and no swivel chairs or lamp table in the family room.
 Then once more ("livefav1"), after the furniture could be moved everywhere: slab fireplace, narrow floor tile, number between the garage doors, the lower stair window, the kids' study closed to the hall with glass pocket doors to the kitchen, no wall lamps in the dining room or beside the kitchen window, and his arrangement of the basement, loft, office, kids' study, porch and patio.
@@ -548,6 +548,6 @@ the separate vertical wood trim checkbox.
 - The front porch is 6" below its door, as drawn, except with `flushPorch`.
 - Faint horizontal lines beside the laundry's front window were never explained.
   They may come from software drawing; compare with `--gpu`.
-- The home page shows the link to this model, `front-elevation.png` and the floor plans. On December 29, 2026 the owner sent his own picture for it, 2119 by 1203, from the front right and above. On December 31 he said an up-to-date picture matters more than keeping his, so whenever the outside of the default design changes, take it again from his angle with `node .github\skills\home-3d-model\scripts\site-views.cjs home`. It has no house number, because his real one stays out of the project.
+- The home page shows the link to this model, `front-elevation.png` and the floor plans. On December 29, 2026 the owner sent his own picture for it, 2119 by 1203, from the front right and above. On December 31 he said an up-to-date picture matters more than keeping his, so whenever the outside of the default design changes, take it again from his angle with `node .github\skills\home-3d-model\scripts\site-views.cjs home`. The script leaves the house number out of these pictures.
   Take a new one when the front changes.
 - **Floor plans on the home page:** on December 29, 2026 the owner asked for a nice looking plan of each level from the default options, first, second, then basement, and the front elevation drawing from the blueprint, without its title or address. He first had them on a page of their own, then the same day asked for them under the picture on the home page, with no separate page, the elevation drawing at the bottom, and each whole floor visible at once on a wide screen. All three share one scale, so the tallest, the first floor, sets the size.

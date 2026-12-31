@@ -389,7 +389,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   something else there, until the section is reset. Choices saved under the older `home3d` were
   compared with the house as drawn, and still are.
 - To change the opening house, take the owner's share link, or the design he saved in his browser (`home3d-designs`, with the furniture in `home3d-2`), and update "Custom home" and the layout. Leave
-  out the house number, and the floor and open doors he was looking at.
+  out the floor and open doors he was looking at.
 - The Design list covers Roof, Colors, Floor tile and Options (`HOUSE` in `main.js`), not View
   or Lighting. The owner's own designs are full copies in `home3d-designs`, listed under
   My designs in that browser only. Those he asked to keep for everyone are full copies in
@@ -397,8 +397,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   choices that match no design show as Custom and are kept in `home3d-custom`, so trying a
   design does not lose them. `showDesign()` runs after every click and change, and finds
   the match by `stateKey`, not by what was picked last.
-- The house number is saved with Options and goes along in a share link, but is not in `HOUSE`, so that
-  picking a design keeps the one typed. Its place is part of a design.
+- The house number is `NUMBER` in `housenumber.js`, not a choice. Its place is part of a design.
 - The furniture's layout is one text in `state.layout`, a section of its own in `settings.js`, so designs and the sections' Reset buttons leave it alone.
 - Share link copies the public page's address with what differs from the opening house after
   `#shared=2`. In a link with an empty `#shared=`, from before the page opened with Custom home, the rest is as drawn. A house opened from a link joins My designs as "Shared house", so it does not

@@ -219,7 +219,6 @@ Settings with a value:
 | `columnSize` | regular |
 | `lightStyle` | lantern |
 | `numberPlace` | door |
-| `houseNumber` | 123 |
 | `fireplace` | ledge |
 | `chandelier` | shades |
 | `floorTile` | square |
@@ -238,8 +237,7 @@ Settings with a value:
 
 Also in the panel, with their defaults: dormer angle 53° (20 to 60, 53° is the drawn 16:12), the same angle for the right dormer unless
 "Right dormer at its own angle" is on, which gives it a slider of its own (checking the box in the page starts it at the angle of the others), greatest height 38 ft above the grass
-(30 to 38), floor board width 7.5", furniture shown, room sizes and the 1 ft grid off, doors and appliances closed. The house
-number is a stand-in; the real one is typed in the page and never saved in the project.
+(30 to 38), floor board width 7.5", furniture shown, room sizes and the 1 ft grid off, doors and appliances closed. The house number is 1615, and not a choice.
 
 ## 5. Rooms
 
@@ -2065,7 +2063,7 @@ and no notes, help text or badges.
 - Never add wicker baskets anywhere.
 - No staging: no candles, vases, plants, table runners, throw pillows, blankets, baskets, bottles, fruit bowls, cutting boards or loose books on tables. What shows the use of a place stays, like the Christmas tree.
 - Color menus always have the full list of paints and wood grains.
-- Never write the street address or the real house number in the project.
+- Never write the street or the full address in the project. The house number alone is fine; he had it put in the model.
 - Taste: mushroom, tan and oatmeal fabric, brass lights, woven wood shades, natural oak.
 
 ## 25. Removed or rejected

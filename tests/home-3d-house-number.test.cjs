@@ -10,25 +10,22 @@ const load = file => import(pathToFileURL(path.join(src, file)).href);
 // The model needs its own packages: npm install in home-3d/src.
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
-test('The house number is drawn once at every place offered, and only digits are kept', options, async () => {
-  const [{ NUMBER_PLACES, digitsOnly, houseNumber, columnNumber }, { buildPlan }, { defaults }] = await Promise.all(['housenumber.js', 'plan.js', 'house.js'].map(load));
-  const draw = (numberPlace, number) => {
+test('The house number is drawn once at every place offered', options, async () => {
+  const [{ NUMBER_PLACES, houseNumber, columnNumber }, { buildPlan }, { defaults }] = await Promise.all(['housenumber.js', 'plan.js', 'house.js'].map(load));
+  const draw = (numberPlace) => {
     const plates = [], digits = [];
     const B = { section: (name, inputs, body) => body(), box: (group, mat, ...at) => { if (mat === 'matteBlack') plates.push(at); }, prism: (group, mat, points) => digits.push(...points), write() {}, last: () => ({ count: 0 }) };
-    const o = { ...defaults(), numberPlace, houseNumber: number };
+    const o = { ...defaults(), numberPlace };
     houseNumber(B, buildPlan(o), o);
-    if (numberPlace === 'column') columnNumber(B, number, 20.785, 55.8, 0.4, 1.5);
+    if (numberPlace === 'column') columnNumber(B, 20.785, 55.8, 0.4, 1.5);
     return { plates, digits };
   };
-  for (const place of Object.keys(NUMBER_PLACES)) for (const number of ['7', '1234567890'.slice(0, 5), '67890']) {
-    const { plates: [plate], digits } = draw(place, number);
+  for (const place of Object.keys(NUMBER_PLACES)) {
+    const { plates: [plate], digits } = draw(place);
     if (place === 'none') { assert.equal(digits.length, 0); continue; }
-    assert.ok(digits.length && digits.every(([x, z]) => x > plate[0] && x < plate[1] && z > plate[4] && z < plate[5]), `${place}: ${number} fits its plate`);
+    assert.ok(digits.length && digits.every(([x, z]) => x > plate[0] && x < plate[1] && z > plate[4] && z < plate[5]), `${place}: the number fits its plate`);
     if (place === 'column') assert.ok(plate[4] > 3.37 && plate[5] < 5.4, 'clear of the light and the tallest base');
   }
-  assert.equal(draw('door', '').plates.length, 0);
-  assert.equal(digitsOnly(' 12b-3 '), '123');
-  assert.equal(digitsOnly('12345678'), '12345');
 });
 
 test('No outside light reaches the number under it, or the trim beside the patio door', options, async () => {

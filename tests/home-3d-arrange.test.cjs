@@ -97,7 +97,6 @@ test('Every piece in the layout the page opens with is in that house, and Reset 
   const { arrange, buttons, piece, parse, format, saved } = await setUp(opening(defaults()), OPENING.layout), all = [...parse(OPENING.layout)];
   assert.equal(format(parse(OPENING.layout)), OPENING.layout);
   assert.deepEqual(all.map(([id]) => id).filter(id => !piece(id)), []);
-  assert.ok(!Object.keys(OPENING).includes('options.houseNumber'), 'the house number is private');
   arrange.load(OPENING.layout); arrange.start(); assert.equal(buttons.reset.disabled, true);
   arrange.load(''); assert.equal(buttons.reset.disabled, false);
   arrange.reset(); assert.equal(saved.at(-1), OPENING.layout); assert.equal(piece('loft/swivel2').gone, true); assert.equal(buttons.reset.disabled, true);

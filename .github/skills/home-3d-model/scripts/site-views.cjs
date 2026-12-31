@@ -11,7 +11,7 @@ const VIEWS = [
 ];
 // The angle of the picture the owner took himself.
 const HOME = { w: 2119, h: 1203, from: [84.23, 141.64, 35.31], at: [48.31, 71.79, 20.13], fov: 24.8, type: 'image/png' };
-const take = (v) => evaluate(`const v = ${JSON.stringify(v)}; H.state.options.houseNumber = ''; H.rebuild(); H.setView(v.view ?? '3d', true); if (!v.view) H.setLevel('all'); H.rebuild();
+const take = (v) => evaluate(`const v = ${JSON.stringify(v)}; H.state.options.numberPlace = 'none'; H.rebuild(); H.setView(v.view ?? '3d', true); if (!v.view) H.setLevel('all'); H.rebuild();
   const c = H.camera.clone(); c.clearViewOffset?.();
   if (v.view) {
     const wide = v.ft / 2, high = wide * v.h / v.w, d = { front: [0, 1], rear: [0, -1], left: [-1, 0], right: [1, 0] }[v.view]; Object.assign(c, { left: -wide, right: wide, top: high, bottom: -high, zoom: 1 });

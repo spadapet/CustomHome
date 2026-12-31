@@ -11,7 +11,7 @@ import { LIGHT_STYLES, LIGHT_VIEW } from './lights.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
 import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
 import { CHANDELIERS, CHANDELIER_VIEW } from './chandeliers.js';
-import { NUMBER_PLACES, numberView, digitsOnly } from './housenumber.js';
+import { NUMBER_PLACES, numberView } from './housenumber.js';
 import { OPTIONS, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
@@ -149,12 +149,11 @@ function dormerPanel() {
 
 // Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
-const NUMBER = 'options.houseNumber';
 const settings = createSettings(state, {
   view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'entryInside', 'siding', 'roofing', 'hardware', 'doorHandles', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
-  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', 'houseNumber', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'chandelier', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -163,7 +162,7 @@ const settings = createSettings(state, {
     if (path.startsWith('dormerColors.')) return typeof v === 'string' ? v : undefined;
     if (typeof v !== typeof start) return undefined;
     if (path === 'view' || path === 'level') return [...document.querySelectorAll(`[data-${path}]`)].some((b) => b.dataset[path] === v) ? v : undefined;
-    if (path === NUMBER) return digitsOnly(v); if (path === 'layout') return format(parse(v));
+    if (path === 'layout') return format(parse(v));
     const c = control(path); return c.type === 'checkbox' || (c.type === 'range' ? v >= c.min && v <= c.max : [...c.options].some((o) => o.value === String(v))) ? v : undefined;
   },
 }, OPENING);
@@ -185,8 +184,8 @@ function reset(section) {
 }
 
 // The Design list holds the ready-made designs, the owner's own, and Custom: the last choices that are in no design, so trying a design never loses them.
-// A design covers the house itself, and not how it is being looked at. The house number stays the same in every design.
-const HOUSE = ['roof', 'colors', 'tile', 'options'].flatMap((k) => settings.sections[k]).filter((path) => path !== NUMBER), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
+// A design covers the house itself, and not how it is being looked at.
+const HOUSE = ['roof', 'colors', 'tile', 'options'].flatMap((k) => settings.sections[k]), MINE = 'home3d-designs', CUSTOM = 'home3d-custom';
 const isDesign = (d) => typeof d?.name === 'string' && !!d.settings && typeof d.settings === 'object';
 const myDesigns = () => { const all = stored(MINE); return Array.isArray(all) ? all.filter(isDesign) : []; };
 let mine = [], custom = null, picked = null, removed = null; // `picked` is the name of the last design shown
@@ -499,7 +498,6 @@ function ui() {
   for (const floor of [0, 1, 2]) $(`#litRooms${floor}`).insertAdjacentHTML('beforeend', LIT_ROOMS.filter((r) => r[3] === floor).map(lightBox).join(''));
   $('#chandelier').innerHTML = Object.entries(CHANDELIERS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#numberPlace').innerHTML = Object.entries(NUMBER_PLACES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
-  $('#houseNumber').addEventListener('input', ({ target: t }) => { const v = digitsOnly(t.value); if (t.value !== v) t.value = v; state.options.houseNumber = v; rebuildSoon(); settings.save(); });
   $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i id="now-${p}" style="background:var(--${p})"></i>`).join('');
   // Opening a section brings as much of it into view as fits, and closing one keeps its heading in view.
   $('#panel').addEventListener('click', (e) => {
