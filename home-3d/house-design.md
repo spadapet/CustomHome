@@ -1015,7 +1015,7 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 
 **Hall:** 6 ft wide from the front door straight through to the family room.
 
-- Two light oak beams across the ceiling at y 44.2 and 48.9, 6" wide and about 5" deep.
+- A plain ceiling. The owner had its two wood beams removed.
 - Three tall white wall frames on the right wall, across from the library: 2.24 ft wide, 1.2 to 8.05 ft high, 2.78 ft apart.
 - A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55.
 - White glass library doors on the left. No furniture.

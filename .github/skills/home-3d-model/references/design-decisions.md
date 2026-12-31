@@ -418,13 +418,12 @@ grids and the tall master bath window.
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
   monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical and loveseat. No plant. The owner wants the couch next to a desk: it is on the left wall,
   right up to the left desk, which is pushed to the front wall. The elliptical is along the front window with its back end at the glass door wall, clear of the doors.
-- **Entry:** after the owner's photo: three tall wall frames, two light oak beams, a two-tier
+- **Entry:** after the owner's photo: three tall wall frames, a two-tier
   brass and ribbed glass light, and white
   glass library doors with square bronze pulls, in white trim like every other door (the owner
-  dropped the dark trim, dark door frames, dark beams and the opening at the back, so the
+  dropped the dark trim, dark door frames, the ceiling beams (first dark, then light oak) and the opening at the back, so the
   hall runs straight through). The hardwood floor stays: the owner does not
   want the photo's tiles. He had the leather bench removed; no picture, mirror, rug, basket, table or lamp.
-  The beams keep their own wood when the front door color changes.
 - **Storage boxes:** the garage had about 15, and the owner said that is far too many. There are four, all clear with white lids: two on the bike shelves and two over the tools. Don't add more.
 - **Garage:** workbench in the middle of the wall in front of the BMW, where the owner moved it from the corner. She wanted the leaf blower or the shop vac next to it in that corner: it is the shop vac, for the sawdust. Nothing else goes along that wall, since she found it too busy to work there. The lawn mower and
   a 24" snow blower stand one behind the other in the back corner, as the owner asked after having them in front of the truck; he is fine with them in front of the small grocery door. The mower faces the wall, so the door still

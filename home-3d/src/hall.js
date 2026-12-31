@@ -1,7 +1,4 @@
-// The front hall, after the owner's photo: beams and a drum light overhead, and framed panels on the wall across from the library.
-const X = [13.58, 19.58];
-
-export function hallBeams(B, ceil) { for (const y of [44.2, 48.9]) B.box('lids', 'beamWood', X[0], X[1], y - 0.25, y + 0.25, ceil - 0.4, ceil); }
+// The front hall, after the owner's photo: a drum light overhead, and framed panels on the wall across from the library.
 
 // `wall` is a spot on the wall across from the library, with u measured along it and v out from it.
 export function hall(F, wall, light) {
