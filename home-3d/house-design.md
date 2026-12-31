@@ -992,8 +992,8 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - A round light in two tiers, brass and ribbed glass, 24" across, at y 46.55.
 - White glass library doors on the left. No furniture.
 
-**Lights on the first floor:** the owner prefers wall lamps, and canned lights only where those don't reach. All light is warm, 2700 K. Besides the lamps
-beside mirrors, windows and beds, small brass wall lamps, 5'-7" to 5'-9 1/2" up, are at the back of the hall (one, at y 28.6) and over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+**Lights on the first floor:** all light is warm, 2700 K. The hall has canned lights and the front hall's round one, and no wall lamps: the owner had them removed. Besides the lamps
+beside mirrors, windows and beds, the only small brass wall lamp is over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
 Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (32.4, 7.2), (34.6, 7.2), (32.4, 11.7), (34.6, 11.7), (32.4, 16.2), (34.6, 16.2), all on the cooktop side of the island lights, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9), which is the hall to the bath with `guestSplit`, where the walk-in closet has its own (30.4, 37.4); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
 hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room.
@@ -1185,7 +1185,6 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Wall lamp | 19.11 to 19.57 | 28.43 to 28.77 | 5.5 to 6.1 | left | 5'-9 1/2" up |
 | Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0 to 0.6 | right | 0'-3 1/2" up |
 | Three wall frames | 19.52 to 19.58 | 42.83 to 50.63 | 1.2 to 8.05 | left |  |
 | Two-tier drum light | 15.53 to 17.63 | 45.5 to 47.59 | 7.51 to 8.96 | front |  |

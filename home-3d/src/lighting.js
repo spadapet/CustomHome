@@ -55,7 +55,7 @@ const LAMPS = {
   can: { kind: 'litCan', lm: 750, near: 0.08, glow: 0.35, soft: 0.02 },
 };
 
-// 4" recessed lights, 2700 K, only where the wall lights don't reach. These are the first floor's.
+// 4" recessed lights, 2700 K. These are the first floor's.
 export const cans1 = (P) => [
   [5.5, 6.5], [12.5, 6.5], [5.5, 17], [12.5, 17], // family room
   [32.4, 7.2], [34.6, 7.2], [32.4, 11.7], [34.6, 11.7], [32.4, 16.2], [34.6, 16.2], [34.875, 2.1], [47.5, 2.1], // kitchen, all on the cooktop side of the island lights, and over the sinks in the kitchen and the prep kitchen
