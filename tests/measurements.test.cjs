@@ -159,6 +159,11 @@ test('The separate guest closet and laundry have the sizes of the first blueprin
   assert.ok([closet, laundry, bath].every((r) => beside(r).some((s) => s.includes('Guest room,') || s.endsWith('Guest room'))), JSON.stringify([closet, laundry, bath].map(beside)));
 });
 
+test('The wall between the hall and the kids study closes only that doorway', options, async () => {
+  const { measure } = await load('measure.mjs'), into = (o) => measure(o).doors.filter(({ rooms }) => rooms.some(({ name }) => name === 'Kids study')).map(({ a }) => a);
+  assert.deepEqual([into({}), into({ studyWall: true })], [[23, 22.25], [23]]);
+});
+
 test('Upstairs only the laundry and mechanical rooms have 3 ft doors, and bedroom doors are 2\'-8" or 2\'-6"', options, async () => {
   const { measure } = await load('measure.mjs');
   const doors = measure().doors.filter(({ floor, kind }) => floor === 2 && (kind === 'door' || kind === 'pocket')), wide = ({ a, b }) => Math.round((b - a) * 120) / 10;

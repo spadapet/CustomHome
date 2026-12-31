@@ -490,7 +490,7 @@ grids and the tall master bath window.
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
   removed and asked for the couch next to the desk. Both now follow his plan picture: the bed is under the front window with its head at the right wall;
   in Bedroom 4 the desk and love seat share the left wall, in Bedroom 3 they face each other. No bookcases in any bedroom. Closets reach the ceiling.
-- **Kids' study:** two desks. The owner had the blackboard removed.
+- **Kids' study:** two desks. The owner had the blackboard removed. He asked for an option to close its opening to the hall (`studyWall`, off), which leaves the one facing the kitchen.
 - **Loft:** sofa facing the TV with an end table on each side, two swivel chairs facing each other, and the coffee table he drew.
 - **Laundry:** GE Profile PFW955SPWDS and PFD95ESPWDS, which he chose, in dark graphite, 28 x 34 x 39.75" as GE lists them, under a folding
   counter raised above the sink counter. Its end panel runs to the floor, and it
