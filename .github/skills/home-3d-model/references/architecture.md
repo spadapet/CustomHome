@@ -248,6 +248,9 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - `notes.js` floats notes out of the piano once someone is seated at a seat with `music`
   (how far in front of it the lid is, and how high). They are sprites straight in the scene,
   made at the first sitting. When he gets up no more start, and the last ones fade.
+- `screen.js` puts a cartoon on a television, a `B.use` of kind `tv` that `use.js` leaves out. `watched` finds the
+  one for a seat or bed: within 20 ft, in plain sight, not behind him, and not seen from the side.
+  One plane in the scene serves them all.
 
 ### The person
 

@@ -271,3 +271,17 @@ test('Notes float up out of the piano only while someone sits at it, wherever it
     const turned = { ...use, face: [1, 0] }; run(5, { use: turned, at: [20, 10] }); for (const [x, y] of floating(scene)) assert.ok(x > 20.9 && x < 23 && Math.abs(y - 10) < 2.6, 'follows a piano that was moved and turned'); notes.stop(); assert.equal(floating(scene).length, 0);
   }
 });
+
+test('A television shows its picture to someone who sits or lies in front of it, and to nobody else', options, async (t) => {
+  const [THREE, { createHouse, defaults }, { Solid }, { createScreen, watched }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'solid.js', 'screen.js'].map((file) => import(pathToFileURL(path.join(src, file)).href)));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })); house.update({ ...defaults(), walk: true }, 54, 34); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
+  const solid = new Solid(); solid.build(house.groups); const seats = house.uses.filter((u) => u.kind === 'sit' || u.kind === 'lie'), near = (x, y, floor) => seats.reduce((a, b) => { const far = (s) => Math.hypot(s.at[0] - x, s.at[1] - y) + 9 * Math.abs(s.floor - floor); return far(b) < far(a) ? b : a; }), tvs = house.uses.filter((u) => u.kind === 'tv'), room = (seat) => ['fireplace', 'guest room', 'master bedroom', 'loft', 'rec room'][tvs.indexOf(watched(house, solid, seat))];
+  assert.equal(tvs.length, 5);
+  for (const [name, ...at] of [['fireplace', 15, 13, 0], ['fireplace', 11, 7.8, 0], ['fireplace', 8.5, 15.9, 0], ['guest room', 28.3, 46.1, 0], ['master bedroom', 4.7, 8.9, 10.27], ['master bedroom', 5.2, 20, 10.27], ['loft', 24, 26.9, 10.27], ['loft', 28.8, 23.5, 10.27], ['rec room', 13.3, 9.7, -10.27]]) assert.equal(room(near(...at)), name, `from ${at}`);
+  for (const at of [[4, 18.8, 0], [28, 10, 0], [25.4, 1.9, 0], [8, 41.6, 0], [30.6, 43, 10.27], [28.8, 37.4, -10.27]]) assert.equal(room(near(...at)), undefined, `the piano, kitchen, dining room, library, bedroom 3 and workshop: ${at}`);
+  const none = () => {}, pen = new Proxy({}, { get: () => none, set: () => true }), before = [globalThis.document, globalThis.Path2D]; globalThis.document = { createElement: () => ({ getContext: () => pen }) }; globalThis.Path2D = class { ellipse() {} }; t.after(() => { [globalThis.document, globalThis.Path2D] = before; });
+  const scene = new THREE.Scene(), screen = createScreen({ scene, house, solid }), sofa = near(15, 13, 0);
+  assert.equal(screen.tick(near(4, 18.8, 0)), false); assert.equal(scene.children.length, 0, 'nothing is made before someone watches');
+  assert.ok(screen.tick(sofa) && screen.on); assert.equal(screen.tick(sofa), false, 'a still picture is drawn once'); const { x, z } = scene.children[0].position; assert.ok(Math.hypot(x + 28 - 2.18, z + 26 - 11.42) < 0.1, 'on the screen');
+  assert.ok(screen.tick(null) && !screen.on, 'off again when he stands up'); house.groups.furn.visible = false; assert.equal(room(sofa), undefined, 'no picture without the furniture');
+});

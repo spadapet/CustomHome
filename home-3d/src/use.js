@@ -21,7 +21,7 @@ export function createUse({ house, scene, materials, person, solid, button, redr
   // Looks up everything there is to use, after the house was drawn. Whatever wasn't drawn again stays as it was.
   u.changed = () => {
     const before = known; known = new Map(); u.target = null;
-    u.items = house.uses.map((use) => {
+    u.items = house.uses.filter((use) => use.kind !== 'tv').map((use) => {
       const it = before.get(use) ?? { use, kind: use.kind, t: 0, on: false, fresh: use.start }, shift = use.section.right ?? 0; known.set(use, it); before.delete(use);
       if (use.kind === 'open') {
         const l = Math.hypot(use.out[0], use.out[1]), out = [Math.round(use.out[0] / l), Math.round(use.out[1] / l)], b = use.box, x = [b.min.x + CX + shift, b.max.x + CX + shift], y = [b.min.z + CY, b.max.z + CY], i = out[0] ? 0 : 1, side = i ? x : y, front = (i ? y : x)[out[i] > 0 ? 1 : 0];

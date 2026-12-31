@@ -77,7 +77,7 @@ export function living(B, P, o) {
     // TV, 57 x 32.6 inches.
     const [tw, th] = [2.375, 2.72], tv = face + 0.06;
     round('matteBlack', face - 0.03, tv + 0.1, c - tw, c + tw, low, low + th, 0.02);
-    box('screen', tv + 0.095, tv + 0.104, c - tw + 0.025, c + tw - 0.025, low + 0.035, low + th - 0.025);
+    box('screen', tv + 0.095, tv + 0.104, c - tw + 0.025, c + tw - 0.025, low + 0.035, low + th - 0.025); B.use({ kind: 'tv', group: G, at: [tv + 0.118, c], z: low + th / 2 + 0.005, floor: 0, face: [1, 0], w: 2 * tw - 0.05, h: th - 0.06 });
   }
 
   // Runs the wood grain of the piece added last along the fireplace wall.

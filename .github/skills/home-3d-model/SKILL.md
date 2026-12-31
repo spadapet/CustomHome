@@ -131,6 +131,7 @@ commit so the next session starts with the truth.
 | `opener.js` | Opening cabinets and drawers with a click |
 | `use.js` | The use button: opens appliances, sits, lies down, takes the broom, runs water, lights the fire |
 | `notes.js` | Musical notes that float out of the piano while someone sits at it |
+| `screen.js` | The cartoon on a TV while someone sits or lies in front of it |
 | `solid.js` | What a walker stands on and bumps into |
 | `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |

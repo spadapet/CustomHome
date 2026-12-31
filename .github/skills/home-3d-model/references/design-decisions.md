@@ -350,7 +350,8 @@ grids and the tall master bath window.
 - Gas fireplace 48" wide, its flames moving only during a walk, in a 7.5 ft surround with a 65" TV
   above and six styles. 3 ft windows beside it.
 - 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs. Musical notes float out
-  of it and fade away while someone sits at it.
+  of it and fade away while someone sits at it. The TV in front of a seat or bed shows a still cartoon while
+  someone is in it: a drawing made for this page, a cat with a bird on its head, not a known character.
 - Stairs: solid hardwood treads, horizontal black rails with a wood handrail,
   on both sides of the lower flight. From a photo, the owner had the risers made white, later those to the basement too, with white boards
   under the ends of the treads, and the posts stop on the treads instead of going through them. He also had the walls of the stairwell cleaned up:

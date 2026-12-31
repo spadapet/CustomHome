@@ -181,7 +181,7 @@ export function pieces(B, G, base, style) {
     for (let i = 0; i < n; i++) { const [p, q] = [a + i * k + 0.01, a + (i + 1) * k - 0.01]; s.sit((p + q) / 2, d - 1.35, 1.52, [1.6, 0], -0.2); s.soft(m, p, q, 0.45, d + 0.03, 1.0, 1.52, 0.12, 0.05); s.soft(m, p, q, 0.46, 1.02, 1.5, 2.82, 0.18, 0.1, -0.16); }
     return s;
   }
-  function television(s, inches) { const w = (inches * 0.8716) / 12, h = (inches * 0.4903) / 12, z = 3.05; s.round('matteBlack', -w / 2, w / 2, 0.04, 0.16, z, z + h, 0.02); s.box('screen', -w / 2 + 0.03, w / 2 - 0.03, 0.15, 0.166, z + 0.04, z + h - 0.03); } // hung on the wall
+  function television(s, inches) { const w = (inches * 0.8716) / 12, h = (inches * 0.4903) / 12, z = 3.05; s.round('matteBlack', -w / 2, w / 2, 0.04, 0.16, z, z + h, 0.02); s.box('screen', -w / 2 + 0.03, w / 2 - 0.03, 0.15, 0.166, z + 0.04, z + h - 0.03); const [a, b] = [s.X(0, 0), s.X(0, 1)]; B.use({ kind: 'tv', group: G, at: s.X(0, 0.18), z: s.up(z + h / 2 + 0.005), floor: s.up(0), face: [b[0] - a[0], b[1] - a[1]], w: w - 0.06, h: h - 0.07 }); } // hung on the wall
   function mediaConsole(x, y, turn, w = 6, tv = 65) { // walnut, with fluted doors
     const s = spot(x, y, turn), h = 1.95, d = 1.42, n = Math.round(w / 1.5); s.round('mantel', -w / 2, w / 2, 0.05, d, 0.42, h, 0.03); legs(s, 'mantel', w - 0.5, 0.25, d - 0.18, 0.44, 0.13);
     for (let i = 0; i < n; i++) { const a = -w / 2 + 0.06 + (i * (w - 0.12)) / n, b = a + (w - 0.12) / n; s.box('slatBack', a + 0.015, b - 0.015, d - 0.01, d + 0.006, 0.5, h - 0.09); const q = Math.round((b - a) / 0.12); for (let j = 0; j < q; j++) s.box('mantel', a + 0.03 + (j * (b - a - 0.06)) / q, a + 0.03 + ((j + 0.72) * (b - a - 0.06)) / q, d, d + 0.045, 0.52, h - 0.11); }
