@@ -258,13 +258,13 @@ export class Builder {
   // Notes something that a person walking around can use, like a seat or a sink.
   use(item) { this.found.push(item); }
   // Notes a lamp, one of those in `lighting.js`, at a plan point and height. A long one reaches `half` to each side, as plan feet right and forward.
-  light(name, at, half) { this.lights.push({ name, at, half }); }
+  light(name, at, half, more) { this.lights.push({ name, at, half, ...more }); } // `more` is for the ones outside: which way is `out` from the wall, where a floodlight aims, and how `near` nothing shades it
   // Every lamp in the house, where it is now.
   get lamps() {
-    return [...this.sections.values()].flatMap((s) => s.lights.flatMap(({ name, at: [x, y, z], half: [u, v] = [0, 0] }) => {
+    return [...this.sections.values()].flatMap((s) => s.lights.flatMap(({ name, at: [x, y, z], half: [u, v] = [0, 0], ...more }) => {
       const it = s.items.find((i) => i.lights.some((l) => l.name === name && l.at[0] === x && l.at[1] === y && l.at[2] === z)); if (it?.gone) return [];
       const m = placed(it ?? { box: new THREE.Box3() }, it && this.edits.get(it.id)), p = toWorld(x, y, z).applyMatrix4(m), h = new THREE.Vector3(u, 0, v).transformDirection(m).multiplyScalar(Math.hypot(u, v));
-      return [{ name, at: [p.x + CX + s.right, p.z + CY, p.y], half: [h.x, h.z] }];
+      return [{ name, at: [p.x + CX + s.right, p.z + CY, p.y], half: [h.x, h.z], ...more }];
     }));
   }
   // Notes where an appliance from `products.js` stands, between two plan points and two heights.

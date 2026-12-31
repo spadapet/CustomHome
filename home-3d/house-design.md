@@ -1012,6 +1012,8 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
 **Lights in the garage:** four flat lights on the ceiling, 4 ft long, 5" wide and 2" high, with about 2500 lumens each, 2700 K. Middles (x, y): (44.46, 30) and (44.46, 41.5) between the cars, both front to back;
 (40.6, 24.7) over the workbench's front edge and (50.7, 15.5) between the bicycles and the steps, both across. They clear the raised garage doors by about 3". No wall lamps or canned lights.
 
+**Lights outside**, 2700 K as well: each floodlight head gives 1300 lumens in a wide beam, 2600 for the pair. The four large lanterns in front give 800 each; the one by the patio door is the same style, smaller. The tall style has two lamps of 400, one down and one up, and the small lantern gives 450.
+
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
 
@@ -1962,8 +1964,8 @@ and no notes, help text or badges.
   with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
   and goes along in a share link.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
-- **Lighting:** a lighting test that turns off the sun and sky and shows the first or second floor from above, or both on a walk, by their own lamps only. Checkboxes for each
-  room and each kind of light (wall, table, hanging, under cabinets, canned), buttons for all rooms and no rooms, and how many lights of each kind the chosen rooms have on each floor. The fire is off in it.
+- **Lighting:** a lighting test that turns off the sun and sky and shows one floor from above, or all of them from outside and on a walk, by their own lamps only. Checkboxes for each
+  room and each kind of light (wall, table, hanging, under cabinets, canned, floodlights), buttons for all rooms and no rooms, and how many lights of each kind the chosen rooms have on each floor. The fire is off in it.
 - **Roof, Colors, Floor tile, Options:** the sliders, styles and switches in this file. The dormers are in Roof. Each option has a Show button that moves the camera to it.
 - **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. A click opens a cabinet or drawer, here and in the 3D view. One button uses what a white dot
   marks: appliances, seats, beds, sinks, fire, broom. The person is bald with a short beard shadow, a Visual Studio T-shirt and jeans.

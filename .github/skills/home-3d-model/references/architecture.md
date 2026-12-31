@@ -353,7 +353,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 
 ## Lighting test (`lighting.js`)
 
-- On with `state.lightTest` on one floor's view, which lights only that floor, and during a walk, which lights all three; other views look as always. `state.lit` says which rooms (`LIT_ROOMS`)
+- On with `state.lightTest`. One floor's view lights only that floor; a walk and the views of the whole house light all three. `state.lit` says which rooms (`LIT_ROOMS`)
   and kinds (`LIT_KINDS`) are on. `lightRooms()` in `main.js` applies them, from `refresh()` and after furniture is edited.
 - Lamps report themselves where they are drawn, with `B.light(name, [x, y, z], half)` or `s.light`; `house.lights` lists them. `half` is half the length of a bar. A lamp on
   furniture that moves goes along. `LAMPS` has the lumens of each name. `litLamps` picks those used, with their room and floor; the ones over the two stair
@@ -362,8 +362,11 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   sun in the test. With the test off the shader is the usual one. Turning it on compiles them all; `renderer.compile` starts them together, 0.9 s instead of 4.3.
 - All shadows are in one depth picture: one square for a lamp that shines down (a larger one for `wide` lamps, the garage's), six for one that shines all around. `draw` runs before each picture and
   redraws only the sides of lamps that are on and can shine on something that moved. A door upstairs touches 80 sides, so the page's loop sets `left`, 12 a frame: the nearest lamps go first and the rest follow in the next frames. Pictures and scripts draw all. Shades and glass cast none, and nothing within `near` of a lamp does.
-- "Circle lights" (`state.lightRings`, `rings.js`) works with the test on or off: one mesh of red circles around the chosen lamps, never the table lamps. In the views of one floor they show through everything. During a walk they have depth, and `lineOfSight` leaves out those behind walls.
+- "Circle lights" (`state.lightRings`, `rings.js`) works with the test on or off: one mesh of red circles around the chosen lamps, never the table lamps. In the views of one floor they show through everything. In the views of the whole house only the lights outside have one. There and during a walk they have depth, and `lineOfSight` leaves out those behind walls.
 - Each floor has its own third of `LISTS` and of the bounce picture, from the basement up, split at `SPLITS`. `WELL` is the space over the stairs, where light goes from one floor to the next. The ground is lower than `SPLITS[0]` too, so outside `CELLAR` the basement's squares get the first floor's lamps. The garage's floor and its steps are as low: `GARAGE`, `NOOK` and one more box in the shader count them as the first floor, down to 2 ft below it. `fitRooms(P)` and `uLong` switch `NOOK`, that box and the rooms in the panel for the long mud room. Those boxes must not end in the plane of a wall or door, or it flickers.
+- Lamps with `outside` (`lights.js`) say which way is `out` from their wall and light all in front of it, on every floor's squares (`facing`), up to `REACH`. Those with an `aim`, the floodlight heads and the tall light's two lamps, are the shader's type 3: a beam with one shadow square turned that way (`toward`).
+  Only for them do the roofs, lawn, fence and porch cast shadows, and furniture indoors doesn't (`shades`); drawing it tripled the time. They take no part in `Bounce`.
+- `u.expose` makes the picture three times as bright, with faint moonlight, in views from outside and as a walker steps away from the house (`outdoors`). Indoors and in the views of one floor nothing changes. Lamps inside don't light anything over the second floor's ceilings, which are only drawn during a walk.
 - Three things keep it fast, and none changes the picture. `sort` gives each 6" square of the plan (`LISTS`) the lamps that can shine there, by `reachable`: within range
   and not behind a wall, with every door and window counted as open. `u.render` draws the opaque shapes first without colors, so only what is seen gets lit; draw the page's
   picture with it, not with `renderer.render`. And doors redraw few shadows, as above. A wall lower than the ceiling still blocks a lamp in `reachable`.

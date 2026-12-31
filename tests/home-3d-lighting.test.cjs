@@ -18,13 +18,24 @@ test('In the lighting test every lamp belongs to a room, and every room has one,
     assert.deepEqual(lamps.filter(l => !l.room).map(l => [l.name, ...l.at]), [], 'lamps in no room can never be turned on');
     for (const [id, name] of LIT_ROOMS) assert.ok(lamps.some(l => l.room === id), `${name} has no light`);
     assert.deepEqual(countLamps(house.lights, rooms).litCan, [cans0(house.plan).length, cans1(house.plan).length, cans2(house.plan).length]); assert.deepEqual(Object.keys(countLamps(house.lights, rooms)), Object.keys(LIT_KINDS));
-    assert.equal(sum(countLamps(house.lights, rooms)), lamps.length, 'every lamp is counted once'); assert.equal(sum(countLamps(house.lights, {})), 0);
-    assert.deepEqual(countLamps(house.lights, { litBath4: true }), { litWall: [0, 0, 2], litLamp: [0, 0, 0], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 1] });
-    assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0, 0], litLamp: [0, 0, 2], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 7] }, 'the loft has canned lights and no fixtures or wall lamps');
+    assert.equal(sum(countLamps(house.lights, rooms)), lamps.length - 4, 'every lamp is counted once, and the two heads of a floodlight together'); assert.equal(sum(countLamps(house.lights, {})), 0);
+    assert.deepEqual(countLamps(house.lights, { litBath4: true }), { litWall: [0, 0, 2], litLamp: [0, 0, 0], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 1], litFlood: [0, 0, 0] });
+    assert.deepEqual(countLamps(house.lights, { litLoft: true }), { litWall: [0, 0, 0], litLamp: [0, 0, 2], litHang: [0, 0, 0], litUnder: [0, 0, 0], litCan: [0, 0, 7], litFlood: [0, 0, 0] }, 'the loft has canned lights and no fixtures or wall lamps');
     assert.deepEqual(['litStairs0', 'litStairs'].map(id => lamps.filter(l => l.room === id && l.floors.length > 1).map(l => l.floors)), [[[0, 1]], [[1, 2]]], 'each stair landing has a lamp for the floors below and above it');
     assert.deepEqual(countLamps(house.lights, { litGarage: true }).litHang, [0, strips(house.plan).length, 0], 'the garage has its 4 ft lights'); assert.equal(countLamps(house.lights, { litMud: true }).litCan[1], chosen.longMud ? 3 : 2, 'the mud room has its own canned lights');
     assert.equal(countLamps(house.lights, { litCloset: true }).litCan[1], chosen.guestSplit ? 2 : 1, 'the separate guest closet has its own canned light, besides the hall to the bath');
     assert.deepEqual(countLamps(house.lights, { litRec: true }).litHang, [0, 0, 0], 'the main basement has canned lights and no ceiling fixtures');
+  }
+});
+
+test('The lights outside are lamps too, and the floodlights shine down and away from their wall', options, async () => {
+  const { createHouse, defaults } = await load('house.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { litLamps, countLamps, ringed, LIT_ROOMS, LIT_KINDS } = await load('lighting.js'), { LIGHT_STYLES } = await load('lights.js');
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new MeshBasicMaterial()) })), all = Object.fromEntries([...LIT_ROOMS.map(([id]) => id), ...Object.keys(LIT_KINDS)].map(id => [id, true]));
+  for (const lightStyle of Object.keys(LIGHT_STYLES)) {
+    house.update({ ...defaults(), lightStyle }, 53, 38); const n = countLamps(house.lights, { litOutside: true }), outside = litLamps(house.lights).filter(l => l.room === 'litOutside');
+    assert.deepEqual([n.litWall, n.litFlood], [[0, 5, 0], [0, 4, 0]], lightStyle);
+    for (const { name, out: [u, v], aim } of outside) { assert.equal(Math.abs(u) + Math.abs(v), 1, name); if (name === 'flood') assert.ok(aim[2] < -0.4 && aim[0] * u + aim[1] * v > 0.3, String(aim)); }
+    assert.equal(ringed(house.lights, all, true, [0, 1, 2], true).length, outside.length, 'seen from outside, only these have circles');
   }
 });
 

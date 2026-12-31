@@ -24,10 +24,10 @@ export function createRings(scene) {
   const mesh = new THREE.Mesh(geometry, material); mesh.name = 'rings'; mesh.frustumCulled = false; mesh.renderOrder = 15; mesh.raycast = () => {}; mesh.visible = false; scene.add(mesh);
   let list = [], sight = null, key = '';
   const rings = {
-    // Shows them around the lamps that `choices` has on, on these floors, or none of them.
-    show(on, house, choices, furniture, floors, walking) {
-      mesh.visible = on; if (!on) return; material.depthTest = walking; key = '';
-      list = ringed(house.lights, choices, furniture, floors); if (!walking) sight = null; else if (sight?.plan !== house.plan) sight = lineOfSight(house.plan);
+    // Shows them around the lamps that `choices` has on, on these floors, or only the ones outside.
+    show(on, house, choices, furniture, floors, walking, outside) {
+      mesh.visible = on; if (!on) return; material.depthTest = walking || outside; key = '';
+      list = ringed(house.lights, choices, furniture, floors, outside); if (!walking) sight = null; else if (sight?.plan !== house.plan) sight = lineOfSight(house.plan);
     },
     // Picks those that aren't behind a wall, just before the picture is drawn.
     draw(camera) {
