@@ -132,7 +132,7 @@ Windows side by side count separately. The areas of the two floors are the ones 
 **The owner's own choice, "Custom home".** The page opens with it, and it comes from the design he saved as "LilaFav1". The exact settings are in
 section 22, and his furniture moves below them. In words:
 
-- **Rooms:** the walls are the drawn ones except behind the guest room, where `guestSplit` is on: a laundry closet with double doors on the left, a hall to the bath, a walk-in closet on the right, and a bath 5'-4" deep. The kids' study has plain wall on the hall side (`studyWall`) and glass pocket doors facing the kitchen (`studyDoors`). The stair window is the lower one (`stairWindow`). The master bath's window is as tall as the bedroom's.
+- **Rooms:** the walls are the drawn ones except behind the guest room, where `guestSplit` is on: a laundry closet with double doors on the left, a hall to the bath, a walk-in closet on the right, and a bath 5'-4" deep. The kids' study has plain wall on the hall side (`studyWall`) and glass pocket doors facing the kitchen (`studyDoors`). The stair window is the lower one (`stairWindow`). The master bath's window is the taller one (`bathWindow`).
 - **Kitchen:** apron sink. No wall lamps beside the kitchen window or in the dining room.
 - **Front:** porch 6" below the front door as drawn, porch and steps in aggregate on a stone base, walk around the porch.
 - **Dormers:** all three 53° as drawn, faced with smooth stone blocks in Almond, with a narrow slatted vent near the top and Craftsman windows. No part of the roof is over 38 ft above the grass.
@@ -166,7 +166,7 @@ Switches in the panel:
 | `grids` | Grids in the windows | on |
 | `dining` | Dining room 1 ft deeper | off |
 | `stairWindow` | Lower stair window, across both floors | off |
-| `bathWindow` | Master bath window as tall as the bedroom's | off |
+| `bathWindow` | Taller master bath window | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
 | `noDormers` | No dormers | off |
 | `wrapWalk` | Walkway around the front porch | on |
@@ -188,7 +188,7 @@ What they do beyond the walls in section 9:
   game area below. Its 3 ft side windows move back half a foot.
 - **`stairWindow`** lowers the stair window so that it is centered on the second floor's level and lights the landing. It then
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
-- **`bathWindow`** makes the master bath's window as tall as the bedroom's, with its sill at 3.16 ft instead of 3.75. The
+- **`bathWindow`** makes the master bath's window taller, with its sill at 1.7 ft instead of 3.75, like the front bedrooms'. The
   lower half is frosted either way.
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
 - **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
@@ -618,7 +618,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **`bathWindow` turned on**
 
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower half frosted)
-- In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.16 to 8 (1 unit; cranks open: 1; lower half frosted)
+- In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower half frosted)
 
 **`plainFront` turned on**
 
@@ -1038,7 +1038,7 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
 
 - Vanity on the left wall with two sinks, a mirror over each. Three wall lamps: one in the middle between the mirrors and one on each outer side. No plant on it, and no rug. Toilet room and linen closet at the rear.
 - **Window** in the rear wall between those two: 3 ft wide, x 20.07 to 23.07, 3.75 to 8 ft up. Its lower half is frosted
-  glass. `bathWindow` lowers the sill to 3.16 ft, like the bedroom's.
+  glass. `bathWindow` lowers the sill to 1.7 ft for more light, well above the dining room's roof.
 - **Tub:** 60" x 32" x 19", dropped into a stone deck along the front wall, starting at the left wall. Behind its far end the stone goes on 10" as a
   ledge. The faucet and folded towels are on the ledge. No hand shower, nothing across the tub, and no
   shelf in the tiled wall over it.

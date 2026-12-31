@@ -44,6 +44,9 @@ A camera inside a wall shows one flat color; move it into the room or above the
 walls. Check both states of any option you touch, neighbors that could collide,
 and the same thing close up and from the street.
 
+The seven views in `architect-comments.html` show the default design. After the default or something visible outside changes, take them again with
+`node .github\skills\home-3d-model\scripts\architect-views.cjs`, or only some with their numbers, such as `2 4` for the two of the rear.
+
 ## Scripts in the page
 
 `scripts\run.cjs SCRIPT.js|- [--gpu]` runs the body of an async function in the

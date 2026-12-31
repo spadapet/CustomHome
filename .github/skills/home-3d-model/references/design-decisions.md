@@ -466,7 +466,7 @@ grids and the tall master bath window.
   - **Mirror:** full length, on the toilet room's outside wall beside the closet door, 3" above the baseboard, which the owner did not want it to touch. The door to the closet is where the new plan draws it. The owner had asked for it centered on the wall between
     the toilet room and the shower, which is a few inches away. The towel hook did not fit beside the door. A towel bar on the outside of the shower's half wall took its place, and the owner had it removed.
   - **No rug, and no plant on the vanity:** the owner had both removed.
-  - **Window:** 3 ft wide with its sill at 3.75 ft, as drawn. The owner asked for one as tall as the bedroom's: the `bathWindow` option, on in his saved designs. The lower half is frosted either way (`frosted` on the opening).
+  - **Window:** 3 ft wide with its sill at 3.75 ft, as drawn. The owner asked for one as tall as the bedroom's (sill at 3.16), the `bathWindow` option, on in his saved designs, and later for a longer one for more light, so its sill is at 1.7 now, like the front bedrooms'. The toilet room's window stays at 3.75, because the toilet is under it. The lower half is frosted either way (`frosted` on the opening).
 - **Closets:** only what the owner's builder can make: white painted panels 1 1/2"
   thick, fixed shelves to the ceiling, bronze rods and a low shoe shelf, with the
   wall as the back. No drawers, doors, base or wood finish. Drawers are the

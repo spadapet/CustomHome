@@ -63,7 +63,7 @@ test('A garage side dormer that passes the ridge behind it ends there in an upri
 test('Only the lower half of the master bath window is frosted, as drawn or taller', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  for (const [bathWindow, high] of [[false, 4.25], [true, 4.84]]) {
+  for (const [bathWindow, high] of [[false, 4.25], [true, 6.3]]) {
     house.update({ ...defaults(), bathWindow }, 45, 38);
     const spans = name => house.groups.f2.children.filter(m => m.name === name).map(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; });
     const [box, ...more] = spans('walls 2: frosted');
