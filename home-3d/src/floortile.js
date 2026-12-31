@@ -4,7 +4,7 @@ import { FLOOR0, FLOOR2 } from './plan.js';
 
 // The tile on the floors that aren't hardwood. One style goes everywhere, and each room can have its own. Each room has its own material, so a change only repaints.
 export const FLOOR_TILES = {
-  'Stone': [['square', 'Light gray squares'], ['marble', 'White marble, large'], ['limestone', 'Warm limestone, large'], ['travertine', 'Travertine, 12" x 24"'], ['slate', 'Charcoal slate, 12" x 24"'], ['terrazzo', 'Terrazzo']],
+  'Stone': [['square', 'Light gray squares'], ['marble', 'White marble, large'], ['limestone', 'Warm limestone, large'], ['travertine', 'Travertine, 12" x 24"'], ['slate', 'Charcoal slate, 12" x 24"'], ['linear', 'Gray with fine lines, 12" x 24"'], ['terrazzo', 'Terrazzo']],
   'Pattern': [['checker', 'Black and white checkerboard'], ['checkerSoft', 'Taupe and cream checkerboard'], ['herringbone', 'White marble herringbone'], ['basket', 'Marble basketweave'], ['octagon', 'White octagons, black dots'], ['cementBlue', 'Patterned cement, blue'], ['cementGray', 'Patterned cement, gray']],
   'Small and shaped': [['hexSmall', 'Small white hexagons'], ['hexLarge', 'Large gray hexagons'], ['penny', 'White penny rounds'], ['green', 'Handmade green squares']],
   'Warm': [['wood', 'Wood look planks'], ['terracotta', 'Terracotta squares'], ['terracottaHex', 'Terracotta hexagons'], ['brick', 'Brick herringbone']],
@@ -18,9 +18,10 @@ const tone = (hex, by = 0.05) => shade(hex, 1 - by + rnd() * 2 * by), PX = 1024;
 const sheet = (w, h, grout, draw) => ({ ft: [w, h], picture: canvas(PX, Math.round((PX * h) / w), (g, W, H) => { g.fillStyle = grout; g.fillRect(0, 0, W, H); g.scale(W / w, H / h); draw(g, w, h); }) });
 const path = (g, points) => { g.beginPath(); points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
 // One piece of stone, `points` around it, with soft clouds and veins.
-function stone(g, points, hex, { veins = 0, vein = '#8d8f92', clouds = 0, cloud = '#b9b6b0', pits = 0, by = 0.03, grain } = {}) {
+function stone(g, points, hex, { veins = 0, vein = '#8d8f92', clouds = 0, cloud = '#b9b6b0', pits = 0, by = 0.03, grain, lines = 0 } = {}) {
   g.save(); path(g, points); g.clip(); g.fillStyle = tone(hex, by); const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y, size = Math.max(w, h); g.fillRect(x, y, w, h);
   for (let i = 0; i < clouds; i++) { const a = x + rnd() * w, b = y + rnd() * h, r = size * (0.15 + rnd() * 0.3), f = g.createRadialGradient(a, b, 0, a, b, r); f.addColorStop(0, `${cloud}55`); f.addColorStop(1, `${cloud}00`); g.fillStyle = f; g.fillRect(x, y, w, h); }
+  for (let i = 0; i < lines; i++) { const b = y + rnd() * h, a = x + (rnd() * 1.4 - 0.4) * w; g.strokeStyle = shade(hex, rnd() < 0.55 ? 0.68 + rnd() * 0.22 : 1.1 + rnd() * 0.3); g.globalAlpha = 0.1 + rnd() * 0.32; g.lineWidth = 0.004 + rnd() ** 2 * 0.036; g.beginPath(); g.moveTo(a, b); g.lineTo(a + w * (0.4 + rnd()), b + (rnd() - 0.5) * 0.006); g.stroke(); }
   if (grain) for (let i = 0; i < 26; i++) { const b = y + rnd() * h, k = (rnd() - 0.5) * 0.05; g.strokeStyle = shade(hex, rnd() < 0.7 ? 0.6 : 1.25); g.globalAlpha = 0.12 + rnd() * 0.25; g.lineWidth = 0.003 + rnd() * 0.01; g.beginPath(); g.moveTo(x, b); g.bezierCurveTo(x + w * 0.3, b + k, x + w * 0.6, b - k, x + w, b + k / 2); g.stroke(); }
   g.lineCap = 'round'; for (let i = 0; i < veins; i++) { const turn = 0.5 + rnd() * 0.6; let a = x + rnd() * w - Math.cos(turn) * size * 0.6, b = y + rnd() * h - Math.sin(turn) * size * 0.6; g.strokeStyle = vein; g.globalAlpha = 0.18 + rnd() * 0.35; g.lineWidth = size * (0.004 + rnd() * 0.012); g.beginPath(); g.moveTo(a, b); for (let k = 0; k < 12; k++) { a += Math.cos(turn + (rnd() - 0.5) * 1.3) * size * 0.11; b += Math.sin(turn + (rnd() - 0.5) * 1.3) * size * 0.11; g.lineTo(a, b); } g.stroke(); }
   g.globalAlpha = 0.3; g.fillStyle = shade(hex, 0.55); for (let i = 0; i < pits; i++) { g.beginPath(); g.ellipse(x + rnd() * w, y + rnd() * h, 0.004 + rnd() * 0.02, 0.003 + rnd() * 0.004, 0, 0, 7); g.fill(); }
@@ -49,6 +50,7 @@ const MARBLE = { veins: 5, clouds: 3, vein: '#86847f', cloud: '#bfbab0' }, DRAWN
   limestone: [() => rows(3, 3, 2, 2, '#a99d88', () => '#cdbfa6', { clouds: 6, cloud: '#a8977a', pits: 40 }, 0.007), 0.6],
   travertine: [() => rows(3, 4, 2, 1, '#a08e73', () => '#cbb594', { clouds: 4, cloud: '#a88c66', pits: 90, by: 0.06 }, 0.007, 1), 0.5],
   slate: [() => rows(3, 4, 2, 1, '#2b2d2f', () => '#4a4e51', { clouds: 7, cloud: '#6e7678', veins: 2, vein: '#7c8486', by: 0.14 }, 0.01, 1), 0.7],
+  linear: [() => rows(2, 4, 2, 1, '#aca69c', () => '#625b53', { lines: 150, by: 0.05 }, 0.007), 0.5],
   terrazzo: [() => sheet(4, 4, '#a9a69f', (g) => { for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { g.save(); path(g, box(i * 2, j * 2, 2, 2, 0.005)); g.clip(); g.fillStyle = '#d6d2c9'; g.fillRect(i * 2, j * 2, 2, 2); for (let n = 0; n < 900; n++) { const x = i * 2 + rnd() * 2, y = j * 2 + rnd() * 2, r = 0.008 + rnd() ** 2 * 0.04, t = rnd() * 6; g.fillStyle = ['#8d8a83', '#5d5f60', '#b9a68a', '#a9765a', '#f0ede6', '#7f8f8a'][Math.floor(rnd() * 6)]; path(g, [0, 1, 2, 3, 4].map((k) => [x + Math.cos(t + k * 1.26) * r * (0.6 + rnd() * 0.5), y + Math.sin(t + k * 1.26) * r * (0.6 + rnd() * 0.5)])); g.fill(); } g.restore(); } }), 0.35],
   checker: [() => rows(4, 4, 1, 1, '#8b8c8c', (i, j) => ((i + j) % 2 ? '#26282a' : '#dddeda'), { veins: 2, vein: '#8e9497' }, 0.005), 0.3],
   checkerSoft: [() => rows(4, 4, 4 / 3, 4 / 3, '#a59a89', (i, j) => ((i + j) % 2 ? '#9c8b77' : '#d9d0bf'), { clouds: 3, cloud: '#b8a78e', veins: 2, vein: '#cdbfa8' }, 0.005), 0.4],
