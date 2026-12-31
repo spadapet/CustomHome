@@ -72,7 +72,7 @@ export function living(B, P, o) {
     const edge = style === 'plaster' ? face + 0.42 : face;
     glow('z', 0.055, [edge, face + 5], [c - 5.5, c + 5.5], [face, c], 4, 3.9, 'fireGlow'); if (style === 'plaster') glow('z', 0.785, [face, edge], [c - 4.7, c + 4.7], [face, c], 2, 3.4, 'fireGlow');
 
-    if (style !== 'slab') sconces();
+    sconces();
 
     // TV, 57 x 32.6 inches.
     const [tw, th] = [2.375, 2.72], tv = face + 0.06;

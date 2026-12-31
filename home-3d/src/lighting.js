@@ -66,7 +66,8 @@ export const ringed = (lights, choices, furnished, floors, outside) => litLamps(
 
 // 4" recessed lights, 2700 K. These are the first floor's.
 export const cans1 = (P) => [
-  [5.5, 6.5], [12.5, 6.5], [5.5, 17], [12.5, 17], // family room
+  ...[6.5, 11.75, 17].flatMap((y) => [5.5, 12.5].map((x) => [x, y])), // family room
+  ...[5.5, 14.75].flatMap((y) => [18.96, 24.71].map((x) => [x, y])), // the open floor in front of the dining area, evenly between the couch and the island and between the dining area and the kids study
   [33, 6.67], [35.2, 6.67], [33, 11.17], [35.2, 11.17], [33, 15.67], [35.2, 15.67], [34.875, 2.1], [47.5, 2.1], // kitchen, centered between the island and the counter across from it, and on the cooktop, and over the sinks in the kitchen and the prep kitchen
   [43.2, 5], [51, 5], ...(P.longMud ? [[42.3, 12.85], [47.1, 12.85], [51.9, 12.85]] : [[41.6, 11.6], [41.6, 18.6]]), [21.5, 32.1], // pantry, mud room, guest shower
   [26, 36.9], ...(P.split ? [[30.4, 37.4], [21.7, 36.75]] : []), [10.46, 33.1], [4, 34.4], [30.5, 31.8], // the guest room's closet, or the hall, the walk-in closet and the laundry in its place, coat closet, powder room, guest toilet

@@ -1001,7 +1001,7 @@ These pieces are not in the tables of section 18.
 
 - **Fireplace** on the left wall, centered at y 11.42, with a 3 ft window on each side, y 3.47 to 6.47 and 16.38 to 19.38. The surround is 7.5 ft wide, stands out to x 2 and goes up to the
   ceiling. Gas opening 4 ft wide, z 0.95 to 2.35. Mantel at 4.05 to 4.5 ft and a 65" TV above it, its bottom at 4.72 ft
-  (3.72 in styles without a mantel). A wall lamp on the far side of each window, 9.42 ft from the middle and 5.5 ft up: behind the tree, and over the end of the piano.
+  (3.72 in styles without a mantel). A wall lamp on the far side of each window, 9.42 ft from the middle and 5.5 ft up: behind the tree, and over the end of the piano. Every fireplace style has them; between a window and the fireplace there is no room for one.
 - **Sectional,** 11'-3" by 7'-8", 3.66 ft deep, mushroom: its back at x 16.08, from y 5.79 to 17.05, facing the fire. The short side runs along
   y 5.79 to 9.45 toward the fireplace, to x 8.42.
 - **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.97), turned toward the rear and a bit to the right, and one at (8.55, 15.97), toward the
@@ -1023,8 +1023,8 @@ Six fireplace styles: see section 20. "Slab" is a 6.4 ft wide stone slab between
 - White glass library doors on the left. No furniture.
 
 **Lights on the first floor:** all light is warm, 2700 K. The hall has canned lights and the front hall's round one, and no wall lamps: the owner had them removed. Besides the lamps
-beside mirrors, windows and beds, the only small brass wall lamp is over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
-Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitchen (33, 6.67), (35.2, 6.67), (33, 11.17), (35.2, 11.17), (33, 15.67), (35.2, 15.67), centered between the island and the cooktop wall's counter, and on the cooktop, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
+beside mirrors, windows and beds, and on both sides of the family room's fireplace windows, the only small brass wall lamp is over the stair landing, under its window. The canned lights are 4" across, recessed, with the lamp set back in a dark ring so it doesn't glare.
+Middles (x, y): family room, six: x 5.5 and 12.5 at y 6.5, 11.75 and 17; the open floor between it and the dining area, four: x 18.96 and 24.71 at y 5.5 and 14.75, evenly between the couch and the island and between the dining area and the kids' study; kitchen (33, 6.67), (35.2, 6.67), (33, 11.17), (35.2, 11.17), (33, 15.67), (35.2, 15.67), centered between the island and the cooktop wall's counter, and on the cooktop, and one over each sink (34.875, 2.1), (47.5, 2.1); pantry (43.2, 5), (51, 5); mud room (41.6, 11.6),
 (41.6, 18.6); guest shower (21.5, 32.1); guest closet (26, 36.9), which is the hall to the bath with `guestSplit`, where the walk-in closet has its own (30.4, 37.4) and so has the laundry (21.7, 36.75); coat closet (10.46, 33.1); powder room (4, 34.4); guest toilet room (30.5, 31.8);
 hall (16.6, 34), (16.6, 41.2), (16.6, 26.3), in one line. None in the dining room.
 
