@@ -193,7 +193,7 @@ commit so the next session starts with the truth.
   list is the default. A new list uses `full()`, and needs a row in `PAINTS` in `main.js`
   and handling in `M.paint`. Its key becomes the dropdown's `id`, so it can't match an
   `id` in `template.html`.
-- **Lamp or canned light:** `F.sconce(spot(...), 0, z)` in `wall lights` in `rooms.js`, or a point in `CANS` in `lighting.js`. Any other new lamp calls
+- **Lamp or canned light:** `F.sconce(spot(...), 0, z)` in `wall lights` or `wall lights 2` in `rooms.js`, or a point in `CANS` or `cans2` in `lighting.js`. Any other new lamp calls
   `s.light(kind, u, v, z)` or `B.light(...)` where it is drawn, or it stays dark in the lighting test. Update the list in section 15 of `house-design.md`.
 - **Front door, garage door, column or window trim style:** add `[id, name]` to a group in
   `frontdoors.js`, `garage.js`, `columns.js` or `windowtrim.js`, and a drawing under that id in the same file. Look at it up

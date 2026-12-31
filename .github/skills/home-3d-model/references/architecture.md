@@ -347,15 +347,16 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 
 ## Lighting test (`lighting.js`)
 
-- On with `state.lightTest` on the first floor's view and during a walk; other views look as always. `state.lit` says which rooms (`LIT_ROOMS`)
+- On with `state.lightTest` on the first or second floor's view, which lights only that floor, and during a walk, which lights both; other views look as always. `state.lit` says which rooms (`LIT_ROOMS`)
   and kinds (`LIT_KINDS`) are on. `lightRooms()` in `main.js` applies them, from `refresh()` and after furniture is edited.
 - Lamps report themselves where they are drawn, with `B.light(name, [x, y, z], half)` or `s.light`; `house.lights` lists them. `half` is half the length of a bar. A lamp on
-  furniture that moves goes along. `LAMPS` has the lumens of each name. `firstFloor` picks those used: the first floor's, and the one over the stair
-  landing. Lamps upstairs and in the basement report themselves too, so those floors need rooms in `LIT_ROOMS`, casters and a bounce of their own.
+  furniture that moves goes along. `LAMPS` has the lumens of each name. `litLamps` picks those used, with their room and floor; the one over the stair
+  landing lights both floors. Lamps in the basement report themselves too, so it needs rooms in `LIT_ROOMS`, casters and a bounce of its own. `countLamps` makes the panel's counts, of the chosen rooms and also of kinds that are off.
 - `u.add` puts the lamps into every standard material's shader. A material made outside `createMaterials` needs `materials.lit(m)`, or it is lit by the
   sun in the test. With the test off the shader is the usual one. Turning it on compiles them all; `renderer.compile` starts them together, 0.9 s instead of 4.3.
 - All shadows are in one depth picture: one square for a lamp that shines down, six for one that shines all around. `draw` runs before each picture and
-  redraws only the sides of lamps that are on and can shine on something that moved. Shades and glass cast none, and nothing within `near` of a lamp does.
+  redraws only the sides of lamps that are on and can shine on something that moved. A door upstairs touches 80 sides, so the page's loop sets `left`, 12 a frame: the nearest lamps go first and the rest follow in the next frames. Pictures and scripts draw all. Shades and glass cast none, and nothing within `near` of a lamp does.
+- Each floor has its own half of `LISTS` and of the bounce picture. `WELL` is the space over the stairs, where light goes from one floor to the other.
 - Three things keep it fast, and none changes the picture. `sort` gives each 6" square of the plan (`LISTS`) the lamps that can shine there, by `reachable`: within range
   and not behind a wall, with every door and window counted as open. `u.render` draws the opaque shapes first without colors, so only what is seen gets lit; draw the page's
   picture with it, not with `renderer.render`. And doors redraw few shadows, as above. A wall lower than the ceiling still blocks a lamp in `reachable`.

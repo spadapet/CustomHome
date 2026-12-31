@@ -955,6 +955,11 @@ Middles (x, y): family room (5.5, 6.5), (12.5, 6.5), (5.5, 17), (12.5, 17); kitc
 (41.6, 18.6); guest shower (21.5, 32.1); kids study (26, 24.4); guest closet (26, 36.9); coat closet (10.46, 33.1); library (5, 45), (9.6, 45); guest room (25.6, 42.4), (25.6, 48.6);
 hall (16.6, 34), (16.6, 41.2), (14.6, 26.3). None in the dining room or powder room. These are a first try, to be settled room by room.
 
+**Lights on the second floor**, in the same way and also a first try. Wall lamps, 5'-8 1/2" up, at (x, y): master bedroom beside the TV (16.92, 3.6), (16.92, 16.2) and over the sofa (2.6, 21.5), (7.8, 21.5);
+loft at the top of the stairs (12.4, 21.91), beside the TV (19.9, 17.92), between the closet doors (32.75, 17.92), over the bookcase (37.08, 23.9) and behind the sofa (25.2, 32.25); hall (22.08, 34.5); Bedroom 2 (49.67, 17.8), (44.5, 24.83);
+Bedroom 3 (32, 43.2), (26.5, 38.09); Bedroom 4 (0.92, 48.2), (8.3, 37.09). Lights under the cabinets over both laundry counters. Canned lights: two in the middle of the master bedroom, the loft and each of the other bedrooms, two in the
+master closet and the laundry, and one in every shower, over the master tub, and in the master toilet room, linen closets, storage closet, mechanical room and the closets of Bedrooms 2, 3 and 4. Their middles are in `cans2` in `lighting.js`.
+
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
 (28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
 
@@ -1183,6 +1188,10 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
 | Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom |
 | Side table with a lamp | 8.8 to 10.4 | 19.8 to 21.4 | 0 to 3.22 | front |  |
+| Wall lamp | 16.45 to 16.91 | 3.43 to 3.77 | 5.4 to 6 | left | 5'-8 1/2" up |
+| Wall lamp | 16.45 to 16.91 | 16.03 to 16.37 | 5.4 to 6 | left | 5'-8 1/2" up |
+| Wall lamp | 2.43 to 2.77 | 21.03 to 21.49 | 5.4 to 6 | rear | 5'-8 1/2" up |
+| Wall lamp | 7.63 to 7.97 | 21.03 to 21.49 | 5.4 to 6 | rear | 5'-8 1/2" up |
 
 **Master bath**
 
@@ -1234,6 +1243,11 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 19.73 to 20.07 | 17.93 to 18.39 | 5.4 to 6 | front | 5'-8 1/2" up |
+| Wall lamp | 32.58 to 32.92 | 17.93 to 18.39 | 5.4 to 6 | front | 5'-8 1/2" up |
+| Wall lamp | 36.61 to 37.07 | 23.73 to 24.07 | 5.4 to 6 | left | 5'-8 1/2" up |
+| Wall lamp | 25.03 to 25.37 | 31.78 to 32.24 | 5.4 to 6 | rear | 5'-8 1/2" up |
+| Wall lamp | 21.61 to 22.07 | 34.33 to 34.67 | 5.4 to 6 | left | 5'-8 1/2" up |
 | Media console with a TV | 21.55 to 27.65 | 17.96 to 19.39 | 0 to 6.11 | front | 6'-1" wide, 75" TV on the wall |
 | Love seat | 21.58 to 27.62 | 25.47 to 28.6 | 0 to 2.83 | rear | 6'-0" x 3'-1", 2 seats |
 | Side table with a lamp | 19.95 to 21.55 | 26.5 to 28.1 | 0 to 3.22 | front |  |
@@ -1247,12 +1261,15 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 12.23 to 12.57 | 21.92 to 22.38 | 5.4 to 6 | front | 5'-8 1/2" up |
 | Wall lamp | 0.93 to 1.39 | 26.35 to 26.69 | 0.6 to 1.2 | right | 0'-11" up |
 
 **Bedroom 2**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 49.2 to 49.66 | 17.63 to 17.97 | 5.4 to 6 | left | 5'-8 1/2" up |
+| Wall lamp | 44.33 to 44.67 | 24.36 to 24.82 | 5.4 to 6 | rear | 5'-8 1/2" up |
 | Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
 | Desk | 39.16 to 42.84 | 11.11 to 12.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
@@ -1296,6 +1313,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 31.53 to 31.99 | 43.03 to 43.37 | 5.4 to 6 | left | 5'-8 1/2" up |
+| Wall lamp | 26.33 to 26.67 | 38.1 to 38.56 | 5.4 to 6 | front | 5'-8 1/2" up |
 | Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen |
 | Nightstand | 30.54 to 31.94 | 46 to 47.5 | 0 to 3.38 | left |  |
 | Desk | 19.54 to 21.3 | 42.51 to 46.18 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
@@ -1306,6 +1325,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Wall lamp | 0.93 to 1.39 | 48.03 to 48.37 | 5.4 to 6 | right | 5'-8 1/2" up |
+| Wall lamp | 8.13 to 8.47 | 37.1 to 37.56 | 5.4 to 6 | front | 5'-8 1/2" up |
 | Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 11.63 to 13.03 | 46 to 47.5 | 0 to 3.38 | left |  |
 | Desk | 0.96 to 2.72 | 42.07 to 45.74 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
@@ -1905,8 +1926,8 @@ and no notes, help text or badges.
   ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor be dragged, turned by 45°, deleted and put back,
   with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
   and goes along in a share link.
-- **Lighting:** a lighting test that turns off the sun and sky and shows the first floor, from above or on a walk, by its own lamps only. Checkboxes for each
-  room and each kind of light (wall, table, hanging, under cabinets, canned), and buttons for all rooms and no rooms. The fire is off in it.
+- **Lighting:** a lighting test that turns off the sun and sky and shows the first or second floor from above, or both on a walk, by their own lamps only. Checkboxes for each
+  room and each kind of light (wall, table, hanging, under cabinets, canned), buttons for all rooms and no rooms, and how many lights of each kind the chosen rooms have on each floor. The fire is off in it.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
 - **Roof, Dormers, Colors, Options:** the sliders, styles and switches in this file. Each option has a Show button that moves the camera to it.
 - **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. A click opens a cabinet or drawer, here and in the 3D view. One button uses what a white dot

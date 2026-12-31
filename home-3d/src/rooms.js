@@ -224,6 +224,12 @@ function second(B, F, P, o) {
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
 
+  // Wall lights do most of the work upstairs too: facing the master bed and over its sofa, around the loft and hall, and in the kids' bedrooms. They clear the doors, windows and televisions.
+  B.section('wall lights 2', [], () => {
+    for (const [x, y, turn] of [[16.92, 3.6, LEFT], [16.92, 16.2, LEFT], [2.6, 21.5, REAR], [7.8, 21.5, REAR], [12.4, 21.91, FRONT], [19.9, 17.92, FRONT], [32.75, 17.92, FRONT], [37.08, 23.9, LEFT], [25.2, 32.25, REAR], [22.08, 34.5, LEFT],
+      [49.67, 17.8, LEFT], [44.5, 24.83, REAR], [32, 43.2, LEFT], [26.5, 38.09, FRONT], [0.92, 48.2, RIGHT], [8.3, 37.09, FRONT]]) F.sconce(spot(x, y, turn), 0, 5.7);
+  });
+
   B.section('stair light', [o.stairWindow], () => F.sconce(spot(0.92, o.stairWindow ? 22.65 : 26.52, RIGHT), 0, 0.9)); // 5'-9" over the landing, between the flights and under the window, or beside the lower one
 
   B.section('loft', [], () => {
@@ -253,6 +259,7 @@ function second(B, F, P, o) {
     s.box('quartz', ...r(c, c + 0.11), 0.03, 2.56, 0.02, 3.44); s.box('quartz', ...r(x2 - 0.05, x2 - 0.01), 0.03, 2.5, 3.24, 3.44); F.stoneTop(s, ...r(c - 0.04, x2 - 0.01), 0.02, 2.62, 3.44); F.note('counter', { name: 'Folding counter', at: s.X(u(c + 2.5), 2), long: x2 - c, deep: 2.62, top: 3.57 }); // folding counter over both, on an end panel and a wall strip
     wallCabinets(s, ...r(x1 + 0.085, x2 - 0.085), 4); // four 36" ones
     for (const [p, q, z1, z2] of [[x1, c, 3, UPPER], [c, x2, 3.57, UPPER]]) s.box('wallTile', ...r(p, q), 0, 0.03, z1, z2);
+    underLight(F, s, ...r(x1 + 0.085, c), UPPER, 3, ...r(x1, c)); underLight(F, s, ...r(c, x2 - 0.085), UPPER, 3.57, ...r(c, x2));
     dock(spot(m + 0.75, wall, FRONT), 0, 'robot2'); hamper(spot(c - 0.8, wall, FRONT)); // both roll out from under the counter
     const f = spot(55.06, 29.6, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });

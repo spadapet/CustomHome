@@ -10,25 +10,30 @@ const load = file => import(pathToFileURL(path.join(src, file)).href);
 // The model needs its own packages: npm install in home-3d/src.
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
-test('In the lighting test every first floor lamp belongs to a room, and every room has one, also with the options that move them', options, async () => {
-  const { createHouse, defaults } = await load('house.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { LIT_ROOMS, CANS, firstFloor } = await load('lighting.js');
+test('In the lighting test every lamp belongs to a room, and every room has one, also with the options that move them', options, async () => {
+  const { createHouse, defaults } = await load('house.js'), { MeshBasicMaterial } = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { LIT_ROOMS, LIT_KINDS, CANS, cans2, litLamps, countLamps } = await load('lighting.js');
   for (const chosen of [{}, { stairWindow: true, dining: true }]) {
     const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new MeshBasicMaterial()) })); house.update({ ...defaults(), ...chosen }, 53, 38);
-    const lamps = firstFloor(house.lights);
+    const lamps = litLamps(house.lights), rooms = Object.fromEntries(LIT_ROOMS.map(([id]) => [id, true])), sum = n => Object.values(n).flat().reduce((a, b) => a + b, 0);
     assert.deepEqual(lamps.filter(l => !l.room).map(l => [l.name, ...l.at]), [], 'lamps in no room can never be turned on');
     for (const [id, name] of LIT_ROOMS) assert.ok(lamps.some(l => l.room === id), `${name} has no light`);
-    assert.equal(lamps.filter(l => l.name === 'can').length, CANS.length);
+    assert.deepEqual(countLamps(house.lights, rooms).litCan, [CANS.length, cans2(house.plan).length]); assert.deepEqual(Object.keys(countLamps(house.lights, rooms)), Object.keys(LIT_KINDS));
+    assert.equal(sum(countLamps(house.lights, rooms)), lamps.length, 'every lamp is counted once'); assert.equal(sum(countLamps(house.lights, {})), 0);
+    assert.deepEqual(countLamps(house.lights, { litBath4: true }), { litWall: [0, 2], litLamp: [0, 0], litHang: [0, 0], litUnder: [0, 0], litCan: [0, 1] });
   }
 });
 
 test('A lamp shines through doors and windows on the squares around it, but not through walls', options, async () => {
   const { buildPlan } = await load('plan.js'), { defaults } = await load('house.js'), { Bounce, LISTS, reachable } = await load('lighting.js');
-  const room = new Bounce(), air = room.air(buildPlan(defaults()), true), shines = (x, y, type = 1) => {
-    const on = new Set(reachable(air, room, { x, y, at: { y: 7 }, type })); return (u, v) => on.has(Math.floor((v - LISTS.y) / LISTS.step) * LISTS.w + Math.floor((u - LISTS.x) / LISTS.step));
+  const room = new Bounce(), { ext1, int1, ext2, int2, angled } = buildPlan(defaults()), first = room.air(ext1, int1, true), second = room.air(ext2, int2, true, true, angled), shines = (x, y, type = 1, air = first) => {
+    const on = new Set(reachable(air, room, { x, y, type })); return (u, v) => on.has(Math.floor((v - LISTS.y) / LISTS.step) * LISTS.w + Math.floor((u - LISTS.x) / LISTS.step));
   };
   const hall = shines(16.6, 44), kitchen = shines(27.2, 7.2, 0), pantry = shines(51, 5, 0);
   assert.ok(hall(16.6, 44) && hall(13.6, 50.8) && hall(16.6, 24), 'the whole hall');
   assert.ok(hall(9, 44), 'the library, through its glass doors'); assert.ok(!hall(26, 32) && !hall(4, 34), 'the baths are behind walls');
   assert.ok(kitchen(37, 18) && kitchen(18, 2) && kitchen(27, -3), 'the kitchen, and the dining room beside it'); assert.ok(kitchen(26, 23) && !kitchen(31, 23), 'the study, only through its opening');
   assert.ok(pantry(54.8, 8.7) && pantry(54.8, 1.2), 'the far end of the pantry');
+  const sofa = shines(2.6, 21.3, 1, second), loft = shines(25.2, 32, 1, second);
+  assert.ok(sofa(8, 3) && sofa(15, 10) && !sofa(4, 26), 'the master bedroom, but not the stairs behind its wall');
+  assert.ok(loft(35, 30) && loft(5, 26) && !loft(25.7, 14), 'the loft and the space over the stairs, but not the master bath');
 });

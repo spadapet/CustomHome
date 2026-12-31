@@ -42,9 +42,8 @@ export function steamShower(B, F) {
 
   // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid.
   if (!B.walk) { B.poly(G, 'wallTile', [[X1, Y1, z + TALL], [X2, Y1, z + LOW], [X2, Y2, z + LOW], [X1, Y2, z + TALL]]); return; }
-  const mid = (Y1 + Y2) / 2, light = z + (TALL + LOW) / 2;
+  const mid = (Y1 + Y2) / 2;
   B.beam('lids', 'wallTile', [X1, mid, z + TALL + 0.05], [X2, mid, z + LOW + 0.05], Y2 - Y1, 0.1);
-  B.cyl('lids', 'bronze', (X1 + X2) / 2, mid, light - 0.05, light, 0.3); B.cyl('lids', 'ceiling', (X1 + X2) / 2, mid, light - 0.06, light - 0.045, 0.24);
 }
 const SEATED = [2.9, 5.9]; // bottom and top of the seat shower's bar
 

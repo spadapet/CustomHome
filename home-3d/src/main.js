@@ -26,7 +26,7 @@ import { createCard } from './card.js';
 import { createOpener } from './opener.js';
 import { createArrange, format, parse } from './arrange.js';
 import { unseen } from './sight.js';
-import { createLighting, LIT_ROOMS, LIT_KINDS } from './lighting.js';
+import { createLighting, countLamps, LIT_ROOMS, LIT_KINDS } from './lighting.js';
 import { createSettings, stored, store } from './settings.js';
 import { DESIGNS, OPENING } from './designs.js';
 
@@ -331,7 +331,7 @@ function refresh() {
   const d = elev ? VIEWS[state.view].dir : null;
   sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
-  const lit = lightRooms(); g.cans.visible = walking || lit; if (lit) scene.background = lighting.night; scene.fog.color.copy(lit ? lighting.night : SKY);
+  const lit = lightRooms(); g.cans.visible = walking || (lit && L === '1'); g.cans2.visible = walking || (lit && L === '2'); if (lit) scene.background = lighting.night; scene.fog.color.copy(lit ? lighting.night : SKY);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c]));
@@ -339,11 +339,12 @@ function refresh() {
   $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
 }
 
-// The lighting test, on the first floor and during a walk. Returns whether it is on.
+// The lighting test, on the first or second floor and during a walk, when both are lit. Returns whether it is on.
 function lightRooms() {
-  const walking = state.view === 'walk', on = state.lightTest && (walking || (state.level === '1' && !VIEWS[state.view])), rooms = LIT_ROOMS.filter(([id]) => state.lit[id]);
-  if (lighting.show(on, state.lit, house, state.furniture, state.options.doors)) renderer.compile(scene, camera); // starts all the new shaders together, which is much faster than one at a time
+  const walking = state.view === 'walk', on = state.lightTest && (walking || ('12'.includes(state.level) && !VIEWS[state.view])), rooms = LIT_ROOMS.filter(([id]) => state.lit[id]);
+  if (lighting.show(on, state.lit, house, state.furniture, state.options.doors, walking ? [1, 2] : [+state.level])) renderer.compile(scene, camera); // starts all the new shaders together, which is much faster than one at a time
   redraw();
+  for (const [id, n] of Object.entries(countLamps(house.lights, state.lit))) [...n, n[0] + n[1]].forEach((v, i) => ($(`#${id}`).closest('tr').cells[i + 1].textContent = v));
   $('#now-lighting').textContent = !state.lightTest ? 'Off' : rooms.length === LIT_ROOMS.length ? 'All rooms' : !rooms.length ? 'No rooms' : rooms.length === 1 ? rooms[0][1] : `${rooms.length} rooms`; return on;
 }
 
@@ -486,7 +487,8 @@ function ui() {
   for (const [row, id, name, all] of [['brick', 'siding', 'House walls', HOUSE_WALLS], ['shingle', 'roofing', 'Roofing', ROOFINGS]]) $(`#${row}-row`).insertAdjacentHTML('beforebegin', `<label class="field"><span>${name}</span><select id="${id}" data-skin="${row}">${Object.entries(all).map(([v, label]) => `<option value="${v}">${label}</option>`).join('')}</select></label>`);
   $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
   $('#tiles').innerHTML = [['floorTile', 'All tiled floors'], ...Object.entries(TILE_ROOMS).map(([id, [name]]) => [id, name])].map(([id, name], i) => `<div class="field"><span><label for="${id}">${name}</label><button data-look="${id}" aria-label="Show: ${name}">Show</button></span><select id="${id}" data-tile>${i ? '<option value="same">Same as all</option>' : ''}${grouped(FLOOR_TILES)}</select></div>`).join('');
-  for (const [box, list] of [['#litKinds', Object.entries(LIT_KINDS)], ['#litRooms', LIT_ROOMS]]) $(box).insertAdjacentHTML('beforeend', list.map(([id, name]) => `<label class="check"><input type="checkbox" id="${id}" data-light>${name}</label>`).join(''));
+  const lightBox = ([id, name]) => `<label class="check"><input type="checkbox" id="${id}" data-light>${name}</label>`; $('#litKinds').innerHTML = Object.entries(LIT_KINDS).map((k) => `<tr><th scope="row">${lightBox(k)}</th><td></td><td></td><td></td></tr>`).join('');
+  for (const floor of [1, 2]) $(`#litRooms${floor}`).insertAdjacentHTML('beforeend', LIT_ROOMS.filter((r) => r[3] === floor).map(lightBox).join(''));
   $('#chandelier').innerHTML = Object.entries(CHANDELIERS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#numberPlace').innerHTML = Object.entries(NUMBER_PLACES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#houseNumber').addEventListener('input', ({ target: t }) => { const v = digitsOnly(t.value); if (t.value !== v) t.value = v; state.options.houseNumber = v; rebuildSoon(); settings.save(); });
@@ -523,7 +525,7 @@ function ui() {
     if (t.id === 'twoTone') { state.options.twoTone = t.checked; paint('frame', state.colors.frame); }
     if (t.id === 'doors' || t.id === 'appliances') { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
-    if (t.id === 'lightTest') { state.lightTest = t.checked; if (t.checked && !walk.on && (state.level !== '1' || VIEWS[state.view])) setLevel('1'); else refresh(); }
+    if (t.id === 'lightTest') { state.lightTest = t.checked; if (t.checked && !walk.on && (!'12'.includes(state.level) || VIEWS[state.view])) setLevel('1'); else refresh(); }
     if ('light' in t.dataset) { state.lit[t.id] = t.checked; refresh(); }
     if (t.id === 'grid') { state.grid = t.checked; refresh(); }
     if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
@@ -567,14 +569,15 @@ controls.addEventListener('start', () => { flight = null; framed = false; });
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; walk.tick(dt, state.options.doors);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; lighting.left = 12; walk.tick(dt, state.options.doors); // few shadows at a time, so a moving door doesn't slow the walk
   if (waiting) { rebuild(); afterRebuild?.(); }
   if (flight) {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
   if (!walk.on) { controls.update(); card.tick(); arrange.tick(); if (opener.tick(dt)) redraw(); }
-  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; }
+  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; if (lighting.behind) redraw(); }
+  lighting.left = Infinity;
 });
 
 // Walking around uses the same camera with a wider, closer view, and every part of the house at once.
