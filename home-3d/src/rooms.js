@@ -9,7 +9,7 @@ import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
-import { steamShower, steamGenerator } from './steam.js';
+import { steamShower, steamGenerator, layStone } from './steam.js';
 import { patioFurniture } from './patio.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
@@ -247,7 +247,7 @@ function second(B, F, P, o) {
 
   B.section('master bath and bath 2', [o.hardware, push, P.steam], () => {
     F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.92, 7.42); // full length, on the toilet room's wall, 3" over the baseboard
-    steamShower(B, F, P.steam); tub(F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
+    steamShower(B, F, P.steam); tub(B, F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
     F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
   });
 
@@ -286,12 +286,13 @@ function second(B, F, P, o) {
 const sideTable = (F, s) => F.item('side', () => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); })());
 const coffeeTable = (F, s) => F.item('table', () => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); });
 // Built-in tub in a tiled alcove. `u1` is the end where the steam shower's half wall stands. The tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet.
-function tub(F, s, u1, u2, front = 3) {
+function tub(B, F, s, u1, u2, front = 3) {
   const t = 0.1, h = 19 / 12 - t - 0.05, a = u1 + STEAM.thick, half = 2.43, mid = a + 2.6, [v1, v2] = [front / 2 - 1.263, front / 2 + 1.263], H = CEIL, rim = 0.22;
   F.note('tub', { at: s.X(mid, front + 0.3), long: 5, deep: 32 / 12, rim: 19 / 12, product: 'Kohler Archer K-1123', tile: H });
   const edge = u1 + 0.05; // over the half wall the tile goes on to the glass
-  s.box('wallTile', edge, u2, 0, 0.03, h, H); s.box('wallTile', u2 - 0.03, u2, 0.03, front, h, H);
-  s.box('wallTile', a, u2, front - 0.1, front, 0, h);
+  const tile = (...a) => layStone(B, 'furn2', (m) => s.box(m, ...a));
+  tile(edge, u2, 0, 0.03, h, H); tile(u2 - 0.03, u2, 0.03, front, h, H);
+  tile(a, u2, front - 0.1, front, 0, h);
   // Stone deck with a rounded opening, and the tub hanging in it.
   const oval = (T, g, r) => { const [x, y] = [half - g, (v2 - v1) / 2 - g], p = new T(); p.moveTo(-x + r, -y); p.lineTo(x - r, -y); p.absarc(x - r, -y + r, r, -Math.PI / 2, 0); p.lineTo(x, y - r); p.absarc(x - r, y - r, r, 0, Math.PI / 2); p.lineTo(-x + r, y); p.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); p.lineTo(-x, -y + r); p.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return p; };
   const ring = (m, shape, hole, z1, z2) => { shape.holes.push(hole); s.put(m, new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, z1, false); };

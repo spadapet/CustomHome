@@ -1052,6 +1052,9 @@ where the ceiling slopes, and one on the left wall over the lower stair landing,
 - Vanity on the left wall with two sinks, a mirror over each. Three wall lamps: one in the middle between the mirrors and one on each outer side. No plant on it, and no rug. Toilet room and linen closet at the rear.
 - **Window** in the rear wall between those two: 3 ft wide, x 20.07 to 23.07, 3.75 to 8 ft up. Its lower half is frosted
   glass. `bathWindow` lowers the sill to 1.7 ft for more light, well above the dining room's roof.
+- **Tile around the tub and the steam shower:** large, matte, warm greige porcelain that looks like honed limestone, with soft clouds and faint slanted veins. It is on the walls, both half walls, the tub's
+  front, the shower's ceiling and the back of the bottle niche. Tiles are 24" x 48", standing up, stacked, with thin joints of nearly the same color at 4 and 8 ft up. Across the shower's end wall they are 1, 2 and 1 ft wide, so the shower head
+  is in the middle of a tile. The shower's floor stays small cream tile, for its slope and grip. The caps, seat and tub's deck are the cream veined stone.
 - **Tub:** 60" x 32" x 19", dropped into a stone deck along the front wall, starting at the left wall. Behind its far end the stone goes on 10" as a
   ledge. The faucet and folded towels are on the ledge. No hand shower, nothing across the tub, and no
   shelf in the tiled wall over it.

@@ -335,10 +335,10 @@ export function pieces(B, G, base, style) {
     faucet(s, 0, 0.27, z + t); mirror(s, 0, 1.75, 3.55, 6.7); for (const e of [-1, 1]) sconce(s, e * 1.2, 5.4);
     return s;
   }
-  // A niche in a shower's wall, lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. The wall is cut for it in `plan.js`, and its tile by `tiledWall`.
-  function bottleNiche(s, u) {
+  // A niche in a shower's wall, lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. The wall is cut for it in `plan.js`, and its tile by `tiledWall`. `back` draws the tile at its back.
+  function bottleNiche(s, u, back = (...a) => s.box('showerFloor', ...a)) {
     const { w, low, high, deep } = NICHE, a = u - w / 2, b = u + w / 2, t = 0.05, out = 0.042; B.note('niche', { floor: G, at: s.X(u, 0.2), into: s.X(u, -1), up: base + high - 0.12 });
-    s.box('showerFloor', a, b, 0.005 - deep, 0.015 - deep, low, high); s.box('quartz', a, a + t, 0.015 - deep, out, low, high); s.box('quartz', b - t, b, 0.015 - deep, out, low, high); s.box('quartz', a + t, b - t, 0.015 - deep, out, high - t, high); s.box('quartz', a + t, b - t, 0.015 - deep, out + 0.02, low, low + t);
+    back(a, b, 0.005 - deep, 0.015 - deep, low, high); s.box('quartz', a, a + t, 0.015 - deep, out, low, high); s.box('quartz', b - t, b, 0.015 - deep, out, low, high); s.box('quartz', a + t, b - t, 0.015 - deep, out, high - t, high); s.box('quartz', a + t, b - t, 0.015 - deep, out + 0.02, low, low + t);
     for (const [i, m] of ['amber', 'pearl', 'sage'].entries()) {
       const x = u - 0.28 + i * 0.28, v = -0.135, z = low + t; s.lathe(m, x, v, z, [[0.001, 0], [0.105, 0], [0.11, 0.02], [0.11, 0.46], [0.09, 0.52], [0.045, 0.55], [0.001, 0.55]], 18);
       s.rod('matteBlack', x, v, z + 0.54, z + 0.6, 0.05, 12); s.rod('matteBlack', x, v, z + 0.6, z + 0.68, 0.016, 8); s.round('matteBlack', x - 0.045, x + 0.045, v - 0.045, v + 0.045, z + 0.67, z + 0.71, 0.015); s.beam('matteBlack', [x, v, z + 0.69], [x, v + 0.13, z + 0.68], 0.028);

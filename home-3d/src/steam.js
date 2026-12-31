@@ -6,19 +6,29 @@ import { FACING } from './pieces.js';
 const { REAR, LEFT } = FACING, [X1, X2] = STEAM.x, [D1, D2] = STEAM.door, [HALF, CAP] = STEAM.half, POST = 0.1;
 const CURB = 0.2, OVER = STEAM.doorTop; // a taller curb stops someone walking in
 
+// The large tile around the master bath's shower and tub. Its upright joints are where they line up between walls and leave no narrow strips: 1, 2 and 1 ft across the shower's end wall. Its level joints are 4 and 8 ft up.
+const JOINT = [22.67 - CX, 16.5 - CY];
+export function layStone(B, group, draw) {
+  draw('bathStone'); const { count, position: p, uv } = B.last(group, 'bathStone');
+  for (let i = 0; i < count; i += 3) {
+    const flat = (k) => [3, 6].every((d) => Math.abs(p[i * 3 + k] - p[i * 3 + d + k]) < 1e-3), side = flat(0) ? 0 : flat(2) ? 2 : 1;
+    for (let q = i * 3, t = i * 2; q < i * 3 + 9; q += 3, t += 2) { const x = p[q] - JOINT[0], y = p[q + 2] - JOINT[1], up = p[q + 1] - FLOOR2; [uv[t], uv[t + 1]] = side === 0 ? [y, up] : side === 2 ? [x, up] : [x, y]; }
+  }
+}
+
 // The master bath's shower, closed on every side so that it holds steam: tile on two walls, and glass on half walls and a door on the other two sides, all of it up to the room's ceiling, which is tiled and sloped here.
 // The seat is at the glass end, against a tiled half wall with the glass on top of it, and beside the door. The main shower is at the other end, behind the glass beside the tub, so that it sprays neither the seat nor the door.
 // The steam comes out in the corner there, near the floor and as far from the seat as it gets.
 export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   const TALL = B.walk ? STEAM.high - 0.35 : STEAM.high, LOW = TALL - STEAM.drop; // the ceilings of a walk hang a little lower, clear of the roof
-  const { spot, valve } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a);
+  const { spot, valve } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a), tile = (...a) => layStone(B, G, (m) => F.box(m, ...a));
   const end = D1 - 0.06, wx = X1 + HALF, wy = Y1 + HALF, cap = z + CAP;
   F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [seat - wy, 1.5], over: TALL - OVER, ceiling: [LOW, TALL], bar: SEATED } });
-  F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => F.box('wallTile', X2 - 0.03, X2, a, b, s, t), Y1, Y2, z, z + TALL, Y2 - 0.65); F.box('wallTile', X1, X2, Y2 - 0.03, Y2, z, z + TALL);
+  F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => tile(X2 - 0.03, X2, a, b, s, t), Y1, Y2, z, z + TALL, Y2 - 0.65); tile(X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
-  F.box('wallTile', X1, X2, Y1, wy, z, cap - 0.08); F.box('wallTile', X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
+  tile(X1, X2, Y1, wy, z, cap - 0.08); tile(X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
   // The one beside the tub. Its glass is flush with the shower's side, so that no water stands on the cap, and leaves a ledge toward the tub.
-  const tx = X1 - STEAM.thick, gx = X1 - 0.07; F.box('wallTile', tx, X1, STEAM.tub, Y2, z, cap - 0.08); F.box('quartz', tx - 0.02, X1 + 0.02, STEAM.tub - 0.02, Y2, cap - 0.08, cap);
+  const tx = X1 - STEAM.thick, gx = X1 - 0.07; tile(tx, X1, STEAM.tub, Y2, z, cap - 0.08); F.box('quartz', tx - 0.02, X1 + 0.02, STEAM.tub - 0.02, Y2, cap - 0.08, cap);
   F.box('showerGlass', X1 - 0.055, X1 - 0.01, D2 + POST, Y2 - 0.06, cap, z + TALL - 0.08); bar(gx, X1, D2 + POST, Y2, z + TALL - 0.08, z + TALL); bar(gx, X1, D2 + POST, Y2 - 0.07, cap, cap + 0.05); bar(gx, X1, Y2 - 0.07, Y2, cap, z + TALL - 0.08);
   // The seat's top drains toward the floor, 1/4" per foot.
   const slab = (lip, z1, z2, slope) => {
@@ -38,7 +48,7 @@ export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   // The main shower's head is in the middle of the end wall. Its handle and the bottles' niche are on the wall to the left of it, the handle across from the door, to turn it on from outside the spray.
   const r = spot((X1 + X2) / 2, Y2, REAR), s = spot(X2, Y2 - 1.6, LEFT);
   r.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); r.round('bronze', -0.12, 0.12, 0.03, 0.06, 6.63, 6.87, 0.02); r.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); r.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24); valve(s, -1, 3.9);
-  F.bottleNiche(s, 0.95);
+  F.bottleNiche(s, 0.95, (...a) => layStone(B, G, (m) => s.box(m, ...a)));
   // The seat's own shower, on a bar that brings it down to someone sitting or up to someone standing.
   const a = spot(X2, seat - 0.6, LEFT);
   F.seatShower(a, ...SEATED, 4.45); valve(a, 0.6, 3.85);
@@ -47,9 +57,9 @@ export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   const c = spot(X2, seat, LEFT); c.round('bronze', -0.13, 0.13, 0.03, 0.06, 4.5, 4.95, 0.02); c.box('screen', -0.09, 0.09, 0.055, 0.064, 4.66, 4.9);
 
   // The tiled ceiling sheds its drips toward the wall. Outside of a walk it shows only from below, so that the shower can still be seen from above. In a walk it is solid.
-  if (!B.walk) { B.poly(G, 'wallTile', [[X1, Y1, z + TALL], [X2, Y1, z + LOW], [X2, Y2, z + LOW], [X1, Y2, z + TALL]]); return; }
+  if (!B.walk) { for (const [a, b] of [[Y1, Y2], [Y2, Y1]]) layStone(B, G, (m) => B.tris(G, m, a < b ? [[X1, a, z + TALL], [X2, a, z + LOW], [X2, b, z + LOW]] : [[X2, a, z + LOW], [X1, a, z + TALL], [X1, b, z + TALL]])); return; }
   const mid = (Y1 + Y2) / 2;
-  B.beam('lids', 'wallTile', [X1, mid, z + TALL + 0.05], [X2, mid, z + LOW + 0.05], Y2 - Y1, 0.1);
+  layStone(B, 'lids', (m) => B.beam('lids', m, [X1, mid, z + TALL + 0.05], [X2, mid, z + LOW + 0.05], Y2 - Y1, 0.1));
 }
 const SEATED = [2.9, 5.9]; // bottom and top of the seat shower's bar
 

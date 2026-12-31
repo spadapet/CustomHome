@@ -236,6 +236,16 @@ const wallTile = (col, grout) => canvas(1024, 1024, (g, w, h) => {
   g.fillStyle = grout; g.fillRect(0, 0, w, h); const cw = w / 6, rh = h / 20;
   for (let r = 0; r < 20; r++) for (let c = 0; c < 6; c++) { g.fillStyle = shade(col, 0.9 + rnd() * 0.14); g.fillRect(c * cw + 1.5, r * rh + 1.5, cw - 3, rh - 3); }
 });
+// Large porcelain tile that looks like honed limestone, 24" x 48" standing up, with thin joints of its own color. Covers 8 ft x 8 ft.
+const stoneTile = (col) => canvas(2048, 2048, (g, w, h) => {
+  g.fillStyle = shade(col, 0.8); g.fillRect(0, 0, w, h); const cw = w / 4, rh = h / 2;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
+    g.save(); g.translate(c * cw, r * rh); g.beginPath(); g.rect(1.5, 1.5, cw - 3, rh - 3); g.clip(); g.fillStyle = shade(col, 0.98 + rnd() * 0.04); g.fillRect(0, 0, cw, rh);
+    for (let i = 0; i < 46; i++) { const q = 90 + rnd() * 230, d = shade(col, rnd() < 0.5 ? 0.86 : 1.1); g.save(); g.translate(rnd() * cw, rnd() * rh); g.rotate(-0.95 + rnd() * 0.5); g.scale(1, 0.3); const f = g.createRadialGradient(0, 0, 0, 0, 0, q); f.addColorStop(0, d + '38'); f.addColorStop(1, d + '00'); g.fillStyle = f; g.fillRect(-q, -q, 2 * q, 2 * q); g.restore(); }
+    for (let i = 0; i < 7; i++) { let x = rnd() * cw, y = rnd() * rh; g.strokeStyle = shade(col, rnd() < 0.6 ? 0.84 : 1.12); g.globalAlpha = 0.16 + rnd() * 0.16; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) g.lineTo((x += 14 + rnd() * 26), (y -= 18 + rnd() * 44)); g.stroke(); }
+    g.restore();
+  }
+});
 const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back; g.fillRect(0, 0, w, h); g.fillStyle = '#f3f3f0'; g.font = `600 ${h * 0.42}px "Segoe UI", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2, w * 0.94); });
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
@@ -407,5 +417,6 @@ export function createMaterials(aniso, env) {
     mat.customProgramCacheKey = () => 'blend ' + kind; const whole = (list) => list.map((v) => Math.round(v * 65535));
     for (const [k, m] of all) M.blend[k] = { kind, mat, tone: whole([m.color.r / top, m.color.g / top, m.color.b / top, m.roughness]), finish: shiny ? whole([m.metalness, m.envMap ? m.envMapIntensity : 0]) : null };
   }
+  M.bathStone = std({ map: tex(stoneTile('#d4c4ae'), [8, 8], aniso), color: PAINT_TINT, roughness: 0.6 }); // the master bath's shower and tub
   return M;
 }

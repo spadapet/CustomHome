@@ -326,7 +326,7 @@ test('Wall tile goes up to the ceiling in every shower and at the tub, and showe
   const { rooms } = (await load('measure.mjs')).measure({}); let found = 0; // a tub is noted at the middle of its front edge
   for (const { name, notes } of rooms) for (const n of notes.filter(({ kind }) => kind === 'shower' || kind === 'tub')) {
     const [group, floor, top] = { furn: ['furn', 0, CEIL], furn0: ['furn0', FLOOR0, CEIL0] }[n.floor] ?? ['furn2', FLOOR2, FLOOR2 + CEIL], w = n.w / 2 || 3.4, d = n.d / 2 || 3.4, inside = ([x, y]) => Math.abs(x - n.at[0]) < w + 0.01 && Math.abs(y - n.at[1]) < d + 0.01; found++;
-    assert.ok(Math.abs(Math.max(...points(group, 'wallTile').filter(inside).map((p) => p[2])) - top) < 0.01, `${name}: tile stops short of the ceiling`);
+    assert.ok(Math.abs(Math.max(...['wallTile', 'bathStone'].flatMap((m) => points(group, m)).filter(inside).map((p) => p[2])) - top) < 0.01, `${name}: tile stops short of the ceiling`);
     if (n.kind === 'tub') continue;
     const head = points(group, 'bronze').filter((p) => inside(p) && p[2] > floor + 6.56 && p[2] < floor + 6.64), middle = [0, 1].map((k) => (Math.min(...head.map((p) => p[k])) + Math.max(...head.map((p) => p[k]))) / 2);
     assert.ok(head.length && (Math.abs(middle[0] - n.at[0]) < 0.02 || Math.abs(middle[1] - n.at[1]) < 0.02), `${name}: the head is off to one side`);
@@ -404,7 +404,7 @@ test('Every shower has a niche for its bottles set into an inside wall, and the 
       const niches = notes.filter(({ kind }) => kind === 'niche'), [{ floor, at, into, up }] = niches; assert.equal(niches.length, 1, name);
       const level = +(/\d/.exec(floor)?.[0] ?? 1), walls = [`f${level}`, floor].flatMap((g) => house.groups[g].children), l = Math.hypot(into[0] - at[0], into[1] - at[1]), dir = new THREE.Vector3((into[0] - at[0]) / l, 0, (into[1] - at[1]) / l);
       const from = (d, z) => new THREE.Vector3(at[0] - 28 + dir.x * d, z, at[1] - 26 + dir.z * d), hit = (d, z, way) => new THREE.Raycaster(from(d, z), dir.clone().multiplyScalar(way), 0, 1.5).intersectObjects(walls, false)[0];
-      const inside = hit(0, up, 1), beside = hit(0, up + 0.4, 1); assert.ok(inside.distance > 0.2 + NICHE.deep - 0.03 && inside.distance < 0.2 + NICHE.deep, `${name}: ${inside.distance.toFixed(2)} ft to the back of the niche`); assert.ok(beside.distance < 0.18 && beside.object.name.endsWith('wallTile'), `${name}: no tile over the niche`);
+      const inside = hit(0, up, 1), beside = hit(0, up + 0.4, 1); assert.ok(inside.distance > 0.2 + NICHE.deep - 0.03 && inside.distance < 0.2 + NICHE.deep, `${name}: ${inside.distance.toFixed(2)} ft to the back of the niche`); assert.ok(beside.distance < 0.18 && /: (wallTile|bathStone)$/.test(beside.object.name), `${name}: no tile over the niche`);
       const behind = hit(1, up, -1); assert.ok(behind && Math.abs(1 - behind.distance - 0.61) < 0.03, `${name}: a hole through the wall`);
     }
   }
