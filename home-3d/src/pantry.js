@@ -8,18 +8,19 @@ const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 1.75, 3.05, 4.2, 5.35, 6.5, 7.5], H
 // The first bay, at the outside wall, starts at 3.05 ft so the robot vacuum's dock fits under it and its water tanks can lift out.
 // The bay around the door for groceries is open to the floor, so they can be set down there from the garage. Its shelves start above the door.
 // The last bay, at the kitchen's wall, is wider and has no shelves below 5.35 ft, which leaves room to lift out the vacuum, the wet mop and the broom.
-export function pantry(F, s, u1, u2) {
-  const r = dice(53), open = u2 - CLEANING, [h1, h2, head] = [-HATCH[1], -HATCH[0], HATCH[3]], edge = [u1, (u1 + h1) / 2 - 0.08, h1 - 0.16, h2 + 0.16, (h2 + 0.16 + open) / 2, open, u2], n = edge.length - 1, [up, mop] = tools(u2);
-  for (const b of [[u1, h1, 0, 0.04, 0, HIGH], [h2, u2, 0, 0.04, 0, HIGH], [h1, h2, 0, 0.04, head, HIGH]]) s.box('casing', ...b); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); for (const [a, b] of [[edge[1], edge[HOLE]], [edge[HOLE + 1], open]]) s.box('casing', a, b, 0, D - 0.08, 0, 0.16);
+// Without that door (`hatch`), the back is closed and the other bays are all the same.
+export function pantry(F, s, u1, u2, hatch = true) {
+  const r = dice(53), open = u2 - CLEANING, [h1, h2, head] = hatch ? [-HATCH[1], -HATCH[0], HATCH[3]] : [u2, u2, 0], gap = hatch ? HOLE : -1, edge = hatch ? [u1, (u1 + h1) / 2 - 0.08, h1 - 0.16, h2 + 0.16, (h2 + 0.16 + open) / 2, open, u2] : [...[0, 1, 2, 3, 4].map((i) => u1 + ((open - u1) * i) / 4), u2], n = edge.length - 1, [up, mop] = tools(u2);
+  for (const b of [[u1, h1, 0, 0.04, 0, HIGH], ...(hatch ? [[h2, u2, 0, 0.04, 0, HIGH], [h1, h2, 0, 0.04, head, HIGH]] : [])]) s.box('casing', ...b); s.box('casing', u1, u2, 0.03, D, HIGH - 0.1, HIGH); for (const [a, b] of hatch ? [[edge[1], edge[HOLE]], [edge[HOLE + 1], open]] : [[edge[1], open]]) s.box('casing', a, b, 0, D - 0.08, 0, 0.16);
   for (let i = 0; i <= n; i++) { const u = i === n ? u2 - 0.04 : Math.max(u1 + 0.04, edge[i]); s.box('casing', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
   const shelf = (a, b, z) => s.box('casing', a, b, 0.03, D + 0.01, z - 0.07, z);
   H.forEach((z, j) => { const [a, b] = [j < 2 ? edge[1] : u1, j < 4 ? open : u2]; if (z < head) { shelf(a, edge[HOLE], z); shelf(edge[HOLE + 1], b, z); } else shelf(a, b, z); });
   s.box('casing', open, u2, D - 0.05, D + 0.01, H[4] - 0.13, H[4] - 0.07); // stiffens the long shelf
   F.note('pantry', { long: u2 - u1, bays: edge.slice(1, -1).map((e, i) => e - edge[i] - 0.08), cleaning: CLEANING - 0.12, deep: D, high: HIGH, shelves: H, robot: H[2] - 0.07, vacuum: H[4] - 0.13 });
   const jar = (u, z, k) => { const c = ['cream', 'amber', 'boucle', 'rust', 'walnut', 'pearl'][Math.floor(r() * 6)]; s.rod(c, u, D * 0.55, z, z + k * 0.78, 0.18, 14); s.rod('crystal', u, D * 0.55, z + k * 0.78, z + k, 0.18, 14); s.rod('board', u, D * 0.55, z + k, z + k + 0.07, 0.17, 14); };
-  const low = [null, sacks, null, bottles, sacks], high = [cereal, chips, oats, pasta];
+  const low = [null, sacks, ...(hatch ? [null] : []), bottles, sacks], high = [cereal, chips, oats, pasta];
   for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) {
-    const a = edge[i] + 0.12, b = edge[i + 1] - 0.12, z = H[j], food = i === 0 && j === 2 ? produce : j === 0 ? low[i] : j === 5 ? high[i % 4] : null, tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === HOLE && z < head) || (i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
+    const a = edge[i] + 0.12, b = edge[i + 1] - 0.12, z = H[j], food = i === 0 && j === 2 ? produce : j === 0 ? low[i] : j === 5 ? high[i % 4] : null, tall = H[j + 1] - z - 0.15, kind = ['jars', 'cans', 'boxes', 'jars', 'dishes'][(i * 2 + j) % 5]; if ((i === gap && z < head) || (i === n - 1 && j < 4) || (i === 0 && j < 2)) continue;
     if (food) food(s, a, b, z);
     else if (kind === 'jars') for (let u = a + 0.24; u < b - 0.15; u += 0.45) jar(u, z, 0.5 + Math.floor(r() * 3) * 0.12);
     else if (kind === 'cans') for (let u = a + 0.16; u < b - 0.1; u += 0.3) for (let k = 0; k < (r() > 0.35 ? 2 : 1); k++) { s.rod(['rust', 'moss', 'cream', 'denim'][Math.floor(r() * 4)], u, D * 0.6, z + k * 0.37 + 0.03, z + k * 0.37 + 0.33, 0.128, 14); s.rod('bar', u, D * 0.6, z + k * 0.37, z + k * 0.37 + 0.36, 0.125, 14); }

@@ -77,6 +77,24 @@ test('The garage steps lead up into the mud room and back down, from in front an
   for (let x = door + 0.05; x < 46.2; x += 0.1) for (let y = RECESS + 0.1; y < 22.4; y += 0.1) assert.ok(Math.abs(solid.floor(x, y, 0) - (x < door + STEP ? -0.58 : -1.17)) < 0.01, `something is on the steps at ${x.toFixed(1)}, ${y.toFixed(1)}`);
 });
 
+test('The long mud room leads from the garage to the prep kitchen, with every door open, and bedroom 5 below it keeps its closet', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { GARAGE_FLOOR, FLOOR0, UNDER }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  house.update({ ...defaults(), longMud: true, doors: true, walk: true }, 45, 38);
+  const solid = new Solid(); solid.build(house.groups);
+  const walk = (points, z) => {
+    for (let i = 1; i < points.length; i++) for (let k = 1; k <= 200; k++) { const [x, y] = [0, 1].map(n => points[i - 1][n] + ((points[i][n] - points[i - 1][n]) * k) / 200); z = solid.floor(x, y, z); assert.ok(solid.free(x, y, z), `blocked at ${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)}`); }
+    return z;
+  };
+  const route = [[54, 20], [53, 21.9], [42.3, 21.9], [41.5, 19], [41.5, 13], [41.3, 11], [41.3, 7], [41.3, 4.7], [36.5, 4.7]];
+  assert.ok(Math.abs(walk(route, GARAGE_FLOOR)) < 0.05, 'not up from the side door to the kitchen'); assert.ok(Math.abs(walk([...route].reverse(), 0) - GARAGE_FLOOR) < 0.05, 'not back down in the garage');
+  assert.ok(Math.abs(walk([[41.5, 11], [53.5, 11]], 0)) < 0.05, 'the way to the window is blocked');
+  assert.ok(!solid.free(38.95, 17.7, 0), 'the kitchen opening is still there');
+  assert.ok(Math.abs(walk([[37.5, 14], [37.5, 18.9], [44, 18.9]], FLOOR0) - FLOOR0) < 0.05, "bedroom 5's closet can't be walked into");
+  assert.ok(UNDER.z - FLOOR0 >= 7, 'the lowered ceiling leaves 7 ft');
+});
+
 test('The back patio is reached from the walkway, the lawn and the left pavers, and its steps lead in at its one door, which nothing blocks', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { GRADE, PAVER, STOOP }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('plan.js')]);

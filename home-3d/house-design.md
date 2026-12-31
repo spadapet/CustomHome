@@ -173,6 +173,7 @@ Switches in the panel:
 | `flushPorch` | Front porch level with the front door | off |
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
+| `longMud` | Long mud room with a window | off |
 | `undermount` | Undermount kitchen sink | off |
 | `diningLamps` | Dining room wall lamps | on |
 | `sinkLamps` | Kitchen wall lamps | on |
@@ -645,6 +646,38 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, inner wall x 27.08 to 32, y 38.66 to 39.09
 - In: First floor, door at x 29 to 31.67 in the wall at y 38.66 to 39.09, z 0 to 8 (hinge at the right end; opens toward the front)
 
+**`longMud` turned on**
+
+- Out: Basement, outer wall x 45.5 to 46.08, y 8.42 to 22.41
+- Out: Basement, outer wall x 32 to 46.08, y 21.83 to 22.41
+- Out: Basement, inner wall x 32.41 to 45.5, y 17.75 to 18.17
+- Out: Basement, two sliding doors that pass each other at x 36.75 to 41.75 in the wall at y 17.75 to 18.17, z 0 to 8
+- Out: First floor, inner wall x 38.75 to 39.17, y 0.91 to 21.84
+- Out: First floor, open doorway at y 16.33 to 19 in the wall at x 38.75 to 39.17, z 0 to 8
+- Out: First floor, inner wall x 45.67 to 55.08, y 8.67 to 9.25
+- Out: First floor, small door for passing groceries through at x 46.59 to 49.59 in the wall at y 8.67 to 9.25, z 0 to 2.5 (hinge at the left end; opens toward the front)
+- Out: First floor, inner wall x 39.17 to 45.67, y 8.67 to 9.08
+- Out: First floor, inner wall x 45.67 to 46.25, y 9.25 to 18.17
+- Out: First floor, inner wall x 43.66 to 46.25, y 17.75 to 18.17
+- Out: First floor, inner wall x 43.66 to 44.25, y 18.17 to 22.42
+- Out: First floor, door at y 18.5 to 21.5 in the wall at x 43.66 to 44.25, z 0 to 8 (hinge at the front end; opens toward the left)
+- Out: First floor, inner wall x 29.33 to 44.25, y 21.84 to 22.42
+- In: Basement, outer wall x 45.5 to 46.08, y 8.42 to 15
+- In: Basement, outer wall x 45.5 to 46.08, y 15 to 22.41
+- In: Basement, outer wall x 32 to 39.05, y 21.83 to 22.41
+- In: Basement, outer wall x 39.05 to 46.08, y 21.83 to 22.41
+- In: Basement, inner wall x 32.41 to 39.05, y 17.75 to 18.17
+- In: Basement, two sliding doors that pass each other at x 33.7 to 38.7 in the wall at y 17.75 to 18.17, z 0 to 8
+- In: Basement, inner wall x 39.05 to 45.5, y 17.75 to 18.17
+- In: First floor, window at y 9.5 to 12.16 in the wall at x 55.08 to 55.66, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: First floor, inner wall x 38.75 to 39.17, y 0.91 to 14.58
+- In: First floor, inner wall x 38.75 to 39.33, y 14.58 to 22.42
+- In: First floor, inner wall x 39.17 to 55.08, y 8.67 to 9.08
+- In: First floor, door at x 39.75 to 42.42 in the wall at y 8.67 to 9.08, z 0 to 8 (hinge at the left end; opens toward the rear)
+- In: First floor, inner wall x 39.17 to 55.08, y 14.58 to 15.16
+- In: First floor, door at x 39.75 to 42.75 in the wall at y 14.58 to 15.16, z 0 to 8 (hinge at the left end; opens toward the rear)
+- In: First floor, inner wall x 29.33 to 39.33, y 21.84 to 22.42
+
 <!-- /data -->
 
 ## 10. Floors, stairs and trim
@@ -920,6 +953,14 @@ From the outside wall: two bays of 31", one of 39" at the grocery door, two of 2
 - From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 4'-9" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.
 
+**Long mud room** (`longMud`, off; its walls and doors are in section 9's list of options): 15'-11" x 5'-6", x 39.17 to 55.08, y 9.08 to 14.58, behind the whole pantry, with a window in the right wall. It joins the garage and the prep kitchen, and the kitchen's opening to the mud room is closed.
+
+- Along the front wall from the garage door to the window: the same five cubbies, x 43.1 to 50.2, the stack of five wire baskets, and one high rod for jackets, 3 ft long. The way past the bench is about 3'-6" wide.
+- Two steps down to the garage in front of the door, x 39.33 to 42.95, y 15.16 to 17.16. The mud room's old front part belongs to the garage: yard tools and shop vacuum at the kitchen's wall, then the bicycles under their shelves, the snow blower and the mower along the mud room's wall. The workbench is centered at x 35.96.
+- The pantry has no grocery door, four bays of the same width and the one for cleaning, x 42.84 to 55.06, about 3'-7" shorter.
+- The garage's floor is then over part of Bedroom 5 and its closet. The ceiling there is 7'-4" high, from x 39.05 and y 14.9, instead of 9 ft. The closet's doors move left, x 33.7 to 38.7, where the ceiling stays high, and its right part has lower shelves. That floor has to be a structural slab, and the fire separation needs the architect.
+- Lights: mud room cans (42.3, 10.9), (47.1, 10.9), (51.9, 10.9); garage lights (36.9, 24.7) and (47, 19) instead of the two across.
+
 **Fixed cabinets, vanities and the closet system** are also in the tables of section 18.
 
 ## 15. Family room and hall
@@ -968,7 +1009,7 @@ master closet and the laundry, and one in every shower, over the master tub, and
 the two wall lamps beside the haircut mirror stay. Bedroom 5 has one ceiling light, and two canned lights over its sitting area, (48.3, 4.7) and (52.3, 4.7). Other canned lights: Bath 5's shower (4, 38.58) and Bedroom 5's closet (35.8, 19.5), (42.1, 19.5). Wall lamps: one on the front side of the closet under the stairs, at x 10.4,
 where the ceiling slopes, and one on the left wall over the lower stair landing, at y 26.52, 5'-9" above it. The storage room has three bare bulbs of 1500 lumens on porcelain holders between the joists: (5.5, 47.6), (16.4, 48) and (26.2, 46.6).
 
-**Lights in the garage:** six flat lights on the ceiling, 4 ft long, 5" wide and 2" high, with 2600 lumens each, 2700 K. Middles (x, y): (44.46, 30) and (44.46, 41.5) between the cars, (34.2, 34.6) along the pegboard and (54.5, 34.6) along the right wall, all four front to back;
+**Lights in the garage:** six flat lights on the ceiling, 4 ft long, 5" wide and 2" high, with about 2500 lumens each, 2700 K. Middles (x, y): (44.46, 30) and (44.46, 41.5) between the cars, (34.2, 34.6) along the pegboard and (54.5, 34.6) along the right wall, all four front to back;
 (40.6, 24.7) over the workbench's front edge and (50.7, 15.5) between the bicycles and the steps, both across. They clear the raised garage doors by about 3". No wall lamps or canned lights.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and

@@ -9,7 +9,7 @@ export const FLOOR_TILES = {
   'Small and shaped': [['hexSmall', 'Small white hexagons'], ['hexLarge', 'Large gray hexagons'], ['penny', 'White penny rounds'], ['green', 'Handmade green squares']],
   'Warm': [['wood', 'Wood look planks'], ['terracotta', 'Terracotta squares'], ['terracottaHex', 'Terracotta hexagons'], ['brick', 'Brick herringbone']],
 };
-export const TILE_ROOMS = { tileGuest: ['Guest bath', 26, 31.8, 0], tileMud: ['Mud room', 42.6, 17, 0], tileMaster: ['Master bath', 22.5, 9.6, FLOOR2], tileBath2: ['Bath 2', 52.6, 16.2, FLOOR2], tileBath3: ['Bath 3', 27.3, 35.2, FLOOR2], tileBath4: ['Bath 4', 5.7, 34.2, FLOOR2], tileLaundry: ['Laundry', 43.6, 28.8, FLOOR2], tileBasement: ['Bath 5', 4, 35.6, FLOOR0] };
+export const TILE_ROOMS = { tileGuest: ['Guest bath', 26, 31.8, 0], tileMud: ['Mud room', 42.6, 12, 0], tileMaster: ['Master bath', 22.5, 9.6, FLOOR2], tileBath2: ['Bath 2', 52.6, 16.2, FLOOR2], tileBath3: ['Bath 3', 27.3, 35.2, FLOOR2], tileBath4: ['Bath 4', 5.7, 34.2, FLOOR2], tileLaundry: ['Laundry', 43.6, 28.8, FLOOR2], tileBasement: ['Bath 5', 4, 35.6, FLOOR0] };
 export const TILE_VIEWS = Object.entries({ ...TILE_ROOMS, floorTile: TILE_ROOMS.tileMaster }).map(([id, [, x, y, z]]) => ({ id, level: z ? (z > 0 ? '2' : '0') : '1', at: [x, y, z], from: [x, y + 3.5, z + 13] }));
 export const tileFor = (options, room) => (options[room] === 'same' ? options.floorTile : options[room]);
 

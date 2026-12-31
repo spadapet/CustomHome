@@ -39,8 +39,8 @@ export function kitchen(B, plan, o) {
   const ROWS = [TOE, 1.35, 2.35, BASE];
 
   // Stone on both walls, cut around the openings and the window.
-  const passages = [[3.34, 6], [16.34, 19]], wx = [32.21 - P.sink, 38.54 - P.sink], x0 = 31.13 - P.d;
-  B.section('kitchen stone', [P.d, P.sink], () => {
+  const passages = [[3.34, 6], ...(plan.longMud ? [] : [[16.34, 19]])], wx = [32.21 - P.sink, 38.54 - P.sink], x0 = 31.13 - P.d;
+  B.section('kitchen stone', [P.d, P.sink, plan.longMud], () => {
     let y = WALL;
     for (const [a, b] of passages) { box('quartz', k - SLAB, k, y, a, 0, CEIL); box('quartz', k - SLAB, k, a, b, 8, CEIL); y = b; }
     box('quartz', k - SLAB, k, y, 19.4, 0, CEIL);

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BRICKS, CEIL0, FLOOR0 } from './plan.js';
+import { BRICKS, CEIL0, FLOOR0, UNDER } from './plan.js';
 import { pieces, FACING, PANEL, REACH } from './pieces.js';
 import { bin, cooler, paint, roll, shelf, suitcase } from './tools.js';
 import { dice } from './shapes.js';
@@ -11,10 +11,10 @@ const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40
 // The basement below the house: a rec room, bedroom 5 with its closet and bath, a closet under the stairs, and one unfinished room for storage and the furnace. The empty corner beside the stairs is kept for a kitchen later.
 export function basement(B, P, o) {
   const F = pieces(B, 'furn0', FLOOR0, o.hardware);
-  shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P, o); bedroom(B, F, o); storage(B, F);
+  shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P, o); bedroom(B, F, P, o); storage(B, F);
 }
 
-function shell(B, { d, dz, ext1 }, o) {
+function shell(B, { d, dz, longMud, ext1 }, o) {
   const [y1, y2] = UNFINISHED;
   B.section('basement floors', [d, dz], () => {
     const slab = (m, x1, y1, x2, y2, thick = 0.05) => B.box('f0', m, x1, x2, y1, y2, FLOOR0 - thick, FLOOR0), vinyl = (...a) => { slab('wood', ...a); const [x1, y1, x2, y2] = a; B.box('f0', 'concrete', x1, x2, y1, y2, FLOOR0 - 0.38, FLOOR0 - 0.05); };
@@ -23,7 +23,7 @@ function shell(B, { d, dz, ext1 }, o) {
     // Bare concrete on the outer walls of the unfinished room.
     for (const [a, b, c, e] of [[0.92, 0.94, y1, y2], [0.92, 32, y2 - 0.02, y2], [31.98, 32, y1, y2]]) B.box('f0', 'concrete', a, b, c, e, FLOOR0, CEIL0 + 0.35);
   });
-  if (o.walk) B.section('basement ceilings', [d, dz], () => {
+  if (o.walk) B.section('basement ceilings', [d, dz, longMud], () => {
     const lay = (x1, y1, x2, y2) => B.box('lids', 'ceiling', x1, x2, y1, y2, CEIL0, CEIL0 + 0.03);
     // The ceilings along the left wall, raised 16 inches deep at each short high window, between the last joist and the wall.
     const left = (y1, y2) => {
@@ -34,8 +34,10 @@ function shell(B, { d, dz, ext1 }, o) {
       }
       lay(0.4, at, 32.3, y2);
     };
-    left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(32.3, 0.4, 45.9, 21.9); lay(45.9, 0.4, 55.5, 8.82);
-    B.box('lids', 'ceiling', 44.08, 45.52, 17.9, 21.85, -1.95, CEIL0 + 0.02); // under the mud room's garage steps, from inside the closet's front wall
+    left(0.4, 21.7); left(31.45, 40.25); lay(11.58, 21.7, 32.3, 31.45); lay(16.6 - d, -4.6 + dz, 31.6 - d, 0.4); lay(45.9, 0.4, 55.5, 8.82);
+    if (longMud) { // lower under the garage's floor
+      const { x, y, z } = UNDER, t = 0.04; lay(32.3, 0.4, 45.9, y + t / 2); lay(32.3, y + t / 2, x + t / 2, 21.9); B.box('lids', 'ceiling', x, 45.52, y, 21.85, z, -2.42); B.box('lids', 'ceiling', x, 45.52, y, y + t, -2.42, CEIL0 + 0.02); B.box('lids', 'ceiling', x, x + t, y + t, 21.85, -2.42, CEIL0 + 0.02);
+    } else { lay(32.3, 0.4, 45.9, 21.9); B.box('lids', 'ceiling', 44.08, 45.52, 17.9, 21.85, -1.95, CEIL0 + 0.02); } // under the mud room's garage steps, from inside the closet's front wall
     // Open joists over the unfinished room.
     B.box('lids', 'board', 0.9, 32, y1 - 0.05, y2, -0.99, -0.95); for (let x = 1.6; x < 31.9; x += 4 / 3) B.box('lids', 'oak', x - 0.06, x + 0.06, y1, y2, -1.75, -0.98);
     B.box('lids', 'bar', 5, 31, BEAM - 0.7, BEAM + 0.7, -2.55, -1.8); B.box('lids', 'bar', 27.9, 29.6, BEAM, 50.35, -2.55, -1.8); // main duct
@@ -94,7 +96,7 @@ function foosball(B, F, s) {
   });
 }
 
-function bedroom(B, F, o) {
+function bedroom(B, F, { longMud }, o) {
   const { spot } = F;
   B.section('bedroom 5', [], () => {
     F.bed(40.3, 0.91, FRONT, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [36.85, 43.75]) F.nightstand(x, 0.91, FRONT); F.bench(40.3, 9.25, REAR, 4);
@@ -102,8 +104,9 @@ function bedroom(B, F, o) {
     F.sofa(49.6, 8.42, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch');
     for (const y of [3.26, 5.265]) F.wovenShade('y', 55.36, y + 0.07, y + 1.94, FLOOR0 + 7.5);
   });
-  B.section('bedroom 5 closet', [], () => {
+  B.section('bedroom 5 closet', [longMud], () => {
     F.closetCorner(32.41, 21.83, REAR, RIGHT, [4.28, 2.42], { d: WALK_IN, seed: 101 }); F.closet(32.41, 18.79, RIGHT, [[1.24 - 2 * PANEL, 'shoes']], { d: WALK_IN, seed: 102 });
+    if (longMud) { const h = UNDER.z - FLOOR0 - 0.04; F.closet(37.815, 21.83, REAR, [[2, 'folded']], { d: WALK_IN, reach: REACH, seed: 103 }); F.closet(41.495, 21.83, REAR, [[5.11 - 2 * PANEL, 'dresses']], { d: WALK_IN, reach: REACH, h, seed: 103 }); F.closet(44.775, 21.83, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h, high: false, seed: 104 }); return; } // the right ones fit under the lower ceiling
     F.closet(40.37, 21.83, REAR, [[2, 'folded'], [5.36 - 3 * PANEL, 'dresses']], { d: WALK_IN, reach: REACH, seed: 103 }); F.closet(44.775, 21.83, REAR, [[1.45 - 2 * PANEL, 'double']], { d: WALK_IN, h: 8.28, high: false, seed: 104 }); // the last one fits below the garage steps
   });
   B.section('bath 5', [o.hardware], () => {

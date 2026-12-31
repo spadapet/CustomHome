@@ -7,7 +7,7 @@ Check the source when a number matters; it wins over this page.
 - Constants: `FLOOR2` about 10.27, `CEIL` 9, `PLATE2` about 19.27, `GRADE` -2,
   `GARAGE_FLOOR` -1.9, `PORCHES` -0.5 and `FLUSH` -0.04 (tops of the porches), `HEEL` 0.51 (roof edge above the wall), `BAYS` (how far
   the front gables stand out), `STUD` 0.58, `BRICK` 0.34, `STUCCO` 0.08. The house is x 0
-  to 56, front wall y 52, garage front y 47, porch to y 57. `BACK` is the pantry's side of the wall it shares with the garage and mud room, `RECESS` the near side of the garage steps' recess, `HEARTH` the middle of the fireplace.
+  to 56, front wall y 52, garage front y 47, porch to y 57. `BACK` is the pantry's side of the wall it shares with the garage and mud room, `RECESS` the near side of the garage steps' recess, `HEARTH` the middle of the fireplace. `LONG` is the front wall of the long mud room, and `UNDER` where the garage's floor lowers the basement's ceiling with it.
   `SKIRT` is the top of the stone base and `BAND` the height of the course of stone on it.
 - `buildPlan(o)` returns `ext1, int1, ext2, int2` (walls), `rooms1, rooms2`,
   `bay3, bay4, bay5` (front gables), `porch` and `porch0`, `garage`, `living`, `windows` and
@@ -16,7 +16,7 @@ Check the source when a number matters; it wins over this page.
   `dz` is -1 when the dining room is deeper, `bath2` is the front wall of Bedroom 2's bath and `mech` is the upstairs mechanical room's rear wall.
 - Outside wall: `{ side: N left | S right | E rear | W front, f, a, b, e0, e1,
   skin, bottom, ops }`. `f` is the outer stud face; the stud part goes inward.
-- Inside wall: `[axis, c1, c2, a, b, ops]`. Axis 'x' runs along x from a to b,
+- Inside wall: `[axis, c1, c2, a, b, ops, niches, top]`; `top` is for basement walls under the garage's floor, like `top` of an outside wall there. Axis 'x' runs along x from a to b,
   between y = c1 and c2. Axis 'y' is the same with x and y swapped.
 - `angled` is the one wall that is not square, at the master bedroom door. Its `wall` is laid out along x and turned around `pin`; `turned()` gives
   a plan point on it. `house.js`, `doors.js`, `baseboards.js`, `flooring.js` and `measure.mjs` each treat it on their own.
@@ -362,7 +362,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   sun in the test. With the test off the shader is the usual one. Turning it on compiles them all; `renderer.compile` starts them together, 0.9 s instead of 4.3.
 - All shadows are in one depth picture: one square for a lamp that shines down (a larger one for `wide` lamps, the garage's), six for one that shines all around. `draw` runs before each picture and
   redraws only the sides of lamps that are on and can shine on something that moved. A door upstairs touches 80 sides, so the page's loop sets `left`, 12 a frame: the nearest lamps go first and the rest follow in the next frames. Pictures and scripts draw all. Shades and glass cast none, and nothing within `near` of a lamp does.
-- Each floor has its own third of `LISTS` and of the bounce picture, from the basement up, split at `SPLITS`. `WELL` is the space over the stairs, where light goes from one floor to the next. The ground is lower than `SPLITS[0]` too, so outside `CELLAR` the basement's squares get the first floor's lamps. The garage's floor and its steps are as low: `GARAGE` and one more box in the shader count them as the first floor, down to 2 ft below it. Those boxes must not end in the plane of a wall or door, or it flickers.
+- Each floor has its own third of `LISTS` and of the bounce picture, from the basement up, split at `SPLITS`. `WELL` is the space over the stairs, where light goes from one floor to the next. The ground is lower than `SPLITS[0]` too, so outside `CELLAR` the basement's squares get the first floor's lamps. The garage's floor and its steps are as low: `GARAGE`, `NOOK` and one more box in the shader count them as the first floor, down to 2 ft below it. `fitRooms(P)` and `uLong` switch `NOOK`, that box and the rooms in the panel for the long mud room. Those boxes must not end in the plane of a wall or door, or it flickers.
 - Three things keep it fast, and none changes the picture. `sort` gives each 6" square of the plan (`LISTS`) the lamps that can shine there, by `reachable`: within range
   and not behind a wall, with every door and window counted as open. `u.render` draws the opaque shapes first without colors, so only what is seen gets lit; draw the page's
   picture with it, not with `renderer.render`. And doors redraw few shadows, as above. A wall lower than the ceiling still blocks a lamp in `reachable`.

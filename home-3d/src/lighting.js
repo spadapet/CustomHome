@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CX, CY, lathed, roundedBox, toWorld } from './builder.js';
-import { CEIL, CEIL0, FLOOR0, FLOOR2, STEAM } from './plan.js';
+import { CEIL, CEIL0, FLOOR0, FLOOR2, STEAM, UNDER } from './plan.js';
 
 // The lighting test: the sun, the sky and every reflection of them are off, and only the lamps the house really has give light.
 // Each lamp's light and shadows are worked out in the materials' own shaders, so any number of them can be on. The strengths are real
@@ -11,14 +11,16 @@ const ROOMS0 = [
   ['litRec', 'Rec room', [[0.9, 0.9, 32, 21.5], [12.5, 21.5, 32, 31.7], [7.5, 31.7, 32, 40.05], [15, -5.7, 31, 0.9]]], ['litBed5', 'Bedroom 5', [[32.4, 0.9, 45.5, 17.8], [45.5, 0.9, 55.1, 8.45], [32.4, 18.1, 45.5, 21.85]]], ['litBath5', 'Bath 5', [[0.9, 31.6, 7.1, 40.05]]],
   ['litStairs0', 'Stairs', [[0.9, 21.9, 11.6, 26.4], [0.9, 26.4, 7.2, 31.25]]], ['litNook', 'Stairs closet', [[7.6, 26.7, 12.1, 31.25]]], ['litStore', 'Storage room', [[0.9, 40.4, 32, 51.1]]],
 ];
-const GARAGE = [[32.4, 22.4, 55.65, 46.7], [46.2, 9, 55.65, 22.4]]; // its floor is lower than the first floor's
+const GARAGE = [[32.4, 22.4, 55.65, 46.7]], NOOK = [[46.2, 9, 55.65, 22.4], [39.2, 15, 55.65, 22.4]], MUD = [[38.75, 8.95, 46.3, 21.9], [38.75, 8.95, 55.1, 14.9]]; // the garage, whose floor is lower than the first floor's, the part behind the cars, and the mud room. The last two change with the long mud room
+const garage = [...GARAGE, NOOK[0]], mudRoom = [MUD[0]];
+export const fitRooms = ({ longMud }) => { garage[1] = NOOK[+longMud]; mudRoom[0] = MUD[+longMud]; };
 const ROOMS1 = [
   ['litDining', 'Dining', [[15.2, -6, 30.9, 5.4]]], ['litFamily', 'Family room', [[0.9, 0.9, 17.4, 21.9]]], ['litKitchen', 'Kitchen', [[17.4, 0.9, 38.75, 19.3], [29.7, 19.3, 38.75, 21.9]]],
-  ['litPrep', 'Pantry', [[38.75, 0.9, 55.1, 8.95]]], ['litMud', 'Mud room', [[38.75, 8.95, 46.3, 21.9]]], ['litStudy', 'Kids study', [[19.99, 19.7, 32, 28.86]]],
+  ['litPrep', 'Pantry', [[38.75, 0.9, 55.1, 8.95]]], ['litMud', 'Mud room', mudRoom], ['litStudy', 'Kids study', [[19.99, 19.7, 32, 28.86]]],
   ['litBath', 'Guest bath', [[19.99, 29.2, 32, 34.5]]], ['litCloset', 'Guest closet', [[19.99, 34.5, 32, 38.7]]], ['litGuest', 'Guest room', [[19.99, 38.7, 32, 51.2]]],
   ['litLibrary', 'Library', [[0.9, 38.05, 13.3, 51.2]]], ['litPowder', 'Powder room', [[0.9, 31.6, 7.1, 37.7]]], ['litCoats', 'Coat closet', [[7.4, 31.6, 13.5, 33.95]]],
   ['litStairs', 'Stairs', [[0.9, 21.9, 11.8, 31.3]]], ['litHall', 'Front hall', [[7.4, 34.3, 19.6, 38.05], [11.8, 19.3, 19.6, 34.3], [13.3, 38.05, 19.6, 51.2]]],
-  ['litGarage', 'Garage', GARAGE],
+  ['litGarage', 'Garage', garage],
 ];
 const ROOMS2 = [
   ['litMaster', 'Master bed', [[0.9, 0.9, 17, 21.6]]], ['litMasterBath', 'Master bath', [[17.3, 0.9, 27.9, 17.6]]], ['litWardrobe', 'Master closet', [[28, 0.9, 37.2, 14.4]]], ['litStorage', 'Storage closet', [[28, 14.6, 33.4, 17.7]]],
@@ -54,10 +56,10 @@ const LAMPS = {
 };
 
 // 4" recessed lights, 2700 K, only where the wall lights don't reach. These are the first floor's.
-export const CANS = [
+export const cans1 = (P) => [
   [5.5, 6.5], [12.5, 6.5], [5.5, 17], [12.5, 17], // family room
   [27.2, 7.2], [34.6, 7.2], [27.2, 11.7], [34.6, 11.7], [27.2, 16.2], [34.6, 16.2], [34.875, 2.1], [47.5, 2.1], // kitchen, and over the sinks in the kitchen and the prep kitchen
-  [43.2, 5], [51, 5], [41.6, 11.6], [41.6, 18.6], [21.5, 32.1], // pantry, mud room, guest shower
+  [43.2, 5], [51, 5], ...(P.longMud ? [[42.3, 10.9], [47.1, 10.9], [51.9, 10.9]] : [[41.6, 11.6], [41.6, 18.6]]), [21.5, 32.1], // pantry, mud room, guest shower
   [26, 36.9], [10.46, 33.1], [4, 34.4], [30.5, 31.8], // closets, powder room, guest toilet
   [16.6, 34], [16.6, 41.2], [14.6, 26.3], // hall
 ];
@@ -74,7 +76,7 @@ export const cans2 = (P) => [
 // The basement's. The rec room has no other ceiling lights: an even grid about 7 1/2 ft apart, and one over the card table.
 export const cans0 = (P) => [
   ...[4.2, 11.6, 19].flatMap((y) => [4.5, 12, 19.5, 27].map((x) => [x, y])), [19.5, 26.6], [27, 26.6], [12, 34.4], [19.5, 34.4], [27, 34.4], [24.1 - P.d, P.dz - 1.25],
-  [48.3, 4.7], [52.3, 4.7], [35.8, 19.5], [42.1, 19.5], [4, 38.58], // bedroom 5's sitting area and its closet, behind the two sliding panels, and the shower
+  [48.3, 4.7], [52.3, 4.7], [35.8, 19.5], [42.1, 19.5, P.longMud ? CEIL0 - UNDER.z : 0], [4, 38.58], // bedroom 5's sitting area and its closet, behind the two sliding panels, and the shower
 ];
 export function cannedLights(B, group, list, ceiling) {
   const ring = (m, x, y, z, pts) => B.place(group, m, lathed(pts, 28), x, y, z);
@@ -84,12 +86,12 @@ export function cannedLights(B, group, list, ceiling) {
     B.light('can', [x, y, z - 0.02]);
   }
 }
-export const cannedLights0 = (B, P) => cannedLights(B, 'cans0', cans0(P), CEIL0), cannedLights1 = (B) => cannedLights(B, 'cans', CANS, CEIL - 0.02), cannedLights2 = (B, P) => cannedLights(B, 'cans2', cans2(P), HIGH2);
+export const cannedLights0 = (B, P) => cannedLights(B, 'cans0', cans0(P), CEIL0), cannedLights1 = (B, P) => cannedLights(B, 'cans', cans1(P), CEIL - 0.02), cannedLights2 = (B, P) => cannedLights(B, 'cans2', cans2(P), HIGH2);
 
 // The garage's 4 ft lights, flat on its ceiling so that they leave its fire-rated drywall whole, as [x, y, along the house's depth]. Raised garage doors pass beside them.
-export const STRIPS = [[44.46, 30, true], [44.46, 41.5, true], [34.2, 34.6, true], [54.5, 34.6, true], [40.6, 24.7], [50.7, 15.5]]; // between the cars, along the pegboard and the right wall, over the workbench's front edge, and between the bicycles and the steps
-export function stripLights(B, group = 'cans', z = CEIL - 0.02) {
-  for (const [x, y, deep] of STRIPS) {
+export const strips = (P) => [[44.46, 30, true], [44.46, 41.5, true], [34.2, 34.6, true], [54.5, 34.6, true], ...(P.longMud ? [[36.9, 24.7], [47, 19]] : [[40.6, 24.7], [50.7, 15.5]])]; // between the cars, along the pegboard and the right wall, over the workbench's front edge, and between the bicycles and the steps
+export function stripLights(B, P, group = 'cans', z = CEIL - 0.02) {
+  for (const [x, y, deep] of strips(P)) {
     const put = (m, long, wide, high, at) => { const p = toWorld(x, y, at); B.add(group, m, roundedBox(deep ? wide : long, high, deep ? long : wide, 3, high * 0.45).translate(p.x, p.y, p.z)); };
     put('casing', 4, 0.46, 0.08, z - 0.04); put('lamp', 3.92, 0.38, 0.17, z - 0.12); put('lamp', 3.92, 0.38, 0.01, z + 0.03); // the last one shows it from above, in the floor plan
     B.light('strip', [x, y, z - 0.2], deep ? [0, 1.9] : [1.9, 0]);
@@ -109,7 +111,7 @@ const CELLAR = [[0, 0, 32.6, 52], [15, -6, 32, 1], [32, 0, 46.2, 22.5], [46, 0, 
 const box = ([a, b, c, d]) => `step(${(a - CX).toFixed(2)}, at.x) * step(at.x, ${(c - CX).toFixed(2)}) * step(${(b - CY).toFixed(2)}, at.z) * step(at.z, ${(d - CY).toFixed(2)})`;
 const HEAD = /* glsl */`
 uniform highp sampler2D uLamps; uniform highp sampler2D uBounce; uniform highp sampler2DShadow uShadows;
-uniform highp usampler2D uCells; uniform highp usampler2D uLists; uniform vec2 uAtlas; uniform vec3 uWarm; uniform vec4 uPlan; uniform float uGlows; uniform float uFlat; uniform float uMirror;
+uniform highp usampler2D uCells; uniform highp usampler2D uLists; uniform vec2 uAtlas; uniform vec3 uWarm; uniform vec4 uPlan; uniform float uGlows; uniform float uFlat; uniform float uMirror; uniform float uLong;
 float lampSeen(vec2 cell, float size, vec2 at, float along, float near) {
   if (along < near) return 1.0;
   vec2 p = cell + clamp(at * 0.5 + 0.5, 2.0 / size, 1.0 - 2.0 / size) * size; float z = ${FAR}.0 * (along - near) / (along * (${FAR}.0 - near)), s = 0.0;
@@ -121,7 +123,7 @@ const BODY = /* glsl */`
 {
   vec3 kept = reflectedLight.indirectSpecular; reflectedLight = ReflectedLight(vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
   vec3 at = (-vViewPosition - viewMatrix[3].xyz) * mat3(viewMatrix), n = normalize(normal * mat3(viewMatrix)); float glows = 0.0;
-  float upper = step(${SPLITS[1].toFixed(2)}, at.y), garage = (1.0 - upper) * max(${GARAGE.map(box).join(', ')}) * step(-2.0, at.y) + (1.0 - upper) * ${box([44.2, 18.1, 46.199, 22.399])} * step(-1.22, at.y); // and its steps
+  float upper = step(${SPLITS[1].toFixed(2)}, at.y), garage = (1.0 - upper) * max(${GARAGE.map(box)}, mix(${NOOK.map(box).join(', ')}, uLong)) * step(-2.0, at.y) + (1.0 - upper) * (1.0 - uLong) * ${box([44.2, 18.1, 46.199, 22.399])} * step(-1.22, at.y); // and its steps
   float floorAt = min(1.0, garage) + (1.0 - min(1.0, garage)) * (upper + step(${SPLITS[0].toFixed(2)}, at.y));
   ivec2 cell = ivec2(floor((at.xz + n.xz * 0.05 - vec2(${LISTS.x - CX}, ${LISTS.y - CY})) * ${1 / LISTS.step}.0)); uint list = cell.x < 0 || cell.y < 0 || cell.x >= ${LISTS.w} || cell.y >= ${LISTS.h} ? 0u : texelFetch(uCells, cell + ivec2(0, int(floorAt) * ${LISTS.h}), 0).r;
   for (int e = int(list >> 8), last = e + int(list & 255u); e < last; e++) {
@@ -159,7 +161,7 @@ export function createLighting(materials) {
   const texture = (w, h, format, type, filter) => Object.assign(new THREE.DataTexture(type === THREE.FloatType ? new Float32Array(w * h * 4) : new Uint16Array(w * h), w, h, format, type), { magFilter: filter, minFilter: filter });
   const whole = (data, w, type, internalFormat) => Object.assign(new THREE.DataTexture(data, w, data.length / w, THREE.RedIntegerFormat, type), { internalFormat, needsUpdate: true, unpackAlignment: 1 });
   const lamps = texture(4, MOST, THREE.RGBAFormat, THREE.FloatType, THREE.NearestFilter), room = new Bounce();
-  const bounce = texture(room.w, room.h * 3, THREE.RedFormat, THREE.HalfFloatType, THREE.LinearFilter), cells = whole(new Uint32Array(LISTS.w * LISTS.h * 3), LISTS.w, THREE.UnsignedIntType, 'R32UI'), shared = { uLamps: { value: lamps }, uBounce: { value: bounce }, uShadows: { value: null }, uCells: { value: cells }, uLists: { value: null }, uAtlas: { value: new THREE.Vector2(1, 1) }, uWarm: { value: WARM }, uPlan: { value: new THREE.Vector4(room.x - CX, room.y - CY, room.w * room.step, room.h * room.step) } };
+  const bounce = texture(room.w, room.h * 3, THREE.RedFormat, THREE.HalfFloatType, THREE.LinearFilter), cells = whole(new Uint32Array(LISTS.w * LISTS.h * 3), LISTS.w, THREE.UnsignedIntType, 'R32UI'), shared = { uLamps: { value: lamps }, uBounce: { value: bounce }, uShadows: { value: null }, uCells: { value: cells }, uLists: { value: null }, uAtlas: { value: new THREE.Vector2(1, 1) }, uWarm: { value: WARM }, uLong: { value: 0 }, uPlan: { value: new THREE.Vector4(room.x - CX, room.y - CY, room.w * room.step, room.h * room.step) } };
   const u = { on: false, count: 0, left: Infinity, behind: false }, hooked = new Set(), sky = materials.mirror.envMap, mirror = { value: 0 }, off = { value: 0 };
 
   // Adds the lamps to a material's shader. While the test is off, the shader is the one it always had.
@@ -217,7 +219,7 @@ export function createLighting(materials) {
   // Sets what is lit, from the panel's choices, on the floors that are in view. Returns whether the test was turned on or off.
   u.show = (on, choices, home, furniture, open, floors = [0, 1, 2]) => {
     const turned = on !== u.on; u.on = on; if (turned) { for (const m of hooked) m.needsUpdate = true; for (const k of ['glow', 'fireGlow', 'flame']) materials[k].visible = !on; } if (!on) { u.count = 0; return turned; }
-    house = home; furnished = furniture;
+    house = home; furnished = furniture; shared.uLong.value = +house.plan.longMud;
     const found = litLamps(house.lights).slice(0, MOST), now = JSON.stringify(found);
     if (now !== key) {
       key = now; known = new Map(); all = found.map(({ name, at: [x, y, z], half = [0, 0], lm, room, floor, floors }) => {

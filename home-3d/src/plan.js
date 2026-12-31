@@ -32,6 +32,8 @@ export const STEP = 1; // tread depth of the garage steps
 export const RECESS = 18.17; // near side of the garage door recess in the mud room
 export const BACK = 8.67; // pantry side of the wall behind the pantry shelves, which runs straight across behind the mud room and the garage
 export const CUBBY = 43.64; // front of the mud room cubbies, in line with the wall of the garage door
+export const LONG = [14.58, 15.16]; // front wall of the long mud room
+export const UNDER = { x: 39.05, y: 14.9, z: -2.9, top: -1.95 }; // where the garage's floor in front of the long mud room lowers the basement's ceiling: its left and rear edges, that ceiling, and the top of the walls there
 export const HEARTH = 11.42; // middle of the fireplace
 export const BAYS = [0.17, 0.17, 0.085]; // how far the front gables' walls stand out from the brick beside them
 
@@ -51,6 +53,7 @@ export const OPTIONS = [
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
+  { id: 'longMud', level: '1', title: 'Long mud room with a window', at: [47, 13, 0], from: [47, 18.5, 25] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
   { id: 'diningLamps', level: '1', title: 'Dining room wall lamps', on: true, at: [23.1, -4, 4.6], from: [23.1, 9, 5.6] },
   { id: 'sinkLamps', level: '1', title: 'Kitchen wall lamps', on: true, at: [34.6, 1, 4.9], from: [34.2, 9.5, 5.6] },
@@ -92,16 +95,16 @@ export const BRICKS = -0.9, SKIRT = 0, BAND = 4 / 12; // where the brick would s
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
 const slits = [4.665, 17.88, 35.325].map(slit); // the middle one is drawn at 14.665, behind the foot of the fireplace's bump-out, so it stands under the first floor's window instead
 function basement(o, d, dz) {
-  const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
+  const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, under = { e0: 0, top: UNDER.top }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
     at('N', 0.34, 0.33, 51.66, slits),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
     at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
     at('E', 0.33, 31.09 - d, 55.66, [], { e0: -0.92 }),
-    at('S', 55.66, 0.33, 9, [egress(3.26, 7.27, 2)]), at('W', 9, 45.5, 55.66, [], inner), at('S', 46.08, 8.42, 22.41, [], inner), at('W', 22.41, 32, 46.08, [], inner), at('S', 32.58, 21.83, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
+    at('S', 55.66, 0.33, 9, [egress(3.26, 7.27, 2)]), at('W', 9, 45.5, 55.66, [], inner), ...(o.longMud ? [at('S', 46.08, 8.42, UNDER.y + 0.1, [], { ...inner, e1: 0 }), at('S', 46.08, UNDER.y + 0.1, 22.41, [], under), at('W', 22.41, 32, UNDER.x, [], { ...inner, e1: 0 }), at('W', 22.41, UNDER.x, 46.08, [], under)] : [at('S', 46.08, 8.42, 22.41, [], inner), at('W', 22.41, 32, 46.08, [], inner)]), at('S', 32.58, 21.83, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
   ], [
     ['y', 32, 32.41, 0.91, 21.83, [door(1.85, 4.51, 'a', 1)]], // in line with the outer wall in front of it
-    ['x', 17.75, 18.17, 32.41, 45.5, [bypass(36.75, 41.75)]], // bedroom 5's closet
+    ...(o.longMud ? [['x', 17.75, 18.17, 32.41, UNDER.x, [bypass(33.7, 38.7)]], ['x', 17.75, 18.17, UNDER.x, 45.5, [], [], UNDER.top]] : [['x', 17.75, 18.17, 32.41, 45.5, [bypass(36.75, 41.75)]]]), // bedroom 5's closet
     ['x', 21.5, 21.91, 0.92, 11.58],
     ['x', 26.41, 26.74, 4.91, 12.5],
     ['y', 12.1, 12.5, 26.74, 31.24, [door(27.8, 30.47, 'b', 1)]],
@@ -115,7 +118,7 @@ function basement(o, d, dz) {
 export const ownWalls = (d, i) => (i < 2 && (d?.[['left', 'middle'][i]] ?? 'same') !== 'same' ? ['cladLeft', 'cladMiddle'][i] : null);
 
 export function buildPlan(o) {
-  const dz = o.dining ? -1 : 0;
+  const dz = o.dining ? -1 : 0, longMud = !!o.longMud; // the mud room behind the whole prep kitchen, instead of in front of its left half
   // How far left the kitchen's wall to the mud room, the dining room and the kitchen sink stand of where the rooms' files measure them from.
   const m = 0.5, d = 1, sink = 0.5;
   const side = opens(win(-4 + dz / 2, -1 + dz / 2, 1, 1.67)); // in each side wall of the dining room
@@ -134,13 +137,17 @@ export function buildPlan(o) {
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.33)), opens(win(44.33, 50.66, 2, 3.33))] },
-    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }] },
+    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(9.5, 12.16, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor), picture(22.59, 30.17)] },
   ];
 
   const int1 = [
+    ...(longMud ? [
+      ['y', 39.25 - m, west, 0.91, LONG[0], [cased(3.33, 6.0)]], ['y', 39.25 - m, 39.33, LONG[0], 22.42],
+      ['x', BACK, BACK + 0.41, west, 55.08, [door(39.75, 42.42, 'a', -1)]], ['x', ...LONG, west, 55.08, [door(39.75, 42.75, 'a', -1)]], ['x', 21.84, 22.42, 29.83 - m, 39.33],
+    ] : [
     ['y', 39.25 - m, 39.67 - m, 0.91, 21.84, [cased(3.33, 6.0), cased(16.33, 19.0)]],
     ['x', BACK, BACK + STUD, 45.67, 55.08, [{ kind: 'hatch', a: HATCH[0], b: HATCH[1], s: HATCH[2], h: HATCH[3], hinge: 'a', swing: 1 }]],
     ['x', BACK, BACK + 0.41, west, 45.67],
@@ -148,6 +155,7 @@ export function buildPlan(o) {
     ['x', RECESS - 0.42, RECESS, 43.66, 46.25],
     ['y', 43.66, 46.25 - inset, RECESS, 22.42, [door(18.5, 21.5, 'b', -1)]],
     ['x', 21.84, 22.42, 29.83 - m, 46.25 - inset],
+    ]),
     ['y', 29.83 - m, 30.25 - m, 19.34, 22.25],
     ['x', 19.34, 19.75, 19.58, 30.25 - m, [cased(23.0, 26.84)]],
     ['y', 19.58, 20.0, 19.34, 51.08, [cased(22.25, 25.58), door(39.41, 42.08, 'a', 1)], [niche(32, 1)]],
@@ -234,7 +242,7 @@ export function buildPlan(o) {
   ];
   const rooms1 = [
     ['FAMILY ROOM', 8, 12.5, `${feet(16 + 2 / 12 - d)} x 21'-0"`], ['DINING', 24 - d, 1.4 + dz, `14'-0" wide`], ['KITCHEN', 34 - m, 11, `${feet(12 + 7 / 12)} x 20'-11"`],
-    ['PANTRY / PREP', 47 - m / 2, 5, `${feet(15 + 5 / 12 + m)} x ${feet(BACK - 0.91)}`], ['MUD ROOM', 42.6 - m / 2, 14.5, `6'-6" x ${feet(21.84 - BACK - 0.41)}`],
+    ['PANTRY / PREP', 47 - m / 2, 5, `${feet(15 + 5 / 12 + m)} x ${feet(BACK - 0.91)}`], longMud ? ['MUD ROOM', 47.1, 10.9, `${feet(55.08 - west)} x ${feet(LONG[0] - BACK - 0.41)}`] : ['MUD ROOM', 42.6 - m / 2, 14.5, `6'-6" x ${feet(21.84 - BACK - 0.41)}`],
     ['KIDS STUDY', 26, 25, `12'-0" x 9'-1"`], ['BATH', 26, 32.2, `12'-0" x ${split ? `5'-4"` : `5'-0"`}`], ['GUEST ROOM', 26, 45, `12'-0" x 12'-0"`], ...(split ? [['WIC', 29.8, 37, `4'-6" x 3'-8"`], ['W/D', 21.7, 36.6, `3'-4" x 3'-10"`]] : [['WIC / W/D', 25.4, 36.7, `12'-0" x 4'-0"`]]),
     ['LIBRARY', 6.6, 44.5, `12'-3" x 13'-0"`], ['FOYER', 16.6, 46.5, `6'-0" wide`],
     ['PWDR', 3.9, 35.6, `6'-1" x 6'-0"`], ['CLOSET', 10.6, 32.3, `6'-1" x 2'-3"`], ['GARAGE', 44, 31, `22'-6" x 23'-8"`],
@@ -256,5 +264,5 @@ export function buildPlan(o) {
   const under = 31.08 * 50.17 + 14.01 * (5 - dz) + 13.5 * 20.59 + 9.58 * 7.01, unfinished = 31.08 * 11.03, stairwell = 10.66 * 9.33; // the stairs are already in the first floor's total
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
-  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, guestBath, split, garage, rooms1, rooms2, living, windows };
+  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0, int0, rooms0, cellar, ext1, int1, ext2, int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, sink, inset, guestBath, split, longMud, garage, rooms1, rooms2, living, windows };
 }

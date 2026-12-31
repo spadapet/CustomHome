@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, STUD } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { drum, hall } from './hall.js';
-import { cubbies, wrap } from './mudroom.js';
+import { beside, cubbies, wrap } from './mudroom.js';
 import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps, islandLight } from './chandeliers.js';
 import { charging } from './cookware.js';
@@ -88,11 +88,12 @@ function first(B, F, P, o) {
     counterRow(s, L, R, 3); underLight(F, s, L, 43.85, low, 3, L, 46); underLight(F, s, 51.15, R, low, 3, 49, R);
   });
 
-  const shelves = m - 39.69, hung = spot(-tools(shelves)[2], BACK - 0.04, REAR); // the kitchen end of the pantry shelves, and the broom's place there
-  B.section('pantry', [m], () => { pantry(F, spot(0, BACK, REAR), -55.06, shelves); broomClip(hung); });
-  B.section('broom', [m], () => { broom(hung); B.use({ kind: 'broom', at: hung.X(0, 0.2), z: BROOM, out: [0, -1] }); });
+  const long = P.longMud, shelves = long ? -42.84 : m - 39.69, hung = spot(-tools(shelves)[2], BACK - 0.04, REAR); // the kitchen end of the pantry shelves, and the broom's place there
+  B.section('pantry', [m, long], () => { pantry(F, spot(0, BACK, REAR), -55.06, shelves, !long); broomClip(hung); });
+  B.section('broom', [m, long], () => { broom(hung); B.use({ kind: 'broom', at: hung.X(0, 0.2), z: BROOM, out: [0, -1] }); });
 
-  B.section('mud room', [m], () => {
+  B.section('mud room', [m, long], () => {
+    if (long) { const y = LONG[0] - 0.02; cubbies(spot(0, y, REAR), (u, v, k) => spot(-u, y - v, k > 0 ? LEFT : RIGHT), F, -50.19); beside(F, 50.24, 55.06, y, WALK_IN); return; }
     cubbies(spot(45.64, 0, LEFT), (u, v, k) => spot(45.64 - v, u, k > 0 ? FRONT : REAR), F);
     wrap(F, 39.67 - m, 45.66, BACK + 0.41, WALK_IN);
   });
@@ -137,7 +138,7 @@ function first(B, F, P, o) {
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
-  B.section('garage', [], () => garage(F, spot)); B.section('tool wall', [], () => { const s = spot(32.58, 34.62, RIGHT, GARAGE_FLOOR); toolWall(s); sportsBoard(s, -4.55); washBoard(s, -8.35); }); B.section('bike shelves', [], () => bikeShelves(...[52.5, 51].map((x) => spot(x, BACK + STUD, FRONT, GARAGE_FLOOR))));
+  B.section('garage', [long], () => garage(F, spot, long)); B.section('tool wall', [], () => { const s = spot(32.58, 34.62, RIGHT, GARAGE_FLOOR); toolWall(s); sportsBoard(s, -4.55); washBoard(s, -8.35); }); B.section('bike shelves', [long], () => bikeShelves(...(long ? [46.3, 47.8] : [52.5, 51]).map((x) => spot(x, long ? LONG[1] : BACK + STUD, FRONT, GARAGE_FLOOR))));
 }
 
 function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall behind `s`
@@ -150,18 +151,19 @@ function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall b
   }
 }
 
-function garage(F, spot) {
+function garage(F, spot, long) {
   const g = GARAGE_FLOOR;
   { // workbench with a pegboard, in the middle of the wall in front of the car. Only the shop vac stands along this wall, in the corner, so there is room to work.
-    const s = spot((32.58 + 46.25) / 2, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
+    const s = spot((32.58 + (long ? 39.33 : 46.25)) / 2, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
     s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); benchTools(s);
   }
   // The mower and the snow blower stand one behind the other in the back corner, in front of the door for groceries. The mower faces the wall, so that door opens over its deck and just clears its handle.
-  mower(spot(48.1, 11.15, REAR, g)); shopVac(spot(33.5, 23.25, FRONT, g)); yardTools(spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
+  // In front of the long mud room, everything stands along its wall: the bikes beside the steps, then the snow blower and the mower.
+  mower(long ? spot(52.6, 16.75, REAR, g) : spot(48.1, 11.15, REAR, g)); shopVac(long ? spot(40.3, 21.5, FRONT, g) : spot(33.5, 23.25, FRONT, g)); yardTools(long ? spot(39.33, 19.1, RIGHT, g) : spot(46.25, 16.2, RIGHT, g)); leafBlower(spot(55.08, 16.65, LEFT, g));
   // Two adult and three teenager bikes on the floor. They alternate directions, so the handlebars clear.
-  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot(54.2 - i, 12.17, i % 2 ? FRONT : REAR, g), k, c));
-  snowBlower(spot(48.1, 15.1, REAR, g));
+  [[1, 'charcoal'], [0.9, 'car'], [1, 'rust'], [0.9, 'moss'], [0.9, 'truck']].forEach(([k, c], i) => bike(spot((long ? 48.1 : 54.2) - i, long ? 18.2 : 12.17, i % 2 ? FRONT : REAR, g), k, c));
+  snowBlower(long ? spot(50.1, 17.5, REAR, g) : spot(48.1, 15.1, REAR, g));
 }
 
 // Points are [across, along, up from the tires], for a bike 5'-9" long.
