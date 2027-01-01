@@ -14,7 +14,7 @@ const element = () => { const on = {}; return { on, style: {}, hidden: true, dis
 
 async function setUp(change = {}, start) {
   const [THREE, { createHouse, defaults }, { createArrange, parse, format }, { Solid }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'arrange.js', 'solid.js'].map(load));
-  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), choices = { ...defaults(), ...change };
+  const house = createHouse(new Proxy({ ready() {} }, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), choices = { ...defaults(), ...change };
   const draw = more => { Object.assign(choices, more); house.update(choices, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); };
   draw(); for (const g of ['f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids']) house.groups[g].visible = false; // the first floor, from above
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500), canvas = element(), bar = element(), controls = { enabled: true }, buttons = {}, saved = [];
@@ -96,7 +96,8 @@ test('Every piece in the layout the page opens with is in that house, and Reset 
   const { OPENING, opening } = await load('designs.js'), { defaults } = await load('house.js');
   const { arrange, buttons, piece, parse, format, saved } = await setUp(opening(defaults()), OPENING.layout), all = [...parse(OPENING.layout)];
   assert.equal(format(parse(OPENING.layout)), OPENING.layout);
-  assert.deepEqual(all.map(([id]) => id).filter(id => !piece(id)), []);
+  const sofa = (await setUp({ ...opening(defaults()), seating: 'rear' })).piece; // the layout also keeps the L-shaped sofa's place, for whoever goes back to it
+  assert.deepEqual(all.map(([id]) => id).filter(id => !piece(id) && !sofa(id)), []);
   arrange.load(OPENING.layout); arrange.start(); assert.equal(buttons.reset.disabled, true);
   arrange.load(''); assert.equal(buttons.reset.disabled, false);
   arrange.reset(); assert.equal(saved.at(-1), OPENING.layout); assert.equal(piece('loft/swivel2').gone, true); assert.equal(buttons.reset.disabled, true);

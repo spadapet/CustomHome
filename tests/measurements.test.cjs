@@ -39,7 +39,8 @@ test('The floor plans follow the design and the furniture layout that the page o
   const measured = home(), first = layout => floorplan(1, measured, layout), usual = first('');
   assert.equal(measured.P.split, !!OPENING['options.guestSplit']);
   const pieces = svg => svg.match(/<ellipse/g).length;
-  assert.ok(pieces(first('sofa/side1:x')) < pieces(usual), 'a removed piece is left out');
+  assert.ok(pieces(first('tree and piano/tree1:x')) < pieces(usual), 'a removed piece is left out');
+  assert.ok(first('seating ushape/sofa1:x').length < usual.length, 'the U-shaped couch is drawn');
   const [x, y] = measured.movable.find(({ id }) => id === 'library/sofa1').middle.map(v => v * 24);
   const [, u, v, turn] = first('library/sofa1:12,-6,90').match(/translate\((\S+) (\S+)\) rotate\((90)\) translate/).map(Number);
   assert.ok(Math.abs(u - x - 24) < 0.1 && Math.abs(v - y + 12) < 0.1 && turn === 90, 'a moved piece is drawn where it stands');

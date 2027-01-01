@@ -134,6 +134,14 @@ function arranged(m, layout) {
   return { own, missed: () => [...edits].filter(([id, e]) => !e.gone && !drawn.has(id)).map(([id]) => id) };
 }
 
+// The couch in front of the fireplace when it isn't the usual L: the U, at the size it has in the model.
+function couch(m, own) {
+  const q = m.movable.find((e) => e.id.startsWith('seating ')); if (!q) return null; if (q.id !== 'seating ushape/sofa1') throw new Error(`The floor plan can't draw ${q.id}`);
+  const [tip, y0] = q.low, [back, y1] = q.high, D = 3.66, e = 0.75, x0 = back - D, mid = (tip + 0.55 + x0) / 2, half = (y0 + y1) / 2;
+  return own(q.id, tag('path', { d: `M${n(tip)} ${n(y0)}H${n(back)}V${n(y1)}H${n(tip)}V${n(y1 - D)}H${n(x0)}V${n(y0 + D)}H${n(tip)}Z`, fill: SOFT, stroke: LINE }) + line(back - e, y0 + e, back - e, y1 - e) + [y0 + D, half, y1 - D].map((y) => line(x0, y, back - e, y)).join('')
+    + [[y0 + e, y0 + D], [y1 - e, y1 - D]].map(([y, in_]) => line(tip, y, back - e, y) + [tip + 0.55, mid, x0].map((x) => line(x, y, x, in_)).join('')).join(''));
+}
+
 const bike = (x, y) => piece(x - 0.09, y, x + 0.09, y + 2.2, PAPER, 0.09) + piece(x - 0.09, y + 3.1, x + 0.09, y + 5.3, PAPER, 0.09) + line(x, y + 1.1, x, y + 4.2, LINE, { 'stroke-width': 2 }) + line(x - 0.42, y + 1.5, x + 0.42, y + 1.5, LINE, { 'stroke-width': 1.6 }) + oval(x, y + 3.4, 0.14, 0.32, SHELF);
 const stool = (x, y) => oval(x, y, 0.62, 0.62, SOFT) + tag('path', { d: `M${n(x - 0.35)} ${n(y - 0.5)}A${n(0.62)} ${n(0.62)} 0 0 0 ${n(x - 0.35)} ${n(y + 0.5)}`, stroke: LINE, 'stroke-width': 3 });
 const table = (x, y, r = 0.72) => oval(x, y, r, r, SHELF) + oval(x, y, 0.34), counter = (...at) => piece(...at, PAPER, 0), door = (x1, y1, x2, y2, name) => counter(x1, y1, x2, y2) + words((x1 + x2) / 2, (y1 + y2) / 2 + 0.17, name, 14, { fill: '#59636a' });
@@ -164,11 +172,11 @@ const FIXED = [
       + piece(30.95, 28.05, 32, 32.77, SHELF) + own('rec room/barber1', oval(28.8, 30, 1.0, 1.0, SOFT) + oval(28.8, 30, 0.55, 0.55)) // haircuts
       + piece(27.75, 48.01, 29.8, 50.96, PAPER) + line(27.75, 48.7, 29.8, 48.7) + oval(23.8, 49.6, 0.88) + oval(23.8, 49.6, 0.17) + oval(2.3, 49.8, 0.8) + piece(0.94, 45.8, 1.34, 47, PAPER, 0) + piece(4.4, 49.36, 22.4, 51.06, SHELF, 0) + [1, 2, 3, 4, 5].map((i) => line(4.4 + i * 3, 49.36, 4.4 + i * 3, 51.06, FAINT)).join('');
   },
-  ({ d }, own) => {
+  ({ d }, own, m) => {
     const c = 11.42, back = 17.08 - d, x0 = back - 3.66, y0 = c - 5.63, y1 = c + 5.63, tip = back - 7.66, D = 3.66;
     const family = piece(0.92, c - 3.75, 2, c + 3.75, SHELF, 0) + rect(0.92, c - 1.75, 1.7, c + 1.75, INK)
-      + own('sofa/sofa1', tag('path', { d: `M${n(tip)} ${n(y0)}H${n(back)}V${n(y1)}H${n(x0)}V${n(y0 + D)}H${n(tip)}Z`, fill: SOFT, stroke: LINE }) + line(tip, y0 + 0.75, back - 0.75, y0 + 0.75) + line(back - 0.75, y0 + 0.75, back - 0.75, y1) + line(tip + 0.55, y0 + 0.75, tip + 0.55, y0 + D) + line(x0, y1 - 0.55, back - 0.75, y1 - 0.55) + line(x0, y0 + 0.75, x0, y0 + D) + line((tip + 0.55 + x0) / 2, y0 + 0.75, (tip + 0.55 + x0) / 2, y0 + D) + [0, 1, 2].map((i) => line(x0, y0 + D + (i * (y1 - 0.55 - y0 - D)) / 3, back - 0.75, y0 + D + (i * (y1 - 0.55 - y0 - D)) / 3)).join(''))
-      + own('sofa/side1', table(back - 1.15, y1 + 0.85)) + [[4.75, -0.95], [8.55, -2]].map(([x, a], i) => own(`rug and chairs/swivel${i + 1}`, put(x, c + 4.55, (a * 180) / Math.PI - 90, DRAW.swivel()))).join('')
+      + (couch(m, own) ?? own('sofa/sofa1', tag('path', { d: `M${n(tip)} ${n(y0)}H${n(back)}V${n(y1)}H${n(x0)}V${n(y0 + D)}H${n(tip)}Z`, fill: SOFT, stroke: LINE }) + line(tip, y0 + 0.75, back - 0.75, y0 + 0.75) + line(back - 0.75, y0 + 0.75, back - 0.75, y1) + line(tip + 0.55, y0 + 0.75, tip + 0.55, y0 + D) + line(x0, y1 - 0.55, back - 0.75, y1 - 0.55) + line(x0, y0 + 0.75, x0, y0 + D) + line((tip + 0.55 + x0) / 2, y0 + 0.75, (tip + 0.55 + x0) / 2, y0 + D) + [0, 1, 2].map((i) => line(x0, y0 + D + (i * (y1 - 0.55 - y0 - D)) / 3, back - 0.75, y0 + D + (i * (y1 - 0.55 - y0 - D)) / 3)).join(''))
+      + own('sofa/side1', table(back - 1.15, y1 + 0.85))) + [[4.75, -0.95], [8.55, -2]].map(([x, a], i) => own(`rug and chairs/swivel${i + 1}`, put(x, c + 4.55, (a * 180) / Math.PI - 90, DRAW.swivel()))).join('')
       + own('tree and piano/tree1', oval(2.78, 2.78, 1.75, 1.75, '#eaf0e6') + [...Array(12)].map((_, i) => line(2.78, 2.78, 2.78 + 1.7 * Math.cos((i * Math.PI) / 6), 2.78 + 1.7 * Math.sin((i * Math.PI) / 6), '#b9c8b0')).join(''))
       + own('tree and piano/piano1', piece(1.44, 20.63, 6.56, 21.85, INK, 0.05) + piece(1.5, 19.66, 6.5, 20.65, PAPER, 0.03) + [...Array(25)].map((_, i) => line(1.7 + i * 0.19, 19.72, 1.7 + i * 0.19, 20.3, LINE, { 'stroke-width': 0.6 })).join('') + piece(2.42, 18.37, 5.58, 19.35, SOFT, 0.1));
     const burner = (x, y, r) => oval(x, y, r) + oval(x, y, r * 0.55, r * 0.55, 'none', { stroke: FAINT });
@@ -207,7 +215,7 @@ export const home = () => measure(chosen(defaults()));
 export function floorplan(level, m = home(), layout = OPENING.layout) {
   const { own, missed } = arranged(m, layout), { P, rooms } = m, [top, bottom] = VIEW[level], mine = rooms.filter((r) => r.floor === level), sq = (v) => Math.round(v).toLocaleString('en-US');
   const area = [`${sq(P.cellar.living)} sq ft finished, ${sq(P.cellar.unfinished)} unfinished`, `${sq(P.living[0])} sq ft`, `${sq(P.living[1])} sq ft, ${sq(P.living[0] + P.living[1])} with the first floor`][level], w = n(WIDE), h = n(bottom - top);
-  const parts = [level === 1 ? porches(own) : '', floors(mine), furniture(m, level, own), FIXED[level](P, own), STAIRS[level](), walls(P, level, mine)].join('\n');
+  const parts = [level === 1 ? porches(own) : '', floors(mine), furniture(m, level, own), FIXED[level](P, own, m), STAIRS[level](), walls(P, level, mine)].join('\n');
   const lost = missed().filter((id) => m.movable.find((q) => q.id === id)?.level === level); if (lost.length) throw new Error(`The floor plan doesn't draw ${lost.join(', ')}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(LEFT)} ${n(top)} ${w} ${h}" width="${w}" height="${h}" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="none" stroke-linejoin="round">
 <title>${['Basement', 'First floor', 'Second floor'][level]}</title>
