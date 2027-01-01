@@ -380,7 +380,7 @@ grids and the tall master bath window.
 - Gas fireplace 48" wide, its flames moving only during a walk, in a 7.5 ft surround with a 65" TV
   above. The owners asked for more styles, then for more kinds of stone, so there are 36 in nine groups (`fireplaces.js`); the ready-made designs use most of them. Every style has a mantel between the fire and the TV, because the owners want the TV kept
   from the heat. Only stone, brick, tile, concrete or plaster touches the fire, also in the styles of wood. 3 ft windows beside it.
-- 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs. Musical notes float out
+- 7'-6" Christmas tree with an angel, in the rear corner. The owner asked for an option to remove it (`christmasTree`, on). Piano by the stairs. Musical notes float out
   of it and fade away while someone sits at it. The TV in front of a seat or bed shows a still cartoon while
   someone is in it: a drawing made for this page, a cat with a bird on its head, not a known character.
 - Stairs: solid hardwood treads, horizontal black rails with a wood handrail,

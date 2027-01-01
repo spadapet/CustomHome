@@ -183,6 +183,7 @@ Switches in the panel:
 | `undermount` | Undermount kitchen sink | off |
 | `diningLamps` | Dining room wall lamps | on |
 | `sinkLamps` | Kitchen wall lamps | on |
+| `christmasTree` | Christmas tree | on |
 
 <!-- /data -->
 
@@ -206,6 +207,7 @@ What they do beyond the walls in section 9:
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.
 - **`diningLamps`** and **`sinkLamps`** show the wall lamps beside the dining room's big window and beside the kitchen window.
+- **`christmasTree`** is the tree in the living room's corner. Without it the corner is empty.
 
 Settings with a value:
 

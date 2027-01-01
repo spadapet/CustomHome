@@ -16,7 +16,7 @@ export function living(B, P, o) {
   const usual = o.seating === 'rear'; B.section('sofa', [tip, usual], () => { if (usual) B.slim(() => { B.item('sofa', couch); B.item('side', lampTable); }); }, -P.d);
   B.section('rug and chairs', [P.d, usual], () => { if (usual) chairs(); }); // the rug is gone; saved furniture layouts find the chairs by this name
   B.section('living room shades', P.ext1.slice(0, 2), shades);
-  B.section('tree and piano', [], () => { B.item('tree', tree); B.item('piano', piano); });
+  B.section('tree and piano', [o.christmasTree], () => { if (o.christmasTree) B.item('tree', tree); B.item('piano', piano); });
 
   // L-shaped sectional, 11'-3" along the back and 7'-8" down the side.
   function couch() {

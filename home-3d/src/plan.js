@@ -70,6 +70,7 @@ export const OPTIONS = [
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
   { id: 'diningLamps', level: '1', title: 'Dining room wall lamps', on: true, at: [23.1, -4, 4.6], from: [23.1, 9, 5.6] },
   { id: 'sinkLamps', level: '1', title: 'Kitchen wall lamps', on: true, at: [34.6, 1, 4.9], from: [34.2, 9.5, 5.6] },
+  { id: 'christmasTree', level: '1', title: 'Christmas tree', on: true, at: [2.8, 2.8, 3.6], from: [12, 12.5, 6] },
 ];
 
 // A niche for bottles in a shower's wall: how wide it is, its bottom and top above the floor, and how deep. It fits between two studs of an inside wall and leaves the other side of that wall closed.

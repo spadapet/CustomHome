@@ -120,6 +120,11 @@ test('Windows side by side each have their own shade, clear of the post between 
   assert.deepEqual(shaded, [0, 1, 2, 2]); // those in the family room are not in the list of furniture
 });
 
+test('The Christmas tree can be removed, and the piano stays', options, async () => {
+  const { measure } = await load('measure.mjs'), near = more => measure(more).movable.map(p => p.id).filter(id => id.startsWith('tree and piano/'));
+  assert.deepEqual(near({}), ['tree and piano/tree1', 'tree and piano/piano1']); assert.deepEqual(near({ christmasTree: false }), ['tree and piano/piano1']);
+});
+
 test('Every new way to seat the living room leaves the patio door, fire, piano, tree and walkway clear', options, async () => {
   const [{ measure }, { SEATING }] = await Promise.all([load('measure.mjs'), load('seating.js')]), seen = new Set();
   for (const [id] of Object.values(SEATING).flat()) {
