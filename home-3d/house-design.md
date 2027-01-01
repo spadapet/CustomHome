@@ -110,7 +110,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Second floor living area | 2001 sq ft |
 | Finished basement | 1532 sq ft |
 | Unfinished basement | 343 sq ft |
-| Windows on the first floor, second floor and in the basement | 25, 22, 5 |
+| Windows on the first floor, second floor and in the basement | 28, 22, 5 |
 | Hardwood | 3188 sq ft |
 | Bathroom tile | 420 sq ft |
 | Other tile | 181 sq ft |
@@ -504,6 +504,9 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
 | 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
+| 1S7 | window | y 10.9 to 16.9 | 6'-0" | 6 | 8 | 1 unit; fixed |
+| 1S7 | window | y 24.6 to 30.6 | 6'-0" | 6 | 8 | 1 unit; fixed |
+| 1S7 | window | y 36.39 to 42.39 | 6'-0" | 6 | 8 | 1 unit; fixed |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 45 to 54 | 9'-0" | -1.9 | 6.1 |  |
 | 1W10 | front picture window | x 2.75 to 10.42 | 7'-8" | 0.25 | 8 | 3 side by side with a white post between; cranks open below the bar: 3 |
@@ -573,6 +576,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
+- The garage has three high fixed windows in its right wall, 6 ft by 2 ft, 7'-11" above its floor, without grids. The long mud room takes the place of the rear one.
 - Outside, every window in the brick gets the chosen window trim, on the front too, and so do the doors on the sides and back. As drawn that is a stone sill. Custom home has stone all around (`surround`). With `windowTrim` at `none` the brick runs right up to the frame. The windows in the front gables have the trim chosen for the dormers, which goes back to the window's frame, or a dark casing where that is `plain`, unless `noDormers` puts them in brick. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
 - Most have a woven wood shade, raised.
@@ -718,6 +722,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Basement, outer wall x 32 to 46.08, y 21.83 to 22.41
 - Out: Basement, inner wall x 32.41 to 45.5, y 17.75 to 18.17
 - Out: Basement, two sliding doors that pass each other at x 36.75 to 41.75 in the wall at y 17.75 to 18.17, z 0 to 8
+- Out: First floor, window at y 10.9 to 16.9 in the wall at x 55.08 to 55.66, z 6 to 8 (1 unit; fixed)
 - Out: First floor, inner wall x 38.75 to 39.17, y 0.91 to 21.84
 - Out: First floor, open doorway at y 16.33 to 19 in the wall at x 38.75 to 39.17, z 0 to 8
 - Out: First floor, inner wall x 45.67 to 55.08, y 8.67 to 9.25
