@@ -167,8 +167,8 @@ export function kitchen(B, plan, o) {
     f.body(a, b, TOE, BASE); box('oakDark', at + 0.25, wall, a + 0.02, b - 0.02, 0, TOE); f.gap(a + 0.02, b - 0.02, TOE, BASE);
     // 24", 15", 36", 15" and 24" fill the 9'-6" exactly, with the pots under the cooktop and what is grabbed while cooking on both sides of it.
     // Wolf wants 2" of air between the cooktop, which is 2" deep, and anything under it that burns, so that drawer is shallow.
-    f.drawers(a, a + 2, ROWS, 1, { holds: [holds.leftovers, holds.mixing, holds.knives] }); f.pullOut(a + 2, c - 1.5, TOE, BASE, ROWS[2], holds.spices);
-    f.drawers(c - 1.5, c + 1.5, ROWS, 1, { holds: [holds.pots, holds.fryingPans, holds.turners], low: [, , BASE - 0.27] });
+    f.drawers(a, a + 2, ROWS, 1, { holds: [holds.leftovers, holds.mixing, holds.knives] }); f.pullOut(a + 2, c - 1.5, TOE, BASE, ROWS[2], holds.fryingPans);
+    f.drawers(c - 1.5, c + 1.5, ROWS, 1, { holds: [holds.pots, holds.bigPans, holds.turners], low: [, , BASE - 0.27] });
     f.pullOut(c + 1.5, b - 2, TOE, BASE, ROWS[2], holds.trays); f.drawers(b - 2, b, ROWS, 1, { holds: [holds.dutchOvens, holds.bakingDishes, holds.mitts] });
     round('quartz', at - 0.12, wall, a - 0.04, b + 0.04, BASE, TOP, 0.025); B.note('counter', { name: 'Cooktop counter', long: b - a + 0.08, deep: k - at + 0.12, top: TOP });
 
@@ -187,7 +187,7 @@ export function kitchen(B, plan, o) {
     box('steel', hood + 0.25, wall - 0.2, c - 1.5, c + 1.5, low - 0.02, low + 0.01); B.light('hood', [k - 0.95, c, low - 0.03], [0, 1.2]);
     for (const [y1, y2] of [[a, c - h], [c + h, b]]) {
       u.body(y1, y2, z1, HIGH); u.gap(y1 + 0.02, y2 - 0.02, z1, HIGH - 0.1);
-      u.doors(y1, y2, z1, z2, z1 + 0.42, 2, undefined, 0, y1 === a ? holds.drinks : holds.table); u.doors(y1, y2, z2, HIGH - 0.1, z2 + 0.38); u.put('oakAcross', y1, y2, 0, 0.075, HIGH - 0.1, HIGH);
+      u.doors(y1, y2, z1, z2, z1 + 0.42, 2, undefined, 0, y1 === a ? holds.drinks : holds.spices); u.doors(y1, y2, z2, HIGH - 0.1, z2 + 0.38); u.put('oakAcross', y1, y2, 0, 0.075, HIGH - 0.1, HIGH);
       const m = (y1 + y2) / 2;
       box('lamp', k - 0.62, k - 0.5, y1 + 0.3, y2 - 0.3, z1 - 0.03, z1); B.light('under', [k - 0.56, m, z1 - 0.04], [0, (y2 - y1) / 2 - 0.3]);
       glow('z', TOP + 0.004, [at - 0.1, wall], [a, b], [k - 0.75, m], 1.5, 1.9); glow('x', wall - 0.004, [a, b], [TOP, z1], [m, z1 - 0.2], 1.8, 1.7);

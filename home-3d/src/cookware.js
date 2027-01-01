@@ -42,14 +42,19 @@ export const cloths = (k, { a, b, z, h }) => { const u = (a + b) / 2; for (const
 export const knives = (k, r) => { const { a, b, z } = r, m = a + 0.95; k.put('board', a + 0.04, m - 0.05, -1.75, -0.25, z, z + 0.08); for (let i = 0; i < 6; i++) { const u = a + 0.14 + i * 0.14, l = 0.95 - i * 0.09; k.put('matteBlack', u - 0.03, u + 0.03, -0.75, -0.3, z + 0.08, z + 0.13); k.put('steel', u - 0.008, u + 0.008, -0.75 - l, -0.75, z + 0.05, z + 0.17); } tools([['steel', 0.08], ['apple', 0.1, 'apple'], ['steel', 0.12]])(k, { ...r, a: m }); };
 export const mixing = (k, { a, b, z }) => { [0.44, 0.37, 0.3].forEach((q, i) => k.lathe('steel', a + 0.48, -0.55, z + i * 0.05, flat(q, 0.36 - i * 0.02))); bowls(k, 'crock', a + 0.42, -1.45, z, 3, 0.35, 0.3); k.lathe('steel', b - 0.43, -0.5, z, flat(0.36, 0.34)); for (const e of [-1, 1]) k.put('steel', b - 0.43 + e * 0.37 - 0.05, b - 0.43 + e * 0.37 + 0.05, -0.58, -0.42, z + 0.3, z + 0.33); k.lathe('steel', b - 0.42, -1.4, z, flat(0.3, 0.26)); };
 export const leftovers = (k, { a, b, z }) => { const w = (b - a) / 3; for (let i = 0; i < 3; i++) for (const [j, d] of [-0.45, -1.3].entries()) for (let n = 0; n < 2; n++) tub(k, a + (i + 0.5) * w, d, z + n * 0.3, w - 0.07, 0.76, 0.24, (i + j + n) % 3 ? null : ['rust', 'sage', 'lemon'][i]); };
-// Two shelves that slide out: oils and tall bottles low, spices above.
-export const spices = (k, { a, b, z }) => {
-  for (const [y, h] of [[z, 0.16], [z + 1.12, 0.12], [z + 1.66, 0.12]]) { k.put('board', a, b, -1.8, -0.01, y, y + 0.03); for (const u of [a, b - 0.02]) k.put('metal', u, u + 0.02, -1.8, -0.01, y + h, y + h + 0.025); } for (const d of [-1.8, -0.04]) k.put('board', a, b, d, d + 0.03, z, z + 1.8);
-  for (let i = 0; i < 6; i++) for (const [j, u] of cells({ a, b }, 3).entries()) jug(k, ['bottle', 'amber', 'lemon', 'matteBlack', 'crystal'][(i * 2 + j) % 5], u, -0.22 - i * 0.28, z + 0.03, 0.115, 0.78 + ((i + j) % 3) * 0.08);
-  for (const y of [z + 1.15, z + 1.69]) for (let i = 0; i < 9; i++) for (const [j, u] of cells({ a, b }, 5).entries()) { const d = -0.16 - i * 0.185; k.lathe(['rust', 'amber', 'moss', 'apple', 'board'][(i * 3 + j) % 5], u, d, y, [[0.001, 0], [0.075, 0], [0.075, 0.2], [0.001, 0.2]]); k.lathe('matteBlack', u, d, y + 0.2, [[0.001, 0], [0.078, 0], [0.078, 0.06], [0.001, 0.06]]); }
+// Frying pans on edge in slots, like files, with their handles up, so that each one lifts out by itself. Big ones are in front.
+export const fryingPans = (k, { a, b, z }) => {
+  const u = (a + b) / 2, w = (b - a) / 2, slot = 0.235; k.put('board', a, b, -1.8, -0.01, z, z + 0.03); for (const d of [-1.8, -0.04]) k.put('board', a, b, d, d + 0.03, z, z + 0.6);
+  for (const e of [a, b - 0.02]) k.put('metal', e, e + 0.02, -1.8, -0.01, z + 0.3, z + 0.325);
+  [[0.5, 'matteBlack'], [0.5, 'steel'], [0.46, 'matteBlack'], [0.42, 'steel'], [0.42, 'matteBlack'], [0.34, 'steel'], [0.34, 'matteBlack']].forEach(([r, m], i) => {
+    const d = -0.27 - i * slot, top = z + 0.04 + 2 * r; k.mount(m, new THREE.LatheGeometry(flat(Math.min(r, w - 0.03), 0.16).map(([p, q]) => new THREE.Vector2(p, q)), 32).rotateX(Math.PI / 2), u, d, z + 0.04 + r, true);
+    k.round(m === 'steel' ? 'steel' : 'charcoal', u - 0.045, u + 0.045, d + 0.1, d + 0.145, top - 0.03, top + 0.56, 0.018);
+    for (const e of [-0.36, 0.36]) k.put('metal', u + e - 0.008, u + e + 0.008, d - 0.045, d - 0.029, z + 0.03, z + 0.7); k.put('metal', u - 0.368, u + 0.368, d - 0.045, d - 0.029, z + 0.69, z + 0.706);
+  });
 };
 export const turners = tools([['steel', 0.2], ['matteBlack', 0.22], ['steel', 0.06], ['walnut', 0.16, 'walnut'], ['steel', 0.18], ['apple', 0.16, 'board']]);
-export const fryingPans = (k, { a, b, z }) => { const w = (b - a) / 3; [[0.5, 0.5], [0.42, 0.42], [0.42, 0.34]].forEach((sizes, i) => sizes.forEach((r, n) => pan(k, a + (i + 0.5) * w, -0.56, z + n * 0.12, Math.min(r, w / 2 - 0.02), n ? 'steel' : 'matteBlack'))); };
+// A wok, a deep pan with a lid and a griddle: what is too big or too heavy to stand on edge.
+export const bigPans = (k, { a, b, z }) => { k.lathe('matteBlack', a + 0.57, -0.6, z, [[0.001, 0], [0.2, 0], [0.42, 0.14], [0.54, 0.34], [0.52, 0.34], [0.4, 0.16], [0.18, 0.02], [0.001, 0.02]]); k.put('walnut', a + 0.53, a + 0.61, -1.72, -1.12, z + 0.3, z + 0.345); k.lathe('steel', a + 1.56, -0.5, z, straight(0.42, 0.24)); lid(k, a + 1.56, -0.5, z + 0.24, 0.43); k.put('steel', a + 1.525, a + 1.595, -1.5, -0.9, z + 0.17, z + 0.21); k.round('charcoal', b - 0.72, b - 0.02, -1.72, -0.08, z, z + 0.07, 0.03); k.put('matteBlack', b - 0.67, b - 0.07, -1.62, -0.18, z + 0.069, z + 0.075); };
 export const pots = (k, { a, b, z }) => { pot(k, a + 0.52, -1.35, z, 0.42, 0.66); pot(k, a + 1.45, -1.4, z, 0.36, 0.46); pot(k, b - 0.45, -1.4, z, 0.33, 0.4); pot(k, a + 0.42, -0.64, z, 0.27, 0.3, 'steel', true); pot(k, a + 1.12, -0.64, z, 0.3, 0.34, 'copper', true); for (let i = 0; i < 4; i++) lid(k, b - 0.5, -0.5, z + i * 0.07, 0.42 - i * 0.05); };
 // Slots for what stands on edge: cutting boards in front, then sheet pans, racks and muffin tins.
 export const trays = (k, { a, b, z }) => {
@@ -78,7 +83,16 @@ export const bigPots = (k, { a, b, z }) => { pot(k, a + 0.75, -0.9, z, 0.52, 0.9
 const cups = (m, r, h, handle) => (k, { a, b, z }) => { const n = Math.floor((b - a - 0.06) / (r * 2 + 0.05)); for (const u of cells({ a, b }, n)) for (const d of [-0.25, -0.62]) { k.lathe(m, u, d, z, [[0.001, 0], [r * 0.8, 0], [r, h], [r - 0.015, h], [r * 0.75, 0.03], [0.001, 0.03]]); if (handle) k.put(m, u - 0.02, u + 0.02, d + r - 0.02, d + r + 0.08, z + h * 0.25, z + h * 0.75); } };
 const wine = (k, { a, b, z }) => { for (const u of cells({ a, b }, 6)) for (const d of [-0.28, -0.68]) k.lathe('crystal', u, d, z, [[0.001, 0], [0.12, 0], [0.12, 0.012], [0.015, 0.03], [0.015, 0.3], [0.13, 0.42], [0.11, 0.68], [0.1, 0.68], [0.12, 0.43], [0.001, 0.33]]); };
 export const drinks = (k, r) => (r.i === 0 ? cups('porcelain', 0.15, 0.32, true) : r.i === 1 ? cups('crystal', 0.13, 0.42) : cups('crystal', 0.14, 0.5))(k, r);
-export const table = (k, r) => { if (r.i === 0) { const { a, b, z } = r; for (const u of [a + 0.45, b - 0.45]) bowls(k, 'porcelain', u, -0.5, z, 3, 0.38, 0.28); bowls(k, 'crock', (a + b) / 2, -0.5, z, 4, 0.28, 0.2); } else wine(k, r); };
+// Three 10" turntables: two with spices on two levels, and one with oils and vinegars. Wine glasses are on the shelf over them.
+export const spices = (k, r) => {
+  if (r.i) return wine(k, r); const { a, b, z, back } = r, d = back / 2, R = 5 / 12, tray = (u, y, q) => k.lathe('board', u, d, y, [[0.001, 0], [q, 0], [q, 0.06], [q - 0.015, 0.06], [q - 0.015, 0.02], [0.001, 0.02]]), ring = (n, q, draw) => { for (let i = 0; i < n; i++) { const t = (i / n) * 2 * Math.PI + 0.3; draw(Math.cos(t) * q, Math.sin(t) * q, i); } };
+  const jar = (u, e, y, i) => { k.lathe(['rust', 'amber', 'moss', 'apple', 'board', 'lemon'][i % 6], u, e, y, [[0.001, 0], [0.07, 0], [0.07, 0.2], [0.001, 0.2]]); k.lathe('matteBlack', u, e, y + 0.2, [[0.001, 0], [0.073, 0], [0.073, 0.06], [0.001, 0.06]]); };
+  cells({ a, b }, 3).forEach((u, j) => {
+    k.lathe('metal', u, d, z, [[0.001, 0], [0.28, 0], [0.28, 0.03], [0.001, 0.03]]); tray(u, z + 0.03, R);
+    if (j === 2) ring(6, 0.27, (p, q, i) => jug(k, ['bottle', 'amber', 'lemon', 'matteBlack', 'crystal', 'bottle'][i], u + p, d + q, z + 0.05, 0.105, 0.72 + (i % 3) * 0.08));
+    else { ring(11, 0.325, (p, q, i) => jar(u + p, d + q, z + 0.05, i * 5 + j * 2)); k.lathe('metal', u, d, z + 0.05, [[0.001, 0], [0.03, 0], [0.03, 0.42], [0.001, 0.42]]); tray(u, z + 0.45, 0.29); ring(7, 0.195, (p, q, i) => jar(u + p, d + q, z + 0.47, i + j * 3 + 1)); }
+  });
+};
 
 // ---- Prep kitchen, the top drawer by the kitchen's doorway ----
 // Charging for 3 iPads, 5 iPhones and 5 watches, sized for the biggest ones: 11.1" x 8.5" and 6.4" x 3.1". A tray is left for earbuds, a battery and spare cables.

@@ -933,7 +933,7 @@ covers the walls of the kitchen from counter to ceiling.
 - **Sink wall**, rear: counter x 30.13 to 38.75, front at y 2.93. A 3 ft apron sink is centered under the window at x 34.875. Dish drawers (24") are to
   its right, an 18" pull-out with two bins, for trash and recycling, to its left, and then 21" of drawers. The 4 1/2" left in the corner past the dish drawers is a filler. Bronze pull-down faucet, soap pump 0.55 ft to its left. A brass wall lamp on each side of the
   window at 6.15 ft, which `sinkLamps` removes.
-- **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for oils and spices, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" x 21" Wolf induction cooktop with five zones centered at y 11.17, plaster hood
+- **Cooktop wall**, right: y 6.42 to 15.92, 2 ft deep: 24" of drawers, a 15" pull-out for frying pans, 36" of drawers under the cooktop, a 15" pull-out for trays and cutting boards, and 24" of drawers. 36" x 21" Wolf induction cooktop with five zones centered at y 11.17, plaster hood
   4 ft wide and 1.75 ft deep, its bottom at 5.75 ft. Uppers on both sides of the hood. Doorways on both sides of
   this run: y 3.34 to 6 to the prep kitchen and y 16.34 to 19 to the mud room.
 - **Tall cabinets**, on the wall across from the sink: x 29.75 to 38.75, front at y 19.5, 9 ft wide. Freezer, refrigerator, then ovens by the mud room (freezer and
@@ -952,15 +952,15 @@ covers the walls of the kitchen from counter to ceiling.
   | Handle of the upper dish drawer | The dish towel in use |
   | Under the sink | Cleaning supplies; on a rack inside the left door, spare sponges, dishwasher tabs and gloves |
   | 24" drawers, sink end of the cooktop wall | Knives and prep tools; mixing bowls and colander; food containers |
-  | 15" pull-out left of the cooktop | Oils and vinegars low, two levels of spices over them |
-  | 36" drawers under the cooktop | Turners and tongs (shallow); six frying pans; pots, saucepans and lids |
+  | 15" pull-out left of the cooktop | Seven frying pans, 8 to 12", on edge in slots with their handles up |
+  | 36" drawers under the cooktop | Turners and tongs (shallow); wok, deep pan and griddle; pots, saucepans and lids |
   | 15" pull-out right of the cooktop | Cutting boards, sheet pans, racks and muffin tins on edge, in nine slots |
   | 24" drawers, oven end of the cooktop wall | Mitts and trivets; baking dishes; Dutch ovens |
   | Island, sink end | Napkins and placemats; 24 large and 24 small plates; 40 bowls |
   | Island, middle | Measuring and baking tools; mixer and scale; flour and sugar canisters |
   | Island, oven end | Serving tools; serving bowls; platters and slow cooker |
   | Wall cabinet at the sink end | Mugs and glasses |
-  | Wall cabinet at the oven end | Serving bowls and wine glasses |
+  | Wall cabinet at the oven end | Three 10" turntables on the low shelf: two with 18 spices each on two levels, one with oils and vinegars. Wine glasses over them |
   | Drawer under the ovens | Roasting pan |
   | Over the ovens | Cake pans |
   | Over the freezer | Biggest stockpot and canner |
