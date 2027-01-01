@@ -8,7 +8,7 @@ import { FRONT_DOORS, FRONT_DOOR_VIEW } from './frontdoors.js';
 import { COLUMNS, COLUMN_COLORS, COLUMN_SIZES, COLUMN_VIEW } from './columns.js';
 import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtrim.js';
 import { LIGHT_STYLES, LIGHT_VIEW } from './lights.js';
-import { FIREPLACES, FIREPLACE_VIEW } from './living.js';
+import { FIREPLACES, FIREPLACE_VIEW } from './fireplaces.js';
 import { SEATING, SEATING_VIEW } from './seating.js';
 import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
 import { CHANDELIERS, CHANDELIER_VIEW } from './chandeliers.js';
@@ -493,7 +493,7 @@ function ui() {
     <div class="field"><span><label for="columnSize">Porch column size</label></span><select id="columnSize">${Object.entries(COLUMN_SIZES).map(([id, [name]]) => `<option value="${id}">${name}</option>`).join('')}</select></div>
     <div class="field"><span><label for="lightStyle">Outside lights</label><button data-look="lightStyle" aria-label="Show: Outside lights">Show</button></span><select id="lightStyle">${Object.entries(LIGHT_STYLES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></div>`);
   for (const [row, id, name, all] of [['brick', 'siding', 'House walls', HOUSE_WALLS], ['shingle', 'roofing', 'Roofing', ROOFINGS]]) $(`#${row}-row`).insertAdjacentHTML('beforebegin', `<label class="field"><span>${name}</span><select id="${id}" data-skin="${row}">${Object.entries(all).map(([v, label]) => `<option value="${v}">${label}</option>`).join('')}</select></label>`);
-  $('#fireplace').innerHTML = Object.entries(FIREPLACES).map(([id, name]) => `<option value="${id}"${id === state.options.fireplace ? ' selected' : ''}>${name}</option>`).join('');
+  $('#fireplace').innerHTML = grouped(FIREPLACES, state.options.fireplace);
   $('#tiles').innerHTML = [['floorTile', 'All tiled floors'], ...Object.entries(TILE_ROOMS).map(([id, [name]]) => [id, name])].map(([id, name], i) => `<div class="field"><span><label for="${id}">${name}</label><button data-look="${id}" aria-label="Show: ${name}">Show</button></span><select id="${id}" data-tile>${i ? '<option value="same">Same as all</option>' : ''}${grouped(FLOOR_TILES)}</select></div>`).join('');
   const lightBox = ([id, name]) => `<label class="check"><input type="checkbox" id="${id}" data-light>${name}</label>`; $('#litKinds').innerHTML = Object.entries(LIT_KINDS).map((k) => `<tr><th scope="row">${lightBox(k)}</th><td></td><td></td><td></td><td></td></tr>`).join('');
   for (const floor of [0, 1, 2]) $(`#litRooms${floor}`).insertAdjacentHTML('beforeend', LIT_ROOMS.filter((r) => r[3] === floor).map(lightBox).join(''));

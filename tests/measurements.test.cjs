@@ -442,3 +442,17 @@ test('Every shower has a niche for its bottles set into an inside wall, and the 
     }
   }
 });
+
+test('Every fireplace has a shelf that keeps the heat off the TV, and nothing in front of the fire or the TV', options, async () => {
+  const { createHouse, defaults } = await load('house.js'), { FIREPLACES } = await load('fireplaces.js'), { HEARTH } = await load('plan.js'), THREE = await import(pathToFileURL(path.join(root, 'home-3d', 'src', 'node_modules', 'three', 'build', 'three.module.js')).href);
+  const house = createHouse(new Proxy({ ready() {} }, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();
+  const hit = (x, y, z, ...way) => { ray.set(new THREE.Vector3(x - 28, z, y - 26), new THREE.Vector3(...way)); return ray.intersectObject(house.groups.furn)[0]?.point; };
+  for (const [style] of Object.values(FIREPLACES).flat()) {
+    house.update({ ...defaults(), fireplace: style }, 53, 38); const tv = house.uses.filter((u) => u.kind === 'tv').find((u) => u.floor === 0 && Math.abs(u.at[1] - HEARTH) < 0.1), low = tv.z - tv.h / 2;
+    for (const y of [-2.2, 0, 2.2]) {
+      const shelf = hit(2.3, HEARTH + y, low + 0.2, 0, -1, 0); assert.ok(shelf.y > 2.5 && shelf.y < low, `${style} has no shelf between the fire and the TV at ${y}`);
+      for (const z of [low + 0.1, tv.z, low + tv.h - 0.1]) assert.ok(hit(3, HEARTH + y, z, -1, 0, 0).x + 28 < tv.at[0] + 0.01, `${style} has something in front of the TV`);
+    }
+    for (const y of [-1.8, 0, 1.8]) for (const z of [1.1, 1.6, 2.25]) assert.ok(hit(3, HEARTH + y, z, -1, 0, 0).x + 28 < 1.96, `${style} covers the fire at ${y}, ${z}`);
+  }
+});

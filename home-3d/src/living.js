@@ -1,127 +1,22 @@
 import * as THREE from 'three';
 import { roundedBox, sphere, lathed } from './builder.js';
-import { CEIL, HEARTH, POST } from './plan.js';
+import { HEARTH, POST } from './plan.js';
+import { fireplace } from './fireplaces.js';
 import { shapes, cushion, dice } from './shapes.js';
 
-const G = 'furn', WALL = 0.92, REAR = 0.91, HIGH = CEIL - 0.04; // inside faces of the left and rear walls, top of the fireplace
-
-export const FIREPLACES = {
-  ledge: 'Honey stacked stone, oak mantel', brown: 'Dark brown stone, oak mantel', plaster: 'Cream plaster, long stone hearth',
-  slab: 'Quartzite slab and oak slats', brick: 'Warm red brick, oak mantel', travertine: 'Travertine blocks, bronze trim',
-};
-export const FIREPLACE_VIEW = { id: 'fireplace', level: '1', at: [1.6, 11.6, 4], from: [16.6, 14.4, 6.6] };
+const G = 'furn', WALL = 0.92, REAR = 0.91; // inside faces of the left and rear walls
 
 export function living(B, P, o) {
   const { box, round, lathe, rod, glow, swivel, wovenShade } = shapes(B, G), c = HEARTH;
   const put = (m, geo, x, y, z, smooth) => B.place(G, m, geo, x, y, z, smooth);
-  const face = 2.0; // front of the fireplace
   const back = 17.08; // back of the couch, in line with the dining room wall before it slides
   const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
 
-  B.section('fireplace', [o.fireplace], () => fireplace(o.fireplace));
+  B.section('fireplace', [o.fireplace], () => fireplace(B, o.fireplace));
   const usual = o.seating === 'rear'; B.section('sofa', [tip, usual], () => { if (usual) B.slim(() => { B.item('sofa', couch); B.item('side', lampTable); }); }, -P.d);
   B.section('rug and chairs', [P.d, usual], () => { if (usual) chairs(); }); // the rug is gone; saved furniture layouts find the chairs by this name
   B.section('living room shades', P.ext1.slice(0, 2), shades);
   B.section('tree and piano', [], () => { B.item('tree', tree); B.item('piano', piano); });
-
-  // A 48-inch wide gas fire under a 65-inch TV. A mantel keeps the heat off the TV: an oak one, or a thinner stone one with the TV lower.
-  function fireplace(style) {
-    const w = 3.75, f = 2, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72; B.note('fireplace', { wide: 2 * w, opening: [2 * f, z2 - z1, z1], deep: face - WALL, mantel: beam ? 4.5 : 3.63, tv: low });
-    const parts = (put) => { // the face around the opening
-      put(c - w, c + w, 0, z1); put(c - w, c - f, z1, z2); put(c + f, c + w, z1, z2); put(c - w, c + w, z2, HIGH);
-    };
-    const solid = (m, x = face, inset = 0) => parts((a, b, p, q) => box(m, WALL, x, a + (a < c - f - 0.01 ? inset : 0), b - (b > c + f + 0.01 ? inset : 0), p, q));
-    if (style === 'ledge' || style === 'brown') { solid('mortar', face - 0.07, 0.05); stones(style, w, f, z1, z2, [0.2, 0.42], [0.55, 1.7]); }
-    else if (style === 'brick') solid('fireBrick');
-    else if (style === 'travertine') { solid('mortarLight', face - 0.02, 0.02); blocks(w, f, z1, z2); }
-    else if (style === 'plaster') {
-      const e = 0.09; // rounded corners
-      solid('limewash', face, e);
-      for (const k of [-1, 1]) { const y = c + k * w; box('limewash', WALL, face - e, Math.min(y, y - k * e), Math.max(y, y - k * e), 0, HIGH); rod('limewash', face - e, y - k * e, 0, HIGH, e); }
-      const long = 4.72; round('hearthStone', WALL, face + 0.42, c - long, c + long, 0.5, 0.78, 0.03); box('limewash', WALL, face + 0.2, c - long + 0.2, c + long - 0.2, 0, 0.5);
-    } else {
-      const m = 3.2; // stone in the middle, slats at both sides
-      box('quartz', WALL, face, c - m, c + m, 0, z1); box('quartz', WALL, face, c - m, c - f, z1, z2); box('quartz', WALL, face, c + f, c + m, z1, z2); box('quartz', WALL, face, c - m, c + m, z2, HIGH);
-      for (const [a, b] of [[c - 4.55, c - m], [c + m, c + 4.55]]) {
-        box('slatBack', WALL, face - 0.2, a, b, 0, HIGH); const n = 9, step = (b - a) / n;
-        for (let i = 0; i < n; i++) { round('slat', face - 0.25, face - 0.06, a + i * step + 0.025, a + (i + 1) * step - 0.025, 0, HIGH, 0.012); B.shiftGrain(G, 'slat', i * 0.37 + a, i * 0.9); }
-        box('lamp', face - 0.2, face - 0.19, a < c ? b - 0.02 : a, a < c ? b : a + 0.02, 0, HIGH);
-      }
-    }
-    if (beam) {
-      round('mantel', WALL, face + 0.62, c - w - 0.12, c + w + 0.12, 4.05, 4.5, 0.035); alongWall('mantel'); box('firebox', WALL, face + 0.5, c - w + 0.3, c + w - 0.3, 4.0, 4.05);
-    } else {
-      const [m, half] = { slab: ['quartz', 3.2], travertine: ['travertine', w + 0.12], plaster: ['hearthStone', w + 0.12] }[style];
-      round(m, WALL, face + 0.62, c - half, c + half, 3.35, 3.63, 0.03);
-    }
-
-    B.use({ kind: 'fire', at: [face, c], z: z1, out: [1, 0] });
-    // Firebox: dark lining, stones and driftwood on a glowing bed, and two sheets of flame.
-    const deep = 1.0, t = 0.06;
-    box('firebox', WALL + 0.02, deep, c - f, c + f, z1, z2); box('firebox', deep, face - 0.03, c - f, c + f, z1 - 0.02, z1 + 0.1); box('firebox', deep, face - 0.03, c - f, c + f, z2 - 0.03, z2 + 0.01);
-    for (const s of [-1, 1]) box('firebox', deep, face - 0.03, ...[c + s * f, c + s * (f - 0.03)].sort((a, b) => a - b), z1, z2);
-    const trim = style === 'travertine' ? 'bronze' : 'matteBlack', x1 = face - 0.05, x2 = face + 0.035;
-    box(trim, x1, x2, c - f - t, c + f + t, z1 - t, z1 + 0.02); box(trim, x1, x2, c - f - t, c + f + t, z2 - 0.02, z2 + t); for (const s of [-1, 1]) box(trim, x1, x2, ...[c + s * (f + t), c + s * (f - 0.02)].sort((a, b) => a - b), z1, z2);
-    const mid = (deep + face) / 2, bed = z1 + 0.1, r = dice(11);
-    box('ember', mid - 0.1, mid + 0.1, c - f + 0.22, c + f - 0.22, bed, bed + 0.025);
-    for (let i = 0; i < 66; i++) { const q = 0.035 + r() * 0.045, s = new THREE.IcosahedronGeometry(q, 0); s.scale(1, 0.75, 1); s.rotateY(r() * 6); put(r() < 0.3 ? 'ember' : 'char', s, mid - 0.32 + r() * 0.62, c - f + 0.15 + r() * (2 * f - 0.3), bed + 0.02, false); }
-    for (let i = 0; i < 5; i++) {
-      const y = c - f + 0.5 + (i * (2 * f - 1)) / 4, a = (r() - 0.5) * 1.1, l = 0.34 + r() * 0.14, z = bed + 0.11 + r() * 0.05, x = mid + (r() - 0.5) * 0.2;
-      B.beam(G, i % 3 ? 'driftwood' : 'char', [x - Math.sin(a) * l, y - Math.cos(a) * l, z], [x + Math.sin(a) * l, y + Math.cos(a) * l, z + (r() - 0.3) * 0.14], 0.085 + r() * 0.03);
-    }
-    const sheet = (x, u, tall) => B.decal(G, 'flame', [[c - f + 0.12, bed, u, 0], [c + f - 0.12, bed, u + 1, 0], [c + f - 0.12, bed + tall, u + 1, 1], [c - f + 0.12, bed + tall, u, 1]].map(([y, z, p, q]) => ({ p: [x, y, z], uv: [p, q] })));
-    glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 2.6, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.1, 1, 0.85);
-    glow('z', bed + 0.004, [deep, face], [c - f, c + f], [mid, c], 1.2, 2.7, 'fireGlow');
-    const edge = style === 'plaster' ? face + 0.42 : face;
-    glow('z', 0.055, [edge, face + 5], [c - 5.5, c + 5.5], [face, c], 4, 3.9, 'fireGlow'); if (style === 'plaster') glow('z', 0.785, [face, edge], [c - 4.7, c + 4.7], [face, c], 2, 3.4, 'fireGlow');
-
-    sconces();
-
-    // TV, 57 x 32.6 inches.
-    const [tw, th] = [2.375, 2.72], tv = face + 0.06;
-    round('matteBlack', face - 0.03, tv + 0.1, c - tw, c + tw, low, low + th, 0.02);
-    box('screen', tv + 0.095, tv + 0.104, c - tw + 0.025, c + tw - 0.025, low + 0.035, low + th - 0.025); B.use({ kind: 'tv', group: G, at: [tv + 0.118, c], z: low + th / 2 + 0.005, floor: 0, face: [1, 0], w: 2 * tw - 0.05, h: th - 0.06 });
-  }
-
-  // Runs the wood grain of the piece added last along the fireplace wall.
-  function alongWall(m) {
-    const { count, position: p, uv } = B.last(G, m);
-    for (let i = 0; i < count; i++) { uv[i * 2] = p[i * 3 + 1] - p[i * 3]; uv[i * 2 + 1] = p[i * 3 + 2]; }
-  }
-
-  // Brass wall lights on the far side of each window, in the middle of the wall that is left there.
-  function sconces() {
-    for (const s of [-1, 1]) {
-      const y = c + s * 9.42, z = 5.5; round('brass', WALL, WALL + 0.05, y - 0.13, y + 0.13, z - 0.42, z + 0.42, 0.02);
-      B.beam(G, 'brass', [WALL + 0.04, y, z - 0.2], [WALL + 0.32, y, z - 0.2], 0.05); rod('brass', WALL + 0.32, y, z - 0.24, z + 0.02, 0.035);
-      lathe('shade', WALL + 0.32, y, z, [[0.23, 0], [0.15, 0.55], [0.145, 0.55], [0.225, 0]]); glow('x', WALL + 0.006, [y - 0.9, y + 0.9], [z - 1.6, z + 2.4], [y, z + 0.35], 0.9, 1.9); B.light('sconce', [WALL + 0.32, y, z + 0.28]);
-    }
-  }
-
-  // Real stones, each with its own size, tone and depth, laid in rows that wrap both sides.
-  function stones(style, w, f, z1, z2, [h1, h2], [l1, l2]) {
-    const r = dice(style === 'ledge' ? 29 : 57), stops = [z1 - 0.06, z2 + 0.06, HIGH], tone = () => style + Math.floor(r() * 5);
-    let z = 0;
-    while (z < HIGH - 0.01) {
-      const stop = stops.find((s) => s > z + 0.01); let h = h1 + r() * (h2 - h1); if (stop - z - h < h1) h = stop - z > h2 * 1.4 ? (stop - z) / 2 : stop - z;
-      const open = z > stops[0] - 0.01 && z < stops[1] - 0.01, spans = open ? [[c - w, c - f - 0.06], [c + f + 0.06, c + w]] : [[c - w, c + w]];
-      for (const [a, b] of spans) for (let y = a; y < b - 0.01;) {
-        let l = l1 + r() * (l2 - l1); if (b - y - l < l1) l = b - y;
-        const e = y === a && a < c - f || y + l > b - 0.01 && b > c + f, m = tone();
-        box(m, e ? WALL : face - 0.12, face - 0.035 + r() * 0.085, y + 0.006, y + l - 0.006, z + 0.006, z + h - 0.006); B.shiftGrain(G, m, r() * 6, r() * 6);
-        y += l;
-      }
-      z += h;
-    }
-  }
-
-  function blocks(w, f, z1, z2) {
-    const r = dice(5), gap = 0.008, rows = [0, z1, z2, z2 + 1.65, z2 + 3.3, z2 + 4.95, HIGH];
-    for (let i = 0; i < rows.length - 1; i++) {
-      const cuts = i === 1 ? [[c - w, c - f], [c + f, c + w]] : (i % 2 ? [-w, -w / 3, w / 3, w] : [-w, -w / 1.6, 0, w / 1.6, w]).map((v) => c + v).flatMap((v, n, all) => (n ? [[all[n - 1], v]] : []));
-      for (const [a, b] of cuts) { box('travertine', WALL, face, a + gap, b - gap, rows[i] + gap, rows[i + 1] - gap); B.shiftGrain(G, 'travertine', r() * 8, r() * 8); }
-    }
-  }
 
   // L-shaped sectional, 11'-3" along the back and 7'-8" down the side.
   function couch() {

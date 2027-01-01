@@ -13,7 +13,7 @@ const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) 
 // The page skips a name it does not know, so a typing mistake in a design would otherwise go unseen.
 test('Every ready-made design is different and uses only colors and styles the panel offers', options, async () => {
   const [{ DESIGNS }, { COLORS, DORMER_COLORS }, { STYLES, DRESSING }, { defaults, ROOFINGS, HOUSE_WALLS }, ...styles] = await Promise.all(
-    ['designs.js', 'colors.js', 'dormers.js', 'house.js', 'frontdoors.js', 'garage.js', 'columns.js', 'windowtrim.js', 'hardware.js', 'living.js', 'housenumber.js', 'lights.js', 'chandeliers.js', 'doorhandles.js', 'plan.js'].map(load));
+    ['designs.js', 'colors.js', 'dormers.js', 'house.js', 'frontdoors.js', 'garage.js', 'columns.js', 'windowtrim.js', 'hardware.js', 'fireplaces.js', 'housenumber.js', 'lights.js', 'chandeliers.js', 'doorhandles.js', 'plan.js'].map(load));
   const [frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace] = ['FRONT_DOORS', 'GARAGE_DOORS', 'COLUMNS', 'WINDOW_TRIMS', 'HARDWARE', 'FIREPLACES'].map((name, i) => {
     assert.ok(styles[i][name], name);
     return Object.entries(styles[i][name]).flatMap(([key, group]) => (Array.isArray(group) ? group.map(([id]) => id) : key));

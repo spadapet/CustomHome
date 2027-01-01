@@ -342,6 +342,8 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
 
 - `createMaterials` holds them all. `std`, `tinted(hex)`, `wooden`, `fabric`,
   `mapped`. `TINT` cancels the warm light; `PAINT_TINT` is for painted cabinets.
+- `LATE`, at the end of `createMaterials`, holds materials whose pictures take long to draw and few
+  styles use. Each starts as a dot; a style that needs one calls `B.materials.ready(name)` first.
 - `M.paint(part, entry)` recolors at once without a rebuild. `paintable()` serves
   doors, windows, columns, dormer trim and shutters: `grain: true` entries use the oak
   texture, and switching needs `needsUpdate`. `grainAlong` in `builder.js` turns the grain

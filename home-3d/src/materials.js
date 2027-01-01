@@ -144,23 +144,37 @@ const oak = (col) => canvas(1024, 2048, (g, w, h) => {
   for (let i = 0; i < 5200; i++) { g.globalAlpha = 0.1 + rnd() * 0.2; g.fillRect(rnd() * w, rnd() * h, 1.2, 8 + rnd() * 34); }
 });
 // Warm cream stone with long, soft gold and gray veins. Repeats every 14 ft.
-const quartzite = (col) => canvas(2048, 2048, (g, w, h) => {
+// Stone with soft clouds and veins, drawn as if 2048 wide whatever its `size`.
+const quartzite = (col, clouds = ['#b7a07a', '#e6dccb'], veins = ['#86683c', '#746c5e'], size = 2048) => canvas(size, size, (g, w, h) => {
+  if (size !== 2048) { g.scale(size / 2048, size / 2048); w = h = 2048; }
   g.fillStyle = col; g.fillRect(0, 0, w, h);
   const tiled = (draw) => { for (const x of [-w, 0, w]) for (const y of [-h, 0, h]) { g.save(); g.translate(x, y); draw(); g.restore(); } };
   for (let i = 0; i < 70; i++) {
-    const x = rnd() * w, y = rnd() * h, r = 90 + rnd() * 260, a = rnd() * 3, c = new THREE.Color(rnd() < 0.5 ? '#b7a07a' : '#e6dccb').getHexString();
+    const x = rnd() * w, y = rnd() * h, r = 90 + rnd() * 260, a = rnd() * 3, c = new THREE.Color(clouds[rnd() < 0.5 ? 0 : 1]).getHexString();
     tiled(() => { g.translate(x, y); g.rotate(a); g.scale(1, 0.4); const f = g.createRadialGradient(0, 0, 0, 0, 0, r); f.addColorStop(0, '#' + c + '55'); f.addColorStop(1, '#' + c + '00'); g.fillStyle = f; g.fillRect(-r, -r, 2 * r, 2 * r); });
   }
   g.lineCap = g.lineJoin = 'round';
   for (let i = 0; i < 17; i++) {
     const main = i < 7, pts = [[rnd() * w, rnd() * h]]; let a = 0.5 + rnd() * 0.7 + (rnd() < 0.25 ? 1.3 : 0);
     for (let n = 0; n < (main ? 46 : 20); n++) { a += (rnd() - 0.5) * 0.42; const [x, y] = pts.at(-1); pts.push([x + Math.cos(a) * 40, y + Math.sin(a) * 40]); }
-    const color = rnd() < 0.6 ? '#86683c' : '#746c5e', wide = main ? 3 + rnd() * 3 : 1.4;
+    const color = veins[rnd() < 0.6 ? 0 : 1], wide = main ? 3 + rnd() * 3 : 1.4;
     for (const [k, alpha] of [[7, 0.05], [3, 0.1], [1, main ? 0.4 : 0.28]]) tiled(() => {
       g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = wide * k; g.beginPath(); g.moveTo(...pts[0]);
       for (let n = 1; n < pts.length - 1; n++) g.quadraticCurveTo(...pts[n], (pts[n][0] + pts[n + 1][0]) / 2, (pts[n][1] + pts[n + 1][1]) / 2);
       g.stroke();
     });
+  }
+});
+// Marble tile 3 x 12 inches, laid in a herringbone that points up. Covers 2.83 x 2.83 ft, after which the pattern repeats.
+const herringbone = (tones, grout) => canvas(1024, 1024, (g, w) => {
+  const k = w / (8 * Math.SQRT2); g.fillStyle = grout; g.fillRect(0, 0, w, w); // `k` is the width of a tile
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 8; j++) for (const [x, y, a, b] of [[0, 0, 4, 1], [0, 1, 1, 4]]) {
+    const u = x + 4 * i + j, v = y - 4 * i + j, tone = shade(tones[Math.floor(rnd() * tones.length)], 0.95 + rnd() * 0.07), veins = Array.from({ length: 2 }, () => [rnd(), rnd(), rnd() - 0.5, rnd()]);
+    for (const dx of [-w, 0, w]) for (const dy of [-w, 0, w]) {
+      g.save(); g.translate(dx, dy); g.rotate(-Math.PI / 4); g.scale(k, k); g.beginPath(); g.rect(u + 0.03, v + 0.03, a - 0.06, b - 0.06); g.fillStyle = tone; g.fill(); g.clip();
+      for (const [p, q, tilt, alpha] of veins) { g.globalAlpha = 0.1 + alpha * 0.3; g.strokeStyle = '#85888e'; g.lineWidth = 0.05 + alpha * 0.06; g.beginPath(); g.moveTo(u + a * p - 1, v + b * q - 1 - tilt); g.quadraticCurveTo(u + a * p, v + b * q + tilt * 0.6, u + a * p + 1, v + b * q + 1); g.stroke(); }
+      g.restore();
+    }
   }
 });
 const brushed = (col) => canvas(512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = shade(col, 0.93 + rnd() * 0.14); g.globalAlpha = 0.5; g.fillRect(rnd() * w - 60, rnd() * h, 60 + rnd() * 240, 1); } g.globalAlpha = 1; });
@@ -282,7 +296,7 @@ export function createMaterials(aniso, env) {
   const tinted = (hex, p) => std({ color: new THREE.Color(hex).multiply(TINT), ...p }), OAK = '#92765a', grain = oak(OAK), veined = quartzite('#d3c6ae'), across = tex(grain, [4, 8], aniso);
   across.rotation = Math.PI / 2;
   Object.assign(M, {
-    deskTop: tinted('#5c4735', { roughness: 0.5 }), oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), board: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }),
+    deskTop: tinted('#5c4735', { roughness: 0.5 }), oak: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), board: std({ map: tex(grain, [4, 8], aniso), color: TINT, roughness: 0.55 }), oakAcross: std({ map: across, color: TINT, roughness: 0.55 }), oakPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiplyScalar(0.72), roughness: 0.6 }), oakDark: tinted('#4a3622'), gap: tinted('#2c2016'), walnut: tinted('#5b3a24', { roughness: 0.5 }), walnutPanel: std({ map: tex(grain, [4, 8], aniso), color: TINT.clone().multiply(new THREE.Color(0.3, 0.235, 0.2)), roughness: 0.5 }),
     quartz: std({ map: tex(veined, [14, 14], aniso), color: new THREE.Color().setRGB(0.93, 0.95, 0.98), roughness: 0.3 }), hood: std({ color: 0xf3eee3, roughness: 0.8 }), porcelain: std({ color: 0xfaf7f0, roughness: 0.2 }), crock: tinted('#b9b1a2', { roughness: 0.5 }), clay: tinted('#a8613f'),
     crystal: std({ color: 0xe6f0f2, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.6 }),
     brass: std({ color: 0xd3a765, roughness: 0.35, metalness: 0.4 }), matteBlack: std({ color: 0x17181a, roughness: 0.45, metalness: 0.3 }), blackGlass: std({ color: 0x121211, roughness: 0.3 }), zone: std({ color: 0x6d7073 }), graphite: std({ color: 0x4b4d50, roughness: 0.42 }), graphiteSteel: std({ color: 0x85868a, roughness: 0.42 }), smoked: std({ color: 0x3b4248, roughness: 0.25 }), cooktop: std({ color: 0x2c2d2f, roughness: 0.3 }), stainless: std({ map: tex(brushed('#c4c3c0'), [2, 2], aniso), color: new THREE.Color().setRGB(1.3, 1.36, 1.44), roughness: 0.42, metalness: 0.1 }), bar: std({ color: new THREE.Color().setRGB(1.08, 1.12, 1.17), roughness: 0.25, metalness: 0.2 }), ovenGlass: std({ color: new THREE.Color('#7c7f80').multiplyScalar(1.5), roughness: 0.3 }), bezel: std({ color: 0xa9adb0, roughness: 0.4 }),
@@ -300,8 +314,10 @@ export function createMaterials(aniso, env) {
   const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);
   const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45);
   M.mulch = mapped('#4b3526', '#d8d8d8', rough, [2, 2], { roughness: 1 });
-  for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
+  for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']], ['ash', ['#a9a6a0', '#bab7b0', '#98968f', '#c6c3bb', '#aeaaa1']], ['field', ['#85827c', '#97938b', '#73716d', '#a39c90', '#7f7a72']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
+  ['#6f8471', '#7b907c', '#647a67', '#879a86'].forEach((hex, i) => (M['sage' + i] = tinted(hex, { roughness: 0.22 }))); // glazed tile
   Object.assign(M, {
+    mortarGray: tinted('#6b6863'), grout: tinted('#b9b8ab'), greenPaint: tinted('#2c4337', { roughness: 0.55 }), greenShade: tinted('#101a15'), slate: mapped('#4a4d50', '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.75 }), soapstone: mapped('#2f3133', '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.5 }),
     mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),
     travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
     slat: wooden('#a5774d'), cedar: wooden('#a87b52', { roughness: 0.9 }), cedarDark: wooden('#94683f', { roughness: 0.9 }), cedarShade: tinted('#4a3423', { roughness: 1 }), split0: wooden('#d2ab74', { roughness: 1 }), split1: wooden('#c0935c', { roughness: 1 }), split2: wooden('#dcbd8c', { roughness: 1 }), bark0: wooden('#6f5d4b', { roughness: 1 }), bark1: wooden('#5c4b3c', { roughness: 1 }), bark2: wooden('#806f5c', { roughness: 1 }), rackGray: tinted('#6e6a64', { roughness: 0.5 }),
@@ -313,6 +329,7 @@ export function createMaterials(aniso, env) {
     pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), loofah: tinted('#d99a93', { roughness: 0.9 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
     ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
+  for (const [k, hex] of [['whitePlaster', '#efeae0'], ['concreteWall', '#9a9893']]) M[k] = std({ map: M.limewash.map, color: over(new THREE.Color(hex), new THREE.Color('#d8cbb5')).multiply(TINT), roughness: k === 'concreteWall' ? 0.8 : 1 });
   // Other rooms
   const fabric = (hex, p) => mapped(hex, '#d8d8d8', cloth, [2, 2], { roughness: 1, ...p });
   Object.assign(M, {
@@ -410,7 +427,7 @@ export function createMaterials(aniso, env) {
   };
   M.pine.map.colorSpace = THREE.SRGBColorSpace; M.pine.map.anisotropy = aniso;
   // Smooth things reflect the sky a little.
-  for (const k of [...COVERED, 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror', 'epoxy']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass', 'epoxy'].includes(k) ? 0.06 : 0.25; }
+  for (const k of [...COVERED, 'glass', 'glassSolid', 'carGlass', 'steel', 'metal', 'car', 'truck', 'carPaint', 'blackGlass', 'brass', 'crystal', 'quartz', 'porcelain', 'matteBlack', 'bottle', 'amber', 'screen', 'ebony', 'bronze', 'bauble', 'copper', 'mirror', 'epoxy', 'sage0', 'sage1', 'sage2', 'sage3']) { M[k].envMap = env; M[k].envMapIntensity = ['crystal', 'mirror'].includes(k) ? 0.9 : k.startsWith('glass') ? 0.6 : ['quartz', 'porcelain', 'matteBlack', 'screen', 'ebony', 'carPaint', 'blackGlass', 'epoxy', 'sage0', 'sage1', 'sage2', 'sage3'].includes(k) ? 0.06 : 0.25; }
   // Materials that differ only in color and shine. `Builder.section` draws each kind as one mesh, much quicker than one for every color, and keeps the
   // color and finish of each triangle with its points. Leave out what the options repaint and the mirror,
   // because these are fixed when a section is drawn, and the stone that `coverage.js` finds by name.
@@ -431,5 +448,14 @@ export function createMaterials(aniso, env) {
     for (const [k, m] of all) M.blend[k] = { kind, mat, tone: whole([m.color.r / top, m.color.g / top, m.color.b / top, m.roughness]), finish: shiny ? whole([m.metalness, m.envMap ? m.envMapIntensity : 0]) : null };
   }
   M.bathStone = std({ map: tex(stoneTile('#d4c4ae'), [8, 8], aniso), color: PAINT_TINT, roughness: 0.6 }); // the master bath's shower and tub
+  // Pictures that only some fireplaces need. Each is drawn when one is first chosen, in place of a single dot.
+  const LATE = {
+    marble: [() => quartzite('#eceae6', ['#cfd1d4', '#ffffff'], ['#7f8288', '#a29b90'], 1024), [9, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.06 }],
+    blackMarble: [() => quartzite('#1d1c1d', ['#2e2c2c', '#0e0e0f'], ['#c0924a', '#d9cdb6'], 1024), [9, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.05 }],
+    herringbone: [() => herringbone(['#e9e7e3', '#dcdbd8', '#f1efeb', '#d2d2d1'], '#b3b0aa'), [2 * Math.SQRT2, 2 * Math.SQRT2], { roughness: 0.35 }],
+    paleBrick: [() => brick(['#e6e1d8', '#dcd6cc', '#ece8e0', '#d2cabe', '#dfd9cf', '#c8b9ab'], '#d9d5cc'), [5.33, 5.33], { roughness: 0.95 }],
+  };
+  for (const [k, [, ft, p]] of Object.entries(LATE)) M[k] = std({ map: tex(canvas(1, 1, (g) => { g.fillStyle = '#ccc'; g.fillRect(0, 0, 1, 1); }), ft, aniso), color: PAINT_TINT, ...p });
+  M.ready = (k) => { const late = LATE[k]; if (!late) return; delete LATE[k]; reseed(); M[k].map.dispose(); M[k].map = tex(late[0](), late[1], aniso); };
   return M;
 }
