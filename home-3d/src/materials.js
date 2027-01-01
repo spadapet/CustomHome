@@ -165,6 +165,12 @@ const quartzite = (col, clouds = ['#b7a07a', '#e6dccb'], veins = ['#86683c', '#7
     });
   }
 });
+// Polished stone full of small crystals.
+const granite = (col, tones) => canvas(1024, 1024, (g, w) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 42000; i++) { const r = 2 + rnd() * rnd() * 9, x = rnd() * w, y = rnd() * w, a = rnd() * 3, t = tones[Math.floor(rnd() * tones.length)]; g.fillStyle = t; g.globalAlpha = 0.35 + rnd() * 0.5; for (const o of x < 12 ? [0, w] : x > w - 12 ? [0, -w] : [0]) { g.beginPath(); g.ellipse(x + o, y, r, r * (0.45 + rnd() * 0.4), a, 0, 7); g.fill(); } }
+  g.globalAlpha = 1;
+});
 // Marble tile 3 x 12 inches, laid in a herringbone that points up. Covers 2.83 x 2.83 ft, after which the pattern repeats.
 const herringbone = (tones, grout) => canvas(1024, 1024, (g, w) => {
   const k = w / (8 * Math.SQRT2); g.fillStyle = grout; g.fillRect(0, 0, w, w); // `k` is the width of a tile
@@ -314,10 +320,12 @@ export function createMaterials(aniso, env) {
   const mapped = (hex, base, map, ft, p) => std({ map: tex(map, ft, aniso), color: over(new THREE.Color(hex), new THREE.Color(base)).multiply(TINT), ...p }), wooden = (hex, p) => mapped(hex, OAK, grain, [4, 8], p);
   const rough = speckle('#d8d8d8', 0.13, 12000), cloth = speckle('#d8d8d8', 0.09, 26000), loops = speckle('#d8d8d8', 0.2, 16000), woven = weave('#a98a62', 26, 5, 0.45);
   M.mulch = mapped('#4b3526', '#d8d8d8', rough, [2, 2], { roughness: 1 });
-  for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']], ['ash', ['#a9a6a0', '#bab7b0', '#98968f', '#c6c3bb', '#aeaaa1']], ['field', ['#85827c', '#97938b', '#73716d', '#a39c90', '#7f7a72']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
+  for (const [name, tones] of [['ledge', ['#b59a76', '#a3835d', '#c4ad8c', '#94775a', '#ab8f70']], ['brown', ['#5d4636', '#6d5342', '#4d3a2e', '#7a604c', '#574438']], ['ash', ['#a9a6a0', '#bab7b0', '#98968f', '#c6c3bb', '#aeaaa1']], ['field', ['#85827c', '#97938b', '#73716d', '#a39c90', '#7f7a72']],
+    ['quartzStone', ['#e0dbd1', '#d3cdc1', '#eae6de', '#c9c2b5', '#dcd6ca']], ['charcoal', ['#44484a', '#53575a', '#383b3d', '#606467', '#4b4f51']], ['rustic', ['#8c6a4e', '#7d7872', '#a27d59', '#6d655d', '#958a7e']], ['tanField', ['#a88a66', '#8f7456', '#bca180', '#7c6a57', '#a3937e']], ['paleField', ['#d5d0c6', '#c8c2b6', '#e0dcd3', '#bdb6a9', '#cfc9bd']],
+    ['river', ['#8d8a85', '#a89e90', '#6f7072', '#bbb3a6', '#80766a']], ['flag', ['#b9a386', '#a9906f', '#c9b999', '#9b8b75', '#b2956f']], ['limestone', ['#d9cfbb', '#cdc1aa', '#e2d9c7', '#c6b9a1', '#d4c8b2']], ['ashlarGray', ['#8f8b83', '#a39e94', '#7c7973', '#b1aba0', '#98928a']], ['sandstone', ['#b58a6a', '#a67a5b', '#c49d7e', '#97694d', '#bb9274']], ['bluestone', ['#656b6f', '#72787b', '#595f63', '#7e8385', '#6b7174']]]) tones.forEach((hex, i) => (M[name + i] = mapped(hex, '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.95 })));
   ['#6f8471', '#7b907c', '#647a67', '#879a86'].forEach((hex, i) => (M['sage' + i] = tinted(hex, { roughness: 0.22 }))); // glazed tile
   Object.assign(M, {
-    mortarGray: tinted('#6b6863'), grout: tinted('#b9b8ab'), greenPaint: tinted('#2c4337', { roughness: 0.55 }), greenShade: tinted('#101a15'), slate: mapped('#4a4d50', '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.75 }), soapstone: mapped('#2f3133', '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.5 }),
+    mortarGray: tinted('#6b6863'), mortarPale: tinted('#c3bdb1', { roughness: 1 }), grout: tinted('#b9b8ab'), greenPaint: tinted('#2c4337', { roughness: 0.55 }), greenShade: tinted('#101a15'), slate: mapped('#4a4d50', '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.75 }), soapstone: mapped('#2f3133', '#d8d8d8', rough, [2.5, 2.5], { roughness: 0.5 }),
     mortar: tinted('#3b3026'), mortarLight: tinted('#a8977d'), fireBrick: mapped('#ffffff', '#ffffff', brick(['#8c4a35', '#9c5a41', '#7b3f2e', '#a86a4e', '#874f3c'], '#b3a48e'), [5.33, 5.33], { roughness: 0.95 }),
     travertine: mapped('#c9b492', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }), limewash: mapped('#d8cbb5', '#d8cbb5', cloudy('#d8cbb5'), [8, 8], { roughness: 1 }), hearthStone: mapped('#8f7a62', '#c9b492', banded('#c9b492'), [6, 6], { roughness: 0.6 }),
     slat: wooden('#a5774d'), cedar: wooden('#a87b52', { roughness: 0.9 }), cedarDark: wooden('#94683f', { roughness: 0.9 }), cedarShade: tinted('#4a3423', { roughness: 1 }), split0: wooden('#d2ab74', { roughness: 1 }), split1: wooden('#c0935c', { roughness: 1 }), split2: wooden('#dcbd8c', { roughness: 1 }), bark0: wooden('#6f5d4b', { roughness: 1 }), bark1: wooden('#5c4b3c', { roughness: 1 }), bark2: wooden('#806f5c', { roughness: 1 }), rackGray: tinted('#6e6a64', { roughness: 0.5 }),
@@ -452,10 +460,15 @@ export function createMaterials(aniso, env) {
   const LATE = {
     marble: [() => quartzite('#eceae6', ['#cfd1d4', '#ffffff'], ['#7f8288', '#a29b90'], 1024), [9, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.06 }],
     blackMarble: [() => quartzite('#1d1c1d', ['#2e2c2c', '#0e0e0f'], ['#c0924a', '#d9cdb6'], 1024), [9, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.05 }],
+    greenMarble: [() => quartzite('#2b4239', ['#40594d', '#1a2a24'], ['#8fb3a0', '#d5dfd4'], 1024), [9, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.05 }],
+    soapVein: [() => quartzite('#46494c', ['#55595c', '#373a3c'], ['#b4b7b9', '#e6e5e2'], 1024), [9, 9], { roughness: 0.55 }],
+    onyx: [() => quartzite('#d6b17c', ['#efdcb4', '#bb8848'], ['#93602f', '#f6ead0'], 1024), [9, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.06 }],
+    grayMarble: [() => quartzite('#b9b5af', ['#918e8a', '#d6d2cb'], ['#5f5e5f', '#9c8c74'], 1024), [14.58 / 3, 9], { roughness: 0.3, envMap: env, envMapIntensity: 0.06 }, true], // turns around in the middle of the fireplace, 14.58 ft from the middle of the house
+    granite: [() => granite('#8b8987', ['#5b5a5a', '#a9a6a2', '#c9c6c1', '#7a7470', '#343435', '#96908a']), [5, 5], { roughness: 0.35, envMap: env, envMapIntensity: 0.06 }],
     herringbone: [() => herringbone(['#e9e7e3', '#dcdbd8', '#f1efeb', '#d2d2d1'], '#b3b0aa'), [2 * Math.SQRT2, 2 * Math.SQRT2], { roughness: 0.35 }],
     paleBrick: [() => brick(['#e6e1d8', '#dcd6cc', '#ece8e0', '#d2cabe', '#dfd9cf', '#c8b9ab'], '#d9d5cc'), [5.33, 5.33], { roughness: 0.95 }],
   };
   for (const [k, [, ft, p]] of Object.entries(LATE)) M[k] = std({ map: tex(canvas(1, 1, (g) => { g.fillStyle = '#ccc'; g.fillRect(0, 0, 1, 1); }), ft, aniso), color: PAINT_TINT, ...p });
-  M.ready = (k) => { const late = LATE[k]; if (!late) return; delete LATE[k]; reseed(); M[k].map.dispose(); M[k].map = tex(late[0](), late[1], aniso); };
+  M.ready = (k) => { const late = LATE[k]; if (!late) return; delete LATE[k]; reseed(); M[k].map.dispose(); M[k].map = tex(late[0](), late[1], aniso); if (late[3]) M[k].map.wrapS = M[k].map.wrapT = THREE.MirroredRepeatWrapping; };
   return M;
 }

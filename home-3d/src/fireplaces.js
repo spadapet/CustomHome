@@ -1,14 +1,25 @@
 import * as THREE from 'three';
 import { CEIL, HEARTH } from './plan.js';
 import { shapes, dice } from './shapes.js';
+import { mosaic } from './stonework.js';
 
 // Styles by group. Each one's name says what is above the fire and what its shelf is made of.
 export const FIREPLACES = {
-  'Stone and brick': [
-    ['ledge', 'Honey stacked stone, oak mantel'], ['brown', 'Dark brown stone, oak mantel'], ['ash', 'Light gray stacked stone, white mantel'], ['field', 'Gray fieldstone, oak mantel'],
-    ['brick', 'Warm red brick, oak mantel'], ['whiteBrick', 'Whitewashed brick, oak mantel'],
+  'Stacked stone': [
+    ['ledge', 'Honey stacked stone, oak mantel'], ['brown', 'Dark brown stone, oak mantel'], ['ash', 'Light gray stacked stone, white mantel'],
+    ['quartzStone', 'White quartz strips, oak mantel'], ['charcoal', 'Charcoal slate strips, walnut mantel'], ['rustic', 'Rust and gray stone, walnut mantel'],
   ],
-  'Stone slabs': [['slab', 'Quartzite slab and oak slats'], ['marble', 'White marble and walnut'], ['black', 'Black marble with gold veins, brass trim'], ['travertine', 'Travertine blocks, bronze trim']],
+  'Round and uneven stone': [
+    ['field', 'Gray fieldstone, oak mantel'], ['tanField', 'Tan and brown fieldstone, oak mantel'], ['paleField', 'White fieldstone, oak mantel'], ['river', 'Round river rock, oak mantel'], ['flag', 'Buff flagstone, walnut mantel'],
+  ],
+  'Cut stone': [
+    ['travertine', 'Travertine blocks, bronze trim'], ['limestone', 'Rough cream limestone blocks'], ['ashlar', 'Gray cut stone in mixed sizes, white mantel'], ['sandstone', 'Red sandstone in mixed sizes, walnut mantel'], ['bluestone', 'Long bluestone planks, oak mantel'],
+  ],
+  'Stone slabs': [
+    ['slab', 'Quartzite slab and oak slats'], ['marble', 'White marble and walnut'], ['grayMarble', 'Gray marble, mirrored in the middle'], ['black', 'Black marble with gold veins, brass trim'], ['greenMarble', 'Dark green marble, brass trim'],
+    ['veined', 'Gray soapstone with white veins, walnut shelf'], ['granite', 'Gray granite'], ['onyx', 'Honey onyx, bronze trim'],
+  ],
+  Brick: [['brick', 'Warm red brick, oak mantel'], ['whiteBrick', 'Whitewashed brick, oak mantel']],
   'Plaster and concrete': [['plaster', 'Cream plaster, long stone hearth'], ['hood', 'White plaster with a curved hood'], ['concrete', 'Concrete panels, steel shelf']],
   Tile: [['sageTile', 'Sage green upright tile, oak mantel'], ['herringbone', 'White marble herringbone, bronze trim']],
   'Painted wood': [['white', 'White woodwork and marble'], ['green', 'Dark green woodwork, black marble'], ['shiplap', 'White shiplap and slate, oak mantel']],
@@ -19,11 +30,11 @@ export const FIREPLACE_VIEW = { id: 'fireplace', level: '1', at: [1.6, 11.6, 4],
 const G = 'furn', WALL = 0.92, HIGH = CEIL - 0.04, c = HEARTH; // inside face of the left wall, top of the fireplace and its middle
 const face = 2.0, w = 3.75, f = 2, z1 = 0.95, z2 = 2.35; // its front, half its width, and half the width, bottom and top of the fire's opening
 // Materials of the mantels at 4.5 ft. The other styles have a thinner shelf at 3.63, in this material, this far to each side.
-const MANTELS = { ledge: 'mantel', brown: 'mantel', ash: 'casing', field: 'mantel', brick: 'mantel', whiteBrick: 'mantel', sageTile: 'mantel', shiplap: 'mantel', white: 'casing', green: 'greenPaint' };
-const SHELVES = { slab: ['quartz', 3.2], travertine: ['travertine', w + 0.12], plaster: ['hearthStone', w + 0.12], marble: ['marble', 4.65], black: ['blackMarble', w + 0.12], hood: ['whitePlaster', w + 0.12], concrete: ['matteBlack', w + 0.12], herringbone: ['marble', w + 0.12], walnut: ['walnutPanel', 4.65], slats: ['soapstone', 4.65] };
-const TRIMS = { travertine: 'bronze', herringbone: 'bronze', black: 'brass', marble: 'brass' }; // around the opening, else black
+const MANTELS = { ledge: 'mantel', brown: 'mantel', ash: 'casing', quartzStone: 'mantel', charcoal: 'walnutPanel', rustic: 'walnutPanel', field: 'mantel', tanField: 'mantel', paleField: 'mantel', river: 'mantel', flag: 'walnutPanel', ashlar: 'casing', sandstone: 'walnutPanel', bluestone: 'mantel', brick: 'mantel', whiteBrick: 'mantel', sageTile: 'mantel', shiplap: 'mantel', white: 'casing', green: 'greenPaint' };
+const SHELVES = { slab: ['quartz', 3.2], limestone: ['limestone2', w + 0.14], grayMarble: ['grayMarble', w + 0.12], greenMarble: ['greenMarble', w + 0.12], veined: ['walnutPanel', w + 0.12], granite: ['granite', w + 0.12], onyx: ['onyx', w + 0.12], travertine: ['travertine', w + 0.12], plaster: ['hearthStone', w + 0.12], marble: ['marble', 4.65], black: ['blackMarble', w + 0.12], hood: ['whitePlaster', w + 0.12], concrete: ['matteBlack', w + 0.12], herringbone: ['marble', w + 0.12], walnut: ['walnutPanel', 4.65], slats: ['soapstone', 4.65] };
+const TRIMS = { greenMarble: 'brass', onyx: 'bronze', travertine: 'bronze', herringbone: 'bronze', black: 'brass', marble: 'brass' }; // around the opening, else black
 
-const PICTURED = { marble: ['marble'], black: ['blackMarble'], herringbone: ['herringbone', 'marble'], white: ['marble'], green: ['blackMarble'], whiteBrick: ['paleBrick'] }; // materials whose pictures are drawn only once they are needed
+const PICTURED = { grayMarble: ['grayMarble'], greenMarble: ['greenMarble'], veined: ['soapVein'], granite: ['granite'], onyx: ['onyx'], marble: ['marble'], black: ['blackMarble'], herringbone: ['herringbone', 'marble'], white: ['marble'], green: ['blackMarble'], whiteBrick: ['paleBrick'] }; // materials whose pictures are drawn only once they are needed
 
 // A 48-inch wide gas fire under a 65-inch TV. A mantel keeps the heat off the TV: a thick one, or a thinner one with the TV lower. What touches the fire is always stone, tile or plaster.
 export function fireplace(B, style) {
@@ -40,7 +51,18 @@ export function fireplace(B, style) {
     ledge() { around('mortar', face - 0.07, 0.05); stones('ledge', 29, [0.2, 0.42], [0.55, 1.7]); },
     brown() { around('mortar', face - 0.07, 0.05); stones('brown', 57, [0.2, 0.42], [0.55, 1.7]); },
     ash() { around('mortarGray', face - 0.07, 0.05); stones('ash', 83, [0.16, 0.34], [0.5, 1.5]); },
-    field() { around('mortarGray', face - 0.07, 0.05); cobbles(); },
+    quartzStone() { around('mortarPale', face - 0.06, 0.05); stones('quartzStone', 61, [0.1, 0.2], [0.5, 1.7], 0.06); },
+    charcoal() { around('firebox', face - 0.07, 0.05); stones('charcoal', 73, [0.1, 0.24], [0.6, 2.1], 0.1); },
+    rustic() { around('mortar', face - 0.07, 0.05); stones('rustic', 37, [0.16, 0.5], [0.4, 1.5], 0.1); },
+    field() { around('mortarGray', face - 0.07, 0.05); cobbles('field', 91, { lintel: true }); },
+    tanField() { around('mortarLight', face - 0.07, 0.05); cobbles('tanField', 23, { size: [0.95, 0.7], lintel: true }); },
+    paleField() { around('mortarPale', face - 0.05, 0.05); cobbles('paleField', 47, { size: [0.8, 0.56], gap: 0.05, lintel: true }); },
+    river() { around('mortarGray', face - 0.06, 0.05); cobbles('river', 19, { size: [0.6, 0.46], gap: 0.045, turn: 0.29, high: [0.05, 0.05] }); },
+    flag() { around('mortarLight', face - 0.05, 0.05); cobbles('flag', 67, { size: [1.25, 0.92], gap: 0.05, turn: 0.07, high: [0.008, 0.03], edge: 0.975 }); },
+    limestone() { around('mortarLight', face - 0.07, 0.05); stones('limestone', 31, [0.5, 0.78], [0.8, 1.9], 0.07, 0.035); },
+    ashlar() { around('mortarGray', face - 0.07, 0.05); cut('ashlarGray', 17); },
+    sandstone() { around('mortarLight', face - 0.07, 0.05); cut('sandstone', 53); },
+    bluestone() { around('mortarGray', face - 0.06, 0.05); stones('bluestone', 43, [0.3, 0.48], [1.4, 3.2], 0.02); },
     brick() { around('fireBrick'); },
     whiteBrick() { around('paleBrick'); },
     travertine() { around('mortarLight', face - 0.02, 0.02); blocks(); },
@@ -48,7 +70,12 @@ export function fireplace(B, style) {
     hood() { smooth('whitePlaster', 3.4); hood(); },
     slab() { around('quartz', face, 0, 3.2); beside((a, b) => slats(a, b, 0, HIGH, 9)); },
     marble() { around('marble', face, 0, 3.2); beside((a, b) => boards(a, b, 0, HIGH, 2, face - 0.08)); },
-    black() { around('blackMarble'); for (const s of [-1, 1]) box('brass', face - 0.02, face + 0.02, c + s * w - 0.025, c + s * w + 0.025, 0, HIGH); box('brass', WALL, face + 0.635, c - w - 0.135, c + w + 0.135, 3.335, 3.36); },
+    grayMarble() { around('grayMarble'); },
+    black() { around('blackMarble'); edged(); },
+    greenMarble() { around('greenMarble'); edged(); },
+    veined() { around('soapVein'); },
+    granite() { around('granite'); },
+    onyx() { around('onyx'); sides((at) => at('bronze', face - 0.06, face + 0.015, w - 0.02, w + 0.015, 0, HIGH)); },
     concrete,
     sageTile() { around('grout', face - 0.02, 0.02); tiles(); },
     herringbone() { around('herringbone'); sides((at) => at('bronze', face - 0.06, face + 0.015, w - 0.02, w + 0.015, 0, HIGH)); },
@@ -58,7 +85,7 @@ export function fireplace(B, style) {
     walnut() { around('soapstone', face, 0, 4.55, 3.4); boards(c - 4.55, c + 4.55, 3.6, HIGH, 7, face - 0.04); },
     slats() { around('soapstone', face, 0, 4.55, 3.4); slats(c - 4.55, c + 4.55, 3.6, HIGH, 61); },
   })[style]();
-  if (beam === 'mantel') { round('mantel', WALL, face + 0.62, c - w - 0.12, c + w + 0.12, 4.05, 4.5, 0.035); alongWall('mantel'); box('firebox', WALL, face + 0.5, c - w + 0.3, c + w - 0.3, 4.0, 4.05); }
+  if (beam === 'mantel' || beam === 'walnutPanel') { round(beam, WALL, face + 0.62, c - w - 0.12, c + w + 0.12, 4.05, 4.5, 0.035); alongWall(beam); box('firebox', WALL, face + 0.5, c - w + 0.3, c + w - 0.3, 4.0, 4.05); }
   else if (beam) moldedMantel(beam, beam === 'casing' ? 'casingShade' : 'greenShade');
   else { const [m, half] = SHELVES[style]; if (style === 'concrete') box(m, WALL, face + 0.62, c - half, c + half, 3.58, 3.63); else if (style === 'hood') round(m, WALL, face + 0.62, c - half, c + half, 3.2, 3.63, 0.12); else { round(m, WALL, face + 0.62, c - half, c + half, 3.35, 3.63, 0.03); if (m === 'walnutPanel') alongWall(m); } }
 
@@ -104,8 +131,11 @@ export function fireplace(B, style) {
     }
   }
 
-  // Real stones, each with its own size, tone and depth, laid in rows that wrap both sides.
-  function stones(tones, seed, [h1, h2], [l1, l2]) {
+  // Thin lines of brass on both edges and under the shelf.
+  function edged() { for (const s of [-1, 1]) box('brass', face - 0.02, face + 0.02, c + s * w - 0.025, c + s * w + 0.025, 0, HIGH); box('brass', WALL, face + 0.635, c - w - 0.135, c + w + 0.135, 3.335, 3.36); }
+
+  // Real stones, each with its own size, tone and depth, laid in rows that wrap both sides. `uneven` is how much their fronts differ, and `soft` rounds their edges.
+  function stones(tones, seed, [h1, h2], [l1, l2], uneven = 0.085, soft = 0) {
     const r = dice(seed), stops = [z1 - 0.06, z2 + 0.06, HIGH], tone = () => tones + Math.floor(r() * 5);
     let z = 0;
     while (z < HIGH - 0.01) {
@@ -114,10 +144,22 @@ export function fireplace(B, style) {
       for (const [a, b] of spans) for (let y = a; y < b - 0.01;) {
         let l = l1 + r() * (l2 - l1); if (b - y - l < l1) l = b - y;
         const e = y === a && a < c - f || y + l > b - 0.01 && b > c + f, m = tone();
-        box(m, e ? WALL : face - 0.12, face - 0.035 + r() * 0.085, y + 0.006, y + l - 0.006, z + 0.006, z + h - 0.006); B.shiftGrain(G, m, r() * 6, r() * 6);
+        const gap = soft ? 0.016 : 0.006, size = [e ? WALL : face - 0.12, face - 0.035 + r() * uneven, y + gap, y + l - gap, z + gap, z + h - gap]; if (soft) round(m, ...size, soft); else box(m, ...size); B.shiftGrain(G, m, r() * 6, r() * 6);
         y += l;
       }
       z += h;
+    }
+  }
+
+  // Cut stones in many sizes that lock together, fitted around the opening.
+  function cut(tones, seed) {
+    const r = dice(seed), a = z1 - 0.06, b = z2 + 0.06, e = f + 0.06, gap = 0.014;
+    for (const [u1, u2, p, q] of [[-w, w, 0, a], [-w, -e, a, b], [e, w, a, b], [-w, w, b, HIGH]]) {
+      const cols = Math.round((u2 - u1) / 0.25), rows = Math.round((q - p) / 0.19), du = (u2 - u1) / cols, dv = (q - p) / rows;
+      for (const [i, j, n, k] of mosaic(cols, rows, r, false, [], 8)) {
+        const m = tones + Math.floor(r() * 5), s = u1 + i * du, t = s + n * du, end = s < 0.01 - w || t > w - 0.01;
+        box(m, end ? WALL : face - 0.12, face - 0.03 + r() * 0.04, c + s + gap, c + t - gap, p + j * dv + gap, p + (j + k) * dv - gap); B.shiftGrain(G, m, r() * 6, r() * 6);
+      }
     }
   }
 
@@ -212,29 +254,30 @@ export function fireplace(B, style) {
     box('casing', WALL, face + 0.03, c - edge, c + edge, top, top + 0.3); box('casingShade', WALL, x + 0.003, c - edge - 0.31, c + edge + 0.31, top + 0.3, top + 0.312);
   }
 
-  // Round field stones of every shape that fit together: the nearest area around scattered points, drawn in from its joints, with round corners and a full front.
-  function cobbles() {
-    const r = dice(91), lintel = [c - f - 0.62, c + f + 0.62, z2 + 0.06, z2 + 0.8], hole = [c - f - 0.06, c + f + 0.06, z1 - 0.06, z2 + 0.06];
+  // Field stones of every shape that fit together: the nearest area around scattered points, drawn in from its joints, with round corners and a full front.
+  // `size` is about how large they are, `turn` how round their corners, `high` how far they stand out and how much that differs, and `edge` where their flat front starts.
+  function cobbles(tones, seed, { size = [0.86, 0.62], gap = 0.03, turn = 0.16, high = [0.02, 0.07], edge = 0.92, lintel: long = false }) {
+    const r = dice(seed), lintel = [c - f - 0.62, c + f + 0.62, z2 + 0.06, z2 + 0.8], hole = [c - f - 0.06, c + f + 0.06, z1 - 0.06, z2 + 0.06];
     const clip = (pts, a, b, k) => pts.flatMap((p, i) => { const q = pts[(i + 1) % pts.length], s = a * p[0] + b * p[1] - k, t = a * q[0] + b * q[1] - k, m = s / (s - t); return [...(s <= 0 ? [p] : []), ...(s * t < 0 ? [[p[0] + (q[0] - p[0]) * m, p[1] + (q[1] - p[1]) * m]] : [])]; });
     const field = (u1, u2, place, holes) => {
-      const [cw, ch] = [0.86, 0.62], cols = Math.max(1, Math.round((u2 - u1) / cw)), rows = Math.round(HIGH / ch), du = (u2 - u1) / cols, dv = HIGH / rows, sites = [], out = (u, v, [a, b, p, q]) => Math.max(a - u, u - b, p - v, v - q);
+      const [cw, ch] = size, cols = Math.max(1, Math.round((u2 - u1) / cw)), rows = Math.round(HIGH / ch), du = (u2 - u1) / cols, dv = HIGH / rows, sites = [], out = (u, v, [a, b, p, q]) => Math.max(a - u, u - b, p - v, v - q);
       for (let j = 0; j < rows; j++) for (let i = 0; i <= cols; i++) { const u = u1 + (i + (j % 2 ? 0.5 : 0) + (r() - 0.5) * 0.62) * du, v = (j + 0.5 + (r() - 0.5) * 0.6) * dv; if (u > u1 && u < u2 && holes.every((h) => out(u, v, h) > 0.12)) sites.push([u, v]); }
       for (const [u, v] of sites) {
         let pts = [[u1, 0], [u2, 0], [u2, HIGH], [u1, HIGH]]; for (const [p, q] of sites) if ((p !== u || q !== v) && Math.hypot(p - u, q - v) < 3) pts = clip(pts, p - u, q - v, (p * p + q * q - u * u - v * v) / 2);
-        for (const h of holes) { const ways = [[1, 0, h[0], h[0] - u], [-1, 0, -h[1], u - h[1]], [0, 1, h[2], h[2] - v], [0, -1, -h[3], v - h[3]]].sort((a, b) => b[3] - a[3]); if (pts.some(([p, q]) => out(p, q, h) < 0) || out((pts[0][0] + pts[2 % pts.length][0]) / 2, (pts[0][1] + pts[2 % pts.length][1]) / 2, h) < 0) pts = clip(pts, ...ways[0].slice(0, 3)); }
+        for (const h of holes) { const ways = [[1, 0, h[0], h[0] - u], [-1, 0, -h[1], u - h[1]], [0, 1, h[2], h[2] - v], [0, -1, -h[3], v - h[3]]].sort((a, b) => b[3] - a[3]); if (ways.reduce((left, [a, b, k]) => clip(left, -a, -b, -k), pts).length > 2) pts = clip(pts, ...ways[0].slice(0, 3)); } // only a stone that reaches into the opening is cut
         stone(pts, place);
       }
     };
     const stone = (pts, place) => {
-      if (pts.length < 3) return; const mid = [0, 1].map((k) => pts.reduce((s, p) => s + p[k], 0) / pts.length), far = Math.max(...pts.map((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]))), k = 1 - 0.03 / Math.max(0.1, far * 0.7); let ring = pts.map((p) => mid.map((m, i) => m + (p[i] - m) * k));
-      for (let n = 0; n < 2; n++) ring = ring.flatMap((p, i) => { const q = ring[(i + 1) % ring.length], t = n ? 0.25 : 0.16; return [0, 1].map((e) => p.map((v, j) => v + (q[j] - v) * (e ? 1 - t : t))); });
-      const h = 0.02 + r() * 0.07, m = 'field' + Math.floor(r() * 5), at = (s, d) => ring.map((p) => place(mid[0] + (p[0] - mid[0]) * s, mid[1] + (p[1] - mid[1]) * s, d)), rings = [at(1, -0.1), at(1, h * 0.4), at(0.92, h * 0.85), at(0.7, h + 0.01)], top = place(...mid, h + 0.02), list = [], n = ring.length;
+      if (pts.length < 3) return; const mid = [0, 1].map((k) => pts.reduce((s, p) => s + p[k], 0) / pts.length), far = Math.max(...pts.map((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]))), k = 1 - gap / Math.max(0.1, far * 0.7); let ring = pts.map((p) => mid.map((m, i) => m + (p[i] - m) * k));
+      for (let n = 0; n < 2; n++) ring = ring.flatMap((p, i) => { const q = ring[(i + 1) % ring.length], t = n ? 0.25 : turn; return [0, 1].map((e) => p.map((v, j) => v + (q[j] - v) * (e ? 1 - t : t))); });
+      const h = high[0] + r() * high[1], m = tones + Math.floor(r() * 5), at = (s, d) => ring.map((p) => place(mid[0] + (p[0] - mid[0]) * s, mid[1] + (p[1] - mid[1]) * s, d)), rings = [at(1, -0.1), at(1, h * 0.4), at(edge, h * 0.85), at(edge - 0.22, h + high[1] / 7)], top = place(...mid, h + high[1] / 3.5), list = [], n = ring.length;
       for (let i = 0; i < n; i++) { const j = (i + 1) % n; for (let a = 0; a < 3; a++) list.push(rings[a][i], rings[a + 1][j], rings[a][j], rings[a][i], rings[a + 1][i], rings[a + 1][j]); list.push(rings[3][i], top, rings[3][j]); }
       put(m, new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(list.flatMap(([x, y, z]) => [x, z, y]), 3)), 0, 0, 0); B.shiftGrain(G, m, r() * 6, r() * 6);
     };
-    field(c - w, c + w, (u, v, d) => [face - 0.03 + d, u, v], [hole, lintel]);
+    field(c - w, c + w, (u, v, d) => [face - 0.03 + d, u, v], long ? [hole, lintel] : [hole]);
     field(WALL, face, (u, v, d) => [u, c - w + 0.03 - d, v], []); field(-face, -WALL, (u, v, d) => [-u, c + w - 0.03 + d, v], []);
-    round('field2', face - 0.2, face + 0.07, lintel[0] + 0.03, lintel[1] - 0.03, lintel[2] + 0.01, lintel[3] - 0.03, 0.04);
+    if (long) round(tones + 2, face - 0.2, face + 0.07, lintel[0] + 0.03, lintel[1] - 0.03, lintel[2] + 0.01, lintel[3] - 0.03, 0.04);
   }
 
   function blocks() {

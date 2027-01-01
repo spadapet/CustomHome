@@ -374,7 +374,7 @@ grids and the tall master bath window.
   when the couch comes closer. One lamp table at the open end. No coffee table.
 - The owners weren't sure about the L, so `seating` offers eleven other ways to seat the room (`seating.js`): L-shaped, chaises, U-shaped, sofas, a curved one and swivel chairs. The L is still the default. Same mushroom and cream fabrics; no lamp tables, coffee tables, rugs or pillows.
 - Gas fireplace 48" wide, its flames moving only during a walk, in a 7.5 ft surround with a 65" TV
-  above. The owners asked for more styles, so there are 20 in six groups (`fireplaces.js`); the ready-made designs use most of them. Every style has a mantel between the fire and the TV, because the owners want the TV kept
+  above. The owners asked for more styles, then for more kinds of stone, so there are 36 in nine groups (`fireplaces.js`); the ready-made designs use most of them. Every style has a mantel between the fire and the TV, because the owners want the TV kept
   from the heat. Only stone, brick, tile, concrete or plaster touches the fire, also in the styles of wood. 3 ft windows beside it.
 - 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs. Musical notes float out
   of it and fade away while someone sits at it. The TV in front of a seat or bed shows a still cartoon while
