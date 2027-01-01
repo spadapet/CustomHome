@@ -78,6 +78,9 @@ function opening(B, group, w, o, base, [low, high], style) {
   const sill = (tall = FOOT, wide = 0.22, d = 0.12) => { if (isWin) box('lintel', a - wide, b + wide, IN, d, s - tall, s + 0.02); };
   const head = (tall = HEAD, wide = SIDE, d = 0.05, from = 0) => box('lintel', a - wide, b + wide, -0.02, d, h - 0.02 + from, h + tall);
   const sides = (wide, d, from = s, mat = 'lintelUp') => { for (const [p, q] of [[a - wide, a], [b, b + wide]]) box(mat, p, q, -0.02, d, from, h); };
+  // Stone that goes back to the window's frame, so no brick shows inside it. None where another opening touches this one.
+  const lining = (mat, d, z1, z2, t = 0.02) => { for (const [n, p, q] of [[left, a, a + t], [right, b - t, b]]) box(mat, p, q, IN, d, z1, n ? Math.min(z2, beside(n)) : z2); };
+  const ends = () => { box('lintel', a, b, IN, 0, h - 0.02, h + 0.01); if (!isWin) box('lintel', a, b, IN + 0.03, 0.05, s - 0.1, s + 0.012); }; // over it, and under a door
   const under = (tall, wide, d) => { if (isWin) box('lintel', a - wide, b + wide, IN, d, s - tall, s + 0.02); };
   const line = (z, wide, d) => box('lintelShade', a - wide, b + wide, -0.02, d, z - 0.012, z);
   const soldier = (l = a - 0.11, r = b + 0.11, z2 = h + HEAD) => course(l, r, h, z2);
@@ -95,8 +98,8 @@ function opening(B, group, w, o, base, [low, high], style) {
     stoneKey() { head(0.54); keystone(0.11); sill(); }, cap() { head(0.44); line(h + 0.44, 0.24, 0.06); box('lintel', a - 0.26, b + 0.26, -0.02, 0.12, h + 0.44, h + 0.53); box('lintel', a - SIDE, b + SIDE, -0.02, 0.19, h + 0.53, h + HEAD); sill(); },
     voussoir() { fan(2 * Math.round((b - a) / 0.9 / 2) + 1, h + HEAD, true, 0.06); sill(); },
     joints() { const n = Math.max(2, Math.round((b - a + 2 * SIDE) / 1.5)), k = (b - a + 2 * SIDE) / n; box('lintelShade', a - SIDE + 0.004, b + SIDE - 0.004, -0.02, 0.035, h, h + HEAD - 0.004); for (let i = 0; i < n; i++) box('lintel', a - SIDE + i * k + (i ? 0.009 : 0), a - SIDE + (i + 1) * k - (i < n - 1 ? 0.009 : 0), -0.02, 0.06, h - 0.02, h + HEAD); sill(); },
-    surround() { head(0.42); sides(SIDE, 0.05, s, 'lintel'); under(FOOT, SIDE, 0.12); },
-    quoin() { head(0.5, SIDE, 0.06); under(FOOT, SIDE, 0.12); const n = 2 * Math.round((h - s) / 0.8 / 2) || 2, k = (h - s) / n; for (let i = 0; i < n; i++) { const wide = i % 2 ? 0.17 : SIDE, e = 0.008; for (const [p, q] of [[a - wide, a], [b, b + wide]]) box('lintel', p, q, -0.02, 0.06, s + i * k + e, s + (i + 1) * k - e); } for (const [p, q] of [[a - 0.16, a - 0.012], [b + 0.012, b + 0.16]]) box('lintelShade', p, q, -0.02, 0.035, s, h); },
+    surround() { head(0.42); ends(); sides(SIDE, 0.05, s, 'lintel'); lining('lintel', 0.05, s, h); under(FOOT, SIDE, 0.12); },
+    quoin() { head(0.5, SIDE, 0.06); ends(); under(FOOT, SIDE, 0.12); const n = 2 * Math.round((h - s) / 0.8 / 2) || 2, k = (h - s) / n; for (let i = 0; i < n; i++) { const wide = i % 2 ? 0.17 : SIDE, e = 0.008; for (const [p, q] of [[a - wide, a], [b, b + wide]]) box('lintel', p, q, -0.02, 0.06, s + i * k + e, s + (i + 1) * k - e); lining('lintel', 0.06, s + i * k + e, s + (i + 1) * k - e); } lining('lintelShade', 0.035, s, h, 0.01); for (const [p, q] of [[a - 0.16, a - 0.012], [b + 0.012, b + 0.16]]) box('lintelShade', p, q, -0.02, 0.035, s, h); },
     flat() { head(0.34); sides(SIDE, 0.05); under(FOOT, SIDE, 0.05); under(0.07, SIDE, 0.12); },
     craftsman() { head(0.5, SIDE - 0.05, 0.07); line(h + 0.5, SIDE - 0.045, 0.08); box('lintel', a - SIDE, b + SIDE, -0.02, 0.17, h + 0.5, h + 0.58); sides(SIDE - 0.05, 0.05); under(FOOT, SIDE - 0.05, 0.05); under(0.09, SIDE, 0.15); },
     crown() { head(0.4, 0.24, 0.05); sides(0.24, 0.05); crown(); under(FOOT, 0.24, 0.05); under(0.08, SIDE, 0.14); },

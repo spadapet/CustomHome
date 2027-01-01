@@ -100,6 +100,17 @@ test('Every window in the brick gets the outside trim, on the front too, and tho
   }
 });
 
+test('Stone all around goes back to the window frame, so no brick shows inside it', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  for (const windowTrim of ['surround', 'quoin']) {
+    house.update({ ...defaults(), windowTrim }, 45, 38);
+    const points = house.groups.f1.children.filter(m => m.name === 'window trim 1: lintel').flatMap(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i)]); });
+    const { f, ops } = house.plan.ext1.find(w => w.side === 'E' && w.ops.some(o => o.a === 44.33)), o = ops.find(e => e.a === 44.33), deep = points.filter(([, y]) => Math.abs(y - f) < 0.021);
+    for (const [name, near] of [['left', ([x, , z]) => x > o.a + 0.01 && x < o.a + 0.03 && z > o.h - 1], ['right', ([x, , z]) => x < o.b - 0.01 && x > o.b - 0.03 && z > o.h - 1], ['top', ([x, , z]) => x > o.a - 0.01 && x < o.b + 0.01 && z < o.h && z > o.h - 0.03]]) assert.ok(deep.some(near), `${windowTrim}, ${name}`);
+  }
+});
+
 test('The closet window above the front door is frosted up to its top row of panes, or clear', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
