@@ -177,6 +177,7 @@ Switches in the panel:
 | `slimEntry` | 2 ft wide front doors | off |
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
+| `guestSwap` | Swap guest closet clothes and drawers | off |
 | `officeMoved` | Office doors at the rear wall | off |
 | `studyWall` | Wall between the hall and the kids study | off |
 | `studyDoors` | Glass pocket doors to the kids study | off |
@@ -1184,7 +1185,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
-- The guest closet has double rods for short clothes in its corner, 31" long (33" in the walk-through one), 12" for long clothes beside them, and on the next wall five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
+- The guest closet has double rods for short clothes in its corner, 31" long (33" in the walk-through one), 12" for long clothes beside them, and on the next wall five low baskets, 18" wide, 14" deep and 7" high, with shelves above. `guestSwap` trades the two walls: the double rods are then 39" long on the rear wall (44" on the front wall of the walk-through one), with the long part at their other end, and the baskets are on the left wall beside the door (the right wall in the walk-through one).
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).

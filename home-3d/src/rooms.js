@@ -114,11 +114,14 @@ function first(B, F, P, o) {
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
   });
 
-  B.section('guest room', [o.appliances, P.split], () => {
+  B.section('guest room', [o.appliances, P.split, o.guestSwap], () => {
     const bath = P.guestBath; F.shower(20, 23, 29.25, bath, { glass: [['S', 31, bath, GUEST_SHOWER.door]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, bath, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
     F.washTower(20 + 4 / 12, P.split ? 36.745 : 36.7, RIGHT, { open: o.appliances, name: 'washTower' }); // 4" behind it for the hoses and the dryer's duct, as LG asks
     // Two rods for short clothes in the corner and a little room for long ones beside them, on the right wall or the separate closet's left one. The next wall has the pull-outs with shelves over them. All clear of the doors.
-    if (P.split) { F.closetCorner(27.5, 34.83, RIGHT, FRONT, [2.57, 2.74], { d: WALK_IN, seed: 22 }); F.closet(27.5, 38.025, RIGHT, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(31.115, 34.83, FRONT, [[1.5, 'small']], { d: WALK_IN, seed: 21 }); }
+    // `guestSwap` trades the two walls.
+    if (o.guestSwap && P.split) { F.closetCorner(27.5, 34.83, FRONT, RIGHT, [3.24, 2.07], { d: WALK_IN, seed: 22 }); F.closet(31.365, 34.83, FRONT, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(27.5, 37.775, RIGHT, [[1.5, 'small']], { d: WALK_IN, seed: 21 }); }
+    else if (o.guestSwap) { F.closetCorner(32, 38.67, REAR, LEFT, [3.65, 2.25], { d: WALK_IN, seed: 22 }); F.closet(27.725, 38.67, REAR, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(32, 35.545, LEFT, [[1.5, 'small']], { d: WALK_IN, seed: 21 }); }
+    else if (P.split) { F.closetCorner(27.5, 34.83, RIGHT, FRONT, [2.57, 2.74], { d: WALK_IN, seed: 22 }); F.closet(27.5, 38.025, RIGHT, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(31.115, 34.83, FRONT, [[1.5, 'small']], { d: WALK_IN, seed: 21 }); }
     else { F.closetCorner(32, 38.67, LEFT, REAR, [2.75, 3.15], { d: WALK_IN, seed: 22 }); F.closet(32, 35.295, LEFT, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(27.975, 38.67, REAR, [[1.5, 'small']], { d: WALK_IN, seed: 21 }); }
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream' }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
     F.mediaConsole(20, 46.2, RIGHT, 4.2, 50); F.swivel(23, 49.7, 0, -0.55);
