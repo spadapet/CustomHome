@@ -158,7 +158,7 @@ export function buildPlan(o) {
   const dz = o.dining ? -1 : 0, longMud = !!o.longMud; // the mud room behind the whole prep kitchen, instead of in front of its left half
   // How far left the kitchen's wall to the mud room, the dining room and the kitchen sink stand of where the rooms' files measure them from.
   const m = 0.5, d = 1, sink = 0.5;
-  const side = opens(win(-4 + dz / 2, -1 + dz / 2, 1, 1.67)); // in each side wall of the dining room
+  const side = win(-4 + dz / 2, -1 + dz / 2, 1, 1.67); // in each side wall of the dining room
   const split = !!o.guestSplit, guestBath = split ? 34.42 : 34.25; // the guest room's closet and laundry apart, and the front end of its bath
   const inset = 2 * STEP; // how far the garage door sits inside the mud room
   const west = 39.67 - m; // mud room side of the kitchen wall
@@ -172,7 +172,7 @@ export function buildPlan(o) {
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), powder(o), opens(win(40.67, 48.33, 3, 3.25), SIDES)] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [wide, patioDoor] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
-    { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },
+    { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [opens(win(19.58 - d, 28.58 - d, 3, 1.67), SIDES)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.33), [1]), opens(win(44.33, 50.66, 2, 3.33), [1])] },
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },

@@ -492,9 +492,9 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N1 | window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | glass door, outside | x 11.17 to 14.17 | 3'-0" | 0 | 8 | hinge at the right end |
-| 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
-| 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; fixed |
-| 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
+| 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
+| 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
+| 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
 | 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
 | 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
@@ -563,6 +563,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
   Each of those has a bug screen on the inside, charcoal mesh in a slim frame in the inside color, which stays in place.
   With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except the two in the corner over the garage, Bath 3's and the loft's, which swing away from each other. The two on the front porch are hinged on the side away from the front door.
+  In the dining room the outer two of the three in back crank open, and the one in each side wall is fixed.
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
@@ -606,20 +607,20 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Basement, outer wall x 15.5 to 30.67, y -4.67 to -4.09
 - Out: Basement, outer wall x 30.09 to 30.67, y -4.67 to 0.91
 - Out: First floor, outer wall x 15.5 to 16.08, y -4.67 to 0.91
-- Out: First floor, window at y -4 to -1 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; cranks open: 1)
+- Out: First floor, window at y -4 to -1 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; fixed)
 - Out: First floor, outer wall x 15.5 to 30.67, y -4.67 to -4.09
-- Out: First floor, window at x 18.58 to 27.58 in the wall at y -4.67 to -4.09, z 1.67 to 8 (3 side by side with a white post between; fixed)
+- Out: First floor, window at x 18.58 to 27.58 in the wall at y -4.67 to -4.09, z 1.67 to 8 (3 side by side with a white post between; cranks open: 1 and 3)
 - Out: First floor, outer wall x 30.09 to 30.67, y -4.67 to 0.91
-- Out: First floor, window at y -4 to -1 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; cranks open: 1)
+- Out: First floor, window at y -4 to -1 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; fixed)
 - In: Basement, outer wall x 15.5 to 16.08, y -5.67 to 0.91
 - In: Basement, outer wall x 15.5 to 30.67, y -5.67 to -5.09
 - In: Basement, outer wall x 30.09 to 30.67, y -5.67 to 0.91
 - In: First floor, outer wall x 15.5 to 16.08, y -5.67 to 0.91
-- In: First floor, window at y -4.5 to -1.5 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: First floor, window at y -4.5 to -1.5 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; fixed)
 - In: First floor, outer wall x 15.5 to 30.67, y -5.67 to -5.09
-- In: First floor, window at x 18.58 to 27.58 in the wall at y -5.67 to -5.09, z 1.67 to 8 (3 side by side with a white post between; fixed)
+- In: First floor, window at x 18.58 to 27.58 in the wall at y -5.67 to -5.09, z 1.67 to 8 (3 side by side with a white post between; cranks open: 1 and 3)
 - In: First floor, outer wall x 30.09 to 30.67, y -5.67 to 0.91
-- In: First floor, window at y -4.5 to -1.5 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: First floor, window at y -4.5 to -1.5 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; fixed)
 
 **`stairWindow` turned on**
 
