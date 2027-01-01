@@ -364,6 +364,7 @@ test('The pantry shelves span the whole straight wall, the cleaning things fit b
   assert.deepEqual([stack.sections, corner.sections.map(([, kind]) => kind), corner.rods.length, others], [[[1.5, 'narrow']], ['long'], 1, []]);
   assert.ok(Math.abs(stack.long + corner.long - (45.66 - left)) < 0.02 && Math.abs(BACK + 0.41 + corner.corner[1] + cubbies.long - (RECESS - 0.5)) < 0.05, 'the built-ins do not reach from the kitchen wall to the garage door');
   assert.ok(cubbies.widths.length === 5 && Math.min(...cubbies.widths) >= 16 / 12);
+  const { each } = notes.find(({ kind }) => kind === 'backpacks'); assert.ok(each.length === 5 && each.reduce((a, b) => a + b) === 4 && Math.max(...each) === 1, 'the three children and their father each have one backpack, in a cubby of their own');
   const [x1, x2, sill, head] = HATCH, bay = pantry.bays.find((wide) => wide > x2 - x1);
   assert.ok(bay, 'a bay goes around the door for groceries'); assert.equal(sill, 0, 'groceries go straight onto the pantry floor');
   for (const { bins, stool: [wide, high] } of [pantry, measure({ longMud: true }).notes.find(({ kind }) => kind === 'pantry')]) assert.ok(bins * 12 >= 17 + 4 && wide * 12 > 17.375 + 2 && high * 12 > 9.875 + 0.5, 'no room for a 25 lb container with its lid open, or for the step stool');

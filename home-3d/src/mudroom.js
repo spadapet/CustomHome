@@ -73,12 +73,13 @@ export function cubbies(s, side, F, start = CORNER, cut = false) {
   F.note('cubbies', { widths: edge.slice(1).map((e, i) => e - edge[i] - 0.07), long: end - start, deep: D, high: top, bench: 1.6, hang: H[0] - 0.08 - 1.6, shoes: 1.46 - 0.18, shelves: H, shelfDeep: UP });
   const mid = edge.slice(1).map((e, i) => (edge[i] + e) / 2);
 
-  // Each side wall of a cubby has a jacket on a high hook and a backpack on a low one, so the two sides of a cubby can go to different people. The third cubby has no backpacks, for a very long coat.
+  // Each side wall of a cubby has a jacket on a high hook and a low hook. One backpack for each of the three children and their father, in a cubby of its own; the third cubby has a very long coat instead, so no low hooks.
+  const bags = [['charcoal', 'leather'], ['apple', 'charcoal'], null, ['denim', 'matteBlack'], ['lemon', 'charcoal']]; F.note('backpacks', { each: bags.map((b) => (b ? 1 : 0)) });
   const hook = (q, z) => { q.round('bronze', -0.07, 0.07, 0, 0.025, z - 0.16, z + 0.12, 0.02); q.beam('bronze', [0, 0.02, z - 0.02], [0, 0.25, z], 0.045); q.ball('bronze', 0, 0.26, z + 0.02, 0.05); };
-  const wears = [['charcoal', 2.35, 1, 'moss', 'leather'], ['rust', 2.1, 0.94, 'denim', 'matteBlack'], ['denim', 2.2, 0.96, 'rust', 'cream'], ['cream', 2.3, 0.95, 'charcoal', 'leather'], ['charcoal', 4.05, 1], ['boucle', 2.2, 0.94], ['leather', 2.25, 0.98, 'olive', 'matteBlack'], ['couch', 2, 0.88, 'apple', 'charcoal'], ['moss', 2.2, 0.96, 'charcoal', 'leather'], ['denim', 1.95, 0.88, 'lemon', 'charcoal']];
-  wears.forEach(([jacket, long, k, bag, trim], j) => {
+  const wears = [['charcoal', 2.35, 1], ['rust', 2.1, 0.94], ['denim', 2.2, 0.96], ['cream', 2.3, 0.95], ['charcoal', 4.05, 1], ['boucle', 2.2, 0.94], ['leather', 2.25, 0.98], ['couch', 2, 0.88], ['moss', 2.2, 0.96], ['denim', 1.95, 0.88]];
+  wears.forEach(([jacket, long, k], j) => {
     const i = j >> 1, e = j % 2 ? -1 : 1, wall = e > 0 ? edge[i] + (i ? 0.035 : 0.04) : edge[i + 1] - (i < COUNT - 1 ? 0.035 : 0), q = side(wall, 0.78, e);
-    hook(q, 5.85); coat(q, 0, 0.2, 5.87, jacket, long, k); if (bag) { hook(q, 3.32); backpack(q, 0, 0.03, 3.3, bag, trim, 0.8); }
+    hook(q, 5.85); coat(q, 0, 0.2, 5.87, jacket, long, k); if (bags[i]) { hook(q, 3.32); if (e > 0) backpack(q, 0, 0.03, 3.3, ...bags[i], 0.8); }
   });
   // Shoes under the bench.
   const row = (i, z, v, list) => { const [a, b] = [i ? edge[i] : start + 0.1, edge[i + 1]], n = list.length; list.forEach(([m2, sole, k], j) => pair(s, a + ((b - a) * (j + 0.5)) / n, v, z, m2, sole, k)); };

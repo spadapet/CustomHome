@@ -987,8 +987,8 @@ From the outside wall: two bays of 31", one of 39" at the grocery door, two of 2
 - **Cubbies** in sage along the right wall: front x 43.61, back 45.64, y 10.54 to 17.67. Bench 1.6 ft high with one shoe row under it,
   shelves at 6.3 and 7.62 ft to the ceiling.
 - The walls between the cubbies, and the end wall at the closet shelves, are 17" deep above the bench and full depth below it. The end at the garage door is full depth.
-- Five cubbies of the same width, 16" inside. Each has a jacket and a backpack on hooks on both
-  side walls (5.85 and 3.32 ft), none on the back. The third one has no backpacks, for a very long coat (4 ft).
+- Five cubbies of the same width, 16" inside. Each has a high and a low hook on both
+  side walls (5.85 and 3.32 ft), none on the back. A jacket hangs on every high one. There are four backpacks, one each for the three children and their father, on the left wall's low hook of a cubby each. The third cubby has a very long coat (4 ft) instead, and no low hooks.
 - No closet with a door. Built-ins wrap around the rear like in the walk-in closets (section 16), 16" deep and in the cubbies' sage. They start in the rear left corner, against the kitchen's wall, with five chrome wire pull-out baskets (socks, gloves, gloves, hats, hats from the bottom up) and four empty shelves over them, 18" wide inside and 17" deep, 1" deeper than the rest. The baskets are 18" wide, 16" deep and 11" high, and each needs 11 1/2" of height. The rim of the top one is about 5 ft up; the shelves over them are at 5.15, 6.08, 7 and 8 ft.
 - From there one bronze rod for jackets, at 6.76 ft, runs along the rear wall to the right wall, 4'-9" long. There is no low rod, so long jackets fit, and shoes stand on the floor. The shelves over the rod turn the corner and run along the right wall to the side of the cubbies, which leaves about 7 1/2" between the closet shelves and the cubbies. So the last 17" of the rod are behind the cubbies, and jackets there slide out to the left. The top shelves are empty. No rugs here or in the prep kitchen.
 - Garage steps: section 10.

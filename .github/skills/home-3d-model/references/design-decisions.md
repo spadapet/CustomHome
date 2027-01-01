@@ -389,9 +389,9 @@ grids and the tall master bath window.
 ## Other rooms
 
 - **Mud room:** sage cubbies with open shelves above them to the ceiling. He crossed out
-  the shelving tower with wire baskets that stood at the garage door end. The five cubbies have the same width. Each cubby has a jacket and a backpack on hooks on both
+  the shelving tower with wire baskets that stood at the garage door end. The five cubbies have the same width. Each cubby has a jacket on a high hook and a low hook on both
   its left and right walls, none on the back, and one shoe row under the bench, with
-  no half shelf. The third cubby has no backpacks, because a very long coat (4 ft) hangs in it.
+  no half shelf. Four backpacks in all, never two in a cubby: one each for the three children and their father, as the children's mother asked. The third cubby has none, because a very long coat (4 ft) hangs in it.
   The owner had the helmets, balls, boxes, caps, folded clothes and duffels removed: above the cubbies
   there are only a few shoes and boots, and the empty shelves stay empty. No wicker.
   They are 16" wide inside, the least his PDF comment asks for. He wanted five and let the last one's wall move toward the closet shelves, so about 7 1/2" is open beside that corner, less than the 11" of the other closets, and the last 17" of its rod are behind the cubbies. He had the end wall there cut back above the bench to the depth of the shelves, like the walls between the cubbies. `COUNT` and `CORNER` in `mudroom.js` set this.
