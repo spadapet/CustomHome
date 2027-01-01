@@ -424,9 +424,9 @@ grids and the tall master bath window.
 - **Shower bottles** (`bottleNiche` in `pieces.js`, `NICHE` and `niche` in `plan.js`): a niche built into the wall in every shower, 12" wide, 13" high and 3 1/2" deep, lined with the counter's stone. The owner asked for pumped body wash, shampoo and conditioner, and a way to hang the loofah. For a while they stood on a shelf that stuck out, and she
   rejected that: it has to be inset. The loofah hangs on a hook under the niche. All of them are in inside walls, between studs; Bath 2's moved off the outside wall for that, where it would take the insulation's place.
 - **Wall tile:** in every shower and at both tubs it goes all the way up to the ceiling, as the owner asked. It stopped at 8.4 ft in the showers and at 7 ft over the tub. Shower heads are in the middle of their wall.
-- **Guest bath's door:** the owner asked for a pocket door, in both layouts. It slides to the right: the shower's pipes are in the wall to the left. Nothing deep can be fastened to that stretch of wall, which carries the towel ring and the split layout's closet shelves.
-- **Hand towels:** in the powder room and the guest bath they hang in a closed ring, as the owner asked, because they slide off a bar.
-- **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): Baths 2, 3 and 4 and the basement bath.
+- **Guest bath's door:** the owner asked for a pocket door, in both layouts. It slides to the right: the shower's pipes are in the wall to the left. Nothing deep can be fastened to that stretch of wall, which carries the towel hook and the split layout's closet shelves.
+- **Hand towels:** in the powder room one hangs in a closed ring, as the owner asked, because they slide off a bar. The guest bath had one too, until he asked for a hook with a bath towel in its place.
+- **No towel bars:** the owner had every one replaced with a towel hook (`towelHook`, 5 ft up): the guest bath, Baths 2, 3 and 4 and the basement bath.
 - **Office:** two sit/stand desks, each against a different wall so they face different
   directions. The back one is an IKEA IDASEN (892.810.11, brown on dark gray, 63" x 31 1/2") with two monitors. The left one, next to the couch, must fit three
   monitors, so it has a 72" x 30" top (a common size, such as UPLIFT V2) with three 27" ones, the outer two turned in. Also an elliptical and loveseat. No plant. The owner wants the couch next to a desk: it is on the left wall,

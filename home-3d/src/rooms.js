@@ -124,7 +124,7 @@ function first(B, F, P, o) {
   });
 
   B.section('guest bath', [o.hardware, P.guestBath], () => {
-    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelRing(spot(27.7, P.guestBath, REAR), 0, 4.5);
+    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelHook(spot(27.7, P.guestBath, REAR), 0, 5);
   });
 
   B.section('stair light 0', [], () => F.sconce(spot(0.92, 26.52, RIGHT), 0, 0.3)); // 5'-9" over the landing on the way down, which is as high as the first floor

@@ -1097,7 +1097,7 @@ right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55),
 guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The niche for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. A clear glass door 28" wide and 6'-9" high, with bronze hinges and a handle on both faces, is in its glass at y 31.5 to 33.85, hinged at the rear end and opening out into the bath, over a curb 2 1/2" high. Every shower has a niche set into an inside wall, 12" wide, 13" high and 3 1/2" deep, from 3.9 to 5 ft up and lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tub and shower in one instead, across its front end, x 0.92 to 7.1 and y 37.38 to 40.05: a standard white 60" x 32" x 19" alcove tub against
 the right wall, with the drain, spout, handle at 3.2 ft, shower head and hand shower at that end, and a tiled ledge with a stone top in the 14" left over at the other end. A fixed glass panel 30" long stands on the rim from the right wall, up to 6.9 ft; the rest is open to climb in. Its niche is in the long wall behind the tub, at x 5.2.
-The powder room and guest bath have towel rings. Baths 2 to 5 have one towel hook each, 5 ft up. No towel bars anywhere.
+The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel hook each, 5 ft up, with a bath towel. No towel bars anywhere.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
@@ -1197,7 +1197,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Shower | 19.7 to 23 | 29.25 to 34.25 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (31 to 34.25, with a door at 31.5 to 33.85); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.25; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle niche at 20, 32 |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
-| Towel ring | 27.31 to 28.09 | 33.97 to 34.25 | 2.9 to 4.59 | rear | 4'-6" up |
+| Towel hook | 27.35 to 28.05 | 34.03 to 34.25 | 2.54 to 5.09 | rear | 5'-0" up |
 
 **Guest toilet room**
 
