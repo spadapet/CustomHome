@@ -215,7 +215,7 @@ test('"Windows open" opens every window with a crank and no other, clear of each
     const walls = all.filter(m => /^walls/.test(m.name)), rest = all.filter(m => !walls.includes(m)), ray = new THREE.Raycaster();
     for (const [level, list] of [house.plan.ext0, house.plan.ext1, house.plan.ext2].entries()) for (const { side, f, ops } of list) for (const o of ops) if (['window', 'picture'].includes(o.kind) && !o.slit && !o.continued) for (let i = 0, k = unitsOf(o); i < o.units; i++) {
       const [a, b] = [k[i], k[i + 1]].map(e => o.a + (o.b - o.a) * e), out = 'NE'.includes(side) ? -1 : 1, flat = 'EW'.includes(side), q = hingedFar(ops, o, i) ? b - 0.15 : a + 0.15, name = `${o.a} #${i} on floor ${level}`;
-      const at = v => (flat ? [q, f + out * v] : [f + out * v, q]), hits = (v, far, list) => { const found = []; for (let z = o.s + 0.1; z < (o.awnings ? 6.2 : o.h); z += 0.4) { const [x, y] = at(v); ray.set(new THREE.Vector3(x - 28, z + [FLOOR0, 0, FLOOR2][level], y - 26), new THREE.Vector3(flat ? 0 : out, 0, flat ? out : 0)); ray.far = far; found.push(...ray.intersectObjects(list, false).map(h => h.object.name)); } return found; };
+      const at = v => (flat ? [q, f + out * v] : [f + out * v, q]), hits = (v, far, list) => { const found = []; for (let z = o.s + 0.1; z < o.h; z += 0.4) { const [x, y] = at(v); ray.set(new THREE.Vector3(x - 28, z + [FLOOR0, 0, FLOOR2][level], y - 26), new THREE.Vector3(flat ? 0 : out, 0, flat ? out : 0)); ray.far = far; found.push(...ray.intersectObjects(list, false).map(h => h.object.name)); } return found; };
       assert.equal(hits(0.6, b - a, walls).length > 0, !!o.opens?.includes(i), name);
       if (o.opens?.includes(i)) { assert.deepEqual(hits(0.5, b - a - 0.4, rest), [], name); sashes.push([level, at(0), at(b - a)]); }
     }
@@ -257,24 +257,15 @@ test('every window with a crank has a screen inside that stays in place, and no 
   }
 });
 
-test('the office has windows that open wide enough to climb out of, and the big front ones open only along the top', options, async () => {
-  const THREE = await import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), { buildPlan, createHouse, defaults, unitsOf } = { ...await import(pathToFileURL(path.join(src, 'plan.js')).href), ...await import(pathToFileURL(path.join(src, 'house.js')).href) };
+test('the office and the guest room each have windows that open wide enough to climb out of', options, async () => {
+  const { buildPlan, defaults, unitsOf } = { ...await import(pathToFileURL(path.join(src, 'plan.js')).href), ...await import(pathToFileURL(path.join(src, 'house.js')).href) };
   const house = fs.readFileSync(path.join(src, 'house.js'), 'utf8'), bar = Number(house.match(/PICTURE_BAR = ([\d.]+)/)[1]), { ext1 } = buildPlan(defaults());
-  const o = ext1[0].ops.at(-1), front = ext1.at(-1).ops.filter(w => w.kind === 'picture'); assert.equal(front.length, 2);
-  {
+  const big = [ext1[0].ops.at(-1), ...ext1.at(-1).ops.filter(o => o.kind === 'picture')]; assert.equal(big.length, 3);
+  for (const o of big) {
     assert.ok(o.opens.length); assert.ok(o.s * 12 <= 44);
     for (const i of o.opens) { // Andersen's 100 Series casement: clear opening in inches, with the widest hinge
-      const k = unitsOf(o), wide = (o.b - o.a) * (k[i + 1] - k[i]) * 12 - 7.79, tall = (o.h - o.s) * 12 - 5.694;
+      const k = unitsOf(o), wide = (o.b - o.a) * (k[i + 1] - k[i]) * 12 - 7.79, tall = ((o.kind === 'picture' ? bar : o.h) - o.s) * 12 - 5.694;
       assert.ok(wide >= 20 && tall >= 24 && wide * tall / 144 >= 5.7, `${o.a} #${i}: ${wide} by ${tall}`);
-    }
-  }
-  const made = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();
-  for (const windowsOpen of [false, true]) {
-    made.update({ ...defaults(), windowsOpen }, 45, 38); const walls = Object.values(made.groups).flatMap(g => g.children).filter(m => m.isMesh && /^walls 1: (glass|frame|bugScreen)$/.test(m.name)); for (const m of walls) m.updateWorldMatrix(true, false);
-    for (const w of front) for (const [i, k] of unitsOf(w).slice(0, -1).entries()) {
-      const x = w.a + (w.b - w.a) * (k + unitsOf(w)[i + 1]) / 2, out = (z) => { ray.set(new THREE.Vector3(x + 0.3 - 28, z, 54.5 - 26), new THREE.Vector3(0, 0, -1)); ray.far = 2.7; return ray.intersectObjects(walls, false).length > 0; };
-      assert.deepEqual([bar + 0.7, 4].map(out), [windowsOpen, false], `${w.a} #${i}, ${windowsOpen ? 'open' : 'shut'}`);
-      const screened = [bar + 0.7, 4].map(z => { ray.set(new THREE.Vector3(x + 0.3 - 28, z, 50 - 26), new THREE.Vector3(0, 0, 1)); ray.far = 2.2; return ray.intersectObjects(walls, false).some(h => /bugScreen$/.test(h.object.name)); }); assert.deepEqual(screened, [true, false], `screens of ${w.a} #${i}`);
     }
   }
 });

@@ -133,13 +133,14 @@ test('Every new way to seat the living room leaves the patio door, fire, piano, 
   assert.equal(seen.size, 11); // the two with a chaise mirror each other in the same box
 });
 
-test('Every style of porch chair keeps its pieces and stays clear of the wall and its table', options, async () => {
+test('Every style of porch chair keeps its pieces and stays clear of the wall, its table and the open windows', options, async () => {
   const [{ measure }, { PORCH_CHAIRS }] = await Promise.all([load('measure.mjs'), load('porchchairs.js')]);
   for (const [id] of Object.values(PORCH_CHAIRS).flat()) {
     const set = measure({ porchChairs: id }).movable.filter((p) => p.id.startsWith('porch chairs/')), at = Object.fromEntries(set.map((p) => [p.id.slice(13), p]));
     assert.deepEqual(Object.keys(at).sort(), ['chair1', 'chair2', 'chair3', 'chair4', 'table1', 'table2'], id); // the saved layout takes some away by name
     for (const p of set) assert.ok(p.low[1] >= 52.16 && p.high[1] <= 54.72, `${id}: ${p.id} is ${p.low[1]} to ${p.high[1]}`);
     for (const [a, b] of [['chair1', 'table1'], ['table1', 'chair2'], ['chair3', 'table2'], ['table2', 'chair4']]) assert.ok(at[a].high[0] <= at[b].low[0], `${id}: ${a} is in ${b}`);
+    assert.ok(at.chair2.high[0] <= 8.04 && at.chair3.low[0] >= 24.95, `${id} is in the way of a window`);
   }
 });
 
