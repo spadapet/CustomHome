@@ -71,10 +71,10 @@ test('The master bath window is frosted up to its top row of panes, as drawn or 
   }
 });
 
-test('Every bath and closet window is frosted and no other room\'s', options, async () => {
-  const [{ buildPlan }, { defaults }] = await Promise.all(['plan.js', 'house.js'].map(load)), { ext0, ext1, ext2 } = buildPlan(defaults());
-  const found = [ext0, ext1, ext2].map(walls => walls.flatMap(({ side, ops }) => ops.filter(o => o.frosted).map(o => `${side} ${o.a.toFixed(1)}`)).sort());
-  assert.deepEqual(found, [['N 34.0'], ['N 33.1'], ['E 20.1', 'E 24.9', 'E 30.5', 'E 50.7', 'N 33.7', 'S 34.7', 'W 15.1']]);
+test('Every bath and closet window is frosted and no other room\'s, and one option makes them all clear', options, async () => {
+  const [{ buildPlan }, { defaults }] = await Promise.all(['plan.js', 'house.js'].map(load)), look = more => { const { ext0, ext1, ext2 } = buildPlan({ ...defaults(), ...more }); return [ext0, ext1, ext2].map(walls => walls.flatMap(({ side, ops, low = [] }) => [...ops, ...low].filter(o => o.frosted).map(o => `${side} ${o.a.toFixed(1)}`)).sort()); };
+  for (const powderWindow of ['tallMost', 'tallRibs', 'wideAll']) assert.deepEqual(look({ frosting: false, powderWindow }), [[], [], []]);
+  assert.deepEqual(look({}), [['N 34.0'], ['N 33.1', 'N 34.0'], ['E 20.1', 'E 24.9', 'E 30.5', 'E 50.7', 'N 33.7', 'S 34.7', 'W 15.1']]);
 });
 
 test('The lowered stair window has its grid in the first floor\'s wall too', options, async () => {
@@ -100,11 +100,11 @@ test('Every window in the brick gets the outside trim, on the front too, and tho
   }
 });
 
-test('The closet window above the front door is clear, or frosted up to its top row of panes', options, async () => {
+test('The closet window above the front door is frosted up to its top row of panes, or clear', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const frost = more => { house.update({ ...defaults(), ...more }, 45, 38); const found = []; for (const m of house.groups.f2.children.filter(m => m.name === 'walls 2: frosted')) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) if (p.getZ(i) + 26 > 51) found.push([p.getX(i) + 28, p.getY(i) - 10.27]); } return found; };
-  assert.equal(frost({ closetFrost: false }).length, 0); const on = frost({}), [xs, zs] = [0, 1].map(k => on.map(v => v[k])), low = 1.7 + 0.17;
+  assert.equal(frost({ frosting: false }).length, 0); const on = frost({}), [xs, zs] = [0, 1].map(k => on.map(v => v[k])), low = 1.7 + 0.17;
   assert.ok(Math.min(...xs) > 15.1 && Math.max(...xs) < 18.06); assert.ok(Math.abs(Math.min(...zs) - low) < 0.01 && Math.abs(Math.max(...zs) - (low + (8 - 0.17 - low) * 3 / 4)) < 0.01, `${Math.min(...zs)} to ${Math.max(...zs)}`);
 });
 

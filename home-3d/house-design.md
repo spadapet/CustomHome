@@ -167,7 +167,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |
 | `stairWindow` | Lower stair window, across both floors | off |
 | `bathWindow` | Taller master bath window | off |
-| `closetFrost` | Frosted closet window above the front door | on |
+| `frosting` | Frosted windows | on |
 | `shortShower` | Shorter master bath shower | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
 | `noDormers` | No dormers | off |
@@ -193,8 +193,8 @@ What they do beyond the walls in section 9:
 - **`stairWindow`** lowers the stair window so that it is centered on the second floor's level and lights the landing. It then
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window taller, with its sill at 1.7 ft instead of 3.75, like the front bedrooms'. The
-  glass is frosted up to the top row of panes either way.
-- **`closetFrost`** frosts the lower three of the four rows of panes in the closet window above the front door, like the other closets' and baths'. The top row stays clear for daylight.
+  glass is frosted up to the top row of panes at either height.
+- **`frosting`** is the frosted glass of every bath and closet window. Turned off, all of them are clear, also the powder room's, whichever `powderWindow` is chosen.
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
 - **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
@@ -635,9 +635,25 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower three quarters frosted)
 
-**`closetFrost` turned off**
+**`frosting` turned off**
 
+- Out: Basement, window at y 33.99 to 36.66 in the wall at x 0.34 to 0.92, z 8.5 to 9.37 (1 unit; fixed; frosted; high short window just above the ground)
+- Out: First floor, window at y 33.1 to 35.78 in the wall at x 0.34 to 0.92, z 1.67 to 8 (1 unit; cranks open: 1; lower three quarters frosted)
+- Out: Second floor, window at y 33.69 to 36.35 in the wall at x 0.34 to 0.92, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
+- Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
+- Out: Second floor, window at x 24.88 to 27.56 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
+- Out: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed; lower two thirds frosted)
+- Out: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
+- Out: Second floor, window at y 34.67 to 37.33 in the wall at x 32 to 32.58, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted; front window)
+- In: Basement, window at y 33.99 to 36.66 in the wall at x 0.34 to 0.92, z 8.5 to 9.37 (1 unit; fixed; high short window just above the ground)
+- In: First floor, window at y 33.1 to 35.78 in the wall at x 0.34 to 0.92, z 1.67 to 8 (1 unit; cranks open: 1)
+- In: Second floor, window at y 33.69 to 36.35 in the wall at x 0.34 to 0.92, z 3.75 to 8 (1 unit; cranks open: 1)
+- In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1)
+- In: Second floor, window at x 24.88 to 27.56 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1)
+- In: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed)
+- In: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.75 to 8 (1 unit; cranks open: 1)
+- In: Second floor, window at y 34.67 to 37.33 in the wall at x 32 to 32.58, z 3.75 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; front window)
 
 **`shortShower` turned on**
