@@ -161,10 +161,17 @@ function exterior(B, group, w, base, z1, z2) {
       frame(p, p + e, -inner, 0.02, r, u); frame(q - e, q, -inner, 0.02, r, u); frame(p + e, q - e, -inner, 0.02, u - e, u); frame(p + e, q - e, -inner, 0.02, r, r + e);
       along === 'x' ? B.swing([pin, edge], [turn, 0], [0, out], 90, () => unit(e)) : B.swing([edge, pin], [0, turn], [out, 0], 90, () => unit(e));
     };
+    // An awning: hinged along the top, its bottom edge tilts out.
+    const awning = (p, q, r, u) => {
+      if (!o.awnings) return lite(p, q, r, u);
+      screen(p, q, r, u); crank((p + q) / 2, r + 0.02, -inner); if (!B.airing) return lite(p, q, r, u);
+      const e = LIP, edge = w.f + out * 0.02; frame(p, p + e, -inner, 0.02, r, u); frame(q - e, q, -inner, 0.02, r, u); frame(p + e, q - e, -inner, 0.02, u - e, u); frame(p + e, q - e, -inner, 0.02, r, r + e);
+      B.swing(along === 'x' ? [0, edge, u - e] : [edge, 0, u - e], [0, 0, -1], along === 'x' ? [0, out, 0] : [out, 0, 0], 45, () => lite(p, q, r, u, e));
+    };
     if (o.kind === 'picture') {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
       for (let i = 0; i < 3; i++) {
-        lite(x[i], x[i + 1], z, h);
+        awning(x[i], x[i + 1], z, h);
         sash(i, x[i], x[i + 1], s, z, (e) => { lite(x[i], x[i + 1], s, z, e); bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]); });
       }
     } else if (isWin) {

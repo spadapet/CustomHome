@@ -25,7 +25,7 @@ export const BRICK = 0.34;
 export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 41], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 15.16, right: 16.01, y: -13.67, roof: -6 }; // back porch, level with the pavers: the brick of the dining room beside it, its right edge behind that room, its rear edge, and the edge of the roof over the part by the house
-export const PORCH_SEATS = [5, 27.95]; // middle of each pair of chairs on the front porch, with a heater above, clear of where the front windows swing
+export const PORCH_SEATS = [5, 27.95]; // middle of each pair of chairs on the front porch, with a heater above
 export const SHRUBS = [2.4, 5, 7.6, 10.2, 23, 25.5, 28, 30.5].map((x) => [x, 58.4, 1.0 + 0.12 * Math.sin(x * 3)]); // in front of the porch: middle and radius
 export const lump = (x, y, a, b, c) => { const k = 1 + 0.07 * Math.sin(a * 9 + x) * Math.cos(b * 8 + y) + 0.05 * Math.sin(c * 13); return [a * k, b * k * 0.85, c * k]; }; // makes a round shrub at (x, y) uneven
 export const BENCH_DEEP = 1.33; // depth of the shoe bench
@@ -106,11 +106,12 @@ const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding 
 export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only one does.
-// The hinge is at the outer side of a row, but never beside a door. A single one has it at its rear or left side, or with `far` at the other, as on both sides of the corner over the garage. The front ones on the porch are hinged on the side away from the front door, so that open ones stand beside the chairs and leave the way to the door free.
+// The hinge is at the outer side of a row, but never beside a door. A single one has it at its rear or left side, or with `far` at the other, as on both sides of the corner over the garage.
 const opens = (w, units = [0]) => ({ ...w, opens: units });
+const awnings = (w) => ({ ...w, awnings: true }); // the small panes along the top tilt out, and those below are fixed
 export const hingedFar = (ops, o, i) => o.far ?? (o.units > 1 && i === o.units - 1 && !joined(ops, o).right);
 // Where the units of a window start and end, as fractions of its width. Those side by side are separate windows, with a post between each two inside, POST wide, so that each can have its own shade.
-export const PICTURE = [0, 0.31, 0.69, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows. Its sides are just wide enough to climb out of
+export const PICTURE = [0, 0.31, 0.69, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows.
 // The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
 export const POST = 0.17, joined = (ops, o) => { const meets = (p, q) => ops.find((n) => !n.slit && Math.abs(n[p] - o[q]) < 0.01); return { left: meets('b', 'a'), right: meets('a', 'b') }; };
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
@@ -178,7 +179,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [{ ...opens(picture(2.75, 10.42), [2]), far: false }, frontDoor(o.frontDoor, o.slimEntry, o.entryInside), { ...opens(picture(22.59, 30.17)), far: true }] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [awnings(picture(2.75, 10.42)), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), awnings(picture(22.59, 30.17))] },
   ];
 
   const int1 = [

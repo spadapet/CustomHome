@@ -501,9 +501,9 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 45 to 54 | 9'-0" | -1.9 | 6.1 |  |
-| 1W10 | front picture window | x 2.75 to 10.42 | 7'-8" | 0.25 | 8 | 3 side by side with a white post between; fixed |
+| 1W10 | front picture window | x 2.75 to 10.42 | 7'-8" | 0.25 | 8 | 3 side by side with a white post between; the top panes tilt open, those below are fixed |
 | 1W10 | front door | x 13.84 to 19.34 | 5'-6" | 0 | 8.45 | doors 6'-8" high, arched window above; style drawn |
-| 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 side by side with a white post between; fixed |
+| 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 side by side with a white post between; the top panes tilt open, those below are fixed |
 | 1i1 | open doorway | y 3.33 to 6 | 2'-8" | 0 | 8 |  |
 | 1i1 | open doorway | y 16.33 to 19 | 2'-8" | 0 | 8 |  |
 | 1i2 | small door for passing groceries through | x 46.59 to 49.59 | 3'-0" | 0 | 2.5 | hinge at the left end; opens toward the front |
@@ -562,12 +562,12 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
   Each of those has a bug screen on the inside, charcoal mesh in a slim frame in the inside color, which stays in place.
-  With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except the two in the corner over the garage, Bath 3's and the loft's, which swing away from each other. The two on the front porch are hinged on the side away from the front door.
+  With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except the two in the corner over the garage, Bath 3's and the loft's, which swing away from each other.
   In the dining room the outer two of the three in back crank open, and the one in each side wall is fixed.
   Of the pairs under the front gables, seen from the street, Bedroom 3's cranks open on the right and the other two on the left.
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
-  with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
+  with a bar across at 6.4 ft. The three above the bar are awnings, hinged along the top, that tilt out 45° with `windowsOpen`; the three below are fixed. The outer two of the office's side window are big enough to climb out of. The guest room has no window like that now.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
   under a brick header as drawn. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame of every window in it, the front ones too; windows in the dormers' stone or siding, and a front in siding, keep their casing. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
@@ -821,7 +821,7 @@ gables. There are no downspouts, as the owner asked, so where the water goes is 
   under a slim cap, and the porch's base has the same stone.
 - Under the front door is brick with a thin stone sill, 2" high, no board.
 - Two pairs of chairs with a small table between each pair, against the front wall: black metal frames with wood slats in the seat, back and arms, or another style (`porchChairs`). An electric heater like the back porch's is in
-  the ceiling over each pair, at (5, 54.4) and (27.95, 54.4). Both pairs are clear of where the front windows swing. Custom home has only the left pair.
+  the ceiling over each pair, at (5, 54.4) and (27.95, 54.4). Custom home has only the left pair.
 - Lanterns on the two middle columns and beside the garage doors, none between the garage doors. A smaller one at the back, in the middle of the brick between the patio door and the dining room.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door as drawn, and between the garage doors in "Custom home".
 - Shrubs at y 58.4 and x 2.4, 5, 7.6, 10.2, 23, 25.5, 28 and 30.5.
