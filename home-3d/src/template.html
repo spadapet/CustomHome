@@ -17,7 +17,7 @@ summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 14p
 summary svg{width:34px;height:34px;padding:5px;flex:none;border-radius:8px;background:#e4edf3;fill:none;stroke:var(--on);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 summary::after{content:"";width:8px;height:8px;margin:-4px 2px 0 0;flex:none;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 h2{font-size:16px;font-weight:600;margin:0;white-space:nowrap}.now{flex:1;min-width:0;text-align:right;font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#now-colors{display:flex;justify-content:flex-end}#now-colors i{width:15px;height:20px;border:solid #20262b40;border-width:1px 0}#now-colors i[hidden]{display:none}#now-colors i:first-child{border-left-width:1px;border-radius:4px 0 0 4px}#now-colors i:last-child{border-right-width:1px;border-radius:0 4px 4px 0}
+.chips{display:flex;justify-content:flex-end}.chips i{width:15px;height:20px;border:solid #20262b40;border-width:1px 0}.chips i[hidden]{display:none}.chips i:first-child{border-left-width:1px;border-radius:4px 0 0 4px}.chips i:last-child,.chips i:has(+[hidden]:last-child){border-right-width:1px;border-radius:0 4px 4px 0}.chips i:only-child{border-radius:4px}
 [open]>summary{position:sticky;top:0;z-index:1;background:var(--on);color:#fff;border-radius:10px 10px 0 0}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}[open]>summary .now{visibility:hidden}
 button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid #aab2b8;border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
 #home{text-decoration:none}button:hover,#home:hover{background:#eef2f5}button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
@@ -25,12 +25,12 @@ button,select,#home{font:inherit;color:inherit;background:#fff;border:1px solid 
 .wide{grid-column:1/-1}[data-reset]{display:block;margin-top:12px}
 #walkbar{position:fixed;left:0;right:0;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}#walkbar[hidden]{display:none}#walkbar>div{display:flex;gap:6px;pointer-events:auto}#walkbar>button{pointer-events:auto;padding:8px 18px;font-weight:600}#editbar{position:fixed;left:0;right:0;bottom:16px;z-index:2;display:flex;justify-content:center;pointer-events:none}#editbar[hidden]{display:none}#editbar>div{display:flex;gap:6px;pointer-events:auto}button:disabled{opacity:.5;cursor:default}#hint{margin:0 10px;padding:4px 12px;border-radius:6px;background:#ffffffe0;font-size:14px;text-align:center;transition:opacity .6s}#hint.gone{opacity:0}body:not(.closed) :is(#walkbar, #editbar){left:340px}
 .row{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}select{width:100%}
-.c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.c:last-child{padding-bottom:0}
+.c{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;align-items:start;margin:10px 0}
 .c input:disabled+label{opacity:.5}.c input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--on)}:is(.c, .field, .check) button{font-weight:400;padding:1px 8px;min-height:26px;font-size:13px}
 .field{display:block;margin:12px 0}.field>span{display:flex;justify-content:space-between;margin-bottom:4px}input[type=range]{width:100%;accent-color:var(--on)}
 .check{display:flex;gap:8px;align-items:center;margin:8px 0}.check button{margin-left:auto}.check input{width:16px;height:16px;accent-color:var(--on)}
-fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:10px 0;padding:0;border:0}fieldset .check{margin:4px 0}fieldset[hidden]{display:none}#dormerParts:not([hidden]){display:block;margin-top:16px}legend{padding:0;margin-bottom:2px;color:var(--soft)}
-.paint{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;margin:10px 0}.paint[hidden],.field[hidden],.check[hidden],option[hidden]{display:none}.paint>span,:is(#floorWidth, #hardware){grid-column:1/3}
+fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:10px 0;padding:0;border:0}fieldset .check{margin:4px 0}fieldset[hidden]{display:none}.part:not([hidden]){display:block;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}legend{padding:0;margin-bottom:2px;color:var(--soft)}.part>legend{float:left;width:100%;margin-bottom:6px;font-weight:600;color:var(--on)}.part>legend+*{clear:both}[data-rows]>:first-child{margin-top:0}[data-rows]>.part:first-child{padding-top:0;border-top:0}
+.paint{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:center;margin:10px 0}.paint[hidden],.field[hidden],.check[hidden],option[hidden]{display:none}.paint>span{grid-column:1/3}
 .paint i{display:block;width:28px;height:28px;border:1px solid #aab2b8;border-radius:5px}
 @supports(appearance:base-select){select,::picker(select){appearance:base-select}select{display:flex;justify-content:space-between;align-items:center}::picker(select){max-height:min(440px,60vh);margin:4px 0;padding:4px;border:1px solid #aab2b8;border-radius:6px;background:#fff;box-shadow:0 6px 20px #0003}
 option{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:4px}option:hover,option:focus{background:#e6edf2}option:checked{font-weight:600}option::checkmark{order:1;margin-left:auto}optgroup{font-size:13px;color:var(--soft)}option{font-size:15px;color:#20262b}option>i{width:36px;height:22px;flex:none}}
@@ -87,32 +87,42 @@ option span{display:flex;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 
   </div></details>
   <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--shingle)" d="M2 20L7 5h10l5 15z"/><path style="fill:var(--dormer)" d="M8 13h8v7H8z"/><path style="fill:var(--gable)" d="M6.5 13L12 7.5l5.5 5.5z"/><path style="fill:var(--frame)" d="M10.5 15h3v3h-3z"/></svg><h2>Roof</h2><span class="now" id="now-roof"></span></summary><div>
   <label class="field"><span>Maximum roof height <output id="maxOut"></output></span><input type="range" id="maxHeight" min="30" max="38" step="1" value="38"></label>
-  <fieldset id="dormerParts"><legend>Dormers</legend>
+  <div data-rows="roof"></div>
+  <fieldset id="dormerParts" class="part"><legend>Dormers</legend>
   <label class="field"><span>Dormer angle <output id="angleOut"></output></span><input type="range" id="dormerAngle" min="20" max="60" step="1" value="53"></label>
   <label class="check"><input type="checkbox" id="rightDormer">Right dormer at its own angle</label>
   <label class="field" id="rightRow" hidden><span>Right dormer angle <output id="rightOut"></output></span><input type="range" id="rightAngle" min="20" max="60" step="1" value="53"></label>
-  <div class="field"><span><label for="rightRoof">Right dormer roof</label><button data-look="rightRoof" aria-label="Show: Right dormer roof">Show</button></span><select id="rightRoof"></select></div>
+  <div class="field"><span><label for="rightRoof">Right dormer roof</label><button data-look="rightRoof" aria-label="Show: Right dormer roof">Show</button></span><select id="rightRoof" data-style></select></div>
   <div id="dormers"></div></fieldset>
   <button data-reset="roof" aria-label="Reset roof">Reset</button>
   </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3v5h-9V15M9.5 15h3v6h-3z"/></svg><h2>Colors</h2><span class="now" id="now-colors"></span></summary><div>
-  <div id="paints"></div>
-  <button data-reset="colors" aria-label="Reset colors">Reset</button>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><h2>Exterior</h2><span class="now chips"><i id="now-brick" style="background:var(--brick)"></i><i id="now-columns" style="background:var(--columns)"></i><i id="now-walk" style="background:var(--walk)"></i></span></summary><div>
+  <div data-rows="exterior"></div>
+  <button data-reset="exterior" aria-label="Reset exterior">Reset</button>
   </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg><h2>Floor tile</h2><span class="now" id="now-tile"></span></summary><div>
-  <div id="tiles"></div>
-  <button data-reset="tile" aria-label="Reset floor tile">Reset</button>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v17H5zM12 3v17M5 11.5h14M3 20h18"/></svg><h2>Windows</h2><span class="now chips"><i id="now-frame" style="background:var(--frame)"></i><i id="now-windowTrim" style="background:var(--windowTrim)"></i><i id="now-frameIn" style="background:var(--frameIn)"></i></span></summary><div>
+  <div data-rows="windows"></div>
+  <button data-reset="windows" aria-label="Reset windows">Reset</button>
   </div></details>
-  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><h2>Options</h2><span class="now" id="now-options"></span></summary><div>
-  <div class="field"><span><label for="fireplace">Living room fireplace</label><button data-look="fireplace" aria-label="Show: Living room fireplace">Show</button></span><select id="fireplace"></select></div>
-  <div class="field"><span><label for="seating">Living room seating</label><button data-look="seating" aria-label="Show: Living room seating">Show</button></span><select id="seating"></select></div>
-  <div class="field"><span><label for="chandelier">Dining room chandelier</label><button data-look="chandelier" aria-label="Show: Dining room chandelier">Show</button></span><select id="chandelier"></select></div>
-  <div class="field"><span><label for="officeDoor">Office doors</label><button data-look="officeDoor" aria-label="Show: Office doors">Show</button></span><select id="officeDoor"></select></div>
-  <div class="field"><span><label for="powderWindow">Powder room window</label><button data-look="powderWindow" aria-label="Show: Powder room window">Show</button></span><select id="powderWindow"></select></div>
-  <div class="field"><span><label for="porchChairs">Porch chairs</label><button data-look="porchChairs" aria-label="Show: Porch chairs">Show</button></span><select id="porchChairs"></select></div>
-  <div class="field"><span><label for="numberPlace">House number place</label><button data-look="numberPlace" aria-label="Show: House number">Show</button></span><select id="numberPlace"></select></div>
-  <div id="options"></div>
-  <button data-reset="options" aria-label="Reset options">Reset</button>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18M14.5 11.5v2"/></svg><h2>Doors</h2><span class="now chips"><i id="now-entry" style="background:var(--entry)"></i><i id="now-garage" style="background:var(--garage)"></i></span></summary><div>
+  <div data-rows="doors"></div>
+  <button data-reset="doors" aria-label="Reset doors">Reset</button>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM9.3 3v18M14.7 3v18M4 14h5.3M9.3 8h5.4M14.7 16H20"/></svg><h2>Flooring</h2><span class="now chips"><i id="now-floor" style="background:var(--floor)"></i></span></summary><div>
+  <div data-rows="flooring"></div>
+  <button data-reset="flooring" aria-label="Reset flooring">Reset</button>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM10 13V6a3 3 0 0 1 6 0v1.5"/></svg><h2>Kitchen</h2><span class="now chips"><i id="now-cabinets" style="background:var(--cabinets)"></i></span></summary><div>
+  <div data-rows="kitchen"></div>
+  <button data-reset="kitchen" aria-label="Reset kitchen">Reset</button>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10.5V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2.5M3 12.5a2 2 0 0 1 4 0V15h10v-2.5a2 2 0 0 1 4 0V18H3zM5 18v2M19 18v2"/></svg><h2>Rooms</h2><span class="now chips"><i id="now-walls" style="background:var(--walls)"></i><i id="now-builtins" style="background:var(--builtins)"></i></span></summary><div>
+  <div data-rows="rooms"></div>
+  <button data-reset="rooms" aria-label="Reset rooms">Reset</button>
+  </div></details>
+  <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM11 4v6M11 14v6M3 12h4M11 14h10"/></svg><h2>Layout</h2><span class="now" id="now-plan"></span></summary><div>
+  <div data-rows="plan"></div>
+  <button data-reset="plan" aria-label="Reset layout">Reset</button>
   </div></details>
 </aside>
 <script>/*BUNDLE*/</script>

@@ -764,7 +764,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 **Floors**
 
 - Golden oak in 7.5" boards, running from front to back, on both floors. The powder room too.
-- Tile is light gray 12" squares. The Floor tile section of the panel changes it everywhere or in one room.
+- Tile is light gray 12" squares. The Flooring section of the panel changes it everywhere or in one room.
 - Tile on the first floor (x1, y1, x2, y2): guest bath 20, 29.25, 32, 34.25; the whole mud room.
 - Tile on the second floor: master bath with its linen closet 17.34, 0.91, 27.67, 17.5; Bath 2 50.08, 11.07, 55.08, 20.57; Bath 4
   0.92, 31.66, 10.42, 36.67; Bath 3 22.5, 32.66, 32, 37.67; laundry 37.5, 25.25, 49.67, 32.25; mechanical room 50.08, 28.25,
@@ -2161,7 +2161,11 @@ and no notes, help text or badges.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.
 - **Lighting:** a lighting test that turns off the sun and sky and shows one floor from above, or all of them from outside and on a walk, by their own lamps only. Checkboxes for each
   room and each kind of light (wall, table, hanging, under cabinets, step, canned, floodlights), buttons for all rooms and no rooms, and how many lights of each kind the chosen rooms have on each floor. The fire is off in it.
-- **Roof, Colors, Floor tile, Options:** the sliders, styles and switches in this file. The dormers are in Roof. Each option has a Show button that moves the camera to it.
+- **The house:** the sliders, styles, colors and switches in this file, by the part of the house they change, each section with a Reset button. Most choices have a Show button that moves the camera to them.
+  - **Roof:** height, roofing and its color, trim and gutters, no dormers, the dormers. **Exterior:** walls and their color, outside lights, house number, deck; the porch's columns, paving, chairs, level and walkway.
+  - **Windows:** colors, grids, frosting, outside trim, and the windows that can change. **Doors:** front door, garage doors and side door, inside doors and handles.
+  - **Flooring:** hardwood color and board width, and the tile, everywhere or by room. **Kitchen:** cabinets, hardware, sink, wall lamps.
+  - **Rooms:** wall and built-in colors, living room, dining room. **Layout:** the switches that move walls inside.
 - **Walk around:** first person first, third person as a choice, keyboard or Xbox controller. Doors open by themselves. A click opens a cabinet or drawer, here and in the 3D view. One button uses what a white dot
   marks: appliances, seats, beds, sinks, fire, broom. The person is bald with a short beard shadow, a Visual Studio T-shirt and jeans.
   Furniture has small hit boxes, so nobody gets stuck.

@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const src = path.resolve(__dirname, '..', 'home-3d', 'src');
@@ -103,4 +104,16 @@ test('What the page always opens with is not saved, shared or taken from older c
   first.state.level = '1'; first.settings.save(); assert.deepEqual(JSON.parse(stored.get('home3d-2')), { deck: true });
   assert.deepEqual(visit(first.settings.link() + '&level=1').state, { deck: true, level: 'all' });
   assert.deepEqual(first.settings.write(['level']), ['level'], 'Reset leaves it alone');
+});
+
+// The model needs its own packages: npm install in home-3d/src.
+const needsModel = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
+test('Every choice for the house is in one place in the panel', needsModel, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [{ PANEL, placeOf, rowsOf }, { defaults }, { COLORS }] = await Promise.all(['panel.js', 'house.js', 'colors.js'].map(load));
+  const elsewhere = ['dormer', 'rightRoof', 'doors', 'windowsOpen', 'appliances', 'christmas']; // in the markup of Roof, View and Lighting
+  const choices = [...Object.keys(defaults()).filter(id => !elsewhere.includes(id)).map(id => `options.${id}`), ...Object.keys(COLORS).map(id => `colors.${id}`), 'floorWidth'];
+  assert.deepEqual(Object.keys(PANEL).flatMap(rowsOf).map(placeOf).sort(), choices.sort());
+  const markup = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
+  for (const section of Object.keys(PANEL)) for (const kind of ['rows', 'reset']) assert.equal(markup.split(`data-${kind}="${section}"`).length, 2, `${kind} of ${section}`);
 });

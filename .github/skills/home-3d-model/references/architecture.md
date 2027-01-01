@@ -417,7 +417,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   compared with the house as drawn, and still are.
 - To change the opening house, take the owner's share link, or the design he saved in his browser (`home3d-designs`, with the furniture in `home3d-2`), and update "Custom home" and the layout. Leave
   out the floor and open doors he was looking at.
-- The Design list covers Roof, Colors, Floor tile and Options (`HOUSE` in `main.js`), not View
+- The Design list covers the sections in `PANEL` in `panel.js`, Roof to Layout (`HOUSE` in `main.js`), not View
   or Lighting. The owner's own designs are full copies in `home3d-designs`, listed under
   My designs in that browser only. Those he asked to keep for everyone are full copies in
   `SAVED` in `designs.js`, listed first, under Saved designs. The last

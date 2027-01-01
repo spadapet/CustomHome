@@ -32,7 +32,7 @@ Read what the task needs:
   reference or `design-context.md` for them unless asked.
 - No explanatory notes, help text or badges in the page. Say it in the reply.
 - Options are simple, with short labels. A new look is a dropdown with many
-  choices; a new color choice goes in Colors.
+  choices. Put it in the panel section of the part of the house it changes.
 - Everything must update as fast as possible.
 - A picture from the owner is a design to match, so compare your result to it.
 - Newest request wins. Decide small details yourself and report what you chose.
@@ -156,6 +156,7 @@ commit so the next session starts with the truth.
 | `builder.js` | Collects shapes into meshes, section by section |
 | `materials.js`, `colors.js`, `art.js` | Materials and drawn textures; color lists; canvas and random number helpers |
 | `main.js`, `template.html` | State, camera, panel behavior; panel markup and styles |
+| `panel.js` | Which section and group of the side panel each choice is in |
 | `settings.js` | Saves the panel's choices between visits and in shared links; reads and sets groups of them |
 | `designs.js` | The ready-made designs in the Design list |
 
@@ -178,7 +179,7 @@ commit so the next session starts with the truth.
 ## Recipes
 
 - **On/off option:** add it to `OPTIONS` in `plan.js`. `main.js` makes the
-  checkbox and its Show button from that list, so add no markup. Read `o.id`
+  checkbox and its Show button from that list, where `PANEL` in `panel.js` says, so add its id there and no markup. Read `o.id`
   where it is drawn and include it in that section's inputs. If it moves walls, change `buildPlan`.
 - **Checkbox in View:** add an `id` checkbox beside `doors` in
   `template.html`, a default in `state.options`, and the id to the line for
@@ -186,9 +187,10 @@ commit so the next session starts with the truth.
   `o.id` only to the sections it changes, and list it in their inputs; that is
   what keeps the redraw small. Checkboxes that only show or hide something, such
   as Labels and Furniture, set `state` and call `refresh()` instead.
-- **Panel section:** copy a `<details>` block in `template.html`, then set its
-  `now-…` summary text in `refresh()` or `rebuild()`. Give it a `data-reset` button.
-- **Any new control:** list its place in `state` under its section in `settings` in
+- **Panel section:** the house's choices are in `PANEL` in `panel.js`, by section and group; `settings`, the Reset buttons and the designs follow it. A new dropdown of styles
+  also gets a line in `STYLE_ROWS` in `main.js`. For a new section copy a `<details>` block in `template.html` with its `data-rows` and `data-reset`, and give its summary color
+  chips or a `now-…` text set in `refresh()`. Don't add a catch-all section.
+- **Any new control:** put it in `PANEL`, or, in View, Lighting and the sliders, list its place in `state` under its section in `settings` in
   `main.js`, so it is saved between visits, reset with the section and, outside View,
   part of every design. `control(path)` must find it. Consider using it in
   some of the ready-made designs, with a field in `settings()` in `designs.js`.
@@ -200,7 +202,7 @@ commit so the next session starts with the truth.
 - **Color:** add a paint to `PAINTS` or a wood to `WOODS` in `colors.js`, and every
   color dropdown gets it. A color for one material goes in that list's `special` group; a
   list's own shade of a shared color goes in its `paint` or `wood`. The first entry in a
-  list is the default. A new list uses `full()`, and needs a row in `PAINTS` in `main.js`
+  list is the default. A new list uses `full()`, and needs a row in `PAINTS` in `main.js`, a place in `PANEL`
   and handling in `M.paint`. Its key becomes the dropdown's `id`, so it can't match an
   `id` in `template.html`.
 - **Lamp or canned light:** `F.sconce(spot(...), 0, z)` in `wall lights` or `wall lights 2` in `rooms.js`, or a point in `CANS` or `cans2` in `lighting.js`. Any other new lamp calls
