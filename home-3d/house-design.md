@@ -488,7 +488,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N1 | window | y 3.47 to 6.47 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 16.38 to 19.38 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 1.67 | 8 | 1 unit; cranks open: 1; lower half frosted |
-| 1N1 | front picture window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 side by side with a white post between; fixed |
+| 1N1 | window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | glass door, outside | x 11.17 to 14.17 | 3'-0" | 0 | 8 | hinge at the right end |
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
@@ -562,8 +562,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
   Each of those has a bug screen on the inside, charcoal mesh in a slim frame in the inside color, which stays in place.
   With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except Bath 3's, beside the deck.
-- Frames are dark bronze. Front picture windows are three side by side, split at 28% and 71% of the width,
-  with a bar across at 6.4 ft.
+- Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
+  with a bar across at 6.4 ft. Only the outer two below the bar crank open. They and the outer two of the office's side window are big enough to climb out of.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
   under a brick header as drawn. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame of every window in it, the front ones too; windows in the dormers' stone or siding, and a front in siding, keep their casing. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
@@ -2161,6 +2161,7 @@ For the architect, engineer, builder or city:
 - Steam shower: waterproofing, vapor barrier, generator size, 240 V, water and drain.
 - The right hose bib's pipe runs through the garage.
 - Window sizes that Andersen's 100 Series may not offer (some crank windows are over 3 ft wide or 6 ft tall).
+- Egress: whether the basement's 2 ft wide crank windows open wide enough. By Andersen's 100 Series chart they leave about 16" clear, and the code asks for 20".
 - Places of the electric and gas meters.
 - Where the drawings disagree, for the architect to settle: the side views draw shingles where the front view and the floor plan show the
   garage's and front porch's roofs with square ends; some window and garage door positions differ between plan and elevation; the
@@ -2183,7 +2184,7 @@ such as `1228-1`, so give each set the date of its drawings; plain numbers belon
 | 1 | Should the drawings mention plumbing for a future kitchen or bar in the rec room, by the stairs? | Nothing there |
 | 2 | On the south elevation, the low roof beside Bedroom 2 still starts where its wall was before the room got 1 ft deeper | Yes, that roof starts at the new wall |
 | 3 | Another, lower stair window, or this one moved down for the landing | Moved down in Custom home (`stairWindow`). As drawn in the house as drawn |
-| 4 | Should the office's side window have the row of small panes on top, or match the window to its left? | As drawn, with them |
+| 4 | Should the office's side window have the row of small panes on top, or match the window to its left? | It matches, without them, so that its outer two are big enough for egress |
 | 5 | The guest closet back to the first blueprint's layout, because the space in front of the closet shelves is small | On in Custom home, which the page opens with: `guestSplit` is the first layout. Off in the house as drawn |
 | 6 | Bedroom 5's closet wall moved 1 ft into the bedroom, for more room to walk in the closet | As drawn. The closet is 3'-8" deep |
 | 7 | The master bedroom's rear windows taller, like the ones on the floor below | As drawn. Their sill is 3'-2" above the floor; the ones below start at 1'-8" |

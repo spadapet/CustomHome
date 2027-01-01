@@ -110,7 +110,7 @@ export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries betwe
 const opens = (w, units = [0]) => ({ ...w, opens: units });
 export const hingedFar = (ops, o, i) => !!o.far || (o.units > 1 && i === o.units - 1 && !joined(ops, o).right);
 // Where the units of a window start and end, as fractions of its width. Those side by side are separate windows, with a post between each two inside, POST wide, so that each can have its own shade.
-export const PICTURE = [0, 0.28, 0.71, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows
+export const PICTURE = [0, 0.31, 0.69, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows. Its sides are just wide enough to climb out of
 // The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
 export const POST = 0.17, joined = (ops, o) => { const meets = (p, q) => ops.find((n) => !n.slit && Math.abs(n[p] - o[q]) < 0.01); return { left: meets('b', 'a'), right: meets('a', 'b') }; };
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
@@ -169,7 +169,7 @@ export function buildPlan(o) {
      patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), powder(o), picture(40.67, 48.33, { s: 3.25 })] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), powder(o), opens(win(40.67, 48.33, 3, 3.25), SIDES)] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [wide, patioDoor] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },
@@ -178,7 +178,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [picture(2.75, 10.42), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), picture(22.59, 30.17)] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [opens(picture(2.75, 10.42), SIDES), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), opens(picture(22.59, 30.17), SIDES)] },
   ];
 
   const int1 = [

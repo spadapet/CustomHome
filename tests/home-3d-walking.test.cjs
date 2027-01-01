@@ -241,6 +241,19 @@ test('every window with a crank has a screen inside that stays in place, and no 
   }
 });
 
+test('the office and the guest room each have windows that open wide enough to climb out of', options, async () => {
+  const { buildPlan, defaults, unitsOf } = { ...await import(pathToFileURL(path.join(src, 'plan.js')).href), ...await import(pathToFileURL(path.join(src, 'house.js')).href) };
+  const house = fs.readFileSync(path.join(src, 'house.js'), 'utf8'), bar = Number(house.match(/PICTURE_BAR = ([\d.]+)/)[1]), { ext1 } = buildPlan(defaults());
+  const big = [ext1[0].ops.at(-1), ...ext1.at(-1).ops.filter(o => o.kind === 'picture')]; assert.equal(big.length, 3);
+  for (const o of big) {
+    assert.deepEqual(o.opens, [0, 2]); assert.ok(o.s * 12 <= 44);
+    for (const i of o.opens) { // Andersen's 100 Series casement: clear opening in inches, with the widest hinge
+      const k = unitsOf(o), wide = (o.b - o.a) * (k[i + 1] - k[i]) * 12 - 7.79, tall = ((o.kind === 'picture' ? bar : o.h) - o.s) * 12 - 5.694;
+      assert.ok(wide >= 20 && tall >= 24 && wide * tall / 144 >= 5.7, `${o.a} #${i}: ${wide} by ${tall}`);
+    }
+  }
+});
+
 test('"Doors open" opens one office door flat against the wall, clear of the desk, and leaves the one by the elliptical closed', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js')]);

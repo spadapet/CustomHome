@@ -152,26 +152,29 @@ function exterior(B, group, w, base, z1, z2) {
     const k = isWin ? unitsOf(o) : []; for (const e of k.slice(1, -1)) { const m = a + (b - a) * e; put('casing', m - POST / 2, m + POST / 2, -STUD - 1 / 16, -inner, s, h); }
     for (const i of o.opens ?? []) crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner);
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
+    // Draws unit `i`, from `p` to `q` and `r` to `u`. Cranked open, its sash stands straight out and an edge of the frame stays.
+    const sash = (i, p, q, r, u, unit) => {
+      if (!o.opens?.includes(i)) return unit(0);
+      screen(p, q, r, u);
+      if (!B.airing) return unit(0);
+      const e = LIP, far = hingedFar(ops, o, i), pin = far ? q - e : p + e, turn = far ? -1 : 1, edge = w.f + out * 0.02;
+      frame(p, p + e, -inner, 0.02, r, u); frame(q - e, q, -inner, 0.02, r, u); frame(p + e, q - e, -inner, 0.02, u - e, u); frame(p + e, q - e, -inner, 0.02, r, r + e);
+      along === 'x' ? B.swing([pin, edge], [turn, 0], [0, out], 90, () => unit(e)) : B.swing([edge, pin], [0, turn], [out, 0], 90, () => unit(e));
+    };
     if (o.kind === 'picture') {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
       for (let i = 0; i < 3; i++) {
-        lite(x[i], x[i + 1], s, z); lite(x[i], x[i + 1], z, h);
-        bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]);
+        lite(x[i], x[i + 1], z, h);
+        sash(i, x[i], x[i + 1], s, z, (e) => { lite(x[i], x[i + 1], s, z, e); bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]); });
       }
     } else if (isWin) {
       const n = o.units, uw = (b - a) / n;
       for (let i = 0; i < n; i++) {
-        const p = a + i * uw, q = p + uw, unit = (e) => {
+        const p = a + i * uw, q = p + uw;
+        sash(i, p, q, s, h, (e) => {
           lite(p, q, s, h, e);
           if (B.grids && base >= 0 && s - base < HIGH) grid(p + f, q - f, s + f, h - f); else if (plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
-        };
-        if (!o.opens?.includes(i)) { unit(0); continue; }
-        screen(p, q, s, h);
-        if (!B.airing) { unit(0); continue; }
-        // Cranked open: the sash stands straight out and an edge of the frame stays.
-        const e = LIP, far = hingedFar(ops, o, i), pin = far ? q - e : p + e, turn = far ? -1 : 1, edge = w.f + out * 0.02;
-        frame(p, p + e, -inner, 0.02, s, h); frame(q - e, q, -inner, 0.02, s, h); frame(p + e, q - e, -inner, 0.02, h - e, h); frame(p + e, q - e, -inner, 0.02, s, s + e);
-        along === 'x' ? B.swing([pin, edge], [turn, 0], [0, out], 90, () => unit(e)) : B.swing([edge, pin], [0, turn], [out, 0], 90, () => unit(e));
+        });
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
     else if (o.kind === 'slabDoor') {
