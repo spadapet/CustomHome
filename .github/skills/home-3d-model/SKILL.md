@@ -98,7 +98,7 @@ commit so the next session starts with the truth.
 | `lighting.js` | The lighting test: rooms and kinds of light, the 4" canned lights, how strong each lamp is, its light and shadows |
 | `housenumber.js` | House number, its digits and the places it can go |
 | `cameras.js` | Security cameras: their places, aims and shape |
-| `hosebibs.js` | The three hose bibs, with their hoses and racks |
+| `hosebibs.js` | The three hose bibs |
 | `meters.js` | Gas and electric meters |
 | `fence.js` | Fence, its gates, and the garbage cans |
 | `firewood.js` | Firewood rack behind the garage side's gate |

@@ -199,9 +199,9 @@ anything under "Removed or rejected".
   electric companies have to approve the places.
 - **Hose bibs:** three, asked for by the owner: on the right wall just outside the gate, so the cars can be washed; on the left wall between the gate and the electric meter; and on
   the dining room's side wall, next to the walkway, for the vegetable garden, the patio and the back. The owner asked for the first two places. The right one was first beside the garage doors, but he did not want a
-  hose seen from the street, and then behind the gate, which was too far from the cars. Keep it on the side wall near the gate, away from the front corner. The left one is between the gate and the gas meter. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
-  needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Each has a green hose in loops on a metal wall rack, joined to it, as the owner asked: to the side of the right and
-  left ones, and right above the garden one, because an air conditioner is beside it.
+  hose seen from the street, and then behind the gate, which was too far from the cars. Keep it on the side wall near the gate, away from the front corner. The left one is between the gate and the gas meter, under the library's window, 4 1/2 ft from the fence; the owner had it moved away from the gate. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
+  needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Green hoses on wall racks hung at all three at first;
+  the owner had them removed, so do not bring them back.
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with
   its bottom 44" above the porch. Kind, size and side were chosen here.
 - **House number:** the owner asked for an option for where to put it: eight places, or None, above the front

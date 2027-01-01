@@ -894,7 +894,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 | Firewood rack | 8'-2" x 1'-6", 4'-3" high |
 | Porch columns, middles | x 1, 12.58, 20.58, 31.92 |
 | Hose bib, right | 56, 33.7, -0.4 |
-| Hose bib, left | 0, 39.5, -0.4 |
+| Hose bib, left | 0, 43, -0.4 |
 | Hose bib, garden | 31.01, -4.45, -0.4 |
 
 <!-- /data -->
@@ -915,7 +915,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - **Window wells:** Bedroom 5's at the right wall, y 2.56 to 7.97, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The three
   high short windows on the left have none: they are in the stone base above the pavers, 10 1/2" tall.
 - **Meters** on the left wall: electric at y 49.4, 3'-6" up; gas at y 45.
-- **Hose bibs** 19" above the grass, each with a green hose on a rack: right wall at y 33.7, left wall at y 39.5, and the dining bump-out's right side.
+- **Hose bibs** 19" above the grass, without hoses: right wall at y 33.7, left wall at y 43 under the library's window, and the dining bump-out's right side.
 - **Cans:** garbage, recycling and yard waste, in this order from the garage's side door toward the rear.
 - **Firewood rack** at the right fence, behind the gate.
 - **Ball locker** at the rear right corner of the house, between the corner and the window well: cedar, with a roof and a front of elastic cords.
