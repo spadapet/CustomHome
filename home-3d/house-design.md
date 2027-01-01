@@ -494,8 +494,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; fixed |
 | 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
-| 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 1 |
-| 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 1 |
+| 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
+| 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
 | 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
@@ -561,7 +561,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
   Each of those has a bug screen on the inside, charcoal mesh in a slim frame in the inside color, which stays in place.
-  With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except Bath 3's, beside the deck.
+  With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door and over the two kitchen sinks, and at the rear or left side of a single one, except Bath 3's, beside the deck.
+  Over each sink the left one is fixed, and the right one is hinged in the middle and swings to the left, seen from the sink.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar the outer two of the guest room's crank open, and only the right one of the office's, away from the porch chairs. They and the outer two of the office's side window are big enough to climb out of.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
