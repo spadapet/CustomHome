@@ -1,6 +1,6 @@
 import { BRICK, CEIL, FLOOR2, GRADE, PLATE2, joined } from './plan.js';
 
-// Styles by group, for the windows and doors in the brick on the sides and back. The front ones have a plain casing instead, as on the elevation, which `none` takes off where there is brick around it.
+// Styles by group, for every window in the brick and the doors on the sides and back. The windows in the front gables have trim of their own (`dormers.js`).
 export const WINDOW_TRIMS = {
   Brick: [
     ['none', 'Plain brick wall, no trim'], ['soldier', 'Upright bricks'], ['edge', 'One row of bricks on edge'], ['double', 'Two rows of bricks on edge'], ['fan', 'Fanned bricks'], ['arch', 'Low brick arch'], ['stepped', 'Upright bricks with a stepped cap'], ['frame', 'Bricks all around'],
@@ -19,8 +19,8 @@ export const allBrick = (style) => GROUP[style] === 'Brick'; // then the color c
 const SUITS = { 'Brick and stone': 'Limestone', Stone: 'Limestone', 'Painted trim': 'Same as roof trim', Timber: 'Natural cedar', Metal: 'Black' };
 export const trimColor = (style) => SUITS[GROUP[style]]; // the "Suits the style" color, or none for the house brick
 
-// True for an opening on the front of the house, which is framed by its own casing.
-export const isCased = (w, o) => o.plain || (w.side === 'E' || w.side === 'W') && ['picture', 'entry', 'garage'].includes(o.kind);
+// True for an opening that is framed by its own casing: the windows in the front gables, the front door and the garage doors.
+export const isCased = (w, o) => (w.skin ?? 'brick') !== 'brick' || ['entry', 'garage'].includes(o.kind);
 
 // Everything stays within 0.3 ft to each side, 0.62 above and 0.26 below an opening. The patio door, porch roof and low roofs leave no more.
 const SIDE = 0.3, HEAD = 0.62, FOOT = 0.26, COURSE = 5.33 / 24, JOINT = 0.013;
@@ -30,7 +30,7 @@ const cut = (pts, u, s) => pts.flatMap((p, i) => { const q = pts[(i + 1) % pts.l
 
 function opening(B, group, w, o, base, [low, high], style) {
   const alongX = w.side === 'E' || w.side === 'W', out = w.side === 'W' || w.side === 'S' ? 1 : -1, flip = w.side === 'E' || w.side === 'S', face = w.f + out * BRICK;
-  const { a, b } = o, s = o.s + base, h = o.h + base, mid = (a + b) / 2, isWin = o.kind === 'window', IN = -BRICK, { left, right } = joined(w.ops, o), beside = (n) => n.s + base - FOOT;
+  const { a, b } = o, s = o.s + base, h = o.h + base, mid = (a + b) / 2, isWin = o.kind === 'window' || o.kind === 'picture', IN = -BRICK, { left, right } = joined(w.ops, o), beside = (n) => n.s + base - FOOT;
   // `u` runs along the wall, `d` out from the face of the brick. A window that carries on into the other floor's wall is cut where the floors meet.
   // Beside an opening that touches this one, nothing goes past the line between them, so a sill can't stop the patio door.
   const box = (mat, u1, u2, d1, d2, z1, z2) => {
@@ -113,6 +113,6 @@ function opening(B, group, w, o, base, [low, high], style) {
 
 export function windowTrims(B, P, style) {
   for (const [n, walls, base, range] of [[1, P.ext1, 0, () => [GRADE, CEIL]], [2, P.ext2, FLOOR2, (w) => [w.bottom ?? CEIL, PLATE2]]]) {
-    B.section(`window trim ${n}`, [walls, style], () => { for (const w of walls) if ((w.skin ?? 'brick') === 'brick') for (const o of w.ops) if (!isCased(w, o)) opening(B, `f${n}`, w, o, base, range(w), style); });
+    B.section(`window trim ${n}`, [walls, style], () => { for (const w of walls) for (const o of w.ops) if (!isCased(w, o)) opening(B, `f${n}`, w, o, base, range(w), style); });
   }
 }

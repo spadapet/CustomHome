@@ -130,7 +130,7 @@ function exterior(B, group, w, base, z1, z2) {
   for (const o of ops) {
     if (o.slit) continue;
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
-    const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
+    const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22;
     const lite = (p, q, r, u, e = 0) => { // `e` leaves out the outer part of the frame
       for (const [i, j, z, y] of [[p + e, p + f, r + e, u - e], [q - f, q - e, r + e, u - e], [p + f, q - f, u - f, u - e], [p + f, q - f, r + e, r + f]]) frame(i, j, -inner, 0.02, z, y);
       const { part = 0, look } = o.frosted ?? {}, clear = r + f + (u - r - 2 * f) * part; if (part) frost(p + f, q - f, r + f, clear, u - f, look);
@@ -141,8 +141,8 @@ function exterior(B, group, w, base, z1, z2) {
       for (const [i, j, z, y] of [[p + LIP, p + f, r + LIP, u - LIP], [q - f, q - LIP, r + LIP, u - LIP], [p + f, q - f, u - f, u - LIP], [p + f, q - f, r + LIP, r + f]]) put('frameIn', i, j, -inner - 0.012, -inner, z, y);
       put('bugScreen', p + f, q - f, -inner - 0.006, -inner, r + f, u - f);
     };
-    // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others. Without trim, the brick runs right up to the windows here too.
-    if (plain && o.kind !== 'entry' && !(B.untrimmed && skin === 'brick' && isWin)) {
+    // The gables' windows and the garage doors are simply cased, as on the elevation. `windowtrim.js` draws around the others.
+    if (isCased(w, o) && o.kind !== 'entry') {
       const tr = skin === 'brick' ? 0.05 : 0.06, c = 0.2, mat = o.kind === 'garage' ? (B.sided ? 'dormerTrim' : 'trim') : 'frame';
       const k = isWin ? 0.03 : 0, y = isWin ? 0 : t - 0.02; // window casings also line the opening
       put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);
@@ -173,7 +173,7 @@ function exterior(B, group, w, base, z1, z2) {
         const p = a + i * uw, q = p + uw;
         sash(i, p, q, s, h, (e) => {
           lite(p, q, s, h, e);
-          if (B.grids && base >= 0 && s - base < HIGH) grid(p + f, q - f, s + f, h - f); else if (plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
+          if (B.grids && base >= 0 && s - base < HIGH) grid(p + f, q - f, s + f, h - f); else if (o.plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
         });
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
@@ -390,10 +390,10 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1]; fitRooms(P);
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.untrimmed = !B.sided && o.windowTrim === 'none'; B.grids = o.grids; B.airing = o.windowsOpen; B.start();
-    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.untrimmed, B.airing], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.airing = o.windowsOpen; B.start();
+    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.airing], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0, B.airing], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, w.top ?? CEIL0)); P.int0.forEach((w) => (w[0] === 'x' && w[1] === 26.41 ? middleWall(B, w) : interior(B, 'f0', w, FLOOR0))); });
-    B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.untrimmed, B.airing], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
+    B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.airing], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech, P.guestBath, P.longMud], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));

@@ -114,7 +114,7 @@ commit so the next session starts with the truth.
 | `hall.js` | Front hall's two-tier light, also used in other rooms |
 | `columns.js` | Porch column styles |
 | `stonework.js` | Raised stones on the stone columns, porch base and number post |
-| `windowtrim.js` | Trim around the windows and doors in the brick on the sides and back |
+| `windowtrim.js` | Trim around the windows in the brick, and the doors on the sides and back |
 | `dormers.js`, `siding.js` | Dormer styles, trim and complete looks; siding pictures |
 | `baseboards.js` | Baseboards, traced from the walls |
 | `kitchen.js`, `cabinets.js`, `hardware.js` | Main kitchen; Shaker fronts; pulls and knobs |

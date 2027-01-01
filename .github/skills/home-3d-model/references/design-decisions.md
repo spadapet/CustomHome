@@ -176,9 +176,9 @@ anything under "Removed or rejected".
   style" gives timber styles cedar, modern ones black and others the roof trim
   color. Brick follows the house and stone follows the walkway, so the color
   choice changes only painted or wood parts.
-- **Outside window trim:** 34 styles in six groups, for windows and doors on the sides
-  and back. Default is a stone sill under a brick header, as drawn; Custom home has "Plain brick wall, no trim",
-  since the owner wanted none around windows that have brick around them. That also takes the dark casing of the architect's elevation off the front windows in brick, which every other style keeps, and leaves the trim in the dormers' stone alone. Brick follows the house
+- **Outside window trim:** 34 styles in six groups, for every window in the brick, and the doors on the sides
+  and back. The front windows had the dark casing of the architect's elevation until the owner asked for all outside windows to follow the setting. Those in the front gables have their own, "Window trim" under Dormers, which the designs choose to suit the gables' walls. Default is a stone sill under a brick header, as drawn; Custom home has "Plain brick wall, no trim",
+  since the owner wanted none around windows that have brick around them.  Brick follows the house
   unless a color is chosen, and with stone parts the color changes only the stone.
 - **Living room window and patio door:** they touch, and the owner saw the window's trim hanging over the door. One slim white post now stands between them inside, over the window's frame and none of the door. Outside, trim and sills stop at the line between them, so the sill can't stop the door.
 - **Wide windows:** the owner wants each to be separate small windows that stand together, so that each has its own smaller shade: first the three beside that door, then every wide one in the house. They were drawn that way, but only their dark frames met, so they looked like one. A white post like the one at the door now stands between each two inside, in the big front ones too. Outside, their frames still meet.

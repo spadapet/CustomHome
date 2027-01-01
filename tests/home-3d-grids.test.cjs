@@ -73,6 +73,22 @@ test('Only the lower half of the master bath window is frosted, as drawn or tall
   }
 });
 
+test('Every window in the brick gets the outside trim, on the front too, and those in the gables only without dormers', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  for (const more of [{}, { noDormers: true }, { siding: 'lap' }]) for (const windowTrim of ['surround', 'none']) {
+    house.update({ ...defaults(), ...more, windowTrim }, 45, 38); let front = 0;
+    for (const [n, list, base] of [[1, house.plan.ext1, 0], [2, house.plan.ext2, 10.27]]) {
+      const points = house.groups[`f${n}`].children.filter(m => m.name.startsWith(`window trim ${n}`)).flatMap(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i) - base]); });
+      for (const { side, f, skin, ops } of list) for (const o of ops) if (['window', 'picture'].includes(o.kind)) {
+        const near = points.some(([x, y, z]) => { const [u, v] = 'EW'.includes(side) ? [x, y] : [y, x]; return u > o.a - 0.4 && u < o.b + 0.4 && Math.abs(v - f) < 0.7 && z > 7.9 && z < 8.7; });
+        if (o.h === 8) assert.equal(near, windowTrim !== 'none' && !skin, `${side} ${o.a} on floor ${n}, ${windowTrim}`); front += side === 'W' && near;
+      }
+    }
+    assert.equal(front, windowTrim === 'none' ? 0 : more.noDormers ? 8 : 5);
+  }
+});
+
 test('The closet window above the front door is clear, or frosted up to its top row of panes', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

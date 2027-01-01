@@ -570,8 +570,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
-- Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
-  under a brick header as drawn. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame of every window in it, the front ones too; windows in the dormers' stone or siding, and a front in siding, keep their casing. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
+- Outside, every window in the brick gets the chosen window trim, on the front too, and so do the doors on the sides and back. As drawn that is a stone sill. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame. The windows in the front gables keep a dark casing, inside the trim chosen for the dormers, unless `noDormers` puts them in brick. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
@@ -1726,7 +1725,7 @@ Other products the owner chose or that the sizes come from:
 
 <!-- /data -->
 
-**Outside window trim** (`windowTrim`), on the sides and back
+**Outside window trim** (`windowTrim`), on every window outside the front gables and on the side and back doors
 
 <!-- data:windowTrims -->
 
