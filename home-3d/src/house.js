@@ -135,8 +135,8 @@ function exterior(B, group, w, base, z1, z2) {
       const { part = 0, look } = o.frosted ?? {}, clear = r + f + (u - r - 2 * f) * part; if (part) frost(p + f, q - f, r + f, clear, u - f, look);
       if (part < 1) put('glass', p + f, q - f, -0.13, -0.08, clear, u - f);
     };
-    // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others.
-    if (plain && o.kind !== 'entry') {
+    // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others. Without trim, the brick runs right up to the windows here too.
+    if (plain && o.kind !== 'entry' && !(B.untrimmed && skin === 'brick' && isWin)) {
       const tr = skin === 'brick' ? 0.05 : 0.06, c = 0.2, mat = o.kind === 'garage' ? (B.sided ? 'dormerTrim' : 'trim') : 'frame';
       const k = isWin ? 0.03 : 0, y = isWin ? 0 : t - 0.02; // window casings also line the opening
       put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);
@@ -372,10 +372,10 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1]; fitRooms(P);
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.start();
-    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.untrimmed = !B.sided && o.windowTrim === 'none'; B.grids = o.grids; B.start();
+    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.untrimmed], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, w.top ?? CEIL0)); P.int0.forEach((w) => (w[0] === 'x' && w[1] === 26.41 ? middleWall(B, w) : interior(B, 'f0', w, FLOOR0))); });
-    B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
+    B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.untrimmed], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech, P.guestBath, P.longMud], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));

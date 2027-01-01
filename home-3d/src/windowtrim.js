@@ -1,6 +1,6 @@
 import { BRICK, CEIL, FLOOR2, GRADE, PLATE2, joined } from './plan.js';
 
-// Styles by group, for the windows and doors in the brick on the sides and back. The front ones have only their frames, as on the elevation.
+// Styles by group, for the windows and doors in the brick on the sides and back. The front ones have a plain casing instead, as on the elevation, which `none` takes off where there is brick around it.
 export const WINDOW_TRIMS = {
   Brick: [
     ['none', 'Plain brick wall, no trim'], ['soldier', 'Upright bricks'], ['edge', 'One row of bricks on edge'], ['double', 'Two rows of bricks on edge'], ['fan', 'Fanned bricks'], ['arch', 'Low brick arch'], ['stepped', 'Upright bricks with a stepped cap'], ['frame', 'Bricks all around'],
