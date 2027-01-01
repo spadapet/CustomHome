@@ -17,7 +17,8 @@ applyTo: "tests/**/*.cjs,tests/**/*.js,scripts/check-model.cjs"
   node .\scripts\check-model.cjs measurements home-3d-designs
   ```
 
-  No selectors runs all suites. Unknown selectors, child-process errors,
+  `quick` runs the few that matter most after a change to `home-3d`; keep it under
+  20 seconds. No selectors runs all suites, once a day or on request. Unknown selectors, child-process errors,
   syntax errors and missing/failing TAP summaries must remain failures.
 - Measure the model through `home-3d/src/measure.mjs` where possible.
 - Verify actual requested dimensions, placement tuples, counts and transitions.

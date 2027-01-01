@@ -14,7 +14,8 @@ unless the owner asks. The older furnished viewer (`floor-plan-3d.html`) was rem
 December 28, 2026 at the owner's request; do not restore it. The room notes and design
 references still describe that model's measurements.
 
-For `home-3d` work, add one new local commit per request. Never push, rebase
+For `home-3d` work, run only `node scripts\check-model.cjs quick` after a change, and
+all suites once a day or when asked. Add one new local commit per request. Never push, rebase
 or amend; the owner reviews first.
 
 - Keep the viewer minimal and model-first. Add only UI needed for the owner's

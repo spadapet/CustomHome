@@ -71,9 +71,11 @@ python .\scripts\generate-walkthrough-music.py C:\temp\walkthrough-music.wav
 node .\scripts\check-model.cjs
 ```
 
-For a focused check, append suite names:
+This runs every suite and takes about 5 minutes. For a quick check of the 3D home (about 15 seconds), or
+a focused one, append `quick` or suite names:
 
 ```powershell
+node .\scripts\check-model.cjs quick
 node .\scripts\check-model.cjs page-notes measurements
 ```
 

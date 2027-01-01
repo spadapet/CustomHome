@@ -17,6 +17,8 @@ const BROWSERS = [
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/microsoft-edge',
 ];
 
+const browser = () => BROWSERS.find((b) => b && fs.existsSync(b));
+
 // Reads `--name value` and `--flag` options, and leaves the rest in `args`.
 function parse(argv, flags = ['gpu']) {
   const args = [], options = {};
@@ -27,11 +29,11 @@ function parse(argv, flags = ['gpu']) {
   return { args, options };
 }
 
-// Runs `script` (page source text) about a second after the page loads. Returns the finished page's HTML,
-// or saves a screenshot when `png` is given. The committed page is only read, never changed.
-function open(script, { html = BUILT, png, gpu = false, size = [1600, 1000], budget = 15000 } = {}) {
-  const browser = BROWSERS.find((b) => b && fs.existsSync(b));
-  if (!browser) throw new Error('No Edge or Chrome found. Set HOME3D_BROWSER to its full path.');
+// Runs `script` (page source text) about a second after the page loads, with the whole house drawn. Returns the finished page's HTML,
+// or saves a screenshot when `png` is given. `before` runs ahead of the page's own code. The committed page is only read, never changed.
+function open(script, { html = BUILT, png, gpu = false, size = [1600, 1000], budget = 15000, before = '' } = {}) {
+  const exe = browser();
+  if (!exe) throw new Error('No Edge or Chrome found. Set HOME3D_BROWSER to its full path.');
   const page = fs.readFileSync(html, 'utf8'), end = page.lastIndexOf('</body>');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'home3d-'));
   try {
@@ -39,14 +41,17 @@ function open(script, { html = BUILT, png, gpu = false, size = [1600, 1000], bud
     const start = `<script>
 window.onerror = (m, f, l) => { document.body.dataset.error = m + ' at line ' + l; };
 window.onunhandledrejection = (e) => { document.body.dataset.error = String(e.reason?.stack ?? e.reason); };
+{ const frame = window.requestAnimationFrame; window.requestAnimationFrame = (f) => { window.requestAnimationFrame = frame; return setTimeout(f); }; } // the page starts after its first frame, which may never come here
+${before}
 </script>`;
     const run = `<script>setTimeout(async () => {
+  for (let n = 0; !window.home3d && n < 100; n++) await new Promise((go) => setTimeout(go, 50));
   const H = window.home3d, done = (value) => { document.body.dataset.out = encodeURIComponent(JSON.stringify(value) ?? 'null'); };
-  try { ${script}
+  try { H.finish?.(); ${script}
   } catch (e) { document.body.dataset.error = e.stack; }
 }, 1000);</script>`;
     fs.writeFileSync(file, page.slice(0, end).replace(/<body[^>]*>/, (b) => b + start) + run + page.slice(end));
-    const out = spawnSync(browser, [
+    const out = spawnSync(exe, [
       '--headless=new', '--hide-scrollbars', '--no-first-run', '--force-device-scale-factor=1', '--mute-audio',
       `--user-data-dir=${path.join(dir, 'profile')}`, `--window-size=${size.join(',')}`, `--virtual-time-budget=${budget}`,
       ...(gpu ? [] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
@@ -69,4 +74,4 @@ function evaluate(script, options) {
   return JSON.parse(decodeURIComponent(out));
 }
 
-module.exports = { parse, open, evaluate, BUILT };
+module.exports = { parse, open, evaluate, browser, BUILT };

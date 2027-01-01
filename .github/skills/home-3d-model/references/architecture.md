@@ -80,6 +80,12 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - `APART` lists what stays separate: whatever an option repaints without redrawing the
   section, and what `coverage.js` finds by name. Floors, glass, glowing and two-sided
   materials stay separate by themselves.
+- **Opening the page:** it always opens on 3D, Exterior, in daylight, with nothing open (`brief` in `main.js`, never saved or shared), so that
+  only the outside has to be ready. `build.mjs` lets the panel show before the code runs. `house.update(…, soon)` then draws the sections in
+  `STREET_SIDE` and puts the others off (`later` in `builder.js`); `fill()` in `main.js` draws those a few at a time after the first picture, and uploads
+  them before they show. `finish()` does the rest at once, for a walk, the lighting test or editing the furniture. A new section that shows from the street belongs in `STREET_SIDE`, or it pops in late.
+- Pictures in `art.js` are drawn when a material first shows, not when it is made. `drawNow(picture)` does it at once.
+- `indoors` in `sight.js` leaves out, in the outside view, the furniture that no window or open door shows from where the camera is: two thirds or more of the draw calls.
 - `unseen` in `sight.js` leaves out furniture during a walk: the basement's, except near the
   stairs and from outside behind or beside the house, where its windows show it from any
   distance; and in the basement, everything upstairs. It is hidden only while drawing,
@@ -404,7 +410,7 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   `OPENING` in `designs.js`: the owner's "Custom home" and his furniture layout. Reset goes back to that.
 - `settings.js` saves what differs from the opening house in `localStorage` (`home3d-2`) after
   every click and change, house colors by name, and null for a color as drawn. The camera angle,
-  open sections and a walk are not saved. A new default does not show for an owner who picked
+  open sections, a walk, the view, the floor, the lighting test and what is open are not saved. A new default does not show for an owner who picked
   something else there, until the section is reset. Choices saved under the older `home3d` were
   compared with the house as drawn, and still are.
 - To change the opening house, take the owner's share link, or the design he saved in his browser (`home3d-designs`, with the furniture in `home3d-2`), and update "Custom home" and the layout. Leave

@@ -63,20 +63,21 @@ Read what the task needs:
    the control changes the state, only the expected sections redraw, and
    changing it back restores the old look. It is still there after a refresh, and
    only its own section's Reset button sets it back.
-6. Run the tests once, when the work is almost done, right before the commit. The
-   owner wants fast updates, so do not run them after each edit; the build and a
-   picture are enough until then. When more requests are waiting, commit each and
-   run the tests once after the last. Earlier, run only the one suite that covers a
-   risky change, such as `home-3d-walking` for steps or doors. After a failure,
-   rerun just the suite that failed. Pages the change does not touch need no tests.
+6. Run only the quick tests, once, right before the commit. They take about 15 seconds.
+   The owner asked for this, because checking took minutes: no other suites after each
+   change, and no more pictures than the change needs.
 
    ```powershell
-   node scripts\check-model.cjs measurements home-3d-walking home-3d-designs home-3d-settings home-3d-colors home-3d-cameras
+   node scripts\check-model.cjs quick
    git diff --check
    ```
 
-   Add `agent-customization` when these documents change, and `page-notes site-assets
-   preview-server` when links, files or other pages do.
+   Add one more suite only when the change is likely to break what it covers, such as
+   `home-3d-walking` for steps, doors or walls (almost 3 minutes), `home-3d-lighting` for
+   the lighting test, `agent-customization` for these documents, and `page-notes site-assets
+   preview-server` for links, files or other pages. Everything, `check-model.cjs` without
+   names, takes about 5 minutes: run it when the owner asks, or once a day after the last
+   request. `quick` says when it is due. After a failure, rerun just the suite that failed.
 7. After a change to paving or roofs, give the new impervious coverage in the reply.
    The panel measures it from the model; new paving has to match `PAVING` in `coverage.js`.
 8. Stage paths by name and commit. Delete temporary pictures.
@@ -139,7 +140,7 @@ commit so the next session starts with the truth.
 | `notes.js` | Musical notes that float out of the piano while someone sits at it |
 | `screen.js` | The cartoon on a TV while someone sits or lies in front of it |
 | `solid.js` | What a walker stands on and bumps into |
-| `sight.js` | Furniture that can't be seen during a walk, so it isn't drawn |
+| `sight.js` | What can't be seen from outside or during a walk, so it isn't drawn |
 | `person.js`, `person.bin`, `person.webp` | The third person figure and its walk; baked shape and picture |
 | `rings.js` | Red circles around the lights |
 | `mirrors.js` | Mirrors that show the room during a walk |
@@ -247,9 +248,11 @@ commit so the next session starts with the truth.
 - The light is warm. Pale colors without `TINT` look tan.
 - A new shiny material reflects nothing until it is in the `envMap` list near the end of
   `createMaterials`. Glossy dark ones reflect blue sky; give them a low value there.
-- `rnd()` in `art.js` is one shared, seeded sequence. A new texture drawn once in
-  `createMaterials` goes at the end, or every later one changes. `M.paint` and
-  `M.cover` start the sequence over, so those are safe.
+- `rnd()` in `art.js` is a seeded sequence. Pictures are drawn when first needed, and each
+  starts at its own place in it, so the order doesn't matter. The older ones have theirs in
+  `PLACES` and `PLACES_OF` in `materials.js`, which keep the look they had; a new one needs no entry.
+- The page shows the outside first and fills in the rest. A page script that needs the
+  whole house calls `H.finish()`; `run.cjs` and `pictures.cjs` do that by themselves.
 - Do not change the shared index of `roundedBox`.
 - A material that is repainted after the house is drawn, or found by its name, must be in
   `APART` in `materials.js`; else it keeps its old color. See "Keeping it fast" in

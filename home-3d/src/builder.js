@@ -153,16 +153,20 @@ const LOOSE = ['bed', 'nightstand', 'bench', 'desk', 'standingDesk', 'chair', 'd
 
 // Draws the house in sections. A section is drawn again only when the inputs it was drawn from change.
 export class Builder {
-  constructor(materials, groups) { this.materials = materials; this.groups = groups; this.sections = new Map(); this.edits = new Map(); this.live = new Set(); }
+  constructor(materials, groups) { this.materials = materials; this.groups = groups; this.sections = new Map(); this.edits = new Map(); this.live = new Set(); this.later = []; this.fresh = []; }
   // True while someone walks around. A section that asks is drawn again when the answer changes.
   get walk() { this.asked = true; return !!this.walking; }
   // True while the cabinets of the section being drawn can be opened: during a walk, and in a section that `wake` was called for.
   get opens() { this.askedOpen = true; return !!this.walking || this.live.has(this.drawing); }
   // Draws a section with cabinets again so that they can be opened. Returns whether it had to.
   wake(name) { const s = this.sections.get(name); if (!s?.cabinets || s.opens !== false) return false; this.live.add(name); this.section(name, s.inputs, s.draw, s.right); return true; }
-  start() { for (const s of this.sections.values()) s.used = false; }
+  // With `first`, sections whose names don't match it are left for `more`, unless they are drawn already. Their meshes wait in `fresh`, hidden, until `main.js` has the graphics card ready for them.
+  start(first = null) { for (const s of this.sections.values()) s.used = false; this.first = first; this.later = []; }
+  // Draws what was left, for about `ms` milliseconds. Returns how many sections are still to come.
+  more(ms) { const end = performance.now() + ms; this.first = null; this.filling = true; while (this.later.length && performance.now() < end) this.section(...this.later.shift()); this.filling = false; return this.later.length; }
   // `inputs` must list everything `draw` depends on that can change. `right` slides the finished section sideways, in feet.
   section(name, inputs, draw, right = 0) {
+    if (this.first && !this.first.test(name) && !this.sections.has(name)) { this.later.push([name, inputs, draw, right]); return; }
     const key = JSON.stringify(inputs, (k, v) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v)), old = this.sections.get(name), opens = !!this.walking || this.live.has(name);
     if (old?.key === key && (old.walk ?? !!this.walking) === !!this.walking && (old.opens ?? opens) === opens) {
       old.used = true; old.draw = draw; old.inputs = inputs; if (old.right !== right) { old.right = right; for (const m of old.meshes) { m.position.x = right; m.updateMatrix(); } }
@@ -177,7 +181,7 @@ export class Builder {
     }
     for (const list of kinds.values()) {
       const [{ part, group, mat, blend }] = list, one = list.length === 1, m = new THREE.Mesh(one ? part.geometry() : blended(list), one ? this.materials[mat] : blend.mat);
-      m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; m.renderOrder = m.material.userData.order ?? 0; this.groups[group].add(m); meshes.push(m); for (const e of list) at.set(e.k, [m, e.from]);
+      m.position.x = right; m.updateMatrix(); m.matrixAutoUpdate = false; m.name = `${name}: ${one ? mat : blend.kind}`; m.renderOrder = m.material.userData.order ?? 0; this.groups[group].add(m); meshes.push(m); if (this.filling) { m.visible = false; this.fresh.push(m); } for (const e of list) at.set(e.k, [m, e.from]);
     }
     const done = { key, meshes, right, used: true, walk: this.asked ? !!this.walking : null, opens: this.askedOpen ? opens : null, cabinets: this.cabinets, inputs, draw, found: this.found, named: this.named, items: this.items, lights: this.lights }; this.sections.set(name, done); this.parts = null;
     for (const { part, from, to } of this.slims) { const [m, n] = at.get(part); (m.userData.slim ??= []).push([from + n, to + n]); }

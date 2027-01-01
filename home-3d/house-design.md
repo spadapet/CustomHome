@@ -2100,6 +2100,8 @@ From the spots in the furniture tables of this file, with the options of "Custom
 One HTML file that opens from disk, made with three.js, with no network needed. The model fills the page, with one panel on the side
 and no notes, help text or badges.
 
+- **Opening:** always on 3D, Exterior, in daylight, with no door, window or appliance open, whatever was chosen on the last visit or is in a link. The
+  panel and the outside show first, and the inside is filled in just after.
 - **Design:** the list of designs, save as, share link, delete.
 - **View:** 3D, front, rear, left, right, top and walk around. The flat views show sizes of the house on the outside of the brick, heights at the
   left, and at the front the distance to the property line. Top, of the whole house, shows the lot's width and depth and the front, rear and side setbacks.

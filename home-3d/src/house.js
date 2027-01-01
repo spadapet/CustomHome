@@ -384,13 +384,17 @@ export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', lo
 // The choices the page opens with, which the measurements page describes.
 export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', seating: 'rear', chandelier: 'shades', officeDoor: 'swing', powderWindow: 'tall', porchChairs: 'slats', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, windowsOpen: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
+// What the page draws before its first picture, which is from the front.
+const STREET_SIDE = /^(walls [12]|doors 1|dormer|roof|porch|garage (doors|roof)|dining roof|gutters|house number|mailbox|flood|cameras|lawn|street|yard|lot line|fence|gates|patio post|christmas)/;
+
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans0', 'cans', 'cans2'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
   const house = { groups };
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
-  house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
+  // With `soon`, only what shows from the street is drawn now, and `more` draws the rest.
+  house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle, soon = false) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1]; fitRooms(P);
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.airing = o.windowsOpen; B.start();
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.airing = o.windowsOpen; B.start(soon ? STREET_SIDE : null);
     B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.airing], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0, B.airing], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, w.top ?? CEIL0)); P.int0.forEach((w) => (w[0] === 'x' && w[1] === 26.41 ? middleWall(B, w) : interior(B, 'f0', w, FLOOR0))); });
     B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.airing], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
@@ -423,6 +427,9 @@ export function createHouse(materials) {
     B.end();
     house.plan = P; list();
   };
+  house.more = (ms) => { const left = B.more(ms); if (!left) list(); return left; };
+  // The meshes that `more` has drawn and nobody has taken yet. All of them are hidden.
+  house.fresh = () => { const made = B.fresh; B.fresh = []; return made.filter((m) => m.parent); };
   // Moves or removes furniture, as described at `arrange` in `builder.js`.
   const list = () => { house.uses = B.uses; house.furniture = B.furniture; house.appliances = B.appliances; house.lights = B.lamps; };
   // Makes the cabinets of one section ready to open. Returns whether it was drawn again for that.

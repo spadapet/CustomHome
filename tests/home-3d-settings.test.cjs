@@ -89,3 +89,18 @@ test('The page opens with a house of its own, and a design, an older link or old
   stored.set('home3d', JSON.stringify({ level: '2' }));
   assert.deepEqual(visit().state, { ...opening, level: '2' });
 });
+
+test('What the page always opens with is not saved, shared or taken from older choices', async t => {
+  const { createSettings } = await import(pathToFileURL(path.join(src, 'settings.js')).href);
+  const stored = new Map([['home3d-2', JSON.stringify({ level: '2', deck: true })]]);
+  globalThis.localStorage = { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) };
+  t.after(() => delete globalThis.localStorage);
+  const visit = hash => {
+    const state = { deck: false, level: 'all' }, settings = createSettings(state, { view: ['level'], house: ['deck'] }, { pack: (_, value) => value, unpack: (_, value) => value, brief: path => path === 'level' });
+    settings.load(hash && settings.shared(hash)); return { state, settings };
+  };
+  const first = visit(); assert.deepEqual(first.state, { deck: true, level: 'all' });
+  first.state.level = '1'; first.settings.save(); assert.deepEqual(JSON.parse(stored.get('home3d-2')), { deck: true });
+  assert.deepEqual(visit(first.settings.link() + '&level=1').state, { deck: true, level: 'all' });
+  assert.deepEqual(first.settings.write(['level']), ['level'], 'Reset leaves it alone');
+});

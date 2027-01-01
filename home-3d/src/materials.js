@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { christmasMaterials } from './christmas.js';
 import { FLOOR0, FLOOR2, GARAGE_FLOOR } from './plan.js';
-import { canvas, rnd, reseed, shade } from './art.js';
+import { canvas, drawNow, rnd, reseed, shade } from './art.js';
 import { siding, BASE } from './siding.js';
 import { mosaic } from './stonework.js';
 import { floorTile, TILE_ROOMS } from './floortile.js';
@@ -10,7 +10,7 @@ const over = (a, b) => new THREE.Color().setRGB(a.r / b.r, a.g / b.g, a.b / b.b)
 
 // Texture that covers `ft` = [width, height] feet of surface.
 function tex(c, ft, aniso) {
-  const t = new THREE.CanvasTexture(c);
+  const t = new THREE.CanvasTexture(c); t.picture = c; Object.defineProperty(t.source, 'data', { get: () => drawNow(c) }); // drawn when the graphics card first asks for it
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / ft[0], 1 / ft[1]);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
   return t;
@@ -293,7 +293,12 @@ function chalkboard(g, w, h) {
   g.filter = 'none';
 }
 
+// Where the pictures made in `createMaterials` start in the random sequence, in order, so each keeps its pattern. A new one goes at the end of the function and needs no number.
+const PLACES_OF = { brick: [7, 594937205], shingle: [7, 562577689], walk: [7, 1520206580, 527028033] }; // and those that `M.paint` draws
+const PLACES = [7, 1098871298, 283468606, 2018992768, 588700193, 1577555012, 1256671949, 739111369, 732768252, 2024190155, 1343436856, 1343436856, 1343436856, 1343436856, 1343436856, 1343436856, 714119410, 239883077, 2108313025, 69256490, 1628182911, 148490648, 160752956, ...Array(14).fill(28454860), 529932292, 1771275105, 763260938, 1320032012, 1320032012, 1320032012, 380933197, 1792508791];
+
 export function createMaterials(aniso, env) {
+  reseed(PLACES);
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
     brick: std({ roughness: 0.95 }), pier: std({ roughness: 0.95 }), shingleLow: std({ roughness: 1, side: THREE.DoubleSide }), seam: std({ side: THREE.DoubleSide }), ashlar: std({}), ashlarStone: std({ roughness: 0.95 }), ashlarJoint: std({ roughness: 1 }), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
@@ -325,7 +330,7 @@ export function createMaterials(aniso, env) {
     clock: std({ map: tex(clock(), [1, 1], aniso), emissive: 0xffffff, emissiveMap: tex(clock(), [1, 1], aniso), emissiveIntensity: 0.45 }),
     leather: tinted('#7d4c2f', { roughness: 0.55 }), shade: std({ color: 0xfff1d6, emissive: 0xffd08a, emissiveIntensity: 0.75, side: THREE.DoubleSide }),
     bottle: std({ color: 0x24381f, roughness: 0.12 }), amber: std({ color: 0x7a4a14, roughness: 0.12 }), apple: tinted('#a3261d', { roughness: 0.35 }), orange: tinted('#d9822b', { roughness: 0.6 }), pear: tinted('#8aa843', { roughness: 0.45 }), lemon: tinted('#e2c23c', { roughness: 0.5 }),
-    glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pool()), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+    glow: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(drawNow(pool())), color: 0xffc478, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
   });
   M.shingle.side = THREE.DoubleSide;
   // Garden. Leaves and petals are flat, so they show from both sides.
@@ -349,7 +354,7 @@ export function createMaterials(aniso, env) {
     fireGlow: Object.assign(M.glow.clone(), { color: new THREE.Color(0xff8a3c), opacity: 0.34 }), screen: std({ color: 0x0b0c0e, roughness: 0.18, metalness: 0.2 }),
     couch: mapped('#a08f7c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), boucle: mapped('#c9b99f', '#d8d8d8', loops, [1.6, 1.6], { roughness: 1 }), rust: mapped('#8f5a40', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), moss: mapped('#68674c', '#d8d8d8', cloth, [2, 2], { roughness: 1 }), cream: mapped('#ddd0b8', '#d8d8d8', cloth, [2, 2], { roughness: 1 }),
     woven: mapped('#ffffff', '#ffffff', woven, [1, 1], { roughness: 0.9 }), olive: tinted('#75805a', { roughness: 0.8 }),
-    pine: std({ map: new THREE.CanvasTexture(fir()), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), loofah: tinted('#d99a93', { roughness: 0.9 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
+    pine: std({ map: new THREE.CanvasTexture(drawNow(fir())), color: TINT, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 }), pineDark: tinted('#1f2f1c', { roughness: 1 }), bauble: tinted('#8e1f1c', { roughness: 0.25 }), copper: tinted('#a8623c', { roughness: 0.3 }), pearl: tinted('#f1e8d6', { roughness: 0.45 }), loofah: tinted('#d99a93', { roughness: 0.9 }), skin: tinted('#d9a784'), hair: tinted('#8a5a30'),
     ebony: std({ color: 0x2a211b, roughness: 0.3 }), ivory: std({ color: 0xf6f0e2, roughness: 0.35 }),
   });
   for (const [k, hex] of [['whitePlaster', '#efeae0'], ['concreteWall', '#9a9893']]) M[k] = std({ map: M.limewash.map, color: over(new THREE.Color(hex), new THREE.Color('#d8cbb5')).multiply(TINT), roughness: k === 'concreteWall' ? 0.8 : 1 });
@@ -415,7 +420,7 @@ export function createMaterials(aniso, env) {
   let paneling; const plainTrim = M.trim.color.clone();
   // Paints one part with an entry from COLORS.
   M.paint = (part, c) => {
-    reseed();
+    reseed(PLACES_OF[part]);
     if (part === 'brick') { // brick columns stay brick on a house with siding
       setMap('pier', brick(c.tones, c.mortar), [5.33, 5.33]); if (c.siding) { setMap('brick', ...siding(c.siding, null, 'paint')); flat('brick', c.hex, BASE); } else setMap('brick', brick(c.tones, c.mortar), [5.33, 5.33]);
     } else if (part === 'shingle') {
@@ -463,7 +468,7 @@ export function createMaterials(aniso, env) {
   M.lampMetal = M.metal.clone(); // the frame of a lantern, which casts no shadow from its own light
   const APART = /^(lampMetal|brick|pier|seam|ashlar|walk|tread|shingle|stone|mirror|plaster|handrail|entry|garage|column|lintel|clad|gable|shutter|dormerTrim|frame|trim|oak|gap|built)/; M.blend = {};
   for (const [kind, map] of [['plain'], ['shiny'], ['cloth', cloth], ['grain', grain]]) {
-    const shiny = kind === 'shiny', all = Object.entries(M).filter(([k, m]) => m.isMeshStandardMaterial && !APART.test(k) && (map ? m.map?.image === map && m.map.rotation === 0 : !m.map) && (shiny ? m.envMap || m.metalness : !m.envMap && !m.metalness) && !m.transparent && m.side === THREE.FrontSide && !m.emissive.getHex() && !Object.hasOwn(m, 'onBeforeCompile'));
+    const shiny = kind === 'shiny', all = Object.entries(M).filter(([k, m]) => m.isMeshStandardMaterial && !APART.test(k) && (map ? m.map?.picture === map && m.map.rotation === 0 : !m.map) && (shiny ? m.envMap || m.metalness : !m.envMap && !m.metalness) && !m.transparent && m.side === THREE.FrontSide && !m.emissive.getHex() && !Object.hasOwn(m, 'onBeforeCompile'));
     const top = Math.max(...all.flatMap(([, { color: { r, g, b } }]) => [r, g, b])), mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(top, top, top), map: all[0][1].map, envMap: shiny ? env : null, vertexColors: true });
     mat.onBeforeCompile = (s) => {
       s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vColor.a;');

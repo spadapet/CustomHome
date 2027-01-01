@@ -13,6 +13,8 @@ applyTo: "home-3d/src/**,home-3d/index.html"
 - Draw inside `B.section(name, inputs, draw)` and list every value the drawing
   uses in `inputs`. Keep sections small so controls update quickly.
 - Add no explanatory text to the page. Keep labels short.
-- Look at pictures of the result from several angles before calling it done.
+- Look at pictures of the result before calling it done. Then run only
+  `node scripts/check-model.cjs quick`; the owner wants the other suites run once a
+  day or when he asks.
 - Do not change room notes or design references for this model unless asked.
 - Commit locally on top. Never push, rebase or amend.

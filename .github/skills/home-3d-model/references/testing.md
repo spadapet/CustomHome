@@ -44,7 +44,7 @@ A camera inside a wall shows one flat color; move it into the room or above the
 walls. Check both states of any option you touch, neighbors that could collide,
 and the same thing close up and from the street.
 
-The seven views in `architect-comments.html` and the Home page's picture show the default design. After the default or something visible outside changes, take them again with
+The seven views in `architect-comments.html` and the Home page's picture show the default design. After the default or something visible outside changes, take them again, once after the last request, with
 `node .github\skills\home-3d-model\scripts\site-views.cjs`, or only some, such as `2 4` for the two of the rear or `home` for the Home page's.
 
 ## Scripts in the page
@@ -79,6 +79,7 @@ walls, furniture or `solid.js`, flood fill from the driveway with `H.walk.step` 
   measure speed, serve the page to headless Edge without `--virtual-time-budget`, send
   the times back with `fetch`, and end with `gl.readPixels`. `H.renderer.info.render` gives
   triangles and draw calls, which vary less than times do. Run it twice; the graphics chip speeds up during the first.
+- To time loading, use a real clock too, and measure to the first `renderer.render` of the scene. December 31, 2026, with the window open at 1600 by 1000: panel at 0.06 s, house at 1.0 to 1.4 s, the rest 2 to 3 s later. It was 3.1 s with nothing to see before.
 - After changing `sight.js`, draw a few thousand random views with and without what it hides
   and compare the pixels. Include the far end of the backyard.
 - `look()` animates the camera, so do not take a picture right after it.
@@ -89,6 +90,13 @@ walls, furniture or `solid.js`, flood fill from the driveway with `H.walk.step` 
   bottom, 46vh tall.
 
 ## Tests
+
+`node scripts\check-model.cjs quick` runs what a change is most likely to break, in about 15
+seconds: `home-3d-page` opens the built page in the browser (any error fails it, and so does a
+part that never appears or is wrongly left out), and `home-3d-settings`, `home-3d-designs` and
+`home-3d-colors` check the choices. List new suites in `QUICK` only if they take a second or two.
+Without names it runs everything, about 5 minutes, nearly all of it `home-3d-walking` and
+`measurements`. That is for once a day or when the owner asks.
 
 `page-notes`, `site-assets` and `preview-server` cover the page and its place on
 the site. `agent-customization` covers these documents: names, frontmatter, scopes

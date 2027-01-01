@@ -28,7 +28,7 @@ import { createWalk } from './walk.js';
 import { createCard } from './card.js';
 import { createOpener } from './opener.js';
 import { createArrange, format, parse } from './arrange.js';
-import { unseen } from './sight.js';
+import { indoors, unseen } from './sight.js';
 import { createLighting, countLamps, LIT_ROOMS, LIT_KINDS } from './lighting.js';
 import { createRings } from './rings.js';
 import { createSettings, stored, store } from './settings.js';
@@ -157,8 +157,9 @@ const settings = createSettings(state, {
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'entryInside', 'siding', 'roofing', 'hardware', 'doorHandles', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', 'options.christmas', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'seating', 'chandelier', 'officeDoor', 'powderWindow', 'porchChairs', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
-  // House colors are saved by name, because their places in the lists can change. A walk is not saved.
-  pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
+  // House colors are saved by name, because their places in the lists can change.
+  pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v),
+  brief: (path) => /^(view|level|lightTest|lightRings|options\.(doors|windowsOpen|appliances))$/.test(path), // the page always opens on the outside, closed and in daylight, which is what it draws first
   unpack: (path, v, start) => {
     if (path.startsWith('colors.')) { const i = COLORS[path.slice(7)].findIndex((c) => c.name === v); return i < 0 ? undefined : i; }
     if (path.startsWith('dormerColors.')) return typeof v === 'string' ? v : undefined;
@@ -291,17 +292,11 @@ function drawLabels() {
 }
 
 function rebuild() {
-  waiting = false; house.update({ ...state.options, walk: walk.on }, state.dormerAngle, state.maxHeight, state.rightDormer ? state.rightAngle : state.dormerAngle);
-  refresh(); drawMarks();
+  waiting = false; house.update({ ...state.options, walk: walk.on }, state.dormerAngle, state.maxHeight, state.rightDormer ? state.rightAngle : state.dormerAngle, building);
+  refresh(); drawMarks(); if (!building) measure();
   const { cellar } = house.plan, area = [...house.plan.living, cellar.living].map(Math.round), windows = [...house.plan.windows, cellar.windows], sum = (list) => list.reduce((n, v) => n + v, 0);
   $('#size').innerHTML = [['First floor', area[0], windows[0]], ['Second floor', area[1], windows[1]], ['First + second', area[0] + area[1], windows[0] + windows[1]], ['Basement', area[2], windows[2]], ['Whole house', sum(area), sum(windows)]]
     .map(([name, a, n]) => `<tr><th scope="row">${name}</th><td>${a.toLocaleString('en-US')} sq ft</td><td>${n}</td></tr>`).join('');
-  const wall = bricks(house, state.options); $('#bricks').innerHTML = `<tr><th scope="row">Estimate</th><td>${Math.round(wall.area).toLocaleString('en-US')} sq ft</td><td>${wall.count.toLocaleString('en-US')}</td></tr>`;
-  const stone = stones(house, state.options); $('#stones').parentNode.hidden = !stone.length; $('#stones').innerHTML = stone.map(({ style, area: a, count }) => `<tr><th scope="row">${STYLES[style].name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td><td>${count.toLocaleString('en-US')}</td></tr>`).join('');
-  const laid = flooring(house); $('#floors').innerHTML = [['Hardwood', laid.hardwood], ['Bathroom tile', laid.bath], ['Other tile', laid.tile], ['Basement vinyl', laid.vinyl]].map(([name, a]) => `<tr><th scope="row">${name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td></tr>`).join('');
-  const { roof, buildings, hard, front } = coverage(house);
-  $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
-    .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
   for (const [id, out] of [['dormerAngle', 'angleOut'], ['rightAngle', 'rightOut']]) {
     const v = state[id]; $('#' + id).value = v; $('#' + id).setAttribute('aria-valuetext', `${v} degrees`);
     $('#' + out).textContent = `${v}\u00b0 (${+(Math.tan((v * Math.PI) / 180) * 12).toFixed(1)}:12 pitch)`;
@@ -310,6 +305,16 @@ function rebuild() {
   $('#rightDormer').checked = state.rightDormer; $('#rightRow').hidden = !state.rightDormer;
   $('#maxHeight').value = state.maxHeight; $('#maxHeight').setAttribute('aria-valuetext', `${state.maxHeight} feet`); $('#maxOut').textContent = `${state.maxHeight}'-0"`;
   $('#now-size').textContent = `${sum(area).toLocaleString('en-US')} sq ft`; $('#now-roof').textContent = `${none ? 'No' : `${state.dormerAngle}\u00b0${state.rightDormer ? `/${state.rightAngle}\u00b0` : ''}`} dormers, ${state.maxHeight} ft`;
+}
+
+// What is measured from the finished model.
+function measure() {
+  const wall = bricks(house, state.options); $('#bricks').innerHTML = `<tr><th scope="row">Estimate</th><td>${Math.round(wall.area).toLocaleString('en-US')} sq ft</td><td>${wall.count.toLocaleString('en-US')}</td></tr>`;
+  const stone = stones(house, state.options); $('#stones').parentNode.hidden = !stone.length; $('#stones').innerHTML = stone.map(({ style, area: a, count }) => `<tr><th scope="row">${STYLES[style].name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td><td>${count.toLocaleString('en-US')}</td></tr>`).join('');
+  const laid = flooring(house); $('#floors').innerHTML = [['Hardwood', laid.hardwood], ['Bathroom tile', laid.bath], ['Other tile', laid.tile], ['Basement vinyl', laid.vinyl]].map(([name, a]) => `<tr><th scope="row">${name}</th><td>${Math.round(a).toLocaleString('en-US')} sq ft</td></tr>`).join('');
+  const { roof, buildings, hard, front } = coverage(house);
+  $('#cover').innerHTML = [['Roof', roof], ['Buildings', buildings], ['Impervious', hard], ['Front yard paving', front]]
+    .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
 }
 
 function refresh() {
@@ -343,6 +348,7 @@ function refresh() {
 
 // The lighting test, on one floor or on all of them. Returns whether it is on.
 function lightRooms() {
+  if (state.lightTest || state.lightRings) finish();
   const walking = state.view === 'walk', on = state.lightTest, whole = !walking && state.level === 'all', floors = walking || whole ? [0, 1, 2] : [+state.level], rooms = LIT_ROOMS.filter(([id]) => state.lit[id]);
   if (lighting.show(on, state.lit, house, state.furniture, state.options.doors, floors, walking ? 'walk' : whole ? 'outside' : 'above')) renderer.compile(scene, camera); // starts all the new shaders together, which is much faster than one at a time
   rings.show(state.lightRings, house, state.lit, state.furniture, floors, walking, whole); redraw();
@@ -401,11 +407,32 @@ function drawLot(sizes) {
   }
 }
 
-// Starts building the graphics programs, so they are ready by the time the house is drawn.
-function buildPrograms() {
-  const g = new THREE.BufferGeometry(), all = new THREE.Scene(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(9), n));
-  for (const m of [...Object.values(materials), ...Object.values(materials.blend).map((b) => b.mat)]) if (m.isMaterial) all.add(new THREE.Mesh(g, m));
-  renderer.compile(all, persp, scene);
+// Starts building the graphics programs of some materials, or of all of them, so they are ready by the time something is drawn in them. Resolves when they are.
+function buildPrograms(some = [...Object.values(materials), ...Object.values(materials.blend).map((b) => b.mat)]) {
+  const g = new THREE.BufferGeometry(), all = new THREE.Scene(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 4], ['finish', 2]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(3 * n), n));
+  for (const m of some) if (m.isMaterial) all.add(new THREE.Mesh(g, m));
+  return renderer.compileAsync(all, persp, scene);
+}
+
+// The page opens in two steps. First it draws the outside as seen from the street. Then `fill` makes the rest in short turns: it draws the other sections, and has the
+// graphics card ready for their meshes before they show. What needs the whole house at once calls `finish`.
+let building = true, programs = null;
+const FIRST = ['brick', 'stone', 'metal', 'trim', 'glass', 'clad', 'shingleLow', 'bugScreen', 'lanternGlass']; // one material for each program the outside needs
+const tiny = new THREE.WebGLRenderTarget(1, 1), stage = new THREE.Scene(), bare = new THREE.MeshBasicMaterial();
+function upload(m) { // gives the graphics card a mesh without showing it
+  for (const map of [m.material.map, m.material.emissiveMap]) if (map) renderer.initTexture(map);
+  const copy = new THREE.Mesh(m.geometry, bare); copy.frustumCulled = false; stage.add(copy); const before = scene.onBeforeRender; renderer.setRenderTarget(tiny); renderer.render(stage, persp); renderer.setRenderTarget(null); stage.clear();
+}
+async function fill() {
+  const pause = () => new Promise((go) => setTimeout(go)); await pause(); programs = buildPrograms(); const ready = [];
+  while (building && house.more(8)) await pause();
+  await programs; ready.push(...house.fresh());
+  for (let end = 0; building && ready.length;) { if (performance.now() > end) { redraw(); await pause(); end = performance.now() + 8; if (!building) break; } const m = ready.shift(); upload(m); m.visible = true; }
+  for (const m of ready) m.visible = true; finish(); setTimeout(getReady, 300);
+}
+function finish() {
+  if (!building) return; building = false; house.more(Infinity); for (const m of house.fresh()) m.visible = true;
+  refresh(); drawMarks(); measure();
 }
 
 // Gets the walk ready while nothing else is going on. Mirrors draw the room without the screen's color conversion, which takes programs of its own.
@@ -473,7 +500,7 @@ function look(c) {
 
 // From outside this goes to the first floor, and keeps looking from the same side.
 function editFurniture() {
-  if (arrange.on) return arrange.stop(); state.furniture = $('#furniture').checked = true;
+  if (arrange.on) return arrange.stop(); finish(); state.furniture = $('#furniture').checked = true;
   const side = VIEWS[state.view] && state.view, turned = state.view === '3d' && !framed;
   if (state.level === 'all' && (side || turned)) { state.level = '1'; if (side) turnTo(side); } else if (walk.on || state.level === 'all') setLevel(state.level === 'all' ? '1' : state.level); opener.close(); arrange.start(); refresh();
 }
@@ -585,7 +612,7 @@ renderer.setAnimationLoop((now) => {
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
   if (!walk.on) { controls.update(); card.tick(); arrange.tick(); if (opener.tick(dt)) redraw(); }
-  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; if (lighting.behind) redraw(); }
+  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : state.level === 'all' && !state.lightTest ? indoors(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; if (lighting.behind) redraw(); }
   lighting.left = Infinity;
 });
 
@@ -595,7 +622,7 @@ let panelWasOpen = false;
 function showPanel(open) { document.body.classList.toggle('closed', !open); const b = $('#toggle'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide panel' : 'Show panel'; }
 function lens(fov, near) { persp.fov = fov; persp.near = near; frame(); }
 function startWalk() {
-  if (walk.on) return; const from = VIEWS[state.view] ? 'all' : state.level; flight = null; useCamera(persp); controls.enabled = false; document.activeElement?.blur();
+  if (walk.on) return; finish(); const from = VIEWS[state.view] ? 'all' : state.level; flight = null; useCamera(persp); controls.enabled = false; document.activeElement?.blur();
   opener.close(); state.view = 'walk'; walk.start(from); panelWasOpen = !document.body.classList.contains('closed'); showPanel(false); lens(64, 0.12); rebuild();
 }
 function stopWalk() {
@@ -604,7 +631,7 @@ function stopWalk() {
 
 const shared = settings.shared(location.hash), own = settings.saved()?.layout; if (shared && own) shared.layout ||= own; if (shared) history.replaceState(null, '', location.pathname + location.search); // so a refresh keeps what is changed next
 addEventListener('hashchange', () => { if (settings.shared(location.hash)) location.reload(); }); // a link pasted into an open page
-ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
+buildPrograms([...FIRST.map((k) => materials[k]), ...Object.values(materials.blend).map((b) => b.mat)]); ui(); settings.load(shared ?? undefined); Object.values(settings.sections).forEach(showSettings);
 for (const p of Object.keys(PAINTS)) if (!['windowTrim', 'frameIn'].includes(p)) paint(p, state.colors[p]); // the brick and the windows paint these
-layTile(); designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); buildPrograms(); arrange.load(state.layout, shared && own); rebuild(); frame(); setView(state.view, true); setTimeout(getReady, 1200);
-window.home3d = { state, setView, setLevel, rebuild, look, paint, layTile, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, opener, arrange, house, lighting };
+layTile(); designPanel(); if (shared) { keepShared(); settings.save(); } showDesign(); arrange.load(state.layout, shared && own); rebuild(); frame(); setView(state.view, true); fill();
+window.home3d = { state, setView, setLevel, rebuild, look, paint, layTile, OPTIONS, COLORS, dormers: { STYLES, DRESSING, LOOKS, DORMER_COLORS, look: setLook, color: setDormerColor, apply: () => { paintDormers(); rebuild(); } }, designs: { all: DESIGNS.flatMap((g) => g.designs), pick: pickDesign }, get camera() { return camera; }, controls, scene, renderer, redraw, walk, card, opener, arrange, house, lighting, finish };

@@ -8,7 +8,9 @@ const { execFile } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const testDirectory = path.join(root, 'tests');
 const testFiles = fs.readdirSync(testDirectory).filter((name) => name.endsWith('.test.cjs')).sort();
-const selectors = [...new Set(process.argv.slice(2))];
+// The few suites for what a change is most likely to break. `quick` runs these after each change; all of them run once a day, or when asked for.
+const QUICK = ['home-3d-page', 'home-3d-settings', 'home-3d-designs', 'home-3d-colors'], stamp = path.join(root, '.last-full-check');
+const selectors = [...new Set(process.argv.slice(2).flatMap((name) => (name === 'quick' ? QUICK : name)))];
 const selected = selectors.length ? selectors.map((name) => {
   if (!/^[a-z0-9-]+$/.test(name) || !testFiles.includes(`${name}.test.cjs`)) throw new Error(`Unknown test suite "${name}". Available: ${testFiles.map((file) => file.replace('.test.cjs', '')).join(', ')}`);
   return `${name}.test.cjs`;
@@ -69,6 +71,8 @@ async function main() {
   }
 
   console.log(`Syntax checked: ${scripts.length} JavaScript files\n${results.join('\n')}\nTotal: ${total} tests passed in ${selected.length} suites.`);
+  if (!selectors.length) fs.writeFileSync(stamp, '');
+  else if (process.argv.includes('quick')) { const days = fs.existsSync(stamp) ? (Date.now() - fs.statSync(stamp).mtimeMs) / 864e5 : Infinity; console.log(days < 1 ? 'All suites passed within the last day.' : 'All suites are due: run this without names once.'); }
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });
