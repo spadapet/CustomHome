@@ -64,7 +64,6 @@ export const OPTIONS = [
   { id: 'slimEntry', level: 'all', title: '2 ft wide front doors', at: [16.585, 52, 4.2], from: [16.585, 70, 5] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
-  { id: 'guestSwap', level: '1', title: 'Swap guest closet clothes and drawers', at: [29.6, 36.8, 0], from: [29.6, 39.4, 15] },
   { id: 'officeMoved', level: '1', title: 'Office doors at the rear wall', at: [12.6, 41.2, 3.5], from: [19.2, 44, 5.4] },
   { id: 'studyWall', level: '1', title: 'Wall between the hall and the kids study', at: [20, 24, 2.5], from: [10.5, 26.5, 17] },
   { id: 'studyDoors', level: '1', title: 'Glass pocket doors to the kids study', at: [24.9, 20, 3.5], from: [27.5, 10.5, 9] },

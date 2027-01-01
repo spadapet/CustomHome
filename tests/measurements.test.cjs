@@ -160,14 +160,12 @@ test('Every bedroom closet has room to hang dresses', options, async () => {
 
 test('Both guest closets have two rods for short clothes, a smaller part for long ones, and pull-outs under shelves in the rest', options, async () => {
   const { measure } = await load('measure.mjs');
-  const rods = {};
-  for (const guestSplit of [false, true]) for (const guestSwap of [false, true]) {
-    const runs = measure({ guestSplit, guestSwap }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'closet'), wide = Object.fromEntries(runs.flatMap(({ sections }) => sections).map(([w, kind]) => [kind, w]));
+  for (const guestSplit of [false, true]) {
+    const runs = measure({ guestSplit }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'closet'), wide = Object.fromEntries(runs.flatMap(({ sections }) => sections).map(([w, kind]) => [kind, w]));
     assert.deepEqual(Object.keys(wide).sort(), ['double', 'dresses', 'small']); assert.equal(wide.small, 1.5, 'the drawers are wider than the owner likes'); assert.ok(wide.double > 2 * wide.dresses, 'the long clothes take too much room'); assert.equal(runs.find(({ corner }) => corner).rods.length, 2);
-    for (const arm of runs.find(({ corner }) => corner).corner) assert.ok((arm - 16 / 12) * 12 > (guestSplit && guestSwap ? 8.5 : 10.5), 'the corner is too tight');
-    rods[[guestSplit, guestSwap]] = wide.double;
+    for (const arm of runs.find(({ corner }) => corner).corner) assert.ok((arm - 16 / 12) * 12 > (guestSplit ? 8.5 : 10.5), 'the corner is too tight');
+    assert.ok(wide.double > 3, 'the short clothes are not on the longer wall');
   }
-  for (const split of [false, true]) assert.ok(rods[[split, true]] > rods[[split, false]] + 0.5, 'the other wall has no more room for clothes');
 });
 
 test("In the kids' closets dresses hang at 68 inches, the corner rods keep the usual heights, and the baskets have only shelves above", options, async () => {

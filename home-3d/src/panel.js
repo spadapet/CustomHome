@@ -26,7 +26,7 @@ export const PANEL = {
     'Living room': ['fireplace', 'seating', 'christmasTree'],
     'Dining room': ['chandelier', 'diningLamps'],
   },
-  plan: { '': ['dining', 'guestSplit', 'guestSwap', 'studyWall', 'longMud', 'shortShower'] },
+  plan: { '': ['dining', 'guestSplit', 'studyWall', 'longMud', 'shortShower'] },
 };
 export const placeOf = (name) => (name.startsWith('colors.') || name === 'floorWidth' ? name : `options.${name}`);
 export const rowsOf = (section) => Object.values(PANEL[section]).flat();

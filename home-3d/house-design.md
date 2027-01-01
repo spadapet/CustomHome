@@ -177,7 +177,6 @@ Switches in the panel:
 | `slimEntry` | 2 ft wide front doors | off |
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
-| `guestSwap` | Swap guest closet clothes and drawers | off |
 | `officeMoved` | Office doors at the rear wall | off |
 | `studyWall` | Wall between the hall and the kids study | off |
 | `studyDoors` | Glass pocket doors to the kids study | off |
@@ -1185,7 +1184,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
-- The guest closet has double rods for short clothes in its corner, 31" long (33" in the walk-through one), 12" for long clothes beside them, and on the next wall five low baskets, 18" wide, 14" deep and 7" high, with shelves above. `guestSwap` trades the two walls: the double rods are then 39" long on the rear wall (44" on the front wall of the walk-through one), with the long part at their other end, and the baskets are on the left wall beside the door (the right wall in the walk-through one).
+- The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
@@ -1296,9 +1295,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Washer and dryer in one tower | 20.38 to 22.85 | 35.57 to 37.82 | 0.05 to 6.2 | right | 27" x 30-3/8" x 74-3/8", the dryer on top |
-| Closet corner, open L shape | 28.85 to 32 | 35.92 to 38.66 | 0 to 8.98 | left | shelves 33" along its own wall and 37 3/4" along the next; double hanging; 16" deep |
-| Closet shelving | 30.55 to 32 | 34.67 to 35.92 | 0 to 8.98 | left | in order from the left as you face it: 12" long hanging for dresses; 16" deep |
-| Closet shelving | 27.1 to 28.85 | 37.34 to 38.66 | 0 to 8.98 | rear | in order from the left as you face it: 18" 4 shelves over 5 low pull-out baskets; 16" deep |
+| Closet corner, open L shape | 28.35 to 32 | 36.42 to 38.66 | 0 to 8.98 | rear | shelves 43 3/4" along its own wall and 27" along the next; double hanging; 16" deep |
+| Closet shelving | 27.1 to 28.35 | 37.22 to 38.66 | 0 to 8.98 | rear | in order from the left as you face it: 12" long hanging for dresses; 16" deep |
+| Closet shelving | 30.67 to 32 | 34.67 to 36.42 | 0 to 8.98 | left | in order from the left as you face it: 18" 4 shelves over 5 low pull-out baskets; 16" deep |
 
 **Library**
 
