@@ -1184,9 +1184,9 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
-- The guest closet has double rods for short clothes in its corner, 31" long (33" in the walk-through one), 12" for long clothes beside them, and on the next wall three baskets with shelves above.
+- The guest closet has double rods for short clothes in its corner, 31" long (33" in the walk-through one), 12" for long clothes beside them, and on the next wall five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
-- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
+- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
@@ -1295,9 +1295,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Washer and dryer in one tower | 20.38 to 22.85 | 35.57 to 37.82 | 0.05 to 6.2 | right | 27" x 30-3/8" x 74-3/8", the dryer on top |
-| Closet corner, open L shape | 29.35 to 32 | 35.92 to 38.66 | 0 to 8.98 | left | shelves 33" along its own wall and 31 3/4" along the next; double hanging; 16" deep |
+| Closet corner, open L shape | 28.85 to 32 | 35.92 to 38.66 | 0 to 8.98 | left | shelves 33" along its own wall and 37 3/4" along the next; double hanging; 16" deep |
 | Closet shelving | 30.55 to 32 | 34.67 to 35.92 | 0 to 8.98 | left | in order from the left as you face it: 12" long hanging for dresses; 16" deep |
-| Closet shelving | 27.1 to 29.35 | 37.34 to 38.66 | 0 to 8.98 | rear | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep |
+| Closet shelving | 27.1 to 28.85 | 37.34 to 38.66 | 0 to 8.98 | rear | in order from the left as you face it: 18" 4 shelves over 5 low pull-out baskets; 16" deep |
 
 **Library**
 
@@ -1693,6 +1693,7 @@ Other products the owner chose or that the sizes come from:
 | Vanity, powder room and Baths 2 to 4 | Altair Gavino 36", 557036-LB-GW-NM |
 | Door levers | Baldwin Tube, contemporary round plate (PS.TUB.CRR), in bronze |
 | Closet baskets | Rev-A-Shelf CB-241411CR, 24" x 14" x 11" |
+| Guest closet baskets | five Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7" |
 | Mud room baskets | five Rev-A-Shelf CB-181611CR-1, 18" x 16" x 11" |
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |

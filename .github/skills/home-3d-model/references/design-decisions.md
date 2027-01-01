@@ -529,7 +529,10 @@ grids and the tall master bath window.
 - **Guest closet's split:** the owner wants two rods, one over the other, for short clothes, one rod for the
   rare long ones, so keep that part small, and all the rest shelves that hold the Rev-A-Shelf pull-outs. In both
   layouts the double rods are in the corner (31" long, or 33" in the walk-through closet), the long part beside
-  them is 12", chosen here, and the next wall has three baskets with four shelves above, like the kids'.
+  them is 12", chosen here, and the next wall has the baskets with four shelves above. He doesn't like
+  wide drawers, since each is for one thing (underwear, socks), so there are five Rev-A-Shelf CB-181407CR-1, 18" wide x 14" deep x 7" high,
+  each in 7 1/2" of height, instead of three 24" ones. No narrower closet basket was found from Rev-A-Shelf.
+  The other bedrooms still have the 24" ones; he was asked about those.
 - **Kids' closets** (bedrooms 2 to 4): the owner wants the dresses within reach, so `REACH` puts
   their rod at 68", with a shelf at 71" over it, and they hang clear to the floor, with no shoe
   shelf. He tried the corner's two rods lower too and put them back to the usual 81" and 38 1/2". The baskets have four shelves above them and

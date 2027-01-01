@@ -162,7 +162,7 @@ test('Both guest closets have two rods for short clothes, a smaller part for lon
   const { measure } = await load('measure.mjs');
   for (const guestSplit of [false, true]) {
     const runs = measure({ guestSplit }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'closet'), wide = Object.fromEntries(runs.flatMap(({ sections }) => sections).map(([w, kind]) => [kind, w]));
-    assert.deepEqual(Object.keys(wide).sort(), ['double', 'dresses', 'folded']); assert.ok(wide.double > 2 * wide.dresses, 'the long clothes take too much room'); assert.equal(runs.find(({ corner }) => corner).rods.length, 2);
+    assert.deepEqual(Object.keys(wide).sort(), ['double', 'dresses', 'small']); assert.equal(wide.small, 1.5, 'the drawers are wider than the owner likes'); assert.ok(wide.double > 2 * wide.dresses, 'the long clothes take too much room'); assert.equal(runs.find(({ corner }) => corner).rods.length, 2);
   }
 });
 
