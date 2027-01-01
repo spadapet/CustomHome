@@ -198,9 +198,9 @@ anything under "Removed or rejected".
 - **Meters:** the owner drew them on the left wall under the front window. Electric is now near the front corner, and gas toward the gate, 3 ft or more from
   the electric meter. The electric one is 3'-6" up, DTE's height for underground service, and the basement's panel is behind the same wall. Gas and
   electric companies have to approve the places.
-- **Hose bibs:** three, asked for by the owner: on the right wall just outside the gate, so the cars can be washed; on the left wall between the gate and the electric meter; and on
+- **Hose bibs:** three, asked for by the owner: on the right wall midway between the gate and the garage's front corner, so the cars can be washed; on the left wall between the gate and the electric meter; and on
   the dining room's side wall, next to the walkway, for the vegetable garden, the patio and the back. The owner asked for the first two places. The right one was first beside the garage doors, but he did not want a
-  hose seen from the street, and then behind the gate, which was too far from the cars. Keep it on the side wall near the gate, away from the front corner. The left one is between the gate and the gas meter, under the library's window, 4 1/2 ft from the fence; the owner had it moved away from the gate. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
+  hose seen from the street, and then behind the gate, which was too far from the cars. It was then close to the gate until the owner asked for it in the center of that stretch of wall. The left one is between the gate and the gas meter, under the library's window, 4 1/2 ft from the fence; the owner had it moved away from the gate. Each is 19" up. The left and garden ones have basement behind them, so the pipes stay inside; the right one has the garage behind it, so its pipe
   needs protection from freezing. They are meant to be frost-free, with vacuum breakers. Green hoses on wall racks hung at all three at first;
   the owner had them removed, so do not bring them back.
 - **Mailbox:** black metal, 15" wide, on the brick between the front door and the column to its right, with

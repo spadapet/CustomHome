@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { lathed } from './builder.js';
-import { GRADE } from './plan.js';
+import { BRICK, GRADE } from './plan.js';
+import { GATES } from './fence.js';
 import { diningWall } from './airconditioners.js';
 
 // Frost-free hose bibs, 19 inches above the ground. That is level with the first floor's joists, with basement behind the left and garden ones, so their pipes stay inside. The right one has the garage behind it.
 const Z = GRADE + 1.6;
-// `out` is the way each faces. The three are: just outside the right gate, for washing the cars; between the left gate and the gas meter, under the library's window; and beside the dining room for the vegetables, the patio and the back. Both gates open away from them.
+// `out` is the way each faces. The three are: on the garage's side, midway between the right gate's post and the front corner, for washing the cars; between the left gate and the gas meter, under the library's window; and beside the dining room for the vegetables, the patio and the back. Both gates open away from them.
 export const hoseBibs = (P) => [
-  { id: 'right', at: [56, 33.7, Z], out: 1 },
+  { id: 'right', at: [56, (GATES[0].y + 0.17 + P.garage.face + BRICK) / 2, Z], out: 1 },
   { id: 'left', at: [0, 43, Z], out: -1 },
   { id: 'garden', at: [diningWall(P), P.dz - 4.45, Z], out: 1 },
 ];
