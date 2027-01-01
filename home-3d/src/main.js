@@ -342,7 +342,7 @@ function refresh() {
   const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || (lit && L === 'all') || ((lit || state.lightRings) && L === String(i)))); if (lit) { scene.background = lighting.night; marks.visible = false; } materials.xmasGlow.uniforms.night.value = +lit; scene.fog.color.copy(lit ? lighting.night : SKY); $('#title').style.color = lit ? '#fff' : '';
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
-  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); $('#c-officeMoved').disabled = !state.options.officeDoor.startsWith('swing');
+  document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); $('#c-officeMoved').disabled = !state.options.officeDoor.startsWith('swing'); $('#c-sideDoor').disabled = state.options.longMud;
   $('#now-view').textContent = $(`[data-view="${state.view}"]`).textContent + (elev || walking ? '' : `, ${$(`[data-level="${L}"]`).textContent}`);
   $('#now-options').textContent = `${OPTIONS.filter((c) => state.options[c.id]).length} of ${OPTIONS.length} on`;
 }

@@ -159,3 +159,9 @@ test('The trim around each dormer window ends at that window, also at the higher
   const casing = (window) => { house.update({ ...base, dormer: { ...base.dormer, window } }, 54, 34); return house.groups.f2.children.filter(m => m.name === 'walls 2: frame').some(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26]).some(([x, y]) => y > 33.28 && y < 34 && Math.abs(x - 44.46) > 3.1 && Math.abs(x - 44.46) < 3.5); }); };
   assert.ok(casing('plain')); for (const window of ['surround', 'keystone', 'box']) assert.ok(!casing(window), window);
 });
+
+test('The garage side door can stand midway between the two windows beside it, except with the long mud room', options, async () => {
+  const [{ buildPlan }, { defaults }] = await Promise.all(['plan.js', 'house.js'].map(load)), look = more => { const wall = buildPlan({ ...defaults(), ...more }).ext1.find(w => w.ops.some(o => o.kind === 'slabDoor')), door = wall.ops.find(o => o.kind === 'slabDoor'), high = wall.ops.filter(o => o.s === 6).sort((p, q) => p.a - q.a); return { door, high }; };
+  const { door, high: [rear, next] } = look({ sideDoor: true }); assert.ok(Math.abs(door.a - rear.b - (next.a - door.b)) < 0.001 && Math.abs(door.b - door.a - 3) < 0.001);
+  assert.equal(look({}).door.a, 18.5); assert.equal(look({ sideDoor: true, longMud: true }).door.a, 18.5);
+});

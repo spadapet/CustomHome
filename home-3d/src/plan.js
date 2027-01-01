@@ -68,6 +68,7 @@ export const OPTIONS = [
   { id: 'studyWall', level: '1', title: 'Wall between the hall and the kids study', at: [20, 24, 2.5], from: [10.5, 26.5, 17] },
   { id: 'studyDoors', level: '1', title: 'Glass pocket doors to the kids study', at: [24.9, 20, 3.5], from: [27.5, 10.5, 9] },
   { id: 'longMud', level: '1', title: 'Long mud room with a window', at: [47, 13, 0], from: [47, 18.5, 25] },
+  { id: 'sideDoor', level: '1', title: 'Garage side door centered between the windows', at: [55.5, 20.75, 2.5], from: [40, 21.5, 15] },
   { id: 'undermount', level: '1', title: 'Undermount kitchen sink', at: [35.2, 1.9, 2.7], from: [33.8, 8, 6.8] },
   { id: 'diningLamps', level: '1', title: 'Dining room wall lamps', on: true, at: [23.1, -4, 4.6], from: [23.1, 9, 5.6] },
   { id: 'sinkLamps', level: '1', title: 'Kitchen wall lamps', on: true, at: [34.6, 1, 4.9], from: [34.2, 9.5, 5.6] },
@@ -170,6 +171,7 @@ export function buildPlan(o) {
   const side = win(-4 + dz / 2, -1 + dz / 2, 1, 1.67); // in each side wall of the dining room
   const split = !!o.guestSplit, guestBath = split ? 34.42 : 34.25; // the guest room's closet and laundry apart, and the front end of its bath
   const inset = 2 * STEP; // how far the garage door sits inside the mud room
+  const high = [10.9, 24.6, 36.39], sideDoor = o.sideDoor && !longMud ? (high[0] + 6 + high[1] - 3) / 2 : 18.5; // where the garage's high windows and its side door start
   const west = 39.67 - m; // mud room side of the kitchen wall
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
   const landing = win(23.52, 29.52, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
@@ -184,8 +186,8 @@ export function buildPlan(o) {
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [opens(win(19.58 - d, 28.58 - d, 3, 1.67), SIDES)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.33), [1]), opens(win(44.33, 50.66, 2, 3.33), [1])] },
-    // The garage has high fixed windows, 6 ft by 2 ft, with their tops in line with the other windows on this floor. The long mud room takes the place of the rear one.
-    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(3.67, 6.67, 1, 1.67), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : []), ...[...(longMud ? [] : [10.9]), 24.6, 36.39].map((a) => win(a, a + 6, 1, 6))] },
+    // The garage has high fixed windows, 6 ft by 2 ft, with their tops in line with the other windows on this floor. The long mud room takes the place of the rear one. Its side door is as drawn, or in the middle between the rear two.
+    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(3.67, 6.67, 1, 1.67), { kind: 'slabDoor', a: sideDoor, b: sideDoor + 3, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : []), ...(longMud ? high.slice(1) : high).map((a) => win(a, a + 6, 1, 6))] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [{ ...opens(picture(2.75, 10.42), [2]), far: false }, frontDoor(o.frontDoor, o.slimEntry, o.entryInside), { ...opens(picture(22.59, 30.17)), far: true }] },

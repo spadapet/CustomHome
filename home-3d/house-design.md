@@ -181,6 +181,7 @@ Switches in the panel:
 | `studyWall` | Wall between the hall and the kids study | off |
 | `studyDoors` | Glass pocket doors to the kids study | off |
 | `longMud` | Long mud room with a window | off |
+| `sideDoor` | Garage side door centered between the windows | off |
 | `undermount` | Undermount kitchen sink | off |
 | `diningLamps` | Dining room wall lamps | on |
 | `sinkLamps` | Kitchen wall lamps | on |
@@ -205,6 +206,7 @@ What they do beyond the walls in section 9:
 - **`flushPorch`** raises the front porch from z -0.5 to -0.04, level with the front door's sill.
 - **`slimEntry`** makes each front door 2'-0" wide instead of about 2'-8". The opening goes from 5'-6" to about 4'-2", still centered on the hall. Styles with one door between side windows don't change (section 8).
 - **`deck`** puts a concrete deck above the garage (section 12).
+- **`sideDoor`** moves the garage's side door 9" toward the front, to the middle between the two high windows beside it, with its floodlight. The long mud room has only one of those windows, so there the door stays as drawn.
 - **`grids`** adds bars to windows (section 8). On by default, as drawn.
 - **`undermount`** changes the apron sink to an undermount one.
 - **`diningLamps`** and **`sinkLamps`** show the wall lamps beside the dining room's big window and beside the kitchen window.
@@ -749,6 +751,11 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, inner wall x 39.17 to 55.08, y 14.58 to 15.16
 - In: First floor, door at x 39.75 to 42.75 in the wall at y 14.58 to 15.16, z 0 to 8 (hinge at the left end; opens toward the rear)
 - In: First floor, inner wall x 29.33 to 39.33, y 21.84 to 22.42
+
+**`sideDoor` turned on**
+
+- Out: First floor, side door, outside at y 18.5 to 21.5 in the wall at x 55.08 to 55.66, z -1.9 to 6.1
+- In: First floor, side door, outside at y 19.25 to 22.25 in the wall at x 55.08 to 55.66, z -1.9 to 6.1
 
 <!-- /data -->
 
