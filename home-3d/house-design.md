@@ -560,6 +560,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 **Windows**
 
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
+  With `windowsOpen` those stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except Bath 3's, beside the deck.
 - Frames are dark bronze. Front picture windows are three side by side, split at 28% and 71% of the width,
   with a bar across at 6.4 ft.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
@@ -2089,7 +2090,7 @@ and no notes, help text or badges.
 - **Design:** the list of designs, save as, share link, delete.
 - **View:** 3D, front, rear, left, right, top and walk around. The flat views show sizes of the house on the outside of the brick, heights at the
   left, and at the front the distance to the property line. Top, of the whole house, shows the lot's width and depth and the front, rear and side setbacks.
-  In the same section: exterior, second floor, first floor, basement; room sizes, furniture, doors open, appliances open, 1 ft grid. Upper floors and
+  In the same section: exterior, second floor, first floor, basement; room sizes, furniture, doors open, windows open, appliances open, 1 ft grid. Upper floors and
   ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor, or outside with the whole house shown, be dragged, turned by 45°, deleted and put back,
   with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
   and goes along in a share link.

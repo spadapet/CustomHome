@@ -151,7 +151,7 @@ function dormerPanel() {
 // Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const settings = createSettings(state, {
-  view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
+  view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.windowsOpen', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'entryInside', 'siding', 'roofing', 'hardware', 'doorHandles', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
   tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', 'options.christmas', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'seating', 'chandelier', 'officeDoor', 'powderWindow', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
@@ -531,7 +531,7 @@ function ui() {
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'twoTone') { state.options.twoTone = t.checked; paint('frame', state.colors.frame); }
-    if (['doors', 'appliances', 'entryInside', 'christmas'].includes(t.id)) { state.options[t.id] = t.checked; rebuild(); }
+    if (['doors', 'windowsOpen', 'appliances', 'entryInside', 'christmas'].includes(t.id)) { state.options[t.id] = t.checked; rebuild(); }
     if (t.id === 'labels') { state.labels = t.checked; refresh(); }
     if (t.id === 'lightTest' || t.id === 'lightRings') { state[t.id] = t.checked; refresh(); }
     if ('light' in t.dataset) { state.lit[t.id] = t.checked; refresh(); }

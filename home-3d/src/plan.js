@@ -106,7 +106,9 @@ const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding 
 export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only the first does.
+// The hinge is at the outer side of a row, but never beside a door. A single one has it at its rear or left side, or with `far` at the other, as beside the deck's door.
 const opens = (w, units = [0]) => ({ ...w, opens: units });
+export const hingedFar = (ops, o, i) => !!o.far || (o.units > 1 && i === o.units - 1 && !joined(ops, o).right);
 // Where the units of a window start and end, as fractions of its width. Those side by side are separate windows, with a post between each two inside, POST wide, so that each can have its own shade.
 export const PICTURE = [0, 0.28, 0.71, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows
 // The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
@@ -226,7 +228,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [] },
     { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : opens(sash(34.1, 36.95, 1, 3.6))].filter((q) => !o.plainFront || q.kind !== 'window') }, // the deck keeps its door
     { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: o.plainFront ? [] : [sash(51.95, 54.8, 1, 3.6)] },
-    { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [opens(win(34.67, 37.33, 1, 3.75))] },
+    { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [{ ...opens(win(34.67, 37.33, 1, 3.75)), far: true }] },
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
     { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [sash(15.1, 18.06, 1)] },
     { side: 'W', f: 51.66, a: bay3[1], b: 32.58, e0: 0, ops: [] },

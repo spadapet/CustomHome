@@ -203,6 +203,28 @@ test('No trim of the living room window hangs over the patio door beside it, ins
   }
 });
 
+test('"Windows open" opens every window with a crank and no other, clear of each other, the open doors and everything outside', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { FLOOR0, FLOOR2, hingedFar, unitsOf }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), meshes = () => Object.values(house.groups).flatMap(g => g.children).filter(m => m.isMesh);
+  for (const more of [{}, { deck: true, longMud: true, powderWindow: 'wide' }]) {
+    const shut = { ...defaults(), ...more, doors: true }; house.update(shut, 45, 38); const before = new Set(meshes());
+    house.update({ ...shut, windowsOpen: true }, 45, 38); const all = meshes(), sashes = [];
+    assert.deepEqual([...new Set(all.filter(m => !before.has(m)).map(m => m.name.match(/^[a-z ]+\d?/)[0]))].sort(), ['walls 0', 'walls 1', 'walls 2'], 'only the walls are drawn again');
+    for (const m of all) m.updateWorldMatrix(true, false);
+    const walls = all.filter(m => /^walls/.test(m.name)), rest = all.filter(m => !walls.includes(m)), ray = new THREE.Raycaster();
+    for (const [level, list] of [house.plan.ext0, house.plan.ext1, house.plan.ext2].entries()) for (const { side, f, ops } of list) for (const o of ops) if (['window', 'picture'].includes(o.kind) && !o.slit && !o.continued) for (let i = 0, k = unitsOf(o); i < o.units; i++) {
+      const [a, b] = [k[i], k[i + 1]].map(e => o.a + (o.b - o.a) * e), out = 'NE'.includes(side) ? -1 : 1, flat = 'EW'.includes(side), q = hingedFar(ops, o, i) ? b - 0.15 : a + 0.15, name = `${o.a} #${i} on floor ${level}`;
+      const at = v => (flat ? [q, f + out * v] : [f + out * v, q]), hits = (v, far, list) => { const found = []; for (let z = o.s + 0.1; z < o.h; z += 0.4) { const [x, y] = at(v); ray.set(new THREE.Vector3(x - 28, z + [FLOOR0, 0, FLOOR2][level], y - 26), new THREE.Vector3(flat ? 0 : out, 0, flat ? out : 0)); ray.far = far; found.push(...ray.intersectObjects(list, false).map(h => h.object.name)); } return found; };
+      assert.equal(hits(0.6, b - a, walls).length > 0, !!o.opens?.includes(i), name);
+      if (o.opens?.includes(i)) { assert.deepEqual(hits(0.5, b - a - 0.4, rest), [], name); sashes.push([level, at(0), at(b - a)]); }
+    }
+    const turn = ([x, y], [u, v], [p, q]) => Math.sign((u - x) * (q - y) - (v - y) * (p - x));
+    for (const [n, p, q] of sashes) for (const [m, r, s] of sashes) if (n === m && p !== r) assert.ok(turn(p, q, r) === turn(p, q, s) || turn(r, s, p) === turn(r, s, q), `${p} meets ${r} on floor ${n}`);
+    assert.ok(sashes.length > 20);
+  }
+});
+
 test('"Doors open" opens one office door flat against the wall, clear of the desk, and leaves the one by the elliptical closed', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js')]);

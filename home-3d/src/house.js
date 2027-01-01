@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { NICHE, PICTURE, POST, unitsOf, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
+import { NICHE, PICTURE, POST, hingedFar, unitsOf, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
 import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
@@ -130,8 +130,8 @@ function exterior(B, group, w, base, z1, z2) {
     if (o.slit) continue;
     cut = o.kind === 'window' && (o.s < z1 || o.h > z2);
     const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
-    const lite = (p, q, r, u) => {
-      for (const [i, j, z, y] of [[p, p + f, r, u], [q - f, q, r, u], [p + f, q - f, u - f, u], [p + f, q - f, r, r + f]]) frame(i, j, -inner, 0.02, z, y);
+    const lite = (p, q, r, u, e = 0) => { // `e` leaves out the outer part of the frame
+      for (const [i, j, z, y] of [[p + e, p + f, r + e, u - e], [q - f, q - e, r + e, u - e], [p + f, q - f, u - f, u - e], [p + f, q - f, r + e, r + f]]) frame(i, j, -inner, 0.02, z, y);
       const { part = 0, look } = o.frosted ?? {}, clear = r + f + (u - r - 2 * f) * part; if (part) frost(p + f, q - f, r + f, clear, u - f, look);
       if (part < 1) put('glass', p + f, q - f, -0.13, -0.08, clear, u - f);
     };
@@ -155,8 +155,15 @@ function exterior(B, group, w, base, z1, z2) {
     } else if (isWin) {
       const n = o.units, uw = (b - a) / n;
       for (let i = 0; i < n; i++) {
-        lite(a + i * uw, a + (i + 1) * uw, s, h);
-        if (B.grids && base >= 0 && s - base < HIGH) grid(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f); else if (plain) bars(a + i * uw + f, a + (i + 1) * uw - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
+        const p = a + i * uw, q = p + uw, unit = (e) => {
+          lite(p, q, s, h, e);
+          if (B.grids && base >= 0 && s - base < HIGH) grid(p + f, q - f, s + f, h - f); else if (plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
+        };
+        if (!B.airing || !o.opens?.includes(i)) { unit(0); continue; }
+        // Cranked open: the sash stands straight out and an edge of the frame stays.
+        const e = 0.06, far = hingedFar(ops, o, i), pin = far ? q - e : p + e, turn = far ? -1 : 1, edge = w.f + out * 0.02;
+        frame(p, p + e, -inner, 0.02, s, h); frame(q - e, q, -inner, 0.02, s, h); frame(p + e, q - e, -inner, 0.02, h - e, h); frame(p + e, q - e, -inner, 0.02, s, s + e);
+        along === 'x' ? B.swing([pin, edge], [turn, 0], [0, out], 90, () => unit(e)) : B.swing([edge, pin], [0, turn], [out, 0], 90, () => unit(e));
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
     else if (o.kind === 'slabDoor') {
@@ -364,7 +371,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', seating: 'rear', chandelier: 'shades', officeDoor: 'swing', powderWindow: 'tall', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', seating: 'rear', chandelier: 'shades', officeDoor: 'swing', powderWindow: 'tall', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, windowsOpen: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans0', 'cans', 'cans2'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -372,10 +379,10 @@ export function createHouse(materials) {
   // Redraws the parts that these choices change. `maxHeight` is the highest the roof may go, in feet above grade. `rightAngle` is for a right dormer unlike the other two.
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1]; fitRooms(P);
-    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.untrimmed = !B.sided && o.windowTrim === 'none'; B.grids = o.grids; B.start();
-    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.untrimmed], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
-    B.section('walls 0', [P.ext0, P.int0], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, w.top ?? CEIL0)); P.int0.forEach((w) => (w[0] === 'x' && w[1] === 26.41 ? middleWall(B, w) : interior(B, 'f0', w, FLOOR0))); });
-    B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.untrimmed], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
+    B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.untrimmed = !B.sided && o.windowTrim === 'none'; B.grids = o.grids; B.airing = o.windowsOpen; B.start();
+    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.untrimmed, B.airing], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.section('walls 0', [P.ext0, P.int0, B.airing], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, w.top ?? CEIL0)); P.int0.forEach((w) => (w[0] === 'x' && w[1] === 26.41 ? middleWall(B, w) : interior(B, 'f0', w, FLOOR0))); });
+    B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.untrimmed, B.airing], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech, P.guestBath, P.longMud], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
