@@ -13,7 +13,7 @@ import { SEATING, SEATING_VIEW } from './seating.js';
 import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
 import { CHANDELIERS, CHANDELIER_VIEW } from './chandeliers.js';
 import { NUMBER_PLACES, numberView } from './housenumber.js';
-import { OPTIONS, OFFICE_DOORS, officeDoorView, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
+import { OPTIONS, OFFICE_DOORS, officeDoorView, POWDER_WINDOWS, POWDER_VIEW, FLOOR0, CEIL0, FLOOR2, PLATE2, GRADE, CEIL, LOT, STREET, feet } from './plan.js';
 import { toWorld } from './builder.js';
 import { createHouse, defaults, ROOFINGS, HOUSE_WALLS } from './house.js';
 import { coverage } from './coverage.js';
@@ -154,7 +154,7 @@ const settings = createSettings(state, {
   view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   colors: [...Object.keys(PAINTS).map((p) => `colors.${p}`), 'floorWidth', ...['twoTone', 'entryInside', 'siding', 'roofing', 'hardware', 'doorHandles', 'frontDoor', 'garageDoor', 'windowTrim', 'columnStyle', 'columnSize', 'lightStyle'].map((k) => `options.${k}`)],
-  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', 'options.christmas', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'seating', 'chandelier', 'officeDoor', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
+  tile: ['floorTile', ...Object.keys(TILE_ROOMS)].map((k) => `options.${k}`), layout: ['layout'], lighting: ['lightTest', 'lightRings', 'options.christmas', ...Object.keys(state.lit).map((k) => `lit.${k}`)], options: ['fireplace', 'seating', 'chandelier', 'officeDoor', 'powderWindow', 'numberPlace', ...OPTIONS.map((c) => c.id)].map((k) => `options.${k}`),
 }, {
   // House colors are saved by name, because their places in the lists can change. A walk is not saved.
   pack: (path, v) => (path.startsWith('colors.') ? COLORS[path.slice(7)][v].name : v === 'walk' ? '3d' : v),
@@ -497,7 +497,7 @@ function ui() {
   $('#tiles').innerHTML = [['floorTile', 'All tiled floors'], ...Object.entries(TILE_ROOMS).map(([id, [name]]) => [id, name])].map(([id, name], i) => `<div class="field"><span><label for="${id}">${name}</label><button data-look="${id}" aria-label="Show: ${name}">Show</button></span><select id="${id}" data-tile>${i ? '<option value="same">Same as all</option>' : ''}${grouped(FLOOR_TILES)}</select></div>`).join('');
   const lightBox = ([id, name]) => `<label class="check"><input type="checkbox" id="${id}" data-light>${name}</label>`; $('#litKinds').innerHTML = Object.entries(LIT_KINDS).map((k) => `<tr><th scope="row">${lightBox(k)}</th><td></td><td></td><td></td><td></td></tr>`).join('');
   for (const floor of [0, 1, 2]) $(`#litRooms${floor}`).insertAdjacentHTML('beforeend', LIT_ROOMS.filter((r) => r[3] === floor).map(lightBox).join(''));
-  $('#officeDoor').innerHTML = grouped(OFFICE_DOORS, state.options.officeDoor); $('#seating').innerHTML = grouped(SEATING, state.options.seating);
+  $('#officeDoor').innerHTML = grouped(OFFICE_DOORS, state.options.officeDoor); $('#powderWindow').innerHTML = grouped(POWDER_WINDOWS, state.options.powderWindow); $('#seating').innerHTML = grouped(SEATING, state.options.seating);
   $('#chandelier').innerHTML = Object.entries(CHANDELIERS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#numberPlace').innerHTML = Object.entries(NUMBER_PLACES).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
   $('#now-colors').innerHTML = Object.keys(PAINTS).map((p) => `<i id="now-${p}" style="background:var(--${p})"></i>`).join('');
@@ -511,7 +511,7 @@ function ui() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.view) setView(b.dataset.view); else if (b.dataset.level) setLevel(b.dataset.level);
-    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, SEATING_VIEW, CHANDELIER_VIEW, officeDoorView(state.options), ...TILE_VIEWS, DORMER_VIEW, DOOR_HANDLE_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
+    else if (b.dataset.look) look([...OPTIONS, FIREPLACE_VIEW, SEATING_VIEW, CHANDELIER_VIEW, officeDoorView(state.options), POWDER_VIEW, ...TILE_VIEWS, DORMER_VIEW, DOOR_HANDLE_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)].find((c) => c.id === b.dataset.look));
     else if (b.id === 'edit') editFurniture(); else if (b.dataset.reset) reset(b.dataset.reset); else if ('lit' in b.dataset) { for (const [id] of LIT_ROOMS) state.lit[id] = $(`#${id}`).checked = !!b.dataset.lit; refresh(); } else if (b.dataset.design) designButton(b.dataset.design);
     else if (b.id === 'toggle') { showPanel(document.body.classList.contains('closed')); resize(); }
     settings.save(); showDesign();
@@ -527,7 +527,7 @@ function ui() {
     if (t.id === 'dormer-boxes') setDormer('boxes', t.checked);
     if (t.id === 'floorWidth') { state.floorWidth = +t.value; paint('floor', state.colors.floor); }
     if ('tile' in t.dataset) { state.options[t.id] = t.value; layTile(); }
-    if (['hardware', 'doorHandles', 'fireplace', 'seating', 'chandelier', 'officeDoor', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize', 'lightStyle', 'numberPlace'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
+    if (['hardware', 'doorHandles', 'fireplace', 'seating', 'chandelier', 'officeDoor', 'powderWindow', 'garageDoor', 'frontDoor', 'columnStyle', 'columnSize', 'lightStyle', 'numberPlace'].includes(t.id)) { state.options[t.id] = t.value; rebuild(); if (t.id === 'columnStyle') paint('columns', state.colors.columns); }
     if (t.dataset.skin) { state.options[t.id] = t.value; rebuild(); paint(t.dataset.skin, state.colors[t.dataset.skin]); }
     if (t.id === 'windowTrimStyle') { state.options.windowTrim = t.value; rebuild(); paint('windowTrim', state.colors.windowTrim); }
     if (t.id === 'twoTone') { state.options.twoTone = t.checked; paint('frame', state.colors.frame); }

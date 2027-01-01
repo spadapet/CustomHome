@@ -117,6 +117,16 @@ const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) 
 
 export const BRICKS = -0.9, SKIRT = 0; // where the brick would start, on the concrete; the top of the stone base around the house
 // Short high windows on the left, in the concrete between the pavers and the brick: two in the rec room and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
+// The powder room's window. `frosted` says how much of the glass is covered from the bottom up, as a fraction, and how: even when there is no `look`.
+export const POWDER_WINDOWS = {
+  Tall: [['tall', 'Tall, lower half frosted'], ['tallMost', 'Tall, frosted up to the top row'], ['tallFade', 'Tall, frost fading out in stripes'], ['tallRibs', 'Tall, lower half ribbed glass'], ['tallAll', 'Tall, all frosted']],
+  Wide: [['wide', 'Wide, lower part frosted'], ['wideAll', 'Wide, all frosted']],
+  Small: [['small', 'Small, lower part frosted'], ['smallAll', 'Small, all frosted'], ['smallClear', 'Small, clear glass']],
+};
+export const POWDER_VIEW = { id: 'powderWindow', level: '1', at: [0.9, 34.6, 4], from: [6.8, 35.4, 5.2] };
+export const powderTall = ({ powderWindow: id = 'tall' }) => id.startsWith('tall');
+const FROSTS = { tall: { part: 1 / 2 }, tallMost: { part: 3 / 4 }, tallFade: { part: 1 / 2, look: 'stripes' }, tallRibs: { part: 1 / 2, look: 'ribs' }, wide: { part: 2 / 3 }, small: { part: 2 / 3 } };
+const powder = (o, id = o.powderWindow ?? 'tall') => ({ ...opens(id.startsWith('wide') ? win(33.1, 37.1, 2, 3.6) : win(33.1, 35.78, 1, powderTall(o) ? 1.67 : 3.6)), ...(id !== 'smallClear' && { frosted: FROSTS[id] ?? { part: 1 } }) });
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
 const slits = [4.665, 17.88, 35.325].map(slit); // the middle one is drawn at 14.665, behind the foot of the fireplace's bump-out, so it stands under the first floor's window instead
 function basement(o, d, dz) {
@@ -156,7 +166,7 @@ export function buildPlan(o) {
      patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), opens(win(33.1, 35.78, 1, 3.6)), picture(40.67, 48.33, { s: 3.25 })] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), powder(o), picture(40.67, 48.33, { s: 3.25 })] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [wide, patioDoor] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [win(19.58 - d, 28.58 - d, 3, 1.67)] },
@@ -209,7 +219,7 @@ export function buildPlan(o) {
   const bay4 = [2, 11.91], bay3 = [21.25, 31.17], bay5 = [38.65, 50.27];
   const ext2 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), opens(win(33.69, 36.35, 1, 3.75))] },
-    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), { ...opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75)), frosted: true }, opens(win(24.88, 27.56, 1, 3.75)), win(30.5, 33.5, 1, 3.75)] },
+    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), { ...opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75)), frosted: { part: 1 / 2 } }, opens(win(24.88, 27.56, 1, 3.75)), win(30.5, 33.5, 1, 3.75)] },
     { side: 'S', f: 37.67, a: 0.33, b: rear2 + STUD, e0: 0.34, e1: -0.58, ops: [] },
     { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), opens(win(50.73, 53.41, 1, 3.75))] },
     { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [] },

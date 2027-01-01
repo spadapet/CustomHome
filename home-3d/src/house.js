@@ -102,6 +102,12 @@ function exterior(B, group, w, base, z1, z2) {
     put('bronze', m - 0.03, m + 0.3, y - 0.13, y - 0.08, s + 0.11, s + 0.14); put('bronze', m + 0.25, m + 0.31, y - 0.24, y - 0.08, s + 0.1, s + 0.15);
   };
 
+  // Frosted glass from `r` to `z`: even, in ribs 3/4 in wide, or with stripes above it that get thinner toward the top at `u`.
+  const frost = (p, q, r, z, u, look) => {
+    if (look !== 'ribs') put('frosted', p, q, -0.13, -0.08, r, z);
+    else for (let n = Math.round((q - p) * 16), k = 0; k < n; k++) { const a = p + ((q - p) * k) / n, w = (q - p) / n; put('frosted', a, a + w * 0.6, -0.14, -0.07, r, z); put('frostedEdge', a + w * 0.6, a + w, -0.13, -0.08, r, z); }
+    if (look === 'stripes') for (let n = 16, k = 0, step = ((u - z) * 0.8) / n; k < n; k++) put('frosted', p, q, -0.135, -0.075, z + step * (k + 0.25), z + step * (k + 0.25 + 0.7 * (1 - k / n)));
+  };
   // Grid bars at the given fractions of a pane, 3/4 in wide.
   const bars = (p, q, r, u, vs, hs) => {
     for (const [m, y1, y2] of BARS) { for (const k of vs) put(m, p + (q - p) * k - 0.03, p + (q - p) * k + 0.03, y1, y2, r, u); for (const k of hs) put(m, p, q, y1, y2, r + (u - r) * k - 0.03, r + (u - r) * k + 0.03); }
@@ -126,8 +132,8 @@ function exterior(B, group, w, base, z1, z2) {
     const { a, b, s, h } = o, f = 0.17, isWin = o.kind === 'window' || o.kind === 'picture', inner = isWin ? STUD - SILL : 0.22, plain = isCased(w, o);
     const lite = (p, q, r, u) => {
       for (const [i, j, z, y] of [[p, p + f, r, u], [q - f, q, r, u], [p + f, q - f, u - f, u], [p + f, q - f, r, r + f]]) frame(i, j, -inner, 0.02, z, y);
-      const half = o.frosted ? (r + u) / 2 : r + f; if (o.frosted) put('frosted', p + f, q - f, -0.13, -0.08, r + f, half);
-      put('glass', p + f, q - f, -0.13, -0.08, half, u - f);
+      const { part = 0, look } = o.frosted ?? {}, clear = r + f + (u - r - 2 * f) * part; if (part) frost(p + f, q - f, r + f, clear, u - f, look);
+      if (part < 1) put('glass', p + f, q - f, -0.13, -0.08, clear, u - f);
     };
     // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others.
     if (plain && o.kind !== 'entry') {
@@ -358,7 +364,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', seating: 'rear', chandelier: 'shades', officeDoor: 'swing', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', seating: 'rear', chandelier: 'shades', officeDoor: 'swing', powderWindow: 'tall', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans0', 'cans', 'cans2'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);

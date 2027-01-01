@@ -91,12 +91,20 @@ test('Every bathroom vanity is the one the owner chose or made of standard cabin
 
 test('Every toilet has a paper holder in reach, beside the front of its seat and clear of the bowl', options, async () => {
   const { measure } = await load('measure.mjs');
-  for (const chosen of [{}, { guestSplit: true }]) {
-    const { furniture } = measure(chosen), toilets = furniture.filter(({ kind }) => kind === 'toilet'), holders = furniture.filter(({ kind }) => kind === 'paperHolder'); assert.equal(toilets.length, 7); assert.equal(holders.length, 7);
+  for (const chosen of [{}, { guestSplit: true }, { powderWindow: 'small' }]) {
+    const { furniture } = measure(chosen), toilets = furniture.filter(({ kind }) => kind === 'toilet'), holders = furniture.filter(({ kind }) => /^paper(Holder|Stand)$/.test(kind)); assert.equal(toilets.length, 7); assert.equal(holders.length, 7);
     for (const { args: [x, y, turn], level, room } of toilets) {
       const near = holders.filter((h) => h.level === level).map(({ min, max }) => { const corners = [min, max].map(([a, b]) => [(a - x) * Math.cos(turn) - (b - y) * Math.sin(turn), (a - x) * Math.sin(turn) + (b - y) * Math.cos(turn)]), [u, v] = [0, 1].map((k) => corners.map((c) => c[k]).sort((a, b) => a - b)); return { side: Math.min(...u.map(Math.abs)), from: v[0], to: v[1], crosses: u[0] < 0 && u[1] > 0 }; });
       assert.ok(near.some(({ side, from, to, crosses }) => !crosses && side > 0.85 && side < 1.75 && from > 1 && to < 2.8), `${room}: ${JSON.stringify(near)}`);
     }
+  }
+});
+
+test('The powder room paper holder never hangs in front of its window', options, async () => {
+  const [{ measure }, { POWDER_WINDOWS }] = await Promise.all([load('measure.mjs'), load('plan.js')]);
+  for (const [powderWindow] of Object.values(POWDER_WINDOWS).flat()) {
+    const { furniture, P } = measure({ powderWindow }), window = P.ext1[0].ops.find(({ a }) => a === 33.1), [roll] = furniture.filter(({ kind, room }) => /^paper/.test(kind) && room === 'Powder room');
+    assert.ok(roll.kind === 'paperStand' || roll.max[2] < window.s - 0.3, powderWindow);
   }
 });
 

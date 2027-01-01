@@ -73,6 +73,8 @@ walls, furniture or `solid.js`, flood fill from the driveway with `H.walk.step` 
 
 ## Traps
 
+- In `run.cjs` the browser may draw only three or four frames in all. Reset buttons and designs rebuild at the next frame, so they can look broken. To give it frames, start the script with
+  `window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16);` and wait 3 seconds before the first click.
 - Headless time is simulated: durations read as 0 and animations barely run. To
   measure speed, serve the page to headless Edge without `--virtual-time-budget`, send
   the times back with `fetch`, and end with `gl.readPixels`. `H.renderer.info.render` gives

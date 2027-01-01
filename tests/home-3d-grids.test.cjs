@@ -73,6 +73,17 @@ test('Only the lower half of the master bath window is frosted, as drawn or tall
   }
 });
 
+test('The powder room window is frosted from the bottom up, as far as each choice says', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  for (const [powderWindow, sill, top] of [['tall', 1.67, 1 / 2], ['tallMost', 1.67, 3 / 4], ['tallRibs', 1.67, 1 / 2], ['tallAll', 1.67, 1], ['wide', 3.6, 2 / 3], ['small', 3.6, 2 / 3], ['smallAll', 3.6, 1], ['smallClear', 3.6, 0]]) {
+    house.update({ ...defaults(), powderWindow }, 45, 38);
+    const boxes = house.groups.f1.children.filter((m) => m.name === 'walls 1: frosted').map((m) => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; });
+    assert.equal(boxes.length, top ? 1 : 0, powderWindow); if (!top) continue;
+    const low = sill + 0.17, [{ min, max }] = boxes; assert.ok(Math.abs(min.y - low) < 0.01 && Math.abs(max.y - (low + (8 - 0.17 - low) * top)) < 0.01, `${powderWindow}: ${min.y} to ${max.y}`);
+  }
+});
+
 test('The trim around each dormer window ends at that window, also at the higher one in the laundry', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), base = defaults();

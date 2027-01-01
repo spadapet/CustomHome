@@ -18,7 +18,7 @@ test('Every ready-made design is different and uses only colors and styles the p
     assert.ok(styles[i][name], name);
     return Object.entries(styles[i][name]).flatMap(([key, group]) => (Array.isArray(group) ? group.map(([id]) => id) : key));
   });
-  const offered = { officeDoor: Object.values(styles[10].OFFICE_DOORS).flat().map(([id]) => id), doorHandles: Object.values(styles[9].DOOR_HANDLES).flat().map(([id]) => id), frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace, columnSize: Object.keys(styles[2].COLUMN_SIZES), numberPlace: Object.keys(styles[6].NUMBER_PLACES), lightStyle: Object.keys(styles[7].LIGHT_STYLES), chandelier: Object.keys(styles[8].CHANDELIERS), roofing: Object.keys(ROOFINGS), siding: Object.keys(HOUSE_WALLS) };
+  const offered = { officeDoor: Object.values(styles[10].OFFICE_DOORS).flat().map(([id]) => id), powderWindow: Object.values(styles[10].POWDER_WINDOWS).flat().map(([id]) => id), doorHandles: Object.values(styles[9].DOOR_HANDLES).flat().map(([id]) => id), frontDoor, garageDoor, columnStyle, windowTrim, hardware, fireplace, columnSize: Object.keys(styles[2].COLUMN_SIZES), numberPlace: Object.keys(styles[6].NUMBER_PLACES), lightStyle: Object.keys(styles[7].LIGHT_STYLES), chandelier: Object.keys(styles[8].CHANDELIERS), roofing: Object.keys(ROOFINGS), siding: Object.keys(HOUSE_WALLS) };
   const start = defaults();
   const problem = (key, value) => {
     const [kind, name, list] = key.split('.');
