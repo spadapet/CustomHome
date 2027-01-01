@@ -232,7 +232,7 @@ export function buildPlan(o) {
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
     { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [sash(15.1, 18.06, 1)] },
     { side: 'W', f: 51.66, a: bay3[1], b: 32.58, e0: 0, ops: [] },
-    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad' }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]))] })),
+    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad' }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]), [i === 1 ? 1 : 0])] })), // Bedroom 3's opens on the right, the other two on the left
   ];
 
   const steam = o.shortShower ? SHORT_STEAM : STEAM, toCloset = o.shortShower ? (7.33 + steam.y[0] - 2.66) / 2 : 7.67; // the closet's door is where it is drawn, or in the middle between the toilet room and the shorter shower

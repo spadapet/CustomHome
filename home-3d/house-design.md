@@ -536,7 +536,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
 | 2W10 | window | x 15.1 to 18.06 | 2'-11 1/2" | 1.7 | 8 | 1 unit; fixed; front window |
 | 2W12 | window | x 4 to 9.91 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
-| 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
+| 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 2; front window |
 | 2W14 | window | x 41.38 to 47.55 | 6'-2" | 3.6 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
 | 2i1 | door | y 11.41 to 14.08 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
 | 2i4 | door | y 1.25 to 3.25 | 2'-0" | 0 | 8 | hinge at the rear end; opens toward the right |
@@ -564,6 +564,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   Each of those has a bug screen on the inside, charcoal mesh in a slim frame in the inside color, which stays in place.
   With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door, and at the rear or left side of a single one, except the two in the corner over the garage, Bath 3's and the loft's, which swing away from each other. The two on the front porch are hinged on the side away from the front door.
   In the dining room the outer two of the three in back crank open, and the one in each side wall is fixed.
+  Of the pairs under the front gables, seen from the street, Bedroom 3's cranks open on the right and the other two on the left.
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
