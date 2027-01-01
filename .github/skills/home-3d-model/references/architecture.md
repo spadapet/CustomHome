@@ -107,7 +107,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   the three front ones and their valleys.
 - Low roofs: `porch`, `shed` (garage), `hipped` (rear and `diningRoof`) and `deck`.
 - `dormerAngle` is the slope of the three front gables only, up to the top of the main roof. With `rightDormer` on, the laundry one has `rightAngle` instead. Past 45 degrees the laundry one tops the wing's ridge and
-  ends there upright (`backGable`). `o.rightRoof` (`RIGHT_ROOFS`) changes that: `sloped` carries the wing's rear plane up, `through` runs the ridge to the rear wall with a second `gableEnd` and no rear gutter under it,
+  ends there upright (`backGable`). `o.rightRoof` (`RIGHT_ROOFS`) changes that: `past` moves that end 2 ft (`PAST`) down the rear slope, `sloped` carries the wing's rear plane up, `through` runs the ridge to the rear wall with a second `gableEnd` and no rear gutter under it,
   `raised` multiplies the wing's height by `lift`, and `level` lowers the gable's slope. An angle or height change
   redraws 'roof', and 'dormer gables' only when a slope changes
   and the gables have trim. Dormer walls do

@@ -41,7 +41,8 @@ const wing = (push) => ({ x: [37.6, 56.5], y: [10.5 - push, 33.83], walls: [11.1
 const EAVE = PLATE2 + HEEL, CLEAR = 1.27; // height of a roof's edge, and how much of the front slopes is left out under the front gables
 
 // How the roof over the garage side meets its front gable, where that one is higher than the ridge behind it, as [id, name].
-export const RIGHT_ROOFS = [['upright', 'Upright back'], ['sloped', 'Sloped back'], ['through', 'Ridge through to the rear'], ['raised', 'Steeper roof behind it'], ['level', 'Level with the roof behind it']];
+export const RIGHT_ROOFS = [['upright', 'Upright back'], ['past', 'Ridge 2 ft past the top'], ['sloped', 'Sloped back'], ['through', 'Ridge through to the rear'], ['raised', 'Steeper roof behind it'], ['level', 'Level with the roof behind it']];
+const PAST = 2; // how far `past` runs beyond the ridge behind it
 export const RIGHT_ROOF_VIEW = { id: 'rightRoof', level: 'all', at: [45, 24, 21], from: [68, 56, 41] };
 
 // Everything of a side gable roof on one plate height. `height` gives how far the roof has risen `d` feet in from the eaves, and `bend` is where its slope eases. The wing rises `lift` times as steeply. With `through`, its front gable's sides, that one has a second gable in the rear.
@@ -82,7 +83,7 @@ function gabled(B, WING, { height, bend, steep, bays, lift, through }) {
   gable(MIDDLE, n2, 38.01, 'brick', MIDDLE.y[0], meet + 0.05, [1, 0], WING); gable(WING, w2, 56, 'brick', ...WING.y, [1, 1]);
 }
 
-// Gable over a front bay. Its front edge is at `edge`. Its ridge runs back to `yBack`, into the roof behind it. Where it is higher than the ridge there, `over` gives that ridge's height, and the gable ends
+// Gable over a front bay. Its front edge is at `edge`. Its ridge runs back to `yBack`, into the roof behind it. Where it is higher than the ridge there, `over` gives that roof's height at `yBack`, and the gable ends
 // above it in an upright wall with a small square window, or in a slope of `hip` down to it. With `rear`, [the face of the rear wall, its roof's edge], the ridge runs all the way there and ends in a second gable.
 function frontGable(B, group, [x1, x2], wall, edge, yBack, pitch, face, { over, hip, rear }) {
   const m = (x1 + x2) / 2, half = (x2 - x1) / 2 + OVER, H = half * pitch, z = EAVE, yf = edge, top = z + H, upright = over && !hip && !rear;
@@ -129,12 +130,12 @@ export function roof(B, P, o, dormerAngle, maxHeight, rightAngle) {
   const WING = wing(P.push), steep = 7 / 12, run = (MAIN.y[1] - MAIN.y[0]) / 2, rise = maxHeight + GRADE - EAVE, gentle = 3 / 12;
   const cap = gentle / steep, knee = run * steep <= rise ? Infinity : (rise - run * gentle) / (1 - cap), height = (d) => Math.min(d * steep, knee) + Math.max(0, d * steep - knee) * cap;
   const inward = (h) => (h <= knee ? h / steep : (knee + (h - knee) / cap) / steep); // how far in from the eaves the roof is that high
-  // The front gables rise at the chosen angles, and stop at the top of the main roof. A ridge runs back until the roof behind it is that high. The one over the garage can pass the ridge behind it. Then it ends there, or runs on, or either roof changes its slope until the two ridges are level.
+  // The front gables rise at the chosen angles, and stop at the top of the main roof. A ridge runs back until the roof behind it is that high. The one over the garage can pass the ridge behind it. Then it ends there, or a little past it on the rear slope, or runs on, or either roof changes its slope until the two ridges are level.
   let lift = 1; const kind = o.rightRoof ?? 'upright', bays = (o.noDormers ? [] : [[P.bay4, MAIN], [P.bay3, MAIN], [P.bay5, WING]]).map(([bay, { y, walls }], i) => {
     const deep = (y[1] - y[0]) / 2, half = (bay[1] - bay[0]) / 2 + OVER, garage = i === 2; let slope = Math.min(Math.tan(((garage ? rightAngle : dormerAngle) * Math.PI) / 180), height(run) / half);
     if (garage && half * slope > height(deep)) { if (kind === 'level') slope = height(deep) / half; if (kind === 'raised') lift = (half * slope) / height(deep); }
-    const ridge = height(deep) * (garage ? lift : 1), over = half * slope > ridge + 0.02 && EAVE + ridge, rear = garage && kind === 'through' && [walls[0], y[0]];
-    return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: rear ? y[1] - deep : y[1] - Math.min(inward((half * slope) / (garage ? lift : 1)), deep), ends: { over, rear, hip: kind === 'sloped' && steep } };
+    const ridge = height(deep) * (garage ? lift : 1), high = half * slope > ridge + 0.02, past = garage && high && kind === 'past' ? PAST : 0, over = high && (past ? EAVE + height(deep - past) : EAVE + ridge), rear = garage && kind === 'through' && [walls[0], y[0]];
+    return { bay, front: walls[1] + BAYS[i], edge: y[1] + BRICK, slope, back: rear ? y[1] - deep : y[1] - Math.min(inward((half * slope) / (garage ? lift : 1)), deep) - past, ends: { over, rear, hip: kind === 'sloped' && steep } };
   });
   const faces = bays.map((_, i) => ownWalls(o.dormer, i) ?? 'gable');
   B.section('roof', [dormerAngle, rightAngle, maxHeight, o.roofing, faces, P.push, kind], () => { gabled(B, WING, { height, bend: knee / steep, steep, bays, lift, through: kind === 'through' && bays[2]?.bay }); bays.forEach(({ bay, front, edge, back, slope, ends }, i) => frontGable(B, 'roof', bay, front, edge + 0.004, back, slope, faces[i], ends)); });
