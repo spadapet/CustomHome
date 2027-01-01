@@ -2235,8 +2235,8 @@ For the architect, engineer, builder or city:
 
 ## 27. The comments for the architect
 
-`architect-comments.html`, beside the `home-3d` folder, has the owner's 9 comments on the 12.28.26 drawings, each with its piece of the drawing, and 7 views of
-"Custom home" without a house number. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
+`architect-comments.html`, beside the `home-3d` folder, has the owner's 10 comments on the 12.28.26 drawings, each with its piece of the drawing, and 7 views of
+"Custom home" without a house number and with `sideDoor` on, as comment 10 asks. It is shared with the architect by link. Each comment has a "Done" checkbox. The checkmarks are saved in a jsonbin.io bin, named with its key in
 `architect-comments-save.js`; while those are empty the checkboxes stay hidden. Never write the key anywhere else.
 
 A new set of comments replaces the old one, and its numbers start at 1 again. One added to the present set takes the next number, under its own sheet, so the others keep theirs. A checkmark is saved under the comment's `id` in the page without its first letter,
@@ -2253,6 +2253,7 @@ such as `1228-1`, so give each set the date of its drawings; plain numbers belon
 | 7 | The master bedroom's rear windows taller, like the ones on the floor below | As drawn. Their sill is 3'-2" above the floor; the ones below start at 1'-8" |
 | 8 | A bathtub instead of the shower in the basement bath | Yes, Bath 5 has a tub with a shower over it |
 | 9 | The master bath's shower 6 ft long, 6" shorter, for a wider way to the closet and an easier fit for its door | As drawn, 6'-6". `shortShower` makes it 6 ft and centers the door; it is on in Custom home |
+| 10 | Three high, long picture windows in the garage, and its side door moved a little to be centered between two of them | The windows are there. The door is as drawn; `sideDoor` centers it, and is on only in the page's views |
 
 The 24 comments on the 12.27.26 drawings are all done and off the page. The model differs from one of them, a later choice of his: the mud room shelves are 18" inside instead of 21", for his wire
 baskets.
