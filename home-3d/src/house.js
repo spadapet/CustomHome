@@ -48,6 +48,7 @@ function wall(B, group, mat, axis, c1, c2, a, b, z1, z2, ops = []) {
 }
 
 const SILL = 5 / 12; // from the inside wall face to the window frame
+const LIP = 0.06; // the edge of a window's frame that stays in the wall when it opens
 const PICTURE_BAR = 6.4; // the big front windows have a bar across at this height
 
 // White inside trim around an opening, and only around the outside of a window with several parts: flat boards at the sides, and a header with a thin bead below and a projecting cap.
@@ -135,6 +136,11 @@ function exterior(B, group, w, base, z1, z2) {
       const { part = 0, look } = o.frosted ?? {}, clear = r + f + (u - r - 2 * f) * part; if (part) frost(p + f, q - f, r + f, clear, u - f, look);
       if (part < 1) put('glass', p + f, q - f, -0.13, -0.08, clear, u - f);
     };
+    // Bug screen on the inside of a unit that opens. It stays in the wall when the sash swings out.
+    const screen = (p, q, r, u) => {
+      for (const [i, j, z, y] of [[p + LIP, p + f, r + LIP, u - LIP], [q - f, q - LIP, r + LIP, u - LIP], [p + f, q - f, u - f, u - LIP], [p + f, q - f, r + LIP, r + f]]) put('frameIn', i, j, -inner - 0.012, -inner, z, y);
+      put('bugScreen', p + f, q - f, -inner - 0.006, -inner, r + f, u - f);
+    };
     // Front openings are simply cased, as on the elevation. `windowtrim.js` draws around the others. Without trim, the brick runs right up to the windows here too.
     if (plain && o.kind !== 'entry' && !(B.untrimmed && skin === 'brick' && isWin)) {
       const tr = skin === 'brick' ? 0.05 : 0.06, c = 0.2, mat = o.kind === 'garage' ? (B.sided ? 'dormerTrim' : 'trim') : 'frame';
@@ -159,9 +165,11 @@ function exterior(B, group, w, base, z1, z2) {
           lite(p, q, s, h, e);
           if (B.grids && base >= 0 && s - base < HIGH) grid(p + f, q - f, s + f, h - f); else if (plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
         };
-        if (!B.airing || !o.opens?.includes(i)) { unit(0); continue; }
+        if (!o.opens?.includes(i)) { unit(0); continue; }
+        screen(p, q, s, h);
+        if (!B.airing) { unit(0); continue; }
         // Cranked open: the sash stands straight out and an edge of the frame stays.
-        const e = 0.06, far = hingedFar(ops, o, i), pin = far ? q - e : p + e, turn = far ? -1 : 1, edge = w.f + out * 0.02;
+        const e = LIP, far = hingedFar(ops, o, i), pin = far ? q - e : p + e, turn = far ? -1 : 1, edge = w.f + out * 0.02;
         frame(p, p + e, -inner, 0.02, s, h); frame(q - e, q, -inner, 0.02, s, h); frame(p + e, q - e, -inner, 0.02, h - e, h); frame(p + e, q - e, -inner, 0.02, s, s + e);
         along === 'x' ? B.swing([pin, edge], [turn, 0], [0, out], 90, () => unit(e)) : B.swing([edge, pin], [0, turn], [out, 0], 90, () => unit(e));
       }

@@ -225,6 +225,22 @@ test('"Windows open" opens every window with a crank and no other, clear of each
   }
 });
 
+test('every window with a crank has a screen inside that stays in place, and no other window has one', options, async () => {
+  const load = file => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { createHouse, defaults }, { FLOOR0, FLOOR2, unitsOf }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster();
+  for (const windowsOpen of [false, true]) {
+    house.update({ ...defaults(), windowsOpen }, 45, 38); let count = 0;
+    const screens = Object.values(house.groups).flatMap(g => g.children).filter(m => m.isMesh && /: bugScreen$/.test(m.name)); for (const m of screens) m.updateWorldMatrix(true, false);
+    for (const [level, list] of [house.plan.ext0, house.plan.ext1, house.plan.ext2].entries()) for (const { side, f, ops } of list) for (const o of ops) if (['window', 'picture'].includes(o.kind) && !o.slit && !o.continued) for (let i = 0, k = unitsOf(o); i < o.units; i++) {
+      const [a, b] = [k[i], k[i + 1]].map(e => o.a + (o.b - o.a) * e), out = 'NE'.includes(side) ? -1 : 1, flat = 'EW'.includes(side), v = f - out, q = (a + b) / 2;
+      const seen = [0.25, 0.5, 0.75].map(e => { const z = o.s + (o.h - o.s) * e + [FLOOR0, 0, FLOOR2][level]; ray.set(new THREE.Vector3((flat ? q : v) - 28, z, (flat ? v : q) - 26), new THREE.Vector3(flat ? 0 : out, 0, flat ? out : 0)); ray.far = 1; return ray.intersectObjects(screens, false).length > 0; });
+      const has = !!o.opens?.includes(i); count += has; assert.deepEqual(seen, [has, has, has], `${side} ${o.a} #${i} on floor ${level}, ${windowsOpen ? 'open' : 'shut'}`);
+    }
+    assert.ok(count > 20);
+  }
+});
+
 test('"Doors open" opens one office door flat against the wall, clear of the desk, and leaves the one by the elliptical closed', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('house.js')]);

@@ -241,6 +241,7 @@ anything under "Removed or rejected".
   garage doors. Off by default. In the office it opens only the glass door near the back desk, all
   the way against the wall. The one near the elliptical stays closed, as the owner asked. As pocket doors both open, and so they do at the rear wall (`officeMoved`).
 - **"Windows open"**, asked for by the owner, cranks every window with a crank wide open: the sash stands straight out on a side hinge. Fixed windows stay shut: the big front ones, the dining room's three, the stairs', the middle one of each three, and one of most pairs. The hinges were chosen here so that open windows clear each other, the open doors and everything outside.
+- **Window screens:** the owner asked for them on every window that cranks open. Each is on the inside, as with real windows that swing out, in a slim frame in the window's inside color, and stays in place when the window is open. The fixed windows have none. Dark mesh was chosen here because it is the easiest to see through.
 - **"Appliances open"** covers the refrigerator, freezer, both ovens, both
   dishwashers, and the washers and dryers. Off by default.
 - White trim with sills and a decorative header. White 8" baseboards match the

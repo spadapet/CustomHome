@@ -368,6 +368,8 @@ export function createMaterials(aniso, env) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.02, 0.03, 0.05), 0.7 * max(gridLine.x, gridLine.y));
       }`);
   };
+  // Window screens: a charcoal weave, about 10 threads per inch, that turns into an even tint from farther away.
+  M.bugScreen = std({ map: tex(canvas(256, 256, (g) => { g.fillStyle = '#fff'; for (let i = 0; i < 16; i++) { g.fillRect(i * 16, 0, 3, 256); g.fillRect(0, i * 16, 256, 3); } }), [0.133, 0.133], aniso), color: 0x23282b, roughness: 0.9, transparent: true, depthWrite: false });
   M.clearBox = std({ color: 0xe6f0f2, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false });
   for (const k of Object.keys(TILE_ROOMS)) M[k] = std({ map: M.tile.map, color: TINT });
   M.epoxy = std({ map: tex(flakes(), [3, 3], aniso), color: TINT, roughness: 0.35 }); // the garage's floor and the storage room's
