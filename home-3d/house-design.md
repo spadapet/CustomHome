@@ -497,7 +497,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
 | 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 2 |
-| 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
+| 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 45 to 54 | 9'-0" | -1.9 | 6.1 |  |

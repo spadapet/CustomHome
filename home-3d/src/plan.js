@@ -176,7 +176,7 @@ export function buildPlan(o) {
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [opens(win(19.58 - d, 28.58 - d, 3, 1.67), SIDES)] },
     { side: 'S', f: 31.67 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: 0.33, a: 31.09 - d, b: 55.66, e0: -0.92, ops: [opens(win(32.21 - sink, 38.54 - sink, 2, 3.33), [1]), opens(win(44.33, 50.66, 2, 3.33), [1])] },
-    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
+    { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(3.67, 6.67, 1, 1.67), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
     { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [awnings(picture(2.75, 10.42)), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), awnings(picture(22.59, 30.17))] },
