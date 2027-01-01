@@ -564,7 +564,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door and over the two kitchen sinks, and at the rear or left side of a single one, except Bath 3's, beside the deck.
   Over each sink the left one is fixed, and the right one is hinged in the middle and swings to the left, seen from the sink.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
-  with a bar across at 6.4 ft. Below the bar the outer two of the guest room's crank open, and only the right one of the office's, away from the porch chairs. They and the outer two of the office's side window are big enough to climb out of.
+  with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open, away from the porch chairs. Those and the outer two of the office's side window are big enough to climb out of.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
   under a brick header as drawn. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame of every window in it, the front ones too; windows in the dormers' stone or siding, and a front in siding, keep their casing. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
@@ -818,7 +818,7 @@ gables. There are no downspouts, as the owner asked, so where the water goes is 
   under a slim cap, and the porch's base has the same stone.
 - Under the front door is brick with a thin stone sill, 2" high, no board.
 - Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall. An electric heater like the back porch's is in
-  the ceiling over each pair, at (5, 54.4) and (26.75, 54.4). The left pair is left of where the office's window swings. Custom home has no chairs in front of the guest room's, whose two sides both open.
+  the ceiling over each pair, at (5, 54.4) and (27.95, 54.4). Both pairs are clear of where the front windows swing. Custom home has only the left pair.
 - Lanterns on the two middle columns and beside the garage doors, none between the garage doors. A smaller one at the back, in the middle of the brick between the patio door and the dining room.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door as drawn, and between the garage doors in "Custom home".
 - Shrubs at y 58.4 and x 2.4, 5, 7.6, 10.2, 23, 25.5, 28 and 30.5.
@@ -1583,9 +1583,9 @@ Heights here are above the first floor.
 | Adirondack chair | 2.1 to 4.2 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
 | Adirondack chair | 5.8 to 7.9 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
 | Small slatted table | 4.38 to 5.62 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
-| Adirondack chair | 23.85 to 25.95 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
-| Adirondack chair | 27.55 to 29.65 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
-| Small slatted table | 26.13 to 27.37 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
+| Adirondack chair | 25.05 to 27.15 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
+| Adirondack chair | 28.75 to 30.85 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
+| Small slatted table | 27.33 to 28.57 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
 | Round table, 30" | 5.22 to 7.78 | -2.68 to -0.12 | -1.92 to 0.5 | front |  |
 | Armchair | 3.2 to 5.16 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
 | Armchair | 7.84 to 9.8 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
@@ -1593,7 +1593,7 @@ Heights here are above the first floor.
 | Cedar shoe bench | 13.66 to 15.03 | -4.98 to -3.02 | -1.93 to -0.43 | left |  |
 | Electric heater, set into the porch ceiling | 3.95 to 9.05 | -3.84 to -3.16 | 8.89 to 8.96 | front |  |
 | Electric heater, set into the porch ceiling | 2.45 to 7.55 | 54.06 to 54.74 | 8.89 to 8.96 | front |  |
-| Electric heater, set into the porch ceiling | 24.2 to 29.3 | 54.06 to 54.74 | 8.89 to 8.96 | front |  |
+| Electric heater, set into the porch ceiling | 25.4 to 30.5 | 54.06 to 54.74 | 8.89 to 8.96 | front |  |
 | Garbage can | 56.12 to 58.39 | 15.35 to 17.45 | -1.93 to 1.43 | right |  |
 | Recycling can | 56.12 to 58.39 | 13.13 to 15.23 | -1.93 to 1.43 | right |  |
 | Yard waste can | 56.12 to 58.39 | 10.91 to 13.01 | -1.93 to 1.43 | right |  |

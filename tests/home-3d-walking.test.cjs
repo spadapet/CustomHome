@@ -229,7 +229,6 @@ test('nothing stands where a window swings on its way open', options, async () =
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { createHouse, defaults }, { FLOOR0, FLOOR2, PICTURE, hingedFar, unitsOf }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('house.js'), load('plan.js')]);
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })) })), ray = new THREE.Raycaster(); house.update(defaults(), 45, 38);
-  house.arrange(new Map(['chair3', 'chair4', 'table2'].map(k => [`porch chairs/${k}`, { gone: true }]))); // the page opens without the pair at the guest room's window
   const rest = Object.values(house.groups).flatMap(g => g.children).filter(m => m.isMesh && !/^walls/.test(m.name)), found = new Set(); for (const m of rest) m.updateWorldMatrix(true, false);
   for (const [level, list] of [house.plan.ext0, house.plan.ext1, house.plan.ext2].entries()) for (const { side, f, ops } of list) for (const o of ops) for (const i of o.opens ?? []) {
     const k = unitsOf(o), [a, b] = [k[i], k[i + 1]].map(e => o.a + (o.b - o.a) * e), out = 'NE'.includes(side) ? -1 : 1, flat = 'EW'.includes(side), far = hingedFar(ops, o, i), pin = far ? b - 0.06 : a + 0.06, top = o.kind === 'picture' ? 6.4 : o.h;
@@ -263,7 +262,7 @@ test('the office and the guest room each have windows that open wide enough to c
   const house = fs.readFileSync(path.join(src, 'house.js'), 'utf8'), bar = Number(house.match(/PICTURE_BAR = ([\d.]+)/)[1]), { ext1 } = buildPlan(defaults());
   const big = [ext1[0].ops.at(-1), ...ext1.at(-1).ops.filter(o => o.kind === 'picture')]; assert.equal(big.length, 3);
   for (const o of big) {
-    assert.ok(o.opens.includes(2)); assert.ok(o.s * 12 <= 44);
+    assert.ok(o.opens.length); assert.ok(o.s * 12 <= 44);
     for (const i of o.opens) { // Andersen's 100 Series casement: clear opening in inches, with the widest hinge
       const k = unitsOf(o), wide = (o.b - o.a) * (k[i + 1] - k[i]) * 12 - 7.79, tall = ((o.kind === 'picture' ? bar : o.h) - o.s) * 12 - 5.694;
       assert.ok(wide >= 20 && tall >= 24 && wide * tall / 144 >= 5.7, `${o.a} #${i}: ${wide} by ${tall}`);

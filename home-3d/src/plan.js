@@ -25,7 +25,7 @@ export const BRICK = 0.34;
 export const STUCCO = 0.08;
 export const DECK = { x: [32.92, 55.66], y: [33.17, 41], z: FLOOR2 - 0.1, curb: 10.77, rail: 3 }; // over the garage, behind a shingled skirt roof
 export const PATIO = { x: 15.16, right: 16.01, y: -13.67, roof: -6 }; // back porch, level with the pavers: the brick of the dining room beside it, its right edge behind that room, its rear edge, and the edge of the roof over the part by the house
-export const PORCH_SEATS = [5, 26.75]; // middle of each pair of chairs on the front porch, with a heater above. The first is left of where the office's window swings
+export const PORCH_SEATS = [5, 27.95]; // middle of each pair of chairs on the front porch, with a heater above, clear of where the front windows swing
 export const SHRUBS = [2.4, 5, 7.6, 10.2, 23, 25.5, 28, 30.5].map((x) => [x, 58.4, 1.0 + 0.12 * Math.sin(x * 3)]); // in front of the porch: middle and radius
 export const lump = (x, y, a, b, c) => { const k = 1 + 0.07 * Math.sin(a * 9 + x) * Math.cos(b * 8 + y) + 0.05 * Math.sin(c * 13); return [a * k, b * k * 0.85, c * k]; }; // makes a round shrub at (x, y) uneven
 export const BENCH_DEEP = 1.33; // depth of the shoe bench
@@ -178,7 +178,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [opens(picture(2.75, 10.42), [2]), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), opens(picture(22.59, 30.17), SIDES)] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [opens(picture(2.75, 10.42), [2]), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), opens(picture(22.59, 30.17))] },
   ];
 
   const int1 = [
