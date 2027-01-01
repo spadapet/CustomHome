@@ -91,6 +91,12 @@ export function pieces(B, G, base, style) {
       g.computeVertexNormals(); s.put(m, g, u, v + out, low + 0.05 - long / 2);
     }
   }
+  // A roll of toilet paper on a bronze arm, with its middle 26" up, where one fits every toilet.
+  function paperHolder(s, u, z = 26 / 12, m = 'casing') {
+    const r = 0.19, half = 0.17, v = 0.27, post = u - half - 0.07; s.put('bronze', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), post, 0.015, z); s.beam('bronze', [post, 0.02, z], [post, v + 0.02, z], 0.04); s.put('bronze', new THREE.CylinderGeometry(0.02, 0.02, 2 * half + 0.13, 12).rotateZ(Math.PI / 2), u - 0.005, v, z); s.ball('bronze', u + half + 0.06, v, z, 0.032);
+    const roll = (mat, points) => s.put(mat, new THREE.LatheGeometry(points.map(([a, b]) => new THREE.Vector2(a, b)), 28).rotateZ(Math.PI / 2), u, v, z); roll(m, [[0.07, -half], [r - 0.01, -half], [r, 0.01 - half], [r, half - 0.01], [r - 0.01, half], [0.07, half]]); roll('oakDark', [[0.07, half], [0.066, half], [0.066, -half], [0.07, -half]]);
+    s.box(m, u - half + 0.004, u + half - 0.004, v + r - 0.008, v + r + 0.002, z - 0.4, z); // the end that hangs down
+  }
   // One hook, `z` high.
   function hook(s, u, z) { s.put('bronze', new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24).rotateX(Math.PI / 2), u, 0.03, z); s.beam('bronze', [u, 0.03, z], [u, 0.17, z - 0.03], 0.045); s.beam('bronze', [u, 0.17, z - 0.045], [u, 0.2, z + 0.06], 0.045); }
   // A bath towel gathered on a hook.
@@ -416,5 +422,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, hook, towelHook, valve, seatShower, bottleNiche, tiledWall, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer, washTower }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, paperHolder, hook, towelHook, valve, seatShower, bottleNiche, tiledWall, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer, washTower }, G, base);
 }

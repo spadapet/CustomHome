@@ -124,7 +124,7 @@ function first(B, F, P, o) {
   });
 
   B.section('guest bath', [o.hardware, P.guestBath], () => {
-    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelHook(spot(27.7, P.guestBath, REAR), 0, 5);
+    F.vanity(26, 29.25, FRONT, 5.12, 1.85, [['drawers', 18], ['sink', 24], ['drawers', 18]], { wall: -1 }); F.toilet(30.4, 29.25, FRONT); F.towelHook(spot(27.7, P.guestBath, REAR), 0, 5); F.paperHolder(spot(32, 31.5, LEFT), 0);
   });
 
   B.section('stair light 0', [], () => F.sconce(spot(0.92, 26.52, RIGHT), 0, 0.3)); // 5'-9" over the landing on the way down, which is as high as the first floor
@@ -141,7 +141,7 @@ function first(B, F, P, o) {
   const outward = !moved && o.officeDoor?.startsWith('swingOut'); // the office doors would hit the hall's light, which is then centered between them, 4" clear of both
   B.section('foyer', [o.hardware, outward], () => {
     drum(spot(16.58, outward ? 44.58 : 46.55));
-    F.toilet(2.7, 31.66, FRONT); F.gavino(5.48, 31.66, FRONT); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen');
+    F.toilet(2.7, 31.66, FRONT); F.gavino(5.48, 31.66, FRONT); F.towelRing(spot(3.6, 37.67, REAR), 0, 4.5, 'linen'); F.paperHolder(spot(0.92, 34, RIGHT), 0);
     F.closet(10.46, 31.66, FRONT, [[2.84, 'long'], [2.84, 'long']], { d: 1.6, seed: 31, set: ['charcoal', 'denim', 'rust', 'couch', 'moss', 'leather'] });
   });
 
@@ -256,9 +256,9 @@ function second(B, F, P, o) {
   });
 
   B.section('master bath and bath 2', [o.hardware, push, P.steam], () => {
-    F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.92, 7.42); // full length, on the toilet room's wall, 3" over the baseboard
+    F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.paperHolder(spot(27.67, 3.2, LEFT), 0); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.92, 7.42); // full length, on the toilet room's wall, 3" over the baseboard
     steamShower(B, F, P.steam); tub(B, F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
-    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5);
+    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5); F.paperHolder(spot(53.75, 15.05 - push, FRONT), 0); // on the vanity's side, like in Baths 3 and 4, because the shower's glass is on the other side
   });
 
   // The counter and machines stand along the rear wall. `r` turns a span of the house into one along that wall.
@@ -288,8 +288,8 @@ function second(B, F, P, o) {
 
   B.section('front shades and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
     for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 51.36, (a + b) / 2 + k * 2.96 + 0.07, (a + b) / 2 + (k + 1) * 2.96 - 0.07, up + 8);
-    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5);
-    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5);
+    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5); F.paperHolder(spot(28.95, 33.99, LEFT), 0);
+    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5); F.paperHolder(spot(4.14, 32.99, RIGHT), 0);
   });
 }
 

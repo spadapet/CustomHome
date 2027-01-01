@@ -1098,6 +1098,7 @@ guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's 
 upstairs are 3 by 5 ft with one glass side; the basement bath has a tub and shower in one instead, across its front end, x 0.92 to 7.1 and y 37.38 to 40.05: a standard white 60" x 32" x 19" alcove tub against
 the right wall, with the drain, spout, handle at 3.2 ft, shower head and hand shower at that end, and a tiled ledge with a stone top in the 14" left over at the other end. A fixed glass panel 30" long stands on the rim from the right wall, up to 6.9 ft; the rest is open to climb in. Its niche is in the long wall behind the tub, at x 5.2.
 The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel hook each, 5 ft up, with a bath towel. No towel bars anywhere.
+Every toilet has a paper holder with its roll 26" up, on the wall beside the front of the seat, or on the vanity's side in Baths 2, 3 and 4, where the shower's glass is on the other side.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
@@ -1204,6 +1205,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 29.64 to 31.16 | 29.27 to 31.45 | 0 to 2.56 | front |  |
+| Toilet paper holder | 31.54 to 32 | 31.18 to 31.76 | 1.77 to 2.36 | left | 26" up |
 
 **Guest room**
 
@@ -1252,6 +1254,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 1.94 to 3.46 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 3.98 to 6.98 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel ring | 3.21 to 3.99 | 37.39 to 37.67 | 2.9 to 4.59 | rear | 4'-6" up |
+| Toilet paper holder | 0.92 to 1.38 | 33.74 to 34.32 | 1.77 to 2.36 | right | 26" up |
 
 **Coat closet**
 
@@ -1311,6 +1314,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 25.44 to 26.96 | 0.93 to 3.11 | 0 to 2.56 | front |  |
+| Toilet paper holder | 27.21 to 27.67 | 2.88 to 3.46 | 1.77 to 2.36 | left | 26" up |
 
 **Master linen closet**
 
@@ -1377,6 +1381,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 52.88 to 55.06 | 14.74 to 16.26 | 0 to 2.56 | left |  |
 | Shower | 50.08 to 55.08 | 17.57 to 20.86 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07; bottle niche at 53.2, 20.57 |
 | Towel hook | 50.08 to 50.3 | 15.05 to 15.75 | 2.54 to 5.08 | right | 5'-0" up |
+| Toilet paper holder | 53.42 to 54.01 | 14.05 to 14.51 | 1.77 to 2.36 | front | 26" up |
 
 **Bedroom 2 closet**
 
@@ -1433,6 +1438,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
+| Toilet paper holder | 28.49 to 28.95 | 33.66 to 34.25 | 1.77 to 2.36 | left | 26" up |
 
 **Bath 4**
 
@@ -1442,6 +1448,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
+| Toilet paper holder | 4.14 to 4.6 | 32.73 to 33.32 | 1.77 to 2.36 | right | 26" up |
 
 **Linen closet**
 
@@ -1526,6 +1533,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
 | Tub and shower in one | 0.92 to 7.1 | 37.37 to 40.35 | 0 to 9 |  | 6'-2" x 2'-8"; tub 60" x 32" x 19" at the end with the head, then a ledge 14 1/4" long; glass: 30" on the tub's rim from the head's wall; tile: left, right, front; head at 7.1, 38.72; bottle niche at 5.2, 40.05 |
 | Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
+| Toilet paper holder | 0.92 to 1.38 | 33.54 to 34.13 | 1.77 to 2.36 | right | 26" up |
 
 **Closet under the stairs**
 

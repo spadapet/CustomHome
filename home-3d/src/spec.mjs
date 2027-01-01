@@ -147,6 +147,7 @@ const DETAILS = {
   sconce: ([, z]) => ['Wall lamp', `${feet(z)} up`],
   towelRing: ([, z]) => ['Towel ring', `${feet(z)} up`],
   towelHook: ([, z]) => ['Towel hook', `${feet(z)} up`],
+  paperHolder: () => ['Toilet paper holder', '26" up'],
 };
 const NO_FACE = ['shower'], CLOSETS = ['closet', 'closetCorner'];
 function named(furniture) {

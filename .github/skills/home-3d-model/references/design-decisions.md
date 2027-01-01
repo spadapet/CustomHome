@@ -272,7 +272,7 @@ the architect's drawings; View is left alone and room sizes go back to their sta
 keeps choices not saved yet; a removed design can be brought back until the next change. The first saved design (`SAVED`), Custom home, is what the page opens with. The other four keep the owner's choices on the new house: all brick, level porch, no
 grids and the tall master bath window.
 - **Hardware:** the owner wants every handle, hinge, faucet and other fitting in bronze, never black. It is the material
-  `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel rings and hooks, closet rods,
+  `bronze`: door levers and hinges, pulls and knobs, faucets, drains, shower fittings and frames, towel rings and hooks, toilet paper holders, closet rods,
   window cranks, and the hardware on the garage doors and gates. Lights, mirror frames and decor stay brass, the mailbox,
   house number and stair rails black, and the handles on stainless appliances steel.
   Doors have levers instead of knobs. The owner picked Baldwin's Tube lever with the contemporary round rose (PS.TUB.CRR,
@@ -418,6 +418,7 @@ grids and the tall master bath window.
   heavy or deep-screwed can go on that wall. The seat was a chair at first, then a built-in stool in the front left corner, which was
   removed. He marked where he wants it: a bench all the way across the rear end, but not a big one, so it is 12" deep. The handle and the hand shower are on the left wall beside it, where he circled,
   in reach from the bench. The shower head stayed on the front wall. She then had the bottle niche moved from there to the long left wall, between the handle and the head.
+- **Toilet paper** (`paperHolder` in `pieces.js`): the owner wants a holder at every toilet. It is 26" up beside the front of the seat: on the wall next to the toilet, or on the side of the vanity in Baths 2, 3 and 4, where the shower's glass is on the other side.
 - **Guest shower's door** (`guestShowerDoor` in `steam.js`, `GUEST_SHOWER` in `plan.js`): the owner noticed that its glass had no way in. A clear glass door, 28" wide, is in the middle of the glass and opens out. It is hinged at the end by the bench, 6" away from the tiled wall so that it clears the vanity; hinged at the other end it would stand in front of the bath's door. The showers of Baths 2, 3 and 4 still have fixed glass all along and no door; he has not asked for those.
 - **Floor tile** (`floortile.js`): the owner asked for various tiles to choose from wherever the floor isn't hardwood. One dropdown sets every tiled floor, and each room can have its own. Light gray squares are still the default. He later asked for `linear`, 2' x 1' gray tiles with fine lines along them, stacked in a grid with light joints, from a photo. Shower floors, wall tile, the basement's vinyl and the epoxy floors are not part of it.
 - **Epoxy floors:** the owner sent a photo of a flaked epoxy floor for the garage's and the basement storage room's concrete: tan with brown, black and cream chips and a clear coat. The colors in `FLAKES` were matched to that photo's lights and darks. The steps from the garage stay plain concrete.

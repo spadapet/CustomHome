@@ -89,6 +89,17 @@ test('Every bathroom vanity is the one the owner chose or made of standard cabin
   }
 });
 
+test('Every toilet has a paper holder in reach, beside the front of its seat and clear of the bowl', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const chosen of [{}, { guestSplit: true }]) {
+    const { furniture } = measure(chosen), toilets = furniture.filter(({ kind }) => kind === 'toilet'), holders = furniture.filter(({ kind }) => kind === 'paperHolder'); assert.equal(toilets.length, 7); assert.equal(holders.length, 7);
+    for (const { args: [x, y, turn], level, room } of toilets) {
+      const near = holders.filter((h) => h.level === level).map(({ min, max }) => { const corners = [min, max].map(([a, b]) => [(a - x) * Math.cos(turn) - (b - y) * Math.sin(turn), (a - x) * Math.sin(turn) + (b - y) * Math.cos(turn)]), [u, v] = [0, 1].map((k) => corners.map((c) => c[k]).sort((a, b) => a - b)); return { side: Math.min(...u.map(Math.abs)), from: v[0], to: v[1], crosses: u[0] < 0 && u[1] > 0 }; });
+      assert.ok(near.some(({ side, from, to, crosses }) => !crosses && side > 0.85 && side < 1.75 && from > 1 && to < 2.8), `${room}: ${JSON.stringify(near)}`);
+    }
+  }
+});
+
 test('Every bedroom closet has room to hang dresses', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name))) {
