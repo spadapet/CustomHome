@@ -5,6 +5,7 @@ import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
 import { living } from './living.js';
+import { seating } from './seating.js';
 import { shapes } from './shapes.js';
 import { rooms } from './rooms.js';
 import { LOOKS } from './dormers.js';
@@ -357,7 +358,7 @@ function ceilings(B, P) {
 
 export const ROOFINGS = { shingles: 'Shingles', metal: 'Standing seam metal', low: 'Shingles, metal on the low roofs' }, HOUSE_WALLS = { brick: 'Brick', lap: 'Lap siding', batten: 'Board and batten' };
 // The choices the page opens with, which the measurements page describes.
-export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', chandelier: 'shades', officeDoor: 'swing', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
+export const defaults = () => ({ ...Object.fromEntries(OPTIONS.map((c) => [c.id, !!c.on])), hardware: 'fluted', doorHandles: 'tube', garageDoor: 'plain', frontDoor: 'drawn', windowTrim: 'sill', columnStyle: 'stone', columnSize: 'regular', lightStyle: 'lantern', numberPlace: 'door', fireplace: 'ledge', seating: 'rear', chandelier: 'shades', officeDoor: 'swing', floorTile: 'square', ...Object.fromEntries(Object.keys(TILE_ROOMS).map((k) => [k, 'same'])), twoTone: false, entryInside: false, christmas: false, roofing: 'shingles', siding: 'brick', doors: false, appliances: false, dormer: { ...LOOKS.blueprint.choices } });
 
 export function createHouse(materials) {
   const groups = Object.fromEntries(['ground', 'site', 'base', 'f0', 'cap0', 'furn0', 'f1', 'cap1', 'furn', 'f2', 'cap2', 'furn2', 'roofLow', 'roof', 'lids', 'cans0', 'cans', 'cans2'].map((n) => [n, new THREE.Group()])), B = new Builder(materials, groups);
@@ -372,7 +373,7 @@ export function createHouse(materials) {
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech, P.guestBath, P.longMud], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
-    living(B, P, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
+    living(B, P, o); seating(B, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => ceilings(B, P));
     B.section('canned lights 0', [P.d, P.dz, P.longMud], () => cannedLights0(B, P)); B.section('canned lights', [P.longMud, P.split], () => cannedLights1(B, P)); B.section('garage lights', [P.longMud], () => stripLights(B, P)); B.section('canned lights 2', [P.bath2, P.mech, P.steam], () => cannedLights2(B, P)); vehicles(B, P.garage);

@@ -100,6 +100,19 @@ test('Every toilet has a paper holder in reach, beside the front of its seat and
   }
 });
 
+test('Every new way to seat the living room leaves the patio door, fire, piano, tree and walkway clear', options, async () => {
+  const [{ measure }, { SEATING }] = await Promise.all([load('measure.mjs'), load('seating.js')]), seen = new Set();
+  for (const [id] of Object.values(SEATING).flat()) {
+    const { movable } = measure({ seating: id }), seats = movable.filter((p) => /^(sofa|rug and chairs|seating \w+)\//.test(p.id)), others = movable.filter((p) => p.id.startsWith('tree and piano/'));
+    assert.ok(seats.length && seats.every((p) => p.id.startsWith(`seating ${id}/`) !== (id === 'rear')), id); seen.add(JSON.stringify(seats.map(({ low, high }) => [low, high])));
+    const blocked = [...others, { id: 'patio door', low: [11.17, 0.91], high: [14.17, 4] }, { id: 'fire', low: [0.92, 7.6], high: [5, 15.2] }, { id: 'walkway', low: [16.1, 0.91], high: [19, 21.84] }];
+    // The first L was there before, and the saved layout moves it and takes its chairs away. The chair of the small one stands in the L's open corner, inside its box.
+    if (id === 'rear') continue;
+    seats.forEach((a, i) => { for (const b of [...blocked, ...(id === 'small' ? [] : seats.slice(i + 1))]) assert.ok([0, 1].some((k) => a.high[k] <= b.low[k] || b.high[k] <= a.low[k]), `${id}: ${a.id} is in the way of ${b.id}`); });
+  }
+  assert.equal(seen.size, 11); // the two with a chaise mirror each other in the same box
+});
+
 test('Every bedroom closet has room to hang dresses', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name))) {

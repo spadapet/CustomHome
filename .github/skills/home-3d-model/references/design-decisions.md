@@ -372,6 +372,7 @@ grids and the tall master bath window.
 - L-shaped sectional, 11'-3" by 7'-8", centered on the fireplace, its back in
   line with the dining room wall. Two swivel chairs in cream; one leaves
   when the couch comes closer. One lamp table at the open end. No coffee table.
+- The owners weren't sure about the L, so `seating` offers eleven other ways to seat the room (`seating.js`): L-shaped, chaises, U-shaped, sofas, a curved one and swivel chairs. The L is still the default. Same mushroom and cream fabrics; no lamp tables, coffee tables, rugs or pillows.
 - Gas fireplace 48" wide, its flames moving only during a walk, in a 7.5 ft surround with a 65" TV
   above and six styles. 3 ft windows beside it.
 - 7'-6" Christmas tree with an angel, in the rear corner. Piano by the stairs. Musical notes float out

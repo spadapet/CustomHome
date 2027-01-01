@@ -19,8 +19,8 @@ export function living(B, P, o) {
   const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
 
   B.section('fireplace', [o.fireplace], () => fireplace(o.fireplace));
-  B.section('sofa', [tip], () => B.slim(() => { B.item('sofa', couch); B.item('side', lampTable); }), -P.d);
-  B.section('rug and chairs', [P.d], chairs); // the rug is gone; saved furniture layouts find the chairs by this name
+  const usual = o.seating === 'rear'; B.section('sofa', [tip, usual], () => { if (usual) B.slim(() => { B.item('sofa', couch); B.item('side', lampTable); }); }, -P.d);
+  B.section('rug and chairs', [P.d, usual], () => { if (usual) chairs(); }); // the rug is gone; saved furniture layouts find the chairs by this name
   B.section('living room shades', P.ext1.slice(0, 2), shades);
   B.section('tree and piano', [], () => { B.item('tree', tree); B.item('piano', piano); });
 

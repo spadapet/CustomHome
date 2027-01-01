@@ -66,6 +66,6 @@ function survey(choices) {
     }
     for (const n of notes) { if (!n.at) continue; const room = floors[{ 0: 0, 2: 2 }[n.floor.at(-1)] ?? 1].at(...n.at); if (!room) throw new Error(`No room at ${n.kind} ${n.at}`); room.notes.push(n); }
     const furniture = made.list().map((p) => ({ ...p, level: +(p.group.match(/\d/) ?? 1), room: floors[+(p.group.match(/\d/) ?? 1)].at((p.min[0] + p.max[0]) / 2, (p.min[1] + p.max[1]) / 2)?.name }));
-    return { P, rooms, windows, doors, notes, furniture, movable: house.furniture.map(({ id, floor, box, section: { right } }) => ({ id, level: floor, middle: [(box.min.x + box.max.x) / 2 + CX + right, (box.min.z + box.max.z) / 2 + CY] })), appliances: house.appliances, cover: coverage(house), flooring: flooring(house), ridge: house.ridge, FLOOR2 };
+    return { P, rooms, windows, doors, notes, furniture, movable: house.furniture.map(({ id, floor, box, section: { right } }) => ({ id, level: floor, middle: [(box.min.x + box.max.x) / 2 + CX + right, (box.min.z + box.max.z) / 2 + CY], low: [box.min.x + CX + right, box.min.z + CY], high: [box.max.x + CX + right, box.max.z + CY] })), appliances: house.appliances, cover: coverage(house), flooring: flooring(house), ridge: house.ridge, FLOOR2 };
   } finally { Builder.prototype.note = keep; made.stop(); }
 }

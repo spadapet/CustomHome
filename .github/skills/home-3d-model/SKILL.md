@@ -121,6 +121,7 @@ commit so the next session starts with the truth.
 | `cookware.js` | What is kept in each of the kitchen's drawers and cabinets |
 | `appliances.js` | Insides of open appliances, and the ways they open |
 | `living.js` | Fireplace, sofa, chairs, tree, piano |
+| `seating.js` | The other couches and chairs the living room can have |
 | `chandeliers.js` | Styles of the light over the dining table, and the wall lamps beside the window |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
 | `mudroom.js` | Mud room cubbies, and the baskets, closet shelves and jacket rod around its rear |
