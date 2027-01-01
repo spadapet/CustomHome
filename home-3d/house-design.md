@@ -561,7 +561,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
   Each of those has a bug screen on the inside, charcoal mesh in a slim frame in the inside color, which stays in place.
-  With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door and over the two kitchen sinks, and at the rear or left side of a single one, except Bath 3's, beside the deck.
+  With `windowsOpen` they stand straight out, 90°, and 3/4" of the frame stays in the wall. The hinge is at the outer side of windows side by side, except beside the patio door and over the two kitchen sinks, and at the rear or left side of a single one, except the two in the corner over the garage, Bath 3's and the loft's, which swing away from each other.
   Over each sink the left one is fixed, and the right one is hinged in the middle and swings to the left, seen from the sink.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open, away from the porch chairs. Those and the outer two of the office's side window are big enough to climb out of.
