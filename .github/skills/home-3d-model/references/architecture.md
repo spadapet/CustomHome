@@ -22,7 +22,7 @@ Check the source when a number matters; it wins over this page.
   a plan point on it. `house.js`, `doors.js`, `baseboards.js`, `flooring.js` and `measure.mjs` each treat it on their own.
 - Openings: `win(a, b, units, sill, head)`, `picture`, `sash`,
   `door(a, b, hinge, swing)`, `pair(a, b, swing, glass)`, `cased`, and
-  `opens(window, units)` for cranks. `continued: true` keeps a window that spans
+  `opens(window, units)` for cranks. Every window with more than one unit gets a white post between each two, at `unitsOf(window)`; a shade has to stop beside it. `continued: true` keeps a window that spans
   two floors from being counted twice. Side-by-side units count separately.
 - Code that depends on list position: `living.js` uses the first two windows of
   `ext1[0]` and `ext1[1].ops[0]`; dining room shades use `ext1.slice(2, 5)`.

@@ -107,7 +107,8 @@ export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries betwe
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only the first does.
 const opens = (w, units = [0]) => ({ ...w, opens: units });
-// `posts` gives a row of windows a post between each two, POST wide as well.
+// Where the units of a window start and end, as fractions of its width. Those side by side are separate windows, with a post between each two inside, POST wide, so that each can have its own shade.
+export const PICTURE = [0, 0.28, 0.71, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows
 // The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
 export const POST = 0.17, joined = (ops, o) => { const meets = (p, q) => ops.find((n) => !n.slit && Math.abs(n[p] - o[q]) < 0.01); return { left: meets('b', 'a'), right: meets('a', 'b') }; };
 const SIDES = [0, 2]; // the outer two of three, beside a fixed middle
@@ -162,7 +163,7 @@ export function buildPlan(o) {
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
   const landing = win(23.52, 29.52, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
   // The one door to the back porch is beside the dining room and opens against its wall, with a window to its left.
-  const wide = { ...opens(win(2.17, 11.17, 3, 1.67), SIDES), posts: true }, // three separate windows, with a white post between them inside
+  const wide = opens(win(2.17, 11.17, 3, 1.67), SIDES),
      patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [

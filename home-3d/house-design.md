@@ -474,7 +474,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 0N1 | window | y 3.33 to 6 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0N1 | window | y 16.54 to 19.21 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0N1 | window | y 33.99 to 36.66 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
-| 0S7 | window | y 3.26 to 7.27 | 4'-0" | 3.5 | 8 | 2 side by side; cranks open: 1 and 2 |
+| 0S7 | window | y 3.26 to 7.27 | 4'-0" | 3.5 | 8 | 2 side by side with a white post between; cranks open: 1 and 2 |
 | 0i1 | door | y 1.85 to 4.51 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 0i2 | two sliding doors that pass each other | x 36.75 to 41.75 | 5'-0" | 0 | 8 |  |
 | 0i4 | door | y 27.8 to 30.47 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
@@ -488,21 +488,21 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 1N1 | window | y 3.47 to 6.47 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 16.38 to 19.38 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 1.67 | 8 | 1 unit; cranks open: 1; lower half frosted |
-| 1N1 | front picture window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 panes, fixed |
+| 1N1 | front picture window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 side by side with a white post between; fixed |
 | 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | glass door, outside | x 11.17 to 14.17 | 3'-0" | 0 | 8 | hinge at the right end |
 | 1N3 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
-| 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side; fixed |
+| 1E4 | window | x 18.58 to 27.58 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; fixed |
 | 1S5 | window | y -4 to -1 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
-| 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
-| 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side; cranks open: 1 |
+| 1E6 | window | x 31.71 to 38.04 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 1 |
+| 1E6 | window | x 44.33 to 50.66 | 6'-4" | 3.33 | 8 | 2 side by side with a white post between; cranks open: 1 |
 | 1S7 | window | y 3.67 to 6.67 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1S7 | side door, outside | y 18.5 to 21.5 | 3'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 34.91 to 43.92 | 9'-0" | -1.9 | 6.1 |  |
 | 1W8 | garage door | x 45 to 54 | 9'-0" | -1.9 | 6.1 |  |
-| 1W10 | front picture window | x 2.75 to 10.42 | 7'-8" | 0.25 | 8 | 3 panes, fixed |
+| 1W10 | front picture window | x 2.75 to 10.42 | 7'-8" | 0.25 | 8 | 3 side by side with a white post between; fixed |
 | 1W10 | front door | x 13.84 to 19.34 | 5'-6" | 0 | 8.45 | doors 6'-8" high, arched window above; style drawn |
-| 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 panes, fixed |
+| 1W10 | front picture window | x 22.59 to 30.17 | 7'-7" | 0.25 | 8 | 3 side by side with a white post between; fixed |
 | 1i1 | open doorway | y 3.33 to 6 | 2'-8" | 0 | 8 |  |
 | 1i1 | open doorway | y 16.33 to 19 | 2'-8" | 0 | 8 |  |
 | 1i2 | small door for passing groceries through | x 46.59 to 49.59 | 3'-0" | 0 | 2.5 | hinge at the left end; opens toward the front |
@@ -522,9 +522,9 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2N1 | window | y 16.87 to 19.53 | 2'-8" | 3.16 | 8 | 1 unit; cranks open: 1 |
-| 2N1 | window | y 23.52 to 29.52 | 6'-0" | 3.16 | 8 | 2 side by side; fixed |
+| 2N1 | window | y 23.52 to 29.52 | 6'-0" | 3.16 | 8 | 2 side by side with a white post between; fixed |
 | 2N1 | window | y 33.69 to 36.35 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
-| 2E2 | window | x 4.46 to 13.13 | 8'-8" | 3.16 | 8 | 3 side by side; cranks open: 1 and 3 |
+| 2E2 | window | x 4.46 to 13.13 | 8'-8" | 3.16 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 2E2 | window | x 20.07 to 23.07 | 3'-0" | 3.75 | 8 | 1 unit; cranks open: 1; lower half frosted |
 | 2E2 | window | x 24.88 to 27.56 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
 | 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed |
@@ -534,9 +534,9 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed; front window |
 | 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
 | 2W10 | window | x 15.1 to 18.06 | 2'-11 1/2" | 1.7 | 8 | 1 unit; fixed; front window |
-| 2W12 | window | x 4 to 9.91 | 5'-11" | 1.7 | 8 | 2 side by side; cranks open: 1; front window |
-| 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side; cranks open: 1; front window |
-| 2W14 | window | x 41.38 to 47.55 | 6'-2" | 3.6 | 8 | 2 side by side; cranks open: 1; front window |
+| 2W12 | window | x 4 to 9.91 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
+| 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
+| 2W14 | window | x 41.38 to 47.55 | 6'-2" | 3.6 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
 | 2i1 | door | y 11.41 to 14.08 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
 | 2i4 | door | y 1.25 to 3.25 | 2'-0" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 2i5 | door | y 4.08 to 6.58 | 2'-6" | 0 | 8 | hinge at the front end; opens toward the right |
@@ -560,12 +560,11 @@ doors stand on the garage floor and are measured from the first floor. Units are
 **Windows**
 
 - Fixed glass unless the table says that it cranks open. The crank is bronze, at the bottom middle.
-- Frames are dark bronze. Front picture windows are one frame with three columns, split at 28% and 71% of the width,
-  and a bar across at 6.4 ft.
+- Frames are dark bronze. Front picture windows are three side by side, split at 28% and 71% of the width,
+  with a bar across at 6.4 ft.
 - Outside, windows on the front keep a dark casing. Those on the sides and back get the chosen window trim, a stone sill
-  under a brick header as drawn. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame of every window in it, the front ones too; windows in the dormers' stone or siding, and a front in siding, keep their casing. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of a window; between its parts there is just the dark frame.
-  The family room's rear window is three separate windows side by side, each with its own shade and a white post, 2" wide, between each two, inside only.
-  It touches the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
+  under a brick header as drawn. With `windowTrim` at `none`, as in Custom home, the brick runs right up to the frame of every window in it, the front ones too; windows in the dormers' stone or siding, and a front in siding, keep their casing. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
+  Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
   `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the patio door, as the owner asked, though the patio door is drawn without. Never
@@ -605,7 +604,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: First floor, outer wall x 15.5 to 16.08, y -4.67 to 0.91
 - Out: First floor, window at y -4 to -1 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; cranks open: 1)
 - Out: First floor, outer wall x 15.5 to 30.67, y -4.67 to -4.09
-- Out: First floor, window at x 18.58 to 27.58 in the wall at y -4.67 to -4.09, z 1.67 to 8 (3 side by side; fixed)
+- Out: First floor, window at x 18.58 to 27.58 in the wall at y -4.67 to -4.09, z 1.67 to 8 (3 side by side with a white post between; fixed)
 - Out: First floor, outer wall x 30.09 to 30.67, y -4.67 to 0.91
 - Out: First floor, window at y -4 to -1 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; cranks open: 1)
 - In: Basement, outer wall x 15.5 to 16.08, y -5.67 to 0.91
@@ -614,15 +613,15 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: First floor, outer wall x 15.5 to 16.08, y -5.67 to 0.91
 - In: First floor, window at y -4.5 to -1.5 in the wall at x 15.5 to 16.08, z 1.67 to 8 (1 unit; cranks open: 1)
 - In: First floor, outer wall x 15.5 to 30.67, y -5.67 to -5.09
-- In: First floor, window at x 18.58 to 27.58 in the wall at y -5.67 to -5.09, z 1.67 to 8 (3 side by side; fixed)
+- In: First floor, window at x 18.58 to 27.58 in the wall at y -5.67 to -5.09, z 1.67 to 8 (3 side by side with a white post between; fixed)
 - In: First floor, outer wall x 30.09 to 30.67, y -5.67 to 0.91
 - In: First floor, window at y -4.5 to -1.5 in the wall at x 30.09 to 30.67, z 1.67 to 8 (1 unit; cranks open: 1)
 
 **`stairWindow` turned on**
 
-- Out: Second floor, window at y 23.52 to 29.52 in the wall at x 0.34 to 0.92, z 3.16 to 8 (2 side by side; fixed)
-- In: First floor, window at y 23.52 to 29.52 in the wall at x 0.34 to 0.92, z 7.52 to 13.02 (2 side by side; fixed)
-- In: Second floor, window at y 23.52 to 29.52 in the wall at x 0.34 to 0.92, z -2.75 to 2.75 (2 side by side; fixed; upper part of the stair window)
+- Out: Second floor, window at y 23.52 to 29.52 in the wall at x 0.34 to 0.92, z 3.16 to 8 (2 side by side with a white post between; fixed)
+- In: First floor, window at y 23.52 to 29.52 in the wall at x 0.34 to 0.92, z 7.52 to 13.02 (2 side by side with a white post between; fixed)
+- In: Second floor, window at y 23.52 to 29.52 in the wall at x 0.34 to 0.92, z -2.75 to 2.75 (2 side by side with a white post between; fixed; upper part of the stair window)
 
 **`bathWindow` turned on**
 

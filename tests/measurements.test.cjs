@@ -108,6 +108,18 @@ test('The powder room paper holder never hangs in front of its window', options,
   }
 });
 
+test('Windows side by side each have their own shade, clear of the post between them', options, async () => {
+  const [{ measure }, { POST, unitsOf }] = await Promise.all([load('measure.mjs'), load('plan.js')]);
+  const { P, furniture } = measure(), shades = furniture.filter(({ kind }) => kind === 'wovenShade'), shaded = [];
+  for (const [level, walls] of [P.ext0, P.ext1, P.ext2].entries()) for (const { side, f, ops } of walls) for (const o of ops.filter(({ units }) => units > 1)) {
+    const k = 'NS'.includes(side) ? 1 : 0, over = shades.filter(({ level: n, min, max }) => n === level && Math.abs((min[1 - k] + max[1 - k]) / 2 - f) < 1.2 && min[k] > o.a - 0.3 && max[k] < o.b + 0.3);
+    if (!over.length) continue;
+    shaded.push(level); assert.equal(over.length, o.units, `${o.a} on floor ${level}`);
+    for (const e of unitsOf(o).slice(1, -1)) { const m = o.a + (o.b - o.a) * e; for (const { min, max } of over) assert.ok(max[k] <= m - POST / 2 || min[k] >= m + POST / 2, `${o.a} on floor ${level}`); }
+  }
+  assert.deepEqual(shaded, [0, 1, 2, 2]); // those in the family room are not in the list of furniture
+});
+
 test('Every new way to seat the living room leaves the patio door, fire, piano, tree and walkway clear', options, async () => {
   const [{ measure }, { SEATING }] = await Promise.all([load('measure.mjs'), load('seating.js')]), seen = new Set();
   for (const [id] of Object.values(SEATING).flat()) {

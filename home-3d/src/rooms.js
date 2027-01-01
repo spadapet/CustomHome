@@ -84,7 +84,7 @@ function first(B, F, P, o) {
   B.section('dining room shades', P.ext1.slice(2, 5), () => {
     const [, , left, rear, right] = P.ext1, [a, b] = [left.ops[0], right.ops[0]], w = rear.ops[0], unit = (w.b - w.a) / w.units, wall = rear.f + 0.58;
     for (const [q, x] of [[a, left.f + 0.3], [b, right.f - 0.3]]) F.wovenShade('y', x, q.a + 0.05, q.b - 0.05, q.h);
-    for (let i = 0; i < w.units; i++) F.wovenShade('x', wall - 0.28, w.a + i * unit + 0.08, w.a + (i + 1) * unit - 0.08, w.h);
+    for (let i = 0; i < w.units; i++) F.wovenShade('x', wall - 0.28, w.a + i * unit + (i ? 0.135 : 0.05), w.a + (i + 1) * unit - (i < w.units - 1 ? 0.135 : 0.05), w.h);
   });
 
   B.section('prep kitchen', [m, o.hardware, o.appliances], () => {
@@ -287,7 +287,7 @@ function second(B, F, P, o) {
   });
 
   B.section('front shades and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
-    for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 51.36, (a + b) / 2 + k * 2.96 + 0.07, (a + b) / 2 + (k + 1) * 2.96 - 0.07, up + 8);
+    for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 51.36, (a + b) / 2 + k * 2.96 + (k ? 0.05 : 0.135), (a + b) / 2 + (k + 1) * 2.96 - (k ? 0.135 : 0.05), up + 8);
     F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5); F.paperHolder(spot(28.95, 33.99, LEFT), 0);
     F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5); F.paperHolder(spot(4.14, 32.99, RIGHT), 0);
   });

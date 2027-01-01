@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { NICHE, POST, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
+import { NICHE, PICTURE, POST, unitsOf, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
 import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
@@ -48,7 +48,7 @@ function wall(B, group, mat, axis, c1, c2, a, b, z1, z2, ops = []) {
 }
 
 const SILL = 5 / 12; // from the inside wall face to the window frame
-export const PICTURE = [0, 0.28, 0.71, 1], PICTURE_BAR = 6.4; // how the big front windows are divided
+const PICTURE_BAR = 6.4; // the big front windows have a bar across at this height
 
 // White inside trim around an opening, and only around the outside of a window with several parts: flat boards at the sides, and a header with a thin bead below and a projecting cap.
 // `put` takes a span along the wall, a depth out from the wall face, and heights. `jamb` is how deep to line the opening.
@@ -143,8 +143,8 @@ function exterior(B, group, w, base, z1, z2) {
       if (isWin) put(mat, a - c, b + c, y, t + tr, s - c, s + k);
     }
     if (o.kind !== 'garage' && !o.spring) casing((p, q, r, u, z, y) => put('casing', p, q, -STUD - u, -STUD - r, z, y), { ...o, ...joined(ops, o) }, STUD - ({ entry: 0.5, slabDoor: 0.3 }[o.kind] ?? inner), base, isWin); // an arched opening has its own trim
-    if (o.posts) for (let i = 1; i < o.units; i++) { const m = a + ((b - a) * i) / o.units; put('casing', m - POST / 2, m + POST / 2, -STUD - 1 / 16, -inner, s, h); }
-    for (const i of o.opens ?? []) { const k = o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, j) => j / o.units); crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner); }
+    const k = isWin ? unitsOf(o) : []; for (const e of k.slice(1, -1)) { const m = a + (b - a) * e; put('casing', m - POST / 2, m + POST / 2, -STUD - 1 / 16, -inner, s, h); }
+    for (const i of o.opens ?? []) crank(a + (b - a) * (k[i] + k[i + 1]) / 2, s + 0.02, -inner);
     if (!isWin) put('stone', a, b, -0.38, 0.04, s - 0.08, s + 0.02);
     if (o.kind === 'picture') {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
