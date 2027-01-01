@@ -73,6 +73,14 @@ test('Only the lower half of the master bath window is frosted, as drawn or tall
   }
 });
 
+test('The closet window above the front door is clear, or frosted up to its top row of panes', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  const frost = more => { house.update({ ...defaults(), ...more }, 45, 38); const found = []; for (const m of house.groups.f2.children.filter(m => m.name === 'walls 2: frosted')) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) if (p.getZ(i) + 26 > 51) found.push([p.getX(i) + 28, p.getY(i) - 10.27]); } return found; };
+  assert.equal(frost({}).length, 0); const on = frost({ closetFrost: true }), [xs, zs] = [0, 1].map(k => on.map(v => v[k])), low = 1.7 + 0.17;
+  assert.ok(Math.min(...xs) > 15.1 && Math.max(...xs) < 18.06); assert.ok(Math.abs(Math.min(...zs) - low) < 0.01 && Math.abs(Math.max(...zs) - (low + (8 - 0.17 - low) * 3 / 4)) < 0.01, `${Math.min(...zs)} to ${Math.max(...zs)}`);
+});
+
 test('The powder room window is frosted from the bottom up, as far as each choice says', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

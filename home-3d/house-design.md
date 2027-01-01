@@ -167,6 +167,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |
 | `stairWindow` | Lower stair window, across both floors | off |
 | `bathWindow` | Taller master bath window | off |
+| `closetFrost` | Frosted closet window above the front door | off |
 | `shortShower` | Shorter master bath shower | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
 | `noDormers` | No dormers | off |
@@ -193,6 +194,7 @@ What they do beyond the walls in section 9:
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window taller, with its sill at 1.7 ft instead of 3.75, like the front bedrooms'. The
   lower half is frosted either way.
+- **`closetFrost`** frosts the lower three of the four rows of panes in the closet window above the front door. The top row stays clear for daylight.
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
 - **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
@@ -633,6 +635,11 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower half frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower half frosted)
+
+**`closetFrost` turned on**
+
+- Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; front window)
+- In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted; front window)
 
 **`shortShower` turned on**
 
