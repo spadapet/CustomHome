@@ -117,9 +117,9 @@ function first(B, F, P, o) {
   B.section('guest room', [o.appliances, P.split], () => {
     const bath = P.guestBath; F.shower(20, 23, 29.25, bath, { glass: [['S', 31, bath, GUEST_SHOWER.door]], tiled: ['N', 'E', 'W', ['S', 29.25, 31]], head: [21.5, bath, REAR], seat: [20, 23, 29.25, 30.25], controls: [20, 29.8, RIGHT], bottles: [20, 32, RIGHT] }); // the bench goes all the way across the rear end, behind the tiled part of the right side, and the handle, hand shower and bottles are on the left wall
     F.washTower(20 + 4 / 12, P.split ? 36.745 : 36.7, RIGHT, { open: o.appliances, name: 'washTower' }); // 4" behind it for the hoses and the dryer's duct, as LG asks
-    // The closet's shelves are on its right and front walls, clear of both doors, or on the left and rear walls of the separate one.
-    if (P.split) { F.closet(30.865, 34.83, FRONT, [[2, 'combo']], { d: WALK_IN, seed: 21 }); F.closetCorner(27.5, 34.83, RIGHT, FRONT, [3.82, 2.24], { d: WALK_IN, kind: 'dresses', seed: 22, end: true }); }
-    else { F.closetCorner(32, 38.67, LEFT, REAR, [2.5, 2.65], { d: WALK_IN, kind: 'dresses', seed: 22 }); F.closet(32, 35.42, LEFT, [[1.5 - 2 * PANEL, 'long']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.67, REAR, [[2, 'combo']], { d: WALK_IN, seed: 21 }); }
+    // Two rods for short clothes in the corner and a little room for long ones beside them, on the right wall or the separate closet's left one. The next wall has the pull-outs with shelves over them. All clear of the doors.
+    if (P.split) { F.closetCorner(27.5, 34.83, RIGHT, FRONT, [2.57, 2.24], { d: WALK_IN, seed: 22 }); F.closet(27.5, 38.025, RIGHT, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(30.865, 34.83, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 21 }); }
+    else { F.closetCorner(32, 38.67, LEFT, REAR, [2.75, 2.65], { d: WALK_IN, seed: 22 }); F.closet(32, 35.295, LEFT, [[1, 'dresses']], { d: WALK_IN, seed: 23 }); F.closet(28.225, 38.67, REAR, [[2, 'folded']], { d: WALK_IN, seed: 21 }); }
     F.bed(32, 46.1, LEFT, { w: 5, l: 6.65, cover: 'cream' }); for (const y of [42.65, 49.55]) F.nightstand(32, y, LEFT);
     F.mediaConsole(20, 46.2, RIGHT, 4.2, 50); F.swivel(23, 49.7, 0, -0.55);
   });

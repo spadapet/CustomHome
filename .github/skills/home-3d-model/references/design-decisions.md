@@ -525,8 +525,11 @@ grids and the tall master bath window.
   the owner asked. Corners are open, after his picture: L-shaped shelves with rods
   on one wall only, and at least 11" of open front on each side of the corner.
   Never run one wall's clothes behind the next wall's panel. Each has a section for
-  dresses and other long clothes, as asked: one high rod with 65 1/2" down to the shoe shelf
-  (the guest room's reaches the floor).
+  dresses and other long clothes, as asked: one high rod with 65 1/2" down to the shoe shelf.
+- **Guest closet's split:** the owner wants two rods, one over the other, for short clothes, one rod for the
+  rare long ones, so keep that part small, and all the rest shelves that hold the Rev-A-Shelf pull-outs. In both
+  layouts the double rods are in the corner (31" long, or 33" in the walk-through closet), the long part beside
+  them is 12", chosen here, and the next wall has three baskets with four shelves above, like the kids'.
 - **Kids' closets** (bedrooms 2 to 4): the owner wants the dresses within reach, so `REACH` puts
   their rod at 68", with a shelf at 71" over it, and they hang clear to the floor, with no shoe
   shelf. He tried the corner's two rods lower too and put them back to the usual 81" and 38 1/2". The baskets have four shelves above them and

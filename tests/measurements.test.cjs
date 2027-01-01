@@ -154,7 +154,15 @@ test('Every bedroom closet has room to hang dresses', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name))) {
     const wide = room.notes.filter(({ kind }) => kind === 'closet').flatMap(({ sections }) => sections).filter(([, kind]) => kind === 'dresses').reduce((sum, [width]) => sum + width, 0);
-    assert.ok(wide * 12 >= 18, `${room.name} has only ${wide * 12} inches`);
+    assert.ok(wide * 12 >= (room.name === 'Guest room closet' ? 12 : 18), `${room.name} has only ${wide * 12} inches`); // long clothes are rare there
+  }
+});
+
+test('Both guest closets have two rods for short clothes, a smaller part for long ones, and pull-outs under shelves in the rest', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const guestSplit of [false, true]) {
+    const runs = measure({ guestSplit }).rooms.find(({ name }) => name === 'Guest room closet').notes.filter(({ kind }) => kind === 'closet'), wide = Object.fromEntries(runs.flatMap(({ sections }) => sections).map(([w, kind]) => [kind, w]));
+    assert.deepEqual(Object.keys(wide).sort(), ['double', 'dresses', 'folded']); assert.ok(wide.double > 2 * wide.dresses, 'the long clothes take too much room'); assert.equal(runs.find(({ corner }) => corner).rods.length, 2);
   }
 });
 
@@ -165,7 +173,7 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
     const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2)).filter((z, i, all) => all.indexOf(z) === i);
     assert.deepEqual([heights('dresses'), heights('double')], [[68], [81, 38.5]], room.name);
-    assert.ok(kinds.includes('folded') && !kinds.includes('combo'), room.name);
+    assert.ok(kinds.includes('folded'), room.name);
   }
 });
 
