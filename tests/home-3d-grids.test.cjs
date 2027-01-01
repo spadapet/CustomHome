@@ -60,6 +60,22 @@ test('A garage side dormer that passes the ridge behind it ends there in an upri
   house.update({ ...defaults() }, 53, 38, 45); assert.ok(box('roof: gable', 0.01).isEmpty()); assert.ok(box('roof: glass', 0.1).isEmpty(), 'nothing to close at 45 degrees');
 });
 
+test('The other roofs for the garage side dormer leave no upright back, and meet the ridge behind it as named', options, async () => {
+  const [THREE, { createHouse, defaults }, { RIGHT_ROOFS }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'roofs.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), look = (rightRoof, angle = 53) => {
+    house.update({ ...defaults(), rightRoof }, 53, 38, angle); const points = (name) => house.groups.roof.children.filter(m => m.name === name).flatMap(({ geometry: { attributes: { position: p } } }) => Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i)]));
+    const top = (name, test) => Math.max(...points(name).filter(test).map(([, , z]) => z)), rear = 10.5 - house.plan.push;
+    return { gable: top('roof: shingle', ([x]) => Math.abs(x - 44.46) < 0.01), ridge: top('roof: shingle', ([x]) => Math.abs(x - 56.5) < 0.01), glass: points('roof: glass').some(([x, y]) => x > 40 && y < 24), rear: top('roof: brick', ([x, y]) => Math.abs(x - 44.46) < 0.01 && y < rear + 1) };
+  };
+  const drawn = look('upright'), near = (a, b) => Math.abs(a - b) < 0.03; assert.ok(drawn.glass && drawn.gable > drawn.ridge + 1.5);
+  for (const [id] of RIGHT_ROOFS.slice(1)) {
+    const r = look(id); assert.ok(!r.glass, `${id} has no window in the back`);
+    assert.ok(near(r.gable, id === 'level' ? drawn.ridge : drawn.gable) && near(r.ridge, id === 'raised' ? drawn.gable : drawn.ridge), `${id}: ${r.gable} over ${r.ridge}`);
+    assert.equal(r.rear > r.gable - 1, id === 'through', `${id}: a gable in the rear`);
+  }
+  for (const id of ['raised', 'level']) assert.deepEqual(look(id, 40), look('upright', 40), `${id} changes nothing when the gable is lower`);
+});
+
 test('The master bath window is frosted up to its top row of panes, as drawn or taller', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));

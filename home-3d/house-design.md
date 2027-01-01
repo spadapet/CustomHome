@@ -231,6 +231,7 @@ Settings with a value:
 | `officeDoor` | swing |
 | `powderWindow` | tallMost |
 | `porchChairs` | slats |
+| `rightRoof` | upright |
 | `floorTile` | square |
 | `tileGuest` | same |
 | `tileMud` | same |
@@ -819,7 +820,14 @@ each end. The sizes are those of the roof's edges:
 They rise 16:12 (53°), or at the angle chosen in the panel, which changes these three and not the main roof. The garage one can have
 an angle of its own. Past 45° the garage one
 rises above the ridge behind it. It ends there in an upright gable facing the rear, in the same stone and edge boards, with a small square window
-that grows with the gable, up to 12". Eaves reach out 1 ft.
+that grows with the gable, up to 12". Eaves reach out 1 ft. `rightRoof` has four other ways:
+
+- **Sloped back:** in place of the upright wall, the rear slope goes on up to the gable's ridge at the same 7:12.
+- **Ridge through to the rear:** the gable's ridge runs on to the rear wall and ends in a second gable of the same width and slope, in brick, over bedroom 2 and its bath.
+- **Steeper roof behind it:** the garage side's roof rises as high as the gable, 9:12 for a 53° gable, so the two ridges meet. Its left end is a low step up from the roof over the loft.
+- **Level with the roof behind it:** the gable is gentler, about 46°, so the two ridges meet.
+
+None of them changes a wall or a room.
 Each has two windows side by side, centered. By default the walls are smooth cut stone, with a narrow window near the
 top, as drawn: 11" by 30" with its frame, one bar down the middle and one across near the top. The one over the garage sits higher. Section 20 lists the other walls and decorations.
 
@@ -1693,6 +1701,7 @@ Other products the owner chose or that the sizes come from:
 | Group | Choices (`id` name) |
 | --- | --- |
 | Roofing (`roofing`) | `shingles` Shingles, `metal` Standing seam metal, `low` Shingles, metal on the low roofs |
+| Right dormer roof (`rightRoof`) | `upright` Upright back, `sloped` Sloped back, `through` Ridge through to the rear, `raised` Steeper roof behind it, `level` Level with the roof behind it |
 | Walls (`siding`) | `brick` Brick, `lap` Lap siding, `batten` Board and batten |
 | Fireplace (`fireplace`) | `ledge` Honey stacked stone, oak mantel, `brown` Dark brown stone, oak mantel, `ash` Light gray stacked stone, white mantel, `quartzStone` White quartz strips, oak mantel, `charcoal` Charcoal slate strips, walnut mantel, `rustic` Rust and gray stone, walnut mantel, `field` Gray fieldstone, oak mantel, `tanField` Tan and brown fieldstone, oak mantel, `paleField` White fieldstone, oak mantel, `river` Round river rock, oak mantel, `flag` Buff flagstone, walnut mantel, `travertine` Travertine blocks, bronze trim, `limestone` Rough cream limestone blocks, `ashlar` Gray cut stone in mixed sizes, white mantel, `sandstone` Red sandstone in mixed sizes, walnut mantel, `bluestone` Long bluestone planks, oak mantel, `slab` Quartzite slab and oak slats, `marble` White marble and walnut, `grayMarble` Gray marble, mirrored in the middle, `black` Black marble with gold veins, brass trim, `greenMarble` Dark green marble, brass trim, `veined` Gray soapstone with white veins, walnut shelf, `granite` Gray granite, `onyx` Honey onyx, bronze trim, `brick` Warm red brick, oak mantel, `whiteBrick` Whitewashed brick, oak mantel, `plaster` Cream plaster, long stone hearth, `hood` White plaster with a curved hood, `concrete` Concrete panels, steel shelf, `sageTile` Sage green upright tile, oak mantel, `herringbone` White marble herringbone, bronze trim, `white` White woodwork and marble, `green` Dark green woodwork, black marble, `shiplap` White shiplap and slate, oak mantel, `walnut` Walnut panels over black stone, `slats` Oak slats over black stone |
 | Living room seating (`seating`) | `rear` L, short side at the back windows, `front` L, short side at the piano, `small` Small L and a swivel chair, `chaiseRear` Chaise at the back windows, `chaiseFront` Chaise at the piano, `ushape` U-shaped, `long` One long sofa, `chairs` Sofa and two swivel chairs, `love` Sofa and love seat, `facing` Two sofas facing each other, `curved` Curved sofa, `round` Four swivel chairs |

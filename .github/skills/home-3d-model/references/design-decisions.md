@@ -69,7 +69,9 @@ anything under "Removed or rejected".
   6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own facing, which the owner found missing there. Windows are centered in them.
   The narrow window (`pane`) is 11" by 30" with its frame, measured from the front elevation, and higher over the garage. The owner calls these vents
   and asked for them as drawn, so his older saved designs use it instead of the arched `vent`. `louver` is the same size with slats, and Custom home uses it since December 29, 2026.
-  Where the garage one passes the ridge behind it, its back is an upright gable at that ridge, with edge boards and a small square window, as the
+  The owners found the garage one odd where it sticks up over the roof behind it, and asked for other roofs without changing the floor plan: `rightRoof`, with five choices. The opening one is still as drawn.
+  Recommended to them: the steeper roof behind it, which keeps the three gables alike and leaves nothing sticking up.
+  As drawn, where it passes the ridge behind it, its back is an upright gable at that ridge, with edge boards and a small square window, as the
   rear and side elevations show. The owner pointed this out; it was a sloped hip before.
 - **Dormer looks:** 39 wall styles in groups, decorative trim, shutters, flower
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
