@@ -28,20 +28,21 @@ const SIDE = 0.3, HEAD = 0.62, FOOT = 0.26, COURSE = 5.33 / 24, LONG = 2 / 3, JO
 // The part of an outline to the right of `u`, or to its left when `s` is -1.
 const cut = (pts, u, s) => pts.flatMap((p, i) => { const q = pts[(i + 1) % pts.length], e = (p[0] - u) * s, f = (q[0] - u) * s, k = e / (e - f); return [...(e >= 0 ? [p] : []), ...(e * f < 0 ? [[u, p[1] + (q[1] - p[1]) * k]] : [])]; });
 
-function opening(B, group, w, o, base, [low, high], style) {
+// A front gable's window has its own wall `depth` and materials, and `lift` is how much farther out its trim stands at a height, to clear what is on that wall.
+function opening(B, group, w, o, base, [low, high], style, { depth = BRICK, mats = {}, lift } = {}) {
   const alongX = w.side === 'E' || w.side === 'W', out = w.side === 'W' || w.side === 'S' ? 1 : -1, flip = w.side === 'E' || w.side === 'S', face = w.f + out * BRICK;
-  const { a, b } = o, s = o.s + base, h = o.h + base, mid = (a + b) / 2, isWin = o.kind === 'window' || o.kind === 'picture', IN = -BRICK, { left, right } = joined(w.ops, o), beside = (n) => n.s + base - FOOT;
+  const { a, b } = o, s = o.s + base, h = o.h + base, mid = (a + b) / 2, isWin = o.kind === 'window' || o.kind === 'picture', IN = -depth, { left, right } = joined(w.ops, o), beside = (n) => n.s + base - FOOT;
   // `u` runs along the wall, `d` out from the face of the brick. A window that carries on into the other floor's wall is cut where the floors meet.
   // Beside an opening that touches this one, nothing goes past the line between them, so a sill can't stop the patio door.
   const box = (mat, u1, u2, d1, d2, z1, z2) => {
     for (const [n, past, p, q] of [[left, u1 < a, Math.max(u1, a), u2], [right, u2 > b, u1, Math.min(u2, b)]]) if (n && past && z2 > beside(n)) { const under = z1 < beside(n) && box(mat, u1, u2, d1, d2, z1, beside(n)); return p < q && box(mat, p, q, d1, d2, Math.max(z1, beside(n)), z2) || under; }
-    z1 = Math.max(z1, low); z2 = Math.min(z2, high); if (z1 >= z2) return false; const [p, q] = [face + out * d1, face + out * d2].sort((m, n) => m - n);
+    z1 = Math.max(z1, low); z2 = Math.min(z2, high); if (z1 >= z2) return false; mat = mats[mat] ?? mat; if (lift && d2 > 0) d2 += lift(z2); const [p, q] = [face + out * d1, face + out * d2].sort((m, n) => m - n);
     alongX ? B.box(group, mat, u1, u2, p, q, z1, z2) : B.box(group, mat, p, q, u1, u2, z1, z2); return true;
   };
   // A block with any outline, listed counterclockwise as [u, z] with `u` to the right.
   const block = (mat, pts, d1, d2) => {
     if (left) pts = cut(pts, a, 1); if (right) pts = cut(pts, b, -1); if (pts.length < 3) return false;
-    const m = pts.reduce((t, [, z]) => t + z, 0) / pts.length; if (m < low || m > high) return false;
+    const m = pts.reduce((t, [, z]) => t + z, 0) / pts.length; if (m < low || m > high) return false; mat = mats[mat] ?? mat; if (lift) d2 += lift(Math.max(...pts.map(([, z]) => z)));
     const at = ([u, z], d) => (alongX ? [u, face + out * d, z] : [face + out * d, u, z]), tris = [], add = (...p) => tris.push(...(flip ? p.toReversed() : p).map(([p2, d]) => at(p2, d)));
     for (let i = 1; i < pts.length - 1; i++) add([pts[0], d2], [pts[i], d2], [pts[i + 1], d2]);
     pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; add([p, d1], [q, d1], [q, d2]); add([p, d1], [q, d2], [p, d2]); });
@@ -114,11 +115,16 @@ function opening(B, group, w, o, base, [low, high], style) {
     box() { const t = 0.05, d = 0.24; box('lintel', a - t, b + t, -0.02, d, h, h + t); for (const [p, q] of [[a - t, a], [b, b + t]]) box('lintel', p, q, -0.02, d, s, h); under(t, t, d); },
     ledge() { box('lintel', a - 0.2, b + 0.2, -0.02, 0.4, h + 0.04, h + 0.1); box('lintel', a - 0.2, b + 0.2, -0.02, 0.02, h, h + 0.3); under(0.06, 0.1, 0.13); },
   })[style]();
+  if (lift && !['surround', 'quoin'].includes(style)) { lining('lintel', 0.02, s, h); box('lintel', a, b, IN, 0, h - 0.02, h + 0.01); } // a gable's wall is never seen inside the trim
 
   function crown() { [[0.4, 0.09, 0.26], [0.45, 0.13, 0.28], [0.5, 0.17, 0.3], [0.56, 0.2, 0.3]].forEach(([z, d, wide], i, all) => box('lintel', a - wide, b + wide, -0.02, d, h + z, h + (all[i + 1]?.[0] ?? HEAD))); line(h + 0.4, 0.245, 0.06); }
   function beam() { box('lintel', a - SIDE, b + SIDE, -0.02, 0.2, h, h + 0.58); }
   function timberSill() { under(0.22, 0.24, 0.17); }
 }
+
+// The same trim around the window of a front gable: `half` its width to each side of `m`, in a wall with its face at `y`.
+const ON_GABLE = { lintel: 'dormerTrim', lintelUp: 'dormerTrim', lintelShade: 'dormerTrimShade' };
+export const gableTrim = (B, { m, half, y, deep, S, H }, style, lift) => { const o = { kind: 'window', a: m - half, b: m + half, s: S, h: H }; opening(B, 'f2', { side: 'W', f: y - BRICK, ops: [o] }, o, 0, [CEIL, PLATE2], style, { depth: deep, mats: ON_GABLE, lift }); };
 
 export function windowTrims(B, P, style) {
   for (const [n, walls, base, range] of [[1, P.ext1, 0, () => [GRADE, CEIL]], [2, P.ext2, FLOOR2, (w) => [w.bottom ?? CEIL, PLATE2]]]) {

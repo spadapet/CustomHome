@@ -142,8 +142,8 @@ function exterior(B, group, w, base, z1, z2, porch = 0) {
       for (const [i, j, z, y] of [[p + LIP, p + f, r + LIP, u - LIP], [q - f, q - LIP, r + LIP, u - LIP], [p + f, q - f, u - f, u - LIP], [p + f, q - f, r + LIP, r + f]]) put('frameIn', i, j, -inner - 0.012, -inner, z, y);
       put('bugScreen', p + f, q - f, -inner - 0.006, -inner, r + f, u - f);
     };
-    // The gables' windows and the garage doors are simply cased, as on the elevation. `windowtrim.js` draws around the others.
-    if (isCased(w, o) && o.kind !== 'entry') {
+    // The gables' windows, until a trim is chosen for them, and the garage doors are simply cased, as on the elevation. `windowtrim.js` draws around the others.
+    if (isCased(w, o) && o.kind !== 'entry' && !w.dressed) {
       const tr = skin === 'brick' ? 0.05 : 0.06, c = 0.2, mat = o.kind === 'garage' ? (B.sided ? 'dormerTrim' : 'trim') : 'frame';
       const k = isWin ? 0.03 : 0, y = isWin ? 0 : t - 0.02; // window casings also line the opening
       put(mat, a - c, a + k, y, t + tr, s, h); put(mat, b - k, b + c, y, t + tr, s, h); put(mat, a - c, b + c, y, t + tr, h - k, h + c);

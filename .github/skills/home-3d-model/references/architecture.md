@@ -336,7 +336,8 @@ A new kind of furniture needs a drawing in `DRAW` and a line in `furniture()`, o
   where they meet. `SUITS` holds the "Suits the style" colors, and painting the
   house brick repaints the trim too.
 - `dormers.js`: `STYLES` entries have group, name, `art`, `colors`, `relief`, `out`
-  and `trim`; `DRESSING` has the trim choices. Entries may add
+  and `trim`; `DRESSING` has the trim choices. Window trims other than the three in `OWN` come from `gableTrim` in
+  `windowtrim.js`, so a new style there needs only a line in `WINDOW_GROUPS`. Each dormer's `S`, `H`, `C` and `deep` fit its own window. Entries may add
   `rough`, `metal` and `shine` (sky reflection; more than about 0.05 turns light
   and dark walls blue). `BY_GROUP` holds the complete looks under the headings the
   Look dropdown shows. `siding.js` entries are `[feet wide, feet tall, draw,

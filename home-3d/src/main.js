@@ -23,7 +23,7 @@ import { flooring } from './flooring.js';
 import { dimensions, lotSizes } from './dimensions.js';
 import { createMaterials } from './materials.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
-import { STYLES, DRESSING, LOOKS } from './dormers.js';
+import { STYLES, DRESSING, LOOKS, WINDOW_GROUPS } from './dormers.js';
 import { createWalk } from './walk.js';
 import { createCard } from './card.js';
 import { createOpener } from './opener.js';
@@ -145,7 +145,7 @@ function dormerPanel() {
   $('#dormers').innerHTML = `<div class="field"><span><label for="dormer-look">Look</label><button data-look="dormers" aria-label="Show: Dormers">Show</button></span><select id="dormer-look"><option value="">Custom</option>${grouped(LOOKS)}</select></div>`
     + field('walls', 'Walls', groups) + color('walls') + field('gable', 'Gables', `<option value="same">Same as the walls</option>${groups}`) + color('gable')
     + [['left', 'Left dormer'], ['middle', 'Middle dormer']].map(([k, label]) => field(k, label, `<option value="same">Same as the others</option>${groups}`) + color(k)).join('')
-    + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
+    + Object.entries(DRESSING).map(([k, [label, list]]) => field(k, label, k === 'window' ? options({ plain: list.plain }) + Object.entries(WINDOW_GROUPS).map(([g, all]) => `<optgroup label="${g}">${options(all)}</optgroup>`).join('') : options(list)) + (k === 'shutters' ? color('shutters') : '')).join('')
     + '<label class="check"><input type="checkbox" id="dormer-boxes">Flower boxes</label>' + color('trim');
 }
 

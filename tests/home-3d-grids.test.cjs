@@ -137,5 +137,8 @@ test('The trim around each dormer window ends at that window, also at the higher
   const trim = house.groups.f2.children.filter(m => m.name === 'dormer walls: dormerTrim');
   // Lowest point of the trim, measured from the second floor.
   const bottom = (x1, x2, y1, y2) => Math.min(...trim.flatMap(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26, p.getY(i)]).filter(([x, y]) => x > x1 && x < x2 && y > y1 && y < y2).map(([, , z]) => z - 10.27); }));
-  for (const [box, sill] of [[[1, 14, 52, 55], 1.7], [[19, 33, 52, 55], 1.7], [[38, 51, 33, 36], 3.6]]) assert.ok(Math.abs(bottom(...box) - (sill - 0.7)) < 0.02, `${bottom(...box)} below a sill at ${sill}`);
+  for (const [box, sill] of [[[1, 14, 52, 55], 1.7], [[19, 33, 52, 55], 1.7], [[38, 51, 33, 36], 3.6]]) assert.ok(Math.abs(bottom(...box) - (sill - 0.5)) < 0.02, `${bottom(...box)} below a sill at ${sill}`);
+  // The windows' dark casing is there only without trim: no dark piece is in front of the wall beside the laundry's window.
+  const casing = (window) => { house.update({ ...base, dormer: { ...base.dormer, window } }, 54, 34); return house.groups.f2.children.filter(m => m.name === 'walls 2: frame').some(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i) + 28, p.getZ(i) + 26]).some(([x, y]) => y > 33.28 && y < 34 && Math.abs(x - 44.46) > 3.1 && Math.abs(x - 44.46) < 3.5); }); };
+  assert.ok(casing('plain')); for (const window of ['surround', 'keystone', 'box']) assert.ok(!casing(window), window);
 });

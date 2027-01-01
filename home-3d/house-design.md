@@ -573,7 +573,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
-- Outside, every window in the brick gets the chosen window trim, on the front too, and so do the doors on the sides and back. As drawn that is a stone sill. Custom home has stone all around (`surround`). With `windowTrim` at `none` the brick runs right up to the frame. The windows in the front gables keep a dark casing, inside the trim chosen for the dormers, unless `noDormers` puts them in brick. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
+- Outside, every window in the brick gets the chosen window trim, on the front too, and so do the doors on the sides and back. As drawn that is a stone sill. Custom home has stone all around (`surround`). With `windowTrim` at `none` the brick runs right up to the frame. The windows in the front gables have the trim chosen for the dormers, which goes back to the window's frame, or a dark casing where that is `plain`, unless `noDormers` puts them in brick. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
 - Most have a woven wood shade, raised.
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
@@ -1811,7 +1811,7 @@ Other products the owner chose or that the sizes come from:
 | `eaves` | Under the gable eaves | `none` Plain, `brackets` Timber brackets, `dentils` Dentil blocks, `scallops` Scalloped edge |
 | `band` | Band below the gable | `third` Dormer above the garage only, `all` All dormers, `none` None |
 | `corners` | Corners | `none` Plain, `boards` Corner boards, `quoins` Corner blocks |
-| `window` | Window trim | `plain` Plain, `craftsman` Craftsman, `keystone` Keystone, `pediment` Pediment |
+| `window` | Window trim | `plain` Plain, `surround` Stone all around, `quoin` Stone all around, stepped sides, `keystone` Keystone, `voussoir` Fanned stone blocks, `cap` Stone with a stepped cap, `joints` Separate stone blocks, `lintel` Plain stone above and below, `slim` Slim stone above and below, `sill` Stone sill only, `flat` Flat boards, `craftsman` Craftsman, `crown` Crown, `dentil` Crown with dentils, `peak` Low peak, `pediment` Pediment, `layered` Layered frame, `beam` Heavy beam, `strapped` Heavy beam with iron straps, `timber` Heavy beam and posts, `box` Thin raised frame, `ledge` Thin ledge |
 | `shutters` | Shutters | `none` None, `louvered` Louvered, `paneled` Paneled, `planks` Board and batten |
 
 <!-- /data -->

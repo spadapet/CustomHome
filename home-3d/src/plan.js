@@ -43,6 +43,7 @@ export const LONG = [14.58, 15.16]; // front wall of the long mud room
 export const UNDER = { x: 39.05, y: 14.9, z: -2.9, top: -1.95 }; // where the garage's floor in front of the long mud room lowers the basement's ceiling: its left and rear edges, that ceiling, and the top of the walls there
 export const HEARTH = 11.42; // middle of the fireplace
 export const BAYS = [0.17, 0.17, 0.085]; // how far the front gables' walls stand out from the brick beside them
+export const BAY_HALVES = [2.955, 2.96, 3.085]; // half the width of the windows there
 
 // A plan point [x, y] on a wall that is drawn along x and then turned, or a direction when there is no `pin`.
 export const turned = ({ pin: [p, q] = [0, 0], degrees }, [x, y]) => { const a = (degrees * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [p + (x - p) * c + (y - q) * s, q - (x - p) * s + (y - q) * c]; };
@@ -240,7 +241,7 @@ export function buildPlan(o) {
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
     { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [frosted(sash(15.1, 18.06, 1))] },
     { side: 'W', f: 51.66, a: bay3[1], b: 32.58, e0: 0, ops: [] },
-    ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad' }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]), [i === 1 ? 1 : 0])] })), // Bedroom 3's opens on the right, the other two on the left
+    ...[[bay4, 51.66], [bay3, 51.66], [bay5, 32.83]].map(([[a, b], f], i, _, half = BAY_HALVES[i]) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad', ...((o.dormer?.window ?? 'plain') !== 'plain' && { dressed: true }) }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]), [i === 1 ? 1 : 0])] })), // Bedroom 3's opens on the right, the other two on the left
   ];
 
   const steam = o.shortShower ? SHORT_STEAM : STEAM, toCloset = o.shortShower ? (7.33 + steam.y[0] - 2.66) / 2 : 7.67; // the closet's door is where it is drawn, or in the middle between the toilet room and the shorter shower

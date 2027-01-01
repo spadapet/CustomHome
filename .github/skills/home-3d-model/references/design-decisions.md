@@ -75,7 +75,8 @@ anything under "Removed or rejected".
   boxes, color choices and 43 complete looks. The owner wants plenty of looks
   that never need repainting, so the "No repainting" groups use only stone, brick,
   metal, slate, tile, vinyl and composite. Their trim colors assume aluminum,
-  cellular PVC, stone or copper trim. "Left dormer" and "Middle dormer" can differ from the one above the garage.
+  cellular PVC, stone or copper trim. Their windows have 21 trims in three groups, most of them the same drawings as around the other windows. The owner asked for one like
+  "Stone all around", and saw the dark casing stick out past the stone: only "Plain", the default, has that casing now, and every other trim goes back to the window's frame. "Left dormer" and "Middle dormer" can differ from the one above the garage.
 - **"Modern Tudor" design:** after the owner's photo of a house: light greige brick, thick
   black roof edges and gutters, and three different gables: brick with a tall vent, white stucco,
   and greige board and batten.
