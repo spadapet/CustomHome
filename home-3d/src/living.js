@@ -24,9 +24,9 @@ export function living(B, P, o) {
   B.section('living room shades', P.ext1.slice(0, 2), shades);
   B.section('tree and piano', [], () => { B.item('tree', tree); B.item('piano', piano); });
 
-  // A 48-inch wide gas fire under a 65-inch TV. The mantel styles hang the TV above the mantel; the others hang it lower.
+  // A 48-inch wide gas fire under a 65-inch TV. A mantel keeps the heat off the TV: an oak one, or a thinner stone one with the TV lower.
   function fireplace(style) {
-    const w = 3.75, f = 2, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72; B.note('fireplace', { wide: 2 * w, opening: [2 * f, z2 - z1, z1], deep: face - WALL, mantel: beam ? 4.5 : null, tv: low });
+    const w = 3.75, f = 2, z1 = 0.95, z2 = 2.35, beam = ['ledge', 'brown', 'brick'].includes(style), low = beam ? 4.72 : 3.72; B.note('fireplace', { wide: 2 * w, opening: [2 * f, z2 - z1, z1], deep: face - WALL, mantel: beam ? 4.5 : 3.63, tv: low });
     const parts = (put) => { // the face around the opening
       put(c - w, c + w, 0, z1); put(c - w, c - f, z1, z2); put(c + f, c + w, z1, z2); put(c - w, c + w, z2, HIGH);
     };
@@ -50,6 +50,9 @@ export function living(B, P, o) {
     }
     if (beam) {
       round('mantel', WALL, face + 0.62, c - w - 0.12, c + w + 0.12, 4.05, 4.5, 0.035); alongWall('mantel'); box('firebox', WALL, face + 0.5, c - w + 0.3, c + w - 0.3, 4.0, 4.05);
+    } else {
+      const [m, half] = { slab: ['quartz', 3.2], travertine: ['travertine', w + 0.12], plaster: ['hearthStone', w + 0.12] }[style];
+      round(m, WALL, face + 0.62, c - half, c + half, 3.35, 3.63, 0.03);
     }
 
     B.use({ kind: 'fire', at: [face, c], z: z1, out: [1, 0] });
