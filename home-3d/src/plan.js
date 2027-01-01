@@ -106,9 +106,9 @@ const bypass = (a, b) => ({ kind: 'bypass', a, b, s: 0, h: 8 }); // two sliding 
 export const HATCH = [46.59, 49.59, 0, 2.5]; // the low door for groceries between the garage and the pantry, at the pantry's floor: from x to x, and its sill and top
 
 // Windows are fixed glass unless marked. `opens` lists the units that crank open. Of two side by side, only one does.
-// The hinge is at the outer side of a row, but never beside a door. A single one has it at its rear or left side, or with `far` at the other, as on both sides of the corner over the garage.
+// The hinge is at the outer side of a row, but never beside a door. A single one has it at its rear or left side, or with `far` at the other, as on both sides of the corner over the garage. The front ones on the porch are hinged on the side away from the front door, so that open ones stand beside the chairs and leave the way to the door free.
 const opens = (w, units = [0]) => ({ ...w, opens: units });
-export const hingedFar = (ops, o, i) => !!o.far || (o.units > 1 && i === o.units - 1 && !joined(ops, o).right);
+export const hingedFar = (ops, o, i) => o.far ?? (o.units > 1 && i === o.units - 1 && !joined(ops, o).right);
 // Where the units of a window start and end, as fractions of its width. Those side by side are separate windows, with a post between each two inside, POST wide, so that each can have its own shade.
 export const PICTURE = [0, 0.31, 0.69, 1], unitsOf = (o) => (o.kind === 'picture' ? PICTURE : Array.from({ length: o.units + 1 }, (_, i) => i / o.units)); // `PICTURE` is for the big front windows. Its sides are just wide enough to climb out of
 // The openings that touch this one, to its left and right. They share a post, POST wide, which covers the window's frame beside a door and nothing of the door.
@@ -178,7 +178,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [opens(win(3.67, 6.67, 1, 1.67)), { kind: 'slabDoor', a: 18.5, b: 21.5, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : [])] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [opens(picture(2.75, 10.42), [2]), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), opens(picture(22.59, 30.17))] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [{ ...opens(picture(2.75, 10.42), [2]), far: false }, frontDoor(o.frontDoor, o.slimEntry, o.entryInside), { ...opens(picture(22.59, 30.17)), far: true }] },
   ];
 
   const int1 = [
