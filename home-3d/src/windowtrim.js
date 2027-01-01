@@ -3,7 +3,7 @@ import { BRICK, CEIL, FLOOR2, GRADE, PLATE2, joined } from './plan.js';
 // Styles by group, for every window in the brick and the doors on the sides and back. The windows in the front gables have trim of their own (`dormers.js`).
 export const WINDOW_TRIMS = {
   Brick: [
-    ['none', 'Plain brick wall, no trim'], ['soldier', 'Upright bricks'], ['edge', 'One row of bricks on edge'], ['double', 'Two rows of bricks on edge'], ['fan', 'Fanned bricks'], ['arch', 'Low brick arch'], ['stepped', 'Upright bricks with a stepped cap'], ['frame', 'Bricks all around'],
+    ['none', 'Plain brick wall, no trim'], ['soldier', 'Upright bricks'], ['edge', 'One row of bricks on edge'], ['double', 'Two rows of bricks on edge'], ['fan', 'Fanned bricks'], ['arch', 'Low brick arch'], ['stepped', 'Upright bricks with a stepped cap'], ['frame', 'Bricks all around'], ['longFrame', 'Long bricks all around'],
   ],
   'Brick and stone': [['key', 'Upright bricks, stone keystone'], ['fanKey', 'Fanned bricks, stone keystone'], ['stoneSill', 'Upright bricks, stone sill'], ['blocks', 'Upright bricks, stone end blocks'], ['archKey', 'Brick arch, stone keystone']],
   Stone: [
@@ -23,7 +23,7 @@ export const trimColor = (style) => SUITS[GROUP[style]]; // the "Suits the style
 export const isCased = (w, o) => (w.skin ?? 'brick') !== 'brick' || ['entry', 'garage'].includes(o.kind);
 
 // Everything stays within 0.3 ft to each side, 0.62 above and 0.26 below an opening. The patio door, porch roof and low roofs leave no more.
-const SIDE = 0.3, HEAD = 0.62, FOOT = 0.26, COURSE = 5.33 / 24, JOINT = 0.013;
+const SIDE = 0.3, HEAD = 0.62, FOOT = 0.26, COURSE = 5.33 / 24, LONG = 2 / 3, JOINT = 0.013;
 
 // The part of an outline to the right of `u`, or to its left when `s` is -1.
 const cut = (pts, u, s) => pts.flatMap((p, i) => { const q = pts[(i + 1) % pts.length], e = (p[0] - u) * s, f = (q[0] - u) * s, k = e / (e - f); return [...(e >= 0 ? [p] : []), ...(e * f < 0 ? [[u, p[1] + (q[1] - p[1]) * k]] : [])]; });
@@ -56,6 +56,11 @@ function opening(B, group, w, o, base, [low, high], style) {
     for (let i = 0; i < n; i++) if (box('lintelBrick', u1 + i * k + (i ? JOINT : 0), u1 + (i + 1) * k - (i < n - 1 ? JOINT : 0), back + 0.01, d, z1 + JOINT, z2 - 0.004)) tone(u1 + i * k, z1);
   };
   const stack = (u1, u2, z1, z2) => { box('lintelMortar', u1, u2, -0.02, bed(OUT), z1, z2); const n = Math.round((z2 - z1) / COURSE), k = (z2 - z1) / n; for (let i = 0; i < n; i++) if (box('lintelBrick', u1 + 0.004, u2 - 0.004, -0.01, OUT, z1 + i * k + JOINT, z1 + (i + 1) * k - JOINT)) tone(u1, z1 + i * k); };
+  // Long bricks with wide joints that show from the street: lying end to end, or standing on top of each other with `up`. On a sill the bricks' tops show.
+  const long = (up, u1, u2, z1, z2, d = OUT, back = -0.02) => {
+    const e = 0.019, sill = d > OUT; box('lintelMortar', u1, u2, back, d - 0.025, z1, z2 - (sill ? 0.022 : 0)); const [from, to] = up ? [z1, z2] : [u1, u2], n = Math.max(1, Math.round((to - from) / LONG)), k = (to - from) / n;
+    for (let i = 0; i < n; i++) { const p = from + i * k, q = p + k; if (up ? box('lintelBrick', u1 + e, u2 - e, back + 0.01, d, p + e, q - e) : box('lintelBrick', p + e, q - e, back + 0.01, d, z1 + e, z2 - (sill ? 0 : e))) tone(up ? u1 : p, up ? p : z1); }
+  };
   // Blocks that lean outward from the middle.
   const fan = (n, top, blocks, d) => {
     const put = (i, j, e, z1, z2) => { const u = (k, z) => { const t = (z - h) / (top - h), l = a - SIDE * t, r = b + SIDE * t; return l + ((r - l) * k) / n; }; return [[u(i, z1) + e, z1], [u(j, z1) - e, z1], [u(j, z2) - e, z2], [u(i, z2) + e, z2]]; };
@@ -83,6 +88,7 @@ function opening(B, group, w, o, base, [low, high], style) {
     fan() { fan(2 * Math.round((b - a) / COURSE / 2) + 1, h + HEAD, false, OUT); brickSill(); }, arch() { arch(); brickSill(); },
     stepped() { soldier(a - 0.11, b + 0.11, h + 0.44); box('lintelMortar', a - 0.17, b + 0.17, -0.02, 0.075, h + 0.44, h + HEAD); const n = Math.round((b - a + 0.34) / 0.667), k = (b - a + 0.34) / n; for (let i = 0; i < n; i++) if (box('lintelBrick', a - 0.17 + i * k + (i ? JOINT : 0), a - 0.17 + (i + 1) * k - (i < n - 1 ? JOINT : 0), -0.01, 0.095, h + 0.44 + JOINT, h + HEAD)) tone(a + i * k, h + 0.44); brickSill(); },
     frame() { course(a - SIDE, b + SIDE, h, h + 0.31); stack(a - SIDE, a, s, h); stack(b, b + SIDE, s, h); if (isWin) course(a - SIDE, b + SIDE, s - FOOT, s + 0.012, 0.09, IN + 0.03); },
+    longFrame() { const w = FOOT; long(false, a - w, b + w, h, h + w); long(true, a - w, a, s, h); long(true, b, b + w, s, h); if (isWin) long(false, a - w, b + w, s - w, s + 0.012, 0.09, IN + 0.03); },
     key() { soldier(); keystone(); brickSill(); }, fanKey() { fan(2 * Math.round((b - a) / COURSE / 2) + 1, h + HEAD, false, OUT); keystone(); brickSill(); }, stoneSill() { soldier(); sill(); }, archKey() { arch(); keystone(); sill(); },
     blocks() { soldier(a, b); for (const [p, q] of [[a - SIDE, a], [b, b + SIDE]]) box('lintel', p, q, -0.02, 0.07, h, h + HEAD); sill(FOOT, SIDE); },
     lintel() { head(); sill(); }, slim() { head(0.33, 0.2); sill(0.16, 0.2, 0.09); }, sill,

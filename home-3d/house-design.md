@@ -1731,7 +1731,7 @@ Other products the owner chose or that the sizes come from:
 
 | Group | Choices (`id` name) |
 | --- | --- |
-| Brick | `none` Plain brick wall, no trim, `soldier` Upright bricks, `edge` One row of bricks on edge, `double` Two rows of bricks on edge, `fan` Fanned bricks, `arch` Low brick arch, `stepped` Upright bricks with a stepped cap, `frame` Bricks all around |
+| Brick | `none` Plain brick wall, no trim, `soldier` Upright bricks, `edge` One row of bricks on edge, `double` Two rows of bricks on edge, `fan` Fanned bricks, `arch` Low brick arch, `stepped` Upright bricks with a stepped cap, `frame` Bricks all around, `longFrame` Long bricks all around |
 | Brick and stone | `key` Upright bricks, stone keystone, `fanKey` Fanned bricks, stone keystone, `stoneSill` Upright bricks, stone sill, `blocks` Upright bricks, stone end blocks, `archKey` Brick arch, stone keystone |
 | Stone | `lintel` Plain stone, `slim` Slim stone, `stoneKey` Stone with a keystone, `voussoir` Fanned stone blocks, `cap` Stone with a stepped cap, `joints` Separate stone blocks, `surround` Stone all around, `quoin` Stone all around, stepped sides, `sill` Stone sill only |
 | Painted trim | `flat` Flat boards, `craftsman` Craftsman, `crown` Crown, `dentil` Crown with dentils, `peak` Low peak, `layered` Layered frame |
