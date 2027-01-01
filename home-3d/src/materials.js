@@ -267,6 +267,21 @@ const stoneTile = (col) => canvas(2048, 2048, (g, w, h) => {
     g.restore();
   }
 });
+// Pebbled glass: bumps about 3/4 in wide, a little clearer in their middles than between them, so light and dim shapes come through but nothing sharp. Covers 9 in x 9 in. It leaves `rnd` alone.
+const pebbled = () => canvas(512, 512, (g, w) => {
+  const n = 12, c = w / n, noise = (i, j, k) => { const v = Math.sin(((i + n) % n) * 127.1 + ((j + n) % n) * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); }, high = new Float32Array(w * w), pic = g.createImageData(w, w);
+  const spots = Array.from({ length: (n + 2) ** 2 }, (_, m) => { const i = (m % (n + 2)) - 1, j = Math.floor(m / (n + 2)) - 1; return [(i + 0.12 + 0.76 * noise(i, j, 0)) * c, (j + 0.12 + 0.76 * noise(i, j, 1)) * c]; });
+  for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+    let a = 1e9, b = 1e9; const i = Math.floor(x / c), j = Math.floor(y / c);
+    for (let v = j; v < j + 3; v++) for (let u = i; u < i + 3; u++) { const [p, q] = spots[v * (n + 2) + u], d = Math.hypot(x - p, y - q); if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+    const t = Math.min(1, (b - a) / (c * 0.75)); high[y * w + x] = t * (2 - t);
+  }
+  for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+    const at = (u, v) => high[((v + w) % w) * w + ((u + w) % w)], slope = (at(x + 2, y) - at(x - 2, y)) * 0.5 + at(x, y + 2) - at(x, y - 2), k = (y * w + x) * 4, tone = Math.max(140, Math.min(255, 218 + slope * 260));
+    pic.data[k] = pic.data[k + 1] = pic.data[k + 2] = tone; pic.data[k + 3] = 255 * (0.94 - 0.18 * at(x, y));
+  }
+  g.putImageData(pic, 0, 0);
+});
 const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back; g.fillRect(0, 0, w, h); g.fillStyle = '#f3f3f0'; g.font = `600 ${h * 0.42}px "Segoe UI", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2, w * 0.94); });
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
@@ -282,7 +297,7 @@ export function createMaterials(aniso, env) {
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...p });
   const M = {
     brick: std({ roughness: 0.95 }), pier: std({ roughness: 0.95 }), shingleLow: std({ roughness: 1, side: THREE.DoubleSide }), seam: std({ side: THREE.DoubleSide }), ashlar: std({}), ashlarStone: std({ roughness: 0.95 }), ashlarJoint: std({ roughness: 1 }), trimShade: std({ side: THREE.DoubleSide }), clad: std({ side: THREE.DoubleSide }), cladShade: std({}), cladLeft: std({ side: THREE.DoubleSide }), cladLeftShade: std({}), cladMiddle: std({ side: THREE.DoubleSide }), cladMiddleShade: std({}), gable: std({ side: THREE.DoubleSide }), gableShade: std({}), dormerTrim: std({ roughness: 0.6, side: THREE.DoubleSide }), shutter: std({ roughness: 0.65 }), shutterShade: std({}), rosy: std({ color: 0xc9607e }), trim: std({ color: 0xf6f3ea, roughness: 0.6 }), stone: std({ color: 0xd8cfbd }), shingle: std({ roughness: 1 }),
-    frame: std({ roughness: 0.5 }), frameIn: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), entry: std({ roughness: 0.55 }), entryAcross: std({ roughness: 0.55 }), entryShade: std({}), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frosted: std({ color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3 }), frostedEdge: std({ color: new THREE.Color(0xa9b8bc).multiply(TINT), roughness: 0.3 }),
+    frame: std({ roughness: 0.5 }), frameIn: std({ roughness: 0.5 }), rail: std({ color: 0x3a251b, roughness: 0.5 }), entry: std({ roughness: 0.55 }), entryAcross: std({ roughness: 0.55 }), entryShade: std({}), garage: std({ roughness: 0.6 }), garageAcross: std({ roughness: 0.6 }), garageShade: std({}), column: std({ roughness: 0.6 }), columnShade: std({}), lintel: std({ roughness: 0.75 }), lintelUp: std({ roughness: 0.75 }), lintelShade: std({}), lintelBrick: std({ roughness: 0.95 }), lintelMortar: std({}), frostedEdge: std({ color: new THREE.Color(0xa9b8bc).multiply(TINT), roughness: 0.3, transparent: true, opacity: 0.8, depthWrite: false }),
     glass: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75, transparent: true, opacity: 0.72, depthWrite: false }),
     glassSolid: new THREE.MeshStandardMaterial({ color: 0x4f606b, roughness: 0.05, metalness: 0.75 }), // over solid door panels
     lamp: std({ color: 0xffe3ad, emissive: 0xffc566, emissiveIntensity: 0.9 }),
@@ -370,6 +385,8 @@ export function createMaterials(aniso, env) {
   };
   // Window screens: a charcoal weave, about 10 threads per inch, that turns into an even tint from farther away.
   M.bugScreen = std({ map: tex(canvas(256, 256, (g) => { g.fillStyle = '#fff'; for (let i = 0; i < 16; i++) { g.fillRect(i * 16, 0, 3, 256); g.fillRect(0, i * 16, 256, 3); } }), [0.133, 0.133], aniso), color: 0x23282b, roughness: 0.9, transparent: true, depthWrite: false });
+  M.frosted = std({ map: tex(pebbled(), [0.75, 0.75], aniso), color: new THREE.Color(0xcfdadc).multiply(TINT), roughness: 0.3, transparent: true, depthWrite: false });
+  M.frostedSolid = std({ map: M.frosted.map, color: M.frosted.color, roughness: 0.3 }); // over solid door panels
   M.clearBox = std({ color: 0xe6f0f2, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false });
   for (const k of Object.keys(TILE_ROOMS)) M[k] = std({ map: M.tile.map, color: TINT });
   M.epoxy = std({ map: tex(flakes(), [3, 3], aniso), color: TINT, roughness: 0.35 }); // the garage's floor and the storage room's

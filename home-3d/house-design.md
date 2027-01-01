@@ -1129,6 +1129,7 @@ The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel
 Every toilet has a paper holder with its roll 26" up, on the wall beside the front of the seat, or on the vanity's side in Baths 2, 3 and 4, where the shower's glass is on the other side. The powder room's hangs on a floor stand instead when its window is tall.
 The powder room's window is on the left wall, and `powderWindow` gives its size and frosting. Tall: 2'-8" wide from y 33.1, sill at 1.67 ft like the living room's. Wide: 4 ft in two halves, y 33.1 to 37.1, sill at 3.6.
 Small, as on the plan: 2'-8", sill at 3.6. The frosting ends at a grid bar: half of a tall window or three of its four rows, two of three rows in the others. `tallFade` has 16 stripes above the lower half that get thinner upward, and `tallRibs` has upright ribs 3/4" wide.
+All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.

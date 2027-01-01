@@ -159,7 +159,7 @@ function door(B, [a, b], wall, style, first) {
       const w = 1.9, [p, q, from, to] = first ? [x1, x1 + w, x1 + w, x2] : [x2 - w, x2, x1, x2 - w]; planks(from, to, 8);
       for (let i = 0; i < 4; i++) { const [r, u] = row(i), c = [p + 0.27, q - 0.27, r + 0.27, u - 0.27]; face([p, q, r + (i ? 0.016 : 0), u - 0.016], [c]); pane(c, 1, 1, 'glassSolid', 0.05); }
     },
-    glass: () => glazed('glassSolid'), frosted: () => glazed('frosted'),
+    glass: () => glazed('glassSolid'), frosted: () => glazed('frostedSolid'),
   })[style]();
 }
 
