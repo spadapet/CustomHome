@@ -122,6 +122,7 @@ commit so the next session starts with the truth.
 | `appliances.js` | Insides of open appliances, and the ways they open |
 | `living.js` | Sofa, chairs, tree, piano |
 | `fireplaces.js` | Fireplace styles, with the TV above and the wall lamps beside them |
+| `porchchairs.js` | Styles of the chairs and small tables on the front porch |
 | `seating.js` | The other couches and chairs the living room can have |
 | `chandeliers.js` | Styles of the light over the dining table, and the wall lamps beside the window |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |

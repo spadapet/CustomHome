@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, GUEST_SHOWER, PORCH_SEATS, officeMoved, powderTall } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, GUEST_SHOWER, officeMoved, powderTall } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { drum } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
@@ -11,6 +11,7 @@ import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
 import { steamShower, steamGenerator, layStone } from './steam.js';
 import { patioFurniture } from './patio.js';
+import { porchChairs } from './porchchairs.js';
 
 const { FRONT, RIGHT, REAR, LEFT } = FACING, HIGH = CEIL - 0.04; // top of cabinets that reach the ceiling
 const WALK_IN = 16 / 12; // depth of the bedrooms' walk-in closet shelves
@@ -28,7 +29,7 @@ function blackboard(s) {
 export function rooms(B, P, o) {
   first(B, pieces(B, 'furn', 0, o.hardware), P, o);
   second(B, pieces(B, 'furn2', FLOOR2, o.hardware), P, o);
-  B.section('porch chairs', [P.porch], () => porch(B, pieces(B, 'furn', P.porch, o.hardware)));
+  B.section('porch chairs', [P.porch, o.porchChairs], () => porchChairs(B, pieces(B, 'furn', P.porch, o.hardware), o.porchChairs));
   patioFurniture(B, P, o);
 }
 
@@ -311,28 +312,4 @@ function tub(B, F, s, u1, u2, front = 3) {
   ring('porcelain', oval(THREE.Shape, -0.07, 0.12), oval(THREE.Path, rim, 0.4), h + t, h + t + 0.05); ring('porcelain', oval(THREE.Shape, 0.01, 0.44), oval(THREE.Path, rim, 0.4), 0.3, h + t);
   s.put('porcelain', new THREE.ExtrudeGeometry(oval(THREE.Shape, 0.04, 0.4), { depth: 0.06, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), mid, (v1 + v2) / 2, 0.3, false); s.rod('bronze', mid + 1.6, (v1 + v2) / 2, 0.36, 0.38, 0.1);
   const [x, y] = s.X(u2, 0), e = F.spot(x, y - front / 2, RIGHT), z = h + t; F.faucet(e, 0, 0.42, z, 0.75, 1); // the ledge
-}
-
-// Two pairs of chairs against the front wall, one on each side of the door, each with a small table between them. All of it is solid plastic lumber with no cushions, to stay out all year.
-function porch(B, F) {
-  for (const x of PORCH_SEATS) { for (const e of [-1, 1]) B.item('chair', () => adirondack(B, F.spot(x + e * 1.85, 52.3, FRONT), 'walnut')); B.item('table', () => slatTable(F.spot(x, 52.75, FRONT), 'walnut')); }
-}
-// An upright Adirondack chair on four straight legs, with a fanned back that leans toward the wall and wide, flat arms.
-function adirondack(B, s, m) {
-  B.slim(() => {
-    const w = 0.86, back = (z) => 0.66 - (z - 1.2) * 0.23, seat = (v) => 1.14 + (v - 0.6) * 0.15; // half its width, how far out the back is at height z, and the height of the seat
-    for (const e of [-w, w]) {
-      s.box(m, e - 0.06, e + 0.06, 1.8, 2.16, 0, 2.02); s.beam(m, [e, 0.36, 0], [e, 0.52, 2.02], 0.12, 0.3); s.beam(m, [e * 0.9, 0.4, seat(0.4) - 0.16], [e * 0.9, 2.12, seat(2.12) - 0.16], 0.09, 0.28);
-      s.round(m, e - 0.19, e + 0.19, 0.24, 2.36, 2.02, 2.11, 0.03); s.beam(m, [e * 1.12, 1.98, 1.62], [e * 1.12, 1.98, 2.02], 0.09, 0.2); // arm, and a block that holds up its front
-    }
-    for (let i = 0; i < 6; i++) { const v = 0.72 + i * 0.27; s.beam(m, [-w + 0.07, v, seat(v)], [w - 0.07, v, seat(v)], 0.24, 0.07); }
-    s.beam(m, [-w + 0.06, 2.14, seat(2.14) - 0.14], [w - 0.06, 2.14, seat(2.14) - 0.14], 0.07, 0.3); // front edge
-    for (let i = -3; i <= 3; i++) { const top = 3.72 - 0.045 * i * i; s.beam(m, [i * 0.205, back(1.05), 1.05], [i * 0.27, back(top), top], 0.2 + 0.015 * Math.abs(i), 0.07); }
-    for (const [z, k] of [[1.6, 0.78], [2.95, 0.88]]) s.beam(m, [-k, back(z) - 0.07, z], [k, back(z) - 0.07, z], 0.08, 0.22);
-    s.sit(0, 1.25, seat(1.25) + 0.04, [1.35, 0], -0.22);
-  });
-}
-function slatTable(s, m) {
-  const w = 0.62, d = 1.24, h = 1.6; for (const u of [-w + 0.07, w - 0.07]) { for (const v of [0.07, d - 0.07]) s.box(m, u - 0.06, u + 0.06, v - 0.06, v + 0.06, 0, h - 0.07); s.box(m, u - 0.04, u + 0.04, 0.13, d - 0.13, h - 0.24, h - 0.07); s.box(m, u - 0.04, u + 0.04, 0.13, d - 0.13, 0.4, 0.52); }
-  for (let i = 0; i < 5; i++) { const v = 0.02 + i * 0.244; s.box(m, -w, w, v, v + 0.224, h - 0.07, h); if (i && i < 4) s.box(m, -w + 0.05, w - 0.05, v, v + 0.224, 0.52, 0.58); }
 }

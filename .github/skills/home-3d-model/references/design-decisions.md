@@ -120,9 +120,9 @@ anything under "Removed or rejected".
 - **Porch floors:** exposed aggregate concrete with cut joints, as in the owner's photo of a driveway, on top of the front porch, on its steps and on the whole back patio with its
   steps. The front steps were pavers until the owner asked for them to match the porch. It has the color of the pavers, as he asked after seeing it gray, and one setting colors both. The paths stay pavers right up to it. The front porch's base is stone, like the base of the house. It had an option for aggregate, which the owner
   used for a while and then removed. `poured` in `house.js` draws it with its joints; on the front porch one is in the middle of the front door (`CUTS`).
-- **Front porch chairs:** two pairs of upright Adirondack chairs against the front wall, one on each side of the
-  door, with a small slatted table in each pair. The owner does not want rocking chairs, and wants chairs that last through all seasons, so these are solid brown HDPE lumber
-  (as Polywood makes) on four straight legs, without cushions, pillows or plants. They are furniture, so the Furniture checkbox hides them.
+- **Front porch chairs:** two pairs against the front wall, one on each side of the
+  door, with a small slatted table in each pair. They were brown upright Adirondacks until the owners asked for different ones, so `porchChairs` now offers nine styles (`porchchairs.js`). It starts with black metal
+  frames with wood slats, which go with the dark window frames and the chairs in back. The owner does not want rocking chairs, and wants chairs that last through all seasons, so none rock and only the club chairs have cushions. No pillows or plants. They are furniture, so the Furniture checkbox hides them.
   An electric heater in the ceiling over each pair matches the one on the back porch, as he asked.
 - **Back patio furniture:** a 30" round table between two armchairs, with their backs to the wide window, since the owner wants the furniture against the wall and the glass as much as possible. The glass door to the right of it stays free. They are there instead of the picnic table he had first, and a gas grill at the back left,
   out from under the roof, since the fire department does not allow barbecues or gas heaters under an extended overhang. So the heater is electric,

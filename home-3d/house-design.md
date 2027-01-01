@@ -225,6 +225,7 @@ Settings with a value:
 | `chandelier` | shades |
 | `officeDoor` | swing |
 | `powderWindow` | tall |
+| `porchChairs` | slats |
 | `floorTile` | square |
 | `tileGuest` | same |
 | `tileMud` | same |
@@ -817,7 +818,7 @@ gables. There are no downspouts, as the owner asked, so where the water goes is 
 - Four stone columns at x 1, 12.58, 20.58 and 31.92, y 55.9. The middle two frame the door. Their rounded stones are of mixed sizes, on a plain foot and
   under a slim cap, and the porch's base has the same stone.
 - Under the front door is brick with a thin stone sill, 2" high, no board.
-- Two pairs of brown Adirondack chairs with a small table between each pair, against the front wall. An electric heater like the back porch's is in
+- Two pairs of chairs with a small table between each pair, against the front wall: black metal frames with wood slats in the seat, back and arms, or another style (`porchChairs`). An electric heater like the back porch's is in
   the ceiling over each pair, at (5, 54.4) and (27.95, 54.4). Both pairs are clear of where the front windows swing. Custom home has only the left pair.
 - Lanterns on the two middle columns and beside the garage doors, none between the garage doors. A smaller one at the back, in the middle of the brick between the patio door and the dining room.
 - Black mailbox on the brick at x 20.4, 15" wide, its bottom 44" above the porch. The house number is above the front door as drawn, and between the garage doors in "Custom home".
@@ -1580,11 +1581,11 @@ Heights here are above the first floor.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Adirondack chair | 2.1 to 4.2 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
-| Adirondack chair | 5.8 to 7.9 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
+| Porch chair | 2.1 to 4.2 | 52.43 to 54.54 | -0.51 to 2.71 | front |  |
+| Porch chair | 5.8 to 7.9 | 52.43 to 54.54 | -0.51 to 2.71 | front |  |
 | Small slatted table | 4.38 to 5.62 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
-| Adirondack chair | 25.05 to 27.15 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
-| Adirondack chair | 28.75 to 30.85 | 52.35 to 54.66 | -0.51 to 3.23 | front |  |
+| Porch chair | 25.05 to 27.15 | 52.43 to 54.54 | -0.51 to 2.71 | front |  |
+| Porch chair | 28.75 to 30.85 | 52.43 to 54.54 | -0.51 to 2.71 | front |  |
 | Small slatted table | 27.33 to 28.57 | 52.76 to 53.98 | -0.5 to 1.1 | front |  |
 | Round table, 30" | 5.22 to 7.78 | -2.68 to -0.12 | -1.92 to 0.5 | front |  |
 | Armchair | 3.2 to 5.16 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
@@ -1665,6 +1666,7 @@ Other products the owner chose or that the sizes come from:
 | Dining room chandelier (`chandelier`) | `shades` Brass bar with shades, `globes` Brass bar with glass globes, `domes` Three brass domes, `drum` Fabric drum, `candles` Bronze candle ring, `lantern` Bronze lantern box, `beads` Beaded basket, `branches` Brass branches with glass balls, `rings` Two slim light rings |
 | Office doors (`officeDoor`) | `swing` Swinging doors, `swingOut` Swinging doors, outward, `pocket` Pocket doors, `pulls` Pocket doors with handles, `swingGrid` Swinging doors, grid, `swingOutGrid` Swinging doors, outward, grid, `pocketGrid` Pocket doors, grid, `pullsGrid` Pocket doors with handles, grid |
 | Powder room window (`powderWindow`) | `tall` Tall, lower half frosted, `tallMost` Tall, frosted up to the top row, `tallFade` Tall, frost fading out in stripes, `tallRibs` Tall, lower half ribbed glass, `tallAll` Tall, all frosted, `wide` Wide, lower part frosted, `wideAll` Wide, all frosted, `small` Small, lower part frosted, `smallAll` Small, all frosted, `smallClear` Small, clear glass |
+| Front porch chairs (`porchChairs`) | `slats` Black metal with wood slats, `hoop` Black metal, round back, `curved` Curved slats on black hoops, `spindle` Tall spindle back, `cross` X back, `plank` Modern wide boards, `adirondack` Upright Adirondack, `fan` Low Adirondack, round back, `club` Deep club chairs |
 | Floor tile (`floorTile`, for every tiled floor) | `square` Light gray squares, `marble` White marble, large, `limestone` Warm limestone, large, `travertine` Travertine, 12" x 24", `slate` Charcoal slate, 12" x 24", `linear` Gray with fine lines, 12" x 24", `terrazzo` Terrazzo, `checker` Black and white checkerboard, `checkerSoft` Taupe and cream checkerboard, `herringbone` White marble herringbone, `basket` Marble basketweave, `octagon` White octagons, black dots, `cementBlue` Patterned cement, blue, `cementGray` Patterned cement, gray, `hexSmall` Small white hexagons, `hexLarge` Large gray hexagons, `penny` White penny rounds, `green` Handmade green squares, `wood` Wood look planks, `terracotta` Terracotta squares, `terracottaHex` Terracotta hexagons, `brick` Brick herringbone |
 | Tiled rooms (each is `same`, or has a floor tile of its own) | `tileGuest` Guest bath, `tileMud` Mud room, `tileMaster` Master bath, `tileBath2` Bath 2, `tileBath3` Bath 3, `tileBath4` Bath 4, `tileLaundry` Laundry, `tileBasement` Bath 5 |
 | Outside lights (`lightStyle`) | `lantern` Large lantern, `square` Large square lantern, `tube` Shines up and down, `barn` Barn light, `small` Small lantern |

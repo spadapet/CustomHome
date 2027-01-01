@@ -8,6 +8,7 @@ import { inside, outside } from './flooring.js';
 import { defaults, HOUSE_WALLS, ROOFINGS } from './house.js';
 import { FIREPLACES } from './fireplaces.js';
 import { SEATING } from './seating.js';
+import { PORCH_CHAIRS } from './porchchairs.js';
 import { CHANDELIERS } from './chandeliers.js';
 import { OFFICE_DOORS, POWDER_WINDOWS } from './plan.js';
 import { FLOOR_TILES, TILE_ROOMS } from './floortile.js';
@@ -107,7 +108,7 @@ const SPOTS = {
   loft: ['Side table with a lamp', 'Side table with a lamp', 'Coffee table'],
   'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle niche', 'Hand shower on a slide bar, beside the seat', 'Steam outlet', 'Steam control', 'Tub in its stone deck', 'Tub faucet'],
   laundry: ['Sink counter, folding counter over the machines, wall cabinets', 'Robot vacuum and mop in its dock', 'Laundry hamper on wheels', 'Furnace, with a duct to the ceiling'],
-  'porch chairs': ['Adirondack chair', 'Adirondack chair', 'Small slatted table', 'Adirondack chair', 'Adirondack chair', 'Small slatted table'],
+  'porch chairs': ['Porch chair', 'Porch chair', 'Small slatted table', 'Porch chair', 'Porch chair', 'Small slatted table'],
   'patio furniture': ['Round table, 30"', 'Armchair', 'Armchair', 'Gas grill'],
   'shoe bench': ['Cedar shoe bench'],
   'patio heater': ['Electric heater, set into the porch ceiling'],
@@ -221,7 +222,7 @@ function tables() {
       ...hoseBibs(P).map((h) => [`Hose bib, ${h.id}`, h.at.map(num).join(', ')]),
     ]),
     cameras: table(['Camera', 'x, y, z', 'Turned from the right toward the street', 'Tilted down'], cameras(P).map((c) => [c.id, c.at.map(num).join(', '), `${num(c.turn)}°`, `${num(c.down)}°`])),
-    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': Object.values(FIREPLACES).flat(), 'Living room seating (`seating`)': Object.values(SEATING).flat(), 'Dining room chandelier (`chandelier`)': titled(CHANDELIERS), 'Office doors (`officeDoor`)': Object.values(OFFICE_DOORS).flat(), 'Powder room window (`powderWindow`)': Object.values(POWDER_WINDOWS).flat(), 'Floor tile (`floorTile`, for every tiled floor)': Object.values(FLOOR_TILES).flat(), 'Tiled rooms (each is `same`, or has a floor tile of its own)': Object.entries(TILE_ROOMS).map(([k, [name]]) => [k, name]), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
+    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': Object.values(FIREPLACES).flat(), 'Living room seating (`seating`)': Object.values(SEATING).flat(), 'Dining room chandelier (`chandelier`)': titled(CHANDELIERS), 'Office doors (`officeDoor`)': Object.values(OFFICE_DOORS).flat(), 'Powder room window (`powderWindow`)': Object.values(POWDER_WINDOWS).flat(), 'Front porch chairs (`porchChairs`)': Object.values(PORCH_CHAIRS).flat(), 'Floor tile (`floorTile`, for every tiled floor)': Object.values(FLOOR_TILES).flat(), 'Tiled rooms (each is `same`, or has a floor tile of its own)': Object.entries(TILE_ROOMS).map(([k, [name]]) => [k, name]), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
     frontDoors: byGroup(FRONT_DOORS), garageDoors: byGroup(GARAGE_DOORS), columns: byGroup(COLUMNS), windowTrims: byGroup(WINDOW_TRIMS), hardware: byGroup(HARDWARE), doorHandles: byGroup(DOOR_HANDLES),
     dormerWalls: table(['Group', '`id` name'], [...new Set(Object.values(STYLES).map((s) => s.group))].map((g) => [g, small(Object.entries(STYLES).filter(([, s]) => s.group === g).map(([k, s]) => [k, s.name]))])),
     dressing: table(['Part', 'Name', 'Choices'], Object.entries(DRESSING).map(([k, [title, all]]) => [`\`${k}\``, title, small(Object.entries(all))])),

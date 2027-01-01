@@ -6,7 +6,7 @@ import { defaults } from './house.js';
 import { OPENING, opening as chosen } from './designs.js';
 import { parse } from './arrange.js';
 import { inside, outside } from './flooring.js';
-import { FLIGHT0, turned } from './plan.js';
+import { FLIGHT0, PORCH_SEATS, turned } from './plan.js';
 import { PLACES, Y as COLUMN } from './columns.js';
 import { WELLS } from './wells.js';
 
@@ -192,7 +192,7 @@ const FIXED = [
 // The porches around the first floor, and the ground floor's steps.
 function porches(own) {
   const post = (x, y, r) => rect(x - r, y - r, x + r, y + r, PAPER, { stroke: INK, 'stroke-width': 1.4 }), [a, b] = [13.835, 19.335], pave = (d) => tag('path', { d, fill: '#f3f3f0', stroke: FAINT }), chair = (x, y) => put(x, y, 0, piece(-1.02, 0, 1.02, 2.2, PAPER, 0.15) + piece(-0.7, 0.45, 0.7, 2.1, SOFT, 0.15));
-  const front = pave(`M${n(0)} ${n(51.6)}H${n(33)}V${n(57.1)}H${n(0)}Z`) + [57.1, 58.1].map((y) => rect(a, y, b, y + 1, '#f3f3f0', { stroke: FAINT })).join('') + PLACES.map((x) => post(x, COLUMN, 0.72)).join('') + [4.45, 8.15, 24.9, 28.6].map((x, i) => own(`porch chairs/chair${i + 1}`, chair(x, 52.4))).join('') + [6.3, 26.75].map((x, i) => own(`porch chairs/table${i + 1}`, oval(x, 53.4, 0.6))).join('');
+  const front = pave(`M${n(0)} ${n(51.6)}H${n(33)}V${n(57.1)}H${n(0)}Z`) + [57.1, 58.1].map((y) => rect(a, y, b, y + 1, '#f3f3f0', { stroke: FAINT })).join('') + PLACES.map((x) => post(x, COLUMN, 0.72)).join('') + PORCH_SEATS.flatMap((x) => [x - 1.85, x + 1.85]).map((x, i) => own(`porch chairs/chair${i + 1}`, chair(x, 52.4))).join('') + PORCH_SEATS.map((x, i) => own(`porch chairs/table${i + 1}`, oval(x, 53.4, 0.6))).join('');
   const rear = pave(`M${n(0)} ${n(0.4)}V${n(-13.77)}H${n(16.01)}V${n(-5)}H${n(15.16)}V${n(0.4)}Z`) + line(0, -6, 15.16, -6, FAINT, { 'stroke-dasharray': '8 5' }) + [0, 1].map((k) => rect(10.17, -1.17 * (k + 1), 15.16, -1.17 * k, '#f3f3f0', { stroke: FAINT })).join('') + post(1, -4.44, 0.33) + own('patio furniture/table1', oval(6.5, -1.4, 1.2)) + [[4.2, 270], [8.8, 90]].map(([x, way], i) => own(`patio furniture/chair${i + 1}`, put(x + (way === 90 ? 0.9 : -0.9), -1.4, way, DRAW.chair(1.7, 1.7)))).join('') + own('patio furniture/grill1', piece(0.75, -13.29, 5.45, -11.26, PAPER, 0.15) + line(1.7, -13.29, 1.7, -11.26) + line(4.5, -13.29, 4.5, -11.26)) + own('shoe bench/box1', piece(13.66, -4.98, 15.03, -3.02, SHELF));
   return front + rear + words(16.6, 55.2, 'PORCH', 16, { 'letter-spacing': 1.4, fill: '#59636a' }) + words(8.6, -9, 'PATIO', 16, { 'letter-spacing': 1.4, fill: '#59636a' });
 }
