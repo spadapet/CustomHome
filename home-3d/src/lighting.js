@@ -200,7 +200,7 @@ export function createLighting(materials) {
   for (const { mat } of Object.values(materials.blend)) if (!hooked.has(mat)) u.add(mat);
 
   const stage = new THREE.Scene(), eye = new THREE.PerspectiveCamera(), sphere = new THREE.Sphere(); stage.matrixWorldAutoUpdate = false; stage.overrideMaterial = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); eye.matrixAutoUpdate = false;
-  let all = [], key = '', atlas = null, known = new Map(), solved = [], looked = '', sorted = '', house = null, furnished = true;
+  let frame = 0, movedAt = -1, poses = new Map(), all = [], key = '', atlas = null, known = new Map(), solved = [], looked = '', sorted = '', house = null, furnished = true;
 
   // Everything that can cast a shadow. The `outer` things do so only for the lights outside.
   function* casters(outer) {
@@ -264,20 +264,23 @@ export function createLighting(materials) {
 
   // Brings the shadows up to date just before the picture is drawn. Only the sides of lamps that are on and can shine on something that moved are drawn again.
   // `left` is how many more sides this frame has time for. The nearest lamps go first, the others follow in the next frames, and `behind` tells that some are waiting. A lamp that was just turned on never waits.
+  // While a door moves they all wait, so that they are drawn once, when it stops.
   const sides = (l) => { let n = 0; for (let s = l.stale; s; s &= s - 1) n++; return n; };
+  u.next = () => { u.left = 12; frame++; };
   u.draw = (renderer, from = null) => {
     if (!u.on || u.busy) return; mirror.value = materials.mirror.envMap === sky ? 0 : 1;
-    const list = [...casters()], inner = list.length, indoors = new Set(['f0', 'furn0', 'furn', 'furn2'].map((k) => house.groups[k])), next = new Map(), stir = (s) => { for (const l of all) if (shades(l, s)) l.sides.forEach((f, i) => { if (faces(f, l, s)) l.stale |= 1 << i; }); };
+    const list = [...casters()], inner = list.length, indoors = new Set(['f0', 'furn0', 'furn', 'furn2'].map((k) => house.groups[k])), next = new Map(), now = new Map(), stir = (s) => { for (const l of all) if (shades(l, s)) l.sides.forEach((f, i) => { if (faces(f, l, s)) l.stale |= 1 << i; }); };
     if (all.some((l) => l.on && l.outside)) list.push(...casters(true));
-    for (const [i, m] of list.entries()) { const e = m.matrixWorld.elements, sign = `${m.geometry.id}|${m.userData.moved ?? 0}|${e[0]}|${e[8]}|${e[12]}|${e[13]}|${e[14]}`, was = known.get(m.id); const s = was?.sign === sign ? was : { sign, center: reach(m).center.clone(), radius: sphere.radius, outer: i >= inner }; s.indoors ??= indoors.has(m.parent) && away(s.center) === 0; next.set(m.id, s); if (was !== s) { stir(s); if (was) stir(was); } }
-    for (const [id, s] of known) if (!next.has(id)) stir(s); known = next;
+    for (const [i, m] of list.entries()) { const e = m.matrixWorld.elements, pose = `${m.userData.moved ?? 0}|${e[0]}|${e[8]}|${e[12]}|${e[13]}|${e[14]}`, sign = `${m.geometry.id}|${pose}`, was = known.get(m.id); const s = was?.sign === sign ? was : { sign, center: reach(m).center.clone(), radius: sphere.radius, outer: i >= inner }; s.indoors ??= indoors.has(m.parent) && away(s.center) === 0; next.set(m.id, s); now.set(m.id, pose); if (u.left < Infinity && poses.has(m.id) && poses.get(m.id) !== pose) movedAt = frame; }
+    poses = now; const moving = u.left < Infinity && movedAt === frame; // by frame, because mirrors draw too
+    if (!moving) { for (const [id, s] of next) { const was = known.get(id); if (was !== s) { stir(s); if (was) stir(was); } } for (const [id, s] of known) if (!next.has(id)) stir(s); known = next; }
     for (const l of all) if (!l.on) l.ready = false;
-    const due = (l) => (l.ready ? (from ? l.at.distanceTo(from) : 0) - 4 * l.waited : -Infinity), stale = [], waiting = all.filter((l) => l.on && l.stale).map((l) => [due(l), l]).sort((a, b) => (a[0] === b[0] ? 0 : a[0] - b[0])); u.behind = false;
-    for (const [, l] of waiting) if (!l.ready || u.left > 0) { stale.push(l); u.left -= sides(l); l.ready = true; l.waited = 0; } else { l.waited++; u.behind = true; }
+    const due = (l) => (l.ready ? (from ? l.at.distanceTo(from) : 0) - 4 * l.waited : -Infinity), stale = [], waiting = all.filter((l) => l.on && l.stale).map((l) => [due(l), l]).sort((a, b) => (a[0] === b[0] ? 0 : a[0] - b[0])); u.behind = moving;
+    for (const [, l] of waiting) if (!l.ready || (u.left > 0 && !moving)) { stale.push(l); u.left -= sides(l); l.ready = true; l.waited = 0; } else { l.waited++; u.behind = true; }
     if (!stale.length) return;
     const target = renderer.getRenderTarget(), side = renderer.getActiveCubeFace(), mip = renderer.getActiveMipmapLevel(), clear = renderer.autoClear; renderer.autoClear = true; u.busy = true;
     for (const l of stale) {
-      const [x, y, size, tan] = l.cell; stage.children = list.filter((m) => { return shades(l, next.get(m.id)); }); const which = l.stale; l.stale = 0;
+      const [x, y, size, tan] = l.cell; stage.children = list.filter((m) => { return shades(l, next.get(m.id)); }); const which = l.stale; if (!moving) l.stale = 0;
       eye.fov = 2 * Math.atan(tan) * THREE.MathUtils.RAD2DEG; eye.near = l.near; eye.far = FAR; eye.updateProjectionMatrix();
       l.sides.forEach(([r, up, f], i) => {
         if (!(which & (1 << i))) return;

@@ -605,7 +605,7 @@ controls.addEventListener('start', () => { flight = null; framed = false; });
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; lighting.left = 12; walk.tick(dt, state.options.doors); // few shadows at a time, so a moving door doesn't slow the walk
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; lighting.next(); walk.tick(dt, state.options.doors);
   if (waiting) { rebuild(); afterRebuild?.(); }
   if (flight) {
     flight.t = still ? 1 : Math.min(1, flight.t + dt / 0.9); const k = flight.t * flight.t * (3 - 2 * flight.t);
