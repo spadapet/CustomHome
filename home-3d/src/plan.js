@@ -123,14 +123,14 @@ export const BRICKS = -0.9, SKIRT = 0; // where the brick would start, on the co
 // Short high windows on the left, in the concrete between the pavers and the brick: two in the rec room and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
 // The powder room's window. `frosted` says how much of the glass is covered from the bottom up, as a fraction, and how: even when there is no `look`.
 export const POWDER_WINDOWS = {
-  Tall: [['tall', 'Tall, lower half frosted'], ['tallMost', 'Tall, frosted up to the top row'], ['tallFade', 'Tall, frost fading out in stripes'], ['tallRibs', 'Tall, lower half ribbed glass'], ['tallAll', 'Tall, all frosted']],
+  Tall: [['tallMost', 'Tall, frosted up to the top row'], ['tall', 'Tall, lower half frosted'], ['tallFade', 'Tall, frost fading out in stripes'], ['tallRibs', 'Tall, lower half ribbed glass'], ['tallAll', 'Tall, all frosted']],
   Wide: [['wide', 'Wide, lower part frosted'], ['wideAll', 'Wide, all frosted']],
   Small: [['small', 'Small, lower part frosted'], ['smallAll', 'Small, all frosted'], ['smallClear', 'Small, clear glass']],
 };
 export const POWDER_VIEW = { id: 'powderWindow', level: '1', at: [0.9, 34.6, 4], from: [6.8, 35.4, 5.2] };
-export const powderTall = ({ powderWindow: id = 'tall' }) => id.startsWith('tall');
+export const powderTall = ({ powderWindow: id = 'tallMost' }) => id.startsWith('tall');
 const FROSTS = { tall: { part: 1 / 2 }, tallMost: { part: 3 / 4 }, tallFade: { part: 1 / 2, look: 'stripes' }, tallRibs: { part: 1 / 2, look: 'ribs' }, wide: { part: 2 / 3 }, small: { part: 2 / 3 } };
-const powder = (o, id = o.powderWindow ?? 'tall') => ({ ...opens(id.startsWith('wide') ? win(33.1, 37.1, 2, 3.6) : win(33.1, 35.78, 1, powderTall(o) ? 1.67 : 3.6)), ...(id !== 'smallClear' && { frosted: FROSTS[id] ?? { part: 1 } }) });
+const powder = (o, id = o.powderWindow ?? 'tallMost') => ({ ...opens(id.startsWith('wide') ? win(33.1, 37.1, 2, 3.6) : win(33.1, 35.78, 1, powderTall(o) ? 1.67 : 3.6)), ...(id !== 'smallClear' && { frosted: FROSTS[id] ?? { part: 1 } }) });
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
 const slits = [4.665, 17.88, 35.325].map(slit); // the middle one is drawn at 14.665, behind the foot of the fireplace's bump-out, so it stands under the first floor's window instead
 function basement(o, d, dz) {
