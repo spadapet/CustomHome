@@ -63,7 +63,7 @@ anything under "Removed or rejected".
   front porch has none. They hang just below the shingles, which lap over
   them. The drawings show no gutters. There are no downspouts: the owner first had them as an option, then asked for none at all. Do not add them back.
 - **Walls:** brick to start; lap siding and board and batten are choices, and all three stand on the stone base. The owner asked for stone
-  around the whole house and the drawings have it now, so it is not an option: it goes up to the level of the first floor, in the color of the porch columns' stone. The owner had the 4" course of smooth stone on top of it removed, so the brick starts right on the base. The elevations leave some upper walls
+  around the whole house and the drawings have it now, so it is not an option: it goes up to the level of the first floor, in the color of the porch columns' stone. The owner had the 4" course of smooth stone on top of it removed, so the brick starts right on the base. Above the front porch's floor there is no stone: the brick goes down to the aggregate there, as they asked, and the stone on the sides ends at the corner. The elevations leave some upper walls
   blank, without the brick pattern. They were lap siding here for a while, but the owner says all of the house is brick, so never put boards there.
 - **Front gables:** two over Bedrooms 4 and 3 and one over the laundry, smooth cut stone with a narrow window near the top, as drawn. Their walls stand out
   6" from the brick (5" at the laundry): 2" and 1" read from the plans, and 4" for their own facing, which the owner found missing there. Windows are centered in them.

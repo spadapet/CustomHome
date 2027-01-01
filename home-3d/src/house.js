@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Builder, CX, CY, toWorld } from './builder.js';
-import { NICHE, PICTURE, POST, hingedFar, unitsOf, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
+import { NICHE, PICTURE, POST, hingedFar, unitsOf, buildPlan, joined, OPTIONS, FLOOR2, CEIL, PLATE2, FLOOR0, FLIGHT0, CEIL0, GRADE, GARAGE_FLOOR, STUD, BRICK, BRICKS, SKIRT, FRONT, STUCCO, HIGH, colonial, PANE, BARS, PATIO, PAVER, STOOP, STEP, RECESS, BACK, LONG, HEARTH, DRIVE, STREET, SHRUBS, lump } from './plan.js';
 import { christmasLights } from './christmas.js';
 import { kitchen } from './kitchen.js';
 import { stonework } from './stonework.js';
@@ -65,8 +65,7 @@ function casing(put, { a, b, s, h, left, right }, jamb, floor, sill = false) {
 }
 
 // Plastered stud wall with an outside skin, plus its windows and doors.
-const FRONT = 51.66; // the wall behind the front porch
-function exterior(B, group, w, base, z1, z2) {
+function exterior(B, group, w, base, z1, z2, porch = 0) {
   const along = w.side === 'N' || w.side === 'S' ? 'y' : 'x';
   const out = w.side === 'N' || w.side === 'E' ? -1 : 1;
   const skin = w.skin ?? 'brick';
@@ -92,9 +91,11 @@ function exterior(B, group, w, base, z1, z2) {
   // Stone stands out from the foot of the brick all around the house.
   // It stops beside the trim of a garage door, and none of it crosses the ground under a door. Its top edge is dark, or it catches the light and looks like a pale band of trim.
   const clear = ops.map((o) => (o.s > GARAGE_FLOOR ? o : { ...o, s: -9, ...(o.kind === 'garage' && { a: o.a - 0.2, b: o.b + 0.2 }) }));
-  if (base === 0) for (const [m, low, top] of [['ashlar', z1 - 0.1, SKIRT], ['ashlarJoint', SKIRT, SKIRT + 0.012]]) wall(B, group, m, along, ...span(t - 0.03, t + 0.1), w.a - ((w.e0 ?? t) >= 0 ? t + 0.1 : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + 0.1 : -0.34), low, top, [...clear, ...(w.low ?? [])]);
+  // On the front porch the brick goes down to its floor, and the stone around the corner ends at the brick.
+  const front = base === 0 && w.f === FRONT, foot = front ? Math.min(SKIRT, porch) : SKIRT, turn = w.b === FRONT ? [{ a: FRONT + t - 0.01, b: FRONT + 1, s: porch - 0.02, h: 1 }] : [];
+  if (base === 0) for (const [m, low, top] of front ? [['ashlar', z1 - 0.1, foot - 0.02]] : [['ashlar', z1 - 0.1, SKIRT], ['ashlarJoint', SKIRT, SKIRT + 0.012]]) wall(B, group, m, along, ...span(t - 0.03, t + 0.1), w.a - ((w.e0 ?? t) >= 0 ? t + 0.1 : -0.34), w.b + ((w.e1 ?? t) >= 0 ? t + 0.1 : -0.34), low, top, [...clear, ...(w.low ?? []), ...turn]);
   // Siding ends at a board on each outside corner. A brick wall that stops at another one's back still turns the corner there.
-  if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : SKIRT; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
+  if (B.sided && skin === 'brick') { const [c, d] = span(t - 0.02, t + 0.06), low = base ? z1 : foot; for (const [e, p, q] of [[w.e0, w.a - t - 0.06, w.a - t + 0.4], [w.e1, w.b + t - 0.4, w.b + t + 0.06]]) if ((e ?? t) >= 0) along === 'x' ? B.box(group, 'dormerTrim', p, q, c, d, low, z2) : B.box(group, 'dormerTrim', c, d, p, q, low, z2); }
   along === 'x' ? B.box('cap' + group[1], 'cap', w.a, w.b, ...span(-STUD, 0), z2, z2 + 0.03) : B.box('cap' + group[1], 'cap', ...span(-STUD, 0), w.a, w.b, z2, z2 + 0.03);
 
   // Folding crank on the inside sill, at the bottom middle of a unit that opens.
@@ -395,7 +396,7 @@ export function createHouse(materials) {
   house.update = (o, dormerAngle, maxHeight, rightAngle = dormerAngle, soon = false) => {
     const P = buildPlan(o), size = COLUMN_SIZES[o.columnSize][1]; fitRooms(P);
     B.walking = !!o.walk; B.roofing = o.roofing; B.sided = o.siding !== 'brick'; B.grids = o.grids; B.airing = o.windowsOpen; B.start(soon ? STREET_SIDE : null);
-    B.section('walls 1', [P.ext1, P.int1, o.siding, o.grids, B.airing], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
+    B.section('walls 1', [P.ext1, P.int1, P.porch, o.siding, o.grids, B.airing], () => { P.ext1.forEach((w) => exterior(B, 'f1', w, 0, GRADE, CEIL, P.porch)); P.int1.forEach((w) => interior(B, 'f1', w, 0)); });
     B.section('walls 0', [P.ext0, P.int0, B.airing], () => { P.ext0.forEach((w) => exterior(B, 'f0', w, FLOOR0, FLOOR0 - 0.33, w.top ?? CEIL0)); P.int0.forEach((w) => (w[0] === 'x' && w[1] === 26.41 ? middleWall(B, w) : interior(B, 'f0', w, FLOOR0))); });
     B.section('walls 2', [P.ext2, P.int2, P.angled, B.sided, o.grids, B.airing], () => { P.ext2.forEach((w) => exterior(B, 'f2', w, FLOOR2, w.bottom ?? CEIL, PLATE2)); P.int2.forEach((w) => interior(B, 'f2', w, FLOOR2)); slanted(B, P.angled, () => interior(B, 'f2', P.angled.wall, FLOOR2)); });
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);

@@ -317,7 +317,7 @@ loft, halls) they can reach into the next one. The printed size is the one on th
 - **Outer walls:** a wall 0.58 ft thick inside, and 0.34 ft (4") of brick outside it. In the walls table, x and y are the
   inside wall. The brick is outside of that, so the left wall's brick runs from x 0 to 0.34. Every outside wall is
   brick, also those that the elevations draw without the brick pattern. A stone base goes all
-  around the house, up to the level of the first floor (z 0), standing out 0.1 ft from the brick, which starts right on it with no band between them. Siding on the whole house uses the same thickness and keeps the stone base.
+  around the house, up to the level of the first floor (z 0), standing out 0.1 ft from the brick, which starts right on it with no band between them. Behind the front porch the brick goes down to the porch's floor instead, and the stone on the two sides ends at the corner. Siding on the whole house uses the same thickness and keeps the stone base.
 - `e0` and `e1` say how far the brick goes past the start and the end of the wall. Without them it is 0.34 ft, which wraps
   an outside corner. A negative number is an inside corner, where the brick stops short.
 - **First floor** walls run from z 0 to 9 and the brick on from the ground up through the floor above.

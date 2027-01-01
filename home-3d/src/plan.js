@@ -120,6 +120,7 @@ const garageDoors = [[34.91, 43.92], [45, 54]];
 const garage = { doors: garageDoors, face: 46.66, mid: garageDoors.map(([a, b]) => (a + b) / 2) };
 
 export const BRICKS = -0.9, SKIRT = 0; // where the brick would start, on the concrete; the top of the stone base around the house
+export const FRONT = 51.66; // the wall behind the front porch
 // Short high windows on the left, in the concrete between the pavers and the brick: two in the rec room and one in the bath. They reach above the basement's ceiling, which has a raised pocket at each (`basement.js`).
 // The powder room's window. `frosted` says how much of the glass is covered from the bottom up, as a fraction, and how: even when there is no `look`.
 export const POWDER_WINDOWS = {
