@@ -1176,7 +1176,7 @@ folding counter over the two front loaders. The robot vacuum's dock and a rollin
 The wall cabinets fill the whole wall. They are 42" tall and end at the ceiling, 28" above the sink counter. The machines keep their fronts clear and nothing stands on the folding counter. The robot vacuum and mop is
 the same as the pantry's. The furnace is in the mechanical room next to it.
 An LG WashTower, a dryer on a washer in one piece, is also in the guest room's closet on the first floor, on its left wall between the two doors, facing right, without doors of its own. With `guestSplit`, which Custom home has on, it stands the same way in its own closet at the left, behind two 18" doors that open into the hall and have slats, so that the dryer gets air. Open, one of them stands across half of the bath's doorway. The walk-in closet at the right has its shelves on the left and rear walls. It is optional and would be bought later. It stands 4" from the wall for the hoses and the dryer's duct.
-LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from the dryer to the outside, up to 65 ft long and shorter with elbows. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its shelves and rods are on the right and front walls: long clothes on the right and one rod over three pull-out baskets on the front wall.
+LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from the dryer to the outside, up to 65 ft long and shorter with elbows. The closet is 12'-0" x 4'-0", and the bath is reached through it. Its rods are on the front wall and its pull-out baskets on the right one, as in section 16.
 
 **Color of the built-ins:** `builtins` paints or stains every closet, the pantry shelves and the mud room's built-ins alike. "Suits each room", the first choice, leaves closets and pantry white and the mud room sage. The mud room's bench, the rods and the doors keep theirs. The cabinets in the prep kitchen and the laundry room always go with the kitchen's.
 
@@ -1185,8 +1185,9 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
 - The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
+- Bedroom 2's closet, Ada's, has more room for dresses, 32", and beside them a stack of four baskets, each for one kind of thing: a deeper one at the bottom, 18" wide, 14" deep and 11" high, and three low ones, 7" high, over it. Four shelves are above. On the front wall are double rods for short clothes in the corner and plain shelves, 24" wide, beside the door.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
-- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
+- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, and Bedroom 2's the four above. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
@@ -1459,9 +1460,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 25 3/4" long hanging for dresses, 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
+| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" long hanging for dresses, 18" 4 shelves over 3 low pull-out baskets and a deeper one at the bottom; 16" deep, rod at 68" |
 | Closet corner, open L shape | 52.34 to 55.08 | 25.54 to 27.84 | 0 to 8.98 | rear | shelves 33" along its own wall and 27 1/2" along the next; double hanging; 16" deep |
-| Closet shelving | 50.09 to 52.34 | 26.51 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
+| Closet shelving | 50.09 to 52.34 | 26.51 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 24" shelves; 16" deep |
 
 **Laundry**
 
@@ -1694,6 +1695,7 @@ Other products the owner chose or that the sizes come from:
 | Door levers | Baldwin Tube, contemporary round plate (PS.TUB.CRR), in bronze |
 | Closet baskets | Rev-A-Shelf CB-241411CR, 24" x 14" x 11" |
 | Guest closet baskets | five Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7" |
+| Bedroom 2 closet baskets | three Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7", and one CB-181411CR-1, 18" x 14" x 11" |
 | Mud room baskets | five Rev-A-Shelf CB-181611CR-1, 18" x 16" x 11" |
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |

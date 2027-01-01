@@ -10,7 +10,7 @@ export const FACING = { FRONT, RIGHT, REAR, LEFT }; // which way a piece faces
 
 const CLOTHES = ['cream', 'rust', 'moss', 'couch', 'denim', 'charcoal', 'linen', 'boucle', 'denim', 'cream'];
 // Rev-A-Shelf CB-241411CR closet basket: width (and opening), depth and height. Each needs 11 1/2" of height.
-const BASKET = [24 / 12, 14 / 12, 11 / 12], NARROW = [18 / 12, 16 / 12, 11 / 12], SMALL = [18 / 12, 14 / 12, 7 / 12]; // Rev-A-Shelf CB-241411CR, CB-181611CR-1 and CB-181407CR-1
+const BASKET = [24 / 12, 14 / 12, 11 / 12], NARROW = [18 / 12, 16 / 12, 11 / 12], SMALL = [18 / 12, 14 / 12, 7 / 12], MEDIUM = [18 / 12, 14 / 12, 11 / 12]; // Rev-A-Shelf CB-241411CR, CB-181611CR-1, CB-181407CR-1 and CB-181411CR-1
 export const PANEL = 0.125; // thickness of closet panels
 export const SHELF = 3.45, HIGH = 7; // closet shelves that line up from one section to the next: above the baskets and low rods, and above the high rods
 export const ROD = HIGH - 0.24, SHOES = 1.3; // the high rods, and the shoe shelf under long clothes
@@ -234,7 +234,7 @@ export function pieces(B, G, base, style) {
   const rodHeights = (sections, reach) => [...new Set(sections.flatMap(([, kind]) => ({ long: [reach ?? ROD], dresses: [reach ?? ROD], double: [reach ?? ROD, SHELF - 0.24] })[kind] ?? []))];
   const rodAt = (d) => Math.max(d * 0.52, 0.75); // how far out a rod is, with room for hangers behind it
   // Closet a carpenter can build: painted panels and fixed shelves against the wall, dark rods, no doors or drawers. Each section is [clear width, kind],
-  // with a panel at both ends and between sections. 'narrow' is five baskets 18" wide, and `fill(i, s, r)` says what is in each. 'folded' is shelves above three baskets and 'small' above five low ones, each for one kind of thing. All with baskets must be as wide as the pull-outs.
+  // with a panel at both ends and between sections. 'narrow' is five baskets 18" wide, and `fill(i, s, r)` says what is in each. 'folded' is shelves above three baskets 'small' above five low ones, each for one kind of thing, and 'four' above three low ones over a deeper one for odds and ends. All with baskets must be as wide as the pull-outs.
   // With `high` off, the two shelves near the ceiling stay empty. `reach` puts the high rod at that height, with one more shelf over it, and long clothes then hang clear to the floor.
   const level = (m, turn) => (Math.abs(Math.cos(turn)) > 0.5 ? m + 'Across' : m); // the grain of a shelf runs along it
   function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true, reach, m = 'built', fill } = {}) {
@@ -244,7 +244,7 @@ export function pieces(B, G, base, style) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(lie, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
       const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
       const pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
-      const pull = (size = BASKET, n = 3, under = SHELF, inside = fill) => { const [bw, bd, bh] = size, step = (under - t * 0.8 - 0.22) / n; if (Math.abs(w - bw) > 1e-6 || d < bd + 0.04 || step < bh + 0.5 / 12) throw new Error('A pull-out basket does not fit this closet'); for (let i = 0; i < n; i++) wireBasket(s, mid, d - 0.04, 0.22 + i * step, size, inside?.(i, s, r) ?? ((e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); })); };
+      const pull = (sizes = Array(3).fill(BASKET), under = SHELF, inside = fill) => { const gap = (under - t * 0.8 - 0.22 - sizes.reduce((n, [, , bh]) => n + bh, 0)) / sizes.length; if (gap < 0.5 / 12 || sizes.some(([bw, bd]) => Math.abs(w - bw) > 1e-6 || d < bd + 0.04)) throw new Error('A pull-out basket does not fit this closet'); let low = 0.22; for (const [i, size] of sizes.entries()) { wireBasket(s, mid, d - 0.04, low, size, inside?.(i, s, r) ?? ((e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); })); low += size[2] + gap; } };
       const one = (i) => (e, g, b1, b2, z) => { for (const k of [0, 1, 2]) folded(s, e + ((g - e) * (k + 0.5)) / 3, (b1 + b2) / 2, z, (g - e) / 3 - 0.05, b2 - b1 - 0.1, 2 + Math.floor(r() * 2), r, [['charcoal', 'cream', 'denim', 'linen', 'moss'][i]]); }; // one kind of thing in each
       s.box(m, q, q + t, 0.005, d, 0, h);
       if (full) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes' && kind !== 'empty' && r() < 0.45) piles(HIGH, 0.7, kind === 'linens'); }
@@ -252,8 +252,8 @@ export function pieces(B, G, base, style) {
       if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, top, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); if (!reach) { shelf(SHOES); pairs(SHOES); } pairs(0); }
       if (kind === 'double') { hang(s, p, q, rod, ROD, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); }
       if (kind === 'baskets') pull();
-      if (kind === 'narrow') { shelf(5.15); shelf(6.08); pull(NARROW, 5, 5.15); }
-      if (kind === 'folded' || kind === 'small') { const step = (over - SHELF) / 3; for (let i = 0; i < (reach ? 4 : 3); i++) { shelf(SHELF + i * step); piles(SHELF + i * step, 0.68); } if (kind === 'folded') pull(); else pull(SMALL, 5, SHELF, one); }
+      if (kind === 'narrow') { shelf(5.15); shelf(6.08); pull(Array(5).fill(NARROW), 5.15); }
+      if (kind === 'folded' || kind === 'small' || kind === 'four') { const step = (over - SHELF) / 3; for (let i = 0; i < (reach ? 4 : 3); i++) { shelf(SHELF + i * step); piles(SHELF + i * step, 0.68); } if (kind === 'folded') pull(); else if (kind === 'small') pull(Array(5).fill(SMALL), SHELF, one); else pull([MEDIUM, SMALL, SMALL, SMALL], SHELF, (i) => (i ? one(i) : undefined)); }
       if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
       if (kind === 'shelves' || kind === 'linens' || kind === 'empty') { const z = [0, 1.15, 2.3, SHELF, 4.6, 5.8]; z.forEach((k, i) => { if (i) shelf(k); if (i && kind !== 'empty') piles(k, 0.9, kind === 'linens'); }); }
       a = q;

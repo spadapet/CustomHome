@@ -514,8 +514,8 @@ grids and the tall master bath window.
   owner's Rev-A-Shelf CB-241411CR pull-out wire baskets, 24" wide x 14" deep x 11"
   high, three to a stack. Each stack needs exactly 24" between panels, 14" of
   depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
-  master closet has two stacks under its window, and the guest room and bedrooms
-  2 to 4 have one each. The linen (11"), storage and hall closets have none.
+  master closet has two stacks under its window, and bedrooms 3 and 4 have one
+  each. The guest room's and bedroom 2's are narrower, as below. The linen (11"), storage and hall closets have none.
 - **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and mud room, so the storage closets have empty shelves.
 - **No rugs:** the owner had every rug and mat removed from the model, in every room. The floors stay bare.
 - **No pictures on the walls:** the owner had every framed picture removed, in every room. Mirrors and televisions stay. The kids' blackboard stayed at first, and she had it removed later. The office has one now.
@@ -532,7 +532,7 @@ grids and the tall master bath window.
   them is 12", chosen here, and the wall beside the door has the baskets with four shelves above. He doesn't like
   wide drawers, since each is for one thing (underwear, socks), so there are five Rev-A-Shelf CB-181407CR-1, 18" wide x 14" deep x 7" high,
   each in 7 1/2" of height, instead of three 24" ones. No narrower closet basket was found from Rev-A-Shelf.
-  The other bedrooms still have the 24" ones; he was asked about those.
+  The master, Bedrooms 3 and 4 and the basement bedroom still have the 24" ones; he was asked about those.
   The clothes and baskets were the other way around at first. He drew the hangers on the back wall, tried it as an option, liked it better and had the
   first layout removed, so do not bring it back. He accepted that in the separate closet the corner is open only 9" on the drawers' side, not 11", and
   that the drawers open beside the door, not toward it.
@@ -540,6 +540,11 @@ grids and the tall master bath window.
   their rod at 68", with a shelf at 71" over it, and they hang clear to the floor, with no shoe
   shelf. He tried the corner's two rods lower too and put them back to the usual 81" and 38 1/2". The baskets have four shelves above them and
   no hanging clothes, as he drew.
+- **Bedroom 2 is Ada's room**, the one next to the master suite; the owner asked that this be remembered. "Ada's room" or "Ada's closet" means
+  Bedroom 2. Which of Bedrooms 3 and 4 is whose has not been said. The plan's label stays BEDROOM 2, as the architect has it.
+  Her closet has a drawer for each kind of thing, as he listed: underwear, bras, socks, and odds and ends that don't hang well. Those are four 18" wide baskets in
+  one stack, the three low ones over a deeper one for the odds and ends, chosen here. She has more dresses, so their rod is 32" long instead of 26".
+  The wide baskets on the front wall became plain shelves.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats

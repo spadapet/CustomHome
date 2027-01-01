@@ -253,7 +253,8 @@ function second(B, F, P, o) {
   B.section('bedroom 2', [push, more], () => {
     F.bed(37.5, 23.1, RIGHT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(37.5, 20.45, RIGHT); F.wovenShade('x', rear - 0.28, 45.54, 48.78, up + 8);
     F.desk(41, rear, FRONT, 3.67, 1.8); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
-    F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain - 0.375, 'dresses'], [2, 'folded']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'folded']], { d: WALK_IN, seed: 62, reach: REACH });
+    // Four narrow baskets, each for one kind of thing, and more room for dresses than in the other kids' closets.
+    F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain + 0.125, 'dresses'], [1.5, 'four']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'shelves']], { d: WALK_IN, seed: 62 });
   });
 
   B.section('master bath and bath 2', [o.hardware, push, P.steam], () => {
