@@ -167,7 +167,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |
 | `stairWindow` | Lower stair window, across both floors | off |
 | `bathWindow` | Taller master bath window | off |
-| `closetFrost` | Frosted closet window above the front door | off |
+| `closetFrost` | Frosted closet window above the front door | on |
 | `shortShower` | Shorter master bath shower | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
 | `noDormers` | No dormers | off |
@@ -193,8 +193,8 @@ What they do beyond the walls in section 9:
 - **`stairWindow`** lowers the stair window so that it is centered on the second floor's level and lights the landing. It then
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window taller, with its sill at 1.7 ft instead of 3.75, like the front bedrooms'. The
-  lower half is frosted either way.
-- **`closetFrost`** frosts the lower three of the four rows of panes in the closet window above the front door. The top row stays clear for daylight.
+  glass is frosted up to the top row of panes either way.
+- **`closetFrost`** frosts the lower three of the four rows of panes in the closet window above the front door, like the other closets' and baths'. The top row stays clear for daylight.
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
 - **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
@@ -476,7 +476,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | --- | --- | --- | --- | --- | --- | --- |
 | 0N1 | window | y 3.33 to 6 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
 | 0N1 | window | y 16.54 to 19.21 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
-| 0N1 | window | y 33.99 to 36.66 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; high short window just above the ground |
+| 0N1 | window | y 33.99 to 36.66 | 2'-8" | 8.5 | 9.37 | 1 unit; fixed; frosted; high short window just above the ground |
 | 0S7 | window | y 3.26 to 7.27 | 4'-0" | 3.5 | 8 | 2 side by side with a white post between; cranks open: 1 and 2 |
 | 0i1 | door | y 1.85 to 4.51 | 2'-8" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 0i2 | two sliding doors that pass each other | x 36.75 to 41.75 | 5'-0" | 0 | 8 |  |
@@ -488,8 +488,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 
 | Wall | Kind | From and to | Width | Sill | Head | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1N1 | window | y 3.47 to 6.47 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
-| 1N1 | window | y 16.38 to 19.38 | 3'-0" | 1.67 | 8 | 1 unit; fixed |
+| 1N1 | window | y 3.47 to 6.47 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
+| 1N1 | window | y 16.38 to 19.38 | 3'-0" | 1.67 | 8 | 1 unit; cranks open: 1 |
 | 1N1 | window | y 33.1 to 35.78 | 2'-8" | 1.67 | 8 | 1 unit; cranks open: 1; lower three quarters frosted |
 | 1N1 | window | y 40.67 to 48.33 | 7'-8" | 3.25 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
 | 1E2 | window | x 2.17 to 11.17 | 9'-0" | 1.67 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
@@ -526,17 +526,17 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | --- | --- | --- | --- | --- | --- | --- |
 | 2N1 | window | y 16.87 to 19.53 | 2'-8" | 3.16 | 8 | 1 unit; cranks open: 1 |
 | 2N1 | window | y 23.52 to 29.52 | 6'-0" | 3.16 | 8 | 2 side by side with a white post between; fixed |
-| 2N1 | window | y 33.69 to 36.35 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
+| 2N1 | window | y 33.69 to 36.35 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
 | 2E2 | window | x 4.46 to 13.13 | 8'-8" | 3.16 | 8 | 3 side by side with a white post between; cranks open: 1 and 3 |
-| 2E2 | window | x 20.07 to 23.07 | 3'-0" | 3.75 | 8 | 1 unit; cranks open: 1; lower half frosted |
-| 2E2 | window | x 24.88 to 27.56 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
-| 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed |
+| 2E2 | window | x 20.07 to 23.07 | 3'-0" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
+| 2E2 | window | x 24.88 to 27.56 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
+| 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed; lower two thirds frosted |
 | 2E4 | window | x 45.49 to 48.83 | 3'-4" | 3.16 | 8 | 1 unit; cranks open: 1 |
-| 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
+| 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
 | 2W6 | window | x 34.1 to 36.95 | 2'-10" | 3.6 | 8 | 1 unit; cranks open: 1; front window |
 | 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed; front window |
-| 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1 |
-| 2W10 | window | x 15.1 to 18.06 | 2'-11 1/2" | 1.7 | 8 | 1 unit; fixed; front window |
+| 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
+| 2W10 | window | x 15.1 to 18.06 | 2'-11 1/2" | 1.7 | 8 | 1 unit; fixed; lower three quarters frosted; front window |
 | 2W12 | window | x 4 to 9.91 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
 | 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 2; front window |
 | 2W14 | window | x 41.38 to 47.55 | 6'-2" | 3.6 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
@@ -632,13 +632,13 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 **`bathWindow` turned on**
 
-- Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower half frosted)
-- In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower half frosted)
+- Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
+- In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower three quarters frosted)
 
-**`closetFrost` turned on**
+**`closetFrost` turned off**
 
-- Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; front window)
-- In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted; front window)
+- Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted; front window)
+- In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; front window)
 
 **`shortShower` turned on**
 
@@ -1096,7 +1096,7 @@ right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55),
 **Master bath** (x 17.34 to 27.67, y 0.91 to 17.5)
 
 - Vanity on the left wall with two sinks, a mirror over each. Three wall lamps: one in the middle between the mirrors and one on each outer side. No plant on it, and no rug. Toilet room and linen closet at the rear.
-- **Window** in the rear wall between those two: 3 ft wide, x 20.07 to 23.07, 3.75 to 8 ft up. Its lower half is frosted
+- **Window** in the rear wall between those two: 3 ft wide, x 20.07 to 23.07, 3.75 to 8 ft up. It is frosted up to its top row of panes
   glass. `bathWindow` lowers the sill to 1.7 ft for more light, well above the dining room's roof.
 - **Tile around the tub and the steam shower:** large, matte, warm greige porcelain that looks like honed limestone, with soft clouds and faint slanted veins. It is on the walls, both half walls, the tub's
   front, the shower's ceiling and the back of the bottle niche. Tiles are 24" x 48", standing up, stacked, with thin joints of nearly the same color at 4 and 8 ft up. Across the shower's end wall they are 1, 2 and 1 ft wide, so the shower head
@@ -1129,7 +1129,7 @@ The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel
 Every toilet has a paper holder with its roll 26" up, on the wall beside the front of the seat, or on the vanity's side in Baths 2, 3 and 4, where the shower's glass is on the other side. The powder room's hangs on a floor stand instead when its window is tall.
 The powder room's window is on the left wall, and `powderWindow` gives its size and frosting. Tall: 2'-8" wide from y 33.1, sill at 1.67 ft like the living room's. Wide: 4 ft in two halves, y 33.1 to 37.1, sill at 3.6.
 Small, as on the plan: 2'-8", sill at 3.6. The frosting ends at a grid bar: half of a tall window or three of its four rows, two of three rows in the others. `tallFade` has 16 stripes above the lower half that get thinner upward, and `tallRibs` has upright ribs 3/4" wide.
-All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
+Every bath and closet window is frosted up to its top row of panes, which stays clear. The basement bath's short high one has no rows and is frosted all over. All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.

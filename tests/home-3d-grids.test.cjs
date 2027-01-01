@@ -60,17 +60,28 @@ test('A garage side dormer that passes the ridge behind it ends there in an upri
   house.update({ ...defaults() }, 53, 38, 45); assert.ok(box('roof: gable', 0.01).isEmpty()); assert.ok(box('roof: glass', 0.1).isEmpty(), 'nothing to close at 45 degrees');
 });
 
-test('Only the lower half of the master bath window is frosted, as drawn or taller', options, async () => {
+test('The master bath window is frosted up to its top row of panes, as drawn or taller', options, async () => {
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
-  for (const [bathWindow, high] of [[false, 4.25], [true, 6.3]]) {
+  for (const [bathWindow, high, rows] of [[false, 4.25, 3], [true, 6.3, 4]]) {
     house.update({ ...defaults(), bathWindow }, 45, 38);
-    const spans = name => house.groups.f2.children.filter(m => m.name === name).map(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; });
-    const [box, ...more] = spans('walls 2: frosted');
-    assert.equal(more.length, 0);
-    assert.ok(box.min.x + 28 > 20 && box.max.x + 28 < 23.2, 'within the bath window');
-    assert.ok(Math.abs(box.max.y - box.min.y - (high - 2 * 0.17) / 2) < 0.01, 'half of the glass');
+    const spans = (name, near) => house.groups.f2.children.filter(m => m.name === name).flatMap(m => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => i).filter(i => near(p.getX(i) + 28, p.getZ(i) + 26)).map(i => p.getY(i)); });
+    const zs = spans('walls 2: frosted', (x, y) => y < 1 && x > 20 && x < 23.2);
+    assert.ok(Math.abs(Math.max(...zs) - Math.min(...zs) - (high - 2 * 0.17) * (rows - 1) / rows) < 0.01, 'all but the top row');
   }
+});
+
+test('Every bath and closet window is frosted and no other room\'s', options, async () => {
+  const [{ buildPlan }, { defaults }] = await Promise.all(['plan.js', 'house.js'].map(load)), { ext0, ext1, ext2 } = buildPlan(defaults());
+  const found = [ext0, ext1, ext2].map(walls => walls.flatMap(({ side, ops }) => ops.filter(o => o.frosted).map(o => `${side} ${o.a.toFixed(1)}`)).sort());
+  assert.deepEqual(found, [['N 34.0'], ['N 33.1'], ['E 20.1', 'E 24.9', 'E 30.5', 'E 50.7', 'N 33.7', 'S 34.7', 'W 15.1']]);
+});
+
+test('The lowered stair window has its grid in the first floor\'s wall too', options, async () => {
+  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
+  const bars = more => { house.update({ ...defaults(), stairWindow: true, ...more }, 45, 38); let n = 0; for (const m of house.groups.f1.children.filter(m => m.name.startsWith('walls 1'))) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getZ(i) + 26, z = p.getY(i); n += p.getX(i) + 28 < 1 && z > 7.6 && z < 10 && [25.02, 28.02].some(c => Math.abs(y - c) < 0.1); } } return n; };
+  assert.ok(bars({ grids: true }) > bars({ grids: false }));
 });
 
 test('Every window in the brick gets the outside trim, on the front too, and those in the gables only without dormers', options, async () => {
@@ -93,7 +104,7 @@ test('The closet window above the front door is clear, or frosted up to its top 
   const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   const frost = more => { house.update({ ...defaults(), ...more }, 45, 38); const found = []; for (const m of house.groups.f2.children.filter(m => m.name === 'walls 2: frosted')) { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) if (p.getZ(i) + 26 > 51) found.push([p.getX(i) + 28, p.getY(i) - 10.27]); } return found; };
-  assert.equal(frost({}).length, 0); const on = frost({ closetFrost: true }), [xs, zs] = [0, 1].map(k => on.map(v => v[k])), low = 1.7 + 0.17;
+  assert.equal(frost({ closetFrost: false }).length, 0); const on = frost({}), [xs, zs] = [0, 1].map(k => on.map(v => v[k])), low = 1.7 + 0.17;
   assert.ok(Math.min(...xs) > 15.1 && Math.max(...xs) < 18.06); assert.ok(Math.abs(Math.min(...zs) - low) < 0.01 && Math.abs(Math.max(...zs) - (low + (8 - 0.17 - low) * 3 / 4)) < 0.01, `${Math.min(...zs)} to ${Math.max(...zs)}`);
 });
 
@@ -102,9 +113,9 @@ test('The powder room window is frosted from the bottom up, as far as each choic
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   for (const [powderWindow, sill, top] of [['tall', 1.67, 1 / 2], ['tallMost', 1.67, 3 / 4], ['tallRibs', 1.67, 1 / 2], ['tallAll', 1.67, 1], ['wide', 3.6, 2 / 3], ['small', 3.6, 2 / 3], ['smallAll', 3.6, 1], ['smallClear', 3.6, 0]]) {
     house.update({ ...defaults(), powderWindow }, 45, 38);
-    const boxes = house.groups.f1.children.filter((m) => m.name === 'walls 1: frosted').map((m) => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; });
-    assert.equal(boxes.length, top ? 1 : 0, powderWindow); if (!top) continue;
-    const low = sill + 0.17, [{ min, max }] = boxes; assert.ok(Math.abs(min.y - low) < 0.01 && Math.abs(max.y - (low + (8 - 0.17 - low) * top)) < 0.01, `${powderWindow}: ${min.y} to ${max.y}`);
+    const zs = house.groups.f1.children.filter((m) => m.name === 'walls 1: frosted').flatMap((m) => { const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => p.getY(i)); }).filter((z) => z > 0); // the basement bath's is below
+    assert.equal(zs.length > 0, top > 0, powderWindow); if (!top) continue;
+    const low = sill + 0.17, [min, max] = [Math.min(...zs), Math.max(...zs)]; assert.ok(Math.abs(min - low) < 0.01 && Math.abs(max - (low + (8 - 0.17 - low) * top)) < 0.01, `${powderWindow}: ${min} to ${max}`);
   }
 });
 

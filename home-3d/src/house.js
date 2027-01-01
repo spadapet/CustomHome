@@ -119,10 +119,10 @@ function exterior(B, group, w, base, z1, z2, porch = 0) {
   const frame = (a, b, p, q, s, h) => { put('frameIn', a, b, p, PANE, s, h); put('frame', a, b, PANE, q, s, h); };
 
   // A short high window, too low for the usual frame and casing. The first floor's wall has all of it, and the basement's has what is left below its cut top, for when it is looked at alone.
-  for (const { a, b, s, h } of base < 0 ? ops.filter((o) => o.slit) : w.low ?? []) {
+  for (const { a, b, s, h, frosted } of base < 0 ? ops.filter((o) => o.slit) : w.low ?? []) {
     if (base < 0) { group = 'cap0'; cut = true; }
     const k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
-    ring('frameIn', k, 0.06, 0.155); ring('frame', k, 0.155, e); put('glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
+    ring('frameIn', k, 0.06, 0.155); ring('frame', k, 0.155, e); put(frosted ? 'frosted' : 'glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
     put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s);
     put('casing', a, b, i, 0.06, h - 0.06, h); // level with the pocket in the ceiling, below the first floor
     group = own; cut = false;
@@ -174,7 +174,7 @@ function exterior(B, group, w, base, z1, z2, porch = 0) {
         const p = a + i * uw, q = p + uw;
         sash(i, p, q, s, h, (e) => {
           lite(p, q, s, h, e);
-          if (B.grids && base >= 0 && s - base < HIGH) grid(p + f, q - f, s + f, h - f); else if (o.plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
+          if (B.grids && base >= 0 && (cut || s - base < HIGH)) grid(p + f, q - f, s + f, h - f); else if (o.plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
         });
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);

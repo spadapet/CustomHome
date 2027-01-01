@@ -54,7 +54,7 @@ export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairWindow', level: 'all', title: 'Lower stair window, across both floors', at: [0, 26.5, 10], from: [-34, 34, 13] },
   { id: 'bathWindow', level: '2', title: 'Taller master bath window', at: [21.6, 0, 15], from: [21.6, 13, 17] },
-  { id: 'closetFrost', level: 'all', title: 'Frosted closet window above the front door', at: [16.58, 51.7, 15], from: [16.58, 69, 15.5] },
+  { id: 'closetFrost', level: 'all', title: 'Frosted closet window above the front door', on: true, at: [16.58, 51.7, 15], from: [16.58, 69, 15.5] },
   { id: 'shortShower', level: '2', title: 'Shorter master bath shower', at: [25.6, 10.4, 11.5], from: [19.8, 8.4, 20.5] },
   { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
   { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
@@ -132,8 +132,11 @@ export const POWDER_VIEW = { id: 'powderWindow', level: '1', at: [0.9, 34.6, 4],
 export const powderTall = ({ powderWindow: id = 'tallMost' }) => id.startsWith('tall');
 const FROSTS = { tall: { part: 1 / 2 }, tallMost: { part: 3 / 4 }, tallFade: { part: 1 / 2, look: 'stripes' }, tallRibs: { part: 1 / 2, look: 'ribs' }, wide: { part: 2 / 3 }, small: { part: 2 / 3 } };
 const powder = (o, id = o.powderWindow ?? 'tallMost') => ({ ...opens(id.startsWith('wide') ? win(33.1, 37.1, 2, 3.6) : win(33.1, 35.78, 1, powderTall(o) ? 1.67 : 3.6)), ...(id !== 'smallClear' && { frosted: FROSTS[id] ?? { part: 1 } }) });
+// The windows of the baths and closets are frosted up to the top row of panes, which is above everyone's head.
+const frosted = (w) => { const rows = colonial(1, w.h - w.s - 0.34)[1].length + 1; return { ...w, frosted: { part: (rows - 1) / rows } }; };
 const slit = (c) => ({ ...win(c - 1.335, c + 1.335, 1, BRICKS - 0.875 - FLOOR0, BRICKS - FLOOR0), slit: true });
-const slits = [4.665, 17.88, 35.325].map(slit); // the middle one is drawn at 14.665, behind the foot of the fireplace's bump-out, so it stands under the first floor's window instead
+const slits = [4.665, 17.88, 35.325].map(slit); slits[2].frosted = { part: 1 }; // the bath's has only one row, at the height of someone's feet outside
+// The middle one is drawn at 14.665, behind the foot of the fireplace's bump-out, so it stands under the first floor's window instead
 function basement(o, d, dz) {
   const at = (side, f, a, b, ops = [], e = {}) => ({ side, f, a, b, ops, ...e, skin: 'concrete' }), inner = { e0: -STUD }, under = { e0: 0, top: UNDER.top }, egress = (a, b, units) => opens(win(a, b, units, 3.5, 8), units > 1 ? [0, 1] : [0]);
   return [[
@@ -171,7 +174,7 @@ export function buildPlan(o) {
      patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [win(3.47, 6.47, 1, 1.67), win(16.38, 19.38, 1, 1.67), ...(o.stairWindow ? [landing] : []), powder(o), opens(win(40.67, 48.33, 3, 3.25), SIDES)] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, low: slits.map((w) => ({ ...w, s: w.s + FLOOR0, h: w.h + FLOOR0 })), ops: [opens(win(3.47, 6.47, 1, 1.67)), { ...opens(win(16.38, 19.38, 1, 1.67)), far: true }, ...(o.stairWindow ? [landing] : []), powder(o), opens(win(40.67, 48.33, 3, 3.25), SIDES)] },
     { side: 'E', f: 0.33, a: 0.34, b: 17.08 - d, e1: -0.91, ops: [wide, patioDoor] },
     { side: 'N', f: 16.5 - d, a: -4.67 + dz, b: 0.91, e1: -0.91, ops: [side] },
     { side: 'E', f: -4.67 + dz, a: 16.5 - d, b: 31.67 - d, ops: [opens(win(19.58 - d, 28.58 - d, 3, 1.67), SIDES)] },
@@ -223,16 +226,16 @@ export function buildPlan(o) {
   // The front has two gables, on the same wall as everything beside them but standing out from its brick, and a third one over the laundry room. Without them these walls are brick like the rest.
   const bay4 = [2, 11.91], bay3 = [21.25, 31.17], bay5 = [38.65, 50.27];
   const ext2 = [
-    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), opens(win(33.69, 36.35, 1, 3.75))] },
-    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), { ...opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75)), frosted: { part: 1 / 2 } }, opens(win(24.88, 27.56, 1, 3.75)), win(30.5, 33.5, 1, 3.75)] },
+    { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), frosted(opens(win(33.69, 36.35, 1, 3.75)))] },
+    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), frosted(opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75))), frosted(opens(win(24.88, 27.56, 1, 3.75))), frosted(win(30.5, 33.5, 1, 3.75))] },
     { side: 'S', f: 37.67, a: 0.33, b: rear2 + STUD, e0: 0.34, e1: -0.58, ops: [] },
-    { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), opens(win(50.73, 53.41, 1, 3.75))] },
+    { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), frosted(opens(win(50.73, 53.41, 1, 3.75)))] },
     { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [] },
     { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : { ...opens(sash(34.1, 36.95, 1, 3.6)), far: true }].filter((q) => !o.plainFront || q.kind !== 'window') }, // the deck keeps its door
     { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: o.plainFront ? [] : [sash(51.95, 54.8, 1, 3.6)] },
-    { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [{ ...opens(win(34.67, 37.33, 1, 3.75)), far: true }] },
+    { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [{ ...frosted(opens(win(34.67, 37.33, 1, 3.75))), far: true }] },
     { side: 'W', f: 51.66, a: 0.34, b: bay4[0], e1: 0, ops: [] },
-    { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [{ ...sash(15.1, 18.06, 1), ...(o.closetFrost && { frosted: { part: 3 / 4 } }) }] }, // up to the top row of panes, which is above everyone's head
+    { side: 'W', f: 51.66, a: bay4[1], b: bay3[0], e0: 0, e1: 0, ops: [o.closetFrost ? frosted(sash(15.1, 18.06, 1)) : sash(15.1, 18.06, 1)] },
     { side: 'W', f: 51.66, a: bay3[1], b: 32.58, e0: 0, ops: [] },
     ...[[bay4, 51.66, 2.955], [bay3, 51.66, 2.96], [bay5, 32.83, 3.085]].map(([[a, b], f, half], i) => ({ side: 'W', f, a, b, e0: 0, e1: 0, ...(!o.noDormers && { thick: BRICK + BAYS[i], skin: ownWalls(o.dormer, i) ?? 'clad' }), ops: [opens(sash((a + b) / 2 - half, (a + b) / 2 + half, 2, BAY_SILLS[i]), [i === 1 ? 1 : 0])] })), // Bedroom 3's opens on the right, the other two on the left
   ];
