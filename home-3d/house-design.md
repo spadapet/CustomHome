@@ -1131,7 +1131,7 @@ hall (16.6, 34), (16.6, 41.2), (16.6, 26.3), in one line. None in the dining roo
 
 **Step lights:** the LED strips on the stairs, 2700 K, give 15 lumens per foot. They light the riser and the tread below, not the room, and are always there. The garage steps, porch and patio steps have none.
 
-**One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands and desks stay, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
+**One ceiling light per room:** every bedroom, the library and the kids study have one light in the middle of the ceiling, without wall lamps or canned lights; lamps on nightstands stay, but the kids' desks have none, and closets have their own can. It is the front hall's round one again, with 3000 lumens:
 library (7.1, 44.65), guest room (26, 44.95), kids study (26, 24.35), Bedroom 2 (43.55, 17.97), Bedroom 3 (25.75, 44.6), and Bedroom 4 (7, 44.1). The largest two, the master bedroom at (8.9, 11.2) and Bedroom 5 at (38.95, 9.4), have it 32" across with 5000 lumens. Upstairs the stem is 4" shorter.
 Bottom 7'-6" from the floor. These are a first try, to be settled room by room.
 
@@ -1281,9 +1281,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Kids' desk, IKEA RELATERA | 23.01 to 26.32 | 26.82 to 28.79 | 0 to 3.55 | rear | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
+| Kids' desk, IKEA RELATERA | 23.01 to 26.32 | 26.82 to 28.79 | 0 to 2.47 | rear | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 23.85 to 25.86 | 25.05 to 27.1 | 0 to 3.5 | front | rust |
-| Kids' desk, IKEA RELATERA | 27.48 to 30.79 | 26.82 to 28.79 | 0 to 3.55 | rear | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the left as you face it |
+| Kids' desk, IKEA RELATERA | 27.48 to 30.79 | 26.82 to 28.79 | 0 to 2.47 | rear | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the left as you face it |
 | Desk chair | 27.95 to 29.96 | 25.05 to 27.1 | 0 to 3.5 | front | moss |
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Floor cushion | 26.49 to 28.21 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
@@ -1467,7 +1467,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Two-tier ceiling light | 42.51 to 44.59 | 16.93 to 19.01 | 7.5 to 8.63 | front |  |
 | Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
-| Kids' desk, IKEA RELATERA | 39.53 to 42.84 | 11.12 to 13.09 | 0 to 3.55 | front | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
+| Kids' desk, IKEA RELATERA | 39.53 to 42.84 | 11.12 to 13.09 | 0 to 2.47 | front | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 39.99 to 42 | 12.55 to 14.6 | 0 to 3.5 | rear | mushroom |
 | Love seat | 43.38 to 47.82 | 11.07 to 13.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle |
 
@@ -1513,7 +1513,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Two-tier ceiling light | 24.7 to 26.79 | 43.56 to 45.65 | 7.5 to 8.63 | front |  |
 | Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen |
 | Nightstand | 30.54 to 31.94 | 46 to 47.5 | 0 to 3.38 | left |  |
-| Kids' desk, IKEA RELATERA | 19.55 to 21.52 | 42.51 to 45.82 | 0 to 3.55 | right | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
+| Kids' desk, IKEA RELATERA | 19.55 to 21.52 | 42.51 to 45.82 | 0 to 2.47 | right | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 21 to 23.05 | 43.35 to 45.36 | 0 to 3.5 | left | moss |
 | Love seat | 29.22 to 32 | 40.98 to 45.42 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
 
@@ -1524,7 +1524,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Two-tier ceiling light | 5.95 to 8.05 | 43.06 to 45.15 | 7.5 to 8.63 | front |  |
 | Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 11.63 to 13.03 | 46 to 47.5 | 0 to 3.38 | left |  |
-| Kids' desk, IKEA RELATERA | 0.97 to 2.94 | 42.06 to 45.37 | 0 to 3.55 | right | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
+| Kids' desk, IKEA RELATERA | 0.97 to 2.94 | 42.06 to 45.37 | 0 to 2.47 | right | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 2.42 to 4.47 | 42.9 to 44.91 | 0 to 3.5 | left | rust |
 | Love seat | 0.92 to 3.7 | 45.98 to 50.42 | 0 to 2.83 | right | 4'-5" x 2'-9", 2 seats, cream boucle |
 

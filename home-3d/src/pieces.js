@@ -178,7 +178,7 @@ export function pieces(B, G, base, style) {
     s.box(m, 0.25 - e, e - 0.25, back - 0.06, back + 0.06, low - 0.1, low - 0.005); s.box(m, -0.95, 0.95, back - 0.36, back - 0.1, low - 0.24, low - 0.22); for (const v of [back - 0.36, back - 0.12]) s.box(m, -0.95, 0.95, v, v + 0.02, low - 0.24, low - 0.12); // crossbar, and the tray for cables
     const z = low - 0.1, out = k * e; s.box('steel', Math.min(out - k * 0.03, out + k * 0.012), Math.max(out - k * 0.03, out + k * 0.012), back - 0.09, back + 0.09, z - 0.07, z + 0.07);
     s.beam('steel', [out, back, z], [out + k * 0.09, back, z], 0.045); s.beam(m, [out + k * 0.115, back, z + 0.06], [out + k * 0.115, back, z - 0.37], 0.06, 0.13); s.beam(m, [out + k * 0.13, back, z - 0.31], [out + k * 0.364, back, z - 0.31], 0.07);
-    lamp(s, -k * (e - 0.42), b + 0.52, h, 'brass', 0.78); return s;
+    return s;
   }
   // IKEA IDASEN sit/stand desk 892.810.11, brown on dark gray, 63" x 31 1/2", set for sitting (it goes from 24 3/4" to 50"). `v` = 0 is its back edge.
   // With 3 screens it is drawn with a 72" x 30" top instead, a common sit/stand size (UPLIFT V2, Vari), as three 27" screens are wider than 63".
