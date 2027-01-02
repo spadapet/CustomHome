@@ -94,7 +94,7 @@ export const HIGH = 5; // windows with a sill this high or higher are short, and
 
 const picture = (a, b, e = {}) => ({ kind: 'picture', units: 3, a, b, s: 0.25, h: 8, ...e });
 export const BAY_SILLS = [1.7, 1.7, 3.6]; // of the windows under the front gables: left, middle, and the laundry's, which is above its counter
-const sash = (a, b, units, sill = 1.7) => ({ ...win(a, b, units, sill, 8), plain: true });
+const sash = (a, b, units, sill = 1.7) => win(a, b, units, sill, 8);
 const door = (a, b, hinge, swing) => ({ kind: 'door', a, b, hinge, swing, s: 0, h: 8 });
 const pair = (a, b, swing, glass = false) => ({ kind: 'pair', a, b, swing, glass, s: 0, h: 8 });
 const pocket = (a, b, slide) => ({ kind: 'pocket', a, b, slide, s: 0, h: 8 }); // slides into the wall, toward + or - along it

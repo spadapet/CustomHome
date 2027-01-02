@@ -548,13 +548,13 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed; lower two thirds frosted |
 | 2E4 | window | x 45.49 to 48.83 | 3'-4" | 3.16 | 8 | 1 unit; cranks open: 1 |
 | 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.16 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
-| 2W6 | window | x 34.1 to 36.95 | 2'-10" | 3.6 | 8 | 1 unit; cranks open: 1; front window |
-| 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed; front window |
+| 2W6 | window | x 34.1 to 36.95 | 2'-10" | 3.6 | 8 | 1 unit; cranks open: 1 |
+| 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed |
 | 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
-| 2W10 | window | x 15.1 to 18.06 | 2'-11 1/2" | 1.7 | 8 | 1 unit; fixed; lower three quarters frosted; front window |
-| 2W12 | window | x 4 to 9.91 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
-| 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 2; front window |
-| 2W14 | window | x 41.38 to 47.55 | 6'-2" | 3.6 | 8 | 2 side by side with a white post between; cranks open: 1; front window |
+| 2W10 | window | x 15.1 to 18.06 | 2'-11 1/2" | 1.7 | 8 | 1 unit; fixed; lower three quarters frosted |
+| 2W12 | window | x 4 to 9.91 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 1 |
+| 2W13 | window | x 23.25 to 29.17 | 5'-11" | 1.7 | 8 | 2 side by side with a white post between; cranks open: 2 |
+| 2W14 | window | x 41.38 to 47.55 | 6'-2" | 3.6 | 8 | 2 side by side with a white post between; cranks open: 1 |
 | 2i1 | door | y 11.41 to 14.08 | 2'-8" | 0 | 8 | hinge at the front end; opens toward the right |
 | 2i4 | door | y 1.25 to 3.25 | 2'-0" | 0 | 8 | hinge at the rear end; opens toward the right |
 | 2i5 | door | y 4.08 to 6.58 | 2'-6" | 0 | 8 | hinge at the front end; opens toward the right |
@@ -592,6 +592,8 @@ doors stand on the garage floor and are measured from the first floor. Units are
 - **Grids** (`grids`): 3/4" bars, panes about 16" by 17". Columns are `max(2, round(width / 1.35))` and rows
   `max(1, round(height / 1.4))` for each unit. Also on the balcony door and the patio door, as the owner asked, though the patio door is drawn without. Never
   in the basement, on windows with a sill at 5 ft or higher, or on the front door.
+  In the big front windows they are one upright bar in each side window and two in the middle one, with two across near the top and bottom, all below the bar at 6.4 ft.
+  Without `grids` no window has any; that bar stays, since it is part of the frame.
 
 **Doors**
 
@@ -669,7 +671,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed; lower two thirds frosted)
 - Out: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.16 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - Out: Second floor, window at y 34.67 to 37.33 in the wall at x 32 to 32.58, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
-- Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted; front window)
+- Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted)
 - In: Basement, window at y 33.99 to 36.66 in the wall at x 0.34 to 0.92, z 8.5 to 9.37 (1 unit; fixed; high short window just above the ground)
 - In: First floor, window at y 33.1 to 35.78 in the wall at x 0.34 to 0.92, z 1.67 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at y 33.69 to 36.35 in the wall at x 0.34 to 0.92, z 3.75 to 8 (1 unit; cranks open: 1)
@@ -678,7 +680,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed)
 - In: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.16 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at y 34.67 to 37.33 in the wall at x 32 to 32.58, z 3.75 to 8 (1 unit; cranks open: 1)
-- In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; front window)
+- In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed)
 
 **`shortShower` turned on**
 
@@ -694,8 +696,8 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 **`plainFront` turned on**
 
-- Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1; front window)
-- Out: Second floor, window at x 51.95 to 54.8 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; fixed; front window)
+- Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1)
+- Out: Second floor, window at x 51.95 to 54.8 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; fixed)
 
 **`slimEntry` turned on**
 
@@ -704,7 +706,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 **`deck` turned on**
 
-- Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1; front window)
+- Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1)
 - In: Second floor, glass door, outside at x 33.55 to 36.55 in the wall at y 32.25 to 32.83, z 0 to 8
 
 **`guestSplit` turned on**

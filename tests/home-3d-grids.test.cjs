@@ -11,7 +11,7 @@ const load = file => import(pathToFileURL(path.join(src, file)).href);
 const options = { skip: !fs.existsSync(path.join(src, 'node_modules', 'three')) && 'home-3d/src packages are not installed' };
 
 test('The window grid option adds bars to the windows upstairs and downstairs and to the patio and balcony doors, but not to the basement', options, async () => {
-  const [THREE, { createHouse, defaults }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js'].map(load));
+  const [THREE, { createHouse, defaults }, { BARS }] = await Promise.all(['node_modules/three/build/three.module.js', 'house.js', 'plan.js'].map(load));
   const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) }));
   // Points of the window frames and glass doors, by section.
   const size = grids => {
@@ -22,6 +22,12 @@ test('The window grid option adds bars to the windows upstairs and downstairs an
   const plain = size(false), grids = size(true);
   assert.ok(plain[0] > 0); assert.equal(grids[0], plain[0], 'basement'); for (const i of [1, 2, 3, 4]) assert.ok(grids[i] > plain[i], ['first floor', 'second floor', 'patio door', 'balcony door'][i - 1]);
   assert.deepEqual(size(false), plain);
+  // Only the grid's bars reach this depth in the front walls' windows.
+  const front = [51.66, 32.83].map(f => f - 26 + BARS[1][2]), bars = chosen => {
+    house.update({ ...defaults(), ...chosen }, 45, 38);
+    return [1, 2].map(n => house.groups[`f${n}`].children.filter(m => m.name === `walls ${n}: frame`).reduce((sum, { geometry: { attributes: { position: p } } }) => sum + Array.from({ length: p.count }, (_, i) => p.getZ(i)).filter(z => front.some(y => Math.abs(z - y) < 0.001)).length, 0));
+  };
+  for (const shortFront of [false, true]) { assert.ok(bars({ shortFront }).every(n => n > 0), 'bars in front, as drawn'); assert.deepEqual(bars({ shortFront, grids: false }), [0, 0], 'none in front without grids'); }
 });
 
 test('The loft and mechanical room can go without their front windows, and the loft keeps its door to the deck', options, async () => {

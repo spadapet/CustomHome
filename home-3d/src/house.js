@@ -166,7 +166,7 @@ function exterior(B, group, w, base, z1, z2, porch = 0) {
       const x = PICTURE.map((k) => a + (b - a) * k), z = PICTURE_BAR + base;
       for (let i = 0; i < 3; i++) {
         lite(x[i], x[i + 1], z, h);
-        sash(i, x[i], x[i + 1], s, z, (e) => { lite(x[i], x[i + 1], s, z, e); bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]); });
+        sash(i, x[i], x[i + 1], s, z, (e) => { lite(x[i], x[i + 1], s, z, e); if (B.grids) bars(x[i] + f, x[i + 1] - f, s + f, z - f, i === 1 ? [1 / 3, 2 / 3] : [0.5], [0.2, 0.8]); });
       }
     } else if (isWin) {
       const n = o.units, uw = (b - a) / n;
@@ -174,7 +174,7 @@ function exterior(B, group, w, base, z1, z2, porch = 0) {
         const p = a + i * uw, q = p + uw;
         sash(i, p, q, s, h, (e) => {
           lite(p, q, s, h, e);
-          if (B.grids && base >= 0 && (cut || s - base < HIGH)) grid(p + f, q - f, s + f, h - f); else if (o.plain) bars(p + f, q - f, s + f, h - f, [0.5], [0.25, 0.5, 0.75]);
+          if (B.grids && base >= 0 && (cut || s - base < HIGH)) grid(p + f, q - f, s + f, h - f);
         });
       }
     } else if (o.kind === 'entry') frontDoorway(B, w, o, skin, t, STUD);
