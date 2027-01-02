@@ -129,7 +129,7 @@ const DETAILS = {
   bed: ([, , , o]) => ['Bed', `mattress ${by(o.w, o.l ?? 6.25)}; cover ${tint(o.cover)}`],
   nightstand: () => ['Nightstand', ''],
   bench: ([, , , w, m]) => ['Bench', `${feet(w)} wide${m ? `, ${tint(m)}` : ''}`],
-  desk: ([, , , w, d, o]) => ['Desk', `${by(w, d)}${`, drawers on the ${(o?.drawers ?? 1) > 0 ? 'right' : 'left'} as you face it`}`],
+  desk: ([, , , w, d, o]) => o?.crank ? ['Kids\' desk, IKEA RELATERA', `white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the ${o.crank > 0 ? 'right' : 'left'} as you face it`] : ['Desk', `${by(w, d)}${`, drawers on the ${(o?.drawers ?? 1) > 0 ? 'right' : 'left'} as you face it`}`],
   standingDesk: ([, , , n = 2]) => ['Sit/stand desk', n === 3 ? '72" x 30", three monitors' : '63" x 31 1/2", two monitors'],
   chair: ([, , , o]) => ['Chair', o?.m ? tint(o.m) : ''],
   deskChair: ([, , , m]) => ['Desk chair', m ? tint(m) : ''],

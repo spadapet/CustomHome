@@ -8,7 +8,7 @@ import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
-import { pieces, essa, soapPump, FACING, PANEL, REACH, SHELF } from './pieces.js';
+import { pieces, essa, soapPump, FACING, PANEL, REACH, SHELF, KID_DESK } from './pieces.js';
 import { steamShower, steamGenerator, layStone } from './steam.js';
 import { patioFurniture } from './patio.js';
 import { porchChairs } from './porchchairs.js';
@@ -108,7 +108,7 @@ function first(B, F, P, o) {
   });
 
   B.section('kids study', [m], () => {
-    for (const [x, kid, k] of [[24.85, 'rust', 1], [28.95, 'moss', -1]]) { F.desk(x, 28.84, REAR, 3.94, 2.1, { m: 'board', leg: 'casing', drawers: k }); F.deskChair(x, 26.05, FRONT, kid); }
+    for (const [x, kid, k] of [[24.85, 'rust', 1], [28.95, 'moss', -1]]) { F.desk(x, 28.84, REAR, ...KID_DESK, { crank: k }); F.deskChair(x, 26.05, FRONT, kid); }
     F.bookcase(32, 23.9, LEFT, { w: 2.5, d: 1, h: 6, rows: 5, m: 'board', back: 'casing', seed: 4 });
     const r = spot(26.6 - m / 2, 23.75); B.item('beanbag', () => B.slim(() => r.lathe('leather', 1.0, -0.3, 0.05, [[0.001, 0], [0.7, 0], [0.86, 0.3], [0.8, 0.75], [0.5, 0.95], [0.001, 0.98]], 24)));
     F.bookcase(29.81 - m, 21.0, LEFT, { w: 2.3, d: 1.05, h: 2.6, rows: 2, m: 'board', back: 'casing', seed: 8 });
@@ -258,7 +258,7 @@ function second(B, F, P, o) {
   const { push, bath2 } = P, rear = 12.07 - push, gain = 20.92 - bath2, more = P.mech - 26.08; // bedroom 2's rear wall, and how much its closet gains from the bath's side and from the mechanical room
   B.section('bedroom 2', [push, more, o.closetWindow], () => {
     F.bed(37.5, 23.1, RIGHT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(37.5, 20.45, RIGHT); F.wovenShade('x', rear - 0.28, 45.54, 48.78, up + 8);
-    F.desk(41, rear, FRONT, 3.67, 1.8); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
+    F.desk(41, rear, FRONT, ...KID_DESK, { crank: 1 }); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
     // Only what the owner listed: shirts on both sides of the dresses in the corner, five narrow baskets with pajamas over them, pants and shorts on the shelves under the shirts by the door, and a comforter, a blanket and a pillow on a shelf each over the dresses. `closetWindow` puts a window over the longer rods, in place of the shelves there. `high: false` and `only` keep everything else out.
     F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain + 0.125, 'double'], [1.5, 'mixed']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, high: false, window: o.closetWindow, tags: true }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [3.24, 2.3], { d: WALK_IN, kind: 'dresses', seed: 63, only: true, bedding: true, tags: true, reach: REACH }); F.closet(50.965, 25.67 + more, REAR, [[1.5, 'upper']], { d: WALK_IN, seed: 62, high: false, tags: true });
   });
@@ -291,11 +291,11 @@ function second(B, F, P, o) {
   B.section('bedrooms 3 and 4', [], () => {
     // In both, the bed is under the front window with its head at the side wall, and the love seat and desk are along the side walls.
     F.bed(31.98, 49.38, LEFT, { w: 3.17, cover: 'linen', head: 'couch' }); F.nightstand(32, 46.75, LEFT);
-    F.desk(19.5, 44.35, RIGHT, 3.67, 1.8); F.deskChair(22.05, 44.35, LEFT, 'moss'); F.sofa(32, 43.2, LEFT, loveSeat);
+    F.desk(19.5, 44.35, RIGHT, ...KID_DESK, { crank: 1 }); F.deskChair(22.05, 44.35, LEFT, 'moss'); F.sofa(32, 43.2, LEFT, loveSeat);
     hisCloset(13.5, 46, RIGHT, 71);
 
     F.bed(13.07, 49.38, LEFT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(13.09, 46.75, LEFT);
-    F.desk(0.92, 43.9, RIGHT, 3.67, 1.8); F.deskChair(3.47, 43.9, LEFT, 'rust'); F.sofa(0.92, 48.2, RIGHT, loveSeat);
+    F.desk(0.92, 43.9, RIGHT, ...KID_DESK, { crank: 1 }); F.deskChair(3.47, 43.9, LEFT, 'rust'); F.sofa(0.92, 48.2, RIGHT, loveSeat);
     hisCloset(19.08, 40.51, LEFT, 74);
     F.closet(10.84, 34.16, RIGHT, [[2.29, 'linens'], [2.29, 'linens']], { d: 0.95, seed: 75 });
   });

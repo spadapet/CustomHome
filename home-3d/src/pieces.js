@@ -6,6 +6,7 @@ import { shapes, cushion, dice } from './shapes.js';
 import { appliance } from './appliances.js';
 import { TAGS } from './materials.js';
 
+export const KID_DESK = [35.375 / 12, 23.625 / 12]; // the top of the desks in the kids' rooms
 const FRONT = 0, RIGHT = Math.PI / 2, REAR = Math.PI, LEFT = -Math.PI / 2;
 export const FACING = { FRONT, RIGHT, REAR, LEFT }; // which way a piece faces
 
@@ -152,12 +153,32 @@ export function pieces(B, G, base, style) {
 
   // ---- Desks, tables and chairs ----
   function monitor(s, u, v, z, w = 2.05) { s.round('metal', u - 0.4, u + 0.4, v - 0.25, v + 0.25, z, z + 0.04, 0.02); s.box('metal', u - 0.05, u + 0.05, v - 0.08, v - 0.03, z, z + 0.7); s.round('matteBlack', u - w / 2, u + w / 2, v - 0.04, v + 0.05, z + 0.38, z + 0.38 + w * 0.58, 0.03); s.box('screen', u - w / 2 + 0.03, u + w / 2 - 0.03, v + 0.045, v + 0.054, z + 0.42, z + 0.35 + w * 0.58); }
-  function desk(x, y, turn, w = 4, d = 1.9, { m = 'mantel', leg = m, drawers = 1 } = {}) {
+  function desk(x, y, turn, w = 4, d = 1.9, { m = 'mantel', leg = m, drawers = 1, crank } = {}) {
+    if (crank) return crankDesk(x, y, turn, crank);
     const s = spot(x, y, turn), h = 2.46, k = drawers; s.round(m, -w / 2, w / 2, 0.04, d, h - 0.13, h, 0.03);
     legs(s, leg, w - 0.22, 0.16, d - 0.14, h - 0.12, 0.14);
     if (k) { const a = k * (w / 2 - 0.2), b = k * (w / 2 - 1.45), [p, q] = [Math.min(a, b), Math.max(a, b)]; s.round(m, p, q, 0.14, d - 0.1, 0.55, h - 0.12, 0.02); for (const [z1, z2] of [[0.62, 1.36], [1.42, 1.86], [1.92, 2.28]]) { s.box('slatBack', p + 0.04, q - 0.04, d - 0.11, d - 0.094, z1 - 0.02, z2 + 0.02); s.round(m, p + 0.06, q - 0.06, d - 0.11, d - 0.07, z1, z2, 0.01); s.ball('bronze', (p + q) / 2, d - 0.04, (z1 + z2) / 2, 0.04); } }
     lamp(s, -k * (w / 2 - 0.42), 0.45, h, 'brass', 0.78);
     return s;
+  }
+  // IKEA RELATERA sit/stand desk 495.528.63, white, 35 3/8" x 23 5/8" and 39 3/4" wide with its crank, which can be on either side: 1 is the right as you face it. Set 29 1/2" high (it goes from 25 5/8" to 42 1/2").
+  function crankDesk(x, y, turn, k) {
+    const s = spot(x, y, turn), m = 'casing', [w, d] = KID_DESK, b = 0.05, h = 2.46, t = 0.06, low = h - t, e = w / 2, c = 0.17, back = b + 0.55;
+    const plate = (pts, depth, bevel, turned) => { const g = new THREE.ExtrudeGeometry(pts, { depth: depth - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelOffset: -bevel, bevelSegments: 2, curveSegments: 8 }); g.translate(0, 0, bevel); return turned(g); };
+    const top = new THREE.Shape(); top.moveTo(c - e, 0); top.lineTo(e - c, 0); top.absarc(e - c, -c, c, Math.PI / 2, 0, true); top.lineTo(e, c - d); top.absarc(e - c, c - d, c, 0, -Math.PI / 2, true); top.lineTo(c - e, -d); top.absarc(c - e, c - d, c, -Math.PI / 2, -Math.PI, true); top.lineTo(-e, -c); top.absarc(c - e, -c, c, Math.PI, Math.PI / 2, true);
+    s.put(m, plate(top, t, 0.012, (g) => g.rotateX(-Math.PI / 2)), 0, b, low);
+    for (const u of [-1.16, 0, 1.16]) { s.rod('casingShade', u, b + 0.17, h - 0.01, h + 0.005, 0.1, 20); s.rod(m, u, b + 0.17, h - 0.01, h + 0.01, 0.09, 20); } // covers of the holes for cables
+    const side = (pts, wide) => plate(new THREE.Shape(pts.map(([v, z]) => new THREE.Vector2(-v, z))), wide, 0.012, (g) => g.translate(0, 0, -wide / 2).rotateY(Math.PI / 2));
+    for (const q of [-1, 1]) {
+      const u = q * (e - 0.17);
+      s.put(m, side([[b + 0.1, -0.1], [b + 0.2, -0.17], [b + 1.15, -0.17], [b + 1.82, -0.06], [b + 1.82, 0.004], [b + 0.1, 0.004]], 0.15), q * (e - 0.11), 0, low); // what carries the top
+      s.round(m, u - 0.085, u + 0.085, back - 0.13, back + 0.13, 0.72, low - 0.01, 0.06); s.round(m, u - 0.065, u + 0.065, back - 0.1, back + 0.1, 0.1, 0.74, 0.045); // the leg and the part that slides out of it
+      s.put(m, side([[b + 0.02, 0.045], [b + 1.9, 0.045], [b + 1.9, 0.09], [back + 0.2, 0.15], [b + 0.02, 0.15]], 0.24), u, 0, 0); for (const v of [b + 0.14, b + 1.78]) s.rod('dark', u, v, 0, 0.05, 0.08, 16);
+    }
+    s.box(m, 0.25 - e, e - 0.25, back - 0.06, back + 0.06, low - 0.1, low - 0.005); s.box(m, -0.95, 0.95, back - 0.36, back - 0.1, low - 0.24, low - 0.22); for (const v of [back - 0.36, back - 0.12]) s.box(m, -0.95, 0.95, v, v + 0.02, low - 0.24, low - 0.12); // crossbar, and the tray for cables
+    const z = low - 0.1, out = k * e; s.box('steel', Math.min(out - k * 0.03, out + k * 0.012), Math.max(out - k * 0.03, out + k * 0.012), back - 0.09, back + 0.09, z - 0.07, z + 0.07);
+    s.beam('steel', [out, back, z], [out + k * 0.09, back, z], 0.045); s.beam(m, [out + k * 0.115, back, z + 0.06], [out + k * 0.115, back, z - 0.37], 0.06, 0.13); s.beam(m, [out + k * 0.13, back, z - 0.31], [out + k * 0.364, back, z - 0.31], 0.07);
+    lamp(s, -k * (e - 0.42), b + 0.52, h, 'brass', 0.78); return s;
   }
   // IKEA IDASEN sit/stand desk 892.810.11, brown on dark gray, 63" x 31 1/2", set for sitting (it goes from 24 3/4" to 50"). `v` = 0 is its back edge.
   // With 3 screens it is drawn with a 72" x 30" top instead, a common sit/stand size (UPLIFT V2, Vari), as three 27" screens are wider than 63".

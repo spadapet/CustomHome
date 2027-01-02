@@ -1281,9 +1281,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Desk | 22.88 to 26.82 | 26.74 to 28.8 | 0 to 3.55 | rear | 3'-11 1/2" x 2'-1", drawers on the right as you face it |
+| Kids' desk, IKEA RELATERA | 23.01 to 26.32 | 26.82 to 28.79 | 0 to 3.55 | rear | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 23.85 to 25.86 | 25.05 to 27.1 | 0 to 3.5 | front | rust |
-| Desk | 26.98 to 30.92 | 26.74 to 28.8 | 0 to 3.55 | rear | 3'-11 1/2" x 2'-1", drawers on the left as you face it |
+| Kids' desk, IKEA RELATERA | 27.48 to 30.79 | 26.82 to 28.79 | 0 to 3.55 | rear | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the left as you face it |
 | Desk chair | 27.95 to 29.96 | 25.05 to 27.1 | 0 to 3.5 | front | moss |
 | Bookcase | 30.99 to 31.98 | 22.65 to 25.15 | 0 to 6 | left | 2'-6" wide, 6'-0" high, 5 rows |
 | Floor cushion | 26.49 to 28.21 | 22.59 to 24.31 | 0.05 to 1.03 | front |  |
@@ -1467,7 +1467,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Two-tier ceiling light | 42.51 to 44.59 | 16.93 to 19.01 | 7.5 to 8.63 | front |  |
 | Bed | 37.55 to 44.33 | 21.41 to 24.78 | 0 to 3.5 | right | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 37.56 to 38.96 | 19.7 to 21.2 | 0 to 3.38 | right |  |
-| Desk | 39.16 to 42.84 | 11.11 to 12.87 | 0 to 3.55 | front | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
+| Kids' desk, IKEA RELATERA | 39.53 to 42.84 | 11.12 to 13.09 | 0 to 3.55 | front | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 39.99 to 42 | 12.55 to 14.6 | 0 to 3.5 | rear | mushroom |
 | Love seat | 43.38 to 47.82 | 11.07 to 13.85 | 0 to 2.83 | front | 4'-5" x 2'-9", 2 seats, cream boucle |
 
@@ -1513,7 +1513,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Two-tier ceiling light | 24.7 to 26.79 | 43.56 to 45.65 | 7.5 to 8.63 | front |  |
 | Bed | 25.15 to 31.93 | 47.69 to 51.07 | 0 to 4.3 | left | mattress 3'-2" x 6'-3"; cover linen |
 | Nightstand | 30.54 to 31.94 | 46 to 47.5 | 0 to 3.38 | left |  |
-| Desk | 19.54 to 21.3 | 42.51 to 46.18 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
+| Kids' desk, IKEA RELATERA | 19.55 to 21.52 | 42.51 to 45.82 | 0 to 3.55 | right | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 21 to 23.05 | 43.35 to 45.36 | 0 to 3.5 | left | moss |
 | Love seat | 29.22 to 32 | 40.98 to 45.42 | 0 to 2.83 | left | 4'-5" x 2'-9", 2 seats, cream boucle |
 
@@ -1524,7 +1524,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Two-tier ceiling light | 5.95 to 8.05 | 43.06 to 45.15 | 7.5 to 8.63 | front |  |
 | Bed | 6.24 to 13.02 | 47.69 to 51.07 | 0 to 3.5 | left | mattress 3'-2" x 6'-3"; cover cream |
 | Nightstand | 11.63 to 13.03 | 46 to 47.5 | 0 to 3.38 | left |  |
-| Desk | 0.96 to 2.72 | 42.07 to 45.74 | 0 to 3.55 | right | 3'-8" x 1'-9 1/2", drawers on the right as you face it |
+| Kids' desk, IKEA RELATERA | 0.97 to 2.94 | 42.06 to 45.37 | 0 to 3.55 | right | white, 35 3/8" x 23 5/8", set 29 1/2" high, crank on the right as you face it |
 | Desk chair | 2.42 to 4.47 | 42.9 to 44.91 | 0 to 3.5 | left | rust |
 | Love seat | 0.92 to 3.7 | 45.98 to 50.42 | 0 to 2.83 | right | 4'-5" x 2'-9", 2 seats, cream boucle |
 
@@ -1723,6 +1723,7 @@ Other products the owner chose or that the sizes come from:
 | Guest closet baskets | five Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7" |
 | Bedroom 2 closet baskets | four Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7", and one CB-181411CR-1, 18" x 14" x 11" |
 | Mud room baskets | five Rev-A-Shelf CB-181611CR-1, 18" x 16" x 11" |
+| Kids' desks, in the kids study and Bedrooms 2 to 4 | IKEA RELATERA 495.528.63, white, 35 3/8" x 23 5/8", 39 3/4" wide with its crank, 25 5/8" to 42 1/2" high |
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |
 | Master tub | Kohler Archer K-1123 size, 60" x 32" x 19" |
@@ -2112,8 +2113,8 @@ From the spots in the furniture tables of this file, with the options of "Custom
 | --- | --- | --- | --- |
 | ball locker/locker1 | -789" | 328" |  |
 | bedroom 2/bed1 | 0.1" | -0.2" |  |
-| bedroom 2/desk1 | -19.3" | 0.2" |  |
-| bedroom 2/deskChair1 | -26" | -10" |  |
+| bedroom 2/desk1 | -22.6" | 0.2" |  |
+| bedroom 2/deskChair1 | -22.6" | -10" |  |
 | bedroom 2/sofa1 | -25" | 0.7" |  |
 | bedroom 5/bed1 | 18.5" | 102" | 90° |
 | bedroom 5/bench1 | removed |  |  |
@@ -2123,10 +2124,10 @@ From the spots in the furniture tables of this file, with the options of "Custom
 | bedroom 5/nightstand2 | 11.9" | 94" | 90° |
 | bedroom 5/sofa1 | 48.4" | -25" | 270° |
 | bedrooms 3 and 4/bed1 | 0.1" | -0.5" |  |
-| bedrooms 3 and 4/desk1 | 0.2" | -3" |  |
-| bedrooms 3 and 4/desk2 | 0.2" | 8" |  |
-| bedrooms 3 and 4/deskChair1 | -8" | 4" |  |
-| bedrooms 3 and 4/deskChair2 | 0" | 9" |  |
+| bedrooms 3 and 4/desk1 | 0" | 1.3" |  |
+| bedrooms 3 and 4/desk2 | 0" | 12.3" |  |
+| bedrooms 3 and 4/deskChair1 | -8" | 1.3" |  |
+| bedrooms 3 and 4/deskChair2 | -3" | 12.3" |  |
 | bedrooms 3 and 4/nightstand1 | 0" | 1" |  |
 | bedrooms 3 and 4/sofa1 | -0.7" | 6" |  |
 | bedrooms 3 and 4/sofa2 | 0.7" | 7.3" |  |
@@ -2140,10 +2141,10 @@ From the spots in the furniture tables of this file, with the options of "Custom
 | kids study/beanbag1 | removed |  |  |
 | kids study/bookcase1 | -32.5" | -34.1" |  |
 | kids study/bookcase2 | removed |  |  |
-| kids study/desk1 | -45.1" | -11.5" | 90° |
-| kids study/desk2 | 23.5" | -11.5" | 270° |
-| kids study/deskChair1 | -33" | 16" | 90° |
-| kids study/deskChair2 | 7" | 16" | 270° |
+| kids study/desk1 | -43.6" | -8.6" | 90° |
+| kids study/desk2 | 22" | -8.6" | 270° |
+| kids study/deskChair1 | -33" | 14.3" | 90° |
+| kids study/deskChair2 | 7" | 14.3" | 270° |
 | library/deskChair1 | 30" | -4" |  |
 | library/sofa1 | -0.1" | -11" |  |
 | library/standingDesk1 | 30.4" | 0.6" |  |
