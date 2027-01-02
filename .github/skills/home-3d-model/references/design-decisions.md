@@ -546,8 +546,9 @@ grids and the tall master bath window.
   of pants on shelves, a shelf each for pajama pants, pajama shirts and nightgowns, five drawers (underwear, socks, skirts, bras and odds and ends), two spare blankets and two spare pillows high up.
   The dresses are in the corner, as he asked, since she seldom wears them: one rod at 68", 33" long. Shirts are on double rods on both sides of it, 32" and 24" long,
   because he had found the 33" of double rods too little. The five drawers are 18" wide baskets in one stack, the four low ones over a deeper one for the odds and ends, and
-  the three pajama shelves are right over them, the easiest to reach since she uses them daily. The pants, five to a shelf, are on the two over those, so the pajamas took no hanging room. The blankets are on the 7 ft shelf over the pants and the pillows stand on the 7 ft shelf beside them,
-  over the shirts. All the other high shelves are empty.
+  the three pajama shelves are right over them, the easiest to reach since she uses them daily. The pants, five to a shelf, are on the two over those, so the pajamas took no hanging room. The blankets are on the 7 ft shelf over the pants and the pillows on the 7 ft shelf beside them,
+  over the shirts. They lie flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
+  He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. No other closet has them.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
