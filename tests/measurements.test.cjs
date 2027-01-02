@@ -185,7 +185,7 @@ test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, room for p
   const wide = (name, kind) => runs(name).flatMap(({ sections }) => sections).filter(([, k]) => k === kind).reduce((sum, [w]) => sum + w, 0), hers = runs('Bedroom 2 closet');
   assert.deepEqual(hers.find(({ corner }) => corner).sections.map(([, kind]) => kind), ['dresses']);
   assert.deepEqual(hers.flatMap(({ sections }) => sections.map(([, kind]) => kind)).sort(), ['double', 'double', 'dresses', 'mixed']); assert.equal(wide('Bedroom 2 closet', 'mixed'), 1.5);
-  assert.ok(hers.some(({ pillows, sections }) => pillows === 2 && sections.some(([w, kind]) => kind === 'double' && w > 26 / 12)), 'a pillow does not fit over the rods');
+  assert.ok(hers.some(({ pillows, sections }) => pillows === 2 && sections.some(([w, kind]) => kind === 'double' && w > 26 / 12)), 'a pillow does not fit over the rods'); assert.equal(hers.filter(({ shorts }) => shorts).length, 1);
   for (const n of [3, 4]) for (const kind of ['dresses', 'double']) assert.ok(wide('Bedroom 2 closet', kind) > wide(`Bedroom ${n} closet`, kind) + 0.5, `${kind}: no more than bedroom ${n}`);
 });
 

@@ -137,7 +137,7 @@ const DETAILS = {
   mediaConsole: ([, , , w, tv]) => ['Media console with a TV', `${feet(w)} wide, ${tv}" TV on the wall`],
   television: ([tv]) => ['TV on the wall', `${tv}"`],
   bookcase: ([, , , o]) => ['Bookcase', `${feet(o.w)} wide${o.h ? `, ${feet(o.h)} high` : ''}, ${o.rows} rows`],
-  closet: ([, , , all, o]) => ['Closet shelving', `in order from the left as you face it: ${all.map(([w, k]) => `${inch(w)} ${HANGS[k]}`).join(', ')}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}${o.pillows ? `, ${o.pillows} spare pillows over the double rods` : ''}`],
+  closet: ([, , , all, o]) => ['Closet shelving', `in order from the left as you face it: ${all.map(([w, k]) => `${inch(w)} ${HANGS[k]}`).join(', ')}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}${o.pillows ? `, ${o.pillows} spare pillows over the double rods` : ''}${o.shorts ? ', shorts on the shelf between the rods' : ''}`],
   closetCorner: ([, , , , [a, b], o]) => ['Closet corner, open L shape', `shelves ${inch(a)} along its own wall and ${inch(b)} along the next; ${HANGS[o.kind ?? 'double']}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}`],
   vanity: ([, , , w, d, all]) => ['Vanity', `${by(w, d)}; in order from the left as you face it: ${all.map(([k, n]) => `${n}" ${k}`).join(', ')}`],
   gavino: () => ['Vanity, Altair Gavino 36"', '36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right'],
