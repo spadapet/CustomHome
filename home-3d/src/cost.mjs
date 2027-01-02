@@ -12,7 +12,7 @@ import { hoseBibs } from './hosebibs.js';
 import { GRADE, LOT } from './plan.js';
 import { GATES, YARD } from './fence.js';
 
-export const FILE = new URL('../../cost-dn4ped76gt.html', import.meta.url);
+export const FILE = new URL('../../cost.html', import.meta.url);
 const NOTES = new URL('../../docs/page-notes/appliances.md', import.meta.url), TAX = 1.06;
 const sum = (list, f = (v) => v) => list.reduce((n, v) => n + f(v), 0);
 

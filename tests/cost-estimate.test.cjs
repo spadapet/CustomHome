@@ -20,7 +20,7 @@ test('The cost estimate follows the house: it is the one the model gives now, an
 });
 
 test('Nothing gives away where the cost estimate is', options, async () => {
-  const { FILE } = await load(), name = path.parse(fileURLToPath(FILE)).name, page = fs.readFileSync(FILE, 'utf8');
+  const { FILE } = await load(), name = path.basename(fileURLToPath(FILE)), page = fs.readFileSync(FILE, 'utf8');
   const found = execFileSync('git', ['grep', '-l', '-F', name], { cwd: root, encoding: 'utf8' }).trim().split('\n');
   assert.deepEqual(found, ['home-3d/src/cost.mjs']); assert.match(page, /<meta name="robots" content="noindex/); assert.match(page, /<meta name="referrer" content="no-referrer">/);
 });
