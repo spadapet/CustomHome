@@ -2188,7 +2188,7 @@ and no notes, help text or badges.
 - **View:** 3D, front, rear, left, right, top and walk around. The flat views show sizes of the house on the outside of the brick, heights at the
   left, and at the front the distance to the property line. Top, of the whole house, shows the lot's width and depth and the front, rear and side setbacks.
   In the same section: exterior, second floor, first floor, basement; room sizes, furniture, doors open, windows open, appliances open, 1 ft grid. Upper floors and
-  ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor, or outside with the whole house shown, be dragged, turned by 45°, deleted and put back,
+  ceilings are hidden on a chosen floor. Edit, beside furniture, lets loose furniture on the shown floor, or outside with the whole house shown, and what is in the garage, be dragged, turned by 45°, deleted and put back,
   with a bar of five buttons: Rotate, Delete, Undo, Reset and Done. The chosen piece is blue, or red where it runs into something. The layout is saved
   and goes along in a share link.
 - **House stats:** living area, windows, flooring, bricks (6.86 per sq ft, or 3.75 long thin ones, plus 10%), dormer stone, lot coverage.

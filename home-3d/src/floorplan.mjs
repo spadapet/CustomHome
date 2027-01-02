@@ -99,7 +99,7 @@ const DRAW = {
 };
 const SIDES = [[0, 1], [90, 0], [180, 1], [270, 0]]; // which way a piece faces, and the axis its back is on
 
-const UNDRAWN = /^(cans|firewood|ball locker)\//; // things in the yard, which the plans leave out
+const UNDRAWN = /^(cans|firewood|ball locker|bike shelves)\/|^garage\/(pegboard|mower|shopvac|yardtools|leafblower|snowblower)/; // things in the yard and the garage that the plans leave out
 function furniture(m, level, own) {
   const { P } = m, items = m.furniture.filter((f) => f.level === level && !/porch|patio|cans|firewood|ball locker|shoe bench/.test(f.section)), solid = [...P[`ext${level}`].map((w) => outside(w)), ...P[`int${level}`].map((w) => inside(w))];
   const middle = (f) => [(f.min[0] + f.max[0]) / 2, (f.min[1] + f.max[1]) / 2];
@@ -187,7 +187,7 @@ const FIXED = [
     const pantry = counter(39.19, 0.93, 55.06, 3.14) + piece(46.3, 1.25, 48.7, 2.75, WATER, 0.15) + door(49.1, 0.93, 51.1, 3.14, 'DW') + rect(39.19, 7.06, 46.45, 8.67, SHELF, { stroke: FAINT }) + rect(49.7, 7.06, 55.06, 8.67, SHELF, { stroke: FAINT }) + [line(39.19, 7.86, 46.45, 7.86, FAINT), line(49.7, 7.86, 55.06, 7.86, FAINT)].join('');
     const mud = rect(43.61, 10.54, 45.64, 17.67, SHELF, { stroke: LINE }) + [1, 2, 3, 4].map((i) => line(43.61, 10.54 + i * 1.426, 45.64, 10.54 + i * 1.426, LINE)).join('');
     const library = own('library/elliptical1', piece(7.82, 49.1, 12.92, 50.8, SOFT, 0.3) + oval(9, 49.95, 0.78, 0.35) + line(9.8, 49.6, 12.2, 49.6) + line(9.8, 50.3, 12.2, 50.3));
-    const garage = piece(32.62, 22.43, 38.62, 24.42, SHELF) + piece(32.59, 24.62, 33.5, 44.62, PAPER, 0) + car(39.4, 45.32, 15.69, 6.07) + car(49.5, 45.32, 19.45, 6.98, true) + [49.7, 50.65, 51.6, 52.55, 53.5, 54.45].map((x, i) => bike(x, 9.45 + (i % 2) * 0.35)).join('');
+    const [bench, bikes] = ['workbench', 'bikes'].map((k) => m.movable.find((q) => q.id === `garage/${k}1`)), garage = own('garage/workbench1', piece(...bench.low, ...bench.high, SHELF)) + piece(32.59, 24.62, 33.5, 44.62, PAPER, 0) + own('vehicles/car1', car(39.4, 45.32, 15.69, 6.07)) + own('vehicles/truck1', car(49.5, 45.32, 19.45, 6.98, true)) + own('garage/bikes1', [0, 1, 2, 3, 4].map((i) => bike(bikes.high[0] - 0.84 - i, bikes.low[1] + (i % 2) * 0.35)).join(''));
     return family + kitchen + dining + pantry + mud + library + garage;
   },
   (P, own) => {

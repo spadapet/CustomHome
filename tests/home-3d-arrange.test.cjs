@@ -77,6 +77,18 @@ test('The bench, ball locker, firewood rack and garbage cans outside can be move
   arrange.pick('firewood/rack1'); arrange.load('firewood/rack1:12'); assert.equal(arrange.blocked, true, 'into the fence');
 });
 
+test('What is kept in the garage can be moved, the bikes together, without leaving its floor', options, async () => {
+  const { canvas, saved, arrange, spot, above, at, house } = await setUp(); arrange.show('1', true); arrange.start();
+  for (const g of Object.values(house.groups)) for (const m of g.children) if (/^(canned lights|garage lights)/.test(m.name)) m.visible = false;
+  for (const [id, dx, dz] of [['garage/workbench1', 1, 1], ['garage/mower1', 0, 1], ['garage/snowblower1', -1, 2], ['garage/shopvac1', 0.5, 1], ['garage/bikes1', 0, 2], ['vehicles/car1', 0, -1], ['vehicles/truck1', 0.5, -1], ['bike shelves/topshelf1', -1, 0], ['garage/pegboard1', 1, 0], ['garage/yardtools1', 0, 1], ['garage/leafblower1', 0, -2], ['bike shelves/shelves1', -1, 0]]) {
+    const start = spot(id); arrange.pick(id); assert.equal(arrange.id, id); assert.equal(arrange.blocked, false, `${id} where it stands`);
+    const p = start.clone(); above(id); canvas.send('pointerdown', at(p)); if (arrange.id !== id) { canvas.send('pointerup', at(p)); arrange.pick(id); for (const [key, n] of [[dx < 0 ? 'ArrowLeft' : 'ArrowRight', Math.abs(dx)], [dz < 0 ? 'ArrowUp' : 'ArrowDown', Math.abs(dz)]]) for (let i = 0; i < n * 12; i++) arrange.key({ key, target: {} }); } // something else hangs over its middle, or it is open there
+    else { const to = p.clone(); to.x += dx; to.z += dz; canvas.send('pointermove', at(to)); canvas.send('pointerup', at(to)); }
+    for (const [k, d] of [['x', dx], ['z', dz]]) assert.ok(Math.abs(spot(id)[k] - start[k] - d) < 0.4, `${id} ${k}: ${(spot(id)[k] - start[k]).toFixed(2)}`);
+    near(spot(id).y, start.y, `${id} height`); assert.ok(saved.at(-1).includes(id)); arrange.reset();
+  }
+});
+
 test('Moved furniture stays moved when the house is drawn again, and follows its room', options, async () => {
   const { draw, arrange, piece, spot } = await setUp(), chair = 'dining room/chair1', bed = 'guest room/bed1', from = spot(chair), home = spot(bed);
   arrange.load(`${chair}:12;${bed}:-6;dining room/chair2:x`);

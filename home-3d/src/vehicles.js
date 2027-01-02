@@ -206,6 +206,6 @@ function charger(B, x, y) {
 
 // Both cars are parked nose in. The i4 charges at its right rear, on the charger's side.
 export function vehicles(B, { mid, doors, face }) {
-  B.section('vehicles', [mid], () => { i4(B, mid[0]); sierra(B, mid[1]); });
+  B.section('vehicles', [mid], () => { B.item('car', () => i4(B, mid[0])); B.item('truck', () => sierra(B, mid[1])); });
   B.section('charger', [doors, face], () => charger(B, (doors[0][1] + doors[1][0]) / 2, face - 0.58));
 }

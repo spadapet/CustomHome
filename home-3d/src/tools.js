@@ -94,10 +94,11 @@ function lantern(s, u, v, z, m) { s.lathe(m, u, v, z, [[0.001, 0], [0.24, 0], [0
 export function suitcase(s, u, v, z, w, h, m) { s.round(m, u - w / 2, u + w / 2, v - 0.38, v + 0.38, z + 0.05, z + h, 0.1); for (let i = -2; i <= 2; i++) s.round(m, u + i * w * 0.17 - 0.03, u + i * w * 0.17 + 0.03, v + 0.34, v + 0.4, z + 0.18, z + h - 0.14, 0.02); s.beam('matteBlack', [u - 0.22, v, z + h + 0.06], [u + 0.22, v, z + h + 0.06], 0.06); for (const e of [-1, 1]) { s.beam('matteBlack', [u + e * 0.22, v, z + h - 0.02], [u + e * 0.22, v, z + h + 0.08], 0.05); s.round('matteBlack', u + e * w * 0.36 - 0.07, u + e * w * 0.36 + 0.07, v - 0.3, v + 0.3, z, z + 0.08, 0.02); } }
 
 // Three shelves on the back wall. The lower two are 5 ft long, from when the door for groceries was higher, and the top one passes over it. The bottom one is 2 ft above the handlebars. `z` is up from the garage floor.
-export function bikeShelves(s, top) {
-  const deep = 4 / 3, [z1, z2, z3] = [5.1, 6.7, 8.3], mid = 0.72; for (const z of [z1, z2]) shelf(s, 5, deep, z, 2.3); shelf(top, 8, deep, z3, 8 / 3);
+export function bikeShelves(B, s, top) {
+  const deep = 4 / 3, [z1, z2, z3] = [5.1, 6.7, 8.3], mid = 0.72; B.item('shelves', () => {
+  for (const z of [z1, z2]) shelf(s, 5, deep, z, 2.3);
   const rail = z1 - 0.38; s.box('board', -2.45, 2.45, 0.046, 0.11, rail - 0.13, rail + 0.13); for (const [i, m] of ['charcoal', 'pearl', 'apple', 'sage', 'denim'].entries()) helmet(s, [-1.86, -1.16, -0.46, 0.46, 1.16][i], 0.11, rail, m); // between the brackets
   clearBox(s, -1.2, mid, z1, 1.8, ['apple', 'cream', 'denim']); clearBox(s, 1.2, mid, z1, 1.8, ['lemon', 'sage']);
-  roll(s, -1.35, mid, z2, 0.42, 1.7, 'denim', 'matteBlack'); roll(s, 1.1, mid - 0.24, z2, 0.33, 2.3, 'moss', 'matteBlack'); roll(s, 1.1, mid + 0.34, z2, 0.24, 1.9, 'orange', 'matteBlack');
-  cooler(top, -2.8, mid, z3, 'apple'); lantern(top, -1.4, mid - 0.1, z3, 'moss'); lantern(top, -0.8, mid + 0.1, z3, 'orange'); suitcase(top, 1.2, mid, z3, 1.4, 1.5, 'charcoal');
+  roll(s, -1.35, mid, z2, 0.42, 1.7, 'denim', 'matteBlack'); roll(s, 1.1, mid - 0.24, z2, 0.33, 2.3, 'moss', 'matteBlack'); roll(s, 1.1, mid + 0.34, z2, 0.24, 1.9, 'orange', 'matteBlack'); });
+  B.item('topshelf', () => { shelf(top, 8, deep, z3, 8 / 3); cooler(top, -2.8, mid, z3, 'apple'); lantern(top, -1.4, mid - 0.1, z3, 'moss'); lantern(top, -0.8, mid + 0.1, z3, 'orange'); suitcase(top, 1.2, mid, z3, 1.4, 1.5, 'charcoal'); });
 }
