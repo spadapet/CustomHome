@@ -59,6 +59,7 @@ export const OPTIONS = [
   { id: 'closetWindow', level: '2', title: 'High window in Bedroom 2\'s closet', at: [55, 22.8, 17.7], from: [50.9, 23.2, 16] },
   { id: 'frosting', level: 'all', title: 'Frosted windows', on: true, at: [28, 0, 14.5], from: [28, -19, 17] },
   { id: 'shortShower', level: '2', title: 'Shorter master bath shower', at: [25.6, 10.4, 11.5], from: [19.8, 8.4, 20.5] },
+  { id: 'shortFront', level: 'all', title: 'Shorter office and guest room windows', at: [16.5, 51.7, 4], from: [16.5, 78, 5.5] },
   { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
   { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
@@ -178,7 +179,7 @@ export function buildPlan(o) {
   // The stair window is upstairs only. Lower, it is centered on the second floor's level, so its sill is 2 ft above the landing. It then crosses both floors' walls, and each wall draws its own part.
   const landing = win(23.52, 29.52, 2, FLOOR2 - 2.75, FLOOR2 + 2.75), landing2 = { ...landing, s: -2.75, h: 2.75, continued: true };
   // The one door to the back porch is beside the dining room and opens against its wall, with a window to its left.
-  const wide = opens(win(2.17, 11.17, 3, 1.67), SIDES),
+  const LOW = 1.67, wide = opens(win(2.17, 11.17, 3, LOW), SIDES), big = (a, b, unit, far) => ({ ...opens(o.shortFront ? win(a, b, 3, LOW) : picture(a, b), [unit]), far }), // the office's and the guest room's, as high as the living room's with the option
      patioDoor = { kind: 'glassDoor', a: 11.17, b: 14.17, s: 0, h: 8, hinge: 'b' };
 
   const ext1 = [
@@ -192,7 +193,7 @@ export function buildPlan(o) {
     { side: 'S', f: 55.66, a: 0.33, b: 46.66, ops: [win(3.67, 6.67, 1, 1.67), { kind: 'slabDoor', a: sideDoor, b: sideDoor + 3, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 }, ...(longMud ? [opens(win(11.21, 13.87, 1, 1.67))] : []), ...(longMud ? high.slice(1) : high).map((a) => win(a, a + 6, 1, 6))] },
     { side: 'W', f: garage.face, a: 32.0, b: 55.66, e0: -0.92, ops: garage.doors.map(([a, b]) => ({ kind: 'garage', a, b, s: GARAGE_FLOOR, h: GARAGE_FLOOR + 8 })) },
     { side: 'S', f: 32.58, a: 46.66, b: 51.66, e0: -0.34, ops: [] },
-    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [{ ...opens(picture(2.75, 10.42), [2]), far: false }, frontDoor(o.frontDoor, o.slimEntry, o.entryInside), { ...opens(picture(22.59, 30.17)), far: true }] },
+    { side: 'W', f: 51.66, a: 0.34, b: 32.58, ops: [big(2.75, 10.42, 2, false), frontDoor(o.frontDoor, o.slimEntry, o.entryInside), big(22.59, 30.17, 0, true)] },
   ];
 
   const int1 = [

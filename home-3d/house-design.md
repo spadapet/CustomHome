@@ -172,6 +172,7 @@ Switches in the panel:
 | `closetWindow` | High window in Bedroom 2's closet | off |
 | `frosting` | Frosted windows | on |
 | `shortShower` | Shorter master bath shower | off |
+| `shortFront` | Shorter office and guest room windows | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
 | `noDormers` | No dormers | off |
 | `wrapWalk` | Walkway around the front porch | on |
@@ -203,6 +204,7 @@ What they do beyond the walls in section 9:
 - **`closetWindow`** adds a small high window to Bedroom 2's closet, over the shirts on the right wall: fixed, 2'-3" by 1'-6", with its sill at 7.1 ft and no grids. It takes the place of the two high shelves there. It is the only window upstairs on that side and is not on the architect's drawings.
 - **`frosting`** is the frosted glass of every bath and closet window. Turned off, all of them are clear, also the powder room's, whichever `powderWindow` is chosen.
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
+- **`shortFront`** makes the big front windows of the office and the guest room as high as the living room's, from 1.67 to 8 ft: three equal windows side by side with the same grid, and no bar or panes above it. Their width stays, and so does the one that cranks open, beside the front door.
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
 - **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
@@ -682,6 +684,13 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Out: Second floor, door at y 7.67 to 10.33 in the wall at x 27.67 to 28.09, z 0 to 8 (hinge at the rear end; opens toward the left)
 - In: Second floor, door at y 8.08 to 10.74 in the wall at x 27.67 to 28.09, z 0 to 8 (hinge at the rear end; opens toward the left)
+
+**`shortFront` turned on**
+
+- Out: First floor, front picture window at x 2.75 to 10.42 in the wall at y 51.08 to 51.66, z 0.25 to 8 (3 side by side with a white post between; cranks open below the bar: 3)
+- Out: First floor, front picture window at x 22.59 to 30.17 in the wall at y 51.08 to 51.66, z 0.25 to 8 (3 side by side with a white post between; cranks open below the bar: 1)
+- In: First floor, window at x 2.75 to 10.42 in the wall at y 51.08 to 51.66, z 1.67 to 8 (3 side by side with a white post between; cranks open: 3)
+- In: First floor, window at x 22.59 to 30.17 in the wall at y 51.08 to 51.66, z 1.67 to 8 (3 side by side with a white post between; cranks open: 1)
 
 **`plainFront` turned on**
 

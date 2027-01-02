@@ -260,7 +260,9 @@ test('every window with a crank has a screen inside that stays in place, and no 
 test('the office and the guest room each have windows that open wide enough to climb out of', options, async () => {
   const { buildPlan, defaults, unitsOf } = { ...await import(pathToFileURL(path.join(src, 'plan.js')).href), ...await import(pathToFileURL(path.join(src, 'house.js')).href) };
   const house = fs.readFileSync(path.join(src, 'house.js'), 'utf8'), bar = Number(house.match(/PICTURE_BAR = ([\d.]+)/)[1]), { ext1 } = buildPlan(defaults());
-  const big = [ext1[0].ops.at(-1), ...ext1.at(-1).ops.filter(o => o.kind === 'picture')]; assert.equal(big.length, 3);
+  const wide = ext1[1].ops.find(o => o.units === 3), front = buildPlan({ ...defaults(), shortFront: true }).ext1.at(-1).ops.filter(o => o.kind !== 'entry');
+  assert.deepEqual(front.map(({ kind, units, s, h, opens }) => [kind, units, s, h, opens]), [2, 0].map(i => ['window', wide.units, wide.s, wide.h, [i]]), 'not like the living room, or another one cranks open');
+  const big = [...front, ext1[0].ops.at(-1), ...ext1.at(-1).ops.filter(o => o.kind === 'picture')]; assert.equal(big.length, 5);
   for (const o of big) {
     assert.ok(o.opens.length); assert.ok(o.s * 12 <= 44);
     for (const i of o.opens) { // Andersen's 100 Series casement: clear opening in inches, with the widest hinge
