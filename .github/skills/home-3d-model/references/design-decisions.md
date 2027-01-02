@@ -542,9 +542,11 @@ grids and the tall master bath window.
   no hanging clothes, as he drew.
 - **Bedroom 2 is Ada's room**, the one next to the master suite; the owner asked that this be remembered. "Ada's room" or "Ada's closet" means
   Bedroom 2. Which of Bedrooms 3 and 4 is whose has not been said. The plan's label stays BEDROOM 2, as the architect has it.
-  Her closet has a drawer for each kind of thing, as he listed: underwear, bras, socks, and odds and ends that don't hang well. Those are four 18" wide baskets in
-  one stack, the three low ones over a deeper one for the odds and ends, chosen here. She has more dresses, so their rod is 32" long instead of 26".
-  The wide baskets on the front wall became plain shelves.
+  Her closet has a drawer for each kind of thing, as he listed: underwear, bras, socks, and odds and ends that don't hang well, and later
+  pillowcases. Those are five 18" wide baskets in one stack, the four low ones over a deeper one for the odds and ends, chosen here. She has more dresses, so
+  their rod is 32" long instead of 26", which he says is enough. He then asked for a place for spare blankets and pillows, and for more room for the other
+  hangers: the two shelves over the baskets are for blankets, the space over the dresses is open from 71" to 96" for pillows, and the short clothes have
+  two rods all along the front wall, 57" each instead of 33", with a panel in the middle. No plain shelves are left there, so folded clothes go on the high ones.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats

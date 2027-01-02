@@ -175,15 +175,16 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
     const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2)).filter((z, i, all) => all.indexOf(z) === i);
     assert.deepEqual([heights('dresses'), heights('double')], [[68], [81, 38.5]], room.name);
-    assert.ok(kinds.includes(room.name === 'Bedroom 2 closet' ? 'four' : 'folded'), room.name);
+    assert.ok(kinds.includes(room.name === 'Bedroom 2 closet' ? 'mixed' : 'folded'), room.name);
   }
 });
 
-test("Bedroom 2's closet has four narrow pull-outs, no wide ones, and the most room for dresses of the kids' closets", options, async () => {
+test("Bedroom 2's closet has narrow pull-outs, no wide ones, a place for spare pillows, and the most room for hangers of the kids' closets", options, async () => {
   const { measure } = await load('measure.mjs');
   const wide = (name, kind) => measure().rooms.find((room) => room.name === name).notes.filter((n) => n.kind === 'closet').flatMap(({ sections }) => sections).filter(([, k]) => k === kind).reduce((sum, [w]) => sum + w, 0);
-  assert.equal(wide('Bedroom 2 closet', 'four'), 1.5); assert.equal(wide('Bedroom 2 closet', 'folded'), 0);
-  for (const n of [3, 4]) assert.ok(wide('Bedroom 2 closet', 'dresses') > wide(`Bedroom ${n} closet`, 'dresses') + 0.5, `no more than bedroom ${n}`);
+  assert.equal(wide('Bedroom 2 closet', 'mixed'), 1.5); assert.equal(wide('Bedroom 2 closet', 'folded'), 0);
+  assert.ok(measure().rooms.find(({ name }) => name === 'Bedroom 2 closet').notes.some(({ pillows, sections }) => pillows && sections.some(([w, kind]) => kind === 'dresses' && w > 26 / 12)), 'a pillow does not fit over the dresses');
+  for (const n of [3, 4]) for (const kind of ['dresses', 'double']) assert.ok(wide('Bedroom 2 closet', kind) > wide(`Bedroom ${n} closet`, kind) + 0.5, `${kind}: no more than bedroom ${n}`);
 });
 
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {

@@ -1185,9 +1185,9 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
 - The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
-- Bedroom 2's closet, Ada's, has more room for dresses, 32", and beside them a stack of four baskets, each for one kind of thing: a deeper one at the bottom, 18" wide, 14" deep and 11" high, and three low ones, 7" high, over it. Four shelves are above. On the front wall are double rods for short clothes in the corner and plain shelves, 24" wide, beside the door.
+- Bedroom 2's closet, Ada's, has more room for dresses, 32", with an open space over their shelf, from 71" to 96", for spare pillows. Beside them is a stack of five baskets, each for one kind of thing: a deeper one at the bottom, 18" wide, 14" deep and 11" high, and four low ones, 7" high, over it. Over those are two shelves for blankets, at 46" and 58", and one at 71". The front wall has double rods for short clothes from end to end, 33" in the corner and 24" beside the door, with a panel between.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
-- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, and Bedroom 2's the four above. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
+- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, and Bedroom 2's the five above. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
@@ -1460,9 +1460,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" long hanging for dresses, 18" 4 shelves over 3 low pull-out baskets and a deeper one at the bottom; 16" deep, rod at 68" |
+| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" long hanging for dresses, 18" 3 shelves, the lower two for blankets, over 4 low pull-out baskets and a deeper one at the bottom; 16" deep, rod at 68", spare pillows above the dresses |
 | Closet corner, open L shape | 52.34 to 55.08 | 25.54 to 27.84 | 0 to 8.98 | rear | shelves 33" along its own wall and 27 1/2" along the next; double hanging; 16" deep |
-| Closet shelving | 50.09 to 52.34 | 26.51 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 24" shelves; 16" deep |
+| Closet shelving | 50.09 to 52.34 | 26.39 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 24" double hanging; 16" deep |
 
 **Laundry**
 
@@ -1695,7 +1695,7 @@ Other products the owner chose or that the sizes come from:
 | Door levers | Baldwin Tube, contemporary round plate (PS.TUB.CRR), in bronze |
 | Closet baskets | Rev-A-Shelf CB-241411CR, 24" x 14" x 11" |
 | Guest closet baskets | five Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7" |
-| Bedroom 2 closet baskets | three Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7", and one CB-181411CR-1, 18" x 14" x 11" |
+| Bedroom 2 closet baskets | four Rev-A-Shelf CB-181407CR-1, 18" x 14" x 7", and one CB-181411CR-1, 18" x 14" x 11" |
 | Mud room baskets | five Rev-A-Shelf CB-181611CR-1, 18" x 16" x 11" |
 | Library desk, rear | IKEA IDASEN 892.810.11, 63" x 31 1/2" |
 | Library desk, left | 72" x 30" sit/stand top, such as UPLIFT V2, three 27" monitors |
