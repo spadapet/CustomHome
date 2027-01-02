@@ -27,7 +27,7 @@ import { DESIGNS, OPENING, opening as chosen } from './designs.js';
 import { parse } from './arrange.js';
 import { COLORS, DORMER_COLORS } from './colors.js';
 import { PRODUCTS } from './products.js';
-import { WELLS } from './wells.js';
+import { wellsOf } from './wells.js';
 import { units } from './airconditioners.js';
 import { hoseBibs } from './hosebibs.js';
 import { cameras } from './cameras.js';
@@ -220,7 +220,7 @@ function tables() {
     site: table(['What', 'Value'], [
       ['Lot', `x ${span(plan.LOT.left, plan.LOT.right)}, y ${span(plan.LOT.back, plan.LOT.front)}`], ['Sidewalk', `y ${span(...plan.STREET.walk)}`], ['Near curb', `y ${span(...plan.STREET.curb)}`], ['Far curb', `y ${span(...plan.STREET.far)}`], ['Road surface', `z ${num(plan.STREET.road)}`], ['Driveway', `x ${span(...plan.DRIVE)}, from y 47 to the road`],
       ['Fence', `x ${num(YARD.left)} and ${num(YARD.right)}, y ${num(YARD.back)}, ${feet(YARD.high)} high`], ['Paver strip inside the fence', `${feet(STRIP.wide)} wide`], ['Left walk', `${feet(SIDE_WALK)} wide`], ...GATES.map((g) => ['Gate', `x ${span(g.a, g.b)}, y ${num(g.y)}, single`]),
-      ['Air conditioners', (({ size, at }) => `x ${at.map((v) => span(v, v + size)).join(' and ')}, ${feet(size)} square`)(units(P))], ...WELLS.map((w) => ['Window well', `${SIDES[w.side]} wall, ${w.side === 'N' || w.side === 'S' ? 'y' : 'x'} ${span(w.a, w.b)}, ${feet(w.out)} out, ladder`]),
+      ['Air conditioners', (({ size, at }) => `x ${at.map((v) => span(v, v + size)).join(' and ')}, ${feet(size)} square`)(units(P))], ...wellsOf(P).map((w) => ['Window well', `${SIDES[w.side]} wall, ${w.side === 'N' || w.side === 'S' ? 'y' : 'x'} ${span(w.a, w.b)}, ${feet(w.out)} out, ladder`]),
       ['Garden', `${garden(P).beds.map((b) => by(b, garden(P).deep)).join(' and ')}, with a path ${feet(garden(P).path)} wide in front`], ['Firewood rack', `${by(RACK.wide, RACK.deep)}, ${feet(RACK.high)} high`], ['Porch columns, middles', `x ${PLACES.map(num).join(', ')}`],
       ...hoseBibs(P).map((h) => [`Hose bib, ${h.id}`, h.at.map(num).join(', ')]),
     ]),

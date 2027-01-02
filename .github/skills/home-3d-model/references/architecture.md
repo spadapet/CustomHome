@@ -100,7 +100,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, masterWindow, closetWindow, frosting, shortShower, shortFront, plainFront, noDormers, wrapWalk, flushPorch, slimEntry, deck, guestSplit, sideDoor,
+- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, masterWindow, closetWindow, frosting, shortShower, shortFront, plainFront, rearEgress, noDormers, wrapWalk, flushPorch, slimEntry, deck, guestSplit, sideDoor,
   undermount. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass
@@ -129,7 +129,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - `basement.js`: everything below the house except its walls, stairs and doors, which are drawn with
   the other floors' in `house.js` and `doors.js`. Groups `f0`, `cap0` and `furn0`; the Basement button shows only those. Joists, ducts and
   ceilings are in `lids`, so they appear only during a walk.
-- `wells.js`: the window wells (`WELLS`, only Bedroom 5's; `slits` in `plan.js` are the high windows above the ground, which have none: `low` cuts them out of the first floor's concrete, where `exterior` draws them, and `basement.js` raises the ceiling at each). `holes` cuts them out of the lawn and the pavers; the
+- `wells.js`: the window wells (`wellsOf(P)`, only Bedroom 5's, on the right or behind the house with `rearEgress`, which also moves the air conditioners and splits the garden; `slits` in `plan.js` are the high windows above the ground, which have none: `low` cuts them out of the first floor's concrete, where `exterior` draws them, and `basement.js` raises the ceiling at each). `holes` cuts them out of the lawn and the pavers; the
   garden starts after the air conditioners (`units(P)`). The grate carries an `unseen` sheet, as its bars are too thin to stand on.
 - `patio.js`: the small table, its chairs and the grill (`furn`), standing on the patio, and the heaters in the ceilings of both porches (`roofLow`).
 - `firewood.js`: the firewood rack and its split logs, also in group `base`. Each log takes the space nearest its middle, so none overlap.

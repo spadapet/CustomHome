@@ -174,6 +174,7 @@ Switches in the panel:
 | `shortShower` | Shorter master bath shower | off |
 | `shortFront` | Shorter office and guest room windows | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
+| `rearEgress` | Basement bedroom window on the back | off |
 | `noDormers` | No dormers | off |
 | `wrapWalk` | Walkway around the front porch | on |
 | `flushPorch` | Front porch level with the front door | off |
@@ -207,6 +208,7 @@ What they do beyond the walls in section 9:
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
 - **`shortFront`** makes the big front windows of the office and the guest room as high as the living room's, from 1.67 to 8 ft: three equal windows side by side with the same grid, and no bar or panes above it. Their width stays, and so does the one that cranks open, beside the front door.
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
+- **`rearEgress`** moves Bedroom 5's window and its well from the garage side to the rear wall: window x 36.7 to 40.8, well x 36 to 41.5. The air conditioners move to the other side of the well, x 42.5 to 45.25 and 47.25 to 50. The garden becomes two beds 4'-9" deep, 4'-8" long beside the dining room and 5'-0" at the corner, with pavers between and in front, 4'-9" wide.
 - **`noDormers`** leaves out the three front gables: the main roof and the garage side's come down to a straight eave across the front, and the walls below are brick, in line with the rest. The windows stay where they are.
 - **`wrapWalk`** carries the left walk around the porch to the front walk, in front of the shrubs. Off, it ends at
   two steps set into the left end of the porch, between the house and the corner column.
@@ -701,6 +703,11 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 34.1 to 36.95 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; cranks open: 1)
 - Out: Second floor, window at x 51.95 to 54.8 in the wall at y 32.25 to 32.83, z 3.6 to 8 (1 unit; fixed)
 
+**`rearEgress` turned on**
+
+- Out: Basement, window at y 3.26 to 7.27 in the wall at x 55.08 to 55.66, z 3.5 to 8 (2 side by side with a white post between; cranks open: 1 and 2)
+- In: Basement, window at x 36.7 to 40.8 in the wall at y 0.33 to 0.91, z 3.5 to 8 (2 side by side with a white post between; cranks open: 1 and 2)
+
 **`slimEntry` turned on**
 
 - Out: First floor, front door at x 13.84 to 19.34 in the wall at y 51.08 to 51.66, z 0 to 8.45 (doors 6'-8" high, arched window above; style drawn)
@@ -960,7 +967,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - **Garden:** one bed along the rear wall, 15'-3" by 6'-6", from 1 ft past the air conditioners to x 56, in line with the corner of the house, with a low limestone
   curb and dark soil. Cucumbers, green beans and snap peas climb cedar trellises at y -1.1 (4.85 ft high); zucchini,
   peppers, basil, carrots and lettuce grow in front.
-- **Window wells:** Bedroom 5's at the right wall, y 2.56 to 7.97, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The three
+- **Window wells:** Bedroom 5's at the right wall, y 2.56 to 7.97 (behind the house with `rearEgress`), 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The three
   high short windows on the left have none: they are in the stone base above the pavers, 10 1/2" tall.
 - **Meters** on the left wall: electric at y 49.4, 3'-6" up; gas at y 45.
 - **Fiber box** for AT&T on the same wall at y 41.2, 8" x 10" and 2 ft up, in front of the gate, with a conduit from underground. What to wire for it is in `docs/page-notes/electrical.md`.

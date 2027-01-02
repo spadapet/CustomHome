@@ -12,7 +12,7 @@ export function lawn(B, P) {
   for (const p of [[DRIVE[0], near], [DRIVE[0], dip], [DRIVE[1], dip], [DRIVE[1], near]]) yard.lineTo(...at(p));
   across.absarc(0, 0, REACH, Math.PI - angle(far), 2 * Math.PI + angle(far));
   const ring = [[0.3, 0.3], [16.4 - P.d, 0.3], [16.4 - P.d, -4.6 + P.dz], [31.7 - P.d, -4.6 + P.dz], [31.7 - P.d, 0.3], [55.7, 0.3], [55.7, 46.7], [32.6, 46.7], [32.6, 51.7], [0.3, 51.7]];
-  for (const r of [ring, ...holes(0.28)]) yard.holes.push(new THREE.Path(r.map(at)));
+  for (const r of [ring, ...holes(P, 0.28)]) yard.holes.push(new THREE.Path(r.map(at)));
   for (const s of [yard, across]) { const g = new THREE.ShapeGeometry(s, 64); g.rotateX(-Math.PI / 2); g.translate(0, GRADE, 0); B.add('ground', 'grass', g); }
 }
 

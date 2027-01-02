@@ -220,32 +220,35 @@ test('The shared master closet has shelves, drawers and long clothes for two, on
 });
 
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {
-  const [{ measure }, { WELLS: wells }, { FLOOR0, GRADE, PAVER, SKIRT }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
-  const { P, rooms, windows: every } = measure(), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
-  assert.equal(windows.length, wells.length);
-  const high = all.filter((w) => !windows.includes(w)), left = P.ext1[0];
-  assert.equal(high.length, 3);
-  for (const { a, b, s, h } of high) {
-    assert.ok(FLOOR0 + s > PAVER + 0.1 && FLOOR0 + h <= SKIRT + 1e-9 && h - s > 0.8, 'not in the stone base, above the pavers');
-    assert.ok(left.low.some((w) => w.a === a && w.b === b && Math.abs(w.s - FLOOR0 - s) < 1e-9 && Math.abs(w.h - FLOOR0 - h) < 1e-9), 'no opening in the concrete outside');
+  const [{ measure }, { wellsOf }, { FLOOR0, GRADE, PAVER, SKIRT }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
+  for (const rearEgress of [false, true]) {
+    const { P, rooms, windows: every } = measure({ rearEgress }), wells = wellsOf(P), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);
+    assert.equal(windows.length, wells.length);
+    const high = all.filter((w) => !windows.includes(w)), left = P.ext1[0];
+    assert.equal(high.length, 3);
+    for (const { a, b, s, h } of high) {
+      assert.ok(FLOOR0 + s > PAVER + 0.1 && FLOOR0 + h <= SKIRT + 1e-9 && h - s > 0.8, 'not in the stone base, above the pavers');
+      assert.ok(left.low.some((w) => w.a === a && w.b === b && Math.abs(w.s - FLOOR0 - s) < 1e-9 && Math.abs(w.h - FLOOR0 - h) < 1e-9), 'no opening in the concrete outside');
+    }
+    for (const [name, count] of [['Rec room', 2], ['Bath 5', 1], ['Bedroom 5', 1], ['Game area', 0]]) assert.equal(rooms.find((room) => room.name === name).windows.length, count, name);
+    assert.equal(wells.length, 1);
+    for (const { a, b, s } of windows) {
+      const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
+      assert.ok(well, `no well around the window at ${a}`);
+      assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
+    }
+    const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells.at(-1);
+    assert.ok(own && well.a < own.a && well.b > own.b && well.side === (rearEgress ? 'E' : 'S'), 'bedroom 5 needs its own way out');
   }
-  for (const [name, count] of [['Rec room', 2], ['Bath 5', 1], ['Bedroom 5', 1], ['Game area', 0]]) assert.equal(rooms.find((room) => room.name === name).windows.length, count, name);
-  assert.equal(wells.length, 1);
-  for (const { a, b, s } of windows) {
-    const well = wells.find((w) => w.sill === s && w.a < a && w.b > b);
-    assert.ok(well, `no well around the window at ${a}`);
-    assert.ok(well.out - 0.35 >= 3 && s * 12 <= 44, 'too tight for a way out');
-  }
-  const [own] = rooms.find(({ name }) => name === 'Bedroom 5').windows, well = wells.at(-1);
-  assert.ok(own && well.a < own.a && well.b > own.b && well.side === 'S', 'bedroom 5 needs its own way out');
 });
 
 test('The air conditioners have room to breathe and stay clear of the way out of the basement', options, async () => {
-  const [{ units, diningWall }, { garden }, { measure }] = await Promise.all(['airconditioners.js', 'garden.js', 'measure.mjs'].map(load));
-  for (const dining of [false, true]) {
-    const { P } = measure({ dining }), ac = units(P), { beds, path } = garden(P);
+  const [{ units, diningWall }, { garden }, { measure }, { wellsOf }] = await Promise.all(['airconditioners.js', 'garden.js', 'measure.mjs', 'wells.js'].map(load));
+  for (const dining of [false, true]) for (const rearEgress of [false, true]) {
+    const { P } = measure({ dining, rearEgress }), ac = units(P), { beds, path } = garden(P);
     assert.ok(ac.wall >= 1 && ac.apart >= 2 && ac.at[0] - diningWall(P) >= 1);
-    assert.ok(beds.length === 1 && beds[0] > 15 && 56 - beds[0] - ac.end >= 1 - 1e-6);
+    assert.ok(56 - beds.at(-1) - ac.end >= 1 - 1e-6);
+    if (rearEgress) { const [{ a, b }] = wellsOf(P); assert.ok(ac.at[0] - b >= 1 && diningWall(P) + beds[0] < a && beds.length === 2, 'something stands on the grate'); } else assert.ok(beds.length === 1 && beds[0] > 15);
     assert.ok(path >= 3, 'the walkway passes in front of the bed');
   }
 });

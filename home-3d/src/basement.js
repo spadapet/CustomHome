@@ -105,13 +105,14 @@ function foosball(B, F, s) {
   });
 }
 
-function bedroom(B, F, { longMud }, o) {
+function bedroom(B, F, { longMud, rearEgress }, o) {
   const { spot } = F;
-  B.section('bedroom 5', [], () => {
+  B.section('bedroom 5', [rearEgress], () => {
     F.bed(40.3, 0.91, FRONT, { w: 5, l: 6.67, cover: 'cream' }); for (const x of [36.85, 43.75]) F.nightstand(x, 0.91, FRONT); F.bench(40.3, 9.25, REAR, 4);
     // A desk and a love seat by the window, with nothing in front of the window, as it is the way out.
     F.sofa(49.6, 8.42, REAR, { w: 4.4, d: 2.75, n: 2, m: 'boucle' }); F.desk(49.6, 0.91, FRONT, 3.67, 1.8); F.deskChair(49.6, 3.46, REAR, 'couch');
-    for (const [y1, y2] of [[3.31, 5.13], [5.4, 7.22]]) F.wovenShade('y', 55.36, y1, y2, FLOOR0 + 7.5);
+    // With the window in the rear wall, the bed's usual spot is in front of it, but the owner's layout has it against the wall across from the door.
+    if (rearEgress) for (const x of [36.77, 38.82]) F.wovenShade('x', 0.63, x, x + 1.91, FLOOR0 + 7.5); else for (const [y1, y2] of [[3.31, 5.13], [5.4, 7.22]]) F.wovenShade('y', 55.36, y1, y2, FLOOR0 + 7.5);
   });
   B.section('bedroom 5 closet', [longMud], () => {
     F.closetCorner(32.41, 21.83, REAR, RIGHT, [4.28, 2.42], { d: WALK_IN, seed: 101 }); F.closet(32.41, 18.79, RIGHT, [[1.24 - 2 * PANEL, 'shoes']], { d: WALK_IN, seed: 102 });

@@ -3,22 +3,25 @@ import { CX, CY } from './builder.js';
 import { BRICK, GRADE, PATIO } from './plan.js';
 import { PAVED, STRIP } from './fence.js';
 import { dice } from './shapes.js';
+import { REAR_WELL } from './wells.js';
 import { diningWall, units } from './airconditioners.js';
 
 // Behind the house: vegetables, and pavers that carry the side walk around them to the back porch steps. One deep bed runs from the air conditioners to the corner of the house.
-const G = 'base', END = 56, OUTER = -9.5, CORNER = 1.5, EDGE = 0.42, FRONT = -6.5, SOIL = GRADE + 0.24;
-// The bed runs from here to `END`, in line with the corner of the house, and out to `FRONT`.
-const startOf = (P) => units(P).end + 1;
+// With the basement bedroom's window behind the house, that bed is smaller, and there is another between the window's well and the dining room.
+const G = 'base', END = 56, OUTER = -9.5, CORNER = 1.5, EDGE = 0.42, SOIL = GRADE + 0.24;
+// The bed at the corner runs from `START` to `END`, in line with the corner of the house, and the one beside the dining room, if any, ends at `NEAR`. `FRONT` is their front edge.
+const layout = (P) => ({ START: units(P).end + 1, ...(P.rearEgress ? { FRONT: -4.75, NEAR: REAR_WELL.a - 0.35 } : { FRONT: -6.5 }) });
 const place = (P) => ({ wall: diningWall(P), face: -4.67 - BRICK + P.dz, steps: PATIO.right }); // side and back of the dining room, and the edge of the patio
-export const garden = (P) => { const { face } = place(P); return { beds: [END - startOf(P)], deep: -FRONT, path: FRONT - OUTER, beside: face - OUTER }; };
+export const garden = (P) => { const { START, NEAR, FRONT } = layout(P), { wall, face } = place(P); return { beds: [...(NEAR ? [NEAR - wall] : []), END - START], deep: -FRONT, path: FRONT - OUTER, beside: face - OUTER }; };
 
 const slab = (B, mat, shape, z1, z2) => { const g = new THREE.ExtrudeGeometry(shape, { depth: z2 - z1, bevelEnabled: false, curveSegments: 16 }); g.rotateX(Math.PI / 2); g.translate(-CX, z2, -CY); B.add(G, mat, g); };
 
 export function gardenPath(B, P) {
-  const START = startOf(P), { wall, face, steps } = place(P), s = new THREE.Shape();
+  const { START, NEAR, FRONT } = layout(P), { wall, face, steps } = place(P), s = new THREE.Shape();
   s.moveTo(END, 0); s.lineTo(PAVED, 0); s.lineTo(PAVED, OUTER); s.lineTo(steps, OUTER); s.lineTo(steps, face);
-  for (const [x, y] of [[wall, face], [wall, 0], [START, 0], [START, FRONT + CORNER]]) s.lineTo(x, y); // to the wall below the air conditioners
-  s.absarc(START + CORNER, FRONT + CORNER, CORNER, Math.PI, Math.PI * 1.5, false);
+  const { a, b, out } = REAR_WELL, e = 0.03; // to the wall below the air conditioners, and around the well
+  for (const [x, y] of [[wall, face], ...(NEAR ? [[wall, FRONT], [NEAR, FRONT], [NEAR, 0], [a - e, 0], [a - e, -out - e], [b + e, -out - e], [b + e, 0], [START, 0], [START, FRONT]] : [[wall, 0], [START, 0], [START, FRONT + CORNER]])]) s.lineTo(x, y);
+  if (!NEAR) s.absarc(START + CORNER, FRONT + CORNER, CORNER, Math.PI, Math.PI * 1.5, false);
   s.lineTo(END - CORNER, FRONT); s.absarc(END - CORNER, FRONT + CORNER, CORNER, -Math.PI / 2, 0, false);
   slab(B, 'walk', s, GRADE - 0.3, GRADE + 0.07);
   // Along the fence, from the corner above around the back yard to the left gate.
@@ -27,19 +30,19 @@ export function gardenPath(B, P) {
 }
 
 export function vegetables(B, P) {
-  const START = startOf(P), r = dice(41), put = (mat, pts) => B.tris(G, mat, pts), mix = (a, b) => a + (b - a) * r();
+  const { START, NEAR, FRONT } = layout(P), { wall } = place(P), r = dice(41), put = (mat, pts) => B.tris(G, mat, pts), mix = (a, b) => a + (b - a) * r();
   // Soil, then a curb of limestone blocks.
-  const inside = (e) => { const s = new THREE.Shape(); s.moveTo(START + e, 0); s.lineTo(END - e, 0); s.lineTo(END - e, FRONT + CORNER); s.absarc(END - CORNER, FRONT + CORNER, CORNER - e, 0, -Math.PI / 2, true); s.absarc(START + CORNER, FRONT + CORNER, CORNER - e, -Math.PI / 2, -Math.PI, true); return s; };
-  slab(B, 'mulch', inside(0.04), GRADE - 0.2, SOIL);
+  const inside = (e) => { const s = new THREE.Shape(); s.moveTo(START + e, 0); s.lineTo(END - e, 0); s.lineTo(END - e, FRONT + CORNER); s.absarc(END - CORNER, FRONT + CORNER, CORNER - e, 0, -Math.PI / 2, true); if (NEAR) s.lineTo(START + e, FRONT + e); else s.absarc(START + CORNER, FRONT + CORNER, CORNER - e, -Math.PI / 2, -Math.PI, true); return s; };
+  slab(B, 'mulch', inside(0.04), GRADE - 0.2, SOIL); if (NEAR) B.box(G, 'mulch', wall, NEAR - 0.04, FRONT + 0.04, 0, GRADE - 0.2, SOIL);
   const block = (pts) => slab(B, 'stone', new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), GRADE - 0.2, GRADE + 0.4), gap = 0.02;
   const curb = (a, b, at) => { const n = Math.round((b - a) / 1.45), w = (b - a) / n; for (let i = 0; i < n; i++) block(at(a + i * w + gap, a + (i + 1) * w - gap)); };
-  curb(START + CORNER, END - CORNER, (a, b) => [[a, FRONT], [b, FRONT], [b, FRONT + EDGE], [a, FRONT + EDGE]]);
-  curb(FRONT + CORNER, 0, (a, b) => [[START, a], [START + EDGE, a], [START + EDGE, b], [START, b]]);
+  for (const [p, q] of NEAR ? [[wall, NEAR], [START, END - CORNER]] : [[START + CORNER, END - CORNER]]) curb(p, q, (a, b) => [[a, FRONT], [b, FRONT], [b, FRONT + EDGE], [a, FRONT + EDGE]]);
+  for (const x of NEAR ? [NEAR - EDGE, START] : [START]) curb(FRONT + (NEAR ? EDGE : CORNER), 0, (a, b) => [[x, a], [x + EDGE, a], [x + EDGE, b], [x, b]]);
   curb(FRONT + CORNER, 0, (a, b) => [[END - EDGE, a], [END, a], [END, b], [END - EDGE, b]]);
-  for (const [x, turn] of [[END - CORNER, 0], [START + CORNER, -Math.PI / 2]]) for (let i = 0; i < 2; i++) { const a = (k) => turn - Math.PI / 2 + ((i + 0.015 + k * 0.97) * Math.PI) / 4, at = (k, q) => [x + Math.cos(a(k)) * q, FRONT + CORNER + Math.sin(a(k)) * q], t = [0, 0.25, 0.5, 0.75, 1]; block([...t.map((k) => at(k, CORNER)), ...t.reverse().map((k) => at(k, CORNER - EDGE))]); }
+  for (const [x, turn] of [[END - CORNER, 0], ...(NEAR ? [] : [[START + CORNER, -Math.PI / 2]])]) for (let i = 0; i < 2; i++) { const a = (k) => turn - Math.PI / 2 + ((i + 0.015 + k * 0.97) * Math.PI) / 4, at = (k, q) => [x + Math.cos(a(k)) * q, FRONT + CORNER + Math.sin(a(k)) * q], t = [0, 0.25, 0.5, 0.75, 1]; block([...t.map((k) => at(k, CORNER)), ...t.reverse().map((k) => at(k, CORNER - EDGE))]); }
   const ball = (mat, x, y, z, R, h, detail = 0) => B.place(G, mat, new THREE.IcosahedronGeometry(1, detail).scale(R, h, R), x, y, z, false);
   const crumb = (x, y, z, R, h) => B.place(G, 'mulch', new THREE.OctahedronGeometry(1).scale(R, h, R).rotateY(x * 9), x, y, z, false);
-  for (let i = 0; i < 260; i++) { const x = mix(START + 0.6, END - 0.65); crumb(x, mix(FRONT + 0.6, -0.1), SOIL, mix(0.03, 0.09), mix(0.02, 0.05)); }
+  const skip = NEAR ? START - NEAR + 1.1 : 0; for (let i = 0; i < (NEAR ? 130 : 260); i++) { const x = mix(NEAR ? wall + 0.15 : START + 0.6, END - 0.65 - skip); crumb(!NEAR || x < NEAR - 0.55 ? x : x + skip, mix(FRONT + 0.6, -0.1), SOIL, mix(0.03, 0.09), mix(0.02, 0.05)); }
 
   // A short stalk is a flat strip.
   const stalk = (p, q, w) => { const f = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, e = [((p[1] - q[1]) / f) * w * 0.5, ((q[0] - p[0]) / f) * w * 0.5, 0], at = (o, k) => o.map((v, i) => v + e[i] * k); put('leafFresh', [at(p, -1), at(p, 1), at(q, 1), at(p, -1), at(q, 1), at(q, -1)]); };
@@ -91,6 +94,13 @@ export function vegetables(B, P) {
     basil(x, y, k) { for (let i = 0; i < 9; i++) { const a = i * 2.4, o = Math.sqrt(i / 9) * 0.32 * k, h = (1.05 - o * 0.8) * k; B.wire(G, 'leafFresh', [x, y, SOIL], [x + Math.cos(a) * o, y + Math.sin(a) * o, SOIL + h], 0.025); for (let j = 0; j < 14; j++) { const w = j * 1.571 + a + (j >> 2) * 0.785, z = h * (0.35 + (j / 13) * 0.65); leaf(j > 9 ? 'leafFresh' : 'leafVine', [x + (Math.cos(a) * o * z) / h, y + (Math.sin(a) * o * z) / h, SOIL + z], [Math.cos(w), Math.sin(w), 0.45], mix(0.18, 0.27), 0.16); } } },
   };
   const row = (kinds, a, b, y, step) => { const n = Math.max(1, Math.round((b - a) / step)); for (let i = 0; i < n; i++) { const [kind, mat] = kinds[i % kinds.length].split(' '); crops[kind](a + ((i + 0.5) * (b - a)) / n + mix(-0.05, 0.05), y + mix(-0.05, 0.05), mix(0.93, 1.06), mat); } };
+  if (NEAR) {
+    // Climbers on a trellis along the wall in each bed, with low crops in front that can be picked from the pavers around them.
+    const near = [wall + 0.3, NEAR - EDGE - 0.15], far = [START + EDGE + 0.15, END - EDGE - 0.2], mid = (near[0] + near[1]) / 2;
+    trellis(...near); climbers.cucumbers(near[0] + 0.1, mid - 0.1); climbers.beans(mid + 0.1, near[1] - 0.1); trellis(...far); climbers.peas(far[0] + 0.1, far[1] - 0.1);
+    row(['pepper apple', 'zucchini', 'pepper lemon'], ...near, -2.45, 1.35); row(['lettuce burgundy', 'lettuce leafFresh', 'basil', 'lettuce leafFresh'], ...near, -3.75, 1);
+    row(['carrot'], ...far, -2.05, 0.42); row(['carrot'], ...far, -2.6, 0.42); row(['basil', 'lettuce leafFresh', 'lettuce burgundy'], ...far, -3.7, 0.95); return;
+  }
   // Three trellises along the wall, picked from stepping stones with lettuce and basil between them, then low crops in reach of the pavers.
   const a = START + EDGE + 0.2, b = END - EDGE - 0.2, w = (b - a - 0.7) / 3; ['cucumbers', 'beans', 'peas'].forEach((kind, i) => { const p = a + i * (w + 0.35); trellis(p, p + w); climbers[kind](p + 0.1, p + w - 0.1); });
   const n = 6, apart = (b - a) / n; for (let i = 0; i < n; i++) {

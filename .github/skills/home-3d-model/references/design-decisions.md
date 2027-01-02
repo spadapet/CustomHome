@@ -10,7 +10,7 @@ anything under "Removed or rejected".
   that is exactly the blueprint: that is "Blueprint", and it equals `defaults()`. Only the built-ins of the mud room are his own (see Mud room). The set replaces the ones of 12.27.26 and 12.18.26,
   the old front elevation and the basement scan. It is not in this repository, and its file name has the address in it, so never copy it here.
 - **What it took over from his comments and from options:** the straight wall behind the pantry, the 78" mud room, the dining room 6" to the left, the walk-through guest closet, the patio level with the pavers, the front steps that stand out, stone around the house,
-  the 53° front gables in stone, the deeper Bedroom 2, the laundry on the rear wall, Bedroom 5's window on the garage side and the library's side window. He had the options and sliders for these removed. Don't bring them back; the only one of that kind he kept is `dining`, one foot deeper, in case he needs it later.
+  the 53° front gables in stone, the deeper Bedroom 2, the laundry on the rear wall, Bedroom 5's window on the garage side and the library's side window. He had the options and sliders for these removed. Don't bring them back unless asked; he kept `dining`, one foot deeper, in case he needs it later, and the owner asked for the one for Bedroom 5's window again (`rearEgress`).
 - It was measured from the vector lines with pdf.js. Walls and most openings are where the plans draw them. Heights, and the widths of
   the windows seen from the street and the sides, are the elevations'.
 - **What the owner asked for that the drawings do not have** became options, off by default, or stays as furniture. An option that made no sense
@@ -32,6 +32,7 @@ anything under "Removed or rejected".
   the right wall, the sewing table in the front corner where the bean bags were. The middle of the room stays open.
 - **Bedroom 5** has a queen bed, desk and love seat (as in the kids' rooms). As drawn, its window is on the garage side, so that the garden can be larger, and its closet
   is 13'-1" x 3'-8", all the way across the front end, with two sliding panels. The closet follows the closet rules below.
+  With **"Basement bedroom window on the back"** (`rearEgress`, off) the window and its well are behind the house instead, where they were before the blueprint set: the owner asked for that option back, in the same place. As then, the air conditioners stand right of the well and the garden is two smaller beds, so nothing covers the grate. The closet and the furniture stay. The bed's usual spot is in front of that window, but the owner's layout has it against the wall across from the door, so the way out is free.
   **Bath 5** has a tub and shower in one, where a shower is drawn, and a high window.
 - **Unfinished:** the owner extended the furnace room's wall all the way across and took out the wall beside
   the furnace, for one large storage room with the furnace at its end. One door, where the plan draws the furnace room's. Epoxy floor, concrete outer walls, open joists, shelves on the long wall.
@@ -104,7 +105,7 @@ anything under "Removed or rejected".
   one bed from the air conditioners to the corner, in line with the side of the house as he asked (it stopped 17" short of it), and 6'-6" deep because he asked for a deeper one. Stepping stones
   in it reach the trellises.
 - **Air conditioners:** two, beside the dining room, where the owner swapped them with the garden, below the kitchen sink window. 15" from the brick and the dining room, 2 ft apart, about 1 ft from the bed,
-  nothing above. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
+  nothing above. With `rearEgress` they are past the window's well, below the pantry window. Size (2'-9" square, 3 ft high) and clearances are typical ones; the installer must confirm them.
 - **Walkway to the back porch:** the side pavers turn the corner, pass the garden
   3 ft wide and end at the patio, as the owner drew it. They take the
   walkway color. The owner took a foot off the yard side to bring the impervious coverage down.

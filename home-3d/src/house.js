@@ -324,7 +324,7 @@ function yard(B, P, wrap, size) {
   const l = wrap ? w : new THREE.Shape(); if (wrap) l.lineTo(e, far); else { l.moveTo(0, side); l.lineTo(e, side); }
   const c = STRIP.inner.left, gate = STRIP.outer.front; l.lineTo(e, gate); l.lineTo(c, gate); l.lineTo(c, 0); l.lineTo(0, 0);
   if (wrap) { l.lineTo(0, near); l.lineTo(a, near); } // back along the porch, in front of the shrubs
-  for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(-0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
+  for (const [side, walk] of [['N', l], ['S', v]]) for (const r of holes(P, -0.02, side)) walk.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
   for (const path of new Set([w, v, l])) { const walk = new THREE.ExtrudeGeometry(path, { depth: 0.37, bevelEnabled: false, curveSegments: 16 }); walk.rotateX(Math.PI / 2); walk.translate(-CX, GRADE + 0.07, -CY); B.add('base', 'walk', walk); }
   // Porch. The plan shows the front steps and the elevations don't, so those are left out of the flat elevations.
   const base = (x1, x2, y2 = 57, y1 = 52) => stonework(B, 'site', x1, x2, y1, y2, GRADE - 0.1, under, true), slab = (x1, x2, y2 = 57.12, y1 = 52) => poured(B, 'site', x1, x2, y1, y2, under, P.porch, CUTS);
@@ -403,11 +403,11 @@ export function createHouse(materials) {
     windowTrims(B, P, o.windowTrim); baseboards(B, P); const swinging = doors(B, P, o);
     B.section('floors', [P.m, P.d, P.dz, P.push, P.mech, P.guestBath, P.longMud], () => floors(B, o, P));
     B.section('stairs', [], () => stairs(B));
-    living(B, P, o); seating(B, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [], () => wells(B));
+    living(B, P, o); seating(B, o); kitchen(B, P, o); rooms(B, P, o); basement(B, P, o); B.section('wells', [P.rearEgress], () => wells(B, P));
     const rolling = garageDoors(B, P, o.garageDoor, o.doors, o.walk); const yardGates = gates(B, o.doors, o.walk); house.moving = o.walk ? [...swinging, ...rolling, ...yardGates] : [];
     if (o.walk) B.section('ceilings', [P.d, P.dz, P.push], () => ceilings(B, P));
     B.section('canned lights 0', [P.d, P.dz, P.longMud], () => cannedLights0(B, P)); B.section('canned lights', [P.longMud, P.split], () => cannedLights1(B, P)); B.section('garage lights', [P.longMud], () => stripLights(B, P)); B.section('canned lights 2', [P.bath2, P.mech, P.steam], () => cannedLights2(B, P)); vehicles(B, P.garage);
-    B.section('lawn', [P.dz], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [o.wrapWalk, !o.wrapWalk && size, P.porch, entryDoor(P).a], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => B.item('rack', () => firewood(B))); B.section('ball locker', [], () => B.item('locker', () => ballLocker(B))); B.section('air conditioners', [], () => airConditioners(B, P)); B.section('generator', [o.generator], () => { if (o.generator) B.item('unit', () => generator(B)); }); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz], () => gardenPath(B, P)); B.section('garden', [], () => vegetables(B, P));
+    B.section('lawn', [P.dz, P.rearEgress], () => lawn(B, P)); B.section('street', [], () => street(B)); B.section('lot line', [], () => lotLine(B)); B.section('yard', [P.rearEgress, o.wrapWalk, !o.wrapWalk && size, P.porch, entryDoor(P).a], () => yard(B, P, o.wrapWalk, size)); B.section('fence', [], () => fence(B)); B.section('cans', [], () => cans(B)); B.section('firewood', [], () => B.item('rack', () => firewood(B))); B.section('ball locker', [], () => B.item('locker', () => ballLocker(B))); B.section('air conditioners', [P.rearEgress], () => airConditioners(B, P)); B.section('generator', [o.generator], () => { if (o.generator) B.item('unit', () => generator(B)); }); B.section('patio', [P.dz], () => patio(B, P)); B.section('garden path', [P.dz, P.rearEgress], () => gardenPath(B, P)); B.section('garden', [P.rearEgress], () => vegetables(B, P));
 
     house.ridge = roof(B, P, o, dormerAngle, maxHeight, rightAngle); if (o.christmas) christmasLights(B, P);
     B.section('porch', [o.roofing, o.siding, size, P.push], () => {

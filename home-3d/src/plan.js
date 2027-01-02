@@ -70,6 +70,7 @@ export const OPTIONS = [
   { id: 'shortShower', level: '2', title: 'Shorter master bath shower', at: [25.6, 10.4, 11.5], from: [19.8, 8.4, 20.5] },
   { id: 'shortFront', level: 'all', title: 'Shorter office and guest room windows', at: [16.5, 51.7, 4], from: [16.5, 78, 5.5] },
   { id: 'plainFront', level: 'all', title: 'No front windows in the loft and mechanical room', at: [44.5, 33, 14.5], from: [44.5, 76, 17] },
+  { id: 'rearEgress', level: 'all', title: 'Basement bedroom window on the back', at: [40.5, -2, -1.5], from: [38.5, -17, 8] },
   { id: 'noDormers', level: 'all', title: 'No dormers', at: [27, 45, 14], from: [36, 98, 22] },
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
@@ -161,8 +162,8 @@ function basement(o, d, dz) {
     at('N', 0.34, 0.33, 51.66, slits),
     at('E', 0.33, 0.34, 17.08 - d, [], { e1: -0.91 }),
     at('N', 16.5 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }), at('E', -4.67 + dz, 16.5 - d, 31.67 - d), at('S', 31.67 - d, -4.67 + dz, 0.91, [], { e1: -0.91 }),
-    at('E', 0.33, 31.09 - d, 55.66, [], { e0: -0.92 }),
-    at('S', 55.66, 0.33, 9, [egress(3.26, 7.27, 2)]), at('W', 9, 45.5, 55.66, [], inner), ...(o.longMud ? [at('S', 46.08, 8.42, UNDER.y + 0.1, [], { ...inner, e1: 0 }), at('S', 46.08, UNDER.y + 0.1, 22.41, [], under), at('W', 22.41, 32, UNDER.x, [], { ...inner, e1: 0 }), at('W', 22.41, UNDER.x, 46.08, [], under)] : [at('S', 46.08, 8.42, 22.41, [], inner), at('W', 22.41, 32, 46.08, [], inner)]), at('S', 32.58, 21.83, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
+    at('E', 0.33, 31.09 - d, 55.66, o.rearEgress ? [egress(36.7, 40.8, 2)] : [], { e0: -0.92 }),
+    at('S', 55.66, 0.33, 9, o.rearEgress ? [] : [egress(3.26, 7.27, 2)]), at('W', 9, 45.5, 55.66, [], inner), ...(o.longMud ? [at('S', 46.08, 8.42, UNDER.y + 0.1, [], { ...inner, e1: 0 }), at('S', 46.08, UNDER.y + 0.1, 22.41, [], under), at('W', 22.41, 32, UNDER.x, [], { ...inner, e1: 0 }), at('W', 22.41, UNDER.x, 46.08, [], under)] : [at('S', 46.08, 8.42, 22.41, [], inner), at('W', 22.41, 32, 46.08, [], inner)]), at('S', 32.58, 21.83, 51.66, [], inner), at('W', 51.66, 0.34, 32.58),
   ], [
     ['y', 32, 32.41, 0.91, 21.83, [door(1.85, 4.51, 'a', 1)]], // in line with the outer wall in front of it
     ...(o.longMud ? [['x', 17.75, 18.17, 32.41, UNDER.x, [bypass(33.7, 38.7)]], ['x', 17.75, 18.17, UNDER.x, 45.5, [], [], UNDER.top]] : [['x', 17.75, 18.17, 32.41, 45.5, [bypass(36.75, 41.75)]]]), // bedroom 5's closet
@@ -331,5 +332,5 @@ export function buildPlan(o) {
   const cellar = { living: under - unfinished - stairwell, unfinished, windows: ext0.flatMap((w) => w.ops).reduce((n, q) => n + q.units, 0) };
 
   const glazed = (walls) => (o.frosting ? walls : unfrosted(walls));
-  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0: glazed(ext0), int0, rooms0, cellar, ext1: glazed(ext1), int1, ext2: glazed(ext2), int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, steam, toCloset, sink, inset, guestBath, split, longMud, garage, rooms1, rooms2, living, windows };
+  return { over, porch: o.flushPorch ? FLUSH : PORCHES, porch0: PORCHES, ext0: glazed(ext0), int0, rooms0, cellar, ext1: glazed(ext1), int1, ext2: glazed(ext2), int2, angled, bay3, bay4, bay5, dz, m, d, push, bath2, mech, steam, toCloset, sink, inset, guestBath, split, longMud, rearEgress: o.rearEgress, garage, rooms1, rooms2, living, windows };
 }

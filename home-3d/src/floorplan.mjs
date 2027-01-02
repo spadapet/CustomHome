@@ -8,7 +8,7 @@ import { parse } from './arrange.js';
 import { inside, outside } from './flooring.js';
 import { FLIGHT0, PORCH_SEATS, turned } from './plan.js';
 import { PLACES, Y as COLUMN } from './columns.js';
-import { WELLS } from './wells.js';
+import { wellsOf } from './wells.js';
 
 export const PLANS = ['floor-plan-basement.svg', 'floor-plan-first.svg', 'floor-plan-second.svg'];
 const S = 24, INK = '#2b3238', LINE = '#707a80', FAINT = '#a9b1b5', GLASS = '#6f93a8', WOOD = 'url(#wood)', TILE = 'url(#tile)', BARE = '#eeeeec', PAPER = '#fff', SOFT = '#f4f2ee', SHELF = '#ebe5da', WATER = '#e3eef2';
@@ -183,7 +183,7 @@ const STAIRS = [
 // Pieces the model builds without a footprint of their own, at the places its code gives them.
 const FIXED = [
   (P, own) => {
-    const well = WELLS[0];
+    const [well] = wellsOf(P);
     return piece(56, well.a, 56 + well.out, well.b, SOFT, 0.1) + [0.9, 1.8, 2.7].map((d) => line(56 + d, well.a, 56 + d, well.b, FAINT)).join('')
       + own('game table/table1', oval(23.1, -1.25, 2.02, 2.02, SHELF)) + own('rec room/table1', piece(7.45, 7.9, 9.35, 11.4, SHELF, 0.15)) + own('rec room/side1', table(14.4, 14.45))
       + own('rec room/foosball1', piece(22.78, 9.85, 26.42, 14.55, SHELF, 0.1) + piece(23.4, 10.3, 25.8, 14.1, PAPER, 0) + [...Array(8)].map((_, i) => line(22.6, 10.64 + i * 0.45, 26.6, 10.64 + i * 0.45, LINE, { 'stroke-width': 0.8 })).join(''))
