@@ -99,7 +99,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, frosting, shortShower, plainFront, noDormers, wrapWalk, flushPorch, slimEntry, deck, guestSplit, sideDoor,
+- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, closetWindow, frosting, shortShower, plainFront, noDormers, wrapWalk, flushPorch, slimEntry, deck, guestSplit, sideDoor,
   undermount. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass

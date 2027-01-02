@@ -179,7 +179,7 @@ test("In the kids' closets dresses hang at 68 inches, the corner rods keep the u
   }
 });
 
-test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, a shelf each for spare bedding, a window over the shirts, and the most room for hangers of the kids' closets", options, async () => {
+test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, a shelf each for spare bedding, room for a window over the shirts, and the most room for hangers of the kids' closets", options, async () => {
   const { measure } = await load('measure.mjs');
   const runs = (name) => measure().rooms.find((room) => room.name === name).notes.filter((n) => n.kind === 'closet');
   const wide = (name, kind) => runs(name).flatMap(({ sections }) => sections).filter(([, k]) => k === kind).reduce((sum, [w]) => sum + w, 0), hers = runs('Bedroom 2 closet');
@@ -187,7 +187,8 @@ test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, a shelf ea
   assert.deepEqual(hers.flatMap(({ sections }) => sections.map(([, kind]) => kind)).sort(), ['double', 'dresses', 'mixed', 'upper']); for (const kind of ['mixed', 'upper']) assert.equal(wide('Bedroom 2 closet', kind), 1.5, 'her two sets of shelves are not the same width');
   const stacks = hers.flatMap(({ stacks = [] }) => stacks); assert.equal(stacks.length, 2); for (const all of stacks) all.slice(1).forEach((z, i) => assert.ok(z - all[i] >= 1, 'the shelves are too tight for a hand'));
   const { bedding, corner, deep } = hers.find((run) => run.corner); assert.ok(bedding && corner[0] - deep > 1.7, 'the pillows and blankets are hard to reach in the corner');
-  const run = hers.find(({ window }) => window), [{ a, b, s }] = measure().rooms.find(({ name }) => name === 'Bedroom 2 closet').windows, start = run.at[1] - run.long / 2 + 0.125;
+  const room = (chosen) => measure(chosen).rooms.find(({ name }) => name === 'Bedroom 2 closet'), lit = room({ closetWindow: true }), [{ a, b, s }] = lit.windows; assert.ok(!room().windows.length && !hers.some(({ window }) => window), 'the window is there without its option');
+  const run = lit.notes.find(({ window }) => window), start = run.at[1] - run.long / 2 + 0.125;
   assert.ok(run.sections[0][1] === 'double' && a > start && b < start + run.sections[0][0], 'the window is not between the panels beside the shirts'); assert.ok(s > run.rods[0] + 0.3, 'the window is behind the shirts');
   const short = (name) => 2 * wide(name, 'double') + wide(name, 'upper'), long = (name) => wide(name, 'dresses');
   for (const n of [3, 4]) for (const rod of [short, long]) assert.ok(rod('Bedroom 2 closet') > rod(`Bedroom ${n} closet`), `${rod.name} clothes: no more rod than bedroom ${n}`);

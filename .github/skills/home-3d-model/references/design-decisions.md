@@ -551,8 +551,8 @@ grids and the tall master bath window.
   He asked for a few more shelves the size of hers, so the lower shirt rod by the door gave way to four, 18" wide, for the pants, five to a shelf, and the shorts. The top one, at 41", is empty: shorts there, right below the shirts, looked wrong to him.
   At first the pajamas had 5" high spaces and the pants filled theirs, and he found them far too tight to get a hand in, so keep these shelves at least a foot apart, with piles of about half that.
   He wants the comforter, the blanket and the pillow each on a shelf of its own, high up in the corner over the dresses, where the least used things go. The pillow lies flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
-  He asked for natural light there and chose a small high window over the shirts on the right wall, 27" x 18", in place of the two shelves there; a full picture window would have cost the upper shirt rod. It is fixed, above everyone's head and not frosted. It is
-  always there, though the architect's drawings don't have it.
+  He asked about natural light there and liked a small high window over the shirts on the right wall, 27" x 18", in place of the two shelves there; a full picture window would have cost the upper shirt rod. It is fixed, above everyone's head and not frosted.
+  He then asked for it as an option and whether it was worth it. The answer was that it is a nice extra, not a need, so `closetWindow` is off by default and the two shelves are there without it.
   He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. No other closet has them.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did

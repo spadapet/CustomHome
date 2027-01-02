@@ -110,7 +110,7 @@ guest room on the first floor. The dining area is a bump-out at the rear.
 | Second floor living area | 2001 sq ft |
 | Finished basement | 1532 sq ft |
 | Unfinished basement | 343 sq ft |
-| Windows on the first floor, second floor and in the basement | 28, 23, 5 |
+| Windows on the first floor, second floor and in the basement | 28, 22, 5 |
 | Hardwood | 3188 sq ft |
 | Bathroom tile | 420 sq ft |
 | Other tile | 181 sq ft |
@@ -168,6 +168,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |
 | `stairWindow` | Lower stair window, across both floors | off |
 | `bathWindow` | Taller master bath window | off |
+| `closetWindow` | High window in Bedroom 2's closet | off |
 | `frosting` | Frosted windows | on |
 | `shortShower` | Shorter master bath shower | off |
 | `plainFront` | No front windows in the loft and mechanical room | off |
@@ -197,6 +198,7 @@ What they do beyond the walls in section 9:
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window taller, with its sill at 1.7 ft instead of 3.75, like the front bedrooms'. The
   glass is frosted up to the top row of panes at either height.
+- **`closetWindow`** adds a small high window to Bedroom 2's closet, over the shirts on the right wall: fixed, 2'-3" by 1'-6", with its sill at 7.1 ft and no grids. It takes the place of the two high shelves there. It is the only window upstairs on that side and is not on the architect's drawings.
 - **`frosting`** is the frosted glass of every bath and closet window. Turned off, all of them are clear, also the powder room's, whichever `powderWindow` is chosen.
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
 - **`plainFront`** leaves out the two front windows beside the right dormer: the loft's at x 34.1 to 36.95 and the mechanical room's at x 51.95 to 54.8. The brick goes on across. With `deck`, the loft keeps its glass door.
@@ -542,7 +544,6 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed; lower two thirds frosted |
 | 2E4 | window | x 45.49 to 48.83 | 3'-4" | 3.16 | 8 | 1 unit; cranks open: 1 |
 | 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.16 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
-| 2S5 | window | y 21.35 to 23.59 | 2'-3" | 7.1 | 8.6 | 1 unit; fixed |
 | 2W6 | window | x 34.1 to 36.95 | 2'-10" | 3.6 | 8 | 1 unit; cranks open: 1; front window |
 | 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed; front window |
 | 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
@@ -580,7 +581,6 @@ doors stand on the garage floor and are measured from the first floor. Units are
   Over each kitchen sink the left one, seen from the sink, is fixed and the right one cranks open.
 - Frames are dark bronze. Front picture windows are three side by side, split at 31% and 69% of the width,
   with a bar across at 6.4 ft. Below the bar only the one nearest the front door cranks open. It is hinged on the side away from the door, so that an open one stands beside the porch chairs and leaves the way to the door free. Those and the outer two of the office's side window are big enough to climb out of.
-- Bedroom 2's closet has a small high fixed window in the right wall, 2'-3" by 1'-6", without grids. It is the only one upstairs on that side and is not on the architect's drawings.
 - The garage has three high fixed windows in its right wall, 6 ft by 2 ft, 7'-11" above its floor, without grids. The long mud room takes the place of the rear one.
 - Outside, every window in the brick gets the chosen window trim, on the front too, and so do the doors on the sides and back. As drawn that is a stone sill. Custom home has stone all around (`surround`). With `windowTrim` at `none` the brick runs right up to the frame. The windows in the front gables have the trim chosen for the dormers, which goes back to the window's frame, or a dark casing where that is `plain`, unless `noDormers` puts them in brick. Inside is white 3 1/2" casing, with a header and cap above and a sill board below. It goes only around the outside of windows that stand side by side.
   Those are separate windows, each with its own shade where there are shades, and a white post, 2" wide, between each two, inside only. The family room's touch the patio door. One white post, 2 1/4" wide, covers the window's frame there, from the floor up, and leaves the door clear. Outside, the trim and sill stop where the two meet.
@@ -646,6 +646,10 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower three quarters frosted)
+
+**`closetWindow` turned on**
+
+- In: Second floor, window at y 21.35 to 23.59 in the wall at x 55.08 to 55.66, z 7.1 to 8.6 (1 unit; fixed)
 
 **`frosting` turned off**
 
@@ -1171,7 +1175,7 @@ The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel
 Every toilet has a paper holder with its roll 26" up, on the wall beside the front of the seat, or on the vanity's side in Baths 2, 3 and 4, where the shower's glass is on the other side. The powder room's hangs on a floor stand instead when its window is tall.
 The powder room's window is on the left wall, and `powderWindow` gives its size and frosting. Tall: 2'-8" wide from y 33.1, sill at 1.67 ft like the living room's. Wide: 4 ft in two halves, y 33.1 to 37.1, sill at 3.6.
 Small, as on the plan: 2'-8", sill at 3.6. The frosting ends at a grid bar: half of a tall window or three of its four rows, two of three rows in the others. `tallFade` has 16 stripes above the lower half that get thinner upward, and `tallRibs` has upright ribs 3/4" wide.
-Every bath and closet window is frosted up to its top row of panes, which stays clear. The high one in Bedroom 2's closet is above everyone's head and is all clear. Bath 2's has its sill at 3.16 ft, the same as Bedroom 2's window in the same wall, and is the same height. The basement bath's short high one has no rows and is frosted all over. All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
+Every bath and closet window is frosted up to its top row of panes, which stays clear. The high one that `closetWindow` adds to Bedroom 2's closet is above everyone's head and is all clear. Bath 2's has its sill at 3.16 ft, the same as Bedroom 2's window in the same wall, and is the same height. The basement bath's short high one has no rows and is frosted all over. All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.
@@ -1187,7 +1191,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
 - The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
-- Bedroom 2's closet, Ada's, holds only what the owner listed, and no shoes. Dresses are in the corner on a rod 39" long at 68", under three shelves as deep as the rest: a thick comforter at 71" and a blanket at 7 ft, each folded in three, and a pillow lying flat at 8 ft. Shirts are on double rods 32" long on the right wall, under a high fixed window, 27" x 18", with its sill at 7.1 ft and no shelves in front of it, and on one high rod 18" long on the front wall beside the door. Under that one are four shelves as wide and deep as those over the drawers: an empty one at 41", then pants at 29" and 16", five pairs on each in piles of three and two, and shorts, two piles of four, at 4". Between the dresses and the longer rods is a stack of five baskets: a deeper one at the bottom, 18" wide, 14" deep and 11" high, for odds and ends, and four low ones, 7" high, for skirts, socks, bras and underwear. Right over them are three shelves for pajamas: pajama pants at 46", pajama shirts at 58" and nightgowns at 71". All these shelves are more than a foot apart, so a hand fits over each pile. The other high shelves are empty. Every drawer and every shelf and rod in use has a dark name plate with light letters, 11 1/2" x 2 1/4": Underwear, Bras, Socks, Skirts, Misc, Pajama pants, Pajama shirts, Nightgowns, Pants (twice), Comforter, Blanket, Pillow, Shirts, Shorts and Dresses.
+- Bedroom 2's closet, Ada's, holds only what the owner listed, and no shoes. Dresses are in the corner on a rod 39" long at 68", under three shelves as deep as the rest: a thick comforter at 71" and a blanket at 7 ft, each folded in three, and a pillow lying flat at 8 ft. Shirts are on double rods 32" long on the right wall, where `closetWindow` puts a high window over them in place of the shelves at 7 and 8 ft, and on one high rod 18" long on the front wall beside the door. Under that one are four shelves as wide and deep as those over the drawers: an empty one at 41", then pants at 29" and 16", five pairs on each in piles of three and two, and shorts, two piles of four, at 4". Between the dresses and the longer rods is a stack of five baskets: a deeper one at the bottom, 18" wide, 14" deep and 11" high, for odds and ends, and four low ones, 7" high, for skirts, socks, bras and underwear. Right over them are three shelves for pajamas: pajama pants at 46", pajama shirts at 58" and nightgowns at 71". All these shelves are more than a foot apart, so a hand fits over each pile. The other high shelves are empty. Every drawer and every shelf and rod in use has a dark name plate with light letters, 11 1/2" x 2 1/4": Underwear, Bras, Socks, Skirts, Misc, Pajama pants, Pajama shirts, Nightgowns, Pants (twice), Comforter, Blanket, Pillow, Shirts, Shorts and Dresses.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, and Bedroom 2's the five above. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
@@ -1462,7 +1466,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" double hanging, 18" 3 shelves for pajamas over 4 low pull-out baskets and a deeper one at the bottom; 16" deep, no shelves over the double rods, under the window |
+| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" double hanging, 18" 3 shelves for pajamas over 4 low pull-out baskets and a deeper one at the bottom; 16" deep |
 | Closet corner, open L shape | 51.84 to 55.08 | 25.54 to 27.84 | 1.1 to 8.98 | rear | shelves 39" along its own wall and 27 1/2" along the next; long hanging for dresses; 16" deep, rod at 68", 3 shelves over it for a comforter, a blanket and a pillow |
 | Closet shelving | 50.09 to 51.84 | 26.39 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 18" high rod over an empty shelf, 2 for pants and 1 for shorts; 16" deep |
 
