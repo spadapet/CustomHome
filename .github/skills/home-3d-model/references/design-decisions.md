@@ -547,9 +547,10 @@ grids and the tall master bath window.
   of pants on shelves, a shelf each for pajama pants, pajama shirts and nightgowns, a shelf for shorts, five drawers (underwear, socks, skirts, bras and odds and ends), two spare blankets, a comforter and two spare pillows high up.
   The dresses are in the corner, as he asked, since she seldom wears them: one rod at 68", 39" long. Shirts are on double rods 32" long and a high rod 18" long by the door,
   because he had found 33" of double rods too little. The five drawers are 18" wide baskets in one stack, the four low ones over a deeper one for the odds and ends, and
-  the three pajama shelves are right over them, the easiest to reach since she uses them daily. The pants, five to a shelf, are on the two over those, so the pajamas took no hanging room.
-  He asked for a few more shelves the size of hers, so the lower shirt rod by the door gave way to four, 18" wide. The shorts are on the second one, at 32": right below the shirts, at 41", they looked wrong to him.
-  The other three are empty and without labels until he says what goes there. He wants each blanket and pillow on a shelf of its own, high up in the corner, where the least used things go, so there are four shelves
+  the three pajama shelves are right over them, the easiest to reach since she uses them daily.
+  He asked for a few more shelves the size of hers, so the lower shirt rod by the door gave way to four, 18" wide, for the pants, five to a shelf, and the shorts. The top one, at 41", is empty: shorts there, right below the shirts, looked wrong to him.
+  At first the pajamas had 5" high spaces and the pants filled theirs, and he found them far too tight to get a hand in, so keep these shelves at least a foot apart, with piles of about half that.
+  He wants each blanket and pillow on a shelf of its own, high up in the corner, where the least used things go, so there are four shelves
   over the dresses instead of three. The comforter is too thick for those and is on the 7 ft shelf over the shirts beside them. The pillows lie flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
   He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. No other closet has them.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
