@@ -37,7 +37,7 @@ import { DESIGNS, OPENING } from './designs.js';
 import { PANEL, placeOf, rowsOf } from './panel.js';
 
 const $ = (s) => document.querySelector(s);
-const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 53, rightDormer: false, rightAngle: 53, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, grid: false, layout: '', lightTest: false, lightRings: false, lit: Object.fromEntries([...LIT_ROOMS.map(([id]) => id), ...Object.keys(LIT_KINDS)].map((id) => [id, true])) };
+const state = { options: defaults(), colors: {}, dormerColors: { walls: {}, gable: {}, left: {}, middle: {} }, level: 'all', view: '3d', dormerAngle: 53, rightDormer: false, rightAngle: 53, maxHeight: 38, floorWidth: 7.5, labels: false, furniture: true, ceilingLights: false, grid: false, layout: '', lightTest: false, lightRings: false, lit: Object.fromEntries([...LIT_ROOMS.map(([id]) => id), ...Object.keys(LIT_KINDS)].map((id) => [id, true])) };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -153,7 +153,7 @@ function dormerPanel() {
 // Everything the panel can change, by section. `settings` keeps it between visits, and each section's Reset button sets it back.
 for (const p of Object.keys(PAINTS)) state.colors[p] = 0;
 const settings = createSettings(state, {
-  view: ['view', 'level', 'labels', 'furniture', 'grid', 'options.doors', 'options.windowsOpen', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight', ...rowsOf('roof').map(placeOf), 'options.rightRoof',
+  view: ['view', 'level', 'labels', 'furniture', 'ceilingLights', 'grid', 'options.doors', 'options.windowsOpen', 'options.appliances'], roof: ['dormerAngle', 'rightDormer', 'rightAngle', 'maxHeight', ...rowsOf('roof').map(placeOf), 'options.rightRoof',
     ...Object.keys(state.options.dormer).map((k) => `options.dormer.${k}`), ...Object.keys(DORMER_COLORS).flatMap((list) => BY_KIND.map((part) => `dormerColors.${part}.${list}`)), 'dormerColors.trim', 'dormerColors.shutters'],
   ...Object.fromEntries(Object.keys(PANEL).filter((k) => k !== 'roof').map((k) => [k, rowsOf(k).map(placeOf)])),
   layout: ['layout'], lighting: ['lightTest', 'lightRings', 'options.christmas', ...Object.keys(state.lit).map((k) => `lit.${k}`)],
@@ -318,6 +318,9 @@ function measure() {
     .map(([name, c]) => `<tr><th scope="row">${name}</th><td>${Math.round(c.area).toLocaleString('en-US')} sq ft</td><td${c.over ? ' class="over"' : ''}>${(c.share * 100).toFixed(1)}%</td><td>${c.limit ? `${c.limit * 100}%` : '\u2013'}</td></tr>`).join('');
 }
 
+// Lights that hang from a ceiling, which get in the way when a floor is seen from above. They are hidden unless asked for, or when the lights themselves are being looked at.
+const HANGING = /^(ceiling lights|hall light|dining light|island light|stair globes)\b/, hung = () => state.ceilingLights || state.lightTest || state.lightRings, shown = (m) => hung() || !HANGING.test(m.name);
+
 function refresh() {
   redraw(); materials.grid.value = +state.grid;
   const g = house.groups, walking = state.view === 'walk', L = walking ? 'all' : state.level, elev = !!VIEWS[state.view];
@@ -326,6 +329,7 @@ function refresh() {
   g.f2.visible = upper; g.cap2.visible = L === '2'; g.furn2.visible = upper && state.furniture;
   g.f1.visible = !cellar; g.cap1.visible = L === '1'; g.furn.visible = !cellar && state.furniture;
   g.f0.visible = !elev; g.cap0.visible = cellar; g.furn0.visible = (cellar || walking) && state.furniture; g.ground.visible = g.site.visible = !cellar;
+  for (const k of ['furn0', 'furn', 'furn2']) for (const m of g[k].children) if (!building && HANGING.test(m.name)) m.visible = hung();
   g.base.visible = !elev && !cellar; g.lids.visible = walking; walk.changed(); if (!walking) opener.changed();
   labels.visible = state.labels && L !== 'all' && !elev;
   if (labels.visible) drawLabels();
@@ -340,7 +344,7 @@ function refresh() {
   const d = elev ? VIEWS[state.view].dir : null;
   sun.position.copy(d ? new THREE.Vector3(d[0] * 0.75 + d[2] * 0.5, 0.75, d[2] * 0.75 - d[0] * 0.5).normalize() : sunDir).multiplyScalar(120);
   scene.background = elev ? PAPER : SKY; scene.fog.near = elev ? 1e5 : walking ? 60 : 190; scene.fog.far = elev ? 1e6 : walking ? 185 : 420; // on foot, the edge of the lawn fades into the sky
-  const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = walking || (lit && L === 'all') || ((lit || state.lightRings) && L === String(i)))); if (lit) { scene.background = lighting.night; marks.visible = false; } materials.xmasGlow.uniforms.night.value = +lit; scene.fog.color.copy(lit ? lighting.night : SKY); $('#title').style.color = lit ? '#fff' : '';
+  const lit = lightRooms(); ['cans0', 'cans', 'cans2'].forEach((k, i) => (g[k].visible = (walking && hung()) || (lit && L === 'all') || ((lit || state.lightRings) && L === String(i)))); if (lit) { scene.background = lighting.night; marks.visible = false; } materials.xmasGlow.uniforms.night.value = +lit; scene.fog.color.copy(lit ? lighting.night : SKY); $('#title').style.color = lit ? '#fff' : '';
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === state.view));
   document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', !walking && b.dataset.level === L));
   document.querySelectorAll('[data-c]').forEach((b) => (b.checked = state.options[b.dataset.c])); $('#c-officeMoved').disabled = !state.options.officeDoor.startsWith('swing'); $('#c-sideDoor').disabled = state.options.longMud;
@@ -429,11 +433,11 @@ async function fill() {
   const pause = () => new Promise((go) => setTimeout(go)); await pause(); programs = buildPrograms(); const ready = [];
   while (building && house.more(8)) await pause();
   await programs; ready.push(...house.fresh());
-  for (let end = 0; building && ready.length;) { if (performance.now() > end) { redraw(); await pause(); end = performance.now() + 8; if (!building) break; } const m = ready.shift(); upload(m); m.visible = true; }
-  for (const m of ready) m.visible = true; finish(); setTimeout(getReady, 300);
+  for (let end = 0; building && ready.length;) { if (performance.now() > end) { redraw(); await pause(); end = performance.now() + 8; if (!building) break; } const m = ready.shift(); upload(m); m.visible = shown(m); }
+  for (const m of ready) m.visible = shown(m); finish(); setTimeout(getReady, 300);
 }
 function finish() {
-  if (!building) return; building = false; house.more(Infinity); for (const m of house.fresh()) m.visible = true;
+  if (!building) return; building = false; house.more(Infinity); for (const m of house.fresh()) m.visible = shown(m);
   refresh(); drawMarks(); measure();
 }
 
@@ -568,7 +572,7 @@ function ui() {
     if (t.id === 'lightTest' || t.id === 'lightRings') { state[t.id] = t.checked; refresh(); }
     if ('light' in t.dataset) { state.lit[t.id] = t.checked; refresh(); }
     if (t.id === 'grid') { state.grid = t.checked; refresh(); }
-    if (t.id === 'furniture') { state.furniture = t.checked; refresh(); }
+    if (t.id === 'furniture' || t.id === 'ceilingLights') { state[t.id] = t.checked; refresh(); }
     settings.save(); showDesign();
   });
   // Styled dropdowns open on an arrow key, so step the choice here. Alt+Down still opens the list.

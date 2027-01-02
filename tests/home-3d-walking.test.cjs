@@ -320,7 +320,7 @@ test('Office doors that open outward stay out of the office and clear the hall l
   const points = (meshes) => meshes.flatMap((m) => { m.updateMatrixWorld(); const p = m.geometry.attributes.position; return Array.from({ length: p.count }, (_, i) => { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); return [v.x + 28, v.z + 26, v.y]; }); });
   for (const officeDoor of ['swingOut', 'swingOutGrid']) {
     house.update({ ...defaults(), officeDoor, walk: true }, 45, 38);
-    const light = []; for (const g of Object.values(house.groups)) g.traverse((m) => { if (m.name === 'foyer: crystal') light.push(...points([m])); });
+    const light = []; for (const g of Object.values(house.groups)) g.traverse((m) => { if (m.name === 'hall light: crystal') light.push(...points([m])); });
     const [x, y] = [0, 1].map((k) => (Math.min(...light.map((p) => p[k])) + Math.max(...light.map((p) => p[k]))) / 2), low = Math.min(...light.map((p) => p[2])), wide = Math.max(...light.map((p) => Math.hypot(p[0] - x, p[1] - y)));
     const near = house.moving.filter(({ at, garage }) => !garage && at[0] > 13 && at[0] < 20 && at[1] > 38 && Math.abs(at[2]) < 4), office = near.find(({ at }) => Math.abs(at[1] - 44.58) < 0.1), entry = near.find(({ at }) => at[1] > 51);
     assert.ok(office?.leaves.length === 2 && entry);
@@ -341,7 +341,7 @@ test('Office doors at the rear wall: the rear one opens 90 degrees along it, the
   const doors = (more) => { house.update({ ...defaults(), officeMoved: true, walk: true, ...more }, 45, 38); return house.moving.find(({ at, garage }) => !garage && Math.abs(at[0] - 13.4) < 0.5 && at[1] > 40 && at[1] < 46 && Math.abs(at[2]) < 4); };
   house.arrange(parse(OPENING.layout));
   for (const [officeDoor, out] of [['swing', 0], ['swingGrid', 0], ['swingOut', 1], ['swingOutGrid', 1]]) {
-    const office = doors({ officeDoor }), light = []; for (const g of Object.values(house.groups)) g.traverse((m) => { if (m.name === 'foyer: crystal') light.push(...points([m])); });
+    const office = doors({ officeDoor }), light = []; for (const g of Object.values(house.groups)) g.traverse((m) => { if (m.name === 'hall light: crystal') light.push(...points([m])); });
     assert.equal(office.leaves.length, 2); assert.ok(Math.abs(office.at[1] - 41.09) < 0.05, `${officeDoor} did not move`);
     const [lx, ly] = [0, 1].map((k) => { const [a, b] = range(light, k); return (a + b) / 2; }), low = range(light, 2)[0], wide = Math.max(...light.map((p) => Math.hypot(p[0] - lx, p[1] - ly)));
     const near = house.furniture.filter((it) => it.id.startsWith('library/')).map((it) => { const list = it.spans.flatMap((s) => { const p = s.mesh.geometry.attributes.position; return Array.from({ length: s.to - s.from }, (_, i) => [p.getX(s.from + i) + 28, p.getZ(s.from + i) + 26]); }); return [it.id, range(list, 0), range(list, 1)]; });
