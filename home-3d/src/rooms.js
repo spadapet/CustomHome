@@ -276,15 +276,21 @@ function second(B, F, P, o) {
     const f = spot(55.06, 29.6, LEFT); f.round('steel', -0.95, 0.95, 0.1, 2.5, 0.05, 4.8, 0.03); f.box('dark', -0.8, 0.8, 2.49, 2.51, 0.5, 0.56); f.box('dark', -0.8, 0.8, 2.49, 2.51, 2.3, 2.34); f.box('steel', -0.75, 0.75, 0.3, 2.3, 4.8, CEIL);
   });
 
+  // The boys' closets are each other's mirror image around the corner at (x, y). Like their sister's they hold only what the owner listed: double rods for shirts, a narrow part for the few long things, three baskets with pajamas over them, and shirts, pants and shorts by the door.
+  const hisCloset = (x, y, side, seed) => {
+    const k = side === RIGHT ? 1 : -1, wide = 5.57, long = 5.07, arm = 2.255, by = 1.75, only = { d: WALK_IN, high: false, tags: true }, parts = [[long - arm - 1.5 - 3 * PANEL, 'long'], [1.5, 'trio']];
+    F.closetCorner(x, y, FRONT, side, [wide - by, arm], { d: WALK_IN, seed: seed + 2, only: true, bedding: true, tags: true }); F.closet(x, y + (arm + long) / 2, side, k > 0 ? parts.reverse() : parts, { ...only, seed, reach: REACH, set: ['charcoal', 'denim', 'couch', 'moss'] });
+    F.closet(x + k * (wide - by / 2), y, FRONT, [[1.5, 'upper']], { ...only, seed: seed + 1, blanket: true });
+  };
   B.section('bedrooms 3 and 4', [], () => {
     // In both, the bed is under the front window with its head at the side wall, and the love seat and desk are along the side walls.
     F.bed(31.98, 49.38, LEFT, { w: 3.17, cover: 'linen', head: 'couch' }); F.nightstand(32, 46.75, LEFT);
     F.desk(19.5, 44.35, RIGHT, 3.67, 1.8); F.deskChair(22.05, 44.35, LEFT, 'moss'); F.sofa(32, 43.2, LEFT, loveSeat);
-    F.closet(17.955, 46, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 71, reach: REACH }); F.closetCorner(13.5, 46, FRONT, RIGHT, [3.33, 2.81], { d: WALK_IN, seed: 76 }); F.closet(13.5, 49.94, RIGHT, [[2.01, 'dresses']], { d: WALK_IN, seed: 72, reach: REACH });
+    hisCloset(13.5, 46, RIGHT, 71);
 
     F.bed(13.07, 49.38, LEFT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(13.09, 46.75, LEFT);
     F.desk(0.92, 43.9, RIGHT, 3.67, 1.8); F.deskChair(3.47, 43.9, LEFT, 'rust'); F.sofa(0.92, 48.2, RIGHT, loveSeat);
-    F.closet(14.635, 40.51, FRONT, [[2, 'folded']], { d: WALK_IN, seed: 73, reach: REACH }); F.closetCorner(19.08, 40.51, FRONT, LEFT, [3.32, 2.87], { d: WALK_IN, seed: 77 }); F.closet(19.08, 44.48, LEFT, [[1.95, 'dresses']], { d: WALK_IN, seed: 74, reach: REACH });
+    hisCloset(19.08, 40.51, LEFT, 74);
     F.closet(10.84, 34.16, RIGHT, [[2.29, 'linens'], [2.29, 'linens']], { d: 0.95, seed: 75 });
   });
 

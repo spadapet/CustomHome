@@ -232,10 +232,12 @@ export function pieces(B, G, base, style) {
     for (const e of [-1, 1]) { const x = u + e * (w / 2 - 0.018); s.box('steel', x - 0.018, x + 0.018, back, v - 0.03, z + h - 0.13, z + h - 0.03); }
     fill(a + 0.03, b - 0.03, back + 0.04, v - 0.04, z + 0.015);
   }
-  function tag(s, name, u, v, top) { // name plate at the top of the space or drawer it names, never under what lies there
-    const i = TAGS.indexOf(name), n = TAGS.length, w = 0.48, h = 0.184; if (i < 0) throw new Error(`No closet label ${name}`);
+  function tag(s, name, u, v, top, w = 0.48) { // name plate at the top of the space or drawer it names, never under what lies there
+    const i = TAGS.indexOf(name), n = TAGS.length, h = 0.184; if (i < 0) throw new Error(`No closet label ${name}`);
     s.box('matteBlack', u - w, u + w, v, v + 0.012, top - h, top); s.pic('tags', u - w, u + w, v + 0.022, top - h, top, [1 - (i + 1) / n, 1 - i / n]);
   }
+  function bedcover(s, m, a, b, d, z, thick, r, puff) { for (const n of [0, 1, 2]) s.soft(m, a, b, 0.05, d - 0.04, z + n * thick, z + n * thick * 1.02 + thick * 1.1, r, puff); } // folded in three
+  const blanket = (s, a, b, d, z) => bedcover(s, 'couch', a, b, d, z, 0.14, 0.075, 0.015);
   function pillow(s, m, u, v, z, w, d, h) { // lying flat, thin at the seam, which is nearer the bottom
     for (const [turn, high] of [[0, 0.64 * h], [Math.PI, 0.36 * h]]) {
       const g = new THREE.PlaneGeometry(2, 2, 16, 16).rotateX(-Math.PI / 2), q = g.attributes.position;
@@ -244,33 +246,37 @@ export function pieces(B, G, base, style) {
     }
   }
   const rodHeights = (sections, reach) => [...new Set(sections.flatMap(([, kind]) => ({ long: [reach ?? ROD], dresses: [reach ?? ROD], double: [reach ?? ROD, SHELF - 0.24], upper: [ROD] })[kind] ?? []))];
-  const STACKS = { mixed: [3.8, 3.8 + (HIGH - 3.8) / 3, HIGH - (HIGH - 3.8) / 3, HIGH], upper: [SHELF - 3.15, SHELF - 2.1, SHELF - 1.05, SHELF] }; // over a foot apart, for a hand over a pile; the last is the shelf above
+  const STACKS = { trio: [0, 1, 2, 3].map((i) => SHELF + (i * (HIGH - SHELF)) / 3), mixed: [3.8, 3.8 + (HIGH - 3.8) / 3, HIGH - (HIGH - 3.8) / 3, HIGH], upper: [SHELF - 3.15, SHELF - 2.1, SHELF - 1.05, SHELF] }; // over a foot apart, for a hand over a pile; the last is the shelf above
   const rodAt = (d) => Math.max(d * 0.52, 0.75); // how far out a rod is, with room for hangers behind it
   // Closet a carpenter can build: painted panels and fixed shelves against the wall, dark rods, no doors or drawers. Each section is [clear width, kind],
-  // with a panel at both ends and between sections. 'narrow' is five baskets 18" wide, and `fill(i, s, r)` says what is in each. 'folded' is shelves above three baskets, 'small' above five low ones, each for one kind of thing, and 'mixed' three shelves for pajamas, above four low ones over a deeper one for odds and ends. 'upper' is one high rod over an empty shelf, two for ten pairs of pants and one for shorts. All with baskets must be as wide as the pull-outs.
-  // With `high` off, the two shelves near the ceiling stay empty. `reach` puts the high rod at that height, with one more shelf over it, and long clothes then hang clear to the floor. `window` leaves out both shelves over the double rods, for a high window there. `tags` puts name plates on the spaces and drawers of 'double', 'mixed' and 'upper': each hangs from the shelf above what it names, or is at the top of the drawer's front.
+  // with a panel at both ends and between sections. 'narrow' is five baskets 18" wide, and `fill(i, s, r)` says what is in each. 'folded' is shelves above three baskets, 'small' above five low ones, each for one kind of thing, and 'mixed' three shelves for pajamas, above four low ones over a deeper one for odds and ends. 'trio' is an empty shelf and two for pajamas above three baskets. 'upper' is one high rod over an empty shelf, two for ten pairs of pants and one for shorts. All with baskets must be as wide as the pull-outs.
+  // With `high` off, the two shelves near the ceiling stay empty. `reach` puts the high rod at that height, with one more shelf over it, and long clothes then hang clear to the floor. With `reach` and no `high`, nothing lies over or under the long clothes. `blanket` puts one over the rod of 'upper'. `window` leaves out both shelves over the double rods, for a high window there. `tags` puts name plates on the spaces and drawers of 'double', 'mixed', 'trio', 'long' and 'upper': each hangs from the shelf above what it names, or is at the top of the drawer's front.
   const level = (m, turn) => (Math.abs(Math.cos(turn)) > 0.5 ? m + 'Across' : m); // the grain of a shelf runs along it
-  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true, reach, window = false, tags = false, m = 'built', fill } = {}) {
-    const lie = level(m, turn), t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, rod = rodAt(d), full = h > HIGH + 1, top = reach ?? ROD, over = top + 0.24; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h, rods: rodHeights(sections, reach), below: reach ? 0 : SHOES, window, stacks: sections.flatMap(([, kind]) => (STACKS[kind] ? [STACKS[kind]] : [])) }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
+  function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true, reach, window = false, blanket: spare = false, tags = false, m = 'built', fill } = {}) {
+    const lie = level(m, turn), t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, rod = rodAt(d), full = h > HIGH + 1, top = reach ?? ROD, over = top + 0.24; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h, rods: rodHeights(sections, reach), below: reach ? 0 : SHOES, window, blanket: spare, stacks: sections.flatMap(([, kind]) => (STACKS[kind] ? [STACKS[kind]] : [])) }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
     s.box(m, a, a + t, 0.005, d, 0, h); s.box(lie, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(lie, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
       const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
       const pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
-      const name = (text, above) => { if (tags) tag(s, text, mid, d - 0.015, above - 0.06); }, pull = (sizes = Array(3).fill(BASKET), under = SHELF, inside = fill, names = []) => { const gap = (under - t * 0.8 - 0.22 - sizes.reduce((n, [, , bh]) => n + bh, 0)) / sizes.length; if (gap < 0.5 / 12 || sizes.some(([bw, bd]) => Math.abs(w - bw) > 1e-6 || d < bd + 0.04)) throw new Error('A pull-out basket does not fit this closet'); let low = 0.22; for (const [i, size] of sizes.entries()) { wireBasket(s, mid, d - 0.04, low, size, inside?.(i, s, r) ?? ((e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); })); if (tags && names[i]) tag(s, names[i], mid, d - 0.015, low + size[2] + 0.016); low += size[2] + gap; } };
+      const name = (text, above) => { if (tags) tag(s, text, mid, d - 0.015, above - 0.06, Math.min(0.48, w / 2 - 0.02)); }, pull = (sizes = Array(3).fill(BASKET), under = SHELF, inside = fill, names = []) => { const gap = (under - t * 0.8 - 0.22 - sizes.reduce((n, [, , bh]) => n + bh, 0)) / sizes.length; if (gap < 0.5 / 12 || sizes.some(([bw, bd]) => Math.abs(w - bw) > 1e-6 || d < bd + 0.04)) throw new Error('A pull-out basket does not fit this closet'); let low = 0.22; for (const [i, size] of sizes.entries()) { wireBasket(s, mid, d - 0.04, low, size, inside?.(i, s, r) ?? ((e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); })); if (tags && names[i]) tag(s, names[i], mid, d - 0.015, low + size[2] + 0.016); low += size[2] + gap; } };
       const one = (i) => (e, g, b1, b2, z) => { for (const k of [0, 1, 2]) folded(s, e + ((g - e) * (k + 0.5)) / 3, (b1 + b2) / 2, z, (g - e) / 3 - 0.05, b2 - b1 - 0.1, 2 + Math.floor(r() * 2), r, [['charcoal', 'cream', 'denim', 'linen', 'moss'][i]]); }; // one kind of thing in each
       s.box(m, q, q + t, 0.005, d, 0, h);
       if (full && !(window && kind === 'double')) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes' && kind !== 'empty' && r() < 0.45) piles(HIGH, 0.7, kind === 'linens'); }
-      if (reach && kind !== 'folded') { shelf(over); piles(over, 0.7); }
-      if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, top, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); if (!reach) { shelf(SHOES); pairs(SHOES); } pairs(0); }
+      if (reach && kind !== 'folded') { shelf(over); if (high) piles(over, 0.7); }
+      if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, top, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); if (!reach) { shelf(SHOES); pairs(SHOES); } if (high || !reach) pairs(0); if (kind === 'long') name('Long clothes', over); }
       if (kind === 'double') { hang(s, p, q, rod, ROD, 2.6, r, set); shelf(SHELF); hang(s, p, q, rod, SHELF - 0.24, 2.4, r, set); name('Shirts', SHELF); if (!window) name('Shirts', HIGH); else if (tags) tag(s, 'Shirts', mid, rod + 0.05, ROD + 0.23); }
-      if (kind === 'upper') { hang(s, p, q, rod, ROD, 2.6, r, set); name('Shirts', HIGH); STACKS.upper.forEach((z, i) => { shelf(z); if (i) name(i > 1 ? 'Pants' : 'Shorts', z); }); for (const e of [-1, 1]) folded(s, mid + e * 0.36, d - 0.64, STACKS.upper[0], 0.66, 1.1, 4, r, e < 0 ? ['denim', 'couch'] : ['moss', 'linen']);
+      if (kind === 'upper') { hang(s, p, q, rod, ROD, 2.6, r, set); name('Shirts', HIGH); if (spare) { blanket(s, p + 0.04, q - 0.04, d, HIGH); name('Blanket', HIGH + 1); } STACKS.upper.forEach((z, i) => { shelf(z); if (i) name(i > 1 ? 'Pants' : 'Shorts', z); }); for (const e of [-1, 1]) folded(s, mid + e * 0.36, d - 0.64, STACKS.upper[0], 0.66, 1.1, 4, r, e < 0 ? ['denim', 'couch'] : ['moss', 'linen']);
         [['charcoal', 'denim', 'denim', 'linen', 'denim'], ['denim', 'charcoal', 'couch', 'moss', 'charcoal']].forEach((pants, i) => pants.forEach((c, j) => { const u = mid + (j < 3 ? -0.36 : 0.36), z = STACKS.upper[i + 1] + (j % 3) * 0.138; s.round(c, u - 0.33, u + 0.33, 0.12, d - 0.12, z, z + 0.133, 0.05); })); }
       if (kind === 'baskets') pull();
       if (kind === 'narrow') { shelf(5.15); shelf(6.08); pull(Array(5).fill(NARROW), 5.15); }
       if (kind === 'mixed') {
         pull([MEDIUM, SMALL, SMALL, SMALL, SMALL], STACKS.mixed[0], (i) => (i ? one(i) : undefined), ['Misc', 'Skirts', 'Socks', 'Bras', 'Underwear']); // from the bottom up: odds and ends, skirts, socks, bras, underwear
         ['denim', 'cream', 'moss'].forEach((c, i) => { const z = STACKS.mixed[i]; shelf(z); for (const e of [-1, 1]) folded(s, mid + e * 0.36, v, z, 0.66, d - 0.3, 3, r, [c]); name(['Pajama pants', 'Pajama shirts', 'Nightgowns'][i], STACKS.mixed[i + 1]); });
+      }
+      if (kind === 'trio') {
+        pull(Array(3).fill(MEDIUM), SHELF, (i) => (i ? one(i + 1) : undefined), ['Misc', 'Socks', 'Underwear']);
+        ['charcoal', 'denim'].forEach((c, i) => { for (const e of [-1, 1]) folded(s, mid + e * 0.36, v, STACKS.trio[i], 0.66, d - 0.3, 3, r, [c]); name(['Pajama pants', 'Pajama shirts'][i], STACKS.trio[i + 1]); }); STACKS.trio.slice(0, 3).forEach((z) => shelf(z));
       }
       if (kind === 'folded' || kind === 'small') { const step = (over - SHELF) / 3; for (let i = 0; i < (reach ? 4 : 3); i++) { shelf(SHELF + i * step); piles(SHELF + i * step, 0.68); } if (kind === 'folded') pull(); else pull(Array(5).fill(SMALL), SHELF, one); }
       if (kind === 'shoes') { pairs(0); for (let z = 0.72; z < HIGH + 0.2; z += 0.7) { if (z < HIGH - 0.3) shelf(z); if (z < HIGH - 0.3) pairs(z); } pairs(HIGH); }
@@ -280,7 +286,7 @@ export function pieces(B, G, base, style) {
     return s;
   }
   // The open corner where two closet runs meet at (x, y): L-shaped shelves, and rods on one wall only, so nothing is shut in behind the next run.
-  // `turn` is the way the wall with the rods faces and `other` the way the other wall does. `arms` is how far the corner goes along each, up to the end panels of the runs beside it. With `only` nothing but the clothes on the rods is drawn, and no coats among the dresses. `bedding` puts a folded comforter, a blanket and a pillow on the three shelves over the rod, one on each.
+  // `turn` is the way the wall with the rods faces and `other` the way the other wall does. `arms` is how far the corner goes along each, up to the end panels of the runs beside it. With `only` nothing but the clothes on the rods is drawn, and no coats among the dresses. `bedding` puts a folded comforter, a blanket and a pillow on the three shelves over a rod at `reach`, one on each, or a comforter and a pillow on the two over the usual ones.
   function closetCorner(x, y, turn, other, [long, side], { d, kind = 'double', h = CEIL - 0.02, seed = 5, set, end = false, high = true, only = false, bedding = false, tags = false, reach, m = 'built' }) {
     const s = spot(x, y, turn), o = spot(x, y, other), r = dice(seed * 131 + 7), t = PANEL, along = (a, b) => Math.sign([0, 1].reduce((n, i) => n + (a.X(1, 0)[i] - a.X(0, 0)[i]) * (b.X(0, 1)[i] - b.X(0, 0)[i]), 0)), k = along(s, o), far = end ? long - t : long;
     B.note('closet', { floor: G, at: s.X(k * d / 2, d / 2), corner: [long, side], sections: [[far, kind]], long, deep: d, high: h, rods: rodHeights([[far, kind]], reach), bedding });
@@ -289,11 +295,11 @@ export function pieces(B, G, base, style) {
     if (end) box(far, long, 0.005, d, 0, h);
     shelf(h, d, t); shelf(HIGH); shelf(HIGH + 1); rod(reach ?? ROD, { long: 4.1, dresses: reach ? 4.7 : 4.85 }[kind] ?? 2.6); if (reach) { shelf(reach + 0.24); if (tags) tag(s, 'Dresses', (k * (d + far)) / 2, d - 0.015, reach + 0.18); }
     if (bedding) {
-      const low = reach + 0.24, fold = (m, z, thick, r, puff) => { for (const n of [0, 1, 2]) s.soft(m, ...between(d + 0.04, far - 0.05), 0.05, d - 0.04, z + n * thick, z + n * thick * 1.02 + thick * 1.1, r, puff); }; // in three
-      fold('linen', low, 0.25, 0.13, 0.03); fold('couch', HIGH, 0.14, 0.075, 0.015); pillow(s, 'cream', k * (far - 1.01), 0.725, HIGH + 1, 2, 1.43, 0.52); // a 20" x 26" one, about 17" x 24" when it is full
-      if (tags) for (const [name, z] of [['Comforter', HIGH - 0.06], ['Blanket', HIGH + 0.94], ['Pillow', h - t]]) tag(s, name, (k * (d + far)) / 2, d - 0.015, z);
+      const low = reach ? reach + 0.24 : HIGH, open = between(d + 0.04, far - 0.05);
+      bedcover(s, 'linen', ...open, d, low, reach ? 0.25 : 0.2, reach ? 0.13 : 0.1, 0.03); if (reach) blanket(s, ...open, d, HIGH); pillow(s, 'cream', k * (far - 1.01), 0.725, HIGH + 1, 2, 1.43, 0.52); // a 20" x 26" one, about 17" x 24" when it is full
+      if (tags) for (const [name, z] of [...(reach ? [['Comforter', HIGH - 0.06], ['Blanket', HIGH + 0.94]] : [['Comforter', HIGH + 0.94]]), ['Pillow', h - t]]) tag(s, name, (k * (d + far)) / 2, d - 0.015, z);
     }
-    if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); }
+    if (kind === 'double') { shelf(SHELF); rod(SHELF - 0.24, 2.4); if (tags) for (const z of [HIGH, SHELF]) tag(s, 'Shirts', (k * (d + far)) / 2, d - 0.015, z - 0.06); }
     if (!only) for (let p = d + 0.35; p < far - 0.3; p += 0.8) shoes(s, k * p, d * 0.52, 0, pick(r, ['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim']));
     if (high && !only) for (let p = 0.75; p < far - 0.45; p += 1.25) pile(p, d * 0.52, HIGH, 1.05, 1);
     return s;

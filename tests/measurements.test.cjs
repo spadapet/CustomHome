@@ -150,11 +150,11 @@ test('Every style of porch chair keeps its pieces and stays clear of the wall, i
   }
 });
 
-test('Every bedroom closet has room to hang dresses', options, async () => {
+test('Every bedroom closet has room to hang dresses, or the few long things of the boys', options, async () => {
   const { measure } = await load('measure.mjs');
   for (const room of measure().rooms.filter(({ name }) => /^(Guest room|Master|Bedroom \d) closet$/.test(name))) {
-    const wide = room.notes.filter(({ kind }) => kind === 'closet').flatMap(({ sections }) => sections).filter(([, kind]) => kind === 'dresses').reduce((sum, [width]) => sum + width, 0);
-    assert.ok(wide * 12 >= (room.name === 'Guest room closet' ? 12 : 18), `${room.name} has only ${wide * 12} inches`); // long clothes are rare there
+    const his = /[34]/.test(room.name), wide = room.notes.filter(({ kind }) => kind === 'closet').flatMap(({ sections }) => sections).filter(([, kind]) => kind === (his ? 'long' : 'dresses')).reduce((sum, [width]) => sum + width, 0);
+    assert.ok(wide * 12 >= (his ? 11 : room.name === 'Guest room closet' ? 12 : 18), `${room.name} has only ${wide * 12} inches`); // long clothes are rare there
   }
 });
 
@@ -168,18 +168,19 @@ test('Both guest closets have two rods for short clothes, a smaller part for lon
   }
 });
 
-test("In the kids' closets dresses hang at 68 inches, the corner rods keep the usual heights, and the baskets have only shelves above", options, async () => {
+test("In the kids' closets long clothes hang at 68 inches, the corner rods keep the usual heights, and the baskets have only shelves above", options, async () => {
   const { measure } = await load('measure.mjs');
   const closets = measure().rooms.filter(({ name }) => /^Bedroom \d closet$/.test(name));
   for (const room of closets) {
     const runs = room.notes.filter(({ kind }) => kind === 'closet'), kinds = runs.flatMap(({ sections }) => sections.map(([, kind]) => kind));
     const heights = (kind) => runs.filter(({ sections }) => sections.some(([, k]) => k === kind)).flatMap(({ rods }) => rods.map((z) => Math.round(z * 24) / 2)).filter((z, i, all) => all.indexOf(z) === i);
-    assert.deepEqual([heights('dresses'), heights('double')], [[68], [81, 38.5]], room.name);
-    assert.ok(kinds.includes(room.name === 'Bedroom 2 closet' ? 'mixed' : 'folded'), room.name);
+    const [long, stack] = { 2: ['dresses', 'mixed'], 5: ['dresses', 'folded'] }[room.name[8]] || ['long', 'trio'];
+    assert.deepEqual([heights(long), heights('double')], [[68], [81, 38.5]], room.name);
+    assert.ok(kinds.includes(stack), room.name);
   }
 });
 
-test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, a shelf each for spare bedding, room for a window over the shirts, and the most room for hangers of the kids' closets", options, async () => {
+test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, a shelf each for spare bedding, and room for a window over the shirts", options, async () => {
   const { measure } = await load('measure.mjs');
   const runs = (name) => measure().rooms.find((room) => room.name === name).notes.filter((n) => n.kind === 'closet');
   const wide = (name, kind) => runs(name).flatMap(({ sections }) => sections).filter(([, k]) => k === kind).reduce((sum, [w]) => sum + w, 0), hers = runs('Bedroom 2 closet');
@@ -190,8 +191,18 @@ test("Bedroom 2's closet has dresses in the corner, narrow pull-outs, a shelf ea
   const room = (chosen) => measure(chosen).rooms.find(({ name }) => name === 'Bedroom 2 closet'), lit = room({ closetWindow: true }), [{ a, b, s }] = lit.windows; assert.ok(!room().windows.length && !hers.some(({ window }) => window), 'the window is there without its option');
   const run = lit.notes.find(({ window }) => window), start = run.at[1] - run.long / 2 + 0.125;
   assert.ok(run.sections[0][1] === 'double' && a > start && b < start + run.sections[0][0], 'the window is not between the panels beside the shirts'); assert.ok(s > run.rods[0] + 0.3, 'the window is behind the shirts');
-  const short = (name) => 2 * wide(name, 'double') + wide(name, 'upper'), long = (name) => wide(name, 'dresses');
-  for (const n of [3, 4]) for (const rod of [short, long]) assert.ok(rod('Bedroom 2 closet') > rod(`Bedroom ${n} closet`), `${rod.name} clothes: no more rod than bedroom ${n}`);
+});
+
+test("The boys' closets have most of their rods for shirts, narrow pull-outs, roomy shelves, high places for spare bedding, and corners open enough to reach into", options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const n of [3, 4]) {
+    const runs = measure().rooms.find(({ name }) => name === `Bedroom ${n} closet`).notes.filter(({ kind }) => kind === 'closet'), sections = runs.flatMap((run) => run.sections), wide = Object.fromEntries(sections.map(([w, kind]) => [kind, w]));
+    assert.deepEqual(sections.map(([, kind]) => kind).sort(), ['double', 'long', 'trio', 'upper']); assert.deepEqual([wide.trio, wide.upper], [1.5, 1.5], 'the shelves and drawers are wider than the owner likes');
+    assert.ok(2 * wide.double + wide.upper > 6 * wide.long, 'the long clothes take too much room');
+    const stacks = runs.flatMap(({ stacks = [] }) => stacks); assert.equal(stacks.length, 2); for (const all of stacks) all.slice(1).forEach((z, i) => assert.ok(z - all[i] >= 1, 'the shelves are too tight for a hand'));
+    const { bedding, corner, deep } = runs.find((run) => run.corner); assert.ok(bedding && runs.some(({ blanket }) => blanket), 'there is no place for the spare bedding');
+    for (const arm of corner) assert.ok((arm - deep) * 12 >= 11, 'the corner is too tight');
+  }
 });
 
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {

@@ -1189,11 +1189,12 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 **Closets:** white panels 1 1/2" thick, fixed shelves up to the ceiling, bronze rods, no backs, drawers or doors.
 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
-- In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
+- In the kids' closets the rod for dresses and other long clothes is at 68" with a shelf at 71", and nothing under it.
 - The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
 - Bedroom 2's closet, Ada's, holds only what the owner listed, and no shoes. Dresses are in the corner on a rod 39" long at 68", under three shelves as deep as the rest: a thick comforter at 71" and a blanket at 7 ft, each folded in three, and a pillow lying flat at 8 ft. Shirts are on double rods 32" long on the right wall, where `closetWindow` puts a high window over them in place of the shelves at 7 and 8 ft, and on one high rod 18" long on the front wall beside the door. Under that one are four shelves as wide and deep as those over the drawers: an empty one at 41", then pants at 29" and 16", five pairs on each in piles of three and two, and shorts, two piles of four, at 4". Between the dresses and the longer rods is a stack of five baskets: a deeper one at the bottom, 18" wide, 14" deep and 11" high, for odds and ends, and four low ones, 7" high, for skirts, socks, bras and underwear. Right over them are three shelves for pajamas: pajama pants at 46", pajama shirts at 58" and nightgowns at 71". All these shelves are more than a foot apart, so a hand fits over each pile. The other high shelves are empty. Every drawer and every shelf and rod in use has a dark name plate with light letters, 11 1/2" x 2 1/4", above what it names: it hangs from the shelf over that space, or is at the top of the drawer's front. With `closetWindow` the one over the upper shirts stands on their rod. They say Underwear, Bras, Socks, Skirts, Misc, Pajama pants, Pajama shirts, Nightgowns, Pants (twice), Comforter, Blanket, Pillow, Shirts (three times), Shorts and Dresses.
+- The closets of Bedrooms 3 and 4, the two boys', are each other's mirror image and follow hers, with more room for shirts and little for long clothes. Shirts are on double rods, 46" long with their corner shelf, on the rear wall, and on one high rod 18" long beside the door. Under that one are the same four shelves as hers: an empty one at 41", pants at 29" and 16", and shorts at 4". On the side wall, past the corner, are 11" of rod at 68" for the few long things, then a stack of three baskets 18" wide, 14" deep and 11" high for underwear, socks and odds and ends, with pajama pants at 41" and pajama shirts at 56" right over them and an empty shelf at 70". High up, a comforter is in the corner at 7 ft with a pillow over it at 8 ft, and a blanket is at 7 ft beside them, over the shirts by the door. The other high shelves are empty. The name plates are as hers: Underwear, Socks, Misc, Pajama pants, Pajama shirts, Pants (twice), Shorts, Shirts (three times), Long clothes, Comforter, Blanket and Pillow.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
-- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, and Bedroom 2's the five above. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
+- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, Bedroom 2's the five above, and Bedrooms 3 and 4 three each, 18" wide. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
@@ -1539,17 +1540,17 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 13.51 to 15.76 | 40.52 to 41.84 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
-| Closet corner, open L shape | 15.76 to 19.07 | 40.52 to 43.38 | 0 to 8.98 | front | shelves 39 3/4" along its own wall and 34 1/2" along the next; double hanging; 16" deep |
-| Closet shelving | 17.63 to 19.07 | 43.38 to 45.58 | 0 to 8.98 | left | in order from the left as you face it: 23 1/2" long hanging for dresses; 16" deep, rod at 68" |
+| Closet corner, open L shape | 15.26 to 19.07 | 40.52 to 42.76 | 0.73 to 8.98 | front | shelves 45 3/4" along its own wall and 27" along the next; double hanging; 16" deep, 2 shelves over it for a comforter and a pillow |
+| Closet shelving | 17.63 to 19.07 | 42.76 to 45.58 | 0 to 8.98 | left | in order from the left as you face it: 11 1/4" long hanging, 18" 3 shelves, 2 for pajamas, over 3 pull-out baskets; 16" deep, rod at 68" |
+| Closet shelving | 13.51 to 15.26 | 40.52 to 41.96 | 0 to 8.98 | front | in order from the left as you face it: 18" high rod over an empty shelf, 2 for pants and 1 for shorts; 16" deep, a blanket over the rod |
 
 **Bedroom 3 closet**
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 16.83 to 19.08 | 46 to 47.33 | 0 to 8.98 | front | in order from the left as you face it: 24" 4 shelves over 3 baskets; 16" deep, rod at 68" |
-| Closet corner, open L shape | 13.51 to 16.83 | 46 to 48.81 | 0 to 8.98 | front | shelves 40" along its own wall and 33 3/4" along the next; double hanging; 16" deep |
-| Closet shelving | 13.51 to 14.95 | 48.81 to 51.07 | 0 to 8.98 | right | in order from the left as you face it: 24" long hanging for dresses; 16" deep, rod at 68" |
+| Closet corner, open L shape | 13.51 to 17.32 | 46 to 48.25 | 0.73 to 8.98 | front | shelves 45 3/4" along its own wall and 27" along the next; double hanging; 16" deep, 2 shelves over it for a comforter and a pillow |
+| Closet shelving | 13.51 to 14.95 | 48.25 to 51.07 | 0 to 8.98 | right | in order from the left as you face it: 18" 3 shelves, 2 for pajamas, over 3 pull-out baskets, 11 1/4" long hanging; 16" deep, rod at 68" |
+| Closet shelving | 17.32 to 19.07 | 46 to 47.45 | 0 to 8.98 | front | in order from the left as you face it: 18" high rod over an empty shelf, 2 for pants and 1 for shorts; 16" deep, a blanket over the rod |
 
 ### Basement
 
