@@ -11,6 +11,15 @@ export const CEIL = 9;
 export const STEAM = { x: [23.67, 27.67], y: [11, 17.5], tub: 14.7, thick: 0.35, door: [12.6, 14.65], seat: 12.6, half: [0.375, 3.5], outlet: 24.3, doorTop: 8, high: CEIL };
 // The same shower 6" shorter, for a wider way to the closet. Its door stays, so the seat's corner beside the door is cut back to the door's edge. `cut` is how far along the seat that goes.
 const SHORT_STEAM = { ...STEAM, y: [11.5, 17.5], seat: 13.1, cut: 0.85 };
+// The showers' glass doors, without the master bath's (`STEAM`). Each is in the plane `face`, which runs along `axis`, hangs at the end `pin` of its doorway and opens toward `out`, into the bath.
+// They clear the toilets by about 2". `rim` is the height of the tub that one stands on; the others have a curb to step over.
+export const showerDoors = ({ bath2 }) => [
+  { id: 'guest shower', floor: 1, axis: 'y', face: GUEST_SHOWER.x - 0.045, door: GUEST_SHOWER.door, pin: 'a', out: 1 },
+  { id: 'bath 2 shower', floor: 2, axis: 'x', face: bath2 - 2.99, door: [50.28, 52.25], pin: 'b', out: -1 },
+  { id: 'bath 3 shower', floor: 2, axis: 'y', face: 25.455, door: [35.5, 37.5], pin: 'a', out: 1 },
+  { id: 'bath 4 shower', floor: 2, axis: 'y', face: 7.43, door: [34.5, 36.5], pin: 'a', out: -1 },
+  { id: 'bath 5 shower', floor: 0, axis: 'x', face: 37.49, door: [2.14, 4.6], pin: 'b', out: -1, rim: 19 / 12 },
+];
 export const GUEST_SHOWER = { x: 23, door: [31.5, 33.85], curb: 0.2, top: 6.9 }; // the glass side of the guest bath's shower: its door, hinged at the rear end, where it clears the vanity and doesn't stand in front of the bath's door
 export const PLATE2 = FLOOR2 + CEIL;
 export const HEEL = 0.51; // how far a roof's face is above the wall's top at the edge of its eaves

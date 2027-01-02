@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, GUEST_SHOWER, officeMoved, powderTall } from './plan.js';
+import { FLOOR2, CEIL, GARAGE_FLOOR, STEAM, BACK, LONG, STUD, GUEST_SHOWER, showerDoors, officeMoved, powderTall } from './plan.js';
 import { counterRow, underLight } from './counter.js';
 import { drum } from './hall.js';
 import { beside, cubbies, wrap } from './mudroom.js';
@@ -7,6 +7,7 @@ import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers.js';
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
+import { sectional } from './seating.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH, SHELF, KID_DESK } from './pieces.js';
 import { steamShower, steamGenerator, layStone } from './steam.js';
@@ -231,7 +232,7 @@ function second(B, F, P, o) {
   B.section('master bedroom', [moved, o.masterWindow], () => {
     F.bed(0.92, 8.87, RIGHT, { w: 5, l: 6.67, cover: 'cream' }); for (const y of [5.07, 12.67]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
     F.television(spot(16.92, 8.4, LEFT), 55);
-    F.sofa(5.2, 21.5, REAR, { w: 6.6, d: 2.8, n: 2, m: 'couch' }); sideTable(F, spot(9.6, 20.6));
+    B.item('sofa', () => B.slim(() => sectional(F, 0.98, 21.44, 8.4, 6.7))); sideTable(F, spot(10.3, 20.6)); // clear of the door across the corner
 
     // The master closet is shared: his things are on the left, on both sides of the door, and hers on the right, with the spare bedding over her dresses. Like the kids' it holds only what the owner listed. Without `masterWindow`, the shirts under the window get a second rod over them.
     const shared = { d: WALK_IN, high: false, tags: true }, corner = { d: WALK_IN, only: true, tags: true }, his = ['charcoal', 'denim', 'cream', 'couch', 'moss', 'linen'], arm = 2.255, rods = 2.865 + moved;
@@ -266,7 +267,7 @@ function second(B, F, P, o) {
   B.section('master bath and bath 2', [o.hardware, push, P.steam], () => {
     F.vanity(17.34, 7.56, RIGHT, 7.1, 1.83, [['drawers', 12], ['sink', 24], ['drawers', 12], ['sink', 24], ['drawers', 12]], { mirrorTop: 7 }); F.closet(17.34, 2.23, RIGHT, [[2.39, 'linens']], { d: 0.95, seed: 78 }); F.toilet(26.2, 0.91, FRONT); F.paperHolder(spot(27.67, 3.2, LEFT), 0); F.mirror(spot(25.96, 7.33, FRONT), 0, 2.2, 0.92, 7.42); // full length, on the toilet room's wall, 3" over the baseboard
     steamShower(B, F, P.steam); tub(B, F, spot(0, STEAM.y[1], REAR), -STEAM.x[0], -17.34);
-    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: ['E'], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5); F.paperHolder(spot(53.75, 15.05 - push, FRONT), 0); // on the vanity's side, like in Baths 3 and 4, because the shower's glass is on the other side
+    F.gavino(55.08, 13.6 - push, LEFT); F.toilet(55.08, 16.5 - push, LEFT); F.shower(50.08, 55.08, bath2 - 3, bath2, { glass: [['E', undefined, undefined, doorOf(P, 'bath 2')]], tiled: ['N', 'S', 'W'], head: [55.08, bath2 - 1.5, LEFT], bottles: [53.2, bath2, REAR] }); F.towelHook(spot(50.08, 16.4 - push, RIGHT), 0, 5); F.paperHolder(spot(53.75, 15.05 - push, FRONT), 0); // on the vanity's side, like in Baths 3 and 4, because the shower's glass is on the other side
   });
 
   // The counter and machines stand along the rear wall. `r` turns a span of the house into one along that wall.
@@ -302,11 +303,12 @@ function second(B, F, P, o) {
 
   B.section('front shades and baths 3 and 4', [P.bay3, P.bay4, o.hardware], () => {
     for (const [a, b] of [P.bay3, P.bay4]) for (const k of [-1, 0]) F.wovenShade('x', 51.36, (a + b) / 2 + k * 2.96 + (k ? 0.05 : 0.135), (a + b) / 2 + (k + 1) * 2.96 - (k ? 0.135 : 0.05), up + 8);
-    F.shower(22.5, 25.5, 32.66, 37.66, { glass: ['S'], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5); F.paperHolder(spot(28.95, 33.99, LEFT), 0);
-    F.shower(7.42, 10.42, 31.66, 36.66, { glass: ['N'], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5); F.paperHolder(spot(4.14, 32.99, RIGHT), 0);
+    F.shower(22.5, 25.5, 32.66, 37.66, { glass: [['S', undefined, undefined, doorOf(P, 'bath 3')]], tiled: ['N', 'E', 'W'], head: [24, 32.66, FRONT] }); F.toilet(27.2, 32.66, FRONT); F.gavino(30.4, 32.66, FRONT); F.towelHook(spot(27.1, 37.66, REAR), 0, 5); F.paperHolder(spot(28.95, 33.99, LEFT), 0);
+    F.shower(7.42, 10.42, 31.66, 36.66, { glass: [['N', undefined, undefined, doorOf(P, 'bath 4')]], tiled: ['S', 'E', 'W'], head: [8.92, 31.66, FRONT] }); F.toilet(6.2, 31.66, FRONT); F.gavino(2.69, 31.66, FRONT); F.towelHook(spot(5.6, 36.66, REAR), 0, 5); F.paperHolder(spot(4.14, 32.99, RIGHT), 0);
   });
 }
 
+const doorOf = (P, bath) => showerDoors(P).find((d) => d.id === `${bath} shower`).door;
 const sideTable = (F, s) => F.item('side', () => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); })());
 const coffeeTable = (F, s) => F.item('table', () => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); });
 // Built-in tub in a tiled alcove. `u1` is the end where the steam shower's half wall stands. The tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet.

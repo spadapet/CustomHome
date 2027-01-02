@@ -10,7 +10,7 @@ export const SEATING = {
 };
 export const SEATING_VIEW = { id: 'seating', level: '1', at: [9.6, 11.2, 1], from: [15.6, 19.6, 8.2] };
 
-const G = 'furn', M = 'couch', { FRONT, REAR, LEFT } = FACING, c = HEARTH;
+const G = 'furn', M = 'couch', { FRONT, REAR, RIGHT, LEFT } = FACING, c = HEARTH;
 const BACK = 15.08, TIP = BACK - 7.66; // the back of every couch, where the owner moved the first one, and how far its short side reaches toward the fire
 const DEEP = 3.66, ARM = 0.62, BK = 0.42, LOW = 0.26, SEAT = 1.02, TOP = 1.56;
 
@@ -37,6 +37,10 @@ function corner(F, y0, y1, sides, tip, seats) {
   part(F.spot(BACK, 0, LEFT), y0, [...(ends[0] === 'corner' ? [turn] : []), ...row(seats, room / seats), ...(ends[1] === 'corner' ? [turn] : [])], ends);
   const long = BACK - DEEP - tip - ARM, n = long > 2.9 ? 2 : 1, over = [DEEP - BK, 'cushions'];
   if (sides.includes('rear')) part(F.spot(0, y0, FRONT), tip, [...row(n, long / n), over], ['arm', 'corner']); if (sides.includes('front')) part(F.spot(0, y1, REAR), -BACK, [over, ...row(n, long / n)], ['corner', 'arm']);
+}
+// An L in the corner of a left and a front wall, `left` and `front`: `long` along the front one, with two seats, and `side` along the left one, with a wide seat.
+export function sectional(F, left, front, long, side, deep = 3.2) {
+  const turn = deep - BK; part(F.spot(left, 0, RIGHT), -front, [[turn, 'corner'], [side - deep - ARM]], ['corner', 'arm'], deep); part(F.spot(0, front, REAR), -left - long, [...row(2, (long - deep - ARM) / 2), [turn, 'cushions']], ['arm', 'corner'], deep);
 }
 const straight = (F, x, y, turn, seats, deep) => part(F.spot(x, y, turn), -ARM - seats.reduce((n, [w]) => n + w, 0) / 2, seats, ['arm', 'arm'], deep);
 

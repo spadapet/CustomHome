@@ -505,6 +505,28 @@ test("The guest shower's glass door closes its doorway and opens clear of the va
   }
 });
 
+test('Every shower has a glass door that swings clear of everything in its bath, and the ones with a curb can be walked into', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { opening }, { openDoor }, { showerDoors, FLOOR0, FLOOR2 }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('designs.js'), load('doors.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({}, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), ray = new THREE.Raycaster();
+  for (const chosen of [defaults(), opening(defaults())]) {
+    house.update({ ...chosen, walk: true }, 45, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); const solid = new Solid(); solid.build(house.groups);
+    const baths = new Set(showerDoors(house.plan).map((d) => d.floor)); assert.deepEqual([...baths].sort(), [0, 1, 2]); assert.equal(showerDoors(house.plan).length, 5, 'and the steam shower makes six');
+    for (const { id, floor, axis, face, door: [a, b], pin, out, rim } of showerDoors(house.plan)) {
+      const base = [FLOOR0, 0, FLOOR2][floor], door = house.moving.find((d) => d.name === `door ${floor}-${id}`), at = (along, off) => (axis === 'y' ? [face + off, along] : [along, face + off]); assert.ok(door, id);
+      const box = new THREE.Box3(); openDoor(door, 0); for (const m of door.leaves[0].meshes) box.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix)); const span = axis === 'y' ? [box.min.z + 26, box.max.z + 26] : [box.min.x + 28, box.max.x + 28];
+      assert.ok(span[0] < a + 0.03 && span[1] > b - 0.03, `${id} leaves a gap`);
+      const hung = pin === 'a' ? a : b, way = pin === 'a' ? 1 : -1, wide = b - a, stays = [house.groups.furn0, house.groups.furn, house.groups.furn2].flatMap((g) => g.children).filter((m) => !/^door|: glow/.test(m.name));
+      for (let t = 0.1; t <= 1; t += 0.1) for (const thick of [-0.19, 0.19]) for (const z of [rim ? rim + 0.1 : 0.3, 1.5, 2.6, 3, 3.8, 5, 6.6]) { // the leaf with its handles, from near its hinges to its free end
+        const q = (t * Math.PI) / 2, run = [Math.cos(q) * way, Math.sin(q) * out], side = [-run[1], run[0]], from = 0.35, p = at(hung + run[0] * from + side[0] * thick, run[1] * from + side[1] * thick), d = at(run[0], run[1]).map((v, i) => v - at(0, 0)[i]);
+        if (z < 2.8 || z > 3.95) { if (thick < 0) continue; p[0] -= (at(side[0], side[1])[0] - at(0, 0)[0]) * thick; p[1] -= (at(side[0], side[1])[1] - at(0, 0)[1]) * thick; }
+        ray.set(new THREE.Vector3(p[0] - 28, base + z, p[1] - 26), new THREE.Vector3(d[0], 0, d[1]).normalize()); ray.far = wide - from; const [h] = ray.intersectObjects(stays); assert.ok(!h, `${id} hits ${h?.object.name} at ${t.toFixed(1)} open, ${z} ft up`);
+      }
+      if (!rim) for (let off = 1.3; off > -1.2; off -= 0.1) { const [x, y] = at((a + b) / 2, off * out); assert.ok(solid.free(x, y, solid.floor(x, y, base)), `the way into the ${id} is blocked at ${off.toFixed(1)}`); }
+    }
+  }
+});
+
 test('The shorter master shower leaves its own door free and centers the closet door in the wider way', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);

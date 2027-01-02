@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CX, CY } from './builder.js';
-import { FLOOR2, STEAM, GUEST_SHOWER } from './plan.js';
+import { FLOOR0, FLOOR2, STEAM, GUEST_SHOWER } from './plan.js';
 import { FACING } from './pieces.js';
 
 const { REAR, LEFT } = FACING, [X1, X2] = STEAM.x, [D1, D2] = STEAM.door, [HALF, CAP] = STEAM.half, POST = 0.1;
@@ -66,16 +66,15 @@ const SEATED = [2.9, 5.9]; // bottom and top of the seat shower's bar
 // Its glass door, hung on the post at the end of the half wall beside the tub. It opens out into the bath. Dark seals close the gaps around the glass on all four sides.
 export const STEAM_DOOR = { a: D1, b: D2, s: 0 }, STEAM_AT = [X1, (D1 + D2) / 2];
 export const steamDoor = (B, open) => glassDoor(B, 'f2', { x: X1 + 0.012, pin: D2, free: D1, out: -1, z: FLOOR2, curb: CURB, top: OVER, sealed: true }, open);
-// The guest bath's, without the seals.
-export const GUEST_DOOR = { a: GUEST_SHOWER.door[0], b: GUEST_SHOWER.door[1], s: 0 }, GUEST_AT = [GUEST_SHOWER.x, (GUEST_DOOR.a + GUEST_DOOR.b) / 2];
-export const guestShowerDoor = (B, open) => glassDoor(B, 'furn', { x: GUEST_SHOWER.x - 0.045, pin: GUEST_DOOR.a, free: GUEST_DOOR.b, out: 1, z: 0, curb: GUEST_SHOWER.curb, top: GUEST_SHOWER.top }, open);
-// A glass door in the plane x, hung at `pin` and opening toward `out`, with a handle on both faces.
-function glassDoor(B, G, { x, pin, free, out, z, curb, top: over, sealed }, open) {
-  const low = z + curb + 0.03, top = z + over - 0.03, w = Math.abs(pin - free), way = Math.sign(pin - free), box = (m, a, b, p, q, z1, z2) => B.box(G, m, x + a, x + b, ...[free + way * p, free + way * q].sort((i, j) => i - j), z1, z2); // p and q are feet from the free edge
-  B.hang([x, pin], [0, -way], [out, 0], 90, open, () => {
+// One of `showerDoors` in `plan.js`, without the seals.
+export const showerDoor = (B, { floor, axis, face, door: [a, b], pin, out, rim }, open) => glassDoor(B, ['furn0', 'furn', 'furn2'][floor], { axis, x: face, pin: pin === 'a' ? a : b, free: pin === 'a' ? b : a, out, z: [FLOOR0, 0, FLOOR2][floor], curb: rim ?? GUEST_SHOWER.curb, top: GUEST_SHOWER.top }, open);
+// A glass door in the plane x, or y when it runs along the `axis` x, hung at `pin` and opening toward `out`, with a handle on both faces.
+function glassDoor(B, G, { axis = 'y', x, pin, free, out, z, curb, top: over, sealed }, open) {
+  const low = z + curb + 0.03, top = z + over - 0.03, w = Math.abs(pin - free), way = Math.sign(pin - free), turned = (across, along) => (axis === 'y' ? [...across, ...along] : [...along, ...across]), box = (m, a, b, p, q, z1, z2) => B.box(G, m, ...turned([x + a, x + b], [free + way * p, free + way * q].sort((i, j) => i - j)), z1, z2); // p and q are feet from the free edge
+  B.hang(turned([x], [pin]), turned([0], [-way]), turned([out], [0]), 90, open, () => {
     box('showerGlass', 0, 0.035, 0.02, w - 0.02, low, top);
     if (sealed) for (const [a, b, s, t] of [[0, 0.03, z + curb, z + over], [w - 0.03, w, z + curb, z + over], [0.03, w - 0.03, z + curb, low + 0.01], [0.03, w - 0.03, top - 0.01, z + over]]) box('dark', -0.006, 0.041, a, b, s, t);
-    for (const h of [z + 1.1, z + (over + 0.6) / 2, z + over - 1.1]) { box('bronze', -0.025, 0.06, w - 0.22, w - 0.01, h - 0.15, h + 0.15); B.cyl(G, 'bronze', x, pin - way * 0.005, h - 0.15, h + 0.15, 0.025, 0.025, 10); }
+    for (const h of [z + curb + 0.9, z + (over + curb + 0.4) / 2, z + over - 1.1]) { box('bronze', -0.025, 0.06, w - 0.22, w - 0.01, h - 0.15, h + 0.15); B.cyl(G, 'bronze', ...turned([x], [pin - way * 0.005]), h - 0.15, h + 0.15, 0.025, 0.025, 10); }
     const y = 0.22; for (const [n, k] of [[0, -1], [0.035, 1]]) { const span = (p, q) => [n + k * p, n + k * q].sort((i, j) => i - j); box('bronze', ...span(0.14, 0.19), y - 0.03, y + 0.03, z + 2.9, z + 3.9); for (const h of [z + 3, z + 3.8]) box('bronze', ...span(0, 0.14), y - 0.025, y + 0.025, h - 0.025, h + 0.025); }
   });
 }

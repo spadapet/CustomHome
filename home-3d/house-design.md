@@ -1152,7 +1152,7 @@ room, back porch and kitchen. The eight shrubs in front of the porch have small 
 right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55), behind the dining room (17.5, -5.5) and behind the kitchen (38.7, -0.55). Two are on the front of the porch's base, 1 ft above the ground, on both sides of the steps at x 11.5 and 21.66. All of them should be on one switch inside with a timer, and GFCI protected.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
-(28.45, 27.3), and one in the master bedroom at (9.6, 20.6), beside its sofa. Each is 1.6 ft across and 2 ft high.
+(28.45, 27.3), and one in the master bedroom at (10.3, 20.6), beside its couch. Each is 1.6 ft across and 2 ft high.
 
 ## 16. Bathrooms, laundry and closets
 
@@ -1186,8 +1186,8 @@ right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55),
 
 **Other baths:** the powder room and Baths 2, 3 and 4 have the same 36" vanity with its sink in the middle, a mirror in brass and two wall lamps. The
 guest bath and Bath 5 have vanities made of standard cabinets. The guest bath's shower has a built-in bench across its whole rear end, tiled with a stone top, 3'-0" x 12" and 18" high. The handle and a hand shower on a slide bar are on the left wall beside it. The niche for the bottles is further along that wall, at y 32. The shower head is alone on the front wall, across from the bench. A clear glass door 28" wide and 6'-9" high, with bronze hinges and a handle on both faces, is in its glass at y 31.5 to 33.85, hinged at the rear end and opening out into the bath, over a curb 2 1/2" high. Every shower has a niche set into an inside wall, 12" wide, 13" high and 3 1/2" deep, from 3.9 to 5 ft up and lined with stone, with body wash, shampoo and conditioner in pump bottles, and a loofah on a hook under it. Every vanity has drawers and a trash can inside a sink door. Walk-in showers
-upstairs are 3 by 5 ft with one glass side; the basement bath has a tub and shower in one instead, across its front end, x 0.92 to 7.1 and y 37.38 to 40.05: a standard white 60" x 32" x 19" alcove tub against
-the right wall, with the drain, spout, handle at 3.2 ft, shower head and hand shower at that end, and a tiled ledge with a stone top in the 14" left over at the other end. A fixed glass panel 30" long stands on the rim from the right wall, up to 6.9 ft; the rest is open to climb in. Its niche is in the long wall behind the tub, at x 5.2.
+upstairs are 3 by 5 ft with one glass side, and each has a glass door like the guest bath's in it, about 24" wide, at the end away from the shower head, opening out into the bath. The basement bath has a tub and shower in one instead, across its front end, x 0.92 to 7.1 and y 37.38 to 40.05: a standard white 60" x 32" x 19" alcove tub against
+the right wall, with the drain, spout, handle at 3.2 ft, shower head and hand shower at that end, and a tiled ledge with a stone top in the 14" left over at the other end. A fixed glass panel 30" long stands on the rim from the right wall, up to 6.9 ft; beside it is a 29 1/2" glass door that opens out, and a fixed piece over the ledge closes the rest. Its niche is in the long wall behind the tub, at x 5.2.
 The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel hook each, 5 ft up, with a bath towel. No towel bars anywhere.
 Every toilet has a paper holder with its roll 26" up, on the wall beside the front of the seat, or on the vanity's side in Baths 2, 3 and 4, where the shower's glass is on the other side. The powder room's hangs on a floor stand instead when its window is tall.
 The powder room's window is on the left wall, and `powderWindow` gives its size and frosting. Tall: 2'-8" wide from y 33.1, sill at 1.67 ft like the living room's. Wide: 4 ft in two halves, y 33.1 to 37.1, sill at 3.6.
@@ -1389,8 +1389,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 0.98 to 2.38 | 4.17 to 5.97 | 0 to 3.38 | right |  |
 | Nightstand | 0.98 to 2.38 | 11.77 to 13.57 | 0 to 3.38 | right |  |
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
-| Love seat | 1.88 to 8.52 | 18.67 to 21.5 | 0 to 2.83 | rear | 6'-7" x 2'-9 1/2", 2 seats, mushroom |
-| Side table with a lamp | 8.8 to 10.4 | 19.8 to 21.4 | 0 to 3.22 | front |  |
+| Sectional couch, its side along the left wall, mushroom | 0.98 to 4.18 | 14.72 to 21.44 | 0 to 2.87 | right |  |
+| Sectional couch, its long part along the front wall, mushroom | 0.98 to 9.4 | 18.24 to 21.44 | 0 to 2.87 | rear |  |
+| Side table with a lamp | 9.5 to 11.1 | 19.8 to 21.4 | 0 to 3.22 | front |  |
 | Two-tier ceiling light | 7.52 to 10.28 | 9.82 to 12.58 | 7.5 to 8.63 | front |  |
 
 **Master bath**
@@ -1477,7 +1478,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Vanity, Altair Gavino 36" | 53.16 to 55.08 | 11.1 to 14.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Toilet | 52.88 to 55.06 | 14.74 to 16.26 | 0 to 2.56 | left |  |
-| Shower | 50.08 to 55.08 | 17.56 to 20.86 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07; bottle niche at 53.2, 20.57 |
+| Shower | 50.08 to 55.08 | 17.56 to 20.86 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear (with a door at 50.28 to 52.25); tile: left, right, front; head at 55.08, 19.07; bottle niche at 53.2, 20.57 |
 | Towel hook | 50.08 to 50.3 | 15.05 to 15.75 | 2.54 to 5.08 | right | 5'-0" up |
 | Toilet paper holder | 53.42 to 54.01 | 14.05 to 14.51 | 1.77 to 2.36 | front | 26" up |
 
@@ -1532,7 +1533,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 22.5 to 25.51 | 32.36 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
+| Shower | 22.5 to 25.51 | 32.36 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (with a door at 35.5 to 37.5); tile: left, rear, front; head at 24, 32.66 |
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1542,7 +1543,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 7.41 to 10.42 | 31.36 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
+| Shower | 7.41 to 10.42 | 31.36 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left (with a door at 34.5 to 36.5); tile: right, rear, front; head at 8.92, 31.66 |
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1629,7 +1630,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Toilet | 1.64 to 3.16 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity | 3.93 to 7.11 | 31.67 to 33.53 | 0 to 7.18 | front | 3'-1 1/2" x 1'-9"; in order from the left as you face it: 24" sink, 12" drawers |
-| Tub and shower in one | 0.92 to 7.1 | 37.37 to 40.35 | 0 to 9 |  | 6'-2" x 2'-8"; tub 60" x 32" x 19" at the end with the head, then a ledge 14 1/4" long; glass: 30" on the tub's rim from the head's wall; tile: left, right, front; head at 7.1, 38.72; bottle niche at 5.2, 40.05 |
+| Tub and shower in one | 0.92 to 7.1 | 37.37 to 40.35 | 0 to 9 |  | 6'-2" x 2'-8"; tub 60" x 32" x 19" at the end with the head, then a ledge 14 1/4" long; glass: 30" on the tub's rim from the head's wall, then a door 29 1/2" wide, and more over the ledge; tile: left, right, front; head at 7.1, 38.72; bottle niche at 5.2, 40.05 |
 | Towel hook | 0.92 to 1.14 | 34.95 to 35.65 | 2.54 to 5.08 | right | 5'-0" up |
 | Toilet paper holder | 0.92 to 1.38 | 33.54 to 34.13 | 1.77 to 2.36 | right | 26" up |
 

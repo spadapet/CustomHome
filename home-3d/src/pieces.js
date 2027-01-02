@@ -426,8 +426,8 @@ export function pieces(B, G, base, style) {
     const z = 2.15, [a, b] = [s.X(0, 0), s.X(-1, 0)]; s.beam('bronze', [0, 0.03, z], [0, 0.05, z], 0.24); s.beam('bronze', [0, 0.03, z], [0, 0.52, z], 0.13); s.rod('bronze', 0, 0.46, z - 0.12, z, 0.05); s.rod('bronze', 0, 0.44, z + 0.06, z + 0.13, 0.02);
     B.use({ kind: 'sink', at: s.X(0, 0.46), z: s.up(z - 0.12), low: s.up(0.35), out: [b[0] - a[0], b[1] - a[1]] });
   }
-  // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to, door], where `door` is the [from, to] of an opening for a door, which `doors.js` hangs. `seat` is a built-in bench, [x1, x2, y1, y2], tiled with a stone top, 18" high. `controls` is where the hand shower is when it isn't beside the head, with the handle to its right, and `bottles` where the niche for them is when that isn't beside the head. `tub` is how far a glass panel reaches from the head's wall along the rim of a tub under the shower, which takes the place of the floor and the other glass.
-  function shower(x1, x2, y1, y2, { glass = [], tiled, head, seat, controls, bottles, tub }) {
+  // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to, door], where `door` is the [from, to] of an opening for a door, which `doors.js` hangs. `seat` is a built-in bench, [x1, x2, y1, y2], tiled with a stone top, 18" high. `controls` is where the hand shower is when it isn't beside the head, with the handle to its right, and `bottles` where the niche for them is when that isn't beside the head. `tub` is how far a glass panel reaches from the head's wall along the rim of a tub under the shower, which takes the place of the floor and the other glass, and `door` the doorway after it, both measured from there.
+  function shower(x1, x2, y1, y2, { glass = [], tiled, head, seat, controls, bottles, tub, door: gap }) {
     const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w, e = 0) => [m, x1 - e, x1 - e + w, a, b], S: (a, b, m, w, e = 0) => [m, x2 + e - w, x2 + e, a, b], E: (a, b, m, w, e = 0) => [m, a, b, y1 - e, y1 - e + w], W: (a, b, m, w, e = 0) => [m, a, b, y2 + e - w, y2 + e] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
     B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: seat && [seat[1] - seat[0], seat[3] - seat[2]] });
     if (!tub) S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); const [nx, ny, way] = bottles ?? [...spot(...head).X(-0.9, 0), head[2]], hole = { [FRONT]: 'E', [REAR]: 'W', [RIGHT]: 'N', [LEFT]: 'S' }[way];
@@ -441,7 +441,8 @@ export function pieces(B, G, base, style) {
     const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24);
     if (tub) {
       const u = -1.21, k = 19 / 12, bar = (v1, v2, z1, z2) => s.box('bronze', u - 0.035, u + 0.035, v1, v2, z1, z2); alcoveTub(s, x2 - x1);
-      s.box('showerGlass', u - t / 2, u + t / 2, 0.03, tub - 0.015, k, h); bar(0.03, tub, h, h + 0.08); bar(0.03, tub, k, k + 0.03); for (const v of [0.03, tub - 0.06]) bar(v, v + 0.06, k + 0.03, h);
+      // The glass beside the head, a door that `doors.js` hangs, and more glass over the ledge, under one rail.
+      const end = x2 - x1 - 0.03; bar(0.03, end, h, h + 0.08); for (const [p, q, low] of [[0.03, tub, k], [gap[1], end, k + 0.11]]) { s.box('showerGlass', u - t / 2, u + t / 2, p + 0.015, q - 0.015, low, h); bar(p, q, low, low + 0.03); for (const v of [p, q - 0.06]) bar(v, v + 0.06, low + 0.03, h); }
     }
     if (controls) { const c = spot(...controls); seatShower(c, 2.9, 5.9, 4.45); valve(c, -0.65, 3.5); } else { valve(s, 0, tub ? 3.2 : 3.9); s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); }
     bottleNiche(spot(nx, ny, way), 0);

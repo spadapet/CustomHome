@@ -566,6 +566,8 @@ grids and the tall master bath window.
   Chosen here: his things on the left by the door and hers on the right, easy to swap; one comforter, blanket and pillow for both, over her dresses; three drawers for him and five for her; long clothes on the front wall, a part for each;
   and the rod for dresses and long clothes at 68", lowered from 81". The shoes that were there are gone, because none were listed.
   The owner isn't sure about the window and asked for a checkbox, `masterWindow`. It is on by default because the architect drew it. With it, one low shirt rod (kind `'low'`) runs under it; without it, double rods and two high shelves take its place, and the rear of the house has plain brick there.
+- **Shower doors:** the owner wants a door on every shower. Baths 2 to 4 had glass all the way across, with no way in, and Bath 5's tub had only a 30" panel. My choices: clear glass doors like the guest bath's, hinged to a fixed panel, opening out, away from the shower head; 2" clear of the toilets, so they are about 24" wide. Don't widen them toward the toilets.
+- **Master bedroom couch:** the owner asked for a sectional in place of the love seat. It is an L in the corner under the left window, 8'-5" along the front wall and 6'-8" along the left one, 3'-2" deep, in the same mushroom fabric as the living room's (`sectional` in `seating.js`). The side table moved to its end, clear of the door.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats

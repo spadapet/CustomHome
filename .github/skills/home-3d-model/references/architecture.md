@@ -169,7 +169,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   repeatable variety. With `tags`, 'double', 'low' (only the lower of the double rods, for under a window), 'mixed', 'trio', 'long' and 'upper' sections and the corner get name plates, each above what it names; a new name goes in `TAGS` in
   `materials.js`, or the build stops. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end. Both take the color as `m`.
-- `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and so is the guest bath's, `guestShowerDoor`; both are a `glassDoor`, and its ceiling is in the group `lids`. `layStone(B, group, draw)` sets the large tile's joints by place in the room, so that they line up between pieces and walls; draw every piece of `bathStone` through it.
+- `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and so are the other showers', `showerDoor`, which are listed in `showerDoors` in `plan.js`; all are a `glassDoor`, and its ceiling is in the group `lids`. `layStone(B, group, draw)` sets the large tile's joints by place in the room, so that they line up between pieces and walls; draw every piece of `bathStone` through it.
 - `mudroom.js`: `wrap(F, west, east, back, d)` draws the wire baskets, walk-in closet shelves and jacket rod around the rear, and `cubbies(s, side, F)` the whole cubby wall. `u` is the plan's y
   and `v` comes out toward the room. `side(u, v, k)` is a spot on a cubby's side wall. Its shoes are local. `CORNER` is where the cubbies start.
 - `tools.js`: `toolWall(s)`; `TOOLS` holds one drawing per tool.
