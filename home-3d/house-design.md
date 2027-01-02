@@ -1185,7 +1185,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - Walk-in shelves are 16" deep. The high rod is at 6.76 ft with a shelf at 7 ft, the low rod at 3.21 ft with a shelf at 3.45 ft. A shoe shelf is at 1.3 ft.
 - In the kids' closets the dress rod is at 68" with a shelf at 71", and nothing under it.
 - The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
-- Bedroom 2's closet, Ada's, has more room for dresses, 32", with an open space over their shelf, from 71" to 96", for spare pillows. Beside them is a stack of five baskets, each for one kind of thing: a deeper one at the bottom, 18" wide, 14" deep and 11" high, and four low ones, 7" high, over it. Over those are two shelves for blankets, at 46" and 58", and one at 71". The front wall has double rods for short clothes from end to end, 33" in the corner and 24" beside the door, with a panel between.
+- Bedroom 2's closet, Ada's, holds only what the owner listed, and no shoes. Dresses are in the corner on a rod 33" long at 68", with a shelf at 71". Shirts are on double rods on both sides of it, 32" long on the right wall and 24" on the front wall beside the door. Between the dresses and the longer rods is a stack of five baskets: a deeper one at the bottom, 18" wide, 14" deep and 11" high, for odds and ends, and four low ones, 7" high, for skirts, socks, bras and underwear. Ten pairs of pants are on the three shelves over them, at 46", 58" and 71", and two blankets on the next one, at 7 ft. Two pillows stand on the 7 ft shelf over the longer rods, which has no shelf above it. The other high shelves are empty.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
 - Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, and Bedroom 2's the five above. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
@@ -1460,8 +1460,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" long hanging for dresses, 18" 3 shelves, the lower two for blankets, over 4 low pull-out baskets and a deeper one at the bottom; 16" deep, rod at 68", spare pillows above the dresses |
-| Closet corner, open L shape | 52.34 to 55.08 | 25.54 to 27.84 | 0 to 8.98 | rear | shelves 33" along its own wall and 27 1/2" along the next; double hanging; 16" deep |
+| Closet shelving | 53.63 to 55.08 | 21.02 to 25.54 | 0 to 8.98 | left | in order from the left as you face it: 31 3/4" double hanging, 18" 3 shelves for pants over 4 low pull-out baskets and a deeper one at the bottom, and 2 blankets at the top; 16" deep, 2 spare pillows over the double rods |
+| Closet corner, open L shape | 52.34 to 55.08 | 25.54 to 27.84 | 1.1 to 8.98 | rear | shelves 33" along its own wall and 27 1/2" along the next; long hanging for dresses; 16" deep, rod at 68" |
 | Closet shelving | 50.09 to 52.34 | 26.39 to 27.84 | 0 to 8.98 | rear | in order from the left as you face it: 24" double hanging; 16" deep |
 
 **Laundry**

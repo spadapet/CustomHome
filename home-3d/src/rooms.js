@@ -253,8 +253,8 @@ function second(B, F, P, o) {
   B.section('bedroom 2', [push, more], () => {
     F.bed(37.5, 23.1, RIGHT, { w: 3.17, cover: 'cream', head: 'mantel' }); F.nightstand(37.5, 20.45, RIGHT); F.wovenShade('x', rear - 0.28, 45.54, 48.78, up + 8);
     F.desk(41, rear, FRONT, 3.67, 1.8); F.deskChair(41, rear + 2.53, REAR, 'couch'); F.sofa(45.6, rear, FRONT, loveSeat); // clear of the bath door
-    // Five narrow baskets, each for one kind of thing, under shelves for blankets. More room for dresses than in the other kids' closets, with spare pillows above, and two rods for short clothes all along the front wall.
-    F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain + 0.125, 'dresses'], [1.5, 'mixed']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, reach: REACH, pillows: true }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, seed: 63 }); F.closet(51.215, 25.67 + more, REAR, [[2, 'double']], { d: WALK_IN, seed: 62 });
+    // Only what the owner listed: shirts on both sides of the dresses in the corner, five narrow baskets with pants over them, and two blankets and two pillows at the top. `high: false` and `only` keep everything else out.
+    F.closet(55.08, 22.37 + (more - gain) / 2, LEFT, more ? [[more + gain + 0.125, 'double'], [1.5, 'mixed']] : [[1.75 + gain, 'dresses']], { d: WALK_IN, seed: 61, high: false, pillows: 2 }); F.closetCorner(55.08, 25.67 + more, REAR, LEFT, [2.74, 2.3], { d: WALK_IN, kind: 'dresses', seed: 63, only: true, reach: REACH }); F.closet(51.215, 25.67 + more, REAR, [[2, 'double']], { d: WALK_IN, seed: 62, high: false });
   });
 
   B.section('master bath and bath 2', [o.hardware, push, P.steam], () => {
