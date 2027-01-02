@@ -545,10 +545,11 @@ grids and the tall master bath window.
   Bedroom 2. Which of Bedrooms 3 and 4 is whose has not been said. The plan's label stays BEDROOM 2, as the architect has it.
   Her closet holds only what he listed, so never add shoes, folded clothes or anything else to fill it: shirts and dresses on hangers, about ten pairs
   of pants on shelves, a shelf each for pajama pants, pajama shirts and nightgowns, a shelf for shorts, five drawers (underwear, socks, skirts, bras and odds and ends), two spare blankets and two spare pillows high up.
-  The dresses are in the corner, as he asked, since she seldom wears them: one rod at 68", 33" long. Shirts are on double rods on both sides of it, 32" and 24" long,
-  because he had found the 33" of double rods too little. The five drawers are 18" wide baskets in one stack, the four low ones over a deeper one for the odds and ends, and
+  The dresses are in the corner, as he asked, since she seldom wears them: one rod at 68", 39" long. Shirts are on double rods 32" long and a high rod 18" long by the door,
+  because he had found 33" of double rods too little. The five drawers are 18" wide baskets in one stack, the four low ones over a deeper one for the odds and ends, and
   the three pajama shelves are right over them, the easiest to reach since she uses them daily. The pants, five to a shelf, are on the two over those, so the pajamas took no hanging room.
-  The shorts are on the 41" shelf between the two shirt rods by the door, which was empty and is easy to reach. The blankets are on the 7 ft shelf over the pants and the pillows on the 7 ft shelf beside them,
+  The shorts are on the 41" shelf under the shirts by the door. He asked for a few more shelves the size of hers, so the lower shirt rod under it gave way to three, 18" wide, left empty
+  and without labels until he says what goes there. The blankets are on the 7 ft shelf over the pants and the pillows on the 7 ft shelf beside them,
   over the shirts. They lie flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
   He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. No other closet has them.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.

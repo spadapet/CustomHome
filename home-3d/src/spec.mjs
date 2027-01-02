@@ -122,7 +122,7 @@ const SPOTS = {
   firewood: ['Firewood rack with a roof'], 'ball locker': ['Cedar ball locker with a roof and a front of elastic cords'],
 };
 const OTHER = 'Other piece';
-const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', folded: '4 shelves over 3 baskets', small: '4 shelves over 5 low pull-out baskets', mixed: '2 shelves for pants over 3 for pajamas, over 4 low pull-out baskets and a deeper one at the bottom, and 2 blankets at the top', baskets: '3 pull-out baskets', narrow: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
+const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', folded: '4 shelves over 3 baskets', small: '4 shelves over 5 low pull-out baskets', mixed: '2 shelves for pants over 3 for pajamas, over 4 low pull-out baskets and a deeper one at the bottom, and 2 blankets at the top', upper: 'high rod over a shelf for shorts and 3 empty shelves', baskets: '3 pull-out baskets', narrow: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
 const FABRIC = { boucle: 'cream boucle', couch: 'mushroom', board: 'white', casing: 'white', mantel: 'light oak', matteBlack: 'black' }, tint = (m) => FABRIC[m] ?? m;
 const SIDES = { N: 'left', S: 'right', E: 'rear', W: 'front' };
 const DETAILS = {
@@ -137,7 +137,7 @@ const DETAILS = {
   mediaConsole: ([, , , w, tv]) => ['Media console with a TV', `${feet(w)} wide, ${tv}" TV on the wall`],
   television: ([tv]) => ['TV on the wall', `${tv}"`],
   bookcase: ([, , , o]) => ['Bookcase', `${feet(o.w)} wide${o.h ? `, ${feet(o.h)} high` : ''}, ${o.rows} rows`],
-  closet: ([, , , all, o]) => ['Closet shelving', `in order from the left as you face it: ${all.map(([w, k]) => `${inch(w)} ${HANGS[k]}`).join(', ')}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}${o.pillows ? `, ${o.pillows} spare pillows over the double rods` : ''}${o.shorts ? ', shorts on the shelf between the rods' : ''}`],
+  closet: ([, , , all, o]) => ['Closet shelving', `in order from the left as you face it: ${all.map(([w, k]) => `${inch(w)} ${HANGS[k]}`).join(', ')}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}${o.pillows ? `, ${o.pillows} spare pillows over the double rods` : ''}`],
   closetCorner: ([, , , , [a, b], o]) => ['Closet corner, open L shape', `shelves ${inch(a)} along its own wall and ${inch(b)} along the next; ${HANGS[o.kind ?? 'double']}; ${inch(o.d)} deep${o.reach ? `, rod at ${inch(o.reach)}` : ''}`],
   vanity: ([, , , w, d, all]) => ['Vanity', `${by(w, d)}; in order from the left as you face it: ${all.map(([k, n]) => `${n}" ${k}`).join(', ')}`],
   gavino: () => ['Vanity, Altair Gavino 36"', '36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right'],
