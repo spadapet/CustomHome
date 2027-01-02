@@ -178,6 +178,7 @@ Switches in the panel:
 | `wrapWalk` | Walkway around the front porch | on |
 | `flushPorch` | Front porch level with the front door | off |
 | `slimEntry` | 2 ft wide front doors | off |
+| `generator` | Whole-house generator | off |
 | `deck` | Deck above the garage | off |
 | `guestSplit` | Separate guest closet and laundry | off |
 | `officeMoved` | Office doors at the rear wall | off |
@@ -955,6 +956,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - All paver corners are square.
 - **Fence:** 6 ft cedar with a flat cap, posts at the outside. The left end is at y 38.5, the right at y 31.6.
 - **Air conditioners:** 3 ft high, 15" from the brick, x 32.26 to 35.01 and 37.01 to 39.76, beside the dining bump-out under the kitchen window.
+- **Generator** (`generator`, off): 4'-0" x 2'-1" and 2'-5" high on a 4" pad, on the lawn with its back 3'-6" from the right lot line, middle at y -14.6. The 3 ft to keep clear in front and at both ends is outlined on the grass. Its transfer switch is on the storage room's left wall at y 48.75.
 - **Garden:** one bed along the rear wall, 15'-3" by 6'-6", from 1 ft past the air conditioners to x 56, in line with the corner of the house, with a low limestone
   curb and dark soil. Cucumbers, green beans and snap peas climb cedar trellises at y -1.1 (4.85 ft high); zucchini,
   peppers, basil, carrots and lettuce grow in front.

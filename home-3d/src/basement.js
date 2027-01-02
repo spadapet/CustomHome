@@ -11,7 +11,7 @@ const { FRONT, RIGHT, REAR, LEFT } = FACING, WALK_IN = 16 / 12, UNFINISHED = [40
 // The basement below the house: a rec room, bedroom 5 with its closet and bath, a closet under the stairs, and one unfinished room for storage and the furnace. The empty corner beside the stairs is kept for a kitchen later.
 export function basement(B, P, o) {
   const F = pieces(B, 'furn0', FLOOR0, o.hardware);
-  shell(B, P, o); B.section('furnace', [], () => furnace(pieces(B, 'f0', FLOOR0))); recRoom(B, F, P, o); bedroom(B, F, P, o); storage(B, F);
+  shell(B, P, o); B.section('furnace', [o.generator], () => furnace(pieces(B, 'f0', FLOOR0), o.generator)); recRoom(B, F, P, o); bedroom(B, F, P, o); storage(B, F);
 }
 
 function shell(B, { d, dz, longMud, ext1 }, o) {
@@ -50,11 +50,12 @@ function shell(B, { d, dz, longMud, ext1 }, o) {
 }
 
 // Furnace, water heater, electric panel, floor drain and sump.
-function furnace({ spot }) {
+function furnace({ spot }, generator) {
   const s = spot(28.75, 51.06, REAR); s.round('steel', -0.85, 0.85, 0.5, 2.9, 0.12, 4.6, 0.03); s.box('concrete', -1, 1, 0.35, 3.05, 0, 0.12); for (const z of [1.6, 3.1]) s.box('dark', -0.84, 0.84, 2.895, 2.91, z, z + 0.02); for (let i = 0; i < 6; i++) s.box('dark', -0.5, 0.5, 2.895, 2.915, 3.6 + i * 0.12, 3.65 + i * 0.12);
   s.box('bar', -0.85, 0.85, 0.7, 2.7, 4.6, FLOOR0 * -1 - 2.5); s.box('pearl', -1.05, -0.85, 0.7, 2.6, 0.3, 1.7); s.beam('pearl', [0.6, 0.5, 4.2], [0.6, 0.18, 4.2], 0.2); s.beam('pearl', [0.6, 0.2, 4.2], [0.6, 0.2, 8.4], 0.2);
   const w = spot(23.8, 49.6); w.rod('steel', 0, 0, 0.1, 5.1, 0.86, 28); w.rod('dark', 0, 0, 0, 0.1, 0.7, 20); w.rod('bar', 0, 0, 5.1, 5.16, 0.88, 28); w.rod('bar', 0, 0, 5.16, 8.4, 0.17, 14); for (const [u, m] of [[-0.45, 'amber'], [0.45, 'denim']]) w.rod(m, u, -0.1, 5.1, 8.4, 0.045); w.round('dark', -0.25, 0.25, 0.8, 0.95, 0.9, 1.4, 0.03);
   const p = spot(0.94, 46.4, RIGHT); p.box('board', -1.4, 1.4, 0.005, 0.05, 2.6, 6.8); p.round('metal', -0.6, 0.6, 0.05, 0.36, 3.4, 6, 0.02); p.round('bar', -0.52, 0.52, 0.355, 0.375, 3.5, 5.9, 0.01); p.box('matteBlack', 0.36, 0.42, 0.37, 0.4, 4.6, 4.85); for (const u of [-0.35, 0, 0.3]) p.beam('pearl', [u, 0.15, 6], [u, 0.15, 8.4], 0.06);
+  if (generator) { const t = spot(0.94, 48.75, RIGHT); t.round('metal', -0.56, 0.56, 0.01, 0.6, 3.6, 5.5, 0.02); t.round('bar', -0.48, 0.48, 0.595, 0.615, 3.7, 5.4, 0.01); t.box('moss', -0.05, 0.05, 0.615, 0.62, 5.15, 5.2); t.beam('pearl', [0, 0.2, 5.5], [0, 0.2, 8.4], 0.1); t.beam('pearl', [-0.56, 0.2, 4.6], [-1.2, 0.2, 4.6], 0.08); } // its transfer switch, which moves the house over to it
   const f = spot(24.8, 47.9); f.rod('steel', 0, 0, 0.001, 0.012, 0.3, 20); for (const u of [-0.15, 0, 0.15]) f.box('dark', u - 0.03, u + 0.03, -0.2, 0.2, 0.012, 0.014);
   const q = spot(2.3, 49.8); q.rod('matteBlack', 0, 0, 0.001, 0.06, 0.8, 24); q.rod('pearl', 0.2, 0, 0.06, 8.4, 0.08);
   // Internet panel behind the fiber box outside: the fiber comes down its orange conduit at the right, to the box that ends it and the gateway. Under them a patch panel and a switch for the cables from every room, a battery on a shelf, and an outlet. It stays clear of the space in front of and over the electric panel.

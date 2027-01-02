@@ -74,6 +74,7 @@ export const OPTIONS = [
   { id: 'wrapWalk', level: 'all', title: 'Walkway around the front porch', on: true, at: [6, 58, -1], from: [-14, 84, 17] },
   { id: 'flushPorch', level: 'all', title: 'Front porch level with the front door', at: [16.6, 54, -0.3], from: [10, 68, 5] },
   { id: 'slimEntry', level: 'all', title: '2 ft wide front doors', at: [16.585, 52, 4.2], from: [16.585, 70, 5] },
+  { id: 'generator', level: 'all', title: 'Whole-house generator', at: [57.5, -13, -1], from: [39, -29, 10] },
   { id: 'deck', level: 'all', title: 'Deck above the garage', at: [44, 40, 12], from: [50, 84, 30] },
   { id: 'guestSplit', level: '1', title: 'Separate guest closet and laundry', at: [25.8, 37.8, 0], from: [26.4, 42.2, 21] },
   { id: 'officeMoved', level: '1', title: 'Office doors at the rear wall', at: [12.6, 41.2, 3.5], from: [19.2, 44, 5.4] },

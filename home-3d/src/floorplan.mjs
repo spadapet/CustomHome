@@ -100,7 +100,7 @@ const DRAW = {
 };
 const SIDES = [[0, 1], [90, 0], [180, 1], [270, 0]]; // which way a piece faces, and the axis its back is on
 
-const UNDRAWN = /^(cans|firewood|ball locker|bike shelves)\/|^garage\/(pegboard|mower|shopvac|yardtools|leafblower|snowblower)/; // things in the yard and the garage that the plans leave out
+const UNDRAWN = /^(cans|firewood|ball locker|bike shelves|generator)\/|^garage\/(pegboard|mower|shopvac|yardtools|leafblower|snowblower)/; // things in the yard and the garage that the plans leave out
 function furniture(m, level, own) {
   const { P } = m, items = m.furniture.filter((f) => f.level === level && !/porch|patio|cans|firewood|ball locker|shoe bench/.test(f.section)), solid = [...P[`ext${level}`].map((w) => outside(w)), ...P[`int${level}`].map((w) => inside(w))];
   const middle = (f) => [(f.min[0] + f.max[0]) / 2, (f.min[1] + f.max[1]) / 2];

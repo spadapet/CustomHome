@@ -3,7 +3,7 @@
 export const PANEL = {
   roof: { '': ['roofing', 'colors.shingle', 'colors.roofTrim', 'noDormers'] },
   exterior: {
-    '': ['siding', 'colors.brick', 'lightStyle', 'numberPlace', 'deck'],
+    '': ['siding', 'colors.brick', 'lightStyle', 'numberPlace', 'deck', 'generator'],
     Porch: ['columnStyle', 'columnSize', 'colors.columns', 'colors.walk', 'porchChairs', 'flushPorch', 'wrapWalk'],
   },
   windows: {

@@ -105,6 +105,7 @@ commit so the next session starts with the truth.
 | `lot.js` | Lawn, lot line, sidewalk and street |
 | `patio.js` | Small table with two chairs, grill, the heaters of both porches and the shoe bench by the door |
 | `garden.js` | Vegetable garden and the walkway around the back corner |
+| `generator.js` | Whole-house generator behind the garden, an option |
 | `airconditioners.js` | The two air conditioners behind the kitchen |
 | `basement.js`, `wells.js` | The basement's floors, ceilings and furnishing; its window wells |
 | `stations.js` | The rec room's sewing table and haircut station |

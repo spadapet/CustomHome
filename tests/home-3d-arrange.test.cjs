@@ -114,3 +114,17 @@ test('Every piece in the layout the page opens with is in that house, and Reset 
   arrange.load(''); assert.equal(buttons.reset.disabled, false);
   arrange.reset(); assert.equal(saved.at(-1), OPENING.layout); assert.equal(piece('loft/swivel2').gone, true); assert.equal(buttons.reset.disabled, true);
 });
+
+test('The whole-house generator is off until chosen, stands where Birmingham allows and keeps its clear space', options, async () => {
+  const [{ THREE, house, draw, piece }, { GENERATOR }, { GRADE, LOT }, { CX, CY }] = await Promise.all([setUp(), load('generator.js'), load('plan.js'), load('builder.js')]), id = 'generator/unit1';
+  assert.equal(piece(id), undefined); draw({ generator: true }); assert.ok(piece(id));
+  const { long, deep, clear, back, y } = GENERATOR, left = back - deep, near = y + long / 2, rear = y - long / 2, v = new THREE.Vector3(), box = (a, c, b, d, high) => new THREE.Box3(new THREE.Vector3(a - CX, GRADE + 0.35, c - CY), new THREE.Vector3(b - CX, GRADE + high, d - CY));
+  assert.ok(LOT.right - back >= 3, 'at least 3 ft from the lot line');
+  const space = box(left - clear, rear - clear, back, near + clear, 7), city = box(left - 5, rear - 5, back + 5, near + 5, 40);
+  const middle = new THREE.Box3(); for (const s of piece(id).spans) for (let i = s.from; i < s.to; i++) middle.expandByPoint(v.fromBufferAttribute(s.mesh.geometry.attributes.position, i).applyMatrix4(s.mesh.matrixWorld)); assert.ok(space.containsPoint(middle.getCenter(v).clone().setY(GRADE + 1)), 'the unit is in the space that is checked');
+  for (const g of Object.values(house.groups)) for (const q of g.children) {
+    if (/^generator:/.test(q.name) || !q.geometry) continue;
+    const limit = /^(fence|street|lot line|neighbor)/.test(q.name) ? space : city, at = q.geometry.attributes.position; // the city counts from the house; people need the clear space whatever is in it
+    for (let i = 0; i < at.count; i++) assert.ok(!limit.containsPoint(v.fromBufferAttribute(at, i).applyMatrix4(q.matrixWorld)), `${q.name} is too close, at ${v.toArray().map((n) => n.toFixed(1))}`);
+  }
+});

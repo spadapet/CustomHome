@@ -5,7 +5,7 @@ import { LOT } from './plan.js';
 // Birmingham's zoning ordinance, sections 2.06, 2.08, 4.30 and 4.31: buildings 30% of the lot, not counting open porches, bays, and eaves up to 2 ft;
 // open space at least 40%, so roofs and paving 60%; and at least 65% of the front yard planted.
 const LIMITS = { buildings: 0.3, hard: 0.6, front: 0.35 }, FRONT = 52, STEP = 0.1;
-export const PAVING = /^(yard|patio|garden path|garden|air conditioners): (drive|walk|ashlar|stone|concrete\w*)$/;
+export const PAVING = /^(yard|patio|garden path|garden|air conditioners|generator): (drive|walk|ashlar|stone|concrete\w*)$/;
 const INDOORS = /^(stairs: |(floors|walls [12]): (brick|wood|tile\w*|plaster|concrete\w*)$)/;
 
 // Area that `meshes` cover between the plan lines x1, x2, y1 and y2. Each thin strip across the lot adds up the stretches under any triangle.
