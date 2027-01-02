@@ -236,6 +236,7 @@ anything under "Removed or rejected".
   The side door looked off center between the rear two to him, so `sideDoor` (off as drawn, on in Custom home) moves it 9" toward the front, to the middle. It does nothing and is grayed out with the long mud room.
 - The other windows are the drawn ones. The guest room's side window and the high ones over the master bed and in Bedroom 4 are not on the new
   drawings, so they are gone. The library's side window is back, higher up, and Bath 2 has one again.
+  Bath 2's is as tall as Ada's bedroom window beside it, sill at 3.16 ft, as the owner asked; it was drawn at 3.75, like the other baths' still are.
 - **Inside trim** goes only around the outside of a group of windows. The owner once crossed out the wide white boards between the parts of one; the slim posts there now were asked for later.
 - **Andersen colors, outside and inside:** the owner asked for a different window color inside, from Andersen's own list. The `twoTone` option, off by default, adds it, white to start with.
   The names and which series has them are from Andersen's comparison page, read 12/27/2026, and the shades are averages of its swatch pictures, so compare real samples. Both lists are grouped by series.

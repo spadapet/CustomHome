@@ -541,7 +541,7 @@ doors stand on the garage floor and are measured from the first floor. Units are
 | 2E2 | window | x 24.88 to 27.56 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
 | 2E2 | window | x 30.5 to 33.5 | 3'-0" | 3.75 | 8 | 1 unit; fixed; lower two thirds frosted |
 | 2E4 | window | x 45.49 to 48.83 | 3'-4" | 3.16 | 8 | 1 unit; cranks open: 1 |
-| 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
+| 2E4 | window | x 50.73 to 53.41 | 2'-8" | 3.16 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
 | 2W6 | window | x 34.1 to 36.95 | 2'-10" | 3.6 | 8 | 1 unit; cranks open: 1; front window |
 | 2W7 | window | x 51.95 to 54.8 | 2'-10" | 3.6 | 8 | 1 unit; fixed; front window |
 | 2S8 | window | y 34.67 to 37.33 | 2'-8" | 3.75 | 8 | 1 unit; cranks open: 1; lower two thirds frosted |
@@ -653,7 +653,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - Out: Second floor, window at x 24.88 to 27.56 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - Out: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed; lower two thirds frosted)
-- Out: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
+- Out: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.16 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - Out: Second floor, window at y 34.67 to 37.33 in the wall at x 32 to 32.58, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - Out: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; lower three quarters frosted; front window)
 - In: Basement, window at y 33.99 to 36.66 in the wall at x 0.34 to 0.92, z 8.5 to 9.37 (1 unit; fixed; high short window just above the ground)
@@ -662,7 +662,7 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at x 24.88 to 27.56 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed)
-- In: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.75 to 8 (1 unit; cranks open: 1)
+- In: Second floor, window at x 50.73 to 53.41 in the wall at y 10.49 to 11.07, z 3.16 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at y 34.67 to 37.33 in the wall at x 32 to 32.58, z 3.75 to 8 (1 unit; cranks open: 1)
 - In: Second floor, window at x 15.1 to 18.06 in the wall at y 51.08 to 51.66, z 1.7 to 8 (1 unit; fixed; front window)
 
@@ -1169,7 +1169,7 @@ The powder room has a towel ring. The guest bath and Baths 2 to 5 have one towel
 Every toilet has a paper holder with its roll 26" up, on the wall beside the front of the seat, or on the vanity's side in Baths 2, 3 and 4, where the shower's glass is on the other side. The powder room's hangs on a floor stand instead when its window is tall.
 The powder room's window is on the left wall, and `powderWindow` gives its size and frosting. Tall: 2'-8" wide from y 33.1, sill at 1.67 ft like the living room's. Wide: 4 ft in two halves, y 33.1 to 37.1, sill at 3.6.
 Small, as on the plan: 2'-8", sill at 3.6. The frosting ends at a grid bar: half of a tall window or three of its four rows, two of three rows in the others. `tallFade` has 16 stripes above the lower half that get thinner upward, and `tallRibs` has upright ribs 3/4" wide.
-Every bath and closet window is frosted up to its top row of panes, which stays clear. The basement bath's short high one has no rows and is frosted all over. All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
+Every bath and closet window is frosted up to its top row of panes, which stays clear. Bath 2's has its sill at 3.16 ft, the same as Bedroom 2's window in the same wall, and is the same height. The basement bath's short high one has no rows and is frosted all over. All frosted window glass is pebbled, with bumps about 3/4" wide, and lets light and dim shapes through (82 to 94% opaque). The `frosted` garage door has the same texture but is solid, since there is a door panel right behind it.
 
 **Laundry** (upstairs, x 37.5 to 49.67): sink counter along the rear wall from the left (33" sink cabinet at the wall, 15" drawers, then 36" open below), then a raised
 folding counter over the two front loaders. The robot vacuum's dock and a rolling hamper, 17" x 18" x 29", stand side by side in the open part, so the counter needs a support strip on the wall and on the machines' end panel there.

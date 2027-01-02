@@ -236,7 +236,7 @@ export function buildPlan(o) {
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), frosted(opens(win(33.69, 36.35, 1, 3.75)))] },
     { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), frosted(opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75))), frosted(opens(win(24.88, 27.56, 1, 3.75))), frosted(win(30.5, 33.5, 1, 3.75))] },
     { side: 'S', f: 37.67, a: 0.33, b: rear2 + STUD, e0: 0.34, e1: -0.58, ops: [] },
-    { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), frosted(opens(win(50.73, 53.41, 1, 3.75)))] },
+    { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), frosted(opens(win(50.73, 53.41, 1, 3.16)))] },
     { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [] },
     { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : { ...opens(sash(34.1, 36.95, 1, 3.6)), far: true }].filter((q) => !o.plainFront || q.kind !== 'window') }, // the deck keeps its door
     { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: o.plainFront ? [] : [sash(51.95, 54.8, 1, 3.6)] },
