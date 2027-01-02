@@ -1,5 +1,6 @@
 // Writes the owner's page with what the house could cost. The amounts are counted in the 3D model, with the design and furniture that the page opens with, each time the model is built.
-// The prices are rough ranges for a custom home near Birmingham, Michigan in 2026, set from published guides and our judgment, except where an item names a product. They are not quotes.
+// The prices are rough ranges for a new custom home in Birmingham, Michigan in 2026, set from published guides and our judgment, except where an item names a product. They are not quotes.
+// They are what the work costs the builder. The builder's own overhead and profit is a line of its own, so never use prices from guides for homeowners, which already have it inside.
 // The owner doesn't want the page found: never link to it, and never write its address in another file, a commit message or a pull request.
 import * as THREE from 'three';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,17 +23,18 @@ export function amounts(m = home()) {
   const meshes = Object.values(house.groups).flatMap((g) => g.children), tri = new THREE.Triangle(), normal = new THREE.Vector3();
   // The area of a material in some sections, all of it or only what faces up.
   const area = (name, up) => sum(meshes.filter((q) => name.test(q.name)), ({ geometry: { attributes: { position: p } } }) => { let n = 0; for (let i = 0; i < p.count; i += 3) { tri.setFromAttributeAndIndices(p, i, i + 1, i + 2); if (!up || tri.getNormal(normal).y > 0.3) n += tri.getArea(); } return n; });
-  const long = (walls) => sum(walls, ({ a, b }) => b - a), notes = (kind) => m.notes.filter((n) => n.kind === kind), lights = (...names) => house.lights.filter((l) => names.includes(l.name)).length, { P } = m;
-  const gone = parse(OPENING.layout), pieces = (kind) => m.movable.filter(({ id }) => new RegExp(`/${kind}\\d+$`).test(id) && !gone.get(id)?.gone).length, toilets = m.furniture.filter((f) => f.kind === 'toilet').length;
+  const long = (walls) => sum(walls, ({ a, b }) => b - a), all = (kind) => m.notes.filter((n) => n.kind === kind), notes = (kind) => all(kind).filter((n) => n.floor !== 'furn0'), // without the basement, whose finishing is priced apart
+     lights = (...names) => house.lights.filter((l) => names.includes(l.name)).length, { P } = m;
+  const gone = parse(OPENING.layout), pieces = (kind) => m.movable.filter(({ id }) => new RegExp(`/${kind}\\d+$`).test(id) && !gone.get(id)?.gone).length, toilets = m.furniture.filter((f) => f.kind === 'toilet' && f.group !== 'furn0').length, bath5 = m.rooms.find((r) => r.name === 'Bath 5').area;
   const sinks = sum(notes('vanity'), (v) => v.sinks) + notes('sink').length + 1, showers = notes('shower').length, leaves = { pair: 2, pockets: 2, bypass: 2 }, outer = ['glassDoor', 'slabDoor', 'garage', 'entry', 'cased', 'hatch'];
   return {
     floors: sum(P.living), cellar: P.cellar.living, bare: P.cellar.unfinished, garage: m.rooms.find((r) => r.name === 'Garage').area, foundation: long(P.ext0),
     roof: area(/: shingle(Low)?$/, true), brick: bricks(house, o).area, stone: sum(stones(house, o), (s) => s.area) + long(P.ext1) * -GRADE + area(/^porch columns: ashlarJoint$/), eaves: long(P.ext2),
-    glass: sum(m.windows, (w) => (w.b - w.a) * (w.h - w.s)), windows: m.windows.length, garageDoors: m.doors.filter((d) => d.kind === 'garage').length, doors: sum(m.doors.filter((d) => !outer.includes(d.kind)), (d) => leaves[d.kind] ?? 1),
+    glass: sum(m.windows, (w) => (w.b - w.a) * (w.h - w.s)), windows: m.windows.length, garageDoors: m.doors.filter((d) => d.kind === 'garage').length, doors: sum(m.doors.filter((d) => d.floor && !outer.includes(d.kind)), (d) => leaves[d.kind] ?? 1),
     pipes: toilets + sinks + showers + notes('tub').length + notes('washer').filter((w) => !w.dryer).length + 2 + hoseBibs(P).length + 2, toilets, showers, baths: toilets,
     cans: lights('can', 'strip', 'bulb'), hanging: lights('chandelier', 'bigDrum', 'wideDrum', 'drum', 'pendant', 'globes'), sconces: lights('sconce', 'vanity'), strips: lights('step', 'under', 'hood'), outside: lights('lantern') + lights('flood') / 2,
-    hardwood: m.flooring.hardwood, tile: m.flooring.bath + m.flooring.tile, vinyl: m.flooring.vinyl, cabinets: sum(notes('cabinet'), (c) => c.w), counters: area(/^(sink wall|cooktop wall|island|prep kitchen|laundry): quartz$/, true), slabs: area(/^kitchen stone: quartz$/) / 2,
-    vanities: sum(notes('vanity'), (v) => v.w), closets: sum(notes('closet'), (c) => c.long ?? 0), drive: area(/^yard: drive$/, true), pavers: area(/^(yard|garden path): walk$/, true), patio: area(/^(yard|patio): concretePebble$/, true),
+    hardwood: m.flooring.hardwood, tile: m.flooring.bath + m.flooring.tile - bath5, vinyl: m.flooring.vinyl, cabinets: sum(notes('cabinet'), (c) => c.w), counters: area(/^(sink wall|cooktop wall|island|prep kitchen|laundry): quartz$/, true), slabs: area(/^kitchen stone: quartz$/) / 2,
+    vanities: sum(notes('vanity'), (v) => v.w), closets: sum(notes('closet'), (c) => c.long ?? 0), cellarClosets: sum(all('closet'), (c) => c.long ?? 0) - sum(notes('closet'), (c) => c.long ?? 0), drive: area(/^yard: drive$/, true), pavers: area(/^(yard|garden path): walk$/, true), patio: area(/^(yard|patio): concretePebble$/, true),
     fence: 2 * (LOT.right - LOT.left) - (GATES[0].a - LOT.left) + sum(GATES, (g) => g.y) - 2 * YARD.back, gates: GATES.length, green: (LOT.right - LOT.left) * (LOT.front - LOT.back) - m.cover.hard.area,
     beds: pieces('bed'), stands: pieces('nightstand'), sofas: pieces('sofa'), kidDesks: m.movable.filter(({ id }) => /^(kids study|bedroom 2|bedrooms 3 and 4)\/desk\d/.test(id) && !gone.get(id)?.gone).length, desks: pieces('standingDesk'), deskChairs: pieces('deskChair'), chairs: pieces('chair') + pieces('swivel') + pieces('armchair') + pieces('stool'), cases: pieces('bookcase'), consoles: pieces('mediaConsole'), dining: 2,
   };
@@ -44,54 +46,62 @@ export function appliances(text = readFileSync(NOTES, 'utf8')) {
   return { all: price('Package subtotal') * TAX, washer: price('Optional later: guest washer') * TAX, steam: price('Optional: master shower steam') * TAX };
 }
 
-// Groups of [what, how many, unit, low, likely and high price of one].
-export function items(n, buy) {
-  const inside = n.floors + n.cellar, same = (v) => [v, v, v];
-  return {
-    'Before building': [
-      ['Survey and soil test', 1, '', 3000, 5000, 9000], ['Permits, plan review and inspections', 1, '', 12000, 20000, 35000], ['Water and sewer connection', 1, '', 5000, 12000, 25000], ['Insurance while building', 1, '', 4000, 7000, 12000],
-    ],
+// The two parts of the cost: what a builder's price usually covers, and what it often leaves out. Each has groups of [what, how many, unit, low, likely and high price of one].
+export function parts(n, buy) {
+  const same = (v) => [v, v, v];
+  return [{ name: 'Builder\u2019s part', groups: {
     'Site and foundation': [
-      ['Digging, hauling and backfill', n.cellar + n.bare, 'sq ft', 14, 20, 30], ['Trenches for water, sewer, gas, electric and fiber', 1, '', 12000, 20000, 35000], ['Site fence, dumpsters, toilet and temporary power', 1, '', 12000, 20000, 32000],
-      ['Basement walls, poured concrete', n.foundation, 'ft', 170, 215, 280], ['Waterproofing, drains and sump pump', n.foundation, 'ft', 45, 70, 100], ['Basement floor', n.cellar + n.bare, 'sq ft', 8, 10, 14], ['Garage foundation and floor', n.garage, 'sq ft', 26, 36, 50], ['Bedroom window well with ladder', 1, '', 4000, 6000, 9000],
+      ['Building permits and inspections', 1, '', 6000, 12000, 25000], ['Digging, hauling and backfill', n.cellar + n.bare, 'sq ft', 8, 12, 20], ['Trenches for water, sewer, gas, electric and fiber', 1, '', 8000, 14000, 25000], ['Site fence, dumpsters, toilet and temporary power', 1, '', 8000, 14000, 24000],
+      ['Basement walls, poured concrete', n.foundation, 'ft', 120, 155, 210], ['Waterproofing, drains and sump pump', n.foundation, 'ft', 35, 50, 75], ['Basement floor', n.cellar + n.bare, 'sq ft', 6, 8, 11], ['Garage foundation and floor', n.garage, 'sq ft', 18, 25, 35], ['Bedroom window well with ladder', 1, '', 2500, 4000, 6500],
     ],
     'Frame and roof': [
-      ['Lumber, steel, trusses and labor', n.floors + n.garage, 'sq ft', 38, 50, 65], ['Basement walls and ceilings', n.cellar, 'sq ft', 6, 9, 13], ['Stairs with railings', 4, 'flights', 5000, 8500, 14000], ['Roof, asphalt shingles', n.roof, 'sq ft', 7, 9.5, 14], ['Gutters, soffits and trim', n.eaves, 'ft', 45, 70, 110],
+      ['Lumber, steel, trusses and labor', n.floors + n.garage, 'sq ft', 24, 31, 42], ['Stairs with railings', 4, 'flights', 3000, 5500, 10000], ['Roof, asphalt shingles', n.roof, 'sq ft', 5, 7, 11], ['Gutters, soffits and trim', n.eaves, 'ft', 25, 40, 65],
     ],
     'Outside walls, windows and doors': [
-      ['Brick', n.brick, 'sq ft', 14, 19, 26], ['Stone base, columns and gables', n.stone, 'sq ft', 30, 42, 60], ['Stone trim around windows', n.windows, 'windows', 500, 900, 1500], ['Windows', n.glass, 'sq ft', 75, 110, 160], ['Arched double front door', 1, '', 8000, 14000, 25000], ['Glass patio door', 1, '', 4000, 6500, 11000],
-      ['Garage doors with openers', n.garageDoors, 'doors', 3500, 5500, 9000], ['Garage side door and grocery door', 2, 'doors', 1000, 1800, 3000], ['Front and back porches', 2, 'porches', 12000, 20000, 34000],
+      ['Brick', n.brick, 'sq ft', 11, 15, 20], ['Stone base, columns and gables', n.stone, 'sq ft', 20, 30, 45], ['Stone trim around windows', n.windows, 'windows', 250, 450, 800], ['Windows', n.glass, 'sq ft', 50, 75, 115], ['Arched double front door', 1, '', 5000, 9000, 16000], ['Glass patio door', 1, '', 2500, 4200, 7500],
+      ['Garage doors with openers', n.garageDoors, 'doors', 2200, 3500, 6000], ['Garage side door and grocery door', 2, 'doors', 600, 1100, 2000], ['Front and back porches', 2, 'porches', 7000, 13000, 24000],
     ],
     'Plumbing, heating and electric': [
-      ['Pipes, drains and labor', n.pipes, 'fixtures', 1400, 2000, 2900], ['Water heater', 1, '', 2000, 3500, 6500], ['Furnaces, air conditioners and ducts', inside, 'sq ft', 9, 12.5, 18], ['Electric panel, wiring, outlets and switches', inside + n.garage, 'sq ft', 9, 12.5, 18],
-      ['Canned, shop and storage lights', n.cans, 'lights', 90, 140, 220], ['Hanging lights', n.hanging, 'lights', 350, 800, 2000], ['Wall lights', n.sconces, 'lights', 150, 300, 600], ['Step and under-cabinet lights', n.strips, 'strips', 60, 110, 180], ['Outside lights', n.outside, 'lights', 200, 400, 800],
-      ['Internet panel, network cables and fiber conduit', 1, '', 6000, 10000, 16000], ['Security cameras', 1, 'set', 2500, 5000, 9000], ['Car charger', 1, '', 1200, 2000, 3500], ['Porch and patio heaters', 3, 'heaters', 600, 1100, 2000],
+      ['Pipes, drains and labor', n.pipes, 'fixtures', 900, 1300, 2000], ['Water heater', 1, '', 1500, 2500, 4500], ['Furnaces, air conditioners and ducts', n.floors, 'sq ft', 6, 8.5, 13], ['Electric panel, wiring, outlets and switches', n.floors + n.garage, 'sq ft', 6, 8, 12],
+      ['Canned, shop and storage lights', n.cans, 'lights', 60, 90, 150], ['Hanging lights', n.hanging, 'lights', 200, 500, 1300], ['Wall lights', n.sconces, 'lights', 80, 180, 400], ['Step and under-cabinet lights', n.strips, 'strips', 40, 70, 120], ['Outside lights', n.outside, 'lights', 120, 250, 500],
     ],
     'Inside finishes': [
-      ['Insulation', inside, 'sq ft', 3, 4.5, 7], ['Drywall', inside + n.garage, 'sq ft', 9, 12, 16], ['Paint', inside + n.garage, 'sq ft', 5, 7, 11], ['Hardwood floors', n.hardwood, 'sq ft', 12, 16, 24], ['Tile floors', n.tile, 'sq ft', 18, 26, 40], ['Basement vinyl floor', n.vinyl, 'sq ft', 5, 7.5, 11], ['Epoxy floors', n.garage + n.bare, 'sq ft', 5, 8, 12],
-      ['Inside doors, 8 ft tall', n.doors, 'doors', 700, 1100, 1900], ['Baseboards, casing and trim', inside, 'sq ft', 5, 8, 13], ['Fireplace and its surround', 1, '', 6000, 11000, 20000], ['Closet shelves and drawers', n.closets, 'ft', 160, 260, 450], ['Pantry shelves and mud room cubbies', 2, 'sets', 5000, 9000, 16000],
+      ['Insulation', n.floors, 'sq ft', 2, 3, 5], ['Drywall', n.floors + n.garage, 'sq ft', 6, 8, 11], ['Paint', n.floors + n.garage, 'sq ft', 3.5, 5, 8], ['Hardwood floors', n.hardwood, 'sq ft', 9, 13, 19], ['Tile floors', n.tile, 'sq ft', 14, 20, 32], ['Epoxy floors in the garage and storage room', n.garage + n.bare, 'sq ft', 4, 6, 10],
+      ['Inside doors, 8 ft tall', n.doors, 'doors', 450, 750, 1300], ['Baseboards, casing and trim', n.floors, 'sq ft', 4, 6, 10], ['Fireplace and its surround', 1, '', 4000, 7500, 14000], ['Closet shelves and drawers', n.closets, 'ft', 100, 180, 350], ['Pantry shelves and mud room cubbies', 2, 'sets', 3000, 6000, 12000],
     ],
     'Kitchen, laundry and baths': [
-      ['Cabinets, upper and lower', n.cabinets, 'ft', 450, 750, 1300], ['Stone counters', n.counters, 'sq ft', 90, 130, 190], ['Stone on the kitchen walls', n.slabs, 'sq ft', 90, 130, 190], ['Kitchen and laundry sinks and faucets', 3, 'sets', 700, 1400, 2800], ['Appliances you picked, with tax', 1, '', ...same(buy.all)], ['Hood, delivery and appliance installation', 1, '', 4000, 7000, 12000],
-      ['Bath vanities, tops, faucets and mirrors', n.vanities, 'ft', 600, 1000, 1800], ['Toilets', n.toilets, 'toilets', 500, 900, 2000], ['Showers: tile, glass door and fixtures', n.showers, 'showers', 9000, 15000, 26000], ['Master bathtub in stone', 1, '', 3500, 6500, 12000], ['Towel hooks, rings and paper holders', n.baths, 'baths', 100, 250, 500],
+      ['Cabinets, upper and lower', n.cabinets, 'ft', 300, 500, 900], ['Stone counters', n.counters, 'sq ft', 65, 95, 150], ['Stone on the kitchen walls', n.slabs, 'sq ft', 65, 95, 150], ['Kitchen and laundry sinks and faucets', 3, 'sets', 400, 900, 2000],
+      ['Bath vanities, tops, faucets and mirrors', n.vanities, 'ft', 350, 650, 1200], ['Toilets', n.toilets, 'toilets', 300, 600, 1500], ['Showers: tile, glass door and fixtures', n.showers, 'showers', 6000, 10000, 18000], ['Master bathtub in stone', 1, '', 2500, 4500, 9000], ['Towel hooks, rings and paper holders', n.baths, 'baths', 75, 175, 400],
+    ],
+  }, shares: [['Builder\u2019s overhead and profit', 10, 15, 20]] },
+  { name: 'Often separate', groups: {
+    'Before building': [
+      ['Tearing down the old house, with asbestos survey and city permit', 1, '', 20000, 35000, 60000], ['Survey and soil test', 1, '', 2000, 4000, 7500], ['Water and sewer connection', 1, '', 5000, 10000, 22000], ['Insurance while building', 1, '', 3000, 5000, 9000],
+    ],
+    'Finished basement': [
+      ['Walls, ceilings, wiring, heat, doors and paint', n.cellar, 'sq ft', 28, 42, 65], ['Vinyl floor', n.vinyl, 'sq ft', 4.5, 7, 10], ['Full bath', 1, '', 15000, 24000, 40000], ['Closet shelves', n.cellarClosets, 'ft', 100, 180, 350],
+    ],
+    'Appliances and equipment': [
+      ['Appliances you picked, with tax', 1, '', ...same(buy.all)], ['Hood, delivery and appliance installation', 1, '', 3000, 5000, 9000], ['Internet panel, network cables and fiber conduit', 1, '', 4000, 7000, 12000], ['Security cameras', 1, 'set', 2000, 4000, 8000], ['Car charger', 1, '', 800, 1500, 3000], ['Porch and patio heaters', 3, 'heaters', 450, 900, 1700],
     ],
     Yard: [
-      ['Driveway', n.drive, 'sq ft', 11, 15, 22], ['Paver walkways', n.pavers, 'sq ft', 20, 28, 42], ['Patio and front porch paving', n.patio, 'sq ft', 18, 26, 38], ['Cedar fence, 6 ft', n.fence, 'ft', 55, 80, 120], ['Gates', n.gates, 'gates', 700, 1200, 2200], ['Grading, lawn, sprinklers and plants', n.green, 'sq ft', 4, 7, 12],
+      ['Driveway', n.drive, 'sq ft', 8, 11, 16], ['Paver walkways', n.pavers, 'sq ft', 15, 21, 32], ['Patio and front porch paving', n.patio, 'sq ft', 13, 19, 30], ['Cedar fence, 6 ft', n.fence, 'ft', 45, 65, 100], ['Gates', n.gates, 'gates', 500, 900, 1700], ['Grading, lawn, sprinklers and plants', n.green, 'sq ft', 3, 5, 9],
     ],
-  };
+  }, shares: [['Architect and engineers, share of the builder\u2019s part', 3, 5, 8], ['For surprises, share of everything above', 5, 10, 15]] }];
 }
-// Shares of everything above.
-export const SHARES = [["Architect and engineers", 4, 7, 10], ["Builder's overhead and profit", 15, 18, 22], ['For surprises (contingency)', 8, 10, 15]];
 // Things that are not part of building the house.
 export const extras = (n, buy) => [
   ['Beds with mattresses', n.beds, 'beds', 700, 1600, 3500], ['Nightstands', n.stands, '', 120, 300, 700], ['Sofas and love seats', n.sofas, '', 900, 2200, 5000], ['Kids\u2019 desks, IKEA RELATERA', n.kidDesks, '', ...[1, 1, 1].map(() => 159.99 * TAX)], ['Office desks', n.desks, '', 400, 800, 1600], ['Desk chairs', n.deskChairs, '', 120, 300, 900],
   ['Dining, card table and lounge chairs, stools', n.chairs, '', 120, 300, 800], ['Dining and card tables', n.dining, '', 500, 1400, 3500], ['Bookcases', n.cases, '', 120, 350, 900], ['TV consoles with TVs', n.consoles + 1, '', 600, 1300, 2800],
-  ['Guest washer and dryer, with tax', 1, '', buy.washer, buy.washer, buy.washer], ['Steam for the master shower, with tax, not installed', 1, '', buy.steam, buy.steam, buy.steam],
+  ['Whole-house generator, 26 kW, with gas and power lines', 1, '', 11000, 15000, 20000], ['Guest washer and dryer, with tax', 1, '', buy.washer, buy.washer, buy.washer], ['Steam for the master shower, with tax, not installed', 1, '', buy.steam, buy.steam, buy.steam],
 ];
 
-export function total(groups) {
-  const base = [3, 4, 5].map((k) => sum(Object.values(groups).flat(), (row) => row[1] * row[k])), shares = SHARES.map(([name, ...p]) => [name, p, p.map((v, k) => (base[k] * v) / 100)]);
-  return { base, shares, all: base.map((v, k) => v + sum(shares, (s) => s[2][k])) };
+const cost = (rows) => [3, 4, 5].map((k) => sum(rows, (r) => r[1] * r[k])), plus = (a, b) => a.map((v, k) => v + b[k]);
+// Adds up both parts. The builder's share is of the builder's work, the architect's is of the builder's part, and the one for surprises is of everything before it.
+export function total([builder, apart]) {
+  const share = ([name, ...p], of) => ({ name, p, sums: of.map((v, k) => (v * p[k]) / 100) }), work = cost(Object.values(builder.groups).flat()), fee = share(builder.shares[0], work), one = plus(work, fee.sums);
+  const rest = cost(Object.values(apart.groups).flat()), plans = share(apart.shares[0], one), spare = share(apart.shares[1], plus(plus(one, rest), plans.sums)), two = plus(plus(rest, plans.sums), spare.sums);
+  return { sums: [one, two], shares: [[fee], [plans, spare]], all: plus(one, two) };
 }
 
 const money = (v, to = 1) => `$${(Math.round(v / to) * to).toLocaleString('en-US')}`, each = (v) => (v < 100 && v % 1 ? `$${v.toFixed(2)}` : money(v));
@@ -100,8 +110,10 @@ const body = (name, rows, sums, label = 'Subtotal') => `<tbody><tr class="group"
 const table = (inner) => `<div class="wide"><table><thead><tr><th scope="col">Item</th><th scope="col">How much</th><th scope="col">Price of one</th><th scope="col">Low</th><th scope="col">Likely</th><th scope="col">High</th></tr></thead>${inner}</table></div>`;
 
 export function page(n = amounts(), buy = appliances()) {
-  const groups = items(n, buy), { shares, all } = total(groups), more = extras(n, buy), cost = (rows) => [3, 4, 5].map((k) => sum(rows, (r) => r[1] * r[k])), round = (v) => money(v, 10000), inside = n.floors + n.cellar;
-  const fees = shares.map(([name, p, v]) => `<tr><th scope="row">${name}</th><td></td><td>${p[0]} \u2013 ${p[2]}%</td>${v.map((x) => `<td>${money(x, 100)}</td>`).join('')}</tr>`);
+  const both = parts(n, buy), { sums, shares, all } = total(both), more = extras(n, buy), round = (v) => money(v, 10000);
+  const fee = ({ name, p, sums: v }) => `<tr><th scope="row">${name}</th><td></td><td>${p[0]} \u2013 ${p[2]}%</td>${v.map((x) => `<td>${money(x, 100)}</td>`).join('')}</tr>`, last = (name, v) => `<tr class="all"><th colspan="3" scope="row">${name}</th>${v.map((x) => `<td>${money(x, 100)}</td>`).join('')}</tr>`;
+  const part = ({ name, groups }, k, end = '') => `<h2>${name}</h2>\n${table(Object.entries(groups).map(([title, rows]) => body(title, rows.map(row), cost(rows))).join('') + body(k ? 'Design and surprises' : 'Builder', shares[k].map(fee), shares[k].map((s) => s.sums).reduce(plus)) + `<tbody>${last(name, sums[k])}${end}</tbody>`)}`;
+  const tile = (name, v, mark = '') => `<div${mark}><dt>${name}</dt><dd>${round(v[1])}<small>${round(v[0])} to ${round(v[2])}</small></dd></div>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -123,15 +135,16 @@ li{margin:4px 0}@media (max-width:640px){dl{grid-template-columns:1fr}}@media pr
 <body>
 <main>
 <h1>Cost to build the house</h1>
-<dl>${['Low', 'Likely', 'High'].map((name, k) => `<div${k === 1 ? ' class="likely"' : ''}><dt>${name}</dt><dd>${round(all[k])}<small>${money(all[k] / inside)} per sq ft</small></dd></div>`).join('')}</dl>
-<p class="note">A rough estimate, not a quote. Land is not included. Per sq ft counts all ${(Math.round(inside / 10) * 10).toLocaleString('en-US')} finished sq ft, with the basement. Low and High are if every price came in low, or every one high, so the real cost should land between them.</p>
-${table(Object.entries(groups).map(([name, rows]) => body(name, rows.map(row), cost(rows))).join('') + body('Design, builder and surprises', fees, [0, 1, 2].map((k) => sum(shares, (s) => s[2][k]))) + `<tbody><tr class="all"><th colspan="3" scope="row">Total</th>${all.map((v) => `<td>${money(v, 100)}</td>`).join('')}</tr></tbody>`)}
+<dl>${tile(both[0].name, sums[0])}${tile(both[1].name, sums[1])}${tile('All together', all, ' class="likely"')}</dl>
+<p class="note">A rough estimate for a new house in Birmingham, Michigan, not a quote. Compare a builder\u2019s price with the first number, then ask which things in the second part it includes. The big numbers are the likely ones: ${money(sums[0][1] / n.floors)} per sq ft for the builder\u2019s part and ${money(all[1] / n.floors)} for everything, over the ${(Math.round(n.floors / 10) * 10).toLocaleString('en-US')} sq ft above ground. The ranges are if every price came in low, or every one high.</p>
+${part(both[0], 0)}
+${part(both[1], 1, last('All together', all))}
 <h2>Not in the total</h2>
-<ul><li>The land, and tearing down a house if one stands on it</li><li>Loan interest, property tax and closing costs</li><li>Curtains, decoration and moving</li><li>The cars, bikes, tools and yard machines</li></ul>
+<ul><li>The land</li><li>The city\u2019s demolition bonds, $2,000 for the house and $500 for a garage, which you get back</li><li>Loan interest, property tax and closing costs</li><li>Curtains, decoration and moving</li><li>The cars, bikes, tools and yard machines</li></ul>
 <h2>Furniture and things to add later</h2>
 ${table(body('Not part of building', more.map(row), cost(more), 'Total'))}
 <h2>Where the numbers come from</h2>
-<ul class="note"><li>The amounts are counted in the 3D model, with the design it opens with.</li><li>The appliances, kids\u2019 desks, guest washer and steam are the prices of the chosen models.</li><li>All other prices are our rough ranges, guided by 2026 guides for <a href="https://remodelcalculators.com/brick-veneer-cost">brick and stone</a>, <a href="https://www.costtorenovate.com/blog/cost-per-square-foot-by-project/">floors, paint and tile</a>, <a href="https://plan7architect.com/architect-fee-calculator-cla1/">architects</a> and <a href="https://draftingbuddies.com/blogs/general-contractor-fee-structures/">builders</a>. A builder\u2019s bid replaces them.</li><li>To compare: one local builder\u2019s guide gives <a href="https://www.reschkadesignbuild.com/articles/cost-to-build-a-house-in-michigan/">$350 to $500 per sq ft</a> for custom homes with high-end finishes in Oakland County.</li></ul>
+<ul class="note"><li>The amounts are counted in the 3D model, with the design it opens with.</li><li>The appliances, kids\u2019 desks, guest washer and steam are the prices of the chosen models.</li><li>All other prices are our rough ranges, guided by 2026 guides for <a href="https://buildmatinsight.com/construction-cost/app-cost/cost-build-new-construction-detailed-breakdown">new houses</a> and <a href="https://remodelcalculators.com/brick-veneer-cost">brick and stone</a>. A builder\u2019s bid replaces them.</li><li>Tearing down is from a <a href="https://kaakarliconstruction.com/guides/custom-home-cost-bloomfield-hills/">local builder\u2019s guide</a>, $20,000 to $60,000. It depends on the old house\u2019s size and any asbestos. Birmingham <a href="https://bhamgov.org/about_birmingham/city_departments/building_department/demolition_requirements.php">asks for</a> an asbestos survey, fences, and the utilities cut off first; its permit is $200 for a house and $200 for a garage.</li><li>Building permits are a guess. We couldn\u2019t find the city\u2019s own list of fees.</li><li><a href="https://anasazibuilders.com/blog/whats-included-custom-home-builder-quote/">What builders often leave out</a> of their price.</li><li>To compare: the same local guide gives $350 to $700 per sq ft for custom homes around Birmingham, and <a href="https://www.reschkadesignbuild.com/articles/cost-to-build-a-house-in-michigan/">another</a> gives $350 to $500 in Oakland County with high-end finishes.</li></ul>
 </main>
 </body>
 </html>
