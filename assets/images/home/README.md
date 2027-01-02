@@ -5,6 +5,8 @@ The home page now shows only `front-elevation.png`, a picture of
 right and above, 2119 x 1203. `site-views.cjs` in the home-3d-model skill takes it again, from
 the angle of the picture the owner sent December 29, 2026. The other pictures here
 are no longer on the home page; the text below describes the earlier gallery.
+The owner had its 47 unused pictures deleted January 2, 2027; they are in the
+history, last at `d0ad1b7f`.
 
 Captured November 30, 2026 from the local furnished Three.js viewer in Night
 mode. These are actual model screenshots, not generated room pictures or
@@ -26,7 +28,7 @@ overviews, kitchen, living room, pantry, mudroom, office, primary bedroom/bath
 and one representative children's bedroom. Clearer pantry and cubby details
 come from the existing `../rooms/` captures.
 
-This directory retains the original 49-picture capture study for reuse.
+This directory held the original 49-picture capture study.
 Duplicate exterior/bedroom views, closets, corridors, toilets and mostly
 empty spaces are no longer shown on the home page.
 

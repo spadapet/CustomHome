@@ -1,6 +1,9 @@
 # Earlier model captures
 
-The viewer these were taken from was removed December 28, 2026.
+The viewer these were taken from was removed December 28, 2026. The owner had the
+30 unused captures here deleted January 2, 2027; they are in the history, last at
+`d0ad1b7f`. Only `exterior-threequarter.png`, `upstairs-primary.png` and
+`upstairs.png` are left. The text below describes the whole set.
 
 Indoor pictures refreshed December 2, 2026 after ceiling lights and island
 pendants were removed; unchanged exterior captures are from November 30.
@@ -26,6 +29,3 @@ the collapsible navigation. Matching 3D links remain. Night was enabled through 
 control; the viewer now also opens in Night by default. No geometry, finishes or saved
 layouts were changed for the captures. The appliance budget includes stainless
 refrigeration panels; the captured model still shows its existing wood panels.
-
-Regenerate affected views after model changes. Keep filenames stable so room
-page links continue to work.
