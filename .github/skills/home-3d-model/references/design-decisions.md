@@ -151,6 +151,7 @@ anything under "Removed or rejected".
   Stones are counted at the sizes drawn: about 1 per sq ft for cut stone and fieldstone, 3.4 for ledgestone, and one 32" x 18" block per 4 sq ft. Stone trim, corner blocks, columns and the stone base of the walls are not in it. The base is taken out of the bricks.
 - **Flooring areas:** the owner asked for hardwood, bathroom tile and the basement's luxury vinyl. `flooring.js` measures the drawn floors between the walls, doorways included, so it follows the options.
   The tile in the mud room, laundry and mechanical room is on its own line. What is under cabinets, tubs and showers counts; stairs, wall tile and cutting waste do not. The powder room is drawn in hardwood.
+- **1' x 1' grid:** the checkbox in View draws it on every floor and, since the owner asked to see it outside too, on top of the grass, pavers, driveway, sidewalk, street, porches and their steps. Inside, stairs stay plain.
 - **Room sizes:** the checkbox in View shows only each room's size. The owner had the room names removed from it.
 - **Appliance card:** a click on an appliance opens a small card with its brand, model and a link to its page. The owner asked for this in place of names switched on by a checkbox, so do not bring the names back. `products.js` holds the ones he chose; `B.name()` marks where each one is.
   An appliance with no chosen model has no card; do not make one up.

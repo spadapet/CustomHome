@@ -24,3 +24,17 @@ test('The page opens on the outside, closed and in daylight, fills in the rest, 
   assert.ok(hanging.length > 10 && hanging.every((name) => /light|globes/.test(name)), `hidden until asked for: ${hanging}`);
   for (const [i, [hidden, changed]] of views.entries()) assert.ok(hidden > 20 && changed < 12, `view ${i}: ${hidden} parts left out, ${changed} differences`);
 });
+
+test('The 1 ft grid shows on the grass, the driveway, the pavers and the porch, and goes away again', { skip: !browser() && 'no Edge or Chrome' }, () => {
+  const got = evaluate(`
+    window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16);
+    const gl = H.renderer.getContext(), draw = H.renderer.render.bind(H.renderer), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, grid = document.getElementById('grid'); let next = null;
+    H.renderer.render = (s, c) => { draw(s, c); if (!next || s !== H.scene) return; const a = new Uint8Array(w * h * 4), go = next; next = null; gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); go(a); };
+    const shot = () => { const shown = new Promise((go) => (next = go)); H.redraw(); return shown; }, changed = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) n += Math.abs(a[i + 1] - b[i + 1]) > 12; return n / (w * h); }, out = {};
+    for (const [name, x, y, z] of [['grass', 15, 80, -2], ['driveway', 44, 70, -1.92], ['pavers', 22, 62, -1.93], ['porch', 22.5, 54.8, H.house.plan.porch]]) {
+      H.camera.position.set(x - 28, z + 1.6, y - 26 + 0.01); H.controls.target.set(x - 28, z, y - 26); H.controls.update();
+      const before = await shot(); grid.click(); const on = await shot(); grid.click(); out[name] = [changed(before, on), changed(before, await shot())];
+    }
+    done(out);`, { gpu: true, size: [700, 450], budget: 60000 });
+  for (const [name, [on, off]] of Object.entries(got)) { assert.ok(on > 0.01 && on < 0.3, `${name}: ${on} of the picture changed`); assert.ok(off < 0.001, `${name}: ${off} still differs`); }
+});

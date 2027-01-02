@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { christmasMaterials } from './christmas.js';
-import { FLOOR0, FLOOR2, GARAGE_FLOOR } from './plan.js';
+import { FLOOR0, FLOOR2, GARAGE_FLOOR, GRADE, STREET } from './plan.js';
 import { canvas, drawNow, rnd, reseed, shade } from './art.js';
 import { siding, BASE } from './siding.js';
 import { mosaic } from './stonework.js';
@@ -376,17 +376,18 @@ export function createMaterials(aniso, env) {
   M.heat = std({ color: 0xff7a2c, emissive: 0xff5a18, emissiveIntensity: 1.2 }); // the patio heater, which stays lit when the fireplace is off
   const poured = tex(pebbles(), [4, 4], aniso); M.concretePebble = std({ map: poured, roughness: 0.95 }); M.concreteCut = std({ map: poured, roughness: 1 }); // the porches and the joints cut in them
   M.trim.side = THREE.DoubleSide; M.trimShade.color.copy(M.trim.color).multiplyScalar(0.45);
-  // One-foot grid, drawn by the floor materials themselves and only at floor height, so stairs and rails stay plain.
+  // One-foot grid, drawn by the materials of the floors and the ground themselves, and only on top. Inside it is only at floor height, so stairs and rails stay plain.
   M.grid = { value: 0 };
-  const onFloor = [FLOOR0, 0, FLOOR2, GARAGE_FLOOR].map((z) => `(vGridPos.y > ${(z - 0.03).toFixed(3)} && vGridPos.y < ${(z + 0.14).toFixed(3)})`).join(' || ');
-  const addGrid = (s) => {
+  const between = (low, high) => `(vGridPos.y > ${low.toFixed(3)} && vGridPos.y < ${high.toFixed(3)})`, onFloor = [FLOOR0, 0, FLOOR2, GARAGE_FLOOR].map((z) => between(z - 0.03, z + 0.14)).join(' || ');
+  const onTop = (low, high) => `vGridUp > 0.9 && ${between(low, high)}`, onGround = onTop(STREET.road - 0.05, GARAGE_FLOOR - 0.005), onPorch = onTop(GRADE, 0.05); // the steps in the garage are concrete too, and start at its floor
+  const addGrid = (where) => (s) => {
     s.uniforms.uGrid = M.grid;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGridPos;')
-      .replace('#include <project_vertex>', '#include <project_vertex>\nvGridPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGridPos;\nuniform float uGrid;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGridPos;\nvarying float vGridUp;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvGridPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvGridUp = (modelMatrix * vec4(objectNormal, 0.0)).y;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGridPos;\nvarying float vGridUp;\nuniform float uGrid;')
       .replace('#include <map_fragment>', `#include <map_fragment>
       vec2 gridPx = max(fwidth(vGridPos.xz), vec2(1e-4));
-      if (uGrid > 0.5 && (${onFloor})) {
+      if (uGrid > 0.5 && (${where})) {
         vec2 gridLine = 1.0 - smoothstep(vec2(0.0), vec2(1.0), (abs(fract(vGridPos.xz - 0.5) - 0.5) - 0.012) / gridPx);
         gridLine *= min(vec2(1.0), 0.4 / gridPx); // fade where lines would be closer than a few pixels
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.02, 0.03, 0.05), 0.7 * max(gridLine.x, gridLine.y));
@@ -399,7 +400,8 @@ export function createMaterials(aniso, env) {
   M.clearBox = std({ color: 0xe6f0f2, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false });
   for (const k of Object.keys(TILE_ROOMS)) M[k] = std({ map: M.tile.map, color: TINT });
   M.epoxy = std({ map: tex(flakes(), [3, 3], aniso), color: TINT, roughness: 0.35 }); // the garage's floor and the storage room's
-  for (const k of ['wood', 'vinyl', ...Object.keys(TILE_ROOMS), 'tileLight', 'epoxy']) M[k].onBeforeCompile = addGrid;
+  for (const [where, names] of [[onFloor, ['wood', 'vinyl', ...Object.keys(TILE_ROOMS), 'tileLight', 'epoxy']], [onGround, ['grass', 'lotLine', 'walk', 'drive', 'road', 'concrete', 'concreteLight']], [onPorch, ['concretePebble', 'concreteCut']]])
+    for (const k of names) { M[k].onBeforeCompile = addGrid(where); M[k].customProgramCacheKey = () => 'grid ' + where; } // the functions read the same, so the key tells them apart
   // Lays the tile in every room. `styles` has the style of each. Rooms with the same tile share one picture.
   const laid = new Map();
   M.layTile = (styles) => {

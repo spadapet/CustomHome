@@ -84,6 +84,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   only the outside has to be ready. `build.mjs` lets the panel show before the code runs. `house.update(…, soon)` then draws the sections in
   `STREET_SIDE` and puts the others off (`later` in `builder.js`); `fill()` in `main.js` draws those a few at a time after the first picture, and uploads
   them before they show. `finish()` does the rest at once, for a walk, the lighting test or editing the furniture. A new section that shows from the street belongs in `STREET_SIDE`, or it pops in late.
+- The 1 ft grid is drawn by the materials of the floors and the ground (`addGrid` in `materials.js`), at the heights in `onFloor`, `onGround` and `onPorch`. A new floor or paving material has to be added to one of those lists. They stay separate meshes, since they have their own shader.
 - Pictures in `art.js` are drawn when a material first shows, not when it is made. `drawNow(picture)` does it at once.
 - `indoors` in `sight.js` leaves out, in the outside view, the furniture that no window or open door shows from where the camera is: two thirds or more of the draw calls.
 - `unseen` in `sight.js` leaves out furniture during a walk: the basement's, except near the
