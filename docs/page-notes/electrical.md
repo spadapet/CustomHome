@@ -87,6 +87,46 @@ Two patio ceiling lights follow the roof behind the living room, at x = 3.3 / 9.
 
 - Wire CAT6 for external and internal POE security cameras.
 
+- Ready for AT&T fiber internet (asked for January 2, 2027; see below)
+
+<a id="fiber"></a>
+
+### AT&T fiber
+
+AT&T says its technician may have to run a new fiber line to the house, buried later if it isn't yet, and extends the fiber inside to its Wi-Fi gateway, so the visit needs someone at home and access to the yard
+([AT&T, how fiber is installed](https://www.att.com/internet/fiber-internet-installation/), read January 2, 2027). No current AT&T guide for a new single house was found. The sizes below are our advice, for AT&T's builder contact and the electrician to confirm.
+
+**Where it is in the 3D model**
+
+| Part | Place |
+| --- | --- |
+| Fiber box outside | Left wall, 2 ft up, in front of the gate, so AT&T needs no way into the yard |
+| Internet panel | Basement storage room, on the wall right behind that box, clear of the electric panel |
+
+**Before the walls and trenches close**
+
+| What | Where |
+| --- | --- |
+| 2" conduit with a pull string and wide bends | From where AT&T's line reaches the lot to the fiber box. In the same trench as the electric service only if DTE and the code allow it |
+| 1 1/4" conduit with a pull string | From the fiber box through the wall to the internet panel. Sealed against water |
+| Two 1 1/2" conduits | From the internet panel to the first floor and on to the attic. One stays empty for later |
+| Outlet on its own circuit, and a battery backup | At the internet panel, so the internet stays on in a short outage |
+| Board or panel that lets Wi-Fi through | 3 x 4 ft, with room for the fiber's end, gateway, patch panel, switch and camera recorder |
+
+**Network cables, each one its own run back to the internet panel** (Cat6A for the Wi-Fi points, Cat6 or Cat6A for the rest)
+
+| Room | Runs |
+| --- | --- |
+| Wi-Fi points in the ceiling | 4: basement rec room, first floor by the kitchen, second floor loft, garage. The gateway is in a concrete basement, so it can't cover the house alone |
+| Library (office) | 4: 2 at each desk |
+| Behind the TVs | 2 each: living room, master bedroom, loft, rec room; 1 in the guest room |
+| Kids' study | 2 |
+| Bedrooms 2 to 5 | 1 each |
+| Cameras and doorbell | 1 each, as listed above |
+| Garage | 1 by the car charger |
+
+**To ask AT&T:** is fiber service confirmed at this lot, does it come underground or overhead and from which side, who supplies and pulls the conduit, and where may the box go?
+
 - One high-mounted electrical outlet in the master bedroom, hidden behind the TV
 
 - Electrical outlets on the front porch for Christmas lights and other decorations

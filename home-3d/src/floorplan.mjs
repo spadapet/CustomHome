@@ -88,6 +88,7 @@ const DRAW = {
   sofa: (w, d) => cushions(w, d, w > 7 ? 3 : 2, SOFT),
   chair: (w, d) => piece(-w / 2, 0.15, w / 2, d, SOFT, 0.2) + piece(-w / 2, 0, w / 2, 0.24, SHELF, 0.1),
   deskChair: () => oval(0, 1, 0.78, 0.74, SOFT) + tag('path', { d: `M${n(-0.72)} ${n(0.62)}Q0 ${n(-0.3)} ${n(0.72)} ${n(0.62)}`, stroke: LINE, 'stroke-width': 3 }),
+  armchair: () => piece(-1.02, 0.4, 1.02, 2.5, SOFT, 0.2) + piece(-1.02, 0, 1.02, 0.5, SHELF, 0.12) + [-1.25, 1].map((u) => piece(u, 0.15, u + 0.25, 2.45, SHELF, 0.06)).join(''),
   swivel: () => oval(0, 0, 1.2, 1.2, SOFT) + tag('path', { d: `M${n(-1.0)} ${n(0.62)}A${n(1.18)} ${n(1.18)} 0 1 1 ${n(1.0)} ${n(0.62)}L${n(0.68)} ${n(0.5)}A${n(0.82)} ${n(0.82)} 0 1 0 ${n(-0.68)} ${n(0.5)}Z`, stroke: LINE, fill: SHELF }),
   desk: (w, d) => piece(-w / 2, 0, w / 2, d, SHELF) + piece(-0.8, 0.35, 0.8, 0.55, PAPER, 0.03), standingDesk: (w, d) => DRAW.desk(w, d),
   bookcase: (w, d) => piece(-w / 2, 0, w / 2, d, SHELF, 0) + line(-w / 2, d * 0.7, w / 2, d * 0.7, FAINT) + line(-w / 2, 0, w / 2, d, FAINT) + line(w / 2, 0, -w / 2, d, FAINT),
@@ -116,9 +117,11 @@ function furniture(m, level, own) {
     if (kind === 'shower') { const g = gaps(f), glass = [[x1, y1, x2, y1], [x2, y1, x2, y2], [x1, y2, x2, y2], [x1, y1, x1, y2]].filter((_, k) => g[k] > 0.2); return shower(x1, y1, x2, y2, glass); }
     if (kind === 'chair') { const { q, at } = toward(f, mates((r) => r.kind === 'spot' && r.max[0] - r.min[0] > 3 && r.min[2] < f.min[2] + 1)), round = Math.abs(q.max[0] - q.min[0] - q.max[1] + q.min[1]) < 0.2; const way = round ? heading([x, y], middle(q)) : Math.round(heading([x, y], at) / 90) * 90; return put(x, y, way, tag('g', { transform: `translate(0 ${n(-0.8)})` }, DRAW.chair(1.5, 1.6))); }
     if (kind === 'deskChair') { const t = toward(f, mates((r) => /desk$/i.test(r.kind))), way = t ? Math.round(heading([x, y], t.at) / 90) * 90 : 270; return put(x, y, way, tag('g', { transform: `translate(0 ${n(-1)})` }, DRAW.deskChair())); }
-    if (kind === 'swivel' && section.startsWith('sitting')) return put(x, y, (f.args[3] * 180) / Math.PI - 90, DRAW.swivel());
+    if (DRAW[kind] && (section?.startsWith('sitting') || (section === 'master bedroom' && kind !== 'closet'))) { // these stand where the layout says, not against the nearest wall
+      const way = (720 - Math.round((f.args[2] * 180) / Math.PI)) % 360; if (kind === 'chair' || kind === 'armchair') return put(x, y, way, tag('g', { transform: `translate(0 ${n(kind === 'chair' ? -0.8 : -1.25)})` }, DRAW[kind](1.5, 1.6)));
+      return placed(f, way);
+    }
     if (kind === 'swivel') { const table = items.find((q) => q.section === section && q.kind === 'spot' && q.max[2] - q.min[2] < 1.5 && q.max[0] - q.min[0] > 1.5), to = table ? middle(table) : middle({ min: [20, 34.6], max: [32, 51.1] }); return put(x, y, heading([x, y], to), DRAW.swivel()); }
-    if (kind === 'sofa' && section === 'sitting foot') return placed(f, 270);
     if (kind === 'sofa') { const tv = mates((q) => q.kind === 'mediaConsole')[0]; if (tv) { const [u, v] = middle(tv), across = x2 - x1 > y2 - y1; return placed(f, across ? (v < y ? 180 : 0) : u < x ? 90 : 270); } return placed(f, against(f, false)); }
     if (['bed', 'toilet'].includes(kind)) return placed(f, against(f, true));
     if (['vanity', 'gavino', 'desk', 'standingDesk', 'bookcase', 'bench', 'mediaConsole', 'closet'].includes(kind)) return placed(f, against(f, false));
@@ -192,7 +195,7 @@ const FIXED = [
     const c = 11.42, back = 17.08 - d, x0 = back - 3.66, y0 = c - 5.63, y1 = c + 5.63, tip = back - 7.66, D = 3.66;
     const family = piece(0.92, c - 3.75, 2, c + 3.75, SHELF, 0) + rect(0.92, c - 1.75, 1.7, c + 1.75, INK)
       + (couch(m, own) ?? own('sofa/sofa1', tag('path', { d: `M${n(tip)} ${n(y0)}H${n(back)}V${n(y1)}H${n(x0)}V${n(y0 + D)}H${n(tip)}Z`, fill: SOFT, stroke: LINE }) + line(tip, y0 + 0.75, back - 0.75, y0 + 0.75) + line(back - 0.75, y0 + 0.75, back - 0.75, y1) + line(tip + 0.55, y0 + 0.75, tip + 0.55, y0 + D) + line(x0, y1 - 0.55, back - 0.75, y1 - 0.55) + line(x0, y0 + 0.75, x0, y0 + D) + line((tip + 0.55 + x0) / 2, y0 + 0.75, (tip + 0.55 + x0) / 2, y0 + D) + [0, 1, 2].map((i) => line(x0, y0 + D + (i * (y1 - 0.55 - y0 - D)) / 3, back - 0.75, y0 + D + (i * (y1 - 0.55 - y0 - D)) / 3)).join(''))
-      + own('sofa/side1', table(back - 1.15, y1 + 0.85))) + [[4.75, -0.95], [8.55, -2]].map(([x, a], i) => own(`rug and chairs/swivel${i + 1}`, put(x, c + 4.55, (a * 180) / Math.PI - 90, DRAW.swivel()))).join('')
+      + own('sofa/side1', table(back - 1.15, y1 + 0.85))) + [[4.75, -0.95], [8.55, -2]].map(([x, a], i) => own(`rug and chairs/swivel${i + 1}`, put(x, c + 4.55, (a * 180) / Math.PI - 90, tag('g', { transform: `translate(0 ${n(-1.25)})` }, DRAW.armchair())))).join('')
       + (m.movable.some((e) => e.id === 'tree and piano/tree1') ? own('tree and piano/tree1', oval(2.78, 2.78, 1.75, 1.75, '#eaf0e6') + [...Array(12)].map((_, i) => line(2.78, 2.78, 2.78 + 1.7 * Math.cos((i * Math.PI) / 6), 2.78 + 1.7 * Math.sin((i * Math.PI) / 6), '#b9c8b0')).join('')) : '')
       + own('tree and piano/piano1', piece(1.44, 20.63, 6.56, 21.85, INK, 0.05) + piece(1.5, 19.66, 6.5, 20.65, PAPER, 0.03) + [...Array(25)].map((_, i) => line(1.7 + i * 0.19, 19.72, 1.7 + i * 0.19, 20.3, LINE, { 'stroke-width': 0.6 })).join('') + piece(2.42, 18.37, 5.58, 19.35, SOFT, 0.1));
     const burner = (x, y, r) => oval(x, y, r) + oval(x, y, r * 0.55, r * 0.55, 'none', { stroke: FAINT });

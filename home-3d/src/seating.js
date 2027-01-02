@@ -4,9 +4,9 @@ import { pieces, FACING } from './pieces.js';
 
 // Couches and chairs in front of the living room fireplace. `rear` is the one in `living.js`.
 export const SEATING = {
-  'L-shaped': [['rear', 'L, short side at the back windows'], ['front', 'L, short side at the piano'], ['small', 'Small L and a swivel chair'], ['chaiseRear', 'Chaise at the back windows'], ['chaiseFront', 'Chaise at the piano'], ['ushape', 'U-shaped']],
-  Sofas: [['long', 'One long sofa'], ['chairs', 'Sofa and two swivel chairs'], ['love', 'Sofa and love seat'], ['facing', 'Two sofas facing each other']],
-  Round: [['curved', 'Curved sofa'], ['round', 'Four swivel chairs']],
+  'L-shaped': [['rear', 'L, short side at the back windows'], ['front', 'L, short side at the piano'], ['small', 'Small L and an armchair'], ['chaiseRear', 'Chaise at the back windows'], ['chaiseFront', 'Chaise at the piano'], ['ushape', 'U-shaped']],
+  Sofas: [['long', 'One long sofa'], ['chairs', 'Sofa and two armchairs'], ['love', 'Sofa and love seat'], ['facing', 'Two sofas facing each other']],
+  Around: [['curved', 'Curved sofa'], ['round', 'Four armchairs']],
 };
 export const SEATING_VIEW = { id: 'seating', level: '1', at: [9.6, 11.2, 1], from: [15.6, 19.6, 8.2] };
 
@@ -56,19 +56,19 @@ function curved(B) {
   return [-1, 0, 1].flatMap((k) => [R - 0.4, R - 3.1].map((r) => [x + Math.cos(k * (BEND - 0.06)) * r, c + Math.sin(k * (BEND - 0.06)) * r]));
 }
 
-const toward = (x, y, tx, ty) => [x, y, 0, Math.atan2(ty - y, tx - x)]; // a swivel chair and the point it is turned to
+const toward = (x, y, tx, ty) => [x, y, Math.atan2(tx - x, ty - y)]; // an armchair and the point it is turned to
 const LAYOUTS = {
   front: (F, sofa) => sofa(() => corner(F, c - 5.78, c + 5.48, ['front'], TIP, 3)),
-  small: (F, sofa) => { sofa(() => corner(F, c - 5, c + 4.3, ['rear'], BACK - 6.8, 2)); F.swivel(...toward(7.6, c + 4.7, 5, c)); },
+  small: (F, sofa) => { sofa(() => corner(F, c - 5, c + 4.3, ['rear'], BACK - 6.8, 2)); F.armchair(...toward(7.6, c + 4.7, 5, c)); },
   chaiseRear: (F, sofa) => sofa(() => straight(F, BACK, c, LEFT, [[2.9, 'chaise', 5.7], [2.7], [2.7]])),
   chaiseFront: (F, sofa) => sofa(() => straight(F, BACK, c, LEFT, [[2.7], [2.7], [2.9, 'chaise', 5.7]])),
   ushape: (F, sofa) => sofa(() => corner(F, c - 6.5, c + 5.9, ['rear', 'front'], TIP, 2)),
   long: (F, sofa) => sofa(() => straight(F, BACK, c, LEFT, row(3, 2.95))),
-  chairs: (F, sofa) => { sofa(() => straight(F, BACK, c, LEFT, row(3, 2.3))); for (const e of [-1, 1]) F.swivel(...toward(7.9, c + e * 5, 5.6, c)); },
+  chairs: (F, sofa) => { sofa(() => straight(F, BACK, c, LEFT, row(3, 2.3))); for (const e of [-1, 1]) F.armchair(...toward(7.9, c + e * 5, 5.6, c)); },
   love: (F, sofa) => { sofa(() => straight(F, BACK, c + 0.7, LEFT, row(3, 2.3))); sofa(() => straight(F, 8, c - 7, FRONT, row(2, 2.35), 3.4)); },
   facing: (F, sofa) => { for (const [e, turn] of [[-1, FRONT], [1, REAR]]) sofa(() => straight(F, 9.1, c + e * 5.7, turn, row(3, 2.3), 3.3)); },
   curved: (F, sofa, B) => sofa(() => { for (const [x, y] of curved(B)) F.rod('walnut', x, y, 0, 0.3, 0.08); }),
-  round: (F) => { for (const [r, a] of [[7.2, -0.86], [7.2, -0.29], [7.2, 0.29], [7.2, 0.86]]) F.swivel(...toward(3.4 + Math.cos(a) * r, c + Math.sin(a) * r, 3.4, c)); },
+  round: (F) => { for (const [r, a] of [[7.6, -0.74], [7.6, -0.25], [7.6, 0.25], [7.6, 0.74]]) F.armchair(...toward(3.4 + Math.cos(a) * r, c + Math.sin(a) * r, 3.4, c)); },
 };
 
 // Each one is a section of its own, so moves saved in the furniture layout stay with the layout of the couches they were made in.

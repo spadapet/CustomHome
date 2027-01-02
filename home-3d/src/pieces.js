@@ -202,6 +202,22 @@ export function pieces(B, G, base, style) {
     const s = spot(x, y, turn); s.sit(0, -0.34, 1.66, [1.6, 0], -0.08); s.soft(m, -0.76, 0.76, -0.7, 0.75, 1.36, 1.66, 0.1, 0.05); s.round(leg, -0.68, 0.68, -0.64, 0.68, 1.26, 1.4, 0.03);
     s.soft(m, -0.72, 0.72, -0.86, -0.66, 1.72, 3.02, 0.09, 0.03, -0.1); for (const u of [-0.62, 0.62]) { s.beam(leg, [u, -0.66, 1.3], [u, -0.86, 2.6], 0.1); s.beam(leg, [u, -0.62, 1.32], [u * 1.06, -0.76, 0], 0.11); s.beam(leg, [u, 0.6, 1.32], [u * 1.04, 0.66, 0], 0.11); }
   }
+  // Armchair, 2'-6" wide: cushions in a walnut frame with flat wood arms, or with `wing` a high upholstered one to read in. It goes by the middle of its seat.
+  function armchair(x, y, turn, { m = 'boucle', wing = false } = {}) {
+    const s = spot(x, y, turn), w = 'walnut'; s.sit(0, -0.3, 1.55, [1.7, 0], -0.2);
+    if (wing) {
+      for (const u of [-0.95, 0.95]) for (const v of [-0.95, 0.95]) s.beam(w, [u, v, 0.5], [u * 1.05, v * 1.08, 0], 0.13);
+      s.round(m, -1.18, 1.18, -1.15, 1.16, 0.48, 1.05, 0.08); s.soft(m, -0.78, 0.78, -0.72, 1.22, 1.03, 1.56, 0.13, 0.06); s.soft(m, -1.02, 1.02, -1.3, -0.72, 0.95, 3.6, 0.16, 0.05, -0.1);
+      for (const e of [-1, 1]) { const [p, q] = [e * 0.8, e * 1.25].sort((i, j) => i - j); s.soft(m, p, q, -1.05, 1.1, 0.9, 2.05, 0.15, 0.03); s.soft(m, ...[e * 0.86, e * 1.2].sort((i, j) => i - j), -1.2, -0.3, 1.95, 3.3, 0.14, 0.02); }
+      return;
+    }
+    for (const e of [-1, 1]) {
+      const u = e * 1.13; s.beam(w, [u, 1, 2], [u, 1.12, 0], 0.12); s.beam(w, [u, -0.85, 2], [u, -1.2, 0], 0.12); s.round(w, u - 0.13, u + 0.13, -1.15, 1.2, 1.97, 2.06, 0.03); s.beam(w, [u, 1.05, 0.98], [u, -1.05, 0.86], 0.08, 0.2);
+      s.beam(w, [e * 0.82, -0.9, 0.9], [e * 0.82, -1.38, 2.85], 0.1);
+    }
+    for (const [v, z] of [[1.03, 0.98], [-1, 0.87]]) s.beam(w, [-1.13, v, z], [1.13, v, z], 0.09, 0.2); for (const [v, z] of [[-1.38, 2.83], [-1.16, 1.95]]) s.beam(w, [-0.86, v, z], [0.86, v, z], 0.09, 0.14);
+    s.soft(m, -1, 1, -0.95, 1.12, 1.04, 1.55, 0.13, 0.06); s.soft(m, -0.98, 0.98, -1.25, -0.72, 1.42, 3, 0.15, 0.08, -0.22);
+  }
   function deskChair(x, y, turn, m = 'leather') {
     const s = spot(x, y, turn); s.sit(0, -0.3, 1.7, [1.5, 0], -0.08); for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 + 0.3; s.beam('metal', [0, 0, 0.3], [Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.2], 0.09); s.ball('dark', Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0.1, 0.1); }
     s.rod('metal', 0, 0, 0.25, 1.4, 0.07); s.soft(m, -0.8, 0.8, -0.76, 0.8, 1.38, 1.7, 0.12, 0.05); s.soft(m, -0.74, 0.74, -0.92, -0.7, 1.82, 3.5, 0.1, 0.05, -0.1); s.beam('metal', [0, -0.6, 1.4], [0, -0.92, 2.3], 0.16, 0.05);
@@ -480,5 +496,5 @@ export function pieces(B, G, base, style) {
   }
 
   const slim = (draw) => (...a) => B.slim(() => draw(...a)); // easy to walk past
-  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, paperHolder, paperStand, hook, towelHook, valve, seatShower, bottleNiche, tiledWall, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer, washTower }, G, base);
+  return B.made({ ...S, note: (kind, data) => B.note(kind, { floor: G, ...data }), spot, legs, lamp, books, folded, shoes, mirror, sconce, towelRing, paperHolder, paperStand, hook, towelHook, valve, seatShower, bottleNiche, tiledWall, bed, nightstand: slim(nightstand), bench: slim(bench), monitor, desk: slim(desk), standingDesk: slim(standingDesk), chair: slim(chair), deskChair: slim(deskChair), armchair: slim(armchair), sofa: slim(sofa), slim, item: (kind, draw) => B.item(kind, draw), television, mediaConsole, bookcase, garment, hang, wireBasket, closet, closetCorner, toilet, stoneTop, faucet, waterDispenser, vanity, gavino, shower, washer, washTower }, G, base);
 }

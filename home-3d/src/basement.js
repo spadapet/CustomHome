@@ -57,6 +57,13 @@ function furnace({ spot }) {
   const p = spot(0.94, 46.4, RIGHT); p.box('board', -1.4, 1.4, 0.005, 0.05, 2.6, 6.8); p.round('metal', -0.6, 0.6, 0.05, 0.36, 3.4, 6, 0.02); p.round('bar', -0.52, 0.52, 0.355, 0.375, 3.5, 5.9, 0.01); p.box('matteBlack', 0.36, 0.42, 0.37, 0.4, 4.6, 4.85); for (const u of [-0.35, 0, 0.3]) p.beam('pearl', [u, 0.15, 6], [u, 0.15, 8.4], 0.06);
   const f = spot(24.8, 47.9); f.rod('steel', 0, 0, 0.001, 0.012, 0.3, 20); for (const u of [-0.15, 0, 0.15]) f.box('dark', u - 0.03, u + 0.03, -0.2, 0.2, 0.012, 0.014);
   const q = spot(2.3, 49.8); q.rod('matteBlack', 0, 0, 0.001, 0.06, 0.8, 24); q.rod('pearl', 0.2, 0, 0.06, 8.4, 0.08);
+  // Internet panel behind the fiber box outside: the fiber comes down its orange conduit at the right, to the box that ends it and the gateway. Under them a patch panel and a switch for the cables from every room, a battery on a shelf, and an outlet. It stays clear of the space in front of and over the electric panel.
+  const n = spot(0.94, 42.6, RIGHT); n.box('board', -1.5, 1.5, 0.005, 0.05, 2.9, 6.9);
+  n.beam('orange', [1.25, 0.13, 6.2], [1.25, 0.13, 8.9], 0.13); for (const u of [-1.25, -1]) n.beam('orange', [u, 0.13, 6.95], [u, 0.13, 8.9], 0.11); // the other two are for the cables going up, one of them empty for later
+  n.round('pearl', 0.98, 1.4, 0.05, 0.17, 5.65, 6.2, 0.03); n.beam('lemon', [1.05, 0.12, 5.66], [0.62, 0.14, 5.5], 0.02); n.round('pearl', 0.22, 0.72, 0.06, 0.38, 5.45, 6.45, 0.05); n.box('moss', 0.44, 0.5, 0.38, 0.384, 6.2, 6.24);
+  n.round('matteBlack', -1.3, 0.05, 0.05, 0.32, 5.9, 6.08, 0.01); n.round('metal', -1.3, 0.05, 0.05, 0.5, 5.5, 5.68, 0.01); for (let i = 0; i < 12; i++) { const u = -1.2 + i * 0.1; for (const [z, v] of [[5.99, 0.32], [5.59, 0.5]]) n.box('gap', u - 0.03, u + 0.03, v, v + 0.005, z - 0.035, z + 0.03); if (i % 4 < 3) n.wire('denim', [u, 0.34, 5.97], [u, 0.52, 5.6], 0.016); }
+  for (let i = 0; i < 6; i++) n.wire('denim', [-1.28 + i * 0.05, 0.1 + (i % 2) * 0.05, 6.08], [-1.28 + i * 0.05, 0.1 + (i % 2) * 0.05, 7.05], 0.025);
+  n.box('metal', -0.95, 0.35, 0.05, 0.62, 3.6, 3.64); n.round('matteBlack', -0.75, 0.15, 0.1, 0.55, 3.64, 4.25, 0.03); n.box('moss', -0.4, -0.2, 0.55, 0.553, 4.05, 4.08); n.round('casing', 0.72, 1.12, 0.05, 0.075, 4.1, 4.5, 0.01); for (const u of [0.83, 1.01]) for (const z of [4.2, 4.4]) n.box('dark', u - 0.03, u + 0.03, 0.075, 0.078, z - 0.04, z + 0.04);
 }
 
 function recRoom(B, F, { d, dz, int0 }, o) {

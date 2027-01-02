@@ -961,6 +961,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - **Window wells:** Bedroom 5's at the right wall, y 2.56 to 7.97, 3'-5" out, with a ladder and a flat grate, sill 3.5 ft above the basement floor. The three
   high short windows on the left have none: they are in the stone base above the pavers, 10 1/2" tall.
 - **Meters** on the left wall: electric at y 49.4, 3'-6" up; gas at y 45.
+- **Fiber box** for AT&T on the same wall at y 41.2, 8" x 10" and 2 ft up, in front of the gate, with a conduit from underground. What to wire for it is in `docs/page-notes/electrical.md`.
 - **Hose bibs** 19" above the grass, without hoses: right wall at y 39.39, midway between the gate and the front corner, left wall at y 43 under the library's window, and the dining bump-out's right side.
 - **Cans:** garbage, recycling and yard waste, in this order from the garage's side door toward the rear.
 - **Firewood rack** at the right fence, behind the gate.
@@ -1091,14 +1092,14 @@ These pieces are not in the tables of section 18.
   (3.72 in the styles with a thinner shelf at 3.35 to 3.63 ft: `slab`, `marble`, `grayMarble`, `black`, `greenMarble`, `veined`, `granite`, `onyx`, `limestone`, `travertine`, `plaster`, `hood`, `concrete`, `herringbone`, `walnut` and `slats`). Both stand out 0.62 ft. A wall lamp on the far side of each window, 9.42 ft from the middle and 5.5 ft up: behind the tree, and over the end of the piano. Every fireplace style has them; between a window and the fireplace there is no room for one.
 - **Sectional,** 11'-3" by 7'-8", 3.66 ft deep, mushroom: its back at x 16.08, from y 5.79 to 17.05, facing the fire. The short side runs along
   y 5.79 to 9.45 toward the fireplace, to x 8.42.
-- **Two swivel chairs** across from the short side, both cream: one at (4.75, 15.97), turned toward the rear and a bit to the right, and one at (8.55, 15.97), toward the
+- **Two armchairs**, walnut with flat arms, across from the short side, both cream: one at (4.75, 15.97), turned toward the rear and a bit to the right, and one at (8.55, 15.97), toward the
   rear and a bit to the left.
 - **Lamp table** at the couch's open end, (14.93, 17.9), 1.44 ft across.
-- The page opens without the swivel chairs and the lamp table, because the owner took them out (section 22).
-- **Other seating** (`seating`, `rear` above): the same fabrics and depth, with the back of every couch at x 15.08, where the owner moved the first one. `front` is the mirrored L, y 5.64 to 16.9. `small` is an L 9'-4" by 6'-10" and a swivel chair at (7.6, 16.12).
+- The page opens without the armchairs and the lamp table, because the owner took them out (section 22).
+- **Other seating** (`seating`, `rear` above): the same fabrics and depth, with the back of every couch at x 15.08, where the owner moved the first one. `front` is the mirrored L, y 5.64 to 16.9. `small` is an L 9'-4" by 6'-10" and an armchair at (7.6, 16.12).
   `chaiseRear` and `chaiseFront` are a 9'-6" sofa with a chaise 2'-11" wide and 5'-8" deep at one end. `ushape` is 12'-5" long, with both short sides to x 7.42 and 5 ft between them. `long` is a 10'-1" sofa.
-  `chairs` is an 8'-2" sofa with a swivel chair on each side, at (7.9, 11.42 ± 5). `love` is that sofa and a 5'-11" love seat with its back at y 4.42. `facing` is two 8'-2" sofas across from each other, 4'-10" apart, with their backs at y 5.72 and 17.12.
-  `curved` is a sofa bent on an 8 ft radius, and `round` four swivel chairs in an arc around the fire. None has a lamp table. Each keeps the patio door, piano, tree and the way behind it clear.
+  `chairs` is an 8'-2" sofa with an armchair on each side, at (7.9, 11.42 ± 5). `love` is that sofa and a 5'-11" love seat with its back at y 4.42. `facing` is two 8'-2" sofas across from each other, 4'-10" apart, with their backs at y 5.72 and 17.12.
+  `curved` is a sofa bent on an 8 ft radius, and `round` four armchairs in an arc around the fire. None has a lamp table. Each keeps the patio door, piano, tree and the way behind it clear.
 - No rug here or in any other room, and no coffee table.
 - **Christmas tree** with an angel, 7'-6", in the rear left corner at (2.78, 2.78).
 - **Upright piano** against the stairs, x 1.5 to 6.5 and y 19.68 to 21.85, facing the room, bench at (4, 18.86). While someone sits there, musical notes in four colors float up out of the lid and fade away within 4 seconds.
@@ -1153,7 +1154,7 @@ room, back porch and kitchen. The eight shrubs in front of the porch have small 
 right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55), behind the dining room (17.5, -5.5) and behind the kitchen (38.7, -0.55). Two are on the front of the porch's base, 1 ft above the ground, on both sides of the steps at x 11.5 and 21.66. All of them should be on one switch inside with a timer, and GFCI protected.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
-(28.45, 27.3), and one in the master bedroom at (7.5, 20.6), beside its couch (`sitting` at `sectional`; the other sitting areas are in `sitting.js`). Each is 1.6 ft across and 2 ft high.
+(28.45, 27.3), and one in the master bedroom at (7.5, 20.6), beside its couch (`sitting` at `sectional`; the other layouts of that room are in `sitting.js`). Each is 1.6 ft across and 2 ft high.
 
 ## 16. Bathrooms, laundry and closets
 
@@ -1226,7 +1227,7 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - **Bedroom 5:** queen bed against the rear wall at x 40.3, desk and love seat by the window on the garage side, closet 13'-1" x 3'-8" across the front end, y 18.17 to 21.83, with two sliding panels at x 36.75 to 41.75.
 - **Bath 5:** a high short window just above the ground, in a raised pocket of the ceiling, tub and shower in one, vanity with the sink off to one side.
 - **Storage and furnace room:** flaked epoxy on the concrete floor, bare concrete outer walls, open joists. Furnace on the front wall, water heater, electric panel on the left wall behind the
-  outside meter, floor drain and sump pit. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
+  outside meter, floor drain and sump pit. The internet panel is on the same wall at y 42.6, right behind the fiber box: a 3'-0" x 4'-0" board with the fiber's end, gateway, patch panel, switch, battery and outlet, and conduits up. Shelves 18 ft long and 1.7 ft deep at 2, 4 and 6 ft along the front wall. One
   large duct crosses at y 47.9.
 - The corner behind the stairs stays empty, for a kitchen later.
 - **Pole:** a round steel pipe 3 1/2" thick, painted white, from floor to ceiling at (19.74, 18), as drawn under the middle of the
@@ -1240,6 +1241,13 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 <!-- data:furniture -->
 
 ### First floor
+
+**Family room**
+
+| Piece | x | y | Height above the floor | Faces | Details |
+| --- | --- | --- | --- | --- | --- |
+| Armchair | 3.05 to 6.46 | 14.28 to 17.69 | -0.01 to 3.01 | rear right (144°) | walnut frame with flat arms, cream cushions |
+| Armchair | 6.92 to 10.16 | 14.37 to 17.63 | -0.01 to 3.01 | rear left (205°) | walnut frame with flat arms, cream cushions |
 
 **Dining area**
 
@@ -1386,13 +1394,13 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
 | Sectional couch, the part along the left wall, mushroom | 0.98 to 3.88 | 15.82 to 21.44 | 0 to 2.87 | right |  |
 | Sectional couch, the part along the front wall, mushroom | 0.98 to 6.6 | 18.54 to 21.44 | 0 to 2.87 | rear |  |
 | Side table with a lamp | 6.7 to 8.3 | 19.8 to 21.4 | 0 to 3.22 | front |  |
 | Bed | 0.97 to 8.17 | 6.21 to 11.53 | 0 to 4.3 | right | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 0.98 to 2.38 | 4.17 to 5.97 | 0 to 3.38 | right |  |
 | Nightstand | 0.98 to 2.38 | 11.77 to 13.57 | 0 to 3.38 | right |  |
-| TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
 | Two-tier ceiling light | 7.52 to 10.28 | 9.82 to 12.58 | 7.5 to 8.63 | front |  |
 
 **Master bath**
@@ -1651,6 +1659,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Electric panel | 0.94 to 1.34 | 45 to 47.8 | 2.6 to 8.4 | right |  |
 | Floor drain | 24.5 to 25.1 | 47.6 to 48.2 | 0 to 0.01 | front |  |
 | Sump pit | 1.5 to 3.1 | 49 to 50.6 | 0 to 8.4 | front |  |
+| Internet panel for the fiber | 0.94 to 1.56 | 41.1 to 44.1 | 2.9 to 8.9 | right |  |
 | Storage shelves, 18 ft | 4.4 to 22.4 | 49.36 to 51.06 | 0 to 7.01 | rear |  |
 
 ### Outside
@@ -1745,8 +1754,8 @@ Other products the owner chose or that the sizes come from:
 | Right dormer roof (`rightRoof`) | `upright` Upright back, `past` Ridge 2 ft past the top, `sloped` Sloped back, `through` Ridge through to the rear, `raised` Steeper roof behind it, `level` Level with the roof behind it |
 | Walls (`siding`) | `brick` Brick, `lap` Lap siding, `batten` Board and batten |
 | Fireplace (`fireplace`) | `ledge` Honey stacked stone, oak mantel, `brown` Dark brown stone, oak mantel, `ash` Light gray stacked stone, white mantel, `quartzStone` White quartz strips, oak mantel, `charcoal` Charcoal slate strips, walnut mantel, `rustic` Rust and gray stone, walnut mantel, `field` Gray fieldstone, oak mantel, `tanField` Tan and brown fieldstone, oak mantel, `paleField` White fieldstone, oak mantel, `river` Round river rock, oak mantel, `flag` Buff flagstone, walnut mantel, `travertine` Travertine blocks, bronze trim, `limestone` Rough cream limestone blocks, `ashlar` Gray cut stone in mixed sizes, white mantel, `sandstone` Red sandstone in mixed sizes, walnut mantel, `bluestone` Long bluestone planks, oak mantel, `slab` Quartzite slab and oak slats, `marble` White marble and walnut, `grayMarble` Gray marble, mirrored in the middle, `black` Black marble with gold veins, brass trim, `greenMarble` Dark green marble, brass trim, `veined` Gray soapstone with white veins, walnut shelf, `granite` Gray granite, `onyx` Honey onyx, bronze trim, `brick` Warm red brick, oak mantel, `whiteBrick` Whitewashed brick, oak mantel, `plaster` Cream plaster, long stone hearth, `hood` White plaster with a curved hood, `concrete` Concrete panels, steel shelf, `sageTile` Sage green upright tile, oak mantel, `herringbone` White marble herringbone, bronze trim, `white` White woodwork and marble, `green` Dark green woodwork, black marble, `shiplap` White shiplap and slate, oak mantel, `walnut` Walnut panels over black stone, `slats` Oak slats over black stone |
-| Living room seating (`seating`) | `rear` L, short side at the back windows, `front` L, short side at the piano, `small` Small L and a swivel chair, `chaiseRear` Chaise at the back windows, `chaiseFront` Chaise at the piano, `ushape` U-shaped, `long` One long sofa, `chairs` Sofa and two swivel chairs, `love` Sofa and love seat, `facing` Two sofas facing each other, `curved` Curved sofa, `round` Four swivel chairs |
-| Master bedroom sitting area (`sitting`) | `sectional` Small sectional, `love` Love seat and coffee table, `foot` Love seat facing the TV, `talk` Love seat and two chairs, `chairs` Two chairs by the side window, `windows` Two chairs at the back windows, `chaise` Chaise by the side window, `reading` Reading chair and a bed bench, `open` Open floor |
+| Living room seating (`seating`) | `rear` L, short side at the back windows, `front` L, short side at the piano, `small` Small L and an armchair, `chaiseRear` Chaise at the back windows, `chaiseFront` Chaise at the piano, `ushape` U-shaped, `long` One long sofa, `chairs` Sofa and two armchairs, `love` Sofa and love seat, `facing` Two sofas facing each other, `curved` Curved sofa, `round` Four armchairs |
+| Master bedroom sitting area (`sitting`) | `sectional` Small sectional, `hotel` Two armchairs, bed bench and TV console, `foot` Love seat facing the TV, `vanity` Vanity desk and reading chair, `lounge` Sofa and two armchairs, `library` Bookcases and two reading chairs, `corner` Love seat and an armchair, `chaise` Chaise and a bed bench, `view` Two armchairs at the windows, `den` Sofa facing the TV, `movie` Love seat facing the TV, `nook` Two armchairs and a bed bench, `open` Open floor |
 | Dining room chandelier (`chandelier`) | `shades` Brass bar with shades, `globes` Brass bar with glass globes, `domes` Three brass domes, `drum` Fabric drum, `candles` Bronze candle ring, `lantern` Bronze lantern box, `beads` Beaded basket, `branches` Brass branches with glass balls, `rings` Two slim light rings |
 | Office doors (`officeDoor`) | `swing` Swinging doors, `swingOut` Swinging doors, outward, `pocket` Pocket doors, `pulls` Pocket doors with handles, `swingGrid` Swinging doors, grid, `swingOutGrid` Swinging doors, outward, grid, `pocketGrid` Pocket doors, grid, `pullsGrid` Pocket doors with handles, grid |
 | Powder room window (`powderWindow`) | `tallMost` Tall, frosted up to the top row, `tall` Tall, lower half frosted, `tallFade` Tall, frost fading out in stripes, `tallRibs` Tall, lower half ribbed glass, `tallAll` Tall, all frosted, `wide` Wide, lower part frosted, `wideAll` Wide, all frosted, `small` Small, lower part frosted, `smallAll` Small, all frosted, `smallClear` Small, clear glass |
@@ -2266,7 +2275,7 @@ For the architect, engineer, builder or city:
 - The right hose bib's pipe runs through the garage.
 - Window sizes that Andersen's 100 Series may not offer (some crank windows are over 3 ft wide or 6 ft tall).
 - Egress: whether the basement's 2 ft wide crank windows open wide enough. By Andersen's 100 Series chart they leave about 16" clear, and the code asks for 20".
-- Places of the electric and gas meters.
+- Places of the electric and gas meters, and of the fiber box. AT&T decides where its line comes in, and whether it is underground.
 - Where the drawings disagree, for the architect to settle: the side views draw shingles where the front view and the floor plan show the
   garage's and front porch's roofs with square ends; some window and garage door positions differ between plan and elevation; the
   fireplace bump-out is on the plan but not on the left elevation. That elevation has a basement window where its stone foot is; the model moves the window 3'-3" toward the front.

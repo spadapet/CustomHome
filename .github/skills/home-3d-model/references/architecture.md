@@ -264,7 +264,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   (how far in front of it the lid is, and how high). They are sprites straight in the scene,
   made at the first sitting. When he gets up no more start, and the last ones fade.
 - `porchchairs.js`: every style keeps the same six pieces in the same order, since the saved layouts remove some by name, and stays within 1.05 ft to each side of a chair's middle, clear of the open windows.
-- `sitting.js`: the master bedroom's sitting areas, in the same way: each is a section, `sitting <id>`, and `sitting` in `floorplan.mjs` draws them all.
+- `sitting.js`: the master bedroom's layouts, in the same way: each is a section, `sitting <id>`, with its TV and, unless the bed is at its usual place, its bed and nightstands. Those of the usual place are in the section `master bedroom`, where saved furniture layouts know them. `sitting` and `furniture` in `floorplan.mjs` draw them all.
 - `seating.js`: every layout of couches is a section of its own, `seating <id>`, so moves saved in the furniture layout stay with it. The site's floor plans (`FIXED` in `floorplan.mjs`) draw only the first L and, in `couch`, the U that the page opens with; the build stops at any other. `part` draws one straight run; a corner belongs to two of them.
 - `screen.js` puts a cartoon on a television, a `B.use` of kind `tv` that `use.js` leaves out. `watched` finds the
   one for a seat or bed: within 20 ft, in plain sight, not behind him, and not seen from the side.

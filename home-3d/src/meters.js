@@ -3,7 +3,8 @@ import { roundedBox, lathed } from './builder.js';
 import { GRADE } from './plan.js';
 
 // On the left wall by the library. The electric one is between its window and the front corner. The gas one is low enough to go under the fixed part of the window, which keeps its vent 3 ft from the electric one and from the part that opens.
-const ELECTRIC = 49.4, GAS = 45, EYE = 3.5; // the electric company wants the middle of its meter 3'-6" above the ground
+// The fiber box is in front of the gate, so that the internet company needs no key, and right outside the internet panel in the basement.
+const FIBER = 41.2, ELECTRIC = 49.4, GAS = 45, EYE = 3.5; // the electric company wants the middle of its meter 3'-6" above the ground
 const turned = (points, n = 32) => lathed(points, n).rotateX(Math.PI / 2); // around the way out from the wall
 
 export function meters(B) {
@@ -18,6 +19,9 @@ export function meters(B) {
     const eye = (m, g, smooth) => e.put(m, g.translate(0, EYE, 0.38), smooth);
     eye('steel', turned([[0.3, 0], [0.3, 0.07], [0.27, 0.09], [0.25, 0.09]])); eye('rackGray', turned([[0.25, 0.05], [0.25, 0.16], [0.225, 0.17], [0.001, 0.17]])); eye('pearl', turned([[0.205, 0.17], [0.205, 0.2], [0.001, 0.2]]), false);
     e.box('screen', 0.24, 0.1, 0.02, 0, EYE + 0.05, 0.585, 0.006); e.box('dark', 0.2, 0.035, 0.01, 0, EYE - 0.08, 0.583, 0.003); eye('crystal', turned([[0.245, 0.09], [0.24, 0.27], [0.21, 0.31], [0.001, 0.32]]));
+
+    // Fiber: a small gray box, with its conduit from the street underground. It goes into the wall behind the box, level with the first floor's joists.
+    const f = at(FIBER); f.box('crock', 0.66, 0.84, 0.3, 0, 2.05, 0.15, 0.04); f.box('crock', 0.72, 0.9, 0.05, 0, 2.05, 0.29, 0.02); f.box('dark', 0.05, 0.1, 0.02, 0.26, 2.05, 0.318, 0.006); f.box('pearl', 0.3, 0.09, 0.006, -0.02, 2.24, 0.318, 0.002); rod(f.put, 'rackGray', [0, 0.02, 0.15], [0, 1.66, 0.15], 0.085); rod(f.put, 'crock', [0, 1.55, 0.15], [0, 1.66, 0.15], 0.11);
 
     // Gas: up out of the ground through a shut-off and a regulator, into the meter, then behind it into the wall, level with the first floor's joists.
     const g = at(GAS), O = 0.55, U = 0.75, P = 0.26, TOP = 2.8, pipe = (...pts) => { for (let i = 1; i < pts.length; i++) rod(g.put, 'rackGray', pts[i - 1], pts[i], 0.052); for (const p of pts.slice(1, -1)) g.put('rackGray', new THREE.SphereGeometry(0.075, 16, 12).translate(...p)); };

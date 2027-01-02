@@ -3,11 +3,12 @@ import { roundedBox, sphere, lathed } from './builder.js';
 import { HEARTH, POST } from './plan.js';
 import { fireplace } from './fireplaces.js';
 import { shapes, cushion, dice } from './shapes.js';
+import { pieces } from './pieces.js';
 
 const G = 'furn', WALL = 0.92, REAR = 0.91; // inside faces of the left and rear walls
 
 export function living(B, P, o) {
-  const { box, round, lathe, rod, glow, swivel, wovenShade } = shapes(B, G), c = HEARTH;
+  const { box, round, lathe, rod, glow, wovenShade } = shapes(B, G), c = HEARTH;
   const put = (m, geo, x, y, z, smooth) => B.place(G, m, geo, x, y, z, smooth);
   const back = 17.08; // back of the couch, in line with the dining room wall before it slides
   const tip = Math.max(back - 7.66, 5.6 + P.d); // the couch's side section shortens when it would crowd the fire
@@ -39,10 +40,10 @@ export function living(B, P, o) {
     for (const [a, b] of [...side, [x0, back - bk]]) pad(a, b, cy - 0.33, cy + 0.33, ...up, 0.2, 0.1, -0.16, 'x');
   }
 
-  // Round swivel chairs across from the side of the couch. The second one leaves when the couch comes closer.
+  // Armchairs across from the side of the couch. The second one leaves when the couch comes closer.
   function chairs() {
     const y = c + 4.55, room = back - P.d - 3.66;
-    swivel(4.75, y, 0, -0.95); if (room > 10.4) swivel(8.55, y, 0, -2.0);
+    const F = pieces(B, G, 0), chair = (x, a) => B.item('swivel', () => F.armchair(x, y, Math.PI / 2 - a)); chair(4.75, -0.95); if (room > 10.4) chair(8.55, -2); // named for the round chairs they were, which saved furniture layouts know them by
   }
 
   // Small table and lamp at the open end of the couch.

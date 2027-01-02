@@ -1,19 +1,27 @@
-import { FLOOR2 } from './plan.js';
 import { FACING } from './pieces.js';
 import { sectional } from './seating.js';
 
-// Ways to furnish the free part of the master bedroom, around the bed, nightstands and TV, which stay. The three places for it are the front left corner by the side window,
-// the foot of the bed across from the TV, and the rear right corner by the big windows. The way from the door across the corner to the bath and around the bed stays open.
+// Ways to lay out the master bedroom: where the bed and its nightstands, the TV and the sitting area go. The way from the door across the corner to the bath, the windows and both sides of the bed stays open.
 export const SITTING = {
-  Couches: [['sectional', 'Small sectional'], ['love', 'Love seat and coffee table'], ['foot', 'Love seat facing the TV'], ['talk', 'Love seat and two chairs']],
-  Chairs: [['chairs', 'Two chairs by the side window'], ['windows', 'Two chairs at the back windows']],
-  Reading: [['chaise', 'Chaise by the side window'], ['reading', 'Reading chair and a bed bench']],
-  None: [['open', 'Open floor']],
+  'Bed on the left wall': [['sectional', 'Small sectional'], ['hotel', 'Two armchairs, bed bench and TV console'], ['foot', 'Love seat facing the TV'], ['vanity', 'Vanity desk and reading chair']],
+  'Bed in the back left corner': [['lounge', 'Sofa and two armchairs'], ['library', 'Bookcases and two reading chairs']],
+  'Bed on the bath wall': [['corner', 'Love seat and an armchair'], ['chaise', 'Chaise and a bed bench']],
+  'Bed facing the back windows': [['view', 'Two armchairs at the windows'], ['den', 'Sofa facing the TV']],
+  'Bed under the back windows': [['movie', 'Love seat facing the TV'], ['nook', 'Two armchairs and a bed bench']],
+  'Bed only': [['open', 'Open floor']],
 };
 export const SITTING_VIEW = { id: 'sitting', level: '2', at: [8.4, 11.3, 10.8], from: [19.5, 11.9, 38] };
 
-const { FRONT, RIGHT, REAR } = FACING, M = 'couch', LIGHT = 'boucle';
+const { FRONT, RIGHT, REAR, LEFT } = FACING, M = 'couch', LIGHT = 'boucle', W1 = 0.92, W2 = 16.92, BACK = 0.91, NEAR = 21.5; // the inside of its walls
 const LOVE = { w: 6, d: 2.9, n: 2, m: M };
+// Where the bed stands and where the TV hangs across from it. Only the first is where the plans draw it, and the closet's section draws that one, so that moves saved before there was a choice still fit it.
+export const BEDS = {
+  left: { bed: [W1, 8.87, RIGHT], tv: [W2, 8.4, LEFT] }, corner: { bed: [W1, 5.75, RIGHT], tv: [W2, 5.75, LEFT] }, right: { bed: [W2, 5.75, LEFT], tv: [W1, 5.75, RIGHT] },
+  front: { bed: [6.9, NEAR, REAR], tv: [W2, 5.7, LEFT] }, rear: { bed: [8.8, BACK, FRONT], tv: [8.4, NEAR, REAR] },
+};
+export function masterBed(F, { bed: [x, y, turn] }) {
+  F.bed(x, y, turn, { w: 5, l: 6.67, cover: 'cream' }); for (const e of [-3.8, 3.8]) F.nightstand(...(turn === RIGHT || turn === LEFT ? [x, y + e] : [x + e, y]), turn, { w: 1.8 });
+}
 
 export const sideTable = (F, s) => F.item('side', () => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); })());
 const side = (F, x, y) => sideTable(F, F.spot(x, y));
@@ -32,19 +40,30 @@ const chaise = (F, x, y, turn) => {
     s.soft(M, arm - e + 0.03, e - 0.02, 0.48, 1.12, 1.48, 2.9, 0.19, 0.1, -0.2); s.soft(LIGHT, -0.5, 0.75, 1.1, 1.42, 1.54, 2.42, 0.14, 0.08, -0.26); s.sit(arm / 2, 1.75, 1.52, [2.7, 1.58], -0.3);
   })());
 };
-const swivel = (F, x, y, [tx, ty]) => F.swivel(x, y, FLOOR2, Math.atan2(ty - y, tx - x)); // turned toward a point
+export const turnTo = (x, y, [tx, ty]) => Math.atan2(tx - x, ty - y); // which way something at a point faces to look at another
+const armchair = (F, x, y, to, more) => F.armchair(x, y, turnTo(x, y, to), more), reader = (F, x, y, to) => armchair(F, x, y, to, { wing: true });
 
+// Each is [where the bed is, how wide the console under the TV is or 0, the rest].
 const LAYOUTS = {
-  sectional: (F) => { F.item('sofa', () => F.slim(() => sectional(F, 0.98, 21.44, 5.6, 5.6))()); side(F, 7.5, 20.6); },
-  love: (F) => { F.sofa(5.75, 21.5, REAR, LOVE); side(F, 1.85, 20.6); coffee(F, 5.75, 16.3); },
-  foot: (F) => { F.sofa(8.4, 8.87, RIGHT, LOVE); coffee(F, 13.1, 8.87, 0.85); },
-  talk: (F) => { F.sofa(5.6, 21.5, REAR, LOVE); coffee(F, 5.6, 16.5, 0.85); swivel(F, 2.45, 15.55, [5.6, 16.9]); swivel(F, 8.75, 15.55, [5.6, 16.9]); },
-  chairs: (F) => { side(F, 2.05, 20.35); swivel(F, 2.45, 17.1, [7.6, 14.8]); swivel(F, 5.3, 19.95, [7.9, 15.2]); ottoman(F, 5.45, 16.85); },
-  windows: (F) => { swivel(F, 11.2, 3.1, [13.4, 7]); swivel(F, 15.1, 3.1, [12.6, 7]); side(F, 13.15, 2.05); },
-  chaise: (F) => { chaise(F, 2.35, 21.2, REAR); floorLamp(F, 4.35, 20.7); small(F, 4.3, 19.1); },
-  reading: (F) => { swivel(F, 3.1, 18.7, [8.6, 13.6]); ottoman(F, 5.35, 16.75); floorLamp(F, 1.6, 20.75); small(F, 5.2, 19.9); F.bench(8.35, 8.87, RIGHT, 4.6, LIGHT, 1.5); },
-  open: () => {},
+  sectional: ['left', 0, (F) => { F.item('sofa', () => F.slim(() => sectional(F, 0.98, 21.44, 5.6, 5.6))()); side(F, 7.5, 20.6); }],
+  hotel: ['left', 5, (F) => { F.bench(8.35, 8.87, RIGHT, 4.6, LIGHT, 1.5); armchair(F, 2.75, 15.9, [8, 17.6]); armchair(F, 2.75, 19.85, [8, 18.2]); small(F, 1.75, 17.9); }],
+  foot: ['left', 5, (F) => { F.sofa(8.4, 8.87, RIGHT, LOVE); coffee(F, 12.9, 8.87, 0.85); }],
+  vanity: ['left', 5, (F) => { F.desk(W1, 18.2, RIGHT, 3.9, 1.7, { m: 'mantel' }); F.chair(3.15, 18.2, LEFT); reader(F, 8.9, 19.6, [7.4, 13]); floorLamp(F, 6.9, 20.7); ottoman(F, 8.2, 16.6); }],
+  lounge: ['corner', 5, (F) => { F.sofa(6.3, NEAR, REAR, { w: 7.2, d: 3, n: 3, m: M }); coffee(F, 6.3, 16.6); armchair(F, 4.5, 13.6, [5.9, 17]); armchair(F, 8.1, 13.6, [6.7, 17]); side(F, 1.8, 20.6); }],
+  library: ['corner', 5, (F) => { for (const [i, x] of [3.3, 6.4, 9.5].entries()) F.bookcase(x, NEAR, REAR, { w: 3, h: 6.5, rows: 5, seed: 90 + i }); reader(F, 3.4, 16.3, [7, 13.3]); reader(F, 8.6, 16.3, [5, 13.3]); coffee(F, 6, 15.6, 0.85); floorLamp(F, 1.6, 17.9); }],
+  corner: ['right', 5, (F) => { F.sofa(0.98, 16.6, RIGHT, LOVE); coffee(F, 5.7, 16.6, 0.85); armchair(F, 6.9, 19.7, [4.6, 16.4]); side(F, 1.8, 20.6); }],
+  chaise: ['right', 5, (F) => { chaise(F, 2.35, 21.2, REAR); floorLamp(F, 4.35, 20.7); small(F, 4.3, 19.1); F.bench(9.5, 5.75, LEFT, 4.6, LIGHT, 1.5); }],
+  view: ['front', 5, (F) => { armchair(F, 6.1, 3, [8.4, 8]); armchair(F, 11.3, 3, [9, 8]); coffee(F, 8.7, 4.1, 0.85); F.bench(6.9, 14.05, REAR, 4.6, LIGHT, 1.5); }],
+  den: ['front', 5, (F) => { F.sofa(0.98, 5.7, RIGHT, { w: 7.2, d: 3, n: 3, m: M }); coffee(F, 5.9, 5.7); side(F, 1.8, 10.3); reader(F, 7.6, 2.7, [6.4, 8]); }],
+  movie: ['rear', 5, (F) => { F.sofa(8.8, 8.4, FRONT, LOVE); coffee(F, 8.8, 13, 0.85); }],
+  nook: ['rear', 5, (F) => { armchair(F, 2.75, 15.9, [8, 17.6]); armchair(F, 2.75, 19.85, [8, 18.2]); small(F, 1.75, 17.9); F.bench(8.8, 8.4, FRONT, 4.6, LIGHT, 1.5); }],
+  open: ['left', 0, () => {}],
 };
+export const bedPlace = ({ sitting }) => LAYOUTS[sitting][0];
 
 // Each one is a section of its own, so moves saved in the furniture layout stay with the one they were made in.
-export function sitting(B, F, o) { for (const [id, draw] of Object.entries(LAYOUTS)) B.section(`sitting ${id}`, [o.sitting === id], () => { if (o.sitting === id) draw(F); }); }
+export function sitting(B, F, o) {
+  for (const [id, [place, console, draw]] of Object.entries(LAYOUTS)) B.section(`sitting ${id}`, [o.sitting === id], () => {
+    if (o.sitting !== id) return; const { tv } = BEDS[place]; if (place !== 'left') masterBed(F, BEDS[place]); if (console) F.mediaConsole(...tv, console, 55); else F.television(F.spot(...tv), 55); draw(F);
+  });
+}

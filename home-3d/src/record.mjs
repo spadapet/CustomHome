@@ -2,7 +2,7 @@
 import { Builder, CX, CY } from './builder.js';
 
 // Helpers of `pieces.js` that draw one whole piece, and the ones that hang something on the wall at a spot. The spot itself collects what is drawn by hand.
-const WHOLE = ['bed', 'nightstand', 'bench', 'desk', 'standingDesk', 'chair', 'deskChair', 'sofa', 'mediaConsole', 'bookcase', 'closet', 'closetCorner', 'toilet', 'vanity', 'gavino', 'shower', 'washer', 'washTower', 'tree', 'swivel', 'wovenShade'];
+const WHOLE = ['bed', 'nightstand', 'bench', 'desk', 'standingDesk', 'chair', 'deskChair', 'armchair', 'sofa', 'mediaConsole', 'bookcase', 'closet', 'closetCorner', 'toilet', 'vanity', 'gavino', 'shower', 'washer', 'washTower', 'tree', 'swivel', 'wovenShade'];
 const HUNG = ['television', 'mirror', 'sconce', 'towelRing', 'towelHook', 'paperHolder', 'paperStand'];
 
 export function record() {

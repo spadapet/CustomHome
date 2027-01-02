@@ -7,7 +7,7 @@ import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers.js';
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
-import { sideTable, sitting } from './sitting.js';
+import { bedPlace, BEDS, masterBed, sideTable, sitting } from './sitting.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH, SHELF, KID_DESK } from './pieces.js';
 import { steamShower, steamGenerator, layStone } from './steam.js';
@@ -230,9 +230,9 @@ function second(B, F, P, o) {
 
   const moved = P.toCloset - 7.67; // how far the option moves the door between the master bath and its closet. The shelves on both sides of it follow
   sitting(B, F, o);
-  B.section('master bedroom', [moved, o.masterWindow], () => {
-    F.bed(0.92, 8.87, RIGHT, { w: 5, l: 6.67, cover: 'cream' }); for (const y of [5.07, 12.67]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
-    F.television(spot(16.92, 8.4, LEFT), 55);
+  const usual = bedPlace(o) === 'left';
+  B.section('master bedroom', [moved, o.masterWindow, usual], () => {
+    if (usual) masterBed(F, BEDS.left);
 
     // The master closet is shared: his things are on the left, on both sides of the door, and hers on the right, with the spare bedding over her dresses. Like the kids' it holds only what the owner listed. Without `masterWindow`, the shirts under the window get a second rod over them.
     const shared = { d: WALK_IN, high: false, tags: true }, corner = { d: WALK_IN, only: true, tags: true }, his = ['charcoal', 'denim', 'cream', 'couch', 'moss', 'linen'], arm = 2.255, rods = 2.865 + moved;
