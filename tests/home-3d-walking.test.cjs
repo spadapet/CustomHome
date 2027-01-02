@@ -527,6 +527,24 @@ test('Every shower has a glass door that swings clear of everything in its bath,
   }
 });
 
+test('Every sitting area of the master bedroom stands clear of the bed, the walls and the door, and leaves the ways through the room open', options, async () => {
+  const load = (file) => import(pathToFileURL(path.join(src, file)).href);
+  const [THREE, { Solid }, { createHouse, defaults }, { opening }, { createArrange }, { SITTING }, { FLOOR2 }] = await Promise.all([load('node_modules/three/build/three.module.js'), load('solid.js'), load('house.js'), load('designs.js'), load('arrange.js'), load('sitting.js'), load('plan.js')]);
+  const house = createHouse(new Proxy({ ready() {} }, { get: (t, k) => (t[k] ??= new THREE.MeshBasicMaterial()) })), el = () => ({ style: {}, addEventListener() {}, querySelector: el, getBoundingClientRect: () => ({}) });
+  const arrange = createArrange({ house, scene: new THREE.Scene(), canvas: el(), bar: el(), camera: () => new THREE.PerspectiveCamera(), controls: {}, redraw() {}, changed() {} });
+  for (const [id] of Object.values(SITTING).flat()) {
+    house.update({ ...opening(defaults()), sitting: id, doors: true }, 53, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true);
+    arrange.load(''); arrange.show('2', true); arrange.start(); const mine = house.furniture.filter((it) => it.id.startsWith(`sitting ${id}/`)); assert.equal(mine.length > 0, id !== 'open', id);
+    for (const it of mine) { assert.equal(arrange.hits(it), 0, `${id}: ${it.id} stands in something`); assert.ok(Math.abs(it.box.min.y - FLOOR2) < 0.03, `${it.id} is not on the floor`); }
+    arrange.stop(); house.update({ ...opening(defaults()), sitting: id, walk: true }, 53, 38); for (const g of Object.values(house.groups)) g.updateMatrixWorld(true); const solid = new Solid(); solid.build(house.groups);
+    // Floods the room from just inside its door.
+    const K = 6, at = (i, j) => [0.9 + i / K, 0.9 + j / K], free = new Map(), go = (i, j) => { const k = i + ',' + j; if (!free.has(k)) { const [x, y] = at(i, j); free.set(k, x < 17 && y < 21.5 && x > 0.9 && y > 0.9 && solid.free(x, y, FLOOR2)); } return free.get(k); };
+    const cell = (x, y) => [Math.round((x - 0.9) * K), Math.round((y - 0.9) * K)], start = cell(14, 18.5), been = new Set([start.join()]), todo = [start]; assert.ok(go(...start), `${id}: the door is blocked`);
+    while (todo.length) { const [i, j] = todo.pop(); for (const [p, q] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) if (!been.has(p + ',' + q) && go(p, q)) { been.add(p + ',' + q); todo.push([p, q]); } }
+    for (const [name, x, y] of [['bath door', 15.9, 12.8], ['left side of the bed', 5, 4.9], ['right side of the bed', 5, 12.9], ['back windows', 8.5, 2.2]]) assert.ok(been.has(cell(x, y).join()), `${id}: no way to the ${name}`);
+  }
+});
+
 test('The shorter master shower leaves its own door free and centers the closet door in the wider way', options, async () => {
   const load = file => import(pathToFileURL(path.join(src, file)).href);
   const [THREE, { Solid }, { createHouse, defaults }, { FLOOR2, STEAM }] = await Promise.all([import(pathToFileURL(path.join(src, 'node_modules', 'three', 'build', 'three.module.js')).href), load('solid.js'), load('house.js'), load('plan.js')]);

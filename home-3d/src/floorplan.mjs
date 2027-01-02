@@ -116,7 +116,9 @@ function furniture(m, level, own) {
     if (kind === 'shower') { const g = gaps(f), glass = [[x1, y1, x2, y1], [x2, y1, x2, y2], [x1, y2, x2, y2], [x1, y1, x1, y2]].filter((_, k) => g[k] > 0.2); return shower(x1, y1, x2, y2, glass); }
     if (kind === 'chair') { const { q, at } = toward(f, mates((r) => r.kind === 'spot' && r.max[0] - r.min[0] > 3 && r.min[2] < f.min[2] + 1)), round = Math.abs(q.max[0] - q.min[0] - q.max[1] + q.min[1]) < 0.2; const way = round ? heading([x, y], middle(q)) : Math.round(heading([x, y], at) / 90) * 90; return put(x, y, way, tag('g', { transform: `translate(0 ${n(-0.8)})` }, DRAW.chair(1.5, 1.6))); }
     if (kind === 'deskChair') { const t = toward(f, mates((r) => /desk$/i.test(r.kind))), way = t ? Math.round(heading([x, y], t.at) / 90) * 90 : 270; return put(x, y, way, tag('g', { transform: `translate(0 ${n(-1)})` }, DRAW.deskChair())); }
+    if (kind === 'swivel' && section.startsWith('sitting')) return put(x, y, (f.args[3] * 180) / Math.PI - 90, DRAW.swivel());
     if (kind === 'swivel') { const table = items.find((q) => q.section === section && q.kind === 'spot' && q.max[2] - q.min[2] < 1.5 && q.max[0] - q.min[0] > 1.5), to = table ? middle(table) : middle({ min: [20, 34.6], max: [32, 51.1] }); return put(x, y, heading([x, y], to), DRAW.swivel()); }
+    if (kind === 'sofa' && section === 'sitting foot') return placed(f, 270);
     if (kind === 'sofa') { const tv = mates((q) => q.kind === 'mediaConsole')[0]; if (tv) { const [u, v] = middle(tv), across = x2 - x1 > y2 - y1; return placed(f, across ? (v < y ? 180 : 0) : u < x ? 90 : 270); } return placed(f, against(f, false)); }
     if (['bed', 'toilet'].includes(kind)) return placed(f, against(f, true));
     if (['vanity', 'gavino', 'desk', 'standingDesk', 'bookcase', 'bench', 'mediaConsole', 'closet'].includes(kind)) return placed(f, against(f, false));
@@ -143,9 +145,17 @@ function couch(m, own) {
     + [[y0 + e, y0 + D], [y1 - e, y1 - D]].map(([y, in_]) => line(tip, y, back - e, y) + [tip + 0.55, mid, x0].map((x) => line(x, y, x, in_)).join('')).join(''));
 }
 
-// The master bedroom's sectional, in the corner of the left and the front wall.
-function sectional(m, own) {
-  const q = m.movable.find((e) => e.id === 'master bedroom/sofa1'), [x0, y0] = q.low, [x1, y1] = q.high, D = 2.9, e = 0.42, a = 0.62;
+// The master bedroom's sitting area, without what `furniture` draws: tables, ottomans and lamps are round.
+function sitting(m, own) {
+  return m.movable.filter((q) => q.id.startsWith('sitting ')).map((q) => {
+    const kind = q.id.split('/')[1], [x, y] = q.middle, r = (q.high[0] - q.low[0]) / 2; if (q.id === 'sitting sectional/sofa1') return sectional(q, own);
+    if (/^(side|table|ottoman|lamp)/.test(kind)) return own(q.id, oval(x, y, r, r, kind.startsWith('ottoman') ? SOFT : SHELF) + (/^(side|lamp)/.test(kind) ? oval(x, y, r * 0.42) : ''));
+    return kind.startsWith('chaise') ? own(q.id, piece(...q.low, ...q.high, SOFT, 0.25) + line(q.low[0], q.high[1] - 1.1, q.high[0], q.high[1] - 1.1) + line(q.low[0], q.high[1] - 3, q.high[0], q.high[1] - 3)) : '';
+  }).join('');
+}
+// Its sectional, in the corner of the left and the front wall.
+function sectional(q, own) {
+  const [x0, y0] = q.low, [x1, y1] = q.high, D = 2.9, e = 0.42, a = 0.62;
   return own(q.id, tag('path', { d: `M${n(x0)} ${n(y0)}H${n(x0 + D)}V${n(y1 - D)}H${n(x1)}V${n(y1)}H${n(x0)}Z`, fill: SOFT, stroke: LINE }) + line(x0 + e, y0, x0 + e, y1 - e) + line(x0 + e, y1 - e, x1, y1 - e) + line(x0 + e, y0 + a, x0 + D, y0 + a) + line(x0 + e, y1 - D, x0 + D, y1 - D) + [x0 + D, x1 - a].map((x) => line(x, y1 - D, x, y1 - e)).join(''));
 }
 const bike = (x, y) => piece(x - 0.09, y, x + 0.09, y + 2.2, PAPER, 0.09) + piece(x - 0.09, y + 3.1, x + 0.09, y + 5.3, PAPER, 0.09) + line(x, y + 1.1, x, y + 4.2, LINE, { 'stroke-width': 2 }) + line(x - 0.42, y + 1.5, x + 0.42, y + 1.5, LINE, { 'stroke-width': 1.6 }) + oval(x, y + 3.4, 0.14, 0.32, SHELF);
@@ -197,7 +207,7 @@ const FIXED = [
   },
   (P, own, m) => {
     const side = (x) => piece(x, 26.5, x + 1.6, 28.1, SHELF, 0.8) + oval(x + 0.8, 27.3, 0.34);
-    return own('loft/table1', piece(23.1, 22.85, 26.1, 24.65, SHELF, 0.15)) + own('loft/side1', side(19.95)) + own('loft/side2', side(27.65)) + own('master bedroom/side1', piece(6.7, 19.8, 8.3, 21.4, SHELF, 0.8) + oval(7.5, 20.6, 0.34)) + sectional(m, own)
+    return own('loft/table1', piece(23.1, 22.85, 26.1, 24.65, SHELF, 0.15)) + own('loft/side1', side(19.95)) + own('loft/side2', side(27.65)) + sitting(m, own)
       + piece(17.36, 14.47, 23.62, 17.5, PAPER, 0) + piece(17.8, 14.8, 23.2, 17.2, WATER, 1.1) + oval(18.5, 16, 0.1) + shower(23.67, P.steam.y[0], 27.67, 17.5, [[23.67, P.steam.y[0], 23.67, 17.5], [23.67, P.steam.y[0], 27.67, P.steam.y[0]]])
       + counter(37.5, 25.25, 44.58, 27.3) + piece(38, 25.6, 39.9, 26.95, WATER, 0.12) + oval(38.95, 25.72, 0.09, 0.09, LINE) + rect(28.09, 14.68, 31.59, 16.06, SHELF, { stroke: FAINT }) + piece(52.55, 28.65, 54.96, 30.55, PAPER) + line(53.2, 28.65, 53.2, 30.55);
   },

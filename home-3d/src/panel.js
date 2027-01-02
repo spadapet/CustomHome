@@ -25,6 +25,7 @@ export const PANEL = {
     Colors: ['colors.walls', 'colors.builtins'],
     'Living room': ['fireplace', 'seating', 'christmasTree'],
     'Dining room': ['chandelier', 'diningLamps'],
+    'Master bedroom': ['sitting'],
   },
   plan: { '': ['dining', 'guestSplit', 'studyWall', 'longMud', 'shortShower'] },
 };

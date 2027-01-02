@@ -125,6 +125,7 @@ commit so the next session starts with the truth.
 | `fireplaces.js` | Fireplace styles, with the TV above and the wall lamps beside them |
 | `porchchairs.js` | Styles of the chairs and small tables on the front porch |
 | `seating.js` | The other couches and chairs the living room can have |
+| `sitting.js` | The sitting areas the master bedroom can have |
 | `chandeliers.js` | Styles of the light over the dining table, and the wall lamps beside the window |
 | `rooms.js`, `pieces.js`, `shapes.js` | Other rooms; furniture; basic shapes |
 | `mudroom.js` | Mud room cubbies, and the baskets, closet shelves and jacket rod around its rear |

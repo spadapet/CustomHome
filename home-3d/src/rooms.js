@@ -7,7 +7,7 @@ import { BROOM, broom, broomClip, dock, pantry, tools } from './pantry.js';
 import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers.js';
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
-import { sectional } from './seating.js';
+import { sideTable, sitting } from './sitting.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
 import { pieces, essa, soapPump, FACING, PANEL, REACH, SHELF, KID_DESK } from './pieces.js';
 import { steamShower, steamGenerator, layStone } from './steam.js';
@@ -229,10 +229,10 @@ function second(B, F, P, o) {
   const { spot } = F, up = FLOOR2;
 
   const moved = P.toCloset - 7.67; // how far the option moves the door between the master bath and its closet. The shelves on both sides of it follow
+  sitting(B, F, o);
   B.section('master bedroom', [moved, o.masterWindow], () => {
     F.bed(0.92, 8.87, RIGHT, { w: 5, l: 6.67, cover: 'cream' }); for (const y of [5.07, 12.67]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
     F.television(spot(16.92, 8.4, LEFT), 55);
-    B.item('sofa', () => B.slim(() => sectional(F, 0.98, 21.44, 5.6, 5.6))); sideTable(F, spot(7.5, 20.6)); // clear of the door across the corner
 
     // The master closet is shared: his things are on the left, on both sides of the door, and hers on the right, with the spare bedding over her dresses. Like the kids' it holds only what the owner listed. Without `masterWindow`, the shirts under the window get a second rod over them.
     const shared = { d: WALK_IN, high: false, tags: true }, corner = { d: WALK_IN, only: true, tags: true }, his = ['charcoal', 'denim', 'cream', 'couch', 'moss', 'linen'], arm = 2.255, rods = 2.865 + moved;
@@ -309,7 +309,6 @@ function second(B, F, P, o) {
 }
 
 const doorOf = (P, bath) => showerDoors(P).find((d) => d.id === `${bath} shower`).door;
-const sideTable = (F, s) => F.item('side', () => F.slim(() => { s.lathe('mantel', 0, 0, 0, [[0.001, 0], [0.62, 0], [0.62, 0.08], [0.14, 0.22], [0.1, 1.75], [0.78, 1.88], [0.8, 1.96], [0.001, 1.96]], 28); F.lamp(s, 0, -0.1, 1.96, 'clay', 0.9); })());
 const coffeeTable = (F, s) => F.item('table', () => { for (const u of [-1.35, 1.35]) for (const v of [0.12, 1.68]) s.box('oakDark', u - 0.07, u + 0.07, v - 0.07, v + 0.07, 0, 1.2); s.round('oak', -1.5, 1.5, 0, 1.8, 1.2, 1.35, 0.03); s.box('oak', -1.35, 1.35, 0.15, 1.65, 0.4, 0.47); });
 // Built-in tub in a tiled alcove. `u1` is the end where the steam shower's half wall stands. The tub is a standard 60" x 32" like Kohler's Archer K-1123, 19" high. The stone goes on past its far end, as a ledge for the faucet.
 function tub(B, F, s, u1, u2, front = 3) {

@@ -8,6 +8,7 @@ import { inside, outside } from './flooring.js';
 import { defaults, HOUSE_WALLS, ROOFINGS } from './house.js';
 import { FIREPLACES } from './fireplaces.js';
 import { SEATING } from './seating.js';
+import { SITTING } from './sitting.js';
 import { RIGHT_ROOFS } from './roofs.js';
 import { PORCH_CHAIRS } from './porchchairs.js';
 import { CHANDELIERS } from './chandeliers.js';
@@ -105,7 +106,9 @@ const SPOTS = {
   garage: ['Workbench with a pegboard', 'Lawn mower', 'Shop vac', 'Hanging rail with rakes and a snow shovel', 'Leaf blower, hung up', 'Bike, adult', 'Bike, teenager', 'Bike, adult', 'Bike, teenager', 'Bike, teenager', 'Snow blower'],
   'tool wall': ['Five pegboards with tools, sports and car washing things, and two shelves over them'],
   'bike shelves': ['Two high shelves over the bikes, with a rail of helmet hooks', 'Top shelf, over the bikes and the grocery door'],
-  'master bedroom': ['Sectional couch, the part along the left wall, mushroom', 'Sectional couch, the part along the front wall, mushroom', 'Side table with a lamp', null, 'Steam generator, with two shelves over it'],
+  'sitting sectional': ['Sectional couch, the part along the left wall, mushroom', 'Sectional couch, the part along the front wall, mushroom', 'Side table with a lamp'], 'sitting love': ['Side table with a lamp', 'Round coffee table'], 'sitting foot': ['Round coffee table'], 'sitting talk': ['Round coffee table'],
+  'sitting chairs': ['Side table with a lamp', 'Round ottoman'], 'sitting windows': ['Side table with a lamp'], 'sitting chaise': ['Chaise longue, mushroom', 'Floor lamp', 'Small round table'], 'sitting reading': ['Round ottoman', 'Floor lamp', 'Small round table'],
+  'master bedroom': [null, 'Steam generator, with two shelves over it'],
   loft: ['Side table with a lamp', 'Side table with a lamp', 'Coffee table'],
   'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle niche', 'Hand shower on a slide bar, beside the seat', 'Steam outlet', 'Steam control', 'Tub in its stone deck', 'Tub faucet'],
   laundry: ['Sink counter, folding counter over the machines, wall cabinets', 'Robot vacuum and mop in its dock', 'Laundry hamper on wheels', 'Furnace, with a duct to the ceiling'],
@@ -223,7 +226,7 @@ function tables() {
       ...hoseBibs(P).map((h) => [`Hose bib, ${h.id}`, h.at.map(num).join(', ')]),
     ]),
     cameras: table(['Camera', 'x, y, z', 'Turned from the right toward the street', 'Tilted down'], cameras(P).map((c) => [c.id, c.at.map(num).join(', '), `${num(c.turn)}°`, `${num(c.down)}°`])),
-    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Right dormer roof (`rightRoof`)': RIGHT_ROOFS, 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': Object.values(FIREPLACES).flat(), 'Living room seating (`seating`)': Object.values(SEATING).flat(), 'Dining room chandelier (`chandelier`)': titled(CHANDELIERS), 'Office doors (`officeDoor`)': Object.values(OFFICE_DOORS).flat(), 'Powder room window (`powderWindow`)': Object.values(POWDER_WINDOWS).flat(), 'Front porch chairs (`porchChairs`)': Object.values(PORCH_CHAIRS).flat(), 'Floor tile (`floorTile`, for every tiled floor)': Object.values(FLOOR_TILES).flat(), 'Tiled rooms (each is `same`, or has a floor tile of its own)': Object.entries(TILE_ROOMS).map(([k, [name]]) => [k, name]), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
+    roofing: byGroup({ 'Roofing (`roofing`)': titled(ROOFINGS), 'Right dormer roof (`rightRoof`)': RIGHT_ROOFS, 'Walls (`siding`)': titled(HOUSE_WALLS), 'Fireplace (`fireplace`)': Object.values(FIREPLACES).flat(), 'Living room seating (`seating`)': Object.values(SEATING).flat(), 'Master bedroom sitting area (`sitting`)': Object.values(SITTING).flat(), 'Dining room chandelier (`chandelier`)': titled(CHANDELIERS), 'Office doors (`officeDoor`)': Object.values(OFFICE_DOORS).flat(), 'Powder room window (`powderWindow`)': Object.values(POWDER_WINDOWS).flat(), 'Front porch chairs (`porchChairs`)': Object.values(PORCH_CHAIRS).flat(), 'Floor tile (`floorTile`, for every tiled floor)': Object.values(FLOOR_TILES).flat(), 'Tiled rooms (each is `same`, or has a floor tile of its own)': Object.entries(TILE_ROOMS).map(([k, [name]]) => [k, name]), 'Outside lights (`lightStyle`)': titled(LIGHT_STYLES), 'House number (`numberPlace`)': titled(NUMBER_PLACES), 'Column size (`columnSize`)': Object.entries(COLUMN_SIZES).map(([k, [name, scale]]) => [k, `${name} (x${scale})`]) }),
     frontDoors: byGroup(FRONT_DOORS), garageDoors: byGroup(GARAGE_DOORS), columns: byGroup(COLUMNS), windowTrims: byGroup(WINDOW_TRIMS), hardware: byGroup(HARDWARE), doorHandles: byGroup(DOOR_HANDLES),
     dormerWalls: table(['Group', '`id` name'], [...new Set(Object.values(STYLES).map((s) => s.group))].map((g) => [g, small(Object.entries(STYLES).filter(([, s]) => s.group === g).map(([k, s]) => [k, s.name]))])),
     dressing: table(['Part', 'Name', 'Choices'], Object.entries(DRESSING).map(([k, [title, all]]) => [`\`${k}\``, title, small(Object.entries(all))])),

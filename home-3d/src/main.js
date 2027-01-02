@@ -10,6 +10,7 @@ import { WINDOW_TRIMS, WINDOW_TRIM_VIEW, allBrick, trimColor } from './windowtri
 import { LIGHT_STYLES, LIGHT_VIEW } from './lights.js';
 import { FIREPLACES, FIREPLACE_VIEW } from './fireplaces.js';
 import { SEATING, SEATING_VIEW } from './seating.js';
+import { SITTING, SITTING_VIEW } from './sitting.js';
 import { RIGHT_ROOFS, RIGHT_ROOF_VIEW } from './roofs.js';
 import { PORCH_CHAIRS, PORCH_CHAIR_VIEW } from './porchchairs.js';
 import { FLOOR_TILES, TILE_ROOMS, TILE_VIEWS, tileFor } from './floortile.js';
@@ -512,14 +513,14 @@ function editFurniture() {
 }
 
 // What the Show buttons look at.
-const shows = () => [...OPTIONS, FIREPLACE_VIEW, SEATING_VIEW, CHANDELIER_VIEW, officeDoorView(state.options), POWDER_VIEW, PORCH_CHAIR_VIEW, RIGHT_ROOF_VIEW, ...TILE_VIEWS, DORMER_VIEW, DOOR_HANDLE_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)];
+const shows = () => [...OPTIONS, FIREPLACE_VIEW, SEATING_VIEW, SITTING_VIEW, CHANDELIER_VIEW, officeDoorView(state.options), POWDER_VIEW, PORCH_CHAIR_VIEW, RIGHT_ROOF_VIEW, ...TILE_VIEWS, DORMER_VIEW, DOOR_HANDLE_VIEW, FRONT_DOOR_VIEW, GARAGE_VIEW, COLUMN_VIEW, WINDOW_TRIM_VIEW, LIGHT_VIEW, numberView(state.options.numberPlace)];
 // The dropdowns of styles: the label, the choices, and the full name when the label leans on its group's heading. Choices are names by id, pairs of [id, name], or groups of such pairs.
 const STYLE_ROWS = {
   roofing: ['Roofing', ROOFINGS], siding: ['House walls', HOUSE_WALLS], lightStyle: ['Outside lights', LIGHT_STYLES], numberPlace: ['House number', NUMBER_PLACES],
   columnStyle: ['Columns', COLUMNS, 'Porch columns'], columnSize: ['Column size', Object.entries(COLUMN_SIZES).map(([id, [name]]) => [id, name])], porchChairs: ['Chairs', PORCH_CHAIRS, 'Porch chairs'],
   windowTrim: ['Style', WINDOW_TRIMS, 'Outside window trim'], powderWindow: ['Powder room window', POWDER_WINDOWS], frontDoor: ['Style', FRONT_DOORS, 'Front doors'], garageDoor: ['Door style', GARAGE_DOORS, 'Garage doors'], doorHandles: ['Door handles', DOOR_HANDLES], officeDoor: ['Office doors', OFFICE_DOORS],
   floorWidth: ['Board width', BOARD_WIDTHS.map(([w, name]) => [w, `${name}"`])], floorTile: ['All tiled floors', FLOOR_TILES], ...Object.fromEntries(Object.entries(TILE_ROOMS).map(([id, [name]]) => [id, [name, { same: 'Same as all', ...FLOOR_TILES }]])),
-  hardware: ['Cabinet hardware', HARDWARE], fireplace: ['Fireplace', FIREPLACES], seating: ['Seating', SEATING, 'Living room seating'], chandelier: ['Chandelier', CHANDELIERS, 'Dining room chandelier'],
+  hardware: ['Cabinet hardware', HARDWARE], fireplace: ['Fireplace', FIREPLACES], seating: ['Seating', SEATING, 'Living room seating'], sitting: ['Sitting area', SITTING, 'Master bedroom sitting area'], chandelier: ['Chandelier', CHANDELIERS, 'Dining room chandelier'],
 };
 const CHECK_ROWS = { twoTone: 'Different color inside', entryInside: 'Same color inside', ...Object.fromEntries(OPTIONS.map((c) => [c.id, c.title])) };
 function panelRow(name) {

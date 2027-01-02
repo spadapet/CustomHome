@@ -235,6 +235,7 @@ Settings with a value:
 | `numberPlace` | door |
 | `fireplace` | ledge |
 | `seating` | rear |
+| `sitting` | sectional |
 | `chandelier` | shades |
 | `officeDoor` | swing |
 | `powderWindow` | tallMost |
@@ -1152,7 +1153,7 @@ room, back porch and kitchen. The eight shrubs in front of the porch have small 
 right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55), behind the dining room (17.5, -5.5) and behind the kitchen (38.7, -0.55). Two are on the front of the porch's base, 1 ft above the ground, on both sides of the steps at x 11.5 and 21.66. All of them should be on one switch inside with a timer, and GFCI protected.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
-(28.45, 27.3), and one in the master bedroom at (7.5, 20.6), beside its couch. Each is 1.6 ft across and 2 ft high.
+(28.45, 27.3), and one in the master bedroom at (7.5, 20.6), beside its couch (`sitting` at `sectional`; the other sitting areas are in `sitting.js`). Each is 1.6 ft across and 2 ft high.
 
 ## 16. Bathrooms, laundry and closets
 
@@ -1385,13 +1386,13 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
+| Sectional couch, the part along the left wall, mushroom | 0.98 to 3.88 | 15.82 to 21.44 | 0 to 2.87 | right |  |
+| Sectional couch, the part along the front wall, mushroom | 0.98 to 6.6 | 18.54 to 21.44 | 0 to 2.87 | rear |  |
+| Side table with a lamp | 6.7 to 8.3 | 19.8 to 21.4 | 0 to 3.22 | front |  |
 | Bed | 0.97 to 8.17 | 6.21 to 11.53 | 0 to 4.3 | right | mattress 5'-0" x 6'-8"; cover cream |
 | Nightstand | 0.98 to 2.38 | 4.17 to 5.97 | 0 to 3.38 | right |  |
 | Nightstand | 0.98 to 2.38 | 11.77 to 13.57 | 0 to 3.38 | right |  |
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
-| Sectional couch, the part along the left wall, mushroom | 0.98 to 3.88 | 15.82 to 21.44 | 0 to 2.87 | right |  |
-| Sectional couch, the part along the front wall, mushroom | 0.98 to 6.6 | 18.54 to 21.44 | 0 to 2.87 | rear |  |
-| Side table with a lamp | 6.7 to 8.3 | 19.8 to 21.4 | 0 to 3.22 | front |  |
 | Two-tier ceiling light | 7.52 to 10.28 | 9.82 to 12.58 | 7.5 to 8.63 | front |  |
 
 **Master bath**
@@ -1745,6 +1746,7 @@ Other products the owner chose or that the sizes come from:
 | Walls (`siding`) | `brick` Brick, `lap` Lap siding, `batten` Board and batten |
 | Fireplace (`fireplace`) | `ledge` Honey stacked stone, oak mantel, `brown` Dark brown stone, oak mantel, `ash` Light gray stacked stone, white mantel, `quartzStone` White quartz strips, oak mantel, `charcoal` Charcoal slate strips, walnut mantel, `rustic` Rust and gray stone, walnut mantel, `field` Gray fieldstone, oak mantel, `tanField` Tan and brown fieldstone, oak mantel, `paleField` White fieldstone, oak mantel, `river` Round river rock, oak mantel, `flag` Buff flagstone, walnut mantel, `travertine` Travertine blocks, bronze trim, `limestone` Rough cream limestone blocks, `ashlar` Gray cut stone in mixed sizes, white mantel, `sandstone` Red sandstone in mixed sizes, walnut mantel, `bluestone` Long bluestone planks, oak mantel, `slab` Quartzite slab and oak slats, `marble` White marble and walnut, `grayMarble` Gray marble, mirrored in the middle, `black` Black marble with gold veins, brass trim, `greenMarble` Dark green marble, brass trim, `veined` Gray soapstone with white veins, walnut shelf, `granite` Gray granite, `onyx` Honey onyx, bronze trim, `brick` Warm red brick, oak mantel, `whiteBrick` Whitewashed brick, oak mantel, `plaster` Cream plaster, long stone hearth, `hood` White plaster with a curved hood, `concrete` Concrete panels, steel shelf, `sageTile` Sage green upright tile, oak mantel, `herringbone` White marble herringbone, bronze trim, `white` White woodwork and marble, `green` Dark green woodwork, black marble, `shiplap` White shiplap and slate, oak mantel, `walnut` Walnut panels over black stone, `slats` Oak slats over black stone |
 | Living room seating (`seating`) | `rear` L, short side at the back windows, `front` L, short side at the piano, `small` Small L and a swivel chair, `chaiseRear` Chaise at the back windows, `chaiseFront` Chaise at the piano, `ushape` U-shaped, `long` One long sofa, `chairs` Sofa and two swivel chairs, `love` Sofa and love seat, `facing` Two sofas facing each other, `curved` Curved sofa, `round` Four swivel chairs |
+| Master bedroom sitting area (`sitting`) | `sectional` Small sectional, `love` Love seat and coffee table, `foot` Love seat facing the TV, `talk` Love seat and two chairs, `chairs` Two chairs by the side window, `windows` Two chairs at the back windows, `chaise` Chaise by the side window, `reading` Reading chair and a bed bench, `open` Open floor |
 | Dining room chandelier (`chandelier`) | `shades` Brass bar with shades, `globes` Brass bar with glass globes, `domes` Three brass domes, `drum` Fabric drum, `candles` Bronze candle ring, `lantern` Bronze lantern box, `beads` Beaded basket, `branches` Brass branches with glass balls, `rings` Two slim light rings |
 | Office doors (`officeDoor`) | `swing` Swinging doors, `swingOut` Swinging doors, outward, `pocket` Pocket doors, `pulls` Pocket doors with handles, `swingGrid` Swinging doors, grid, `swingOutGrid` Swinging doors, outward, grid, `pocketGrid` Pocket doors, grid, `pullsGrid` Pocket doors with handles, grid |
 | Powder room window (`powderWindow`) | `tallMost` Tall, frosted up to the top row, `tall` Tall, lower half frosted, `tallFade` Tall, frost fading out in stripes, `tallRibs` Tall, lower half ribbed glass, `tallAll` Tall, all frosted, `wide` Wide, lower part frosted, `wideAll` Wide, all frosted, `small` Small, lower part frosted, `smallAll` Small, all frosted, `smallClear` Small, clear glass |
