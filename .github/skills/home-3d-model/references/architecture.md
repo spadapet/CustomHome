@@ -166,7 +166,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   `FACING`: FRONT, RIGHT, REAR, LEFT is the way the piece faces.
 - `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
   baths, washers and lamps. `dice(seed)` gives
-  repeatable variety. With `tags`, 'double' and 'mixed' sections and the corner get name plates; a new name goes in `TAGS` in
+  repeatable variety. With `tags`, 'double', 'mixed' and 'upper' sections and the corner get name plates, each above what it names; a new name goes in `TAGS` in
   `materials.js`, or the build stops. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end. Both take the color as `m`.
 - `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and so is the guest bath's, `guestShowerDoor`; both are a `glassDoor`, and its ceiling is in the group `lids`. `layStone(B, group, draw)` sets the large tile's joints by place in the room, so that they line up between pieces and walls; draw every piece of `bathStone` through it.

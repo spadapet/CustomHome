@@ -554,6 +554,7 @@ grids and the tall master bath window.
   He asked about natural light there and liked a small high window over the shirts on the right wall, 27" x 18", in place of the two shelves there; a full picture window would have cost the upper shirt rod. It is fixed, above everyone's head and not frosted.
   He then asked for it as an option and whether it was worth it. The answer was that it is a nice extra, not a need, so `closetWindow` is off by default and the two shelves are there without it.
   He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. No other closet has them.
+  A label goes above what it names, at the top of its space or drawer. Those of the folded things were under them at first, and the owner found that wrong: they looked like the next shelf's.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats
