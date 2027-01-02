@@ -5,11 +5,13 @@ import { LAST, loft } from './mudroom.js';
 
 const { FRONT, REAR, LEFT } = FACING;
 const TABLE = [6.5, -1.4], SIDE = 2.32, HEATER = -3.5; // the middle of the table, under the wide window; how far the chairs are from it; and how far out the heater over it is, on the porch ceiling
+const PIT = [13.7, -11.5]; // where the fire pit is kept, on the open corner of the patio. Birmingham allows a portable one to burn only 15 ft from buildings, the fence and anything else that burns, so it is drawn unlit
 const BENCH = { wide: 1.9, deep: BENCH_DEEP, high: 1.5, y: -4 }; // the shoe bench against the dining room's wall, past the steps and the open door: its size, and its middle
 
 export function patioFurniture(B, P, o) {
   const F = pieces(B, 'furn', PAVER, o.hardware);
   B.section('patio furniture', [], () => { smallTable(B, F, ...TABLE); B.item('grill', () => grill(B, F.spot(3.1, PATIO.y + 0.1, FRONT))); });
+  B.section('fire pit', [], () => B.item('pit', () => firePit(F.spot(...PIT))));
   B.section('shoe bench', [], () => B.item('box', () => shoeBench(B, F.spot(PATIO.x - 0.13, BENCH.y, LEFT), BENCH.wide / 2, [-1, 0])));
   const over = pieces(B, 'roofLow', CEIL - 0.04, o.hardware);
   B.section('patio heater', [], () => heater(over.spot(TABLE[0], HEATER, FRONT)));
@@ -68,6 +70,16 @@ function armchair(s) {
   for (let i = 0; i < 6; i++) s.beam('cedar', [-w + 0.03, -0.6 + i * 0.24, 1.31], [w - 0.03, -0.6 + i * 0.24, 1.31], 0.2, 0.05);
   for (let i = 0; i < 5; i++) { const z = 1.72 + i * 0.27; s.beam('cedar', [-w + 0.03, back(z) + 0.01, z], [w - 0.03, back(z) + 0.01, z], 0.05, 0.2); }
   s.soft('linen', -0.76, 0.76, -0.66, 0.74, 1.34, 1.58, 0.08, 0.04); s.sit(0, -0.3, 1.58, [1.5, 0], -0.1);
+}
+
+// Portable smokeless fire pit, 20" across and 17" high on its stand: a double steel wall with air holes, a rolled rim, two handles to carry it, and split logs laid ready inside.
+function firePit(s) {
+  const r = 10 / 12, foot = 0.22, top = 17 / 12, deep = 0.5; s.lathe('dark', 0, 0, 0, [[0.5, 0], [0.56, 0], [0.56, foot], [0.5, foot], [0.5, 0]], 32);
+  s.lathe('stainless', 0, 0, foot, [[0.001, 0], [r - 0.09, 0], [r, 0.09], [r, top - foot - 0.05], [r - 0.03, top - foot], [r - 0.12, top - foot], [r - 0.13, top - foot - 0.05]], 40);
+  s.lathe('charcoal', 0, 0, top - deep, [[r - 0.13, deep - 0.05], [r - 0.15, 0.06], [0.001, 0.06]], 40); s.lathe('char', 0, 0, top - deep + 0.05, [[r - 0.16, 0], [0.45, 0.05], [0.001, 0.07]], 20);
+  for (let i = 0; i < 20; i++) { const a = (i * Math.PI) / 10; s.put('dark', new THREE.CylinderGeometry(0.03, 0.03, 0.012, 8).rotateX(Math.PI / 2).rotateY(a), Math.sin(a) * (r + 0.002), Math.cos(a) * (r + 0.002), foot + 0.17); s.put('dark', new THREE.CylinderGeometry(0.022, 0.022, 0.012, 8).rotateX(Math.PI / 2).rotateY(a), Math.sin(a) * (r - 0.131), Math.cos(a) * (r - 0.131), top - 0.12); }
+  for (const e of [-1, 1]) { const z = top - 0.3; for (const v of [-0.17, 0.17]) s.beam('matteBlack', [e * (r - 0.03), v, z], [e * (r + 0.1), v, z + 0.02], 0.035); s.beam('matteBlack', [e * (r + 0.1), -0.185, z + 0.02], [e * (r + 0.1), 0.185, z + 0.02], 0.045); }
+  for (const [i, [a, z]] of [[0.3, 0.16], [1.35, 0.16], [2.4, 0.17], [0.85, 0.3], [1.9, 0.31]].entries()) { const h = 0.46, c = Math.cos(a) * h, d = Math.sin(a) * h; s.beam(`split${i % 3}`, [-c, -d, top - deep + z], [c, d, top - deep + z + 0.03], 0.15, 0.13); }
 }
 
 // Gas grill on a cart, with a shelf on each side. Someone walking around can lift the lid off the fire and open the doors, and only then is there anything inside.

@@ -964,7 +964,7 @@ in the front wall at y 46.66 to 47. No windows, as drawn.
 - **Cans:** garbage, recycling and yard waste, in this order from the garage's side door toward the rear.
 - **Firewood rack** at the right fence, behind the gate.
 - **Ball locker** at the rear right corner of the house, between the corner and the window well: cedar, with a roof and a front of elastic cords.
-- One shrub at the left front (-6.4, 45). No trees, no fire pit.
+- One shrub at the left front (-6.4, 45). No trees.
 - **Floodlights,** each with two heads: rear corner beside the dining window (z 8), left wall by the stairs (y 27.65, z 6.4), over
   the garage's side door (z 8), and at the rear between the kitchen and prep kitchen windows (z 6.6).
 
@@ -1667,6 +1667,7 @@ Heights here are above the first floor.
 | Armchair | 3.2 to 5.16 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
 | Armchair | 7.84 to 9.8 | -2.24 to -0.36 | -1.93 to 1.03 | rear |  |
 | Gas grill | 0.75 to 5.45 | -13.29 to -11.26 | -1.93 to 2.05 | front |  |
+| Portable fire pit, 20" across, unlit | 12.74 to 14.66 | -12.34 to -10.66 | -1.93 to -0.51 | front |  |
 | Cedar shoe bench | 13.66 to 15.03 | -4.98 to -3.02 | -1.93 to -0.43 | left |  |
 | Electric heater, set into the porch ceiling | 3.95 to 9.05 | -3.84 to -3.16 | 8.89 to 8.96 | front |  |
 | Electric heater, set into the porch ceiling | 2.45 to 7.55 | 54.06 to 54.74 | 8.89 to 8.96 | front |  |
@@ -2232,7 +2233,7 @@ and no notes, help text or badges.
 Do not bring these back: the mud room's closet with its door, its shelving tower at the garage door (its baskets are now in the built-ins), and its low jacket rod; rugs and framed pictures in any room; fabric drapes; wicker baskets anywhere; staging decoration; a separate brick color for the outside of the fireplace; chest freezer and folding tables in the basement storage room; towel bars; pocket doors, except the guest bath's and its toilet's and the options for the kids' study and the office; cushions on the cubby bench; library shelves and plant; the entry's three white wall frames; entry table,
 lamp, mirror and rug; dark trim in the hall; loft game table; upstairs water heater; coffee tables outside the loft and rec room;
 dressers; bookcases in bedrooms; floor lamps; built-ins beside the fireplace; window seats and swivel chairs in the kids' rooms;
-prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; fire pit; deck furniture; outdoor trees; curved paver corners;
+prep kitchen microwave; arcade cabinets and ping-pong table; picnic table; rocking chairs; the fire pit with chairs on the lawn; deck furniture; outdoor trees; curved paver corners;
 the hipped roof of the earlier plan and other roof tops (flat, gambrel-like, one gentler slope); a lowered shower ceiling; appliance names on the model; shadows; notes in the page.
 
 ## 26. Not settled

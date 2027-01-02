@@ -133,8 +133,8 @@ anything under "Removed or rejected".
   61" long, set into the porch ceiling; it is part of the roof, not furniture.
   Someone walking around can use the grill, as the owner asked: look at the lid to open it, with fire and smoke
   that fades as it rises, or lower down at its two doors, with a propane tank behind them. No food on it.
-- **Fire pit:** none; the owner had the one on the lawn removed. Birmingham's fire code wants 15 ft from a portable one to buildings and
-  anything that burns, so it cannot be on the patio.
+- **Fire pit** (`firePit` in `patio.js`): a portable one on the open corner of the patio, unlit, asked for on January 2, 2027 "somewhere around the porch"; she means to move it around, so Edit can. An earlier one on the lawn, with chairs and pavers, was removed.
+  Birmingham's fire code (307.4.3) lets a portable one burn only 15 ft from structures and anything that burns. The patio is where it is kept, so never draw it lit there. The roof over the patio and the rear fence are 29 ft apart, which leaves no room behind the patio; about (44, -18), on the lawn behind the kitchen, measures 15 ft to the house, its roof and the fence, but only 11 ft to the shrubs there.
 - **Lot:** 75 by 130 ft, as the owner said and the county's parcel map shows. He asked for the lot line around it and the sidewalk in front. The line is a strip of darker grass, as he asked, instead of red, and stops at the driveway.
   The model has the lot centered on the fence, which leaves about 43 ft from the front wall to the front line. The boards stand on the line and
   the posts reach 2 to 3" over it. The sidewalk (5 ft wide, 1 ft outside the line), grass, curbs and road come from the county's map and aerial photo, and the driveway

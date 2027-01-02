@@ -110,7 +110,7 @@ const SPOTS = {
   'master bath and bath 2': ['Main shower head, on the end wall', 'Shower handle and bottle niche', 'Hand shower on a slide bar, beside the seat', 'Steam outlet', 'Steam control', 'Tub in its stone deck', 'Tub faucet'],
   laundry: ['Sink counter, folding counter over the machines, wall cabinets', 'Robot vacuum and mop in its dock', 'Laundry hamper on wheels', 'Furnace, with a duct to the ceiling'],
   'porch chairs': ['Porch chair', 'Porch chair', 'Small slatted table', 'Porch chair', 'Porch chair', 'Small slatted table'],
-  'patio furniture': ['Round table, 30"', 'Armchair', 'Armchair', 'Gas grill'],
+  'patio furniture': ['Round table, 30"', 'Armchair', 'Armchair', 'Gas grill'], 'fire pit': ['Portable fire pit, 20" across, unlit'],
   'shoe bench': ['Cedar shoe bench'],
   'patio heater': ['Electric heater, set into the porch ceiling'],
   'porch heaters': ['Electric heater, set into the porch ceiling', 'Electric heater, set into the porch ceiling'],
