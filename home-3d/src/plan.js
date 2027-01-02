@@ -55,6 +55,7 @@ export const OPTIONS = [
   { id: 'dining', level: 'all', title: 'Dining room 1 ft deeper', at: [24, -1, 2], from: [6, -34, 11] },
   { id: 'stairWindow', level: 'all', title: 'Lower stair window, across both floors', at: [0, 26.5, 10], from: [-34, 34, 13] },
   { id: 'bathWindow', level: '2', title: 'Taller master bath window', at: [21.6, 0, 15], from: [21.6, 13, 17] },
+  { id: 'masterWindow', level: '2', title: 'Window in the master closet', on: true, at: [32.2, 0.9, 15], from: [32.6, 9.2, 16] },
   { id: 'closetWindow', level: '2', title: 'High window in Bedroom 2\'s closet', at: [55, 22.8, 17.7], from: [50.9, 23.2, 16] },
   { id: 'frosting', level: 'all', title: 'Frosted windows', on: true, at: [28, 0, 14.5], from: [28, -19, 17] },
   { id: 'shortShower', level: '2', title: 'Shorter master bath shower', at: [25.6, 10.4, 11.5], from: [19.8, 8.4, 20.5] },
@@ -236,7 +237,7 @@ export function buildPlan(o) {
   const bay4 = [2, 11.91], bay3 = [21.25, 31.17], bay5 = [38.65, 50.27];
   const ext2 = [
     { side: 'N', f: 0.34, a: 0.33, b: 51.66, ops: [opens(win(16.87, 19.53, 1, 3.16)), o.stairWindow ? landing2 : win(23.52, 29.52, 2, 3.16), frosted(opens(win(33.69, 36.35, 1, 3.75)))] },
-    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), frosted(opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75))), frosted(opens(win(24.88, 27.56, 1, 3.75))), frosted(win(30.5, 33.5, 1, 3.75))] },
+    { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), frosted(opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75))), frosted(opens(win(24.88, 27.56, 1, 3.75))), ...(o.masterWindow ? [frosted(win(30.5, 33.5, 1, 3.75))] : [])] },
     { side: 'S', f: 37.67, a: 0.33, b: rear2 + STUD, e0: 0.34, e1: -0.58, ops: [] },
     { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), frosted(opens(win(50.73, 53.41, 1, 3.16)))] },
     { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: o.closetWindow ? [win(overShirts - 1.12, overShirts + 1.12, 1, 7.1, 8.6)] : [] },

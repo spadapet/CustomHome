@@ -9,7 +9,7 @@ export const PANEL = {
   windows: {
     '': ['colors.frame', 'twoTone', 'colors.frameIn', 'grids', 'frosting'],
     'Outside trim': ['windowTrim', 'colors.windowTrim'],
-    'By room': ['powderWindow', 'bathWindow', 'closetWindow', 'stairWindow', 'plainFront'],
+    'By room': ['powderWindow', 'bathWindow', 'masterWindow', 'closetWindow', 'stairWindow', 'plainFront'],
   },
   doors: {
     'Front door': ['frontDoor', 'colors.entry', 'entryInside', 'slimEntry'],

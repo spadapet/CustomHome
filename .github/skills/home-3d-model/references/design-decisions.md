@@ -514,8 +514,8 @@ grids and the tall master bath window.
   wall as the back. No drawers, doors, base or wood finish. Drawers are the
   owner's Rev-A-Shelf CB-241411CR pull-out wire baskets, 24" wide x 14" deep x 11"
   high, three to a stack. Each stack needs exactly 24" between panels, 14" of
-  depth and 11 1/2" of height per basket; `closet()` refuses any other fit. The
-  master closet has two stacks under its window. The guest room's and the kids'
+  depth and 11 1/2" of height per basket; `closet()` refuses any other fit. Only
+  the basement bedroom still has those. The guest room's, the master's and the kids'
   are narrower, as below. The linen (11"), storage and hall closets have none.
 - **No wicker baskets:** the owner does not use them, so never add any, in any room. He had them, the benches, and the plant on its wood board removed from the closets. Later all bins and baskets went, except the wire pull-outs in the closets and mud room, so the storage closets have empty shelves.
 - **No rugs:** the owner had every rug and mat removed from the model, in every room. The floors stay bare.
@@ -533,7 +533,7 @@ grids and the tall master bath window.
   them is 12", chosen here, and the wall beside the door has the baskets with four shelves above. He doesn't like
   wide drawers, since each is for one thing (underwear, socks), so there are five Rev-A-Shelf CB-181407CR-1, 18" wide x 14" deep x 7" high,
   each in 7 1/2" of height, instead of three 24" ones. No narrower closet basket was found from Rev-A-Shelf.
-  The master and the basement bedroom still have the 24" ones; he was asked about those.
+  The basement bedroom still has the 24" ones; he was asked about those.
   The clothes and baskets were the other way around at first. He drew the hangers on the back wall, tried it as an option, liked it better and had the
   first layout removed, so do not bring it back. He accepted that in the separate closet the corner is open only 9" on the drawers' side, not 11", and
   that the drawers open beside the door, not toward it.
@@ -553,13 +553,17 @@ grids and the tall master bath window.
   He wants the comforter, the blanket and the pillow each on a shelf of its own, high up in the corner over the dresses, where the least used things go. The pillow lies flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
   He asked about natural light there and liked a small high window over the shirts on the right wall, 27" x 18", in place of the two shelves there; a full picture window would have cost the upper shirt rod. It is fixed, above everyone's head and not frosted.
   He then asked for it as an option and whether it was worth it. The answer was that it is a nice extra, not a need, so `closetWindow` is off by default and the two shelves are there without it.
-  He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. Her brothers' have them as well, and no others.
+  He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. Her brothers' and the master closet have them as well, and no others.
   A label goes above what it names, at the top of its space or drawer. Those of the folded things were under them at first, and the owner found that wrong: they looked like the next shelf's.
 - **The boys' closets** (Bedrooms 3 and 4): the owner asked for the same as Ada's, with the same rules, except for little room for long clothes. `hisCloset` in `rooms.js`
   draws both as mirror images, so change them together unless he says what differs. Everything about her shelves, labels, piles and drawers above holds here too, and nothing may be added to fill them.
   Chosen here: the corner has the shirts' double rods at the usual heights, since there are no dresses to put there; 11" of rod at 68" for the few long things; three drawers (underwear, socks and
   odds and ends), all of the deeper size, since there are no skirts or bras; and an empty shelf over the pajamas in place of the nightgowns. The comforter and the pillow are over the corner,
   and the blanket is beside them over the shirts by the door, because over double rods there are only two high shelves and he wants one thing on each.
+- **The master closet** is shared by the two owners, who asked for the same concept and rules as Ada's, so everything about her shelves, labels, piles and drawers holds here for each of them.
+  Chosen here: his things on the left by the door and hers on the right, easy to swap; one comforter, blanket and pillow for both, over her dresses; three drawers for him and five for her; long clothes on the front wall, a part for each;
+  and the rod for dresses and long clothes at 68", lowered from 81". The shoes that were there are gone, because none were listed.
+  The owner isn't sure about the window and asked for a checkbox, `masterWindow`. It is on by default because the architect drew it. With it, one low shirt rod (kind `'low'`) runs under it; without it, double rods and two high shelves take its place, and the rear of the house has plain brick there.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
   not want swivel armchairs here. Each has a nightstand. In the two front ones, 3 and 4, he had the window seats

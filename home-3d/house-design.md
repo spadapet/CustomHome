@@ -168,6 +168,7 @@ Switches in the panel:
 | `dining` | Dining room 1 ft deeper | off |
 | `stairWindow` | Lower stair window, across both floors | off |
 | `bathWindow` | Taller master bath window | off |
+| `masterWindow` | Window in the master closet | on |
 | `closetWindow` | High window in Bedroom 2's closet | off |
 | `frosting` | Frosted windows | on |
 | `shortShower` | Shorter master bath shower | off |
@@ -198,6 +199,7 @@ What they do beyond the walls in section 9:
   belongs to both floors. Off, it is upstairs only, with its sill 3.16 ft above the second floor as drawn.
 - **`bathWindow`** makes the master bath's window taller, with its sill at 1.7 ft instead of 3.75, like the front bedrooms'. The
   glass is frosted up to the top row of panes at either height.
+- **`masterWindow`** is the window in the rear wall of the master closet, on because it is drawn. Without it the wall is plain brick, and the shirts under it get a second rod over them with two shelves above.
 - **`closetWindow`** adds a small high window to Bedroom 2's closet, over the shirts on the right wall: fixed, 2'-3" by 1'-6", with its sill at 7.1 ft and no grids. It takes the place of the two high shelves there. It is the only window upstairs on that side and is not on the architect's drawings.
 - **`frosting`** is the frosted glass of every bath and closet window. Turned off, all of them are clear, also the powder room's, whichever `powderWindow` is chosen.
 - **`shortShower`** makes the master bath's steam shower 6" shorter, 6'-0" instead of 6'-6", so that the way to the closet beside it is 4'-2" wide instead of 3'-8". The closet's door moves to the middle of it (section 16).
@@ -646,6 +648,10 @@ Compared with the tables above. An option that is not listed changes no wall, wi
 
 - Out: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; cranks open: 1; lower two thirds frosted)
 - In: Second floor, window at x 20.07 to 23.07 in the wall at y 0.33 to 0.91, z 1.7 to 8 (1 unit; cranks open: 1; lower three quarters frosted)
+
+**`masterWindow` turned off**
+
+- Out: Second floor, window at x 30.5 to 33.5 in the wall at y 0.33 to 0.91, z 3.75 to 8 (1 unit; fixed; lower two thirds frosted)
 
 **`closetWindow` turned on**
 
@@ -1193,8 +1199,9 @@ LG asks for at least 1" at each side, a 240 V circuit, and a 4" metal duct from 
 - The guest closet has double rods for short clothes on its rear wall, 39" long (44" on the front wall of the walk-through one), starting in the corner, and 12" for long clothes at their other end. On the left wall beside the door (the right wall in the walk-through one) are five low baskets, 18" wide, 14" deep and 7" high, with shelves above.
 - Bedroom 2's closet, Ada's, holds only what the owner listed, and no shoes. Dresses are in the corner on a rod 39" long at 68", under three shelves as deep as the rest: a thick comforter at 71" and a blanket at 7 ft, each folded in three, and a pillow lying flat at 8 ft. Shirts are on double rods 32" long on the right wall, where `closetWindow` puts a high window over them in place of the shelves at 7 and 8 ft, and on one high rod 18" long on the front wall beside the door. Under that one are four shelves as wide and deep as those over the drawers: an empty one at 41", then pants at 29" and 16", five pairs on each in piles of three and two, and shorts, two piles of four, at 4". Between the dresses and the longer rods is a stack of five baskets: a deeper one at the bottom, 18" wide, 14" deep and 11" high, for odds and ends, and four low ones, 7" high, for skirts, socks, bras and underwear. Right over them are three shelves for pajamas: pajama pants at 46", pajama shirts at 58" and nightgowns at 71". All these shelves are more than a foot apart, so a hand fits over each pile. The other high shelves are empty. Every drawer and every shelf and rod in use has a dark name plate with light letters, 11 1/2" x 2 1/4", above what it names: it hangs from the shelf over that space, or is at the top of the drawer's front. With `closetWindow` the one over the upper shirts stands on their rod. They say Underwear, Bras, Socks, Skirts, Misc, Pajama pants, Pajama shirts, Nightgowns, Pants (twice), Comforter, Blanket, Pillow, Shirts (three times), Shorts and Dresses.
 - The closets of Bedrooms 3 and 4, the two boys', are each other's mirror image and follow hers, with more room for shirts and little for long clothes. Shirts are on double rods, 46" long with their corner shelf, on the rear wall, and on one high rod 18" long beside the door. Under that one are the same four shelves as hers: an empty one at 41", pants at 29" and 16", and shorts at 4". On the side wall, past the corner, are 11" of rod at 68" for the few long things, then a stack of three baskets 18" wide, 14" deep and 11" high for underwear, socks and odds and ends, with pajama pants at 41" and pajama shirts at 56" right over them and an empty shelf at 70". High up, a comforter is in the corner at 7 ft with a pillow over it at 8 ft, and a blanket is at 7 ft beside them, over the shirts by the door. The other high shelves are empty. The name plates are as hers: Underwear, Socks, Misc, Pajama pants, Pajama shirts, Pants (twice), Shorts, Shirts (three times), Long clothes, Comforter, Blanket and Pillow.
+- The master closet is shared by two people and follows the same rules: no shoes, and nothing the owner didn't list. His things are on the left wall, on both sides of the door, and hers on the right; the sides were chosen here. His: double shirt rods in both corners, then two stacks 18" wide, one with pants twice and shorts under a high shirt rod, and one with three baskets 11" high (underwear, socks, odds and ends) under pajama pants and pajama shirts. Hers: double shirt rods in the rear corner and 29" past it, the same stack of pants and shorts, and her five baskets under pajama pants, pajama shirts and nightgowns. Her dresses are in the front corner on a rod 45" long at 68", with one comforter, one blanket and one pillow over them on a shelf each, for both. Long clothes hang on the front wall at 68", 25" for each of them. Under the window on the rear wall are two low shirt rods, 24" each. Every thing has its name plate. The walkway between the two sides is 6'-4" wide.
 - No bins, wicker baskets, benches or plants in any closet. Storage closets have empty shelves.
-- Baskets are 24" wide, 14" deep and 11" high wire pull-outs, three to a stack: exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, Bedroom 2's the five above, and Bedrooms 3 and 4 three each, 18" wide. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
+- Baskets are wire pull-outs 14" deep. The basement bedroom's are 24" wide and 11" high, three to a stack, with exactly 24" between panels. The guest closet has five low ones, 18" wide and 7" high, Bedroom 2's the five above, and Bedrooms 3 and 4 three each, 18" wide. The master closet has one stack like Bedroom 2's and one like the boys'. The mud room has five narrower ones, 18" wide, 16" deep and 11" high, with 18" between panels.
 - The mud room's built-ins follow the same rules, in sage (section 14).
 - Corners are open L shapes: shelves on both walls, rods on one wall only, and at least 11" of open front on each side of the corner, except in the mud room, where the fifth cubby leaves about 7 1/2".
 
@@ -1406,14 +1413,14 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Closet shelving | 30.3 to 34.68 | 0.92 to 2.28 | 0 to 3.62 | front | in order from the left as you face it: 24" 3 pull-out baskets, 24" 3 pull-out baskets; 16" deep |
-| Closet corner, open L shape | 28.09 to 30.3 | 0.92 to 4.69 | 0 to 8.98 | right | shelves 45 1/2" along its own wall and 26 1/2" along the next; double hanging; 16" deep |
-| Closet corner, open L shape | 34.68 to 37.07 | 0.92 to 4.12 | 0 to 8.98 | left | shelves 38 1/2" along its own wall and 28 3/4" along the next; double hanging; 16" deep |
-| Closet corner, open L shape | 33.98 to 37.07 | 11.35 to 14.24 | 0 to 8.98 | rear | shelves 37 1/4" along its own wall and 34 3/4" along the next; double hanging; 16" deep |
-| Closet corner, open L shape | 28.09 to 31.09 | 10.73 to 14.24 | 0 to 8.98 | right | shelves 42 1/4" along its own wall and 36" along the next; double hanging; 16" deep |
-| Closet shelving | 35.63 to 37.07 | 4.11 to 11.35 | 0 to 8.98 | left | in order from the left as you face it: 27" shelves, 27" long hanging for dresses, 27" shoe shelves; 16" deep |
-| Closet shelving | 31.09 to 33.98 | 12.8 to 14.24 | 0 to 8.98 | rear | in order from the left as you face it: 31 3/4" long hanging; 16" deep |
-| Closet shelving | 28.09 to 29.42 | 4.69 to 7.15 | 0 to 8.98 | right | in order from the left as you face it: 26 1/2" shelves; 16" deep |
+| Closet shelving | 30.3 to 34.68 | 0.92 to 2.36 | 0 to 3.45 | front | in order from the left as you face it: 24" one low rod, 24" one low rod; 16" deep |
+| Closet corner, open L shape | 28.09 to 30.3 | 0.92 to 3.77 | 0.73 to 8.98 | right | shelves 34 1/2" along its own wall and 26 1/2" along the next; double hanging; 16" deep |
+| Closet shelving | 28.09 to 29.54 | 3.77 to 7.15 | 0 to 8.98 | right | in order from the left as you face it: 18" 3 shelves, 2 for pajamas, over 3 pull-out baskets, 18" high rod over an empty shelf, 2 for pants and 1 for shorts; 16" deep |
+| Closet corner, open L shape | 28.09 to 30.35 | 10.73 to 14.24 | 0 to 8.98 | right | shelves 42 1/4" along its own wall and 27" along the next; double hanging; 16" deep |
+| Closet shelving | 30.35 to 34.82 | 12.8 to 14.24 | 0 to 8.98 | rear | in order from the left as you face it: 24 3/4" long hanging, 24 3/4" long hanging; 16" deep, rod at 68" |
+| Closet corner, open L shape | 34.68 to 37.07 | 0.92 to 4.63 | 0.74 to 8.98 | left | shelves 44 3/4" along its own wall and 28 3/4" along the next; double hanging; 16" deep |
+| Closet shelving | 35.63 to 37.07 | 4.63 to 10.53 | 0 to 8.98 | left | in order from the left as you face it: 28 3/4" double hanging, 18" high rod over an empty shelf, 2 for pants and 1 for shorts, 18" 3 shelves for pajamas over 4 low pull-out baskets and a deeper one at the bottom; 16" deep |
+| Closet corner, open L shape | 34.82 to 37.07 | 10.53 to 14.24 | 0.96 to 8.98 | left | shelves 44 3/4" along its own wall and 27" along the next; long hanging for dresses; 16" deep, rod at 68", 3 shelves over it for a comforter, a blanket and a pillow |
 
 **Storage closet**
 

@@ -122,7 +122,7 @@ const SPOTS = {
   firewood: ['Firewood rack with a roof'], 'ball locker': ['Cedar ball locker with a roof and a front of elastic cords'],
 };
 const OTHER = 'Other piece';
-const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', folded: '4 shelves over 3 baskets', small: '4 shelves over 5 low pull-out baskets', mixed: '3 shelves for pajamas over 4 low pull-out baskets and a deeper one at the bottom', trio: '3 shelves, 2 for pajamas, over 3 pull-out baskets', upper: 'high rod over an empty shelf, 2 for pants and 1 for shorts', baskets: '3 pull-out baskets', narrow: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
+const HANGS = { long: 'long hanging', dresses: 'long hanging for dresses', double: 'double hanging', folded: '4 shelves over 3 baskets', small: '4 shelves over 5 low pull-out baskets', mixed: '3 shelves for pajamas over 4 low pull-out baskets and a deeper one at the bottom', trio: '3 shelves, 2 for pajamas, over 3 pull-out baskets', low: 'one low rod', upper: 'high rod over an empty shelf, 2 for pants and 1 for shorts', baskets: '3 pull-out baskets', narrow: '4 shelves over 5 pull-out baskets', shelves: 'shelves', shoes: 'shoe shelves', empty: 'open shelves', linens: 'linen shelves' };
 const FABRIC = { boucle: 'cream boucle', couch: 'mushroom', board: 'white', casing: 'white', mantel: 'light oak', matteBlack: 'black' }, tint = (m) => FABRIC[m] ?? m;
 const SIDES = { N: 'left', S: 'right', E: 'rear', W: 'front' };
 const DETAILS = {

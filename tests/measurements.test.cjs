@@ -205,6 +205,20 @@ test("The boys' closets have most of their rods for shirts, narrow pull-outs, ro
   }
 });
 
+test('The shared master closet has shelves, drawers and long clothes for two, one set of spare bedding, and a window that is an option', options, async () => {
+  const { measure } = await load('measure.mjs');
+  for (const masterWindow of [true, false]) for (const shortShower of [false, true]) {
+    const { P, rooms } = measure({ masterWindow, shortShower }), { notes, windows } = rooms.find(({ name }) => name === 'Master closet'), runs = notes.filter(({ kind }) => kind === 'closet'), sections = runs.flatMap((run) => run.sections), of = (kind) => sections.filter(([, k]) => k === kind).map(([w]) => w);
+    assert.deepEqual(['mixed', 'trio', 'upper', 'long', 'low'].map((kind) => of(kind).length), [1, 1, 2, 2, masterWindow ? 2 : 0]); for (const w of [...of('mixed'), ...of('trio'), ...of('upper')]) assert.equal(w, 1.5, 'the shelves and drawers are wider than the owner likes');
+    const stacks = runs.flatMap(({ stacks = [] }) => stacks); assert.equal(stacks.length, 4); for (const all of stacks) all.slice(1).forEach((z, i) => assert.ok(z - all[i] >= 1, 'the shelves are too tight for a hand'));
+    for (const { rods } of runs.filter((run) => run.sections.some(([, kind]) => kind === 'dresses' || kind === 'long'))) assert.deepEqual(rods.map((z) => Math.round(z * 12)), [68]);
+    assert.equal(runs.filter(({ bedding }) => bedding).length, 1, 'one set of spare bedding is enough');
+    for (const { at: [x, y], long } of runs.filter(({ at: [x] }) => x < 28.2)) assert.ok(y + long / 2 < P.toCloset - 0.3 || y - long / 2 > P.toCloset + 2.66 + 0.3, `shelves at ${x}, ${y} are in front of the door`);
+    assert.equal(windows.length, masterWindow ? 1 : 0);
+    if (masterWindow) { const [{ a, b, s }] = windows, run = runs.find((r) => r.sections.some(([, kind]) => kind === 'low')); assert.ok(s > run.rods[0] + 0.3, 'the window is behind the shirts'); assert.ok(a >= run.at[0] - run.long / 2 + 0.125 && b <= run.at[0] + run.long / 2 - 0.125, 'the window is behind the panels'); }
+  }
+});
+
 test('Each basement window has a well deep enough to climb out, or is above the ground', options, async () => {
   const [{ measure }, { WELLS: wells }, { FLOOR0, GRADE, PAVER, SKIRT }] = await Promise.all([load('measure.mjs'), load('wells.js'), load('plan.js')]);
   const { P, rooms, windows: every } = measure(), all = every.filter(({ floor }) => floor === 0), windows = all.filter(({ s }) => FLOOR0 + s < GRADE + 0.1);

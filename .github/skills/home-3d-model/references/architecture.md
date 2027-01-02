@@ -99,7 +99,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - Groups: ground, site, base, f1, cap1, furn, f2, cap2, furn2, roofLow, roof.
   `refresh()` in `main.js` shows them: the first floor view hides f2, furn2 and
   both roofs and shows cap1, the dark tops of cut walls.
-- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, closetWindow, frosting, shortShower, plainFront, noDormers, wrapWalk, flushPorch, slimEntry, deck, guestSplit, sideDoor,
+- `OPTIONS` (in `plan.js`) ids: grids, dining, stairWindow, bathWindow, masterWindow, closetWindow, frosting, shortShower, plainFront, noDormers, wrapWalk, flushPorch, slimEntry, deck, guestSplit, sideDoor,
   undermount. Each has a level, title, default (`on`) and the view its Show button uses. With all of them at their default the house is the architect's.
 - Stairs: rise 7.25/12, run 10/12; landing after 9 rises.
 - Upper roof (`roofs.js`): three side gables, `gabled` on one plate height. They always rise 7:12 from both eaves. When that would pass
@@ -166,7 +166,7 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
   `FACING`: FRONT, RIGHT, REAR, LEFT is the way the piece faces.
 - `pieces.js` has beds, nightstands, desks, chairs, sofas, bookcases, closets,
   baths, washers and lamps. `dice(seed)` gives
-  repeatable variety. With `tags`, 'double', 'mixed', 'trio', 'long' and 'upper' sections and the corner get name plates, each above what it names; a new name goes in `TAGS` in
+  repeatable variety. With `tags`, 'double', 'low' (only the lower of the double rods, for under a window), 'mixed', 'trio', 'long' and 'upper' sections and the corner get name plates, each above what it names; a new name goes in `TAGS` in
   `materials.js`, or the build stops. `closetCorner(x, y, turn, other, arms, …)` joins two `closet()`
   runs at an inside corner; end the runs where its arms end. Both take the color as `m`.
 - `steam.js`: the master bath's steam shower. Its door, `steamDoor`, is drawn by `doors.js` with the others, and so is the guest bath's, `guestShowerDoor`; both are a `glassDoor`, and its ceiling is in the group `lids`. `layStone(B, group, draw)` sets the large tile's joints by place in the room, so that they line up between pieces and walls; draw every piece of `bathStone` through it.

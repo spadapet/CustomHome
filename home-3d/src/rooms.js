@@ -8,7 +8,7 @@ import { chandelier, diningLamps, islandLight, stairGlobes } from './chandeliers
 import { charging } from './cookware.js';
 import { snowBlower, sportsBoard, washBoard } from './gear.js';
 import { benchTools, bikeShelves, toolWall } from './tools.js';
-import { pieces, essa, soapPump, FACING, PANEL, REACH } from './pieces.js';
+import { pieces, essa, soapPump, FACING, PANEL, REACH, SHELF } from './pieces.js';
 import { steamShower, steamGenerator, layStone } from './steam.js';
 import { patioFurniture } from './patio.js';
 import { porchChairs } from './porchchairs.js';
@@ -225,15 +225,18 @@ function second(B, F, P, o) {
   const { spot } = F, up = FLOOR2;
 
   const moved = P.toCloset - 7.67; // how far the option moves the door between the master bath and its closet. The shelves on both sides of it follow
-  B.section('master bedroom', [moved], () => {
+  B.section('master bedroom', [moved, o.masterWindow], () => {
     F.bed(0.92, 8.87, RIGHT, { w: 5, l: 6.67, cover: 'cream' }); for (const y of [5.07, 12.67]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
     F.television(spot(16.92, 8.4, LEFT), 55);
     F.sofa(5.2, 21.5, REAR, { w: 6.6, d: 2.8, n: 2, m: 'couch' }); sideTable(F, spot(9.6, 20.6));
 
-    F.closet(32.49, 0.91, FRONT, [[2, 'baskets'], [2, 'baskets']], { d: WALK_IN, h: 3.62, seed: 52 }); { const s = spot(32.49, 0.91); for (const e of [-2.1875, 2.0625]) s.box('built', e, e + PANEL, 0.005, WALK_IN, 3.62, CEIL - 0.02); } // baskets under the window, between the two corners
-    F.closetCorner(28.09, 0.91, RIGHT, FRONT, [3.785, 2.2125], { d: WALK_IN, seed: 51 }); F.closetCorner(37.08, 0.91, LEFT, FRONT, [3.2, 2.4025], { d: WALK_IN, seed: 53 }); F.closetCorner(37.08, 14.25, REAR, LEFT, [3.1, 2.9], { d: WALK_IN, seed: 58 });
-    F.closetCorner(28.09, 14.25, RIGHT, REAR, [3.52 - moved, 3], { d: WALK_IN, seed: 59, end: true }); // up to the trim of the bath door
-    F.closet(37.08, 7.73, LEFT, [[2.2467, 'shelves'], [2.2467, 'dresses'], [2.2467, 'shoes']], { d: WALK_IN, seed: 54 }); F.closet(32.535, 14.25, REAR, [[2.64, 'long']], { d: WALK_IN, seed: 55 }); F.closet(28.09, 5.92 + moved / 2, RIGHT, [[2.2 + moved, 'shelves']], { d: WALK_IN, seed: 56 });
+    // The master closet is shared: his things are on the left, on both sides of the door, and hers on the right, with the spare bedding over her dresses. Like the kids' it holds only what the owner listed. Without `masterWindow`, the shirts under the window get a second rod over them.
+    const shared = { d: WALK_IN, high: false, tags: true }, corner = { d: WALK_IN, only: true, tags: true }, his = ['charcoal', 'denim', 'cream', 'couch', 'moss', 'linen'], arm = 2.255, rods = 2.865 + moved;
+    F.closet(32.49, 0.91, FRONT, [[2, o.masterWindow ? 'low' : 'double'], [2, o.masterWindow ? 'low' : 'double']], { ...shared, seed: 52, ...(o.masterWindow && { h: SHELF }) }); if (o.masterWindow) { const s = spot(32.49, 0.91); for (const e of [-2.1875, 2.0625]) s.box('built', e, e + PANEL, 0.005, WALK_IN, SHELF, CEIL - 0.02); } // the ends of the two corners' shelves
+    F.closetCorner(28.09, 0.91, RIGHT, FRONT, [rods, 2.2125], { ...corner, seed: 51, set: his }); F.closet(28.09, 0.91 + rods + 1.6875, RIGHT, [[1.5, 'trio'], [1.5, 'upper']], { ...shared, seed: 56, set: his });
+    F.closetCorner(28.09, 14.25, RIGHT, REAR, [3.52 - moved, arm], { ...corner, seed: 59, set: his, end: true }); // up to the trim of the bath door
+    F.closet(32.585, 14.25, REAR, [[2.0525, 'long'], [2.0525, 'long']], { ...shared, seed: 55, reach: REACH });
+    F.closetCorner(37.08, 0.91, LEFT, FRONT, [3.72, 2.4025], { ...corner, seed: 53 }); F.closet(37.08, 7.58, LEFT, [[2.4, 'double'], [1.5, 'upper'], [1.5, 'mixed']], { ...shared, seed: 54 }); F.closetCorner(37.08, 14.25, LEFT, REAR, [3.72, arm], { ...corner, kind: 'dresses', seed: 58, bedding: true, reach: REACH });
     steamGenerator(F); F.closet(32.38, 14.68, FRONT, [[1.3, 'empty']], { d: 1.4, seed: 57 });
   });
 
