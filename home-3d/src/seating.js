@@ -38,9 +38,9 @@ function corner(F, y0, y1, sides, tip, seats) {
   const long = BACK - DEEP - tip - ARM, n = long > 2.9 ? 2 : 1, over = [DEEP - BK, 'cushions'];
   if (sides.includes('rear')) part(F.spot(0, y0, FRONT), tip, [...row(n, long / n), over], ['arm', 'corner']); if (sides.includes('front')) part(F.spot(0, y1, REAR), -BACK, [over, ...row(n, long / n)], ['corner', 'arm']);
 }
-// An L in the corner of a left and a front wall, `left` and `front`: `long` along the front one, with two seats, and `side` along the left one, with a wide seat.
-export function sectional(F, left, front, long, side, deep = 3.2) {
-  const turn = deep - BK; part(F.spot(left, 0, RIGHT), -front, [[turn, 'corner'], [side - deep - ARM]], ['corner', 'arm'], deep); part(F.spot(0, front, REAR), -left - long, [...row(2, (long - deep - ARM) / 2), [turn, 'cushions']], ['arm', 'corner'], deep);
+// An L in the corner of a left and a front wall, `left` and `front`: `long` along the front one and `side` along the left one, each with one seat beside the corner.
+export function sectional(F, left, front, long, side, deep = 2.9) {
+  const turn = deep - BK; part(F.spot(left, 0, RIGHT), -front, [[turn, 'corner'], [side - deep - ARM]], ['corner', 'arm'], deep); part(F.spot(0, front, REAR), -left - long, [[long - deep - ARM], [turn, 'cushions']], ['arm', 'corner'], deep);
 }
 const straight = (F, x, y, turn, seats, deep) => part(F.spot(x, y, turn), -ARM - seats.reduce((n, [w]) => n + w, 0) / 2, seats, ['arm', 'arm'], deep);
 

@@ -232,7 +232,7 @@ function second(B, F, P, o) {
   B.section('master bedroom', [moved, o.masterWindow], () => {
     F.bed(0.92, 8.87, RIGHT, { w: 5, l: 6.67, cover: 'cream' }); for (const y of [5.07, 12.67]) F.nightstand(0.92, y, RIGHT, { w: 1.8 });
     F.television(spot(16.92, 8.4, LEFT), 55);
-    B.item('sofa', () => B.slim(() => sectional(F, 0.98, 21.44, 8.4, 6.7))); sideTable(F, spot(10.3, 20.6)); // clear of the door across the corner
+    B.item('sofa', () => B.slim(() => sectional(F, 0.98, 21.44, 5.6, 5.6))); sideTable(F, spot(7.5, 20.6)); // clear of the door across the corner
 
     // The master closet is shared: his things are on the left, on both sides of the door, and hers on the right, with the spare bedding over her dresses. Like the kids' it holds only what the owner listed. Without `masterWindow`, the shirts under the window get a second rod over them.
     const shared = { d: WALK_IN, high: false, tags: true }, corner = { d: WALK_IN, only: true, tags: true }, his = ['charcoal', 'denim', 'cream', 'couch', 'moss', 'linen'], arm = 2.255, rods = 2.865 + moved;

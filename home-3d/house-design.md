@@ -1152,7 +1152,7 @@ room, back porch and kitchen. The eight shrubs in front of the porch have small 
 right of the porch's arch (21.6, 56.76), between the garage doors (44.6, 47.55), behind the dining room (17.5, -5.5) and behind the kitchen (38.7, -0.55). Two are on the front of the porch's base, 1 ft above the ground, on both sides of the steps at x 11.5 and 21.66. All of them should be on one switch inside with a timer, and GFCI protected.
 
 **Loft:** besides the pieces in section 18, a round side table with a lamp at each end of the sofa, at (20.75, 27.3) and
-(28.45, 27.3), and one in the master bedroom at (10.3, 20.6), beside its couch. Each is 1.6 ft across and 2 ft high.
+(28.45, 27.3), and one in the master bedroom at (7.5, 20.6), beside its couch. Each is 1.6 ft across and 2 ft high.
 
 ## 16. Bathrooms, laundry and closets
 
@@ -1389,9 +1389,9 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 0.98 to 2.38 | 4.17 to 5.97 | 0 to 3.38 | right |  |
 | Nightstand | 0.98 to 2.38 | 11.77 to 13.57 | 0 to 3.38 | right |  |
 | TV on the wall | 16.75 to 16.88 | 6.4 to 10.4 | 3.05 to 5.3 | left | 55" |
-| Sectional couch, its side along the left wall, mushroom | 0.98 to 4.18 | 14.72 to 21.44 | 0 to 2.87 | right |  |
-| Sectional couch, its long part along the front wall, mushroom | 0.98 to 9.4 | 18.24 to 21.44 | 0 to 2.87 | rear |  |
-| Side table with a lamp | 9.5 to 11.1 | 19.8 to 21.4 | 0 to 3.22 | front |  |
+| Sectional couch, the part along the left wall, mushroom | 0.98 to 3.88 | 15.82 to 21.44 | 0 to 2.87 | right |  |
+| Sectional couch, the part along the front wall, mushroom | 0.98 to 6.6 | 18.54 to 21.44 | 0 to 2.87 | rear |  |
+| Side table with a lamp | 6.7 to 8.3 | 19.8 to 21.4 | 0 to 3.22 | front |  |
 | Two-tier ceiling light | 7.52 to 10.28 | 9.82 to 12.58 | 7.5 to 8.63 | front |  |
 
 **Master bath**

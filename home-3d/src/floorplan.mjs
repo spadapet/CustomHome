@@ -145,8 +145,8 @@ function couch(m, own) {
 
 // The master bedroom's sectional, in the corner of the left and the front wall.
 function sectional(m, own) {
-  const q = m.movable.find((e) => e.id === 'master bedroom/sofa1'), [x0, y0] = q.low, [x1, y1] = q.high, D = 3.2, e = 0.42, a = 0.62, half = (x0 + D + x1 - a) / 2;
-  return own(q.id, tag('path', { d: `M${n(x0)} ${n(y0)}H${n(x0 + D)}V${n(y1 - D)}H${n(x1)}V${n(y1)}H${n(x0)}Z`, fill: SOFT, stroke: LINE }) + line(x0 + e, y0, x0 + e, y1 - e) + line(x0 + e, y1 - e, x1, y1 - e) + line(x0 + e, y0 + a, x0 + D, y0 + a) + line(x0 + e, y1 - D, x0 + D, y1 - D) + [x0 + D, half, x1 - a].map((x) => line(x, y1 - D, x, y1 - e)).join(''));
+  const q = m.movable.find((e) => e.id === 'master bedroom/sofa1'), [x0, y0] = q.low, [x1, y1] = q.high, D = 2.9, e = 0.42, a = 0.62;
+  return own(q.id, tag('path', { d: `M${n(x0)} ${n(y0)}H${n(x0 + D)}V${n(y1 - D)}H${n(x1)}V${n(y1)}H${n(x0)}Z`, fill: SOFT, stroke: LINE }) + line(x0 + e, y0, x0 + e, y1 - e) + line(x0 + e, y1 - e, x1, y1 - e) + line(x0 + e, y0 + a, x0 + D, y0 + a) + line(x0 + e, y1 - D, x0 + D, y1 - D) + [x0 + D, x1 - a].map((x) => line(x, y1 - D, x, y1 - e)).join(''));
 }
 const bike = (x, y) => piece(x - 0.09, y, x + 0.09, y + 2.2, PAPER, 0.09) + piece(x - 0.09, y + 3.1, x + 0.09, y + 5.3, PAPER, 0.09) + line(x, y + 1.1, x, y + 4.2, LINE, { 'stroke-width': 2 }) + line(x - 0.42, y + 1.5, x + 0.42, y + 1.5, LINE, { 'stroke-width': 1.6 }) + oval(x, y + 3.4, 0.14, 0.32, SHELF);
 const stool = (x, y) => oval(x, y, 0.62, 0.62, SOFT) + tag('path', { d: `M${n(x - 0.35)} ${n(y - 0.5)}A${n(0.62)} ${n(0.62)} 0 0 0 ${n(x - 0.35)} ${n(y + 0.5)}`, stroke: LINE, 'stroke-width': 3 });
@@ -197,7 +197,7 @@ const FIXED = [
   },
   (P, own, m) => {
     const side = (x) => piece(x, 26.5, x + 1.6, 28.1, SHELF, 0.8) + oval(x + 0.8, 27.3, 0.34);
-    return own('loft/table1', piece(23.1, 22.85, 26.1, 24.65, SHELF, 0.15)) + own('loft/side1', side(19.95)) + own('loft/side2', side(27.65)) + own('master bedroom/side1', piece(9.5, 19.8, 11.1, 21.4, SHELF, 0.8) + oval(10.3, 20.6, 0.34)) + sectional(m, own)
+    return own('loft/table1', piece(23.1, 22.85, 26.1, 24.65, SHELF, 0.15)) + own('loft/side1', side(19.95)) + own('loft/side2', side(27.65)) + own('master bedroom/side1', piece(6.7, 19.8, 8.3, 21.4, SHELF, 0.8) + oval(7.5, 20.6, 0.34)) + sectional(m, own)
       + piece(17.36, 14.47, 23.62, 17.5, PAPER, 0) + piece(17.8, 14.8, 23.2, 17.2, WATER, 1.1) + oval(18.5, 16, 0.1) + shower(23.67, P.steam.y[0], 27.67, 17.5, [[23.67, P.steam.y[0], 23.67, 17.5], [23.67, P.steam.y[0], 27.67, P.steam.y[0]]])
       + counter(37.5, 25.25, 44.58, 27.3) + piece(38, 25.6, 39.9, 26.95, WATER, 0.12) + oval(38.95, 25.72, 0.09, 0.09, LINE) + rect(28.09, 14.68, 31.59, 16.06, SHELF, { stroke: FAINT }) + piece(52.55, 28.65, 54.96, 30.55, PAPER) + line(53.2, 28.65, 53.2, 30.55);
   },
