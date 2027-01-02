@@ -12,8 +12,8 @@ const HIGH = CEIL - 0.04, D = 1.1, H = [0.2, 2.2, 3.05, 4.2, 5.35, 6.5, 7.5], HO
 // Without that door (`hatch`), the back is closed and the other bays are all the same.
 export function pantry(F, s, u1, u2, hatch = true) {
   const r = dice(53), open = u2 - CLEANING, [h1, h2, head] = hatch ? [-HATCH[1], -HATCH[0], HATCH[3]] : [u2, u2, 0], gap = hatch ? HOLE : -1, edge = hatch ? [u1, (u1 + h1) / 2 - 0.08, h1 - 0.16, h2 + 0.16, (h2 + 0.16 + open) / 2, open, u2] : [...[0, 1, 2, 3, 4].map((i) => u1 + ((open - u1) * i) / 4), u2], n = edge.length - 1, step = n - 3, [up, mop] = tools(u2);
-  for (const b of [[u1, h1, 0, 0.04, 0, HIGH], ...(hatch ? [[h2, u2, 0, 0.04, 0, HIGH], [h1, h2, 0, 0.04, head, HIGH]] : [])]) s.box('built', ...b); s.box('builtAcross', u1, u2, 0.03, D, HIGH - 0.1, HIGH); for (const [a, b] of [[edge[1], edge[2]], [edge[step + 1], open]]) s.box('built', a, b, 0, D - 0.08, 0, 0.16);
-  for (let i = 0; i <= n; i++) { const u = i === n ? u2 - 0.04 : Math.max(u1 + 0.04, edge[i]); s.box('built', u - 0.04, u + 0.04, 0, D, 0, HIGH); }
+  for (const b of [[u1, h1, 0, 0.04, 0, HIGH - 0.02], ...(hatch ? [[h2, u2, 0, 0.04, 0, HIGH - 0.02], [h1, h2, 0, 0.04, head, HIGH - 0.02]] : [])]) s.box('built', ...b); s.box('builtAcross', u1, u2, 0.03, D, HIGH - 0.1, HIGH); for (const [a, b] of [[edge[1], edge[2]], [edge[step + 1], open]]) s.box('built', a, b, 0, D - 0.08, 0, 0.16);
+  for (let i = 0; i <= n; i++) { const u = i === n ? u2 - 0.04 : Math.max(u1 + 0.04, edge[i]); s.box('built', u - 0.04, u + 0.04, 0, D, 0, HIGH - 0.1); }
   const shelf = (a, b, z) => s.box('builtAcross', a, b, 0.03, D + 0.01, z - 0.07, z);
   H.forEach((z, j) => { const [a, b] = [j < 2 ? edge[1] : u1, j < 4 ? open : u2]; if (!j) { shelf(a, edge[2], z); shelf(edge[step + 1], b, z); shelf(edge[step], edge[step + 1], LOW); } else if (z < head) { shelf(a, edge[HOLE], z); shelf(edge[HOLE + 1], b, z); } else shelf(a, b, z); });
   s.box('builtAcross', open, u2, D - 0.05, D + 0.01, H[4] - 0.13, H[4] - 0.07); // stiffens the long shelf

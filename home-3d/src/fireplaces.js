@@ -103,8 +103,8 @@ export function fireplace(B, style) {
     const y = c - f + 0.5 + (i * (2 * f - 1)) / 4, a = (r() - 0.5) * 1.1, l = 0.34 + r() * 0.14, z = bed + 0.11 + r() * 0.05, x = mid + (r() - 0.5) * 0.2;
     B.beam(G, i % 3 ? 'driftwood' : 'char', [x - Math.sin(a) * l, y - Math.cos(a) * l, z], [x + Math.sin(a) * l, y + Math.cos(a) * l, z + (r() - 0.3) * 0.14], 0.085 + r() * 0.03);
   }
-  const sheet = (x, u, tall) => B.decal(G, 'flame', [[c - f + 0.12, bed, u, 0], [c + f - 0.12, bed, u + 1, 0], [c + f - 0.12, bed + tall, u + 1, 1], [c - f + 0.12, bed + tall, u, 1]].map(([y, z, p, q]) => ({ p: [x, y, z], uv: [p, q] })));
-  glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 2.6, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.1, 1, 0.85);
+  const sheet = (x, u, tall) => B.decal(G, 'flame', [[c - f + 0.12, bed + 0.012, u, 0], [c + f - 0.12, bed + 0.012, u + 1, 0], [c + f - 0.12, bed + tall, u + 1, 1], [c - f + 0.12, bed + tall, u, 1]].map(([y, z, p, q]) => ({ p: [x, y, z], uv: [p, q] })));
+  glow('x', deep + 0.01, [c - f, c + f], [z1, z2], [c, bed + 0.1], 2.6, 1.1, 'fireGlow'); sheet(mid - 0.12, 0, 1.12); sheet(mid + 0.115, 1, 0.85);
   glow('z', bed + 0.004, [deep, face], [c - f, c + f], [mid, c], 1.2, 2.7, 'fireGlow');
   const edge = style === 'plaster' ? face + 0.42 : face;
   glow('z', 0.055, [edge, face + 5], [c - 5.5, c + 5.5], [face, c], 4, 3.9, 'fireGlow'); if (style === 'plaster') glow('z', 0.785, [face, edge], [c - 4.7, c + 4.7], [face, c], 2, 3.4, 'fireGlow');

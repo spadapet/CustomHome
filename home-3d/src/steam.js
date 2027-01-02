@@ -24,7 +24,7 @@ export function steamShower(B, F, { y: [Y1, Y2], seat, cut = 0 }) {
   const { spot, valve } = F, G = 'furn2', z = FLOOR2, bar = (...a) => F.box('bronze', ...a), tile = (...a) => layStone(B, G, (m) => F.box(m, ...a));
   const end = D1 - 0.06, wx = X1 + HALF, wy = Y1 + HALF, cap = z + CAP;
   F.note('shower', { at: [(X1 + X2) / 2, (Y1 + Y2) / 2], w: X2 - X1, d: Y2 - Y1, glass: TALL, head: 6.6, seat: true, door: D2 - D1, steam: { half: CAP, seat: [seat - wy, 1.5], over: TALL - OVER, ceiling: TALL, bar: SEATED } });
-  F.box('showerFloor', X1, X2, Y1, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => tile(X2 - 0.03, X2, a, b, s, t), Y1, Y2, z, z + TALL, Y2 - 0.65); tile(X1, X2, Y2 - 0.03, Y2, z, z + TALL);
+  F.box('showerFloor', X1 + 0.03, X2, Y1 + 0.03, Y2, z + 0.021, z + 0.08); F.tiledWall((a, b, s, t) => tile(X2 - 0.03, X2, a, b, s, t), Y1 + 0.015, Y2, z, z + TALL, Y2 - 0.65); tile(X1, X2, Y2 - 0.03, Y2, z, z + TALL);
   // The half wall goes around the seat, tiled on both sides under a stone cap.
   tile(X1, X2, Y1, wy, z, cap - 0.08); tile(X1, wx, wy, end, z, cap - 0.08); F.box('quartz', X1 - 0.02, X2, Y1 - 0.02, wy + 0.02, cap - 0.08, cap); F.box('quartz', X1 - 0.02, wx + 0.02, wy + 0.02, end, cap - 0.08, cap);
   // The one beside the tub. Its glass is flush with the shower's side, so that no water stands on the cap, and leaves a ledge toward the tub.

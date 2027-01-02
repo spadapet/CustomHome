@@ -53,7 +53,7 @@ function faces(ext, int, bare, outside) {
 
 export function baseboards(B, P) {
   const run = (g, z, [axis, c, side, from, to, turns = []], board = true) => { // without `board`, only the strip along the floor, under a board that slopes
-    for (const [m, d, low, tall] of [...(board ? [['casing', DEEP, 0, TALL]] : []), ['casing', DEEP + SHOE[0], 0, SHOE[1]], ['casingShade', DEEP + 0.002, SHOE[1], SHOE[1] + 0.012]]) { // the last is the shadow where the strip meets the board
+    for (const [m, d, low, tall] of [...(board ? [['casing', DEEP, 0, TALL]] : []), ['casing', DEEP + SHOE[0], 0, SHOE[1]], ['casingShade', DEEP + 0.008, SHOE[1], SHOE[1] + 0.012]]) { // the last is the shadow where the strip meets the board
       const p = Math.min(c, c + side * d), q = Math.max(c, c + side * d), a = from - (turns[0] ? d : 0), b = to + (turns[1] ? d : 0); axis === 'x' ? B.box(g, m, a, b, p, q, z + low, z + tall) : B.box(g, m, p, q, a, b, z + low, z + tall);
     }
   };
@@ -61,7 +61,7 @@ export function baseboards(B, P) {
   const openSide = (g, z, face, end, back) => {
     const y = face - 0.045, out = DEEP + SHOE[0] - 0.045, x = end + 0.01, low = end - 2, box = (m, a, b, c, d, e, f) => B.box(g, m, a, b, c, d, z + e, z + f);
     run(g, z, ['x', face, -1, 0.92, low + 0.02]); box('casing', low, low + 0.92, face - DEEP, face, 0, TALL);
-    box('casing', low, x + out, y - out, y, 0, SHOE[1]); box('casing', x, x + out, y, back, 0, SHOE[1]); box('casingShade', low, x + 0.002, y - 0.002, y, SHOE[1], SHOE[1] + 0.012); box('casingShade', x, x + 0.002, y, back, SHOE[1], SHOE[1] + 0.012);
+    box('casing', low, x + out, y - out, y, 0, SHOE[1]); box('casing', x, x + out, y, back, 0, SHOE[1]); box('casingShade', low, x + 0.008, y - 0.008, y, SHOE[1], SHOE[1] + 0.012); box('casingShade', x, x + 0.008, y, back, SHOE[1], SHOE[1] + 0.012);
   };
   const yard = [-10, -10];
   B.section('baseboards 1', [P.ext1, P.int1], () => {
@@ -78,7 +78,7 @@ export function baseboards(B, P) {
     for (const f of faces(P.ext0, P.int0, [[0.92, x0, side, y2], [0.92, FOOT, side, mid[0]], [0.92, 12.1, mid[1], y2], ...CELLAR], [yard])) run('f0', FLOOR0, f);
     // Down beside the first flight, around the landing, and down the wall beside the second, whose other side is open.
     const first = (x) => 0.4 + (x - 11.49) * slope, second = (x) => LOW + 0.4 - (x - x0 - 0.09) * slope, foot = [[x0, second(x0) - HIDE], [10.75, second(10.75) - HIDE], [10.75, FLOOR0], [FOOT, FLOOR0], [FOOT, FLOOR0 + TALL]];
-    B.prism('f0', 'casing', [[DOWN[0], LOW], [x0, LOW], [x0, first(x0) - HIDE], [11.58, first(11.58) - HIDE], [11.58, first(11.58)], [DOWN[0], LOW + TALL]], y2 - DEEP, y2);
+    B.prism('f0', 'casing', [[DOWN[0], LOW], [x0, LOW], [x0, first(x0) - HIDE], [11.58, first(11.58) - HIDE], [11.58, first(11.58)], [DOWN[0], LOW + TALL]], y2 - DEEP, y2 + 0.01);
     B.prism('f1', 'casing', [[11.58, 0], [DOWN[1], 0], [DOWN[1], TALL], [11.58, first(11.58)]], y2 - DEEP, y2); run('f1', 0, ['x', y2, -1, 11.58, DOWN[1]], false);
     run('f0', LOW, ['x', y2, -1, wall, DOWN[0]]); run('f0', LOW, ['x', y2, -1, DOWN[0], x0], false); run('f0', LOW, ['y', wall, 1, side, y2]);
     B.prism('f0', 'casing', [...foot, [x0, second(x0)]], mid[0] - DEEP, mid[0]);

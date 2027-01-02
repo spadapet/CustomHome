@@ -16,7 +16,7 @@ export const SIDE_WALK = 4.8; // width of the walk along the left side of the ho
 const upright = (B, x, y, top) => { const r = 0.17; B.box(G, 'cedarDark', x - r, x + r, y - r, y + r, GRADE - 0.3, GRADE + top); };
 // Boards from `a` to `b`, with a rail along the top and bottom on both sides. `put` takes a material, a span along the fence, a span through it, and heights above the ground.
 function boards(B, put, a, b, z1, z2) {
-  const n = Math.max(1, Math.round((b - a) / 0.47)), w = (b - a) / n; put('cedarShade', a, b, -0.012, 0.012, z1, z2);
+  const n = Math.max(1, Math.round((b - a) / 0.47)), w = (b - a) / n; put('cedarShade', a + 0.02, b - 0.02, -0.012, 0.012, z1 + 0.015, z2 - 0.015);
   for (let i = 0; i < n; i++) { put('cedar', a + i * w + (i ? 0.012 : 0), a + (i + 1) * w - (i < n - 1 ? 0.012 : 0), -0.035, 0.035, z1, z2); B.shiftGrain(G, 'cedar', i * 1.37 + a * 0.71, i * 2.9 + a * 1.3); }
   for (const [s, t] of [[z1 + 0.06, z1 + 0.5], [z2 - 0.5, z2 - 0.06]]) for (const e of [-1, 1]) put('cedarDark', a, b, Math.min(e * 0.03, e * 0.09), Math.max(e * 0.03, e * 0.09), s, t);
 }
@@ -59,7 +59,7 @@ export function cans(B) {
     const at = (t) => [w * (0.8 + 0.2 * t), 0.42 - 0.12 * t, d - 0.24 + 0.24 * t], ring = (t, z) => { const [h, p, q] = at(t); return [[-h, p, z], [h, p, z], [h, q, z], [-h, q, z]].map(([u, v, k]) => [...s.X(u, v), s.up(k)]); };
     const low = ring(0, 0.16), high = ring(1, 3.02); for (let j = 0; j < 4; j++) { const k = (j + 1) % 4; B.poly(G, m, [low[k], low[j], high[j], high[k]]); } B.poly(G, m, low);
     s.round(m, -w - 0.05, w + 0.05, 0.25, d + 0.06, 2.9, 3.06, 0.03); s.round(m, -w - 0.04, w + 0.04, 0.2, d + 0.1, 3.08, 3.26, 0.07); s.round(m, -w * 0.72, w * 0.72, 0.4, d - 0.25, 3.22, 3.36, 0.06); s.round(m, -0.4, 0.4, d + 0.04, d + 0.17, 3.06, 3.16, 0.03);
-    s.beam('dark', [-w * 0.75, 0.1, 3.0], [w * 0.75, 0.1, 3.0], 0.09); for (const e of [-0.7, 0.7]) s.beam(m, [e * w, 0.1, 3.0], [e * w, 0.34, 2.9], 0.1);
+    s.beam('dark', [-w * 0.74, 0.1, 3.0], [w * 0.74, 0.1, 3.0], 0.075); for (const e of [-0.7, 0.7]) s.beam(m, [e * w, 0.1, 3.0], [e * w, 0.34, 2.9], 0.1);
     for (const e of [-0.86, 0.86]) { s.put('tire', new THREE.CylinderGeometry(0.42, 0.42, 0.16, 24).rotateZ(Math.PI / 2), e, 0.42, 0.42); s.put('dark', new THREE.CylinderGeometry(0.2, 0.2, 0.18, 16).rotateZ(Math.PI / 2), e, 0.42, 0.42); }
     const f = (z) => { const t = (z - 0.16) / 2.86; return at(t)[2] + 0.006; }; const [z1, z2] = [1.75, 2.35], corner = (u, z, a, b) => ({ p: [...s.X(u, f(z)), s.up(z)], uv: [a, b] }); B.decal(G, sign, [corner(-0.8, z1, 0, 0), corner(0.8, z1, 1, 0), corner(0.8, z2, 1, 1), corner(-0.8, z2, 0, 1)]);
   }));

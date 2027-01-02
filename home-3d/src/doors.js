@@ -47,7 +47,7 @@ function panels(put, len, z, h, glass, louvers, grid) {
   for (let i = 1; i < rails.length; i++) {
     const s = rails[i - 1][1], t = rails[i][0], g = 0.02; if (glass) { put('glass', w, len - w, -0.08, -0.04, s, t); if (grid) { const [us, zs] = colonial(len - 2 * w, t - s); for (const k of us) { const u = w + (len - 2 * w) * k; put('leaf', u - 0.035, u + 0.035, -0.1, -0.02, s, t); } for (const k of zs) { const v = s + (t - s) * k; put('leaf', w, len - w, -0.1, -0.02, v - 0.035, v + 0.035); } } continue; }
     if (louvers) { const n = Math.round((t - s) / 0.15), p = (t - s) / n; for (let j = 0; j < n; j++) { for (const [d, e] of [[0, 0], [0.032, 0.42]]) put('leaf', w, len - w, -0.1 + d, -0.052 + d, s + p * (j + 0.42 - e), Math.min(t, s + p * (j + 1.04 - e))); for (const [d, e] of [[-0.05, 0.62], [-0.07, 0.28]]) put('riser', w, len - w, d - 0.002, d, s + p * (j + e), s + p * (j + e + 0.14)); } continue; } // each slat is in two steps, lower in front, with a line of shade
-    put('riser', w, len - w, -0.077, -0.043, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
+    put('riser', w, len - w, -0.07, -0.05, s, t); put('leaf', w + g, len - w - g, -0.08, -0.04, s + g, t - g); // one flat panel, set back 1/2" from the frame
   }
   return w;
 }
@@ -56,7 +56,7 @@ const HANDLE = 3.12; // height of a handle's middle
 // Hinges on the edge of a door from `z` to `h`: a barrel in the corner and a plate that shows when the door is open. `at` gives the plan point for a distance along the door and out from its face.
 function hinges(B, group, at, z, h, thick) {
   const n = h - z > 4 ? 4 : 2, end = n > 2 ? 0.6 : 0.4; for (let i = 0; i < n; i++) {
-    const m = z + end + ((h - z - 2 * end) * i) / (n - 1), [x, y] = at(-0.006, 0.014), [p, q] = [at(-0.006, -thick), at(0.002, 0)];
+    const m = z + end + ((h - z - 2 * end) * i) / (n - 1), [x, y] = at(-0.006, 0.014), [p, q] = [at(-0.006, 0.004 - thick), at(0.002, -0.004)]; // the plate stops short of both faces of the door
     B.cyl(group, 'bronze', x, y, m - 0.17, m + 0.17, 0.021, 0.021, 10); B.box(group, 'bronze', Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), m - 0.165, m + 0.165);
   }
 }

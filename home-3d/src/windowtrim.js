@@ -35,7 +35,7 @@ function opening(B, group, w, o, base, [low, high], style, { depth = BRICK, mats
   // `u` runs along the wall, `d` out from the face of the brick. A window that carries on into the other floor's wall is cut where the floors meet.
   // Beside an opening that touches this one, nothing goes past the line between them, so a sill can't stop the patio door.
   const box = (mat, u1, u2, d1, d2, z1, z2) => {
-    for (const [n, past, p, q] of [[left, u1 < a, Math.max(u1, a), u2], [right, u2 > b, u1, Math.min(u2, b)]]) if (n && past && z2 > beside(n)) { const under = z1 < beside(n) && box(mat, u1, u2, d1, d2, z1, beside(n)); return p < q && box(mat, p, q, d1, d2, Math.max(z1, beside(n)), z2) || under; }
+    for (const [n, past, p, q] of [[left, u1 < a, Math.max(u1, a + 0.006), u2], [right, u2 > b, u1, Math.min(u2, b - 0.006)]]) if (n && past && z2 > beside(n)) { const under = z1 < beside(n) && box(mat, u1, u2, d1, d2, z1, beside(n)); return p < q && box(mat, p, q, d1, d2, Math.max(z1, beside(n)), z2) || under; }
     z1 = Math.max(z1, low); z2 = Math.min(z2, high); if (z1 >= z2) return false; mat = mats[mat] ?? mat; if (lift && d2 > 0) d2 += lift(z2); const [p, q] = [face + out * d1, face + out * d2].sort((m, n) => m - n);
     alongX ? B.box(group, mat, u1, u2, p, q, z1, z2) : B.box(group, mat, p, q, u1, u2, z1, z2); return true;
   };

@@ -42,10 +42,10 @@ export function kitchen(B, plan, o) {
   const passages = [[3.34, 6], ...(plan.longMud ? [] : [[16.34, 19]])], wx = [32.21 - P.sink, 38.54 - P.sink], x0 = 31.13 - P.d;
   B.section('kitchen stone', [P.d, P.sink, plan.longMud], () => {
     let y = WALL;
-    for (const [a, b] of passages) { box('quartz', k - SLAB, k, y, a, 0, CEIL); box('quartz', k - SLAB, k, a, b, 8, CEIL); y = b; }
+    for (const [a, b] of passages) { box('quartz', k - SLAB, k, y, a - 0.05, 0, CEIL); box('quartz', k - SLAB, k, a - 0.05, b + 0.05, 8.05, CEIL); y = b + 0.05; } // it ends under the trim
     box('quartz', k - SLAB, k, y, 19.4, 0, CEIL);
-    box('quartz', x0, wx[0], WALL, WALL + SLAB, 0, CEIL); box('quartz', wx[1], k, WALL, WALL + SLAB, 0, CEIL);
-    box('quartz', ...wx, WALL, WALL + SLAB, 0, 3.5); box('quartz', ...wx, WALL, WALL + SLAB, 8, CEIL);
+    box('quartz', x0, wx[0] - 0.05, WALL, WALL + SLAB, 0, CEIL); box('quartz', wx[1] + 0.05, k, WALL, WALL + SLAB, 0, CEIL);
+    box('quartz', wx[0] - 0.05, wx[1] + 0.05, WALL, WALL + SLAB, 0, 3.45); box('quartz', wx[0] - 0.05, wx[1] + 0.05, WALL, WALL + SLAB, 8.05, CEIL);
   }, slide);
 
   B.section('sink wall', [P.d, P.sink, o.undermount, o.sinkLamps, o.hardware, open], sinkRun, slide);
@@ -173,12 +173,12 @@ export function kitchen(B, plan, o) {
     round('quartz', at - 0.12, wall, a - 0.04, b + 0.04, BASE, TOP, 0.025); B.note('counter', { name: 'Cooktop counter', long: b - a + 0.08, deep: k - at + 0.12, top: TOP });
 
     // Wolf induction cooktop, 36" x 21": five zones, a touch screen at the front right, and steel along the front and back. The marks are placed by inches from its left end and its back.
-    const [p, q] = [k - 1.97, k - 0.22], z = TOP + 0.03, mark = (m, u1, u2, v1, v2, up = 0.002) => box(m, q - v2 / 12, q - v1 / 12, c - 1.5 + u1 / 12, c - 1.5 + u2 / 12, z - 0.005, z + up);
+    const [p, q] = [k - 1.97, k - 0.22], z = TOP + 0.03, mark = (m, u1, u2, v1, v2, up = 0.003) => box(m, q - v2 / 12, q - v1 / 12, c - 1.5 + u1 / 12, c - 1.5 + u2 / 12, z - 0.005, z + up);
     round('blackGlass', p + 0.035, q - 0.035, c - 1.495, c + 1.495, TOP - 0.01, z, 0.012); for (const x of [p, q - 0.042]) box('steel', x, x + 0.042, c - 1.5, c + 1.5, TOP - 0.01, z - 0.004); B.name('cooktop', G, [p, c - 1.5], [q, c + 1.5], TOP - 0.01, z);
     mark('cooktop', 0.7, 35.3, 1, 20);
-    for (const [u, v, w, d] of [[2.3, 2.1, 8.1, 7.8], [12.55, 2.1, 8.1, 7.8], [2.3, 11.1, 8.1, 7.8], [12.55, 11.1, 8.1, 7.8], [22.6, 2.1, 10.95, 10.65]]) { mark('screen', u, u + w, v, v + d, 0.003); mark('cooktop', u + 0.15, u + w - 0.15, v + 0.15, v + d - 0.15, 0.004); }
-    for (const u of [6.27, 16.52]) mark('screen', u, u + 0.15, 9.85, 11.15, 0.003); // the pairs that join into one large zone
-    mark('screen', 27.3, 33.55, 15.3, 19, 0.004); mark('screen', 25.35, 25.95, 18.35, 18.95, 0.004); mark('zone', 25.5, 25.8, 18.5, 18.8, 0.005);
+    for (const [u, v, w, d] of [[2.3, 2.1, 8.1, 7.8], [12.55, 2.1, 8.1, 7.8], [2.3, 11.1, 8.1, 7.8], [12.55, 11.1, 8.1, 7.8], [22.6, 2.1, 10.95, 10.65]]) for (const [a, b, e, g] of [[0, w, 0, 0.15], [0, w, d - 0.15, d], [0, 0.15, 0.15, d - 0.15], [w - 0.15, w, 0.15, d - 0.15]]) mark('screen', u + a, u + b, v + e, v + g, 0.008);
+    for (const u of [6.27, 16.52]) mark('screen', u, u + 0.15, 9.85, 11.15, 0.008); // the pairs that join into one large zone
+    mark('screen', 27.3, 33.55, 15.3, 19, 0.008); mark('screen', 25.35, 25.95, 18.35, 18.95, 0.008); mark('zone', 25.5, 25.8, 18.5, 18.8, 0.013);
 
     // Plaster hood between two-tier wall cabinets.
     const h = 2, hood = k - 1.75, low = 5.75, u = face('-x', k - 1.0, 1 - SLAB), z1 = TOP + 20 / 12, z2 = z1 + 3; // 20" above the counter, like the prep kitchen: 36" cabinets with 15" ones above

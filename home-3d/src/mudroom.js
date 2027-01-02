@@ -64,12 +64,12 @@ const COUNT = 5, CORNER = 10.58; // how many cubbies, and where they start, so t
 export function cubbies(s, side, F, start = CORNER, cut = false) {
   const end = start + RECESS - 0.5 - CORNER, D = 45.64 - CUBBY, top = CEIL - 0.02, t = 0.0625, tall = end - t, w = (tall - start) / COUNT;
   const edge = Array.from({ length: COUNT + 1 }, (_, i) => start + i * w), H = [6.3, 7.62], UP = 1.42, m = 'builtMud', lie = Math.abs(s.X(1, 0)[0] - s.X(0, 0)[0]) > 0.5 ? m + 'Across' : m;
-  s.box(m, start, end, 0, 0.05, 0, top); s.box(m, tall, end, 0, D - 0.01, 0, cut ? 1.6 : top); if (cut) s.box(m, tall, end, 0, UP, 1.6, top); s.box(lie, start, tall, 0, D - 0.12, 0, 0.18);
-  s.box(m, start - 0.03, start + 0.04, 0, D - 0.03, 0, 1.46); s.box(m, start - 0.03, start + 0.04, 0, UP, 1.6, top); // the corner's end is only as deep as the shelves above the bench, like the walls between the cubbies
+  s.box(m, start, end, 0, 0.05, 0, top - 0.02); s.box(m, tall, end, 0, D - 0.01, 0, cut ? 1.6 : top); if (cut) s.box(m, tall, end, 0, UP, 1.6, top); s.box(lie, start, tall, 0, D - 0.12, 0, 0.18);
+  s.box(m, start - 0.03, start + 0.04, 0, D - 0.03, 0, 1.46); s.box(m, start - 0.03, start + 0.04, 0, UP, 1.6, top - 0.02); // the corner's end is only as deep as the shelves above the bench, like the walls between the cubbies
   const boards = Math.round((tall - start) / 0.3), b = (tall - start) / boards; for (let i = 0; i < boards; i++) s.box(m, start + i * b + 0.015, start + (i + 1) * b - 0.015, 0.05, 0.085, 1.6, H[0] - 0.1);
   s.round('board', start - 0.04, tall, 0.02, D - 0.005, 1.46, 1.6, 0.03); s.round('board', start - 0.04, tall, D - 0.1, D + 0.03, 1.46, 1.6, 0.03);
   for (const z of H) s.box(lie, start, tall, 0, UP, z - 0.08, z); s.box(lie, start, tall, 0, UP + 0.02, top - 0.22, top);
-  for (const u of edge.slice(1, -1)) { s.box(m, u - 0.035, u + 0.035, 0, D - 0.03, 0, 1.46); s.box(m, u - 0.035, u + 0.035, 0, UP, 1.6, top); }
+  for (const u of edge.slice(1, -1)) { s.box(m, u - 0.035, u + 0.035, 0, D - 0.03, 0, 1.46); s.box(m, u - 0.035, u + 0.035, 0, UP, 1.6, top - 0.02); }
   F.note('cubbies', { widths: edge.slice(1).map((e, i) => e - edge[i] - 0.07), long: end - start, deep: D, high: top, bench: 1.6, hang: H[0] - 0.08 - 1.6, shoes: 1.46 - 0.18, shelves: H, shelfDeep: UP });
   const mid = edge.slice(1).map((e, i) => (edge[i] + e) / 2);
 

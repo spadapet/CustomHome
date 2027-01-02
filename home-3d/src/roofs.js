@@ -106,7 +106,8 @@ function gableEnd(B, group, [x1, x2], wall, edge, end, pitch, face, trim) {
     facing(B, group, trim, [[e, edge, bz], [bx, edge, bz], [m, edge, z + H - t], [m, edge, z + H], [e, edge, z]], [0, d, 0]);
   }
   const low = PLATE2 - 0.03, top = z + H - 0.2 * pitch - 0.3, foot = top - ((x2 - x1) / 2) * pitch; // the wall goes up behind the edge boards
-  facing(B, group, face, [[x1, wall, low], [x2, wall, low], [x2, wall, foot], [m, wall, top], [x1, wall, foot]], [0, d, 0]);
+  facing(B, group, face, [[x1, wall, PLATE2 - 0.01], [x2, wall, PLATE2 - 0.01], [x2, wall, foot], [m, wall, top], [x1, wall, foot]], [0, d, 0]);
+  facing(B, group, face, [low - 0.02, PLATE2 + 0.02].flatMap((z2, i) => (i ? [x2, x1] : [x1, x2]).map((x) => [x, wall - 0.01 * d, z2])), [0, d, 0]); // a strip behind the joint with the wall below, so no light shows through
   for (const [p, q, e, out] of [[a, x1, a, -1], [x2, b, b, 1]]) {
     box(p, q, back, near, PLATE2 - 0.02, PLATE2 + 0.06); box(p, q, edge - 0.1 * d, near, PLATE2 - 0.02, z - 0.02);
     facing(B, group, trim, [[e, back, PLATE2 - 0.02], [e, near, PLATE2 - 0.02], [e, near, z], [e, back, z]], [out, 0, 0]);

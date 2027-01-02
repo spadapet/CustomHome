@@ -176,7 +176,8 @@ There are no shadows outside the lighting test, so triangles and draw calls are 
 - `vehicles.js`: `body()` makes a car from curves by distance from the nose
   (`top`, `belt`, `plan`, `bow`) and mirrors it. Lights, grilles and seams are flat
   outlines laid on it with `nose`, `tail`, `flank` and `pane`; give them at least
-  0.012 ft of offset, or they flicker.
+  0.012 ft of offset, or they flicker. `reach` in `main.js` starts the view farther out when the camera is far away, which keeps
+  surfaces that almost touch apart. It does nothing for two in the very same plane, or in a walk, where the view starts at 0.12 ft.
 
 ## Walking around (`walk.js`)
 

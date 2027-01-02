@@ -30,7 +30,7 @@ export function shapes(B, G) {
     place('boucle', shell, 0.42);
     lathe('boucle', x, y, z0 + 0.33, [[0.001, 0], [1.02, 0], [1.07, 0.06], [1.07, 0.6], [1.0, 0.66], [0.001, 0.66]]);
     const q = 0.98; lathe('boucle', x + Math.cos(turn) * 0.08, y + Math.sin(turn) * 0.08, z0 + 0.98, [[0.001, 0], [q - 0.1, 0], [q, 0.1], [q + 0.01, 0.24], [q - 0.07, 0.38], [q - 0.3, 0.45], [0.001, 0.48]]);
-    rod('walnut', x, y, z0 + 0.05, z0 + 0.34, 0.85);
+    rod('walnut', x, y, z0, z0 + 0.34, 0.85);
   };
   // Woven wood shade, raised to the top of its window. `m` is the plane it hangs in.
   const wovenShade = (axis, m, a, b, top) => {

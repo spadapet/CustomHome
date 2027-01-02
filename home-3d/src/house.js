@@ -57,9 +57,9 @@ const PICTURE_BAR = 6.4; // the big front windows have a bar across at this heig
 function casing(put, { a, b, s, h, left, right }, jamb, floor, sill = false) {
   const w = 3.5 / 12, t = 0.02, p = a - (left ? POST : w), q = b + (right ? 0 : w), d = 1 / 16, foot = sill ? s < floor || sill === 'low' ? s - w : Math.max(floor, s - w) : s;
   const room = floor + CEIL - h - 1 / 12, top = h + (room > 0 ? Math.min(5.5 / 12, room) : 5.5 / 12); // a window that carries on upstairs has its header there
-  put(p, left ? a + t : a, 0, d, foot, h); if (!right) put(b, q, 0, d, foot, h);
+  put(p, a + (left ? t : 0.004), 0, d, foot, h); if (!right) put(b - 0.004, q, 0, d, foot, h); // a hair past the wall's edge
   put(p - d / 2, q + d / 2, 0, 0.1, h, h + d); put(p, q, 0, d, h, top); put(p - d, q + d, 0, 2 * d, top, top + 1 / 12);
-  if (jamb) { put(a, a + t, -jamb, 0, s, h); put(b - (right ? POST : t), b, -jamb, 0, s, h); put(a, b, -jamb, 0, h - t, h); }
+  if (jamb) { put(a, a + t, -jamb, 0, s, h); put(b - (right ? POST : t), b, right ? 0.014 - jamb : -jamb, 0, s, h); put(a, b, -jamb, 0, h - t, h); }
   if (!sill) return;
   put(a, b, 0, d, foot, s); put(a, b, -jamb, d, s, s + t);
 }
@@ -124,7 +124,7 @@ function exterior(B, group, w, base, z1, z2, porch = 0) {
     const k = 0.05, e = 0.29, i = -STUD - 0.012, ring = (m, r, p, q) => { put(m, a, a + r, p, q, s, h); put(m, b - r, b, p, q, s, h); put(m, a, b, p, q, h - r, h); put(m, a, b, p, q, s, s + r); };
     ring('frameIn', k, 0.06, 0.155); ring('frame', k, 0.155, e); put(frosted ? 'frosted' : 'glass', a + k, b - k, 0.14, 0.17, s + k, h - k); ring('casing', 0.015, i, 0.06);
     put('casing', a - 0.25, a, i - 0.06, i, s - 0.25, h); put('casing', b, b + 0.25, i - 0.06, i, s - 0.25, h); put('casing', a, b, i - 0.06, i, s - 0.25, s);
-    put('casing', a, b, i, 0.06, h - 0.06, h); // level with the pocket in the ceiling, below the first floor
+    put('casing', a, b, i, 0.06, h - 0.066, h); // just below the pocket in the ceiling, below the first floor
     group = own; cut = false;
   }
 
@@ -268,7 +268,7 @@ function stairs(B) {
   B.tread('f1', x0 - 0.3, x0 + nose, ...wide(up), land + 0.004, 8); B.tread('f1', x0 + 7 * run - nose, x0 + 7 * run + 0.3, ...wide(dn), FLOOR2 + 0.004, 17); // edges of the landing and the upstairs floor
   B.box('f1', 'plaster', 0.9, x0, 21.9, 31.24, land - 0.9, land - 0.12); B.box('f1', 'casing', x0, x0 + 0.01, up[0] - 0.01, up[1], land - rise, land - 0.12);
   B.box('f1', 'plaster', 0.9, x0, 21.9, 21.91, -0.01, land - 0.9); // wall under the landing, behind the piano
-  for (const r of [[11.56, 11.76, 21.91, dn[0]], [head + 0.02, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
+  for (const r of [[11.56, 11.76, 21.91, dn[0]], [head + 0.03, 11.76, dn[0] - 0.05, dn[0] + 0.13]]) B.box('f2', 'cap', ...r, FLOOR2 - 0.92, FLOOR2 + 0.02); // stair opening edge
   B.box('f2', 'plaster', 0.92, head, 31.24, 31.28, CEIL - 0.02, FLOOR2 + 0.02); B.box('f2', 'plaster', 0.92, 11.57, 21.88, 21.91, CEIL - 0.0195, FLOOR2 + 0.02); // the walls beside the stairs carry on between the floors
   // White boards under the ends of the treads, cut to the steps above and sloped below. The one on the living room side goes on under the edge of the landing.
   const board = 0.045, slope = rise / run, low = (x, d) => (11.58 - x) * slope - d, high = (x, d) => land + (x - x0) * slope - d;
@@ -360,7 +360,7 @@ function floors(B, o, P) {
   } else {
   f1(32.3, 21.91, x - 0.1, 22.3); f1(39.67, BACK + 0.43, 46.1, y); f1(39.67, y, x - 0.1, 21.91);
   for (const [k, near, low, top] of [[0.3, 0.5, CEIL0 + 0.3, 0], [0.1, 0.25, GARAGE_FLOOR, CEIL0 + 0.3]]) { B.box('f1', 'plaster', x - k, x, RECESS - near, 22.41, low, top); B.box('f1', 'plaster', x, 46.25, RECESS - near, RECESS, low, top); } // the part below the basement's ceiling stays inside the wall of the closet there
-  step(x, x + STEP, RECESS, 22.41, -0.58); step(x + STEP, 46.25, RECESS, 22.41, -1.17);
+  step(x, x + STEP, RECESS, 22.42, -0.58); step(x + STEP, 46.25, RECESS, 22.42, -1.17);
   garage(46.25, BACK + 0.55, 55.2, 22.42); skirt(32.02, x, 21.9, 22.42); skirt(46.25, 55.08, BACK + 0.15, BACK + STUD); wall(B, 'f1', 'plaster', 'y', 45.72, 46.25, BACK + STUD, RECESS, GARAGE_FLOOR, 0);
   }
 

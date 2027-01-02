@@ -202,7 +202,7 @@ export function pieces(B, G, base, style) {
   // ---- Shelves and closets ----
   // Open bookcase, with a row of books on each shelf.
   function bookcase(x, y, turn, { w = 3, d = 1.05, h = 6.5, rows = 5, cols = 1, m = 'mantel', back = m, z0 = 0, seed = 3 } = {}) {
-    const s = spot(x, y, turn, z0), r = dice(seed * 97 + 11), t = 0.08, H = (h - 0.25) / rows, W = (w - t) / cols; s.box(back, -w / 2 + 0.02, w / 2 - 0.02, 0.02, 0.06, 0.05, h - 0.02);
+    const s = spot(x, y, turn, z0), r = dice(seed * 97 + 11), t = 0.08, H = (h - 0.25) / rows, W = (w - t) / cols; s.box(back, -w / 2 + 0.02, w / 2 - 0.02, 0.03, 0.06, 0.05, h - 0.02);
     for (let i = 0; i <= cols; i++) s.box(m, -w / 2 + i * W, -w / 2 + i * W + t, 0.02, d, 0, h); for (let i = 0; i <= rows; i++) s.box(m, -w / 2, w / 2, 0.02, d + 0.01, 0.17 + i * H, 0.25 + i * H); s.box(m, -w / 2, w / 2, d - 0.1, d - 0.03, 0, 0.2);
     for (let c = 0; c < cols; c++) for (let i = 0; i < rows; i++) {
       const a = -w / 2 + c * W + t + 0.05, b = a + W - t - 0.1, z = 0.25 + i * H, cut = a + (b - a) * (0.5 + r() * 0.4);
@@ -254,14 +254,14 @@ export function pieces(B, G, base, style) {
   const level = (m, turn) => (Math.abs(Math.cos(turn)) > 0.5 ? m + 'Across' : m); // the grain of a shelf runs along it
   function closet(x, y, turn, sections, { d = 1.7, h = CEIL - 0.02, seed = 5, set, high = true, reach, window = false, blanket: spare = false, tags = false, m = 'built', fill } = {}) {
     const lie = level(m, turn), t = PANEL, total = sections.reduce((n, [w]) => n + w + t, t), s = spot(x, y, turn), r = dice(seed * 131 + 7), v = d * 0.52, rod = rodAt(d), full = h > HIGH + 1, top = reach ?? ROD, over = top + 0.24; B.note('closet', { floor: G, at: s.X(0, d / 2), sections, long: total, deep: d, high: h, rods: rodHeights(sections, reach), below: reach ? 0 : SHOES, window, blanket: spare, stacks: sections.flatMap(([, kind]) => (STACKS[kind] ? [STACKS[kind]] : [])) }); const pick = (list) => list[Math.floor(r() * list.length)]; let a = -total / 2;
-    s.box(m, a, a + t, 0.005, d, 0, h); s.box(lie, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
+    s.box(m, a, a + t, 0.005, d, 0, h - t); s.box(lie, a, a + total, 0.005, d + (full ? 0 : 0.04), h - t, h);
     for (const [w, kind] of sections) {
       const p = a + t, q = p + w, mid = (p + q) / 2, shelf = (z) => s.box(lie, p, q, 0.005, d - 0.015, z - t * 0.8, z), split = (size) => { const n = Math.max(1, Math.round(w / size)); return Array.from({ length: n }, (_, i) => [p + (i * w) / n + 0.06, p + ((i + 1) * w) / n - 0.06]); };
       const piles = (z, room, linen) => { for (const [e, g] of split(1.2)) folded(s, (e + g) / 2, v, z, Math.min(1.1, g - e), Math.min(1.15, d * 0.75), Math.min(Math.floor(room / 0.13), 3 + Math.floor(r() * 3)), r, linen ? ['cream', 'linen', 'couch', 'moss'] : set); };
       const pairs = (z) => { for (const [e, g] of split(0.8)) if (r() > 0.12) shoes(s, (e + g) / 2, v, z, pick(['leather', 'charcoal', 'walnut', 'rust', 'cream', 'denim'])); };
       const name = (text, above) => { if (tags) tag(s, text, mid, d - 0.015, above - 0.06, Math.min(0.48, w / 2 - 0.02)); }, pull = (sizes = Array(3).fill(BASKET), under = SHELF, inside = fill, names = []) => { const gap = (under - t * 0.8 - 0.22 - sizes.reduce((n, [, , bh]) => n + bh, 0)) / sizes.length; if (gap < 0.5 / 12 || sizes.some(([bw, bd]) => Math.abs(w - bw) > 1e-6 || d < bd + 0.04)) throw new Error('A pull-out basket does not fit this closet'); let low = 0.22; for (const [i, size] of sizes.entries()) { wireBasket(s, mid, d - 0.04, low, size, inside?.(i, s, r) ?? ((e, g, b1, b2, z) => { for (const k of [0, 1]) folded(s, e + ((g - e) * (k + 0.5)) / 2, (b1 + b2) / 2, z, (g - e) / 2 - 0.08, b2 - b1 - 0.1, 3 + Math.floor(r() * 3), r, set); })); if (tags && names[i]) tag(s, names[i], mid, d - 0.015, low + size[2] + 0.016); low += size[2] + gap; } };
       const one = (i) => (e, g, b1, b2, z) => { for (const k of [0, 1, 2]) folded(s, e + ((g - e) * (k + 0.5)) / 3, (b1 + b2) / 2, z, (g - e) / 3 - 0.05, b2 - b1 - 0.1, 2 + Math.floor(r() * 2), r, [['charcoal', 'cream', 'denim', 'linen', 'moss'][i]]); }; // one kind of thing in each
-      s.box(m, q, q + t, 0.005, d, 0, h);
+      s.box(m, q, q + t, 0.005, d, 0, h - t);
       if (full && !(window && kind === 'double')) { shelf(HIGH); shelf(HIGH + 1); if (high && kind !== 'shoes' && kind !== 'empty' && r() < 0.45) piles(HIGH, 0.7, kind === 'linens'); }
       if (reach && kind !== 'folded') { shelf(over); if (high) piles(over, 0.7); }
       if (kind === 'long' || kind === 'dresses') { hang(s, p, q, rod, top, kind === 'long' ? 4.1 : 4.7, r, set, kind === 'dresses'); if (!reach) { shelf(SHOES); pairs(SHOES); } if (high || !reach) pairs(0); if (kind === 'long') name('Long clothes', over); }
@@ -407,19 +407,20 @@ export function pieces(B, G, base, style) {
   }
   // `glass` and `tiled` list sides: N left, S right, E rear, W front. Glass can start part way along with [side, from, to, door], where `door` is the [from, to] of an opening for a door, which `doors.js` hangs. `seat` is a built-in bench, [x1, x2, y1, y2], tiled with a stone top, 18" high. `controls` is where the hand shower is when it isn't beside the head, with the handle to its right, and `bottles` where the niche for them is when that isn't beside the head. `tub` is how far a glass panel reaches from the head's wall along the rim of a tub under the shower, which takes the place of the floor and the other glass.
   function shower(x1, x2, y1, y2, { glass = [], tiled, head, seat, controls, bottles, tub }) {
-    const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w) => [m, x1, x1 + w, a, b], S: (a, b, m, w) => [m, x2 - w, x2, a, b], E: (a, b, m, w) => [m, a, b, y1, y1 + w], W: (a, b, m, w) => [m, a, b, y2 - w, y2] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
+    const t = 0.045, h = 6.9, z = base, side = { N: (a, b, m, w, e = 0) => [m, x1 - e, x1 - e + w, a, b], S: (a, b, m, w, e = 0) => [m, x2 + e - w, x2 + e, a, b], E: (a, b, m, w, e = 0) => [m, a, b, y1 - e, y1 - e + w], W: (a, b, m, w, e = 0) => [m, a, b, y2 + e - w, y2 + e] }, span = (k) => ('NS'.includes(k) ? [y1, y2] : [x1, x2]);
     B.note('shower', { floor: G, at: [(x1 + x2) / 2, (y1 + y2) / 2], w: x2 - x1, d: y2 - y1, glass: h, head: 6.6, seat: seat && [seat[1] - seat[0], seat[3] - seat[2]] });
     if (!tub) S.box('showerFloor', x1, x2, y1, y2, z + 0.021, z + 0.08); const [nx, ny, way] = bottles ?? [...spot(...head).X(-0.9, 0), head[2]], hole = { [FRONT]: 'E', [REAR]: 'W', [RIGHT]: 'N', [LEFT]: 'S' }[way];
     for (const k of tiled) { const [q, a, b] = [].concat(k), [p0, p1] = span(q); tiledWall((c, d, s, u) => S.box(...side[q](c, d, 'wallTile', 0.03), s, u), a ?? p0, b ?? p1, z, z + CEIL, q === hole ? ('NS'.includes(q) ? ny : nx) : undefined); } // tile goes all the way up
     for (const k of glass) {
-      const [q, a0, b0, door] = Array.isArray(k) ? k : [k], [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1, curb = z + (door ? 0.2 : 0.26); S.box(...side[q](a, b, 'quartz', 0.24), z + 0.02, curb); // a taller curb stops someone walking in S.box(...side[q](a, b, 'bronze', 0.07), z + h, z + h + 0.08);
-      for (const [c, d] of door ? [[a, door[0]], [door[1], b]] : [[a, b]]) { S.box(...side[q](c, d, 'showerGlass', t), curb, z + h); for (const e of [c, d - 0.06]) S.box(...side[q](e, e + 0.06, 'bronze', 0.07), curb, z + h); }
+      const [q, a0, b0, door] = Array.isArray(k) ? k : [k], [p0, p1] = span(q), a = a0 ?? p0, b = b0 ?? p1, curb = z + (door ? 0.2 : 0.26); S.box(...side[q](a, b, 'quartz', 0.25, 0.012), z + 0.02, curb); // a taller curb stops someone walking in. It and the frame stand out a little past the tile's edge, and the glass is set back in the frame
+      S.box(...side[q](a, b, 'bronze', 0.075, 0.008), z + h, z + h + 0.08);
+      for (const [c, d] of door ? [[a, door[0]], [door[1], b]] : [[a, b]]) { S.box(...side[q](c + 0.015, d - 0.015, 'showerGlass', t, -0.008), curb, z + h); for (const e of [c, d - 0.06]) S.box(...side[q](e, e + 0.06, 'bronze', 0.075, 0.008), curb, z + h); }
     }
     if (seat) { const [a, b, c, d] = seat, lip = 0.03; S.box('wallTile', a, b, c, d, z + 0.05, z + 1.42); S.box('quartz', a > x1 ? a - lip : a, b < x2 ? b + lip : b, c > y1 ? c - lip : c, d < y2 ? d + lip : d, z + 1.42, z + 1.5); }
     const [hx, hy, turn] = head, s = spot(hx, hy, turn); s.beam('bronze', [0, 0.03, 6.75], [0, 1.0, 6.75], 0.05); s.rod('bronze', 0, 1.0, 6.62, 6.77, 0.03); s.rod('bronze', 0, 1.0, 6.57, 6.63, 0.36, 24);
     if (tub) {
       const u = -1.21, k = 19 / 12, bar = (v1, v2, z1, z2) => s.box('bronze', u - 0.035, u + 0.035, v1, v2, z1, z2); alcoveTub(s, x2 - x1);
-      s.box('showerGlass', u - t / 2, u + t / 2, 0.03, tub, k, h); bar(0.03, tub, h, h + 0.08); bar(0.03, tub, k, k + 0.03); for (const v of [0.03, tub - 0.06]) bar(v, v + 0.06, k + 0.03, h);
+      s.box('showerGlass', u - t / 2, u + t / 2, 0.03, tub - 0.015, k, h); bar(0.03, tub, h, h + 0.08); bar(0.03, tub, k, k + 0.03); for (const v of [0.03, tub - 0.06]) bar(v, v + 0.06, k + 0.03, h);
     }
     if (controls) { const c = spot(...controls); seatShower(c, 2.9, 5.9, 4.45); valve(c, -0.65, 3.5); } else { valve(s, 0, tub ? 3.2 : 3.9); s.beam('bronze', [0.62, 0.12, 3.6], [0.62, 0.12, 5.8], 0.045); s.beam('bronze', [0.62, 0.12, 5.4], [0.62, 0.32, 5.62], 0.1); }
     bottleNiche(spot(nx, ny, way), 0);

@@ -245,7 +245,8 @@ commit so the next session starts with the truth.
 
 ## Traps
 
-- Two materials in the same plane flicker. Offset one by 0.01 to 0.02 ft.
+- Two materials in the same plane flicker. Offset one by 0.01 to 0.02 ft. That includes the ends and top edges of boxes that share an end.
+- Code after a `//` on the same line is lost without an error. It happened to the top rail of the shower frames and to the Edit button.
 - There are no shadows, except in the lighting test. Grooves and panels need a darker edge to be seen.
 - The light is warm. Pale colors without `TINT` look tan.
 - A new shiny material reflects nothing until it is in the `envMap` list near the end of

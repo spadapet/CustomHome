@@ -333,7 +333,8 @@ function refresh() {
     s.visible = String(s.userData.floor) === L;
     const h = state.view === '3d' ? 0.0165 : 1.55; s.scale.set(h * s.userData.aspect, h, 1);
   });
-  const open = state.furniture && !elev && !walking, inside = L !== 'all'; arrange.show(inside ? L : '1', open); card.show(L, open && inside && !arrange.on); // the whole house shows what stands outside, which is all first floor $('#edit').setAttribute('aria-pressed', arrange.on);
+  const open = state.furniture && !elev && !walking, inside = L !== 'all'; arrange.show(inside ? L : '1', open); card.show(L, open && inside && !arrange.on); // the whole house shows what stands outside, which is all first floor
+  $('#edit').setAttribute('aria-pressed', arrange.on);
   marks.visible = elev || (state.view === 'top' && L === 'all');
   // Elevations are lit from over the viewer's shoulder so every side reads clearly.
   const d = elev ? VIEWS[state.view].dir : null;
@@ -606,6 +607,13 @@ renderer.domElement.addEventListener('webglcontextrestored', redraw);
 controls.addEventListener('change', redraw); // zooming moves the camera at once, before the next frame
 controls.addEventListener('start', () => { flight = null; framed = false; });
 
+// Depth is measured from the nearest thing the camera can draw, and only as finely as that is far. So from a distance it starts farther out, or surfaces that almost touch flash as the view turns.
+const LOT_BOX = new THREE.Box3(new THREE.Vector3(-42, GRADE - 11, -66), new THREE.Vector3(42, 42, 38));
+function reach() {
+  if (walk.on || camera !== persp) return; const p = persp.position, near = Math.max(0.5, Math.min(LOT_BOX.distanceToPoint(p), p.y - GRADE) / 2);
+  if (Math.abs(near - persp.near) > 0.1 * near) { persp.near = near; persp.updateProjectionMatrix(); }
+}
+
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; lighting.next(); walk.tick(dt, state.options.doors);
@@ -615,7 +623,7 @@ renderer.setAnimationLoop((now) => {
     camera.position.lerpVectors(flight.p0, flight.p1, k); controls.target.lerpVectors(flight.t0, flight.t1, k); if (flight.t >= 1) flight = null;
   }
   if (!walk.on) { controls.update(); card.tick(); arrange.tick(); if (opener.tick(dt)) redraw(); }
-  if (!drawn) { drawn = true; camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : state.level === 'all' && !state.lightTest ? indoors(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; if (lighting.behind) redraw(); }
+  if (!drawn) { drawn = true; reach(); camera.updateMatrixWorld(); declutter(); card.place(); const hidden = walk.on ? unseen(house, camera) : state.level === 'all' && !state.lightTest ? indoors(house, camera) : []; for (const g of hidden) g.visible = false; lighting.render(renderer, scene, camera); for (const g of hidden) g.visible = true; if (lighting.behind) redraw(); }
   lighting.left = Infinity;
 });
 

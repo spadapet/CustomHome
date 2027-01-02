@@ -42,7 +42,7 @@ export function appliance(B, at, z0, { put, turn }, open) {
       const bins = tall > 3 ? Math.min(1.7, tall * 0.28) : 0.6, rows = Math.max(1, Math.round((tall - bins) / 1.15)), step = (tall - bins - t) / rows;
       const n = tall > 3 ? 2 : 1; for (let i = 0; i < n; i++) {
         const s = z1 + t + 0.02 + (i * (bins - 0.05)) / n, e = s + (bins - 0.05) / n - 0.06; food(l + 0.1, q - 0.1, s + 0.03, 0.4, r, -0.45);
-        put('showerGlass', l + 0.03, q - 0.03, -0.14, -0.11, s, e); put('steel', l + 0.03, q - 0.03, -0.15, -0.1, e - 0.05, e); put('porcelain', l + 0.03, q - 0.03, 0.1 - deep, -0.14, s, s + 0.025);
+        put('showerGlass', l + 0.03, q - 0.03, -0.14, -0.11, s, e - 0.01); put('steel', l + 0.03, q - 0.03, -0.15, -0.1, e - 0.05, e); put('porcelain', l + 0.03, q - 0.03, 0.1 - deep, -0.14, s, s + 0.025);
       }
       for (let i = 0; i < rows; i++) {
         const z = z1 + bins + i * step; put('glassShelf', l, q, 0.1 - deep, -0.22, z, z + 0.03); put('steel', l, q, -0.225, -0.2, z - 0.008, z + 0.038);

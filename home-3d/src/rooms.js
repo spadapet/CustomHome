@@ -35,7 +35,7 @@ export function rooms(B, P, o) {
 
 // Row of base cabinets under a stone top. Each part is [from, to, kind, count], and drawers can add `holds` as in `cabinets.js`. The top can reach past them, over an open space.
 function baseRun(B, F, s, u1, u2, d, parts, sinks = [], open = false) {
-  const top = 2.87, f = s.cab(d - 0.07), walk = B.opens; s.box('oakDark', Math.min(...parts.map((p) => p[0])), Math.max(...parts.map((p) => p[1])), 0.02, d - 0.3, 0, 0.36);
+  const top = 2.87, f = s.cab(d - 0.07), walk = B.opens; s.box('oakDark', Math.min(...parts.map((p) => p[0])) + 0.02, Math.max(...parts.map((p) => p[1])) - 0.02, 0.02, d - 0.3, 0, 0.36);
   for (const [a, b, kind, n = 1, more] of parts) {
     const w = (b - a) / n, sink = kind === 'sink', dish = kind === 'dishwasher', inside = open || walk; if (dish) s.box('oak', a, b, 0.02, d - 0.07, 0.34, inside ? 0.36 : top); else f.body(a, b, 0.34, !sink ? top : walk ? 2.36 : 1.8); if (sink && !walk) s.box('oak', a, b, d - 0.12, d - 0.07, 1.8, top);
     if (dish) {
@@ -162,8 +162,8 @@ function elliptical(s) { // 5'-5" x 1'-10"; the rider faces away from the wall b
 function garage(F, spot, long) {
   const g = GARAGE_FLOOR;
   { // workbench with a pegboard, in the middle of the wall in front of the car. Only the shop vac stands along this wall, in the corner, so there is room to work.
-    const s = spot((32.58 + (long ? 39.33 : 46.25)) / 2, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.2, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.1, 1.9, 0.6, 0.7);
-    s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.856, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
+    const s = spot((32.58 + (long ? 39.33 : 46.25)) / 2, 22.42, FRONT, g); s.round('board', -3, 3, 0.02, 2, 2.95, 3.15, 0.03); for (const u of [-2.85, -0.6, 2.85]) for (const v of [0.26, 1.82]) s.box('metal', u - 0.08, u + 0.08, v - 0.08, v + 0.08, 0, 2.95); s.box('board', -2.9, -0.6, 0.16, 1.88, 0.6, 0.7); // clear of the foot of the wall
+    s.round('rust', -0.45, 2.7, 0.15, 1.85, 0.35, 2.85, 0.04); for (const [a, b] of [[0.45, 1.2], [1.28, 1.95], [2.03, 2.4], [2.48, 2.78]]) { s.box('dark', -0.38, 2.63, 1.84, 1.862, a - 0.02, b + 0.02); s.round('rust', -0.36, 2.61, 1.84, 1.89, a, b, 0.01); s.beam('bar', [-0.1, 1.93, b - 0.07], [2.35, 1.93, b - 0.07], 0.05); }
     s.box('pegboard', -2.9, 2.9, 0.01, 0.06, 3.7, 6.5); benchTools(s);
   }
   // The mower and the snow blower stand one behind the other in the back corner, in front of the door for groceries. The mower faces the wall, so that door opens over its deck and just clears its handle.

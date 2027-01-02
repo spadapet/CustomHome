@@ -1294,7 +1294,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 19.7 to 23 | 29.25 to 34.25 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (31 to 34.25, with a door at 31.5 to 33.85); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.25; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle niche at 20, 32 |
+| Shower | 19.7 to 23.01 | 29.25 to 34.25 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right (31 to 34.25, with a door at 31.5 to 33.85); tile: left, rear, front, right (29.25 to 31); head at 21.5, 34.25; built-in bench 3'-0" x 1'-0", 1'-6" high, at 20 to 23, y 29.25 to 30.25; hand shower on a slide bar at 20, 29.8, with the handle beside it; bottle niche at 20, 32 |
 | Vanity | 23.42 to 28.58 | 29.26 to 31.22 | 0 to 6.7 | front | 5'-1 1/2" x 1'-10"; in order from the left as you face it: 18" drawers, 24" sink, 18" drawers |
 | Towel hook | 27.35 to 28.05 | 34.03 to 34.25 | 2.54 to 5.09 | rear | 5'-0" up |
 
@@ -1313,7 +1313,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Nightstand | 30.54 to 31.94 | 41.9 to 43.4 | 0 to 3.38 | left |  |
 | Nightstand | 30.54 to 31.94 | 48.8 to 50.3 | 0 to 3.38 | left |  |
 | Media console with a TV | 20.04 to 21.47 | 44.1 to 48.3 | 0 to 5.09 | right | 4'-2 1/2" wide, 50" TV on the wall |
-| Round swivel chair | 21.68 to 24.25 | 48.38 to 51.02 | 0.05 to 2.33 | rear right (122°) |  |
+| Round swivel chair | 21.68 to 24.25 | 48.38 to 51.02 | 0 to 2.33 | rear right (122°) |  |
 | Two-tier ceiling light | 24.95 to 27.04 | 43.91 to 46 | 7.51 to 8.96 | front |  |
 
 **Guest room closet**
@@ -1449,8 +1449,8 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | Side table with a lamp | 19.95 to 21.55 | 26.5 to 28.1 | 0 to 3.22 | front |  |
 | Side table with a lamp | 27.65 to 29.25 | 26.5 to 28.1 | 0 to 3.22 | front |  |
 | Coffee table | 23.1 to 26.1 | 22.85 to 24.65 | 0 to 1.35 | front |  |
-| Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0.05 to 2.33 | right (104°) |  |
-| Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0.05 to 2.33 | left (256°) |  |
+| Round swivel chair | 18.98 to 21.37 | 22.18 to 24.82 | 0 to 2.33 | right (104°) |  |
+| Round swivel chair | 27.83 to 30.22 | 22.18 to 24.82 | 0 to 2.33 | left (256°) |  |
 | Bookcase | 36.02 to 37.06 | 21.8 to 26 | 0 to 2.8 | left | 4'-2 1/2" wide, 2'-9 1/2" high, 2 rows |
 
 **Upstairs hall**
@@ -1477,7 +1477,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Vanity, Altair Gavino 36" | 53.16 to 55.08 | 11.1 to 14.1 | 0 to 6.7 | left | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Toilet | 52.88 to 55.06 | 14.74 to 16.26 | 0 to 2.56 | left |  |
-| Shower | 50.08 to 55.08 | 17.57 to 20.86 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07; bottle niche at 53.2, 20.57 |
+| Shower | 50.08 to 55.08 | 17.56 to 20.86 | 0 to 9 |  | 5'-0" x 3'-0"; glass: rear; tile: left, right, front; head at 55.08, 19.07; bottle niche at 53.2, 20.57 |
 | Towel hook | 50.08 to 50.3 | 15.05 to 15.75 | 2.54 to 5.08 | right | 5'-0" up |
 | Toilet paper holder | 53.42 to 54.01 | 14.05 to 14.51 | 1.77 to 2.36 | front | 26" up |
 
@@ -1532,7 +1532,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 22.5 to 25.5 | 32.36 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
+| Shower | 22.5 to 25.51 | 32.36 to 37.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: right; tile: left, rear, front; head at 24, 32.66 |
 | Toilet | 26.44 to 27.96 | 32.68 to 34.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 28.9 to 31.9 | 32.66 to 34.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 26.75 to 27.45 | 37.44 to 37.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1542,7 +1542,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 
 | Piece | x | y | Height above the floor | Faces | Details |
 | --- | --- | --- | --- | --- | --- |
-| Shower | 7.42 to 10.42 | 31.36 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
+| Shower | 7.41 to 10.42 | 31.36 to 36.66 | 0 to 9 |  | 3'-0" x 5'-0"; glass: left; tile: right, rear, front; head at 8.92, 31.66 |
 | Toilet | 5.44 to 6.96 | 31.68 to 33.86 | 0 to 2.56 | front |  |
 | Vanity, Altair Gavino 36" | 1.19 to 4.19 | 31.66 to 33.58 | 0 to 6.7 | front | 36" x 22" x 34", sink in the middle, two doors on the left, two drawers on the right |
 | Towel hook | 5.25 to 5.95 | 36.44 to 36.66 | 2.54 to 5.08 | rear | 5'-0" up |
@@ -1578,7 +1578,7 @@ The kitchen's and family room's pieces are in sections 14 and 15.
 | --- | --- | --- | --- | --- | --- |
 | Media console with a TV | 0.96 to 2.39 | 6.6 to 12.7 | 0 to 6.11 | right | 6'-1" wide, 75" TV on the wall |
 | Sofa | 11.92 to 15.2 | 5.38 to 13.92 | 0 to 2.83 | left | 8'-6" x 3'-3", 3 seats, mushroom |
-| Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0.05 to 2.33 | right (70°) |  |
+| Round swivel chair | 6.88 to 9.34 | 3.28 to 5.92 | 0 to 2.33 | right (70°) |  |
 | Coffee table | 7.45 to 9.35 | 7.9 to 11.4 | 0 to 1.38 | front |  |
 | Side table with a lamp | 13.7 to 15.1 | 13.75 to 15.15 | 0 to 3.21 | front |  |
 | Foosball table | 22.78 to 26.42 | 9.8 to 14.6 | 0 to 3.04 | right |  |
@@ -2110,10 +2110,10 @@ From the spots in the furniture tables of this file, with the options of "Custom
 
 | Piece | Right | Toward the front | Turned |
 | --- | --- | --- | --- |
-| ball locker/locker1 | -792" | 328" |  |
+| ball locker/locker1 | -789" | 328" |  |
 | bedroom 2/bed1 | 0.1" | -0.2" |  |
 | bedroom 2/desk1 | -19.3" | 0.2" |  |
-| bedroom 2/deskChair1 | -25" | -10" |  |
+| bedroom 2/deskChair1 | -26" | -10" |  |
 | bedroom 2/sofa1 | -25" | 0.7" |  |
 | bedroom 5/bed1 | 18.5" | 102" | 90° |
 | bedroom 5/bench1 | removed |  |  |
@@ -2125,8 +2125,8 @@ From the spots in the furniture tables of this file, with the options of "Custom
 | bedrooms 3 and 4/bed1 | 0.1" | -0.5" |  |
 | bedrooms 3 and 4/desk1 | 0.2" | -3" |  |
 | bedrooms 3 and 4/desk2 | 0.2" | 8" |  |
-| bedrooms 3 and 4/deskChair1 | -8" | 3" |  |
-| bedrooms 3 and 4/deskChair2 | -3" | 9" |  |
+| bedrooms 3 and 4/deskChair1 | -8" | 4" |  |
+| bedrooms 3 and 4/deskChair2 | 0" | 9" |  |
 | bedrooms 3 and 4/nightstand1 | 0" | 1" |  |
 | bedrooms 3 and 4/sofa1 | -0.7" | 6" |  |
 | bedrooms 3 and 4/sofa2 | 0.7" | 7.3" |  |
