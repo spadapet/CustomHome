@@ -229,6 +229,7 @@ export function buildPlan(o) {
   // `push` is how far back bedroom 2's rear wall stands of where the rooms' files measure it from, `rear2` that wall, `bath2` the front wall of its bath and `mech` the mechanical room's rear wall.
   // The laundry's machines are on its rear wall, and both of its doors at the front, clear of them.
   const push = 1, rear2 = 11.49 - push, bath2 = rear2 + STUD + 9.5, mech = 28.25, BY_FRONT = [28.86, 31.86, 'b'];
+  const overShirts = (bath2 + mech) / 2 - 1.9425; // the middle of the long rods in bedroom 2's closet, which has a high window over them, above everyone's head and so not frosted
 
   // The front has two gables, on the same wall as everything beside them but standing out from its brick, and a third one over the laundry room. Without them these walls are brick like the rest.
   const bay4 = [2, 11.91], bay3 = [21.25, 31.17], bay5 = [38.65, 50.27];
@@ -237,7 +238,7 @@ export function buildPlan(o) {
     { side: 'E', f: 0.33, a: 0.34, b: 37.67, e1: 0, ops: [opens(win(4.46, 13.13, 3, 3.16), SIDES), frosted(opens(win(20.07, 23.07, 1, o.bathWindow ? 1.7 : 3.75))), frosted(opens(win(24.88, 27.56, 1, 3.75))), frosted(win(30.5, 33.5, 1, 3.75))] },
     { side: 'S', f: 37.67, a: 0.33, b: rear2 + STUD, e0: 0.34, e1: -0.58, ops: [] },
     { side: 'E', f: rear2, a: 37.09, b: 55.66, e0: -0.58, ops: [opens(win(45.49, 48.83, 1, 3.16)), frosted(opens(win(50.73, 53.41, 1, 3.16)))] },
-    { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [] },
+    { side: 'S', f: 55.66, a: rear2, b: 32.83, ops: [win(overShirts - 1.12, overShirts + 1.12, 1, 7.1, 8.6)] },
     { side: 'W', f: 32.83, a: 32, b: bay5[0], e0: -0.92, e1: 0, ops: [o.deck ? { kind: 'glassDoor', a: 33.55, b: 36.55, s: 0, h: 8 } : { ...opens(sash(34.1, 36.95, 1, 3.6)), far: true }].filter((q) => !o.plainFront || q.kind !== 'window') }, // the deck keeps its door
     { side: 'W', f: 32.83, a: bay5[1], b: 55.66, e0: 0, ops: o.plainFront ? [] : [sash(51.95, 54.8, 1, 3.6)] },
     { side: 'S', f: 32.58, a: 32.25, b: 51.66, e0: -0.66, ops: [{ ...frosted(opens(win(34.67, 37.33, 1, 3.75))), far: true }] },

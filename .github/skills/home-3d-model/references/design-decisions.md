@@ -544,14 +544,15 @@ grids and the tall master bath window.
 - **Bedroom 2 is Ada's room**, the one next to the master suite; the owner asked that this be remembered. "Ada's room" or "Ada's closet" means
   Bedroom 2. Which of Bedrooms 3 and 4 is whose has not been said. The plan's label stays BEDROOM 2, as the architect has it.
   Her closet holds only what he listed, so never add shoes, folded clothes or anything else to fill it: shirts and dresses on hangers, about ten pairs
-  of pants on shelves, a shelf each for pajama pants, pajama shirts and nightgowns, a shelf for shorts, five drawers (underwear, socks, skirts, bras and odds and ends), two spare blankets, a comforter and two spare pillows high up.
+  of pants on shelves, a shelf each for pajama pants, pajama shirts and nightgowns, a shelf for shorts, five drawers (underwear, socks, skirts, bras and odds and ends), and one spare comforter, one blanket and one pillow high up. He first had two blankets and two pillows, and then found one of each enough.
   The dresses are in the corner, as he asked, since she seldom wears them: one rod at 68", 39" long. Shirts are on double rods 32" long and a high rod 18" long by the door,
   because he had found 33" of double rods too little. The five drawers are 18" wide baskets in one stack, the four low ones over a deeper one for the odds and ends, and
   the three pajama shelves are right over them, the easiest to reach since she uses them daily.
   He asked for a few more shelves the size of hers, so the lower shirt rod by the door gave way to four, 18" wide, for the pants, five to a shelf, and the shorts. The top one, at 41", is empty: shorts there, right below the shirts, looked wrong to him.
   At first the pajamas had 5" high spaces and the pants filled theirs, and he found them far too tight to get a hand in, so keep these shelves at least a foot apart, with piles of about half that.
-  He wants each blanket and pillow on a shelf of its own, high up in the corner, where the least used things go, so there are four shelves
-  over the dresses instead of three. The comforter is too thick for those and is on the 7 ft shelf over the shirts beside them. The pillows lie flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
+  He wants the comforter, the blanket and the pillow each on a shelf of its own, high up in the corner over the dresses, where the least used things go. The pillow lies flat: standing up, he found them odd and didn't see that they were pillows. All the other high shelves are empty.
+  He asked for natural light there and chose a small high window over the shirts on the right wall, 27" x 18", in place of the two shelves there; a full picture window would have cost the upper shirt rod. It is fixed, above everyone's head and not frosted. It is
+  always there, though the architect's drawings don't have it.
   He asked for a label on each shelf and drawer saying what it stores, so a new thing in her closet gets its name plate (`tags`) too. No other closet has them.
 - **Bedrooms 2 to 4 (the kids'):** twin bed against a wall, a desk, and a small love seat (4'-5" x 2'-9"), clear of the door swings.
   The owner asked for love seats instead of lounge chairs with footstools, and did
