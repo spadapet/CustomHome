@@ -46,7 +46,7 @@ Read what the task needs:
    ```powershell
    cd home-3d\src
    npm install      # only when node_modules is missing
-   node build.mjs   # writes home-3d\index.html, home-3d\house-design.md and the three floor plan drawings, all committed
+   node build.mjs   # writes home-3d\index.html, home-3d\house-design.md the three floor plan drawings and the cost estimate, all committed
    ```
 
    To see it yourself, open `home-3d\index.html` straight from disk.
@@ -146,6 +146,7 @@ commit so the next session starts with the truth.
 | `rings.js` | Red circles around the lights |
 | `mirrors.js` | Mirrors that show the room during a walk |
 | `measure.mjs` | Rooms, windows, doors and sizes read from the model, for `house-design.md` and the tests |
+| `cost.mjs` | Writes the owner's cost estimate, counted in the model. She doesn't want that page found: never link to it or write its address anywhere else |
 | `floorplan.mjs` | Draws the three floor plans on the site's `index.html`, always from the design the page opens with |
 | `coverage.js` | How much of the lot the roofs, buildings and paving cover, against the city's limits |
 | `bricks.js` | Estimate of the bricks and dormer stone the choices need |
