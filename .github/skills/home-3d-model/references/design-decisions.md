@@ -267,6 +267,7 @@ Then once more ("livefav1"), after the furniture could be moved everywhere: slab
 And again on December 31, 2026: front door and garage doors in Natural oak, the 6 ft master shower (`shortShower`), and the loft with its sofa, one side table and TV moved and no swivel chairs. Lights he had switched off in the lighting test were left out, like the floor he was looking at.
 And on January 1, 2027: navy front door, inside too, soft white garage doors, stone all around the windows, plain trim on the dormers' windows, white brick fireplace, U-shaped couch, no frosted glass, and his new arrangement of the guest room and the kids' study, without a desk in bedroom 5. Two lights he had off in the lighting test were left out again.
 Later that day, from "LilaFav1" once more: the limestone surround on the dormers' windows, the tan fieldstone fireplace, no Christmas tree, and the garage's side door centered between its windows.
+That evening, from "LilaFav1" again: no window grids, window frames White inside and Dark bronze outside, the master closet's window on, Bedroom 2's desk, chair and sofa moved over to the wall the bed stands against, and the firewood rack and ball locker along the fence behind the left gate. The two lights were left out as before.
 
 Colors as drawn: brick Sand, front gables cut stone, garage Soft white, windows dark bronze,
 roof Charcoal brown, floor golden oak in 7.5" boards running front to back, walls

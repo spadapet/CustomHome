@@ -99,6 +99,7 @@ const DRAW = {
 };
 const SIDES = [[0, 1], [90, 0], [180, 1], [270, 0]]; // which way a piece faces, and the axis its back is on
 
+const UNDRAWN = /^(cans|firewood|ball locker)\//; // things in the yard, which the plans leave out
 function furniture(m, level, own) {
   const { P } = m, items = m.furniture.filter((f) => f.level === level && !/porch|patio|cans|firewood|ball locker|shoe bench/.test(f.section)), solid = [...P[`ext${level}`].map((w) => outside(w)), ...P[`int${level}`].map((w) => inside(w))];
   const middle = (f) => [(f.min[0] + f.max[0]) / 2, (f.min[1] + f.max[1]) / 2];
@@ -216,7 +217,7 @@ export function floorplan(level, m = home(), layout = OPENING.layout) {
   const { own, missed } = arranged(m, layout), { P, rooms } = m, [top, bottom] = VIEW[level], mine = rooms.filter((r) => r.floor === level), sq = (v) => Math.round(v).toLocaleString('en-US');
   const area = [`${sq(P.cellar.living)} sq ft finished, ${sq(P.cellar.unfinished)} unfinished`, `${sq(P.living[0])} sq ft`, `${sq(P.living[1])} sq ft, ${sq(P.living[0] + P.living[1])} with the first floor`][level], w = n(WIDE), h = n(bottom - top);
   const parts = [level === 1 ? porches(own) : '', floors(mine), furniture(m, level, own), FIXED[level](P, own, m), STAIRS[level](), walls(P, level, mine)].join('\n');
-  const lost = missed().filter((id) => m.movable.find((q) => q.id === id)?.level === level); if (lost.length) throw new Error(`The floor plan doesn't draw ${lost.join(', ')}`);
+  const lost = missed().filter((id) => !UNDRAWN.test(id) && m.movable.find((q) => q.id === id)?.level === level); if (lost.length) throw new Error(`The floor plan doesn't draw ${lost.join(', ')}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(LEFT)} ${n(top)} ${w} ${h}" width="${w}" height="${h}" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="none" stroke-linejoin="round">
 <title>${['Basement', 'First floor', 'Second floor'][level]}</title>
 <defs><pattern id="wood" width="${n(4)}" height="16" patternUnits="userSpaceOnUse"><path fill="#f8f3ea" d="M0 0H96V16H0Z"/><path stroke="#ece3d3" d="M0 .5H96M0 8.5H96M20.5 0V8M68.5 8V16"/></pattern><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#f0f4f5" d="M0 0H24V24H0Z"/><path stroke="#dbe4e7" d="M0 .5H24M.5 0V24"/></pattern></defs>
