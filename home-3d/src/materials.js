@@ -285,7 +285,7 @@ const pebbled = () => canvas(512, 512, (g, w) => {
 const sign = (words, back) => canvas(512, 192, (g, w, h) => { g.fillStyle = back; g.fillRect(0, 0, w, h); g.fillStyle = '#f3f3f0'; g.font = `600 ${h * 0.42}px "Segoe UI", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(words, w / 2, h / 2, w * 0.94); });
 
 // Name plates for closet shelves and drawers, all in one picture with a row for each.
-export const TAGS = ['Underwear', 'Bras', 'Socks', 'Skirts', 'Misc', 'Pajama pants', 'Pajama shirts', 'Nightgowns', 'Pants', 'Blankets', 'Pillows', 'Shirts', 'Dresses', 'Shorts'];
+export const TAGS = ['Underwear', 'Bras', 'Socks', 'Skirts', 'Misc', 'Pajama pants', 'Pajama shirts', 'Nightgowns', 'Pants', 'Blanket', 'Pillow', 'Comforter', 'Shirts', 'Dresses', 'Shorts'];
 const plates = () => canvas(512, 98 * TAGS.length, (g, w, h) => { g.fillStyle = '#2b3033'; g.fillRect(0, 0, w, h); g.fillStyle = '#f6f5f0'; g.font = '600 66px "Segoe UI", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; TAGS.forEach((name, i) => g.fillText(name, w / 2, 98 * i + 50, w * 0.94)); });
 
 // Cancels the scene's warm light, so a painted surface looks on screen like the color that was picked.
